@@ -29,5 +29,5 @@ declare global {
   interface Document { webkitFullscreenElement?: Element | null; webkitExitFullscreen?(): Promise<void> }
   interface Navigator { connection?: any; deviceMemory?: number }
   interface HTMLImageElement { _ax?: number; _ay?: number }
-  interface Nivel3Datos { monedas?: number }
+  interface Nivel3Datos { monedas?: number; farolillos?: string[] }
 }
