@@ -1,7 +1,7 @@
 {
  "_nota": "Generado por tools/generar_precache.js (lo hace solo GitHub al publicar). No editar a mano.",
- "v": "3719787d82",
- "mb": 72.1,
+ "v": "56a0bdbc3d",
+ "mb": 72.2,
  "codigo": [
   "engine/combate/jefe-cinematica.js",
   "engine/combate/racha.js",
@@ -120,7 +120,9 @@
   "nivel1.html",
   "nivel2.html",
   "nivel3.html",
-  "nivel4.html"
+  "nivel4.html",
+  "portada3d.css",
+  "portada3d.js"
  ],
  "activos": [
   "assets/characters/antarez/hono_01.webp",
@@ -1164,6 +1166,8 @@
   "assets/intro-2026/interfaz/icono_sakura.webp",
   "assets/intro-2026/interfaz/marco_personaje.webp",
   "assets/intro-2026/interfaz/panel_cristal.webp",
+  "assets/intro-2026/kage/kage_ready.webp",
+  "assets/intro-2026/sakura/sakura_ready.webp",
   "assets/intro-2026/transiciones/anillo_aparicion.webp",
   "assets/intro-2026/transiciones/cortina_energia.webp",
   "assets/intro-2026/transiciones/destello_central.webp",
