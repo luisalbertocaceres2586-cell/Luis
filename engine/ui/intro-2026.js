@@ -106,7 +106,7 @@ function score(){
 }
 
 /* ---------- estado ---------- */
-let root,cv,cx,VW=0,VH=0,DPR=1,raf=0,dead=true,phase='load',last=0,dt=.016;
+let root,p3=null,cv,cx,VW=0,VH=0,DPR=1,raf=0,dead=true,phase='load',last=0,dt=.016;
 let loadStart=0,real=0,shown=0,T=0,t0=0,story=false,capTimer=0,ci=0,cues=[],tapT0=0,skipT=0,outAt=0;
 let flash=0,shake=0,bolt=null,boltT=-9,shattered=false,holdT=null;
 const DIG=[],MOT=[],PET=[],SHARD=[],RING=[],CLD=[];
@@ -262,10 +262,10 @@ function monJ(){if(MON||MONno)return MON;
     MON=PreviewMundos.crearMontaje('sakura');if(!MON){MONno=true;return null;}PreviewMundos.precargar(MON.imgs);}catch(e){MONno=true;MON=null;}
   return MON;}
 function drawLoadBG(){const el=(performance.now()-loadStart)/1000;
-  cx.fillStyle='#050817';cx.fillRect(0,0,VW,VH);
-  const mon=monJ();
+  if(p3&&p3.raiz.isConnected){cx.clearRect(0,0,VW,VH);}else{cx.fillStyle='#050817';cx.fillRect(0,0,VW,VH);}
+  const mon=p3&&p3.raiz.isConnected?null:monJ();
   if(mon){try{mon.dibujar(cx,VW,VH,el,shown);}catch(e){MONno=true;MON=null;}}
-  if(!mon){
+  if(!mon&&!(p3&&p3.raiz.isConnected)){
   cover(IM.bg,ss(0,.8,el),1.06+Math.sin(el*.25)*.012,Math.sin(el*.2)*.008,0);
   const g=cx.createLinearGradient(0,0,0,VH);g.addColorStop(0,'rgba(4,6,24,.35)');g.addColorStop(.55,'rgba(4,6,24,.25)');g.addColorStop(1,'rgba(3,4,16,.82)');cx.fillStyle=g;cx.fillRect(0,0,VW,VH);
   rays(el,.45);}
@@ -286,7 +286,7 @@ function runLoader(){const items=[];
 
 /* ---------- ciclo ---------- */
 function startStory(viaUser){
-  if(phase==='story')return;phase='story';audioInit();t0=performance.now();if(ac)s0=ac.currentTime+.1;if(ac)score();
+  if(phase==='story')return;phase='story';if(p3){p3.quitar();p3=null;}audioInit();t0=performance.now();if(ac)s0=ac.currentTime+.1;if(ac)score();
   buildCues();ci=0;shattered=false;CLD.length=0;for(let i=0;i<4;i++)CLD.push({x:rnd(0,VW)});DIG.length=MOT.length=PET.length=0;
   const ld=document.getElementById('n26ld');ld.classList.add('gone');const tp=document.getElementById('n26tap');tp.classList.remove('on');
   skipT=performance.now()+1200;}
@@ -328,7 +328,7 @@ function build(opts){
   if(root)root.remove();
   dead=false;phase='load';story=opts.story;flash=shake=0;bolt=null;shown=0;real=0;DIG.length=MOT.length=PET.length=SHARD.length=RING.length=0;
   document.documentElement.classList.add('ipActive');
-  root=mk('div','n26',document.body);cv=mk('canvas','n26cv',root);cx=cv.getContext('2d');
+  root=mk('div','n26',document.body);p3=null;try{if(window.Portada3D)p3=Portada3D.montar(root,{z:0,petalos:false,activo:()=>!dead&&phase!=='story'});}catch(e){p3=null;}cv=mk('canvas','n26cv',root);cx=cv.getContext('2d');
   const bars=mk('div',null,root,'n26bars');mk('i',null,bars);mk('i',null,bars);
   mk('div','n26cap',root);
   const ld=mk('div','n26ld',root);const lg=mk('img',null,ld,'n26logo');lg.src='assets/logo-ninja-x/logo_completo.webp';lg.alt='NINJA X: Guardianes de las Tablas';lg.draggable=false;
