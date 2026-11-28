@@ -1,15 +1,15 @@
 /* Generador del Nivel 1 largo: Bosque de Bambú + Cueva de las Luciérnagas (a oscuras).
- * Junta "módulos" (cada uno es un reto distinto) y 16 estaciones de acertijo. Todo son datos; el motor
+ * Junta "módulos" (cada uno es un reto distinto) y 16 estaciones de acertijo (algunas son los mecanismos nuevos: espejos de luz y balancín de pesas). Todo son datos; el motor
  * los dibuja y simula. Se puede probar en Node. */
 (/** @param {any} root @param {(...deps: any[]) => any} factory */ function (root, factory) {
-  if (typeof module === 'object' && module.exports) module.exports = factory(require('./ruta.js'), require('./acertijos.js'));
-  else root.GenNivel = factory(root.Ruta, root.Acertijos);
-})(typeof globalThis !== 'undefined' ? globalThis : typeof self !== 'undefined' ? self : this, function (Ruta, Ac) {
+  if (typeof module === 'object' && module.exports) module.exports = factory(require('./ruta.js'), require('./acertijos.js'), require('./mecanismos-logica.js'));
+  else root.GenNivel = factory(root.Ruta, root.Acertijos, root.MecLogica);
+})(typeof globalThis !== 'undefined' ? globalThis : typeof self !== 'undefined' ? self : this, function (Ruta, Ac, Mec) {
   const G = 560;
 
   // segundos que tarda, de media, un estudiante en cada cosa (para estimar la duración)
   const COSTO = { llano: 6, patrulla: 16, puente: 8, barranco: 12, estacas: 9, escalera: 12, taikos: 16, moviles: 18, fragil: 12, carreta: 26, palanca: 20, emboscada: 32, roca: 24, kunaiR: 15, sierras: 16, viento: 14, ruptura: 12, chimenea: 12,
-    patrullaB: 24, patrullaC: 26, llave: 20, bestias: 24, pasillo: 18, estalactitas: 14, hongos: 14, telaranas: 14, arana: 16, fuegos: 18, estacion: 42, jefe: 60, final: 50, placas: 70, pilares: 55, puenteCadena: 80, porton: 10 };
+    patrullaB: 24, patrullaC: 26, llave: 20, bestias: 24, pasillo: 18, estalactitas: 14, hongos: 14, telaranas: 14, arana: 16, fuegos: 18, estacion: 42, espejos: 120, balancin: 110, jefe: 60, final: 50, placas: 70, pilares: 55, puenteCadena: 80, porton: 10 };
 
   function generar(params, maestria) {
     const rng = Ruta.crearRng(params.semilla, 'nivel1');
@@ -245,10 +245,13 @@
     function estacion(mecOpc) {
       const i = nEst++;
       const tabla = tablaPara(N.est.length);
-      const mec = mecOpc || (i === 0 ? 'encender_farol' : rng.pick(MECS.filter(m => m !== mecAnt && (zona === 'bosque' || m !== 'empujar_carreta' || true))));
+      // los mecanismos nuevos (espejos de luz y balancín de pesas) salen SIEMPRE: 3.ª y 6.ª estación de cada zona
+      const FORZADA = { 2: 'espejos', 5: 'balancin' };
+      const mec = mecOpc || FORZADA[i] || (i === 0 ? 'encender_farol' : rng.pick(MECS.filter(m => m !== mecAnt && (zona === 'bosque' || m !== 'empujar_carreta' || true))));
       mecAnt = mec;
-      const mecAc = mec === 'empujar_carreta' ? 'encender_farol' : mec;
-      const ac = Ac.crear({ rng: rng.derivar('est' + i), tabla, mecanica: mecAc, maestria });
+      const mecAc = mec === 'empujar_carreta' ? 'encender_farol' : mec === 'espejos' ? 'romper_bloques' : mec === 'balancin' ? 'balanza' : mec;
+      let ac = Ac.crear({ rng: rng.derivar('est' + i), tabla, mecanica: mecAc, maestria });
+      if (mec === 'balancin') for (let k = 0; k < 40 && !Mec.sirveBalanza(ac); k++) ac = Ac.crear({ rng: rng.derivar('est' + i + 'b' + k), tabla, mecanica: mecAc, maestria });
       ac.mecanica = mec; if (mec === 'empujar_carreta') ac.enunciado = ac.enunciado.replace(/Enciende el farol con (la respuesta|el número que sigue):/, 'Empuja la carreta al número correcto:');
       const e = { i: N.est.length, zona, mecanica: mec, ac, x0: x, objetos: [], resuelta: false, errores: 0, puertaX: null, ancho: 0 };
       if (mec === 'piedras') {
@@ -261,13 +264,23 @@
         const W = 1500; suelo(x, x + W); const cart = elem({ t: 'carreta', x: x + 220, y: G, w: 150, h: 104, min: x + 100, max: x + W - 200, est: e.i });
         const corr = ac.objetos.find(o => o.correcto), otros = ac.objetos.filter(o => !o.correcto).slice(0, 2), pads = rng.shuffle([corr].concat(otros)); e.pads = pads.map((o, k) => ({ x: x + 640 + k * 290, valor: o.valor, correcto: o.correcto, estado: 'listo' }));
         e.objetos = e.pads; e.cart = cart; e.puertaX = x + W - 90; e.ancho = W; x += W; decorar(x - W, x - W + 300);
+      } else if (mec === 'espejos') {
+        const L = Mec.disposicionEspejos({ G, x0: x, rng: rng.derivar('esp' + i), objetos: ac.objetos });
+        ac.mecanica = mec; ac.enunciado = ac.enunciado.replace(/^Rompe el sello con la respuesta:/, 'Golpea el espejo para girarlo y apunta el rayo al cristal con la respuesta:');
+        suelo(x, x + L.ancho); decorar(x, x + 120);
+        e.mec = { lx: L.lx, mx: L.mx, by: L.by, estado: L.estado, girado: false }; e.objetos = L.crist; e.extra = [{ x: L.lx }, { x: L.mx }];
+        e.puertaX = L.puertaX; e.ancho = L.ancho; x += L.ancho;
+      } else if (mec === 'balancin') {
+        const B = Mec.disposicionBalancin({ x0: x, ac });
+        suelo(x, x + B.ancho); decorar(x, x + 120);
+        e.bal = B; e.objetos = []; e.extra = [{ x: B.px }, { x: B.posteX }]; e.puertaX = B.puertaX; e.ancho = B.ancho; x += B.ancho;
       } else {
         const W = 1150; suelo(x, x + W); decorar(x, x + 160);
         const alt = { encender_farol: [G - 235, G - 285, G - 255, G - 300], romper_bloques: [G - 210, G - 270, G - 235, G - 290], diana: [G - 120, G - 250, G - 180, G - 300] }[mec];
         ac.objetos.forEach((o, k) => e.objetos.push({ x: x + 250 + k * 215, y: alt[(k + rng.int(0, 3)) % alt.length], valor: o.valor, correcto: o.correcto, estado: 'listo' }));
         e.puertaX = x + W - 90; e.ancho = W; x += W;
       }
-      N.est.push(e); N.costo += COSTO.estacion; return e;
+      N.est.push(e); N.costo += COSTO[mec] || COSTO.estacion; return e;
     }
     function estacionAntorchas() {  // cueva: enciende las antorchas en orden de la cuenta
       const i = nEst++, t = tablaPara(N.est.length), s = rng.int(1, 6);
@@ -346,6 +359,7 @@
     N.est.forEach(e => {
       if (e.puertaX != null) res(e.puertaX - 140, e.puertaX + 140);
       if (e.mecanica !== 'piedras') (e.objetos || []).forEach(o => { if (o.x != null) res(o.x - 120, o.x + 120); });
+      (e.extra || []).forEach(o => res(o.x - 140, o.x + 140));
       if (e.mecanica === 'empujar_carreta') res(e.x0, e.x0 + e.ancho);   // zona de empuje y casillas: sin nada detrás
     });
     N.ckp.forEach(c => res(c.x - 150, c.x + 150));
@@ -431,6 +445,8 @@
       if (e.mecanica !== 'antorchas' && e.ac.objetos.filter(o => o.correcto).length !== 1) f.push('estación sin una correcta');
       if (e.mecanica === 'antorchas' && e.objetos.length !== 4) f.push('antorchas mal');
       if (e.mecanica === 'empujar_carreta' && e.pads.filter(p => p.correcto).length !== 1) f.push('carreta sin pad correcto');
+      if (e.mecanica === 'espejos' && (e.objetos.length !== 3 || e.objetos.filter(o => o.correcto).length !== 1 || e.objetos[e.mec.estado].correcto)) f.push('espejos mal');
+      if (e.mecanica === 'balancin' && !(e.bal && e.bal.b * e.bal.t === e.bal.N && e.bal.b >= 2 && e.bal.b <= 8)) f.push('balancin mal');
     });
     for (let i = 1; i < N.suelo.length; i++) if (N.suelo[i].x0 < N.suelo[i - 1].x1) f.push('suelos solapados');
     if (N.est.length !== 16) f.push('faltan estaciones: ' + N.est.length);
