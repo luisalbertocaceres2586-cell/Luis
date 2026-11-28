@@ -1,7 +1,7 @@
 {
  "_nota": "Generado por tools/generar_precache.js (lo hace solo GitHub al publicar). No editar a mano.",
- "v": "56a0bdbc3d",
- "mb": 72.2,
+ "v": "1be521ed01",
+ "mb": 72.8,
  "codigo": [
   "engine/combate/jefe-cinematica.js",
   "engine/combate/racha.js",
@@ -109,6 +109,7 @@
   "engine/ui/tokens.css",
   "engine/ui/transicion-2026.css",
   "engine/ui/transicion-2026.js",
+  "engine/vendor/three.min.js",
   "engine/villain-boss.js",
   "hero-pro.js",
   "index.html",
@@ -117,6 +118,7 @@
   "manifest.js",
   "manifest.json",
   "mundos.html",
+  "nivel1-3d.html",
   "nivel1.html",
   "nivel2.html",
   "nivel3.html",
