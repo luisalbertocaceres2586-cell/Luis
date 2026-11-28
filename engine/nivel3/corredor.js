@@ -26,6 +26,13 @@
   const yz = z => HOR + (PY - HOR) * pz(z);
   const tactil = () => { try { return matchMedia('(pointer:coarse)').matches || 'ontouchstart' in window; } catch (e) { return false; } };
 
+  // ───────────────────────── farolillos dorados (coleccionables escondidos) ─────────────────────────
+  // Cada mundo esconde farolillos que se guardan en el perfil entre partidas: 'c' sobre las nubes del tramo de tabla voladora,
+  // 'n' en lo alto de una nube-plataforma, 'm' justo detrás de un muro. Identificador = número de mundo + letra (p. ej. '2m').
+  const FAR_SLOTS = [['c'], ['c', 'n'], ['c', 'm'], ['c', 'n'], ['c', 'm'], ['c', 'n']];
+  const FAR_TOTAL = FAR_SLOTS.reduce((a, s) => a + s.length, 0);
+  const FAR_PISTA = { c: 'entre las nubes del tramo de tabla voladora, en un carril de la orilla', n: 'en lo alto de una nube-plataforma: salta y sube', m: 'justo detrás de un muro: pasa por el hueco y vuelve a un carril bloqueado' };
+
   // ───────────────────────── imágenes (todas ya existen en el repositorio) ─────────────────────────
   const NA = 'assets/nivel3/arte/';
   const P = 'assets/environment/props/';
@@ -118,6 +125,7 @@
     viento() { tono(180, 0.5, 'sawtooth', 0.035); tono(240, 0.5, 'sawtooth', 0.025, 0.1); },
     alerta() { tono(880, 0.12, 'square', 0.04); tono(660, 0.14, 'square', 0.04, 0.14); },
     jefe() { tono(110, 0.5, 'sawtooth', 0.11); tono(82, 0.7, 'square', 0.08, 0.1); },
+    farAviso() { [1319, 1760, 2093].forEach((f, i) => tono(f, 0.25, 'sine', 0.05, i * 0.09)); },
     golpeJefe() { [784, 659, 523, 392].forEach((f, i) => tono(f, 0.18, 'sawtooth', 0.09, i * 0.06)); }
   };
 
@@ -181,6 +189,20 @@
     const kHeroe = HB ? CFG.ALTURA_HEROE / HB.refH : (fr('run')[0] ? CFG.ALTURA_HEROE / fr('run')[0].h : 1);
 
     let S = null, raf = 0, ultimo = 0, vivo = true;
+    // farolillos dorados ya encontrados (persisten entre partidas: en el perfil, o en este navegador si no hay perfil)
+    function farCargar() {
+      try {
+        if (o.perfil && window.Perfiles) { const pf = Perfiles.obtener(o.perfil.id); return ((pf && pf.nivel3 && pf.nivel3.farolillos) || []).slice(); }
+        const gs = localStorage.getItem('n3_farolillos'); return gs ? JSON.parse(gs) : [];
+      } catch (e) { return []; }
+    }
+    function farGuardar(id) {
+      try {
+        if (o.perfil && window.Perfiles) { Perfiles.actualizar(o.perfil.id, pf => { pf.nivel3 = pf.nivel3 || {}; const a = pf.nivel3.farolillos || []; if (a.indexOf(id) < 0) a.push(id); pf.nivel3.farolillos = a; }); }
+        else localStorage.setItem('n3_farolillos', JSON.stringify(FAR));
+      } catch (e) { }
+    }
+    let FAR = farCargar();
     const ov = document.createElement('div'); ov.id = 'ov'; marco.appendChild(ov);
     const bPausa = document.createElement('button'); bPausa.id = 'bPausa'; bPausa.type = 'button'; bPausa.textContent = ''; marco.appendChild(bPausa);
     const bMudo = document.createElement('button'); bMudo.id = 'bMudo'; bMudo.type = 'button'; bMudo.textContent = '🔊'; marco.appendChild(bMudo);
@@ -232,7 +254,7 @@
         racha: 0, mejorRacha: 0, puntos: 0, aciertos: 0, errores: 0, golpes: 0, fallosSeg: 0, cazadas: 0, cazaOk: 0, repasos: [], fallos: {}, hudE: 0, cadena: [], monedas: 0, mundo: 0, qpas: 0, zp: 0, cortes: [{ d: 0, m: 0 }],
         plaza: false, espera: false, listo: false, filaAct: null, alegre: 0, alegreT: 0, pista: null, pistaHold: 0, iman: 0, escudo: 0, vuelo: 0, vueloD: 0, mAc: 0, mFa: 0, tutor: false, malSeg: 0,
         sp: { nextD: 30, qi: 0, tr: 0, mundo: 0, patM: false, cieloM: false, ultLane: -1, decoD: 8, evI: RI(0, 3), jr: 0, ultP: '', jUsadas: [] }, skate: 0, tiempo: 0, dash: 0, base: 0, sobre: null, combo: 0, comboT: 0, mult: 1, multMax: 1, multPulso: 0, invCtrl: false, viento: null, vientoT: 1.4, vientoAv: false, oscuro: 0, jefeHp: 3, jefeVis: false, jefeX: 1, jefeFlash: 0, jefeDerr: -1, nPod: 0, filaPod: null, hist: [], tAnim: 0, shake: 0, flash: 0, banner: null, amb: [], rings: [], polvo: [], lineas: [], temaF: 0, polvoT: 0, flashB: 0,
-        corriendo: false, pausa: false, fin: false, cae: 0, t: 0 };
+        corriendo: false, pausa: false, fin: false, cae: 0, t: 0, farNuevos: [], farPuesto: {} };
     }
 
     // ───────────────────────── generador: carrera libre + plaza de pregunta ─────────────────────────
@@ -284,9 +306,30 @@
         default: for (let i = 0; i < 6; i++) moneda(d + i * 2.6, lane, 0); return 18;
       }
     }
+    // ¿falta por colocar el farolillo `k` de este mundo? (no lo tiene ya el jugador ni se puso en esta partida)
+    function farFalta(k) { const M = S.sp.mundo, id = M + k; return FAR_SLOTS[M] && FAR_SLOTS[M].indexOf(k) >= 0 && FAR.indexOf(id) < 0 && !S.farPuesto[id] ? id : null; }
+    // escondites al final de un tramo normal: una nube-plataforma con el farolillo arriba, o un farolillo justo detrás de un muro
+    function escondite(d, tipo, ev) {
+      if (tipo !== 'normal' || ev === 'oscuro') return d;
+      const k = farFalta('n') ? 'n' : farFalta('m') ? 'm' : null; if (!k) return d;
+      const id = farFalta(k), lane = nuevaLane(S); S.farPuesto[id] = true; d += 4;
+      if (k === 'n') {
+        const L = 16; S.items.push({ k: 'plat', d: d + 6, hasta: d + 6 + L, lane });
+        [0, 40, 80, 105, 122].forEach((h, i) => moneda(d + 1 + i * 1.3, lane, h));
+        for (let i = 0; i < 5; i++) moneda(d + 8 + i * 1.9, lane, PLAT_H + 22);
+        S.items.push({ k: 'far', id, d: d + 6 + L - 2.5, lane, h: PLAT_H + 40, tomado: false });
+        return d + L + 10;
+      }
+      const lw = lane === 1 ? (Math.random() < 0.5 ? 0 : 2) : 1;   // el farolillo queda detrás de uno de los dos muros
+      [0, 1, 2].forEach(l => { if (l !== lane) S.items.push({ k: 'obs', tipo: 'muro', d: d + 8, lane: l, roto: false }); });
+      for (let i = 0; i < 6; i++) moneda(d + 2 + i * 1.8, lane, 0);
+      S.items.push({ k: 'far', id, d: d + 8 + 4.2, lane: lw === lane ? (lane + 1) % 3 : lw, h: 0, tomado: false });
+      return d + 20;
+    }
     function patrones(d0, len, tipo, ev, poder) {
       if (tipo === 'cielo') {
         S.items.push({ k: 'nube', d: d0 + 4, hasta: d0 + len - 4, pasado: false });
+        { const id = farFalta('c'); if (id) { S.farPuesto[id] = true; S.items.push({ k: 'far', id, d: d0 + len * 0.62, lane: RI(0, 1) * 2, h: 150, tomado: false }); } }
         for (let i = 0; i < 40; i++) { const dd = d0 + 12 + i * 2.2; if (dd > d0 + len - 6) break; moneda(dd, Math.round(1 + Math.sin(i * 0.5)), 120 + (i % 3) * 14, i === 12 ? 'gema' : undefined); if (i % 4 === 0) { moneda(dd, 0, 135); moneda(dd, 2, 135); } }
         return d0 + len;
       }
@@ -341,7 +384,7 @@
         const EVS = ['lluvia', 'viento', 'inv', 'oscuro'];
         const ev = (tipo === 'normal' && sp.qi >= 2 && Math.random() < 0.85) ? EVS[sp.evI++ % EVS.length] : null;
         const poder = (tipo === 'normal' || tipo === 'pat') && sp.qi >= 2 && (ev ? Math.random() < 0.4 : Math.random() < 0.7);
-        const len = tipo === 'pat' ? 115 : tipo === 'cielo' ? 100 : tipo === 'suave' ? 80 : ev ? R(115, 130) : R(90, 115), d0 = sp.nextD; if (tipo === 'normal' && Math.random() < 0.55) S.items.push({ k: 'caja', d: d0 + 3, lane: RI(0, 2), tomado: false }); const dFin = patrones(d0, len, tipo, ev, poder);
+        const len = tipo === 'pat' ? 115 : tipo === 'cielo' ? 100 : tipo === 'suave' ? 80 : ev ? R(115, 130) : R(90, 115), d0 = sp.nextD; if (tipo === 'normal' && Math.random() < 0.55) S.items.push({ k: 'caja', d: d0 + 3, lane: RI(0, 2), tomado: false }); const dFin = escondite(patrones(d0, len, tipo, ev, poder), tipo, ev);
         const doorD = Math.max(dFin, d0 + len) + CFG.RAMPA + 6; sp.nextD = doorD;
         const rep = S.repasos.find(x => x.espera <= 0); let q, esRep = false;
         if (rep) { S.repasos.splice(S.repasos.indexOf(rep), 1); q = rep.q; esRep = true; } else { q = PREGS[sp.qi++]; sp.tr++; S.repasos.forEach(x => x.espera--); }
@@ -550,6 +593,7 @@
       const jugando = S.cae <= 0;
       for (const it of S.items) {
         const z = it.d - S.dist;
+        if (it.k === 'far' && !it.avisado && !it.tomado && z < 26 && z > 2) { it.avisado = true; sfx.farAviso(); }
         if (it.k === 'orb' && !it.tomado && !it.row.res && jugando && Math.abs(z) < 1.2 && Math.abs(S.px - it.lane) < 0.6) recoge(it, W / 2 + (it.lane - 1) * LW, yz(0) - 120);
         else if (it.k === 'coin' && !it.tomada && jugando && Math.abs(z) < 1.1 && Math.abs(S.px - it.lane) < (S.iman > 0 ? 1.7 : 0.6) && (S.iman > 0 || Math.abs(S.jh - it.h) < 85)) {
           it.tomada = true; const g = comboMoneda() + (S.racha >= 3 ? 1 : 0), esp = it.tipo === 'gema' || it.tipo === 'bolsa' || it.tipo === 'racha' || it.tipo === 'shuriken', val = it.tipo === 'gema' ? 10 : it.tipo === 'bolsa' ? 15 : it.tipo === 'racha' || it.tipo === 'shuriken' ? 3 : it.tipo === 'oro' ? g + 2 : g, cx = W / 2 + (it.lane - 1) * LW, cy = PY - 60 - it.h; S.monedas += val; S.puntos += val;
@@ -572,6 +616,10 @@
           it.tomado = true; S.jv = 1350; S.jt = 0; S.slide = 0; S.puntos += 5; sfx.salto(); sfx.bien(4); fx('fx_remo', W / 2 + (it.lane - 1) * LW, PY - 20, 0.5, 60, 170); toast('¡Trampolín!', '#ffe27a', 0.9);
         } else if (it.k === 'vida' && !it.tomado && jugando && Math.abs(z) < 1.2 && Math.abs(S.px - it.lane) < 0.7) {
           it.tomado = true; S.vidas = Math.min(CFG.VIDAS, S.vidas + 1); S.puntos += 10; sfx.portal(); fx('fx_dest', W / 2 + (it.lane - 1) * LW, PY - 100, 0.7, 120, 260); chispas(W / 2 + (it.lane - 1) * LW, PY - 100, '#ff9ad5', 20); toast('💛 ¡Un corazón más!', '#ffb3d9', 1.6);
+        } else if (it.k === 'far' && !it.tomado && jugando && Math.abs(z) < 1.3 && Math.abs(S.px - it.lane) < 0.7 && Math.abs(S.jh - it.h) < 95) {
+          it.tomado = true; it.tAb = S.t; const esNuevo = FAR.indexOf(it.id) < 0; if (esNuevo) { FAR.push(it.id); S.farNuevos.push(it.id); farGuardar(it.id); }
+          S.monedas += 50; S.puntos += 60; sfx.gana(); const fx0 = W / 2 + (it.lane - 1) * LW; fx('fx_dest', fx0, PY - 60 - it.h, 1, 150, 360); chispas(fx0, PY - 60 - it.h, '#ffd35a', 44); anillo(fx0, PY - 60 - it.h, '#fff3b0', 1.8); S.flashB = Math.max(S.flashB, 0.1);
+          toast('🏮 ¡Farolillo dorado! ' + FAR.length + '/' + FAR_TOTAL + ' · +50 🪙', '#ffd35a', 2.4);
         } else if (it.k === 'cofre' && !it.tomado && jugando && Math.abs(z) < 1.3 && Math.abs(S.px - it.lane) < 0.7) {
           it.tomado = true; it.tAb = S.t; S.monedas += 25; S.puntos += 30; sfx.gana(); fx('fx_dest', W / 2 + (it.lane - 1) * LW, PY - 110, 0.9, 140, 340); chispas(W / 2 + (it.lane - 1) * LW, PY - 100, '#ffe27a', 40); anillo(W / 2 + (it.lane - 1) * LW, PY - 100, '#fff3b0', 1.5); toast('🎁 ¡Cofre! +25 🪙', '#ffe27a', 1.8);
         } else if (it.k === 'portal' && !it.pasado && z < 0) {
@@ -1100,6 +1148,22 @@
       if (it.tomado || z < -2) return; const p = pz(z), a = clamp((ZMAX - z) / 26, 0, 1), x = W / 2 + (it.lane - 1) * LW * p, y = yz(z) - (74 + 9 * Math.sin(S.t * 4 + it.d)) * p, im = IMG(ART.pu_vida);
       brillo(x, y, 70 * p, '255,150,200', 0.55 * a); if (!listo(im)) return; ctx.globalAlpha = a; const hh = 64 * p * (1 + 0.05 * Math.sin(S.t * 8)), ww = hh * im.naturalWidth / im.naturalHeight; ctx.drawImage(im, x - ww / 2, y - hh / 2, ww, hh); ctx.globalAlpha = 1;
     }
+    // farolillo dorado: dibujado con formas (sin imágenes nuevas), brilla y flota para que se vea desde lejos
+    function farDib(it, z) {
+      if (it.tomado || z < -2) return;
+      const p = pz(z), a = clamp((ZMAX - z) / 26, 0, 1), x = W / 2 + (it.lane - 1) * LW * p, bob = Math.sin(S.t * 3 + it.d) * 6, y = yz(z) - (46 + it.h + bob) * p, r = 36 * p;
+      brillo(x, y, r * 3.4, '255,200,80', (0.5 + 0.2 * Math.sin(S.t * 6)) * a);
+      ctx.save(); ctx.globalAlpha = a; ctx.translate(x, y);
+      ctx.strokeStyle = '#8a5a12'; ctx.lineWidth = Math.max(1, 2.5 * p); ctx.beginPath(); ctx.moveTo(0, -r * 2.2); ctx.lineTo(0, -r * 1.2); ctx.stroke();
+      ctx.fillStyle = '#b8741a'; ctx.fillRect(-r * 0.55, -r * 1.25, r * 1.1, r * 0.28); ctx.fillRect(-r * 0.5, r * 0.98, r, r * 0.24);
+      const g = ctx.createRadialGradient(0, -r * 0.15, r * 0.1, 0, 0, r * 1.15); g.addColorStop(0, '#fffbd0'); g.addColorStop(0.55, '#ffd24a'); g.addColorStop(1, '#d9820f');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(0, 0, r * 0.85, r * 1.05, 0, 0, 7); ctx.fill();
+      ctx.strokeStyle = 'rgba(140,70,0,.55)'; ctx.lineWidth = Math.max(1, 1.6 * p); [0.38, 0.72].forEach(k => { ctx.beginPath(); ctx.ellipse(0, 0, r * 0.85 * k, r * 1.05, 0, 0, 7); ctx.stroke(); });
+      ctx.strokeStyle = '#e0451f'; ctx.lineWidth = Math.max(1, 3 * p); ctx.beginPath(); ctx.moveTo(0, r * 1.2); ctx.lineTo(0, r * 1.75); ctx.stroke();
+      ctx.fillStyle = '#e0451f'; ctx.beginPath(); ctx.ellipse(0, r * 1.8, r * 0.16, r * 0.3, 0, 0, 7); ctx.fill();
+      if (!S.lite) { ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = 'rgba(255,255,255,.9)'; for (let i = 0; i < 3; i++) { const an = S.t * 2 + i * 2.1, sx = Math.cos(an) * r * 1.5, sy = Math.sin(an * 1.3) * r * 1.2, sr = r * 0.2 * (0.6 + 0.4 * Math.sin(S.t * 8 + i)); ctx.beginPath(); ctx.moveTo(sx, sy - sr); ctx.lineTo(sx + sr * 0.25, sy); ctx.lineTo(sx, sy + sr); ctx.lineTo(sx - sr * 0.25, sy); ctx.fill(); } }
+      ctx.restore();
+    }
     function cofreDib(it, z) {
       if (z < -3) return; const p = pz(z), a = clamp((ZMAX - z) / 26, 0, 1), x = W / 2 + (it.lane - 1) * LW * p, y = yz(z), abierto = it.tomado, im = IMG(abierto ? ART.pu_cofreAb : ART.pu_cofre);
       ctx.fillStyle = 'rgba(0,0,0,.33)'; ctx.beginPath(); ctx.ellipse(x, y, LW * 0.36 * p, 11 * p, 0, 0, 7); ctx.fill();
@@ -1340,7 +1404,7 @@
       const cola = [];
       S.deco.forEach(d => { const z = d.d - S.dist; cola.push({ z, f: () => { spr(IMG(d.img), d.off, z, d.h); if (d.img.indexOf('/lights/') >= 0 && !S.lite) { const p = pz(z); brillo(W / 2 + d.off * LW * p, yz(z) - d.h * p * 0.72, 70 * p + 4, '255,190,100', (0.55 + 0.15 * Math.sin(S.t * 9 + d.d)) * clamp((ZMAX - z) / 30, 0, 1)); } } }); });
       for (let k = Math.floor((S.dist - 3) / 8); k * 8 - S.dist < ZMAX; k++) { const d = k * 8, z = d - S.dist; if (z >= -3) cola.push({ z, f: () => postes(d) }); }
-      S.items.forEach(it => { const z = it.d - S.dist; if (it.k === 'plat' || it.k === 'oro') { const zB = it.hasta - S.dist; if (zB > -3 && z < ZMAX) cola.push({ z: it.k === 'plat' ? Math.max(zB, 0.2) : zB, f: () => it.k === 'plat' ? platDib(it) : oroDib(it) }); return; } if (it.k === 'zona' || it.k === 'jefe') return; if (z > -4 && z < ZMAX) cola.push({ z: (it.k === 'obs' && it.tipo === 'bajo' && z < 0 && z > -1.2 && S.jh > altoObs(it) * 0.55) ? 0.0002 : (it.k === 'orb' && S.espera && S.celeb == null && z < 7) ? -0.0005 : z, f: () => it.k === 'orb' ? orbe(it, z) : it.k === 'coin' ? monedaDib(it, z) : it.k === 'caja' ? cajaDib(it, z) : it.k === 'tramp' ? trampDib(it, z) : it.k === 'vida' ? vidaDib(it, z) : it.k === 'cofre' ? cofreDib(it, z) : it.k === 'nube' ? nubeDib(it, z) : it.k === 'obs' ? obstaculo(it, z) : it.k === 'shu' ? shuDib(it, z) : it.k === 'viga' ? vigaDib(it, z) : it.k === 'pat' ? patDib(it, z) : (z < 0 ? portalDib(it, z, 'alto') : portalDib(it, z)) }); if (it.k === 'portal' && z < 0 && z > -4) cola.push({ z: 0.0001, f: () => portalDib(it, z, 'suelo') }); });
+      S.items.forEach(it => { const z = it.d - S.dist; if (it.k === 'plat' || it.k === 'oro') { const zB = it.hasta - S.dist; if (zB > -3 && z < ZMAX) cola.push({ z: it.k === 'plat' ? Math.max(zB, 0.2) : zB, f: () => it.k === 'plat' ? platDib(it) : oroDib(it) }); return; } if (it.k === 'zona' || it.k === 'jefe') return; if (z > -4 && z < ZMAX) cola.push({ z: (it.k === 'obs' && it.tipo === 'bajo' && z < 0 && z > -1.2 && S.jh > altoObs(it) * 0.55) ? 0.0002 : (it.k === 'orb' && S.espera && S.celeb == null && z < 7) ? -0.0005 : z, f: () => it.k === 'orb' ? orbe(it, z) : it.k === 'coin' ? monedaDib(it, z) : it.k === 'caja' ? cajaDib(it, z) : it.k === 'tramp' ? trampDib(it, z) : it.k === 'vida' ? vidaDib(it, z) : it.k === 'cofre' ? cofreDib(it, z) : it.k === 'far' ? farDib(it, z) : it.k === 'nube' ? nubeDib(it, z) : it.k === 'obs' ? obstaculo(it, z) : it.k === 'shu' ? shuDib(it, z) : it.k === 'viga' ? vigaDib(it, z) : it.k === 'pat' ? patDib(it, z) : (z < 0 ? portalDib(it, z, 'alto') : portalDib(it, z)) }); if (it.k === 'portal' && z < 0 && z > -4) cola.push({ z: 0.0001, f: () => portalDib(it, z, 'suelo') }); });
       if (S.jefeVis && !S.fin) cola.push({ z: 40, f: jefeDib });
       cola.sort((a, b) => b.z - a.z); let heroeHecho = false;
       cola.forEach(c => { if (!heroeHecho && c.z < 0 && S.celeb == null) { dibujaHeroes(); heroeHecho = true; } c.f(); }); if (!heroeHecho) dibujaHeroes();
@@ -1359,7 +1423,7 @@
     function inicio() {
       S = nuevo(); S.cazaBase = 0; PREGS = construir(m3, m2);
       pantalla(retrato('normal') + '<h1>CARRERA DE LOS FAROLILLOS</h1>' + BARRA + '<p>Corre por <b>6 mundos</b>, junta <b>monedas</b> 🪙 y, en cada <b>plaza</b>, elige con calma la respuesta de las tablas del <b>7, 8 y 9</b>.</p>' +
-        '<div class="reglas"><span>🪙 Junta monedas saltando y deslizando</span><span>🤔 En la plaza no hay prisa</span><span>💛 Si fallas, te damos una pista</span><span>🛹 Cada 3 aciertos seguidos: ¡premio!</span><span>☁️ Salta a las nubes</span><span>⚡ Portales de poder</span><span>🔥 Combos de monedas</span><span>👹 Jefe final</span></div>' +
+        '<div class="reglas"><span>🪙 Junta monedas saltando y deslizando</span><span>🤔 En la plaza no hay prisa</span><span>💛 Si fallas, te damos una pista</span><span>🛹 Cada 3 aciertos seguidos: ¡premio!</span><span>☁️ Salta a las nubes</span><span>⚡ Portales de poder</span><span>🔥 Combos de monedas</span><span>👹 Jefe final</span><span>🏮 Farolillos dorados escondidos: ' + FAR.length + '/' + FAR_TOTAL + '</span></div>' +
         '<p class="ctl">' + (tactil() ? 'Desliza ← → para cambiar de carril, ↑ para saltar (vallas, barriles y nubes), ↓ para deslizarte (arcos y barras). En la plaza, toca para seguir.' : 'Flechas ← → cambian de carril · ↑ salta vallas, barriles y nubes · ↓ te desliza bajo los arcos (o te baja de la nube) · Espacio sigue en la plaza · P pausa · M sonido · V voz.') + '</p>' +
         '<button id="go" type="button">▶ JUGAR</button>');
       document.getElementById('go').onclick = () => { intentarPantallaCompleta(); try { ac() && ac().resume && ac().resume(); } catch (e) {} pantalla(''); S.corriendo = true; ponBanner(0, PREGS[0].T, 3); vigilarGiro(); };
@@ -1387,12 +1451,20 @@
         p.estadisticas = p.estadisticas || { aciertos: 0, errores: 0, minutos: 0 }; p.estadisticas.aciertos += S.aciertos; p.estadisticas.errores += S.errores;
       }); if (Perfiles.registrarHechos) Perfiles.registrarHechos(o.perfil.id, S.hechos); } catch (e) {}
     }
+    // resumen de los farolillos dorados al terminar: cuántos lleva, cuáles son nuevos y una pista de dónde buscar el siguiente
+    function farFin() {
+      const nu = S.farNuevos.length, falta = [];
+      FAR_SLOTS.forEach((sl, m) => sl.forEach(k => { if (FAR.indexOf(m + k) < 0) falta.push({ m, k }); }));
+      let h = '<p>🏮 Farolillos dorados: <b>' + FAR.length + '/' + FAR_TOTAL + '</b>' + (nu ? ' · ¡' + nu + (nu > 1 ? ' nuevos!' : ' nuevo!') : '') + '</p>';
+      if (!falta.length) return h + '<p>🏆 ¡Los encontraste todos!</p>';
+      const f = falta[0]; return h + '<p class="ctl">Pista: en <b>' + TEMAS[f.m].nombre + '</b>, ' + FAR_PISTA[f.k] + '.</p>';
+    }
     function mostrarFin() {
       const tot = S.aciertos + S.errores, prec = tot ? S.aciertos / tot : 1, est = prec >= 0.9 && S.golpes <= 2 ? 3 : prec >= 0.75 ? 2 : 1;
       const dificiles = Object.keys(S.fallos).sort((a, b) => S.fallos[b] - S.fallos[a]).slice(0, 4).map(k => k.replace('x', ' × '));
       guardar(true, est);
       pantalla(retrato('radiante') + '<h1>¡NIVEL COMPLETADO!</h1>' + BARRA + '<div class="estrellas">' + [0, 1, 2].map(i => i < est ? '<span class="st" style="animation-delay:' + (0.4 + i * 0.4) + 's">⭐</span>' : '<span class="st0">⭐</span>').join('') + '</div>' +
-        '<p>Monedas: <b><span id="cnM">' + S.monedas + '</span> 🪙</b> · Puntos: <b id="cnP">' + S.puntos + '</b> · Aciertos: <b>' + S.aciertos + '</b> · Mejor racha: <b>' + S.mejorRacha + '</b> · Mejor combo: <b>×' + S.multMax + '</b></p>' + (S.jefeVis ? '<p>' + (S.jefeHp === 0 ? '🏆 ¡Venciste al Rey del Caos!' : '👹 El Rey del Caos huyó herido… ¡inténtalo otra vez!') + '</p>' : '') + (dificiles.length ? '<p>Para repasar: <b>' + dificiles.join(' · ') + '</b></p>' : '<p>¡Sin tablas difíciles! 🏆</p>') +
+        '<p>Monedas: <b><span id="cnM">' + S.monedas + '</span> 🪙</b> · Puntos: <b id="cnP">' + S.puntos + '</b> · Aciertos: <b>' + S.aciertos + '</b> · Mejor racha: <b>' + S.mejorRacha + '</b> · Mejor combo: <b>×' + S.multMax + '</b></p>' + (S.jefeVis ? '<p>' + (S.jefeHp === 0 ? '🏆 ¡Venciste al Rey del Caos!' : '👹 El Rey del Caos huyó herido… ¡inténtalo otra vez!') + '</p>' : '') + farFin() + (dificiles.length ? '<p>Para repasar: <b>' + dificiles.join(' · ') + '</b></p>' : '<p>¡Sin tablas difíciles! 🏆</p>') +
         '<button id="otra" type="button">↻ JUGAR OTRA VEZ</button><button id="sal2" type="button" class="sec">⟵ SALIR</button>', 'fin');
       document.getElementById('otra').onclick = () => { inicio(); };
       document.getElementById('sal2').onclick = () => salir();
