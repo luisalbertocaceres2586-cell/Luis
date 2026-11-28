@@ -41,7 +41,7 @@
   }
   D.activar = activar;
   D.desactivar = () => { D.on = false; apagarLienzo(); };
-  function apagarLienzo() { try { if (rend && rend.domElement) rend.domElement.style.display = 'none'; if (cvJuego) cvJuego.style.background = ''; } catch (e) { /* nada */ } }
+  function apagarLienzo() { try { if (rend && rend.domElement) rend.domElement.style.display = 'none'; if (cvJuego) { cvJuego.style.background = ''; cvJuego.style.position = ''; cvJuego.style.zIndex = ''; } } catch (e) { /* nada */ } }
 
   // ---------- textura con caché (espejada para que no se vean costuras) ----------
   function textura(clave, alCargar) {
@@ -66,7 +66,7 @@
     rend = new T.WebGLRenderer({ antialias: false, alpha: false, powerPreference: 'high-performance' });
     rend.setPixelRatio(movil ? 1 : Math.min(root.devicePixelRatio || 1, 1.5)); rend.setSize(W, H, false); rend.outputEncoding = T.sRGBEncoding;
     const c = rend.domElement; c.className = 'n1-3d'; c.style.cssText = 'position:absolute;inset:0;margin:auto;display:block;pointer-events:none';
-    cvJuego.parentNode.insertBefore(c, cvJuego); cvJuego.style.background = 'transparent';
+    c.style.zIndex = '0'; cvJuego.parentNode.insertBefore(c, cvJuego); cvJuego.style.background = 'transparent'; cvJuego.style.position = 'relative'; cvJuego.style.zIndex = '1';   // el lienzo del juego debe quedar ENCIMA del 3D (si no, el 3D lo tapa y no se ve el juego)
     cam = new T.PerspectiveCamera(2 * Math.atan(H / 2 / D0) * 180 / Math.PI, W / H, 50, 12000); loader = new T.TextureLoader();
     D.movil = movil;
   }
