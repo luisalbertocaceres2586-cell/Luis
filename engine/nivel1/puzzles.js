@@ -109,8 +109,11 @@
       let por = null, ligera = false;
       Q.cajas.forEach(c => { if (c.estado === 'ok' && p.y === G && Math.abs(c.x - p.x) < p.w * .34 && c.lift > topPlaca(p) * .7) { if (p.req === 'pesada' && c.peso < 2) ligera = true; else por = 'caja'; } });
       if (!por && (p.req === 'heroe' || p.req === 'cualquiera') && h.suelo && h.pisando && h.pisando.ref === p) por = 'heroe';
-      const antes = p.on; p.on = !!por;
-      if (p.on && !antes) { fx('fx_motas', p.x, p.y - 30, 118, 1.15, { s0: .6, s1: .95, vy: -28, add: false, a: .8, capa: 'atras' }); motasBurst(p.x, p.y, p.w); s.shake = Math.max(s.shake, .06); }
+      // la losa se hunde al pisarla y eso hacía que el héroe perdiera el contacto un instante: el estado parpadeaba y todo temblaba.
+      // Ahora se mantiene encendida 0,25 s después de perder el contacto, y el destello solo sale al activarse de verdad (con pausa entre destellos).
+      p.hold = (p.hold || 0) - dt; p.cd = Math.max(0, (p.cd || 0) - dt); if (por) p.hold = .25;
+      const antes = p.on; p.on = !!por || p.hold > 0;
+      if (p.on && !antes && p.cd <= 0) { p.cd = 1.2; fx('fx_motas', p.x, p.y - 30, 118, 1.15, { s0: .6, s1: .95, vy: -28, add: false, a: .6, capa: 'atras' }); motasBurst(p.x, p.y, p.w); s.shake = Math.max(s.shake, .06); }
       if (ligera && !p.on && (p.avisoT = (p.avisoT || 0) - dt) <= 0) { p.avisoT = 2.6; core.texto(p.x, p.y - 130, '¡Muy ligera!', '#ffb'); fx('fx_error', p.x, p.y - 40, 70, .5, { add: true, s0: .5, s1: 1 }); }
       p.k += ((p.on ? 1 : 0) - p.k) * Math.min(1, dt * 14);
     });
