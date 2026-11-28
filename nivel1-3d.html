@@ -69,11 +69,11 @@ const P=[[-12,26,0],[30,38,0],[41,45,1.8],[48,52,3.6],[55,70,2],[73,77,4],[80,84
 const dark=new T.MeshBasicMaterial({color:0x2b1a28}),grassTop=new T.MeshBasicMaterial({color:0x5aa63e}),rock=new T.MeshBasicMaterial({color:0x3a3250});
 P.forEach(([a,b,top])=>{const w=b-a,cx=(a+b)/2;
  if(top===0||w>12){ // suelo grueso con caja 3D y frente de tu textura
-  const m=new T.Mesh(new T.BoxGeometry(w,top+14,5),[dark,dark,grassTop,dark,dark,dark]);m.position.set(cx,(top-14+top)/2,0);S.add(m);
-  const th=5/ar(TX.ground);spr(rep(TX.ground,w/5),w,th,cx,top+.14*th-th/2,2.55);
+  const m=new T.Mesh(new T.BoxGeometry(w,top+14,4.2),[dark,dark,grassTop,dark,dark,dark]);m.position.set(cx,(top-14+top)/2,-.4);S.add(m);
+  const th=5/ar(TX.ground);spr(rep(TX.ground,w/5),w,th,cx,top+.1*th-th/2,1.75);
  }else{ // plataforma flotante con tu plataforma de bambú
-  const m=new T.Mesh(new T.BoxGeometry(w,.5,4.2),[rock,rock,grassTop,rock,rock,rock]);m.position.set(cx,top-.25,0);S.add(m);
-  const sw=w+1.2,sh=sw/ar(TX.bam);spr(TX.bam,sw,sh,cx,top+.16*sh-sh/2,2.2);
+  const m=new T.Mesh(new T.BoxGeometry(w,.5,3.4),[rock,rock,grassTop,rock,rock,rock]);m.position.set(cx,top-.25,-.2);S.add(m);
+  const sw=w+1.2,sh=sw/ar(TX.bam);spr(TX.bam,sw,sh,cx,top+.16*sh-sh/2,1.55);
  }
  if(w>6){spr(TX.farol,1.8*ar(TX.farol),1.8,a+1.6,top+.9,-1.4);}
  if(w>12){spr(TX.toro,2.2*ar(TX.toro),2.2,cx+2,top+1.1,-1.8);}
@@ -81,7 +81,8 @@ P.forEach(([a,b,top])=>{const w=b-a,cx=(a+b)/2;
 spr(TX.torii,7.5*ar(TX.torii),7.5,132,3.75,-.6);
 
 // Primer plano (pasa por delante del héroe)
-const fgs=[];for(let i=0;i<14;i++){const h=rnd(18,26),m=spr(TX.fg,h*ar(TX.fg),h,rnd(-8,150),h/2-7,rnd(7,9.5),{color:0x2c1d48,fog:false});fgs.push(m);}
+const fgs=[];for(let i=0;i<9;i++){const h=24,w=rnd(1,1.6),ft=TX.fg.clone();ft.needsUpdate=true;ft.wrapT=T.RepeatWrapping;ft.repeat.set(1,h/(w/ar(TX.fg)));
+ const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map:ft,transparent:true,alphaTest:.04,color:0x25183d,fog:false,opacity:.9}));m.position.set(8+i*17+rnd(-5,5),h/2-7,rnd(7,9));S.add(m);fgs.push(m);}
 
 // Pergaminos
 const coins=[],ph=1.1;
@@ -90,7 +91,7 @@ P.forEach(([a,b,top],i)=>{for(let x=a+3;x<b-1;x+=4)coin(x,top+1.5);const n=P[i+1
 document.getElementById('t').textContent=coins.length;
 
 // Héroe (sprites de Sakura) y sombra
-const hero=new T.Mesh(new T.PlaneGeometry(1,1),new T.MeshBasicMaterial({map:HT.idle[0],transparent:true,alphaTest:.04,fog:false,side:T.DoubleSide}));hero.position.z=.3;S.add(hero);
+const hero=new T.Mesh(new T.PlaneGeometry(1,1),new T.MeshBasicMaterial({map:HT.idle[0],transparent:true,alphaTest:.04,fog:false,side:T.DoubleSide}));hero.position.z=.9;S.add(hero);
 const shC=document.createElement('canvas');shC.width=shC.height=64;const shx=shC.getContext('2d'),sg=shx.createRadialGradient(32,32,0,32,32,32);sg.addColorStop(0,'#000c');sg.addColorStop(1,'#0000');shx.fillStyle=sg;shx.fillRect(0,0,64,64);
 const shadow=new T.Mesh(new T.PlaneGeometry(2.2,1.3),new T.MeshBasicMaterial({map:new T.CanvasTexture(shC),transparent:true,depthWrite:false}));shadow.rotation.x=-Math.PI/2;S.add(shadow);
 
@@ -135,9 +136,9 @@ function loop(now){requestAnimationFrame(loop);const dt=Math.min(.033,(now-last)
  if(!p.ground){set='jump';fr=p.vy>3?0:p.vy>0?1:p.vy>-4?2:3;}else if(Math.abs(p.vx)>1){set='run';fr=Math.floor(t*(10+Math.abs(p.vx)*1.2))%14;}
  const tx=HT[set][fr];hero.material.map=tx;p.sq*=Math.pow(.001,dt);
  const HH=2.3,h=HH*(tx.image?tx.image.height/230:1),w=h*ar(tx);
- hero.scale.set(w*p.dir*(1+p.sq*.5),h*(1-p.sq),1);hero.position.set(p.x,p.y+h*(1-p.sq)/2,.3);
+ hero.scale.set(w*p.dir*(1+p.sq*.5),h*(1-p.sq),1);hero.position.set(p.x,p.y+.05+h*(1-p.sq)/2,.9);
  let gy=-14;for(const q of P)if(p.x+.4>q[0]&&p.x-.4<q[1]&&q[2]<=p.y+.05&&q[2]>gy)gy=q[2];
- shadow.position.set(p.x,gy+.03,.3);const ss=Math.max(.3,1-(p.y-gy)*.1);shadow.scale.set(ss,ss,1);shadow.material.opacity=ss;
+ shadow.position.set(p.x,gy+.03,.9);const ss=Math.max(.3,1-(p.y-gy)*.1);shadow.scale.set(ss,ss,1);shadow.material.opacity=ss;
  coins.forEach(c=>{c.position.y=c.userData.y0+Math.sin(t*2.5+c.userData.ph)*.18;});
  isl.forEach(m=>{m.position.y=m.userData.y0+Math.sin(t*.5+m.userData.ph)*.5;});
  rays.forEach(m=>{m.material.opacity=.07+.05*Math.sin(t*.6+m.userData.ph);});
@@ -145,7 +146,7 @@ function loop(now){requestAnimationFrame(loop);const dt=Math.min(.033,(now-last)
  // cámara diorama (perspectiva fuerte) / plana (casi ortográfica)
  const tf=flat?12:36,td=15*Math.tan(18*Math.PI/180)/Math.tan(tf/2*Math.PI/180);
  fov+=(tf-fov)*Math.min(1,4*dt);dist+=(td-dist)*Math.min(1,4*dt);cam.fov=fov;cam.updateProjectionMatrix();
- cx+=(p.x+p.vx*.35-cx)*Math.min(1,4*dt);cy+=(p.y+3.2-cy)*Math.min(1,3*dt);
+ cx+=(p.x+p.vx*.35-cx)*Math.min(1,4*dt);cy+=(p.y+3.6-cy)*Math.min(1,6*dt);cy=Math.max(cy,p.y+2.4);
  const ox=flat?0:mx*3,oy2=flat?0:-my*1.2;cam.position.set(cx+ox,cy+1+oy2,dist);cam.lookAt(cx,cy-.3,0);
  S.fog.near=dist+5;S.fog.far=dist+245;moon.position.x=cx*.9+30;halo.position.x=moon.position.x;
  fgs.forEach(m=>{m.visible=!flat;});
