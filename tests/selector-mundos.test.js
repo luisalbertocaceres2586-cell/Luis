@@ -62,7 +62,7 @@ ok('la tabla más débil es la del 7; sin datos no hay recomendación', () => {
 });
 ok('resumen para compartir menciona nombre, racha y la tabla a reforzar', () => {
   const t = Sel.textoResumen(base({ maestria: mae, racha: { ultimo: hoy(), dias: 3, mejor: 5 }, nivel1: { completados: 1 } }));
-  assert.ok(t.includes('Ana') && t.includes('Racha: 3 días') && t.includes('tabla del 7') && t.includes('1 de 4'));
+  assert.ok(t.includes('Ana') && t.includes('Racha: 3 días') && t.includes('tabla del 7') && t.includes('1 de 5'));
 });
 
 console.log('Perfiles.registrarHechos');

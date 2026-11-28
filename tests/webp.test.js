@@ -46,7 +46,7 @@ for (const f of archivos) {
   }
 }
 // cada página que carga imágenes trae el mapa y el intermediario ANTES que cualquier otro script
-for (const f of ['index.html', 'nivel1.html', 'nivel2.html', 'nivel3.html', 'nivel4.html', 'mundos.html']) {
+for (const f of ['index.html', 'nivel1.html', 'nivel2.html', 'nivel3.html', 'nivel4.html', 'nivel6.html', 'mundos.html']) {
   const t = fs.readFileSync(path.join(R, f), 'utf8');
   const i = t.indexOf('<script'), j = t.indexOf('engine/core/webp-mapa.js'), k = t.indexOf('engine/core/webp.js');
   assert(j > 0 && k > j && t.lastIndexOf('<script', j) === i, f + ': webp-mapa.js y webp.js deben ir primero');

@@ -165,6 +165,35 @@
         return { estado: est, estrellas: numero(n.estrellas), mejor: numero(n.mejor), veces: numero(n.intentos) };
       },
       url: p => 'nivel4.html?' + qs(p)
+    },
+    {
+      id: 'diorama',
+      nombre: 'Senda en Diorama 3D',
+      nivel: 'MUNDO 6',
+      lema: 'El viaje del Mundo 1 con un bosque en profundidad 3D: islas flotantes, cerezos y luciérnagas.',
+      tablas: 'Entrenamiento mixto',
+      duracion: '25–40 min',
+      dificultad: 1,
+      acento: '#ff8fc0', acento2: '#c2487f',
+      cielo: ['#2b2468', '#ff8f6b'],
+      fases: [{ nombre: 'Bosque diorama', far: EN + 'backgrounds/scenery/floating_islands_sakura.png', suelo: ['#7a3f6e', '#2a1230'] }],
+      flota: EN + 'backgrounds/scenery/floating_islands_sakura.png',
+      props: [
+        { img: N1 + 'decorado_extra/cerezo_sakura.png', x: 8, h: 66, capa: 'medio' },
+        { img: N1 + 'decorado/torii_activo.png', x: 40, h: 56, capa: 'medio' },
+        { img: N1 + 'decorado_extra/cerezo_sakura.png', x: 70, h: 60, capa: 'medio' },
+        { img: N1 + 'decorado/farol_templo.png', x: 88, h: 44, capa: 'cerca' }
+      ],
+      extra: { img: N1 + 'enemigos/ninja_sombra.png', lado: 'izq', h: 40, y: 0 },
+      heroe: 'corre',
+      demo: { tipo: 'lateral' },
+      particulas: 'petalos',
+      progreso: p => {
+        const n = (p && p.nivel6) || {};
+        const est = numero(n.completados) > 0 ? 'completado' : (numero(n.intentos) > 0 ? 'en_curso' : 'nuevo');
+        return { estado: est, estrellas: 0, veces: numero(n.completados) };
+      },
+      url: p => 'nivel6.html?' + qs(p)
     }
   ];
 

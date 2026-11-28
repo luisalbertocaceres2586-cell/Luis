@@ -11,7 +11,7 @@
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 
-  const NIVEL_DE_MUNDO = { senda: 'nivel1', viaje: 'nivel2', farolillos: 'nivel3', negativo: 'nivel4' };
+  const NIVEL_DE_MUNDO = { senda: 'nivel1', viaje: 'nivel2', farolillos: 'nivel3', negativo: 'nivel4', diorama: 'nivel1' };
 
   /** ¿conviene bajar cosas extra con esta conexión? (función pura: se prueba con node) */
   function permitido(con) {
