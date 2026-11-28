@@ -28,6 +28,8 @@ html,body{margin:0;height:100%;background:#0a0618;color:var(--nj-text,#f4f6fc);f
 #go:active{transform:scale(.96)}
 #go:focus-visible{outline:3px solid var(--nj-cyan,#16c8e8);outline-offset:6px}
 @keyframes ini-pulso{50%{transform:scale(1.04)}}
+#go3d{font:clamp(13px,3.2vw,17px) var(--nj-font-display,system-ui);color:#e9e4ff;cursor:pointer;min-height:46px;padding:0 22px;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.35);border-radius:12px;transition:background .18s,border-color .18s}
+#go3d:hover{background:rgba(255,201,60,.18);border-color:#ffc93c}#go3d:focus-visible{outline:3px solid var(--nj-cyan,#16c8e8);outline-offset:4px}
 @media(max-height:420px){#ini{flex-direction:row;flex-wrap:wrap;gap:12px 28px}#ini p{display:none}}
 @media(prefers-reduced-motion:reduce){#go{animation:none}}
 </style><link rel="stylesheet" href="engine/ui/fuentes.css?v=1">
@@ -35,7 +37,7 @@ html,body{margin:0;height:100%;background:#0a0618;color:var(--nj-text,#f4f6fc);f
 <script src="engine/ui/fuentes.js?v=1"></script>
 </head>
 <body>
-<div id="ini"><div class="mundo">Mundo 1</div><h1>La Senda del Aprendiz</h1><p>Bosque de bambú, cuevas y dojos. Tú eliges el camino.</p><button id="go" type="button">▶ JUGAR</button><div class="dev">modo de desarrollo</div></div>
+<div id="ini"><div class="mundo">Mundo 1</div><h1>La Senda del Aprendiz</h1><p>Bosque de bambú, cuevas y dojos. Tú eliges el camino.</p><button id="go" type="button">▶ JUGAR</button><button id="go3d" type="button">◆ JUGAR EN DIORAMA 3D</button><div class="dev">modo de desarrollo</div></div>
 <script src="engine/core/tactil.js"></script>
 <script>window.NUBE_SIN_UI=1;</script>
 <script src="engine/nube.js?v=3"></script>
@@ -56,8 +58,13 @@ html,body{margin:0;height:100%;background:#0a0618;color:var(--nj-text,#f4f6fc);f
 <script src="engine/nivel1/habilidades.js?v=sp1"></script>
 <script src="engine/nivel1/director.js"></script>
 <script src="engine/nivel1/guia.js"></script>
+<script src="engine/nivel1/diorama3d.js?v=1"></script>
 <script>
 const q=new URLSearchParams(location.search);
 function arrancar(){document.getElementById('ini').remove();Nivel1.iniciar({heroe:q.get('heroe')||'sakura',semilla:q.get('semilla')?+q.get('semilla'):undefined,dispositivo:q.get('movil')?'movil':'pc',habilidades:q.get('hab')?q.get('hab').split(','):undefined,director:q.get('director')==='0'?false:undefined,evento:q.get('evento')||undefined,onSalir:()=>location.reload()});}
-document.getElementById('go').onclick=arrancar; if(q.get('auto'))arrancar();
+document.getElementById('go').onclick=arrancar;
+/* Versión alternativa con fondo diorama 3D (diorama3d.js): si no se puede activar, arranca igual con el fondo de siempre */
+function arrancar3d(){var b=document.getElementById('go3d');b.disabled=true;b.textContent='Cargando diorama…';(window.N1dio?N1dio.activar():Promise.resolve(false)).then(arrancar,arrancar);}
+document.getElementById('go3d').onclick=arrancar3d;
+if(q.get('auto')){if(q.get('3d')==='1')arrancar3d();else arrancar();}
 </script></body></html>
