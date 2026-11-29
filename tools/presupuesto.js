@@ -26,9 +26,11 @@ function chequear(nombre, valor, limite, fmt) {
 chequear('index.html', tam('index.html'), lim.index_html_kb * 1024, kb);
 
 // 2) código del motor
-let motor = 0;
-(function suma(d) { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, e.name); if (e.isDirectory()) suma(p); else if (e.name.endsWith('.js')) motor += fs.statSync(p).size; } })(path.join(RAIZ, 'engine'));
-chequear('código del motor (engine/**/*.js)', motor, lim.motor_js_kb * 1024, kb);
+let motor = 0, vendor = 0;
+(function suma(d) { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, e.name); if (e.isDirectory()) suma(p); else if (e.name.endsWith('.js')) { const t = fs.statSync(p).size; if (p.split(path.sep).includes('vendor')) vendor += t; else motor += t; } } })(path.join(RAIZ, 'engine'));
+chequear('código propio del motor (engine/**/*.js, sin vendor)', motor, lim.motor_js_kb * 1024, kb);
+// las librerías de terceros (three.js…) solo las cargan las páginas 3D: se vigilan aparte para que no tapen el crecimiento del código propio
+chequear('librerías de terceros (engine/vendor/)', vendor, (lim.vendor_js_kb || 999999) * 1024, kb);
 
 // 3) recursos que usa el juego + el más pesado
 const { activos } = referencias();
