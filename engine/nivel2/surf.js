@@ -430,7 +430,7 @@
       }
       if (!S.jefe && S.respondidas >= CONFIG.RONDAS && S.fase === 'ruta') {
         S.fase = 'jefe'; S.jefe = nuevoJefe(); S.obs = S.obs.filter(ob => ob.x < S.d + 500); S.drops = S.drops.filter(d => d.x < S.d + 500);
-        S.flags.push({ tipo: 'portal', x: S.d + 560 }); banner('¡' + S.jefeInfo.n + '!', 'Acierta ' + CONFIG.JEFE_HP + ' puertas para vencerlo', 3.2, '#ff7a6a'); beep(110, .6, 'sawtooth', .08);
+        S.flags.push({ tipo: 'portal', x: S.d + 560 }); banner('¡' + S.jefeInfo.n + '!', 'Acierta ' + CONFIG.JEFE_HP + ' puertas para vencerlo', 3.2, '#ff7a6a'); beep(110, .6, 'sawtooth', .08); if (window.N2Escenas) N2Escenas.jefe(S); setTimeout(() => beep(62, .7, 'sine', .1), 180);
       }
     }
     function daño() {
@@ -528,7 +528,7 @@
     function cambiarAmb(a) {
       S.ambPrev = S.amb; S.amb = a; S.ambT = 1; S.vuelo = !!AMBS[a].vuelo; S.laneF = S.ly; S.lane = clamp(Math.round(S.ly), 0, 2);
       if (S.fase === 'tut' || S.t < .5) return;
-      S.fade = .55; sonidoOk();
+      S.fade = .55; sonidoOk(); if (window.N2Escenas) N2Escenas.zona(S, a);
       banner(AMBS[a].n, a === 'cielo' ? '¡Vuelo libre! Mantén ▲ ▼ o arrastra el dedo' : a === 'mina' ? 'Tu vagoneta va sobre rieles · tira de la palanca correcta' : a === 'templo' ? 'El jefe te espera al final' : '', 3.2, '#8fe9ff');
     }
     function fxUpdate(dt) {
@@ -838,7 +838,7 @@
       if (S.fase === 'puente') dibujarPuente(); else for (let l = 0; l < 3; l++) { banda(l, cam); texturaBanda(l, cam); if (l === 2) primerPlano(cam); if (S.amb === 'mina') rieles(l, cam); guias(l, cam); dibujarLane(l, cam); }
       jefeRayos(cam); numerosPuertas(cam); dibujarBuitre();
       S.fx.forEach(p => { cx.globalAlpha = clamp(p.t / p.t0, 0, 1); cx.fillStyle = p.c; cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 7); cx.fill(); }); cx.globalAlpha = 1;
-      cx.restore(); if (window.NCam) NCam.n2.encima(cx); luzFinal(); hud();
+      cx.restore(); if (window.NCam) NCam.n2.encima(cx); if (window.N2Escenas) N2Escenas.dibujar(cx, S, W, H); luzFinal(); hud();
     }
 
     // ───────────────────────── interfaz ─────────────────────────
