@@ -20,7 +20,7 @@
   const CFG = { VEL0: 9, VEL_SUBE: 0.25, VEL_MAX: 11.5, VIDAS: 3, INV: 1.8, ALTURA_HEROE: 215, RAMPA: 46, ESPERA: 9, VPLAZA: 3.2, PREG_TABLA: 6, PREG_MUNDO: 3 };
   const TABLAS = [7, 8, 9], PLAT_H = 105;
   const MEM_VISTA = 60, MEM_OCULTA = 28;   // reto de memoria: los números se ven desde 60 m y se apagan a 28 m
-  const PALR = { rel: { g: '120,230,255', a: '#e6fbff', b: '#4fc3f7', c: '#14639a' }, serie: { g: '130,255,170', a: '#eaffe9', b: '#4fd98a', c: '#157a45' }, mem: { g: '255,150,225', a: '#ffeaf8', b: '#e463c2', c: '#7a1d66' } };
+  const PALR = { rel: { g: '120,230,255', a: '#e6fbff', b: '#4fc3f7', c: '#14639a' }, serie: { g: '130,255,170', a: '#eaffe9', b: '#4fd98a', c: '#157a45' }, mem: { g: '255,150,225', a: '#ffeaf8', b: '#e463c2', c: '#7a1d66' }, guard: { g: '255,205,110', a: '#fff2cc', b: '#ffb347', c: '#b8521a' } };
   const FUENTE = 'Lilita One,Trebuchet MS,Verdana,sans-serif';
   const R = (a, b) => a + Math.random() * (b - a), RI = (a, b) => Math.floor(R(a, b + 1));
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -45,6 +45,10 @@
     trueno: [P + 'crystals/crystal_spire_c.png', P + 'decor/rock_pillar_e.png', P + 'crystals/crystal_purple_b.png'],
     corazon: 'assets/ui/hud/animados/corazon_latido.png'
   };
+  Object.assign(ART, {   // v12 · guardianes de mundo (de frente) y tablones rotos del puente
+    guard: [NA + 'guardianes/g0_panda.png', NA + 'guardianes/g1_cerezo.png', NA + 'guardianes/g2_farolillo.png', NA + 'guardianes/g3_dragon.png', NA + 'guardianes/g4_golem.png', NA + 'guardianes/g5_raijin.png'],
+    hueco: NA + 'obstaculos/puente_hueco.png' });
+  const GNOMBRE = ['Panda del Bambú', 'Espíritu del Cerezo', 'Gran Farolillo', 'Dragón de Lava', 'Golem de Cristal', 'Raijin del Trueno'];
   const UI0 = 'assets/ui/hud/';
   Object.assign(ART, { medallon: UI0 + 'marcos/medallon_marco.png', insignia: UI0 + 'marcos/insignia_nivel.png', barra: UI0 + 'extras/barra_ornamental_azul_dorada.png', moneda: UI0 + 'animados/moneda_girando.png', clon: 'assets/ui/poderes/clone.png',
     esqSI: UI0 + 'pantalla/esquina_roja_sup_izq.png', esqSD: UI0 + 'pantalla/esquina_roja_sup_der.png', esqII: UI0 + 'pantalla/esquina_roja_inf_izq.png', esqID: UI0 + 'pantalla/esquina_roja_inf_der.png',
@@ -93,7 +97,7 @@
   const mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
   const rgb = (c, a) => a == null ? 'rgb(' + (c[0] | 0) + ',' + (c[1] | 0) + ',' + (c[2] | 0) + ')' : 'rgba(' + (c[0] | 0) + ',' + (c[1] | 0) + ',' + (c[2] | 0) + ',' + a + ')';
   TEMAS.forEach(t => { t.rc1 = hexA(t.c1); t.rc2 = hexA(t.c2); t.rb = hexA(t.borde); t.rn = hexA(t.niebla); });
-  TEMAS[1].pano = NA + 'mundos/pano_sakura.jpg'; TEMAS[3].pano = NA + 'mundos/pano_lava.jpg'; TEMAS[0].pano = NA + 'mundos/pano_bambu.jpg'; TEMAS[2].pano = NA + 'mundos/pano_aldea.jpg'; TEMAS[4].pano = NA + 'mundos/pano_hielo.jpg'; TEMAS[5].pano = NA + 'mundos/pano_trueno.jpg'; // fondos completos (reemplazan la franja de montañas)
+  TEMAS[1].pano = NA + 'mundos/pano_sakura_loop.jpg'; TEMAS[3].pano = NA + 'mundos/pano_lava_loop.jpg'; TEMAS[0].pano = NA + 'mundos/pano_bambu_loop.jpg'; TEMAS[2].pano = NA + 'mundos/pano_aldea_loop.jpg'; TEMAS[4].pano = NA + 'mundos/pano_hielo_loop.jpg'; TEMAS[5].pano = NA + 'mundos/pano_trueno_loop.jpg'; // fondos completos (reemplazan la franja de montañas)
   /** @type {[number, string, number[]][]} */
   const DECO_N = [[0, 'bambuN', [230, 340]], [2, 'aldeaN', [200, 280]], [4, 'hieloN', [190, 270]], [5, 'truenoN', [200, 290]]];
   DECO_N.forEach(c => { TEMAS[c[0]].deco = c[1]; TEMAS[c[0]].dh = c[2]; });
@@ -304,6 +308,18 @@
       for (let i = 0; i < 8; i++) moneda(s + 8 + i * 3.5, RI(0, 2), 0);   // monedas al azar mientras memoriza (no delatan nada)
       return 40 + 12;
     }
+    // ⚔️ Guardián del mundo: 3 puertas seguidas «T × n = ?» sin parar; cada acierto le quita un punto de vida. Con 2 de 3 se rinde y da premio.
+    function guardian(s, m) {
+      const qi = Math.min(PREGS.length - 1, Math.max(0, S.sp.qi - 1)), T = PREGS[qi].T, g = { k: 'guardian', d: s + 74, m, hit: -9, burla: -9, hp: 3, estado: 0, t1: 0 }, cad = { ok: 0, tot: 3, res: [] }, usados = [];
+      arcoReto(s, 'guard', '⚔️ ¡GUARDIÁN!', '');
+      for (let k = 0; k < 3; k++) {
+        let n; do { n = nPond(T, 4, 9); } while (usados.indexOf(n) >= 0 && usados.length < 5); usados.push(n);
+        const c = T * n, cl = nuevaLane(S), vals = distractores(c, T, n), dd = s + 30 + k * 13;
+        const row = { d: dd, T, n, c, q0: { T, n, tipo: 'mult', inv: false }, res: false, reto: 'guard', cad, idx: k, g, plaza: false, q: '⚔️ ' + T + ' × ' + n + ' = ?' };
+        [0, 1, 2].forEach(l => S.items.push({ k: 'orb', d: dd, lane: l, val: l === cl ? c : vals.pop(), ok: l === cl, row, tomado: false }));
+      }
+      S.items.push(g); return 74 + 16;
+    }
     function ponReto(s) {
       const M = S.sp.mundo, op = M === 0 ? ['rel'] : M === 1 ? ['rel', 'serie'] : ['rel', 'serie', 'mem'];
       let k = op[RI(0, op.length - 1)]; if (k === S.sp.ultR && op.length > 1) k = op[(op.indexOf(k) + 1) % op.length]; S.sp.ultR = k;
@@ -396,8 +412,9 @@
     function generar() {
       const sp = S.sp;
       while (!sp.fin && sp.nextD < S.dist + ZMAX) {
-        if (sp.qi >= PREGS.length) { if (sp.jr < 3) { rondaJefe(); continue; } portal(sp.nextD, 0, true); sp.nextD += 30; sp.fin = true; break; }
-        if (sp.tr >= CFG.PREG_MUNDO) { const m = Math.min(TEMAS.length - 1, sp.mundo + 1); portal(sp.nextD, m, false); moneda(sp.nextD + 12, 1, 0, 'bolsa'); S.cortes.push({ d: sp.nextD, m }); sp.mundo = m; sp.tr = 0; sp.patM = false; sp.cieloM = false; sp.nextD += 24; continue; }
+        if (sp.qi >= PREGS.length) { if (!sp.guardF) { sp.guardF = true; sp.nextD += 6 + guardian(sp.nextD + 6, 5); continue; } if (sp.jr < 3) { rondaJefe(); continue; } portal(sp.nextD, 0, true); sp.nextD += 30; sp.fin = true; break; }
+        if (sp.tr >= CFG.PREG_MUNDO && !sp.guardM) { sp.guardM = true; sp.nextD += 6 + guardian(sp.nextD + 6, sp.mundo); continue; }
+        if (sp.tr >= CFG.PREG_MUNDO) { sp.guardM = false; const m = Math.min(TEMAS.length - 1, sp.mundo + 1); portal(sp.nextD, m, false); moneda(sp.nextD + 12, 1, 0, 'bolsa'); S.cortes.push({ d: sp.nextD, m }); sp.mundo = m; sp.tr = 0; sp.patM = false; sp.cieloM = false; sp.nextD += 24; continue; }
         let tipo = sp.qi === 0 ? 'suave' : (sp.tr === 1 && !sp.patM) ? 'pat' : (sp.tr === 2 && !sp.cieloM) ? 'cielo' : 'normal';
         if (tipo === 'pat' && sp.mundo % 2 === 1) tipo = 'normal';   // en los mundos impares ese tramo es un evento en vez de patineta
         if (tipo === 'pat') sp.patM = true; if (tipo === 'cielo') sp.cieloM = true;
@@ -468,11 +485,20 @@
         sfx.bien(S.racha - 1); fx('fx_dest', x, y, 0.6, 120, 270); chispas(x, y, '#ffe27a', 24); chispas(x, y, '#ffffff', 8); anillo(x, y, '#' + (row.reto === 'mem' ? 'ff9be0' : row.reto === 'serie' ? '7dffb0' : '7fe9ff'), 1.2); S.flashB = Math.max(S.flashB, 0.1);
         if (row.cad) { row.cad.ok++; row.cad.res[row.idx] = 1; }
         if (row.cad && row.idx === 3 && row.cad.ok === 4) { S.monedas += 30; S.puntos += 80; sfx.gana(); chispas(W / 2, 400, '#7dffb0', 40); anillo(W / 2, 420, '#7dffb0', 1.8); toast('🔗 ¡CADENA PERFECTA! +30 🪙', '#7dffb0', 2.4); }
-        else toast(row.cad ? '🔗 ' + row.cad.ok + ' de 4' : ['¡Al vuelo!', '¡Rápido!', '¡Bien visto!', '¡Reflejos!'][RI(0, 3)] + ' +' + gan + ' 🪙', '#7dffb0', 1.1);
+        else toast(row.cad ? (row.reto === 'guard' ? '⚔️ ¡Golpe! ' + row.cad.ok + '/3' : '🔗 ' + row.cad.ok + ' de 4') : ['¡Al vuelo!', '¡Rápido!', '¡Bien visto!', '¡Reflejos!'][RI(0, 3)] + ' +' + gan + ' 🪙', '#7dffb0', 1.1);
         if (S.racha % 3 === 0) S.items.push({ k: 'pat', d: row.d + 8, lane: S.tl, tomado: false });   // premio patineta, igual que en la plaza
       } else {
         S.errores++; S.racha = 0; S.malSeg++; if (row.cad) row.cad.res[row.idx] = -1; guardaFallo(row); sfx.casi(); chispas(x, y, '#9aa3c7', 10); anillo(x, y, '#9aa3c7', 0.7);
         toast('Era ' + row.T + ' × ' + row.n + ' = ' + row.c, '#ffd18a', 2);
+      }
+      const g = row.g;
+      if (g) {   // reacción del guardián
+        if (it.ok) { g.hit = S.t; g.hp = Math.max(0, g.hp - 1); } else g.burla = S.t;
+        if (row.idx === 2) {
+          const ok3 = row.cad.ok; g.t1 = S.t;
+          if (ok3 >= 2) { g.estado = 1; const gan = ok3 === 3 ? 60 : 40; S.monedas += gan; S.puntos += 120; sfx.gana(); S.flashB = 0.4; chispas(W / 2, 360, '#ffe27a', 40); anillo(W / 2, 400, '#ffe27a', 2); toast('🏆 ¡' + GNOMBRE[g.m] + ' vencido! +' + gan + ' 🪙', '#ffe27a', 2.6); if (ok3 === 3) darPoder(W / 2, 420); }
+          else { g.estado = 2; toast('😅 ¡Casi! ' + GNOMBRE[g.m] + ' te deja pasar', '#ffd18a', 2.2); }
+        }
       }
     }
     // ── v10: poderes, combo y choques ──
@@ -580,7 +606,7 @@
       let fp = null; for (const it of S.items) if (it.k === 'orb' && it.row.poder && !it.row.res) { const z = it.d - S.dist; if (z > -1 && z < 42) { fp = it.row; break; } }
       S.filaPod = fp;
       let fr = null; for (const it of S.items) if (it.k === 'orb' && it.row.reto && !it.row.res) { const z = it.d - S.dist; if (z > -1 && z < (it.row.reto === 'mem' ? MEM_VISTA : 46) && (!fr || it.d < fr.d)) fr = it.row; }
-      if (fr && !fr.ann) { fr.ann = true; sfx.alerta(); const tr = (S.tutoR = S.tutoR || {}); if (!tr[fr.reto]) { tr[fr.reto] = 1; toast(fr.reto === 'rel' ? '⚡ ¡Reto relámpago!' : fr.reto === 'serie' ? '🔗 ¡Cadena de 4!' : '🧠 ¡Memoriza!', '#cfe8ff', 2.2); } }
+      if (fr && !fr.ann) { fr.ann = true; sfx.alerta(); const tr = (S.tutoR = S.tutoR || {}); if (!tr[fr.reto]) { tr[fr.reto] = 1; toast(fr.reto === 'rel' ? '⚡ ¡Reto relámpago!' : fr.reto === 'serie' ? '🔗 ¡Cadena de 4!' : fr.reto === 'guard' ? '⚔️ ¡Guardián del mundo!' : '🧠 ¡Memoriza!', '#cfe8ff', 2.2); } }
       S.filaReto = fr;
       S.foco += ((fr && jugando ? clamp((70 - (fr.d - S.dist)) / 22, 0, 1) : 0) - S.foco) * Math.min(1, dt * 2.5);
       if (S.warp > 0) S.warp = Math.max(0, S.warp - dt * 0.9);
@@ -796,7 +822,8 @@
       const lst = [[ta, 1 - f, 0.85]]; if (f > 0.01 && tb !== ta) lst.push([tb, f, f * 0.85]);
       lst.forEach(c => {
         const tm = TEMAS[c[0]], pc = tm.pano ? cachePano(c[0]) : null;
-        if (pc) { ctx.globalAlpha = clamp(c[1], 0, 1); ctx.drawImage(pc, -(pc.width - W) / 2 - (S.px - 1) * 12 + Math.sin(S.dist * 0.018) * 8 + Math.sin(S.t * 0.35) * 3, 0); ctx.globalAlpha = 1; return; }
+        if (pc) { ctx.globalAlpha = clamp(c[1], 0, 1); const off = -md(S.dist * 0.55 + S.t * 1.5 + (S.px - 1) * 14, pc.width); for (let x = off; x < W; x += pc.width) ctx.drawImage(pc, Math.round(x), 0); ctx.globalAlpha = 1; return; }   // v12: panorama SIN COSTURA que se desliza en bucle con la distancia
+
         if (c[2] <= 0.01) return; const m = IMG(BG + tm.bg + '.png'); if (!listo(m)) return; const hh = 200, ww = hh * m.naturalWidth / m.naturalHeight, off = -((S.dist * 0.5 + (S.px - 1) * 30) % ww);
         ctx.globalAlpha = c[2]; for (let x = off - ww; x < W + 60; x += ww) ctx.drawImage(m, x, HOR - hh + 16, ww, hh); ctx.globalAlpha = 1;
       });
@@ -863,7 +890,9 @@
         brillo(x, y, 46 * esc, rgb(mix(bc, [255, 190, 90], 0.5)).slice(4, -1), 0.5 * al);
         ctx.save(); ctx.globalAlpha = al; ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = Math.max(1, esc); ctx.beginPath(); ctx.moveTo(x, y + h / 2); ctx.lineTo(x, y + h / 2 + 12 * esc); ctx.stroke();
         const g = ctx.createLinearGradient(0, y - h / 2, 0, y + h / 2); g.addColorStop(0, rgb(mix(bc, [255, 255, 255], 0.55))); g.addColorStop(1, rgb(mix(bc, [255, 120, 40], 0.45)));
-        ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(x, y, w / 2, h / 2, 0, 0, 7); ctx.fill(); ctx.fillStyle = 'rgba(60,25,10,.7)'; ctx.fillRect(x - w * 0.32, y - h / 2 - 2 * esc, w * 0.64, 3 * esc); ctx.fillRect(x - w * 0.32, y + h / 2 - esc, w * 0.64, 3 * esc);
+        ctx.fillStyle = g; ctx.beginPath();
+        if ((f < 0.5 ? ta : tb) === 4) { ctx.moveTo(x, y - h * 0.62); ctx.lineTo(x + w * 0.58, y); ctx.lineTo(x, y + h * 0.62); ctx.lineTo(x - w * 0.58, y); ctx.closePath(); ctx.fill(); ctx.strokeStyle = 'rgba(255,255,255,.7)'; ctx.stroke(); }
+        else { ctx.ellipse(x, y, w / 2, h / 2, 0, 0, 7); ctx.fill(); ctx.fillStyle = 'rgba(60,25,10,.7)'; ctx.fillRect(x - w * 0.32, y - h / 2 - 2 * esc, w * 0.64, 3 * esc); ctx.fillRect(x - w * 0.32, y + h / 2 - esc, w * 0.64, 3 * esc); }
         ctx.restore();
       }
       ctx.globalAlpha = 1;
@@ -1017,6 +1046,18 @@
         brillo(x, y - h - 6 * p, 30 * p + 2, '255,205,110', 0.6 * a * (0.8 + 0.2 * Math.sin(S.t * 7 + idx)));
       }
     }
+    // v12 · farolillo de CRISTAL (Cristales de Hielo): prisma facetado con brillo que titila; los retos conservan su color
+    function cristalOrbe(x, y, r, p, pal) {
+      const T = { x, y: y - r * 1.3 }, B = { x, y: y + r * 1.3 }, UL = { x: x - r * 0.82, y: y - r * 0.55 }, UR = { x: x + r * 0.82, y: y - r * 0.55 }, LL = { x: x - r * 0.82, y: y + r * 0.55 }, LR = { x: x + r * 0.82, y: y + r * 0.55 }, C = { x, y };
+      const col = pal ? [pal.a, pal.a, pal.b, pal.c] : ['#f2fdff', '#c9f3ff', '#7fd3f6', '#3f8fd8'], caras = [[T, UL, C], [T, UR, C], [UL, LL, B, C], [UR, LR, B, C]];
+      ctx.lineJoin = 'round'; ctx.lineWidth = Math.max(1, 3 * p); ctx.strokeStyle = '#2a5a9a';
+      caras.forEach((c, i) => { ctx.fillStyle = col[i]; ctx.beginPath(); ctx.moveTo(c[0].x, c[0].y); for (let k = 1; k < c.length; k++) ctx.lineTo(c[k].x, c[k].y); ctx.closePath(); ctx.fill(); ctx.stroke(); });
+      ctx.strokeStyle = 'rgba(255,255,255,.7)'; ctx.lineWidth = Math.max(1, 2 * p); ctx.beginPath(); ctx.moveTo(x - r * 0.5, y - r * 0.72); ctx.lineTo(x - r * 0.24, y - r * 0.2); ctx.stroke();
+      ctx.strokeStyle = '#8fd0ff'; ctx.lineWidth = Math.max(1, 4 * p); ctx.beginPath(); ctx.moveTo(x, y + r * 1.3); ctx.lineTo(x, y + r * 1.72); ctx.stroke();
+      ctx.fillStyle = '#e6fbff'; ctx.strokeStyle = '#2a5a9a'; ctx.lineWidth = Math.max(1, 2 * p); ctx.beginPath(); ctx.moveTo(x, y + r * 1.72); ctx.lineTo(x + r * 0.12, y + r * 1.88); ctx.lineTo(x, y + r * 2.04); ctx.lineTo(x - r * 0.12, y + r * 1.88); ctx.closePath(); ctx.fill(); ctx.stroke();
+      const tw = 0.5 + 0.5 * Math.sin(S.t * 4 + x * 0.05), sx = x + r * 0.45, sy = y - r * 0.85, sz = r * (0.16 + 0.12 * tw);   // destello en cruz
+      ctx.fillStyle = 'rgba(255,255,255,' + (0.6 + 0.4 * tw) + ')'; ctx.beginPath(); ctx.moveTo(sx, sy - sz * 1.8); ctx.lineTo(sx + sz * 0.3, sy - sz * 0.3); ctx.lineTo(sx + sz * 1.8, sy); ctx.lineTo(sx + sz * 0.3, sy + sz * 0.3); ctx.lineTo(sx, sy + sz * 1.8); ctx.lineTo(sx - sz * 0.3, sy + sz * 0.3); ctx.lineTo(sx - sz * 1.8, sy); ctx.lineTo(sx - sz * 0.3, sy - sz * 0.3); ctx.closePath(); ctx.fill();
+    }
     function orbe(it, z) {
       const p = pz(z), x = W / 2 + (it.lane - 1) * LW * p, bob = Math.sin(S.t * 3 + it.lane * 1.7) * 6, y = yz(z) - (100 + bob) * p, r = (it.row.plaza ? 76 : 66) * p, row = it.row;
       if (it.tomado) return; let a = clamp((ZMAX - z) / 26, 0, 1); if (row.res) a *= 0.3; if (z < 0) a *= clamp(1 + z / 0.9, 0, 1); if (a <= 0) return;
@@ -1027,11 +1068,12 @@
       ctx.strokeStyle = 'rgba(60,30,10,.85)'; ctx.lineWidth = Math.max(1, 3 * p); ctx.beginPath(); ctx.moveTo(x, y - r * 1.15); ctx.lineTo(x, y - r * 2.4); ctx.stroke();
       ctx.restore(); brillo(x, y, r * 2.2 * pulso, pod ? '210,150,255' : pal ? pal.g : '255,185,80', (oculto ? 0.3 : 0.7) * a);
       ctx.save(); ctx.globalAlpha = a;
-      const b = ctx.createRadialGradient(x - r * 0.3, y - r * 0.35, r * 0.1, x, y, r * 1.1); b.addColorStop(0, pod ? '#f3e6ff' : pal ? pal.a : '#fff4c9'); b.addColorStop(0.55, pod ? '#b074f0' : pal ? pal.b : '#ffa63d'); b.addColorStop(1, pod ? '#5a2aa8' : pal ? pal.c : '#d4551c'); ctx.fillStyle = b; ctx.beginPath(); ctx.ellipse(x, y, r * 0.92, r * 1.08, 0, 0, 7); ctx.fill();
+      const cri = S.mundo === 4 && !pod; if (cri) cristalOrbe(x, y, r, p, pal);
+      else { const b = ctx.createRadialGradient(x - r * 0.3, y - r * 0.35, r * 0.1, x, y, r * 1.1); b.addColorStop(0, pod ? '#f3e6ff' : pal ? pal.a : '#fff4c9'); b.addColorStop(0.55, pod ? '#b074f0' : pal ? pal.b : '#ffa63d'); b.addColorStop(1, pod ? '#5a2aa8' : pal ? pal.c : '#d4551c'); ctx.fillStyle = b; ctx.beginPath(); ctx.ellipse(x, y, r * 0.92, r * 1.08, 0, 0, 7); ctx.fill();
       ctx.lineWidth = Math.max(1, 3 * p); ctx.strokeStyle = '#8a2b0e'; ctx.stroke();
       ctx.strokeStyle = 'rgba(120,40,10,.35)'; ctx.lineWidth = Math.max(1, 2 * p); ctx.beginPath(); ctx.ellipse(x, y, r * 0.45, r * 1.08, 0, 0, 7); ctx.stroke(); ctx.beginPath(); ctx.ellipse(x, y, r * 0.8, r * 1.08, 0, 0, 7); ctx.stroke();
       ctx.fillStyle = '#3a1a10'; ctx.strokeStyle = '#f0b43c'; ctx.lineWidth = Math.max(1, 2 * p); rr(x - r * 0.42, y - r * 1.2, r * 0.84, r * 0.24, r * 0.08); ctx.fill(); ctx.stroke(); rr(x - r * 0.42, y + r * 0.97, r * 0.84, r * 0.24, r * 0.08); ctx.fill(); ctx.stroke();
-      ctx.strokeStyle = '#ffcf5a'; ctx.lineWidth = Math.max(1, 4 * p); ctx.beginPath(); ctx.moveTo(x, y + r * 1.2); ctx.lineTo(x, y + r * 1.75); ctx.stroke(); ctx.fillStyle = '#ffcf5a'; ctx.beginPath(); ctx.arc(x, y + r * 1.8, r * 0.1, 0, 7); ctx.fill();
+      ctx.strokeStyle = '#ffcf5a'; ctx.lineWidth = Math.max(1, 4 * p); ctx.beginPath(); ctx.moveTo(x, y + r * 1.2); ctx.lineTo(x, y + r * 1.75); ctx.stroke(); ctx.fillStyle = '#ffcf5a'; ctx.beginPath(); ctx.arc(x, y + r * 1.8, r * 0.1, 0, 7); ctx.fill(); }
       ctx.fillStyle = '#fff7de'; ctx.strokeStyle = hint ? '#35e07a' : '#b8741c'; ctx.lineWidth = Math.max(1.5, (hint ? 4.5 : 2.5) * p); rr(x - r * 0.78, y - r * 0.44, r * 1.56, r * 0.88, r * 0.2); ctx.fill(); ctx.stroke();
       ctx.fillStyle = '#3a1d05'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = ''+Math.round(r * (String(oculto ? '?' : it.val).length > 2 ? 0.66 : 0.8)) + 'px ' + FUENTE; ctx.fillText(oculto ? '?' : it.val, x, y + r * 0.04);
       ctx.restore();
@@ -1056,19 +1098,40 @@
       l_barril: { a: 'lv_barril', h: 120 }, l_caja: { a: 'lv_caja', h: 112 }, l_valla: { a: 'lv_valla', h: 106 },
       torii: { a: 'ob_torii', h: 275 }, viga: { a: 'ob_viga', h: 190, cuelga: 118 }, l_torii: { a: 'lv_torii', h: 236 }, puerta: { proc: true }
     }; // los de «agacharse» dejan un hueco libre de unos 150 px (la Sakura deslizándose mide ~110)
+    // v12 · guardián de mundo: sprite de frente en medio de la pista; tiembla al recibir un golpe, se balancea si fallas y se rinde (o se aparta) al terminar
+    function guardianDib(it, z) {
+      const im = IMG(ART.guard[it.m]); if (!listo(im) || z < -2) return;
+      const p = pz(z), yb = yz(z), th = S.t - it.hit, tb = S.t - it.burla, tv = it.estado ? S.t - it.t1 : 0;
+      let a = clamp((ZMAX - z) / 26, 0, 1), esc = 1 + 0.025 * Math.sin(S.t * 2.4), rot = 0, dx = 0, dy = 0;
+      if (th < 0.35) { dx = Math.sin(th * 70) * 9 * (1 - th / 0.35); esc *= 1 - 0.07 * (1 - th / 0.35); }
+      if (tb < 0.9) rot = Math.sin(tb * 13) * 0.07 * (1 - tb / 0.9);
+      if (it.estado === 1) { a *= clamp(1 - tv / 1.1, 0, 1); dy = -tv * 90; esc *= 1 + tv * 0.3; rot = tv * 2.6; }
+      else if (it.estado === 2) { a *= clamp(1 - tv / 1.3, 0, 1); dx = tv * tv * 130 * (it.m % 2 ? 1 : -1); }
+      if (a <= 0.01) return;
+      const wd = LW * 3.1 * p * esc, ht = wd * im.naturalHeight / im.naturalWidth, x = W / 2 + dx * p;
+      brillo(x, yb - ht * 0.5 + dy * p, ht * 0.75, rgb(TEMAS[it.m].rb).slice(4, -1), 0.28 * a);
+      ctx.save(); ctx.globalAlpha = a; ctx.translate(x, yb + dy * p); ctx.rotate(rot); ctx.drawImage(im, -wd / 2, -ht, wd, ht);
+      if (th < 0.18) { ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = a * 0.55 * (1 - th / 0.18); ctx.drawImage(im, -wd / 2, -ht, wd, ht); }
+      ctx.restore();
+      if (!it.estado && z < 48) {   // barra de vida (3 corazones de energía)
+        ctx.save(); ctx.globalAlpha = a; for (let i = 0; i < 3; i++) { const bx = x + (i - 1) * 34 * p * 2.2, by = yb - ht - 8 * p; ctx.fillStyle = i < it.hp ? '#ff4a5a' : 'rgba(20,10,40,.7)'; ctx.strokeStyle = '#fff'; ctx.lineWidth = Math.max(1, 2 * p); rr(bx - 15 * p * 2, by - 7 * p * 2, 30 * p * 2, 14 * p * 2, 6 * p * 2); ctx.fill(); ctx.stroke(); } ctx.restore();
+      }
+    }
     // v12 · hueco del puente: un tramo del camino que falta (se ve el abismo con un brillo del color del mundo). Se salta con ↑.
     function huecoDib(it, z) {
-      const zA = Math.max(it.d - 1.2 - S.dist, -3), zB = Math.min(it.d + 1.2 - S.dist, ZMAX - 1); if (zB <= zA || zB < -3) return;
-      const pA = pz(zA), pB = pz(zB), xA = W / 2 + (it.lane - 1) * LW * pA, xB = W / 2 + (it.lane - 1) * LW * pB, wA = LW * 0.47 * pA, wB = LW * 0.47 * pB, yA = yz(zA), yB = yz(zB), a = clamp((ZMAX - z) / 26, 0, 1);
-      const bor = TEMAS[S.mundo].rb;
-      ctx.save(); ctx.globalAlpha = a;
-      ctx.fillStyle = '#3b2616'; ctx.beginPath(); ctx.moveTo(xA - wA * 1.12, yA + 3 * pA); ctx.lineTo(xA + wA * 1.12, yA + 3 * pA); ctx.lineTo(xB + wB * 1.12, yB - 3 * pB); ctx.lineTo(xB - wB * 1.12, yB - 3 * pB); ctx.closePath(); ctx.fill();
-      const g = ctx.createLinearGradient(0, yB, 0, yA); g.addColorStop(0, '#05010c'); g.addColorStop(1, rgb(mix([14, 6, 30], bor, 0.28)));
-      ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(xA - wA, yA); ctx.lineTo(xA + wA, yA); ctx.lineTo(xB + wB, yB); ctx.lineTo(xB - wB, yB); ctx.closePath(); ctx.fill();
-      ctx.strokeStyle = 'rgba(' + (bor[0] | 0) + ',' + (bor[1] | 0) + ',' + (bor[2] | 0) + ',' + (0.55 + 0.25 * Math.sin(S.t * 5)) + ')'; ctx.lineWidth = Math.max(1, 2.5 * pA); ctx.beginPath(); ctx.moveTo(xA - wA, yA); ctx.lineTo(xA + wA, yA); ctx.stroke();
-      ctx.fillStyle = '#5a3a22'; for (let j = 0; j < 4; j++) { ctx.save(); ctx.translate(xA + (j % 2 ? wA : -wA) * 0.95, yA - (2 + j * 3) * pA); ctx.rotate((j % 2 ? 1 : -1) * (0.3 + 0.08 * j)); ctx.fillRect(-14 * pA, -3 * pA, 28 * pA, 6 * pA); ctx.restore(); }
-      ctx.restore(); brillo(W / 2 + (it.lane - 1) * LW * pz(Math.max(it.d - S.dist, 0.5)), yz(Math.max(it.d - S.dist, 0.5)), 60 * pz(Math.max(it.d - S.dist, 0.5)) + 6, rgb(bor).slice(4, -1), 0.32 * a);
-      if (z < 40 && z > 2) { const pz2 = pz(z); ctx.fillStyle = '#ffe27a'; ctx.font = '' + Math.round(40 * pz2) + 'px ' + FUENTE; ctx.textAlign = 'center'; ctx.fillText('⬆', W / 2 + (it.lane - 1) * LW * pz2, yz(z) - 70 * pz2); }
+      const zA = Math.max(it.d - 2.1 - S.dist, -3), zB = Math.min(it.d + 2.1 - S.dist, ZMAX - 1); if (zB <= zA || zB < -3) return;
+      const im = IMG(ART.hueco), a = clamp((ZMAX - z) / 26, 0, 1), bor = TEMAS[S.mundo].rb, N = 14, cx = it.lane - 1;
+      if (listo(im)) {   // el sprite se corta en franjas horizontales: la lejana (arriba del dibujo) es más angosta → efecto de perspectiva
+        ctx.save(); ctx.globalAlpha = a; const sh = im.naturalHeight / N;
+        for (let k = 0; k < N; k++) {
+          const zf = zB - (zB - zA) * k / N, zn = zB - (zB - zA) * (k + 1) / N, pf = pz(zf), pn = pz(zn), y0 = yz(zf), y1 = yz(zn), pm = (pf + pn) / 2, wd = LW * 1.13 * pm;
+          ctx.drawImage(im, 0, k * sh, im.naturalWidth, sh + 0.5, W / 2 + cx * LW * pm - wd / 2, y0, wd, y1 - y0 + 1.2);
+        }
+        ctx.restore();
+      }
+      const zc = Math.max(it.d - S.dist, 0.5), pc = pz(zc);
+      brillo(W / 2 + cx * LW * pc, yz(zc), 60 * pc + 6, rgb(bor).slice(4, -1), 0.3 * a * (0.8 + 0.2 * Math.sin(S.t * 5)));
+      if (z < 40 && z > 2) { const pz2 = pz(z); ctx.fillStyle = '#ffe27a'; ctx.font = '' + Math.round(40 * pz2) + 'px ' + FUENTE; ctx.textAlign = 'center'; ctx.fillText('⬆', W / 2 + cx * LW * pz2, yz(z) - 70 * pz2); }
     }
     function muroDib(x, y, p, a) {
       const w = LW * 0.99 * p, h = 135 * p; ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = '#6a4f66'; ctx.fillRect(x - w / 2, y - h, w, h);
@@ -1415,9 +1478,10 @@
           ctx.fillStyle = ver ? '#3a1d05' : '#cdb8ff'; ctx.font = (ver ? 34 : 38) + 'px ' + FUENTE; ctx.fillText(ver ? String(it.val) : '?', cx, cy + 2);
         }
         if (ver) { const k = clamp((z - MEM_OCULTA) / (MEM_VISTA - MEM_OCULTA), 0, 1); ctx.globalAlpha = 0.9; ctx.fillStyle = 'rgba(10,5,30,.6)'; rr(W / 2 - 150, 290, 300, 10, 5); ctx.fill(); ctx.fillStyle = '#ff9be0'; rr(W / 2 - 150, 290, 300 * k, 10, 5); ctx.fill(); }
-      } else if (row.reto === 'serie') {
-        for (let i = 0; i < 4; i++) {
-          const cx = W / 2 + (i - 1.5) * 46, cy = 244, r = row.cad.res[i]; ctx.globalAlpha = 1;
+      } else if (row.reto === 'serie' || row.reto === 'guard') {
+        const nt = row.cad.tot; if (row.reto === 'guard') { ctx.font = '22px ' + FUENTE; ctx.lineWidth = 5; ctx.strokeStyle = 'rgba(10,5,30,.95)'; ctx.fillStyle = '#ffe9a8'; const nm = '⚔️ ' + GNOMBRE[row.g.m]; ctx.strokeText(nm, W / 2, 272); ctx.fillText(nm, W / 2, 272); }
+        for (let i = 0; i < nt; i++) {
+          const cx = W / 2 + (i - (nt - 1) / 2) * 46, cy = 244, r = row.cad.res[i]; ctx.globalAlpha = 1;
           if (r === 1) brillo(cx, cy, 22, '255,210,90', 0.6);
           ctx.fillStyle = r === 1 ? '#ffe27a' : r === -1 ? '#ff6a6a' : 'rgba(255,255,255,.2)'; ctx.strokeStyle = i === row.idx ? '#ffffff' : 'rgba(255,255,255,.35)'; ctx.lineWidth = i === row.idx ? 3 : 2;
           ctx.beginPath(); ctx.arc(cx, cy, i === row.idx ? 11 + 1.5 * Math.sin(S.t * 8) : 9, 0, 7); ctx.fill(); ctx.stroke();
@@ -1506,7 +1570,7 @@
       const cola = [];
       S.deco.forEach(d => { const z = d.d - S.dist; cola.push({ z, f: () => { spr(IMG(d.img), d.off, z, d.h); if (d.img.indexOf('/lights/') >= 0 && !S.lite) { const p = pz(z); brillo(W / 2 + d.off * LW * p, yz(z) - d.h * p * 0.72, 70 * p + 4, '255,190,100', (0.55 + 0.15 * Math.sin(S.t * 9 + d.d)) * clamp((ZMAX - z) / 30, 0, 1)); } } }); });
       for (let k = Math.floor((S.dist - 3) / 8); k * 8 - S.dist < ZMAX; k++) { const d = k * 8, z = d - S.dist; if (z >= -3) cola.push({ z, f: () => postes(d) }); }
-      S.items.forEach(it => { const z = it.d - S.dist; if (it.k === 'plat' || it.k === 'oro') { const zB = it.hasta - S.dist; if (zB > -3 && z < ZMAX) cola.push({ z: it.k === 'plat' ? Math.max(zB, 0.2) : zB, f: () => it.k === 'plat' ? platDib(it) : oroDib(it) }); return; } if (it.k === 'zona' || it.k === 'jefe') return; if (z > -4 && z < ZMAX) cola.push({ z: (it.k === 'obs' && it.tipo === 'bajo' && z < 0 && z > -1.2 && S.jh > altoObs(it) * 0.55) ? 0.0002 : (it.k === 'orb' && S.espera && S.celeb == null && z < 7) ? -0.0005 : z, f: () => it.k === 'orb' ? orbe(it, z) : it.k === 'coin' ? monedaDib(it, z) : it.k === 'caja' ? cajaDib(it, z) : it.k === 'tramp' ? trampDib(it, z) : it.k === 'vida' ? vidaDib(it, z) : it.k === 'cofre' ? cofreDib(it, z) : it.k === 'nube' ? nubeDib(it, z) : it.k === 'obs' ? obstaculo(it, z) : it.k === 'shu' ? shuDib(it, z) : it.k === 'viga' ? vigaDib(it, z) : it.k === 'pat' ? patDib(it, z) : (z < 0 ? portalDib(it, z, 'alto') : portalDib(it, z)) }); if (it.k === 'portal' && z < 0 && z > -4) cola.push({ z: 0.0001, f: () => portalDib(it, z, 'suelo') }); });
+      S.items.forEach(it => { const z = it.d - S.dist; if (it.k === 'plat' || it.k === 'oro') { const zB = it.hasta - S.dist; if (zB > -3 && z < ZMAX) cola.push({ z: it.k === 'plat' ? Math.max(zB, 0.2) : zB, f: () => it.k === 'plat' ? platDib(it) : oroDib(it) }); return; } if (it.k === 'zona' || it.k === 'jefe') return; if (z > -4 && z < ZMAX) cola.push({ z: (it.k === 'obs' && it.tipo === 'bajo' && z < 0 && z > -1.2 && S.jh > altoObs(it) * 0.55) ? 0.0002 : (it.k === 'orb' && S.espera && S.celeb == null && z < 7) ? -0.0005 : z, f: () => it.k === 'orb' ? orbe(it, z) : it.k === 'coin' ? monedaDib(it, z) : it.k === 'caja' ? cajaDib(it, z) : it.k === 'tramp' ? trampDib(it, z) : it.k === 'vida' ? vidaDib(it, z) : it.k === 'cofre' ? cofreDib(it, z) : it.k === 'nube' ? nubeDib(it, z) : it.k === 'obs' ? obstaculo(it, z) : it.k === 'shu' ? shuDib(it, z) : it.k === 'viga' ? vigaDib(it, z) : it.k === 'pat' ? patDib(it, z) : it.k === 'guardian' ? guardianDib(it, z) : (z < 0 ? portalDib(it, z, 'alto') : portalDib(it, z)) }); if (it.k === 'portal' && z < 0 && z > -4) cola.push({ z: 0.0001, f: () => portalDib(it, z, 'suelo') }); });
       if (S.jefeVis && !S.fin) cola.push({ z: 40, f: jefeDib });
       cola.sort((a, b) => b.z - a.z); let heroeHecho = false;
       cola.forEach(c => { if (!heroeHecho && c.z < 0 && S.celeb == null) { dibujaHeroes(); heroeHecho = true; } c.f(); }); if (!heroeHecho) dibujaHeroes();
@@ -1525,7 +1589,7 @@
     function inicio() {
       S = nuevo(); S.cazaBase = 0; PREGS = construir(m3, m2);
       pantalla(retrato('normal') + '<h1>CARRERA DE LOS FAROLILLOS</h1>' + BARRA + '<p>Corre por <b>6 mundos</b>, junta <b>monedas</b> 🪙 y, en cada <b>plaza</b>, elige con calma la respuesta de las tablas del <b>7, 8 y 9</b>.</p>' +
-        '<div class="reglas"><span>🪙 Monedas y combos</span><span>🤔 En la plaza no hay prisa</span><span>💛 Si fallas, hay pista</span><span>🛹 3 aciertos: ¡premio!</span><span>☁️ Nubes y 🕳 huecos</span><span>⚡ Relámpago y portales</span><span>🔗 Cadenas de números</span><span>🧠 Memoria de farolillos</span><span>👹 Jefe final</span></div>' +
+        '<div class="reglas"><span>🪙 Monedas y combos</span><span>🤔 En la plaza no hay prisa</span><span>💛 Si fallas, hay pista</span><span>🛹 3 aciertos: ¡premio!</span><span>☁️ Nubes y 🕳 huecos</span><span>⚡ Relámpago y portales</span><span>🔗 Cadenas de números</span><span>🧠 Memoria de farolillos</span><span>⚔️ Guardianes y jefe</span></div>' +
         '<p class="ctl">' + (tactil() ? 'Desliza ← → para cambiar de carril, ↑ para saltar (vallas, barriles y nubes), ↓ para deslizarte (arcos y barras). En la plaza, toca para seguir.' : 'Flechas ← → cambian de carril · ↑ salta vallas, barriles y nubes · ↓ te desliza bajo los arcos (o te baja de la nube) · Espacio sigue en la plaza · P pausa · M sonido · V voz.') + '</p>' +
         '<button id="go" type="button">▶ JUGAR</button>');
       document.getElementById('go').onclick = () => { intentarPantallaCompleta(); try { ac() && ac().resume && ac().resume(); } catch (e) {} pantalla(''); S.corriendo = true; ponBanner(0, PREGS[0].T, 3); vigilarGiro(); };
