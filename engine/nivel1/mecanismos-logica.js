@@ -1,5 +1,5 @@
 /* Mecanismos del Nivel 1 — lógica pura (no usa el navegador, se prueba con node).
- * Dos retos nuevos que se responden moviendo cosas del mundo:
+ * Retos que se responden moviendo cosas del mundo (espejos y balancín en la zona 1-2; tambores y laberinto en el Templo):
  *   · ESPEJOS DE LUZ: una linterna lanza un rayo; el estudiante golpea un espejo para girarlo (3 posiciones) y apunta el rayo
  *     al cristal que lleva la respuesta correcta.
  *   · BALANCÍN DE PESAS: una piedra de N pesa en un lado; golpeando la polea cae una pesa de valor t en el otro lado.
@@ -67,5 +67,46 @@
     return pesas <= 4 ? Array(pesas).fill(t).join(' + ') + ' = ' + total : pesas + ' × ' + t + ' = ' + total;
   }
 
-  return { ESPEJO, BAL, disposicionEspejos, inicialEspejo, anguloSalida, normalEspejo, siguientePos, cristalIluminado, sirveBalanza, disposicionBalancin, inclinacion, veredicto, pila, textoCuenta };
+  // ---------- TAMBORES DE RITMO ----------
+  // Cuentas de t en t: el maestro toca los tambores en orden (t, 2t, 3t…) y el estudiante repite el ritmo golpeándolos con la espada.
+  // Los tambores están mezclados en el suelo; cada uno lleva su múltiplo. El último es la respuesta (t × b).
+  const TAMB = { ancho: 1500, x0: 330, sep: 175, puerta: 1410, min: 3, max: 6 };
+  function sirveTambores(ac) { return !!(ac && ac.balanza && ac.balanza.pesasNecesarias >= TAMB.min && ac.balanza.pesasNecesarias <= TAMB.max); }
+  function disposicionTambores(o) {
+    const b = o.ac.balanza, t = b.valorPesa, n = b.pesasNecesarias, rng = o.rng;
+    let orden, intentos = 0;
+    do { orden = rng.shuffle(Array.from({ length: n }, (_, i) => i)); intentos++; } while (orden.every((k, i) => k === i) && intentos < 30);   // nunca en orden de izquierda a derecha
+    const tambores = orden.map((k, p) => ({ x: o.x0 + TAMB.x0 + p * TAMB.sep, y: o.G, valor: t * (k + 1), k, estado: 'tambor' }));
+    return { t, n, tambores, ancho: TAMB.ancho, puertaX: o.x0 + TAMB.puerta };
+  }
+  /** Juicio de un golpe: 'bien' (era el siguiente), 'termina' (era el último) o 'mal'. */
+  function golpeTambor(sig, k, n) { return k !== sig ? 'mal' : (sig + 1 >= n ? 'termina' : 'bien'); }
+  /** Cuándo (segundos desde que empieza la demostración) se ilumina cada tambor de la secuencia. */
+  function tiemposDemo(n) { return Array.from({ length: n }, (_, i) => 1.0 + i * .75); }
+
+  // ---------- LABERINTO DE COMPUERTAS ----------
+  // n palancas y n compuertas. Cada palanca CAMBIA (abre si está cerrada, cierra si está abierta) algunas compuertas. Hay que descubrir qué palancas
+  // tirar para que queden TODAS abiertas. Siempre tiene solución (se parte del final y se deshace una combinación) y no hay forma de quedar atrapado:
+  // las palancas están antes de la primera compuerta y solo responden a la espada (no a shuriken desde lejos).
+  function disposicionLaberinto(o) {
+    const n = o.n || 3, rng = o.rng; let M, u, ini, intentos = 0;
+    do {
+      M = Array.from({ length: n }, () => { const f = Array(n).fill(false), cuantas = rng.int(1, 2); for (let c = 0; c < cuantas; c++) f[rng.int(0, n - 1)] = true; return f; });
+      const cubre = Array.from({ length: n }, (_, g) => M.some(f => f[g]));    // toda compuerta depende de alguna palanca
+      u = M.map(() => rng.chance(.55)); if (!u.some(Boolean)) u[rng.int(0, n - 1)] = true;
+      ini = Array.from({ length: n }, (_, g) => { let par = 0; M.forEach((f, l) => { if (u[l] && f[g]) par ^= 1; }); return par === 0; });   // true = abierta
+      var ok = cubre.every(Boolean) && ini.some(a => !a) && minimaSolucion(M, ini) !== null && minimaSolucion(M, ini).length >= 2; intentos++;
+    } while (!ok && intentos < 200);
+    return { n, M, ini, solucion: minimaSolucion(M, ini) };
+  }
+  /** Aplica las palancas `pul` (lista de índices) al estado `est` (true = abierta). */
+  function aplicar(M, est, pul) { const e = est.slice(); pul.forEach(l => M[l].forEach((t, g) => { if (t) e[g] = !e[g]; })); return e; }
+  /** Menor lista de palancas que deja todas abiertas (null si no hay). Con n ≤ 4 se prueban todas las combinaciones. */
+  function minimaSolucion(M, est) {
+    const n = M.length; let mejor = null;
+    for (let m = 0; m < (1 << n); m++) { const pul = []; for (let l = 0; l < n; l++) if (m & (1 << l)) pul.push(l); if (aplicar(M, est, pul).every(Boolean) && (!mejor || pul.length < mejor.length)) mejor = pul; }
+    return mejor;
+  }
+
+  return { TAMB, sirveTambores, disposicionTambores, golpeTambor, tiemposDemo, disposicionLaberinto, aplicar, minimaSolucion, ESPEJO, BAL, disposicionEspejos, inicialEspejo, anguloSalida, normalEspejo, siguientePos, cristalIluminado, sirveBalanza, disposicionBalancin, inclinacion, veredicto, pila, textoCuenta };
 });

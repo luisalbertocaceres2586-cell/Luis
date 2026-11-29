@@ -28,7 +28,7 @@
   /** Segundos que se espera, ya dentro de la situación, antes de ayudar (si el jugador no lo ha hecho solo). */
   const ESPERA = {
     mover: 2.4, saltar: 2.2, tajo: 1, secreto: 1.5, apuntar: 3, apuntar2: 1.2, tambor: 1, carreta: 1.5, palanca: 1.5, viento: 1,
-    emb: 0, roca: 0, ritmo: 1.2, oscuro: .6, antorchas: 2, espejos: 1.2, balancin: 1.2, jefe: 0, sellos: 1.2, frasco: .8, llave: 1.5, tanuki: .8,
+    emb: 0, roca: 0, ritmo: 1.2, oscuro: .6, antorchas: 2, espejos: 1.2, balancin: 1.2, tambores: 1.2, laberinto: 1.2, jefe: 0, sellos: 1.2, frasco: .8, llave: 1.5, tanuki: .8,
     arquero: 0, escarabajo: .4, tela: .8, h_dash: 1, h_doble: 1, h_planeo: 1, h_pared: 1, h_tajo: 1, h_gancho: 1,
     d_viento: 0, d_gravedad: 0, d_resbala: 0, d_noche: 0, d_rocas: 0, d_fuego: 0
   };
@@ -75,6 +75,8 @@
     antorchas: { k: ['C', 'F'], lbl: 'Menor → mayor', anim: 'tocar' },
     espejos: { k: ['C'], lbl: 'Gira el espejo', anim: 'tocar' },
     balancin: { k: ['C'], lbl: 'Golpea la polea', anim: 'tocar' },
+    tambores: { k: ['C'], lbl: 'Repite el ritmo', anim: 'tocar' },
+    laberinto: { k: ['C'], lbl: 'Cambia compuertas', anim: 'tocar' },
     jefe: { k: ['C', 'F'], lbl: 'Esquiva y golpea', anim: 'tocar' },
     sellos: { k: ['C'], lbl: 'Rompe', anim: 'tocar', obj: OBJ.sellos },
     frasco: { k: ['🔥'], lbl: 'Recarga luz', anim: 'latir', obj: OBJ.frasco },
