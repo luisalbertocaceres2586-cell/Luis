@@ -124,7 +124,7 @@
       ? { params: { semilla: o.semilla || plan.semilla, dificultad: 3, preguntas: 16, tablas: [4, 5, 6], tema: 'desierto-noche', enemySpeed: 1.35, variante: 'A' } }
       : plan.opciones.find(x => x.acto === 'bosque') || plan.ultimo;
     const maestria = Acertijos.crearMaestria(o.perfil && o.perfil.maestria ? o.perfil.maestria : {});
-    const N = GenNivel.generar(Object.assign({}, op.params, { preguntas: 16 }), maestria);
+    const N = GenNivel.generar(Object.assign({}, op.params, { preguntas: 16, templo: !nivel2 }), maestria);
     if (nivel2) N.enem.forEach(e => { if (e.vx) e.vx *= op.params.enemySpeed; if (e.kind === 'ninjaAtk') e.chargeSpeed = 620; });
     const visto = Object.assign({}, o.perfil && o.perfil.tutoriales);
     S = {
@@ -351,9 +351,10 @@
 
     N1elem.paso(dt, hb); estaciones(); if (window.N1amb) N1amb.paso(dt);
 
-    const cuevaX = N.cueva.x + 120, alC = S.nivel2 ? 0 : clamp((h.x - cuevaX) / 360, 0, 1);
+    const cuevaX = N.cueva.x + 120, temploX = N.templo ? N.templo.x + 120 : 1e9, alC = S.nivel2 ? 0 : clamp((h.x - cuevaX) / 360, 0, 1) * (1 - clamp((h.x - temploX) / 360, 0, 1));   // el Templo está al aire libre: vuelve la luz
     S.mezcla += (alC - S.mezcla) * Math.min(1, dt * 3); S.osc = Math.max(S.mezcla, S.mod.noche);
     if (!S.nivel2 && S.zonaVista === 'bosque' && h.x > cuevaX + 100) { S.zonaVista = 'cueva'; S.aviso = { t: 3.5, s: 'CUEVA DE LAS LUCIÉRNAGAS' }; S.luz = 250; }
+    if (!S.nivel2 && S.zonaVista === 'cueva' && N.templo && h.x > temploX + 100) { S.zonaVista = 'templo'; S.aviso = { t: 3.8, s: 'TEMPLO DE LOS MECANISMOS' }; S.luz = 330; }
     if (S.osc > .3) S.luz = Math.max(130, S.luz - 1.4 * dt);
     if (Math.abs(h.x - N.meta.x) < 80 && h.y >= G - 4) { if (S.est.every(e => e.resuelta)) terminar(); else if (!(S.avisoMeta > 0)) { S.aviso = { t: 2.5, s: 'TE FALTAN PREGUNTAS POR RESOLVER' }; S.avisoMeta = 3; } }
     if (S.avisoMeta > 0) S.avisoMeta -= dt;
@@ -456,6 +457,8 @@
     { id: 'antorchas', txt: 'Enciende las antorchas del número más pequeño al más grande', teclas: ['C', 'F'], ok: () => false, cuando: () => S.estSel && S.estSel.mecanica === 'antorchas' && S.h.x > S.estSel.x0 - 100 },
     { id: 'espejos', txt: 'Golpea el espejo con tu espada para girarlo: el rayo debe tocar el cristal con la respuesta', teclas: ['C'], ok: () => S.est.some(e => e.mecanica === 'espejos' && e.girado), cuando: () => S.estSel && S.estSel.mecanica === 'espejos' && S.h.x > S.estSel.x0 - 100 },
     { id: 'balancin', txt: 'Golpea la polea para soltar pesas y equilibrar el balancín con la piedra', teclas: ['C'], ok: () => S.est.some(e => e.mecanica === 'balancin' && e.bal && e.bal.hecho), cuando: () => S.estSel && S.estSel.mecanica === 'balancin' && S.h.x > S.estSel.x0 - 100 },
+    { id: 'tambores', txt: 'Escucha el ritmo de los tambores y repítelo con tu espada: cuenta de un número en un número', teclas: ['C'], ok: () => S.est.some(e => e.mecanica === 'tambores' && e.tam && e.tam.sig > 0), cuando: () => S.estSel && S.estSel.mecanica === 'tambores' && S.h.x > S.estSel.x0 - 100 },
+    { id: 'laberinto', txt: 'Cada palanca cambia algunas compuertas (mira los puntitos de colores). Deja TODAS abiertas', teclas: ['C'], ok: () => S.N.elem.some(e => e.t === 'palancaT' && e.on), cuando: () => S.N.elem.some(e => e.t === 'labPanel' && Math.abs(S.h.x - e.x) < 500) },
     { id: 'jefe', txt: 'Esquiva sus embestidas. Golpéalo con C, con F o saltándole encima', teclas: ['C', 'F'], ok: () => false, cuando: () => core.jefeActivo },
     { id: 'sellos', txt: 'Rompe la pared de sellos con tu espada: ¡hay un tesoro detrás!', teclas: ['C'], ok: () => S.N.muros.some(m => m.rompible && m.roto), cuando: () => S.N.muros.some(m => m.rompible && !m.roto && m.x > S.h.x && m.x - S.h.x < 380) },
     { id: 'frasco', txt: 'Recoge los frascos de luz para recargar tu antorcha', teclas: ['🔥'], ok: () => S.items.some(i => i.tipo === 'frasco' && i.tomado), cuando: () => S.osc > .3 && S.items.some(i => i.tipo === 'frasco' && !i.tomado && i.x > S.h.x && i.x - S.h.x < 420) },
@@ -477,7 +480,7 @@
   function pantallaFinal() {
     if (!S || !root) return; const ops = S.nivel2 || S.onSiguiente ? [] : S.plan.opciones || [];
     const titulo = S.nivel2 ? '¡NIVEL 2 COMPLETADO!' : '¡NIVEL 1 COMPLETADO!';
-    const descripcion = S.nivel2 ? 'Superaste el Desierto Nocturno y dominaste las tablas ×4, ×5 y ×6.' : 'Atravesaste el Bosque de Bambú y la Cueva de las Luciérnagas.';
+    const descripcion = S.nivel2 ? 'Superaste el Desierto Nocturno y dominaste las tablas ×4, ×5 y ×6.' : S.N.templo ? 'Atravesaste el Bosque de Bambú, la Cueva de las Luciérnagas y el Templo de los Mecanismos.' : 'Atravesaste el Bosque de Bambú y la Cueva de las Luciérnagas.';
     const d = panel('<h2>' + titulo + '</h2><p>' + descripcion + '</p><div class="n1Stats"><div><b>' + S.aciertos + '/' + S.est.length + '</b>preguntas</div><div><b>' + S.limpios + '</b>a la primera</div><div><b>' + S.errores + '</b>errores</div><div><b>' + S.pergaminos + '</b>pergaminos</div>' + (window.N1dir && S.dir && S.dir.contados ? '<div><b>' + N1dir.contados() + '</b>eventos</div>' : '') + '<div><b>' + mm(S.tiempo) + '</b>tiempo</div></div>' + (ops.length ? '<p>¿Qué camino eliges? Lo que decidas cambia el resto del viaje.</p><div class="n1Opc" id="n1Ops"></div>' : '<p style="color:#ffc93c">' + (S.onSiguiente ? '¡Mundo terminado! Elige tu próxima aventura.' : '¡Buen trabajo, ninja!') + '</p><div class="n1Fila" id="n1Fin"></div>'));
     if (!ops.length) { botonesFin(d.querySelector('#n1Fin')); return; }
     const cont = d.querySelector('#n1Ops');
@@ -621,7 +624,7 @@
         }
         cx.restore(); return;
       }
-      const pr = S.N.cueva && S.N.cueva.x ? s.x0 / S.N.cueva.x : 0, tile = s.zona === 'cueva' ? img.sueloCueva : ((pr > .75 ? img.sueloOtonal : pr > .4 ? img.sueloLajas : null) || img.suelo); if (!tile) return; const tw = 440, th = tile.height * tw / tile.width, so = superficie(tile) * th;
+      const pr = S.N.cueva && S.N.cueva.x ? s.x0 / S.N.cueva.x : 0, tile = s.zona === 'cueva' ? img.sueloCueva : s.zona === 'templo' ? (img.sueloLajas || img.suelo) : ((pr > .75 ? img.sueloOtonal : pr > .4 ? img.sueloLajas : null) || img.suelo); if (!tile) return; const tw = 440, th = tile.height * tw / tile.width, so = superficie(tile) * th;
       cx.save(); cx.beginPath(); cx.rect(s.x0 - S.cam, 0, s.x1 - s.x0, H); cx.clip();
       const gr = cx.createLinearGradient(0, G + th - so - 6, 0, H); if (s.zona === 'cueva') { gr.addColorStop(0, '#2a2a3c'); gr.addColorStop(1, '#0c0c18'); } else { gr.addColorStop(0, '#5a321c'); gr.addColorStop(1, '#1c0f08'); }
       cx.fillStyle = gr; cx.fillRect(s.x0 - S.cam, G - so + th - 4, s.x1 - s.x0, H);

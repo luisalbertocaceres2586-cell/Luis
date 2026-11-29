@@ -9,7 +9,7 @@
 
   // segundos que tarda, de media, un estudiante en cada cosa (para estimar la duración)
   const COSTO = { llano: 6, patrulla: 16, puente: 8, barranco: 12, estacas: 9, escalera: 12, taikos: 16, moviles: 18, fragil: 12, carreta: 26, palanca: 20, emboscada: 32, roca: 24, kunaiR: 15, sierras: 16, viento: 14, ruptura: 12, chimenea: 12,
-    patrullaB: 24, patrullaC: 26, llave: 20, bestias: 24, pasillo: 18, estalactitas: 14, hongos: 14, telaranas: 14, arana: 16, fuegos: 18, estacion: 42, espejos: 120, balancin: 110, jefe: 60, final: 50, placas: 70, pilares: 55, puenteCadena: 80, porton: 10 };
+    patrullaB: 24, patrullaC: 26, llave: 20, bestias: 24, pasillo: 18, estalactitas: 14, hongos: 14, telaranas: 14, arana: 16, fuegos: 18, estacion: 42, espejos: 120, balancin: 110, tambores: 140, laberinto: 80, jefe: 60, final: 50, placas: 70, pilares: 55, puenteCadena: 80, porton: 10 };
 
   function generar(params, maestria) {
     const rng = Ruta.crearRng(params.semilla, 'nivel1');
@@ -27,12 +27,12 @@
     const enem = (o) => { N.enem.push(Object.assign({ y: G, vivo: true, hp: 1 }, o)); };
     const elem = (o) => { o.zona = zona; N.elem.push(o); return o; };
     const decorar = (x0, x1) => {
-      const tipos = zona === 'bosque' ? ['bambu', 'bambu', 'cerezo', 'pino', 'rocas', 'valla', 'fuente', 'farolitos', 'cartel', 'helechos', 'toro', 'kitsune', 'estandarte'] : ['cristal', 'cristal', 'hongo', 'hongoGigante', 'columna', 'floresLuz', 'altar', 'arco', 'paredMineral', 'toro'];
+      const tipos = zona === 'templo' ? ['toro', 'toro', 'farolitos', 'estandarte', 'kitsune', 'fuente', 'cartel', 'rocas', 'valla', 'cerezo', 'pino'] : zona === 'bosque' ? ['bambu', 'bambu', 'cerezo', 'pino', 'rocas', 'valla', 'fuente', 'farolitos', 'cartel', 'helechos', 'toro', 'kitsune', 'estandarte'] : ['cristal', 'cristal', 'hongo', 'hongoGigante', 'columna', 'floresLuz', 'altar', 'arco', 'paredMineral', 'toro'];
       const n = Math.floor((x1 - x0) / 240);
       for (let i = 0; i < n; i++) { const t = rng.pick(tipos); N.deco.push({ x: x0 + 100 + i * 240 + rng.int(-50, 50), tipo: t, capa: (t === 'bambu' || t === 'helechos') && rng.chance(.3) ? 'frente' : 'atras', zona }); }
       if (zona === 'cueva' && n >= 2 && rng.chance(.8)) N.deco.push({ x: x0 + rng.int(120, Math.max(130, x1 - x0 - 120)), tipo: rng.pick(['cristalesTecho', 'raices']), capa: 'atras', techo: true, zona });
     };
-    const pl = () => zona === 'bosque' ? rng.pick(['bambu', 'bambu', 'tronco', 'flores', 'losa', 'loto']) : rng.pick(['roca', 'roca', 'cristal', 'hongoPlat']);
+    const pl = () => zona === 'templo' ? rng.pick(['losa', 'losa', 'roca', 'tronco']) : zona === 'bosque' ? rng.pick(['bambu', 'bambu', 'tronco', 'flores', 'losa', 'loto']) : rng.pick(['roca', 'roca', 'cristal', 'hongoPlat']);
     const frasco = px => N.items.push({ x: px, y: G - 70, tipo: 'frasco' });
     const npc = (who, px) => { const n = N.elem.filter(q => q.t === 'npc' && q.who === who).length; N.elem.push({ t: 'npc', who, x: px, n, zona, usos: 0 }); };
     const especial = (tipo, x0, x1) => N.especiales.push({ tipo, x0, x1 });
@@ -139,6 +139,22 @@
         onigiri(px + ancho + sep / 2, y0 - 20);
         x += w; especial('chimenea', x - w, x);
       },
+      laberinto() {  // Laberinto de compuertas: varias palancas cambian (abren/cierran) varias compuertas; hay que descubrir la combinación que las deja TODAS abiertas
+        const n = dif >= 3 ? 4 : 3, L = Mec.disposicionLaberinto({ n, rng: rng.derivar('lab' + N.elem.length) }), k = N.elem.length, gx0 = 230 + (n - 1) * 150 + 330, w = gx0 + 360 * n + 200;   // las compuertas empiezan DESPUÉS de la última palanca
+        suelo(x, x + w); decorar(x, x + 300);
+        elem({ t: 'pista', x: x + 40, msg: 'Cada palanca cambia algunas compuertas (los puntitos de colores lo muestran). Abre TODAS con la espada' });
+        const cols = ['rojo', 'azul', 'verde', 'dorado'], ids = L.ini.map((_, g) => 'lg' + k + '_' + g);
+        // palancas: antes de la primera compuerta (así nunca se queda uno encerrado); una va en una repisa para que haya que saltar
+        for (let l = 0; l < n; l++) {
+          const px = x + 230 + l * 150, alta = l === n - 1;
+          if (alta) plat(px - 90, G - 160, 190, pl());
+          elem({ t: 'palancaT', id: 'lp' + k + '_' + l, x: px, y: alta ? G - 160 : G, color: cols[l], toggles: L.M[l].map((t, g) => t ? ids[g] : null).filter(Boolean), on: false, lab: k });
+        }
+        L.ini.forEach((abierta, g) => N.muros.push({ x: x + gx0 + g * 360, y: G - 520, w: 36, h: 520, tipo: 'reja', id: ids[g], abierta, zona, lab: k, g }));
+        N.elem.push({ t: 'labPanel', k, ids, x: x + 230 + (n - 1) * 75, cols: cols.slice(0, n), zona });
+        arco(x + gx0, x + gx0 + (n - 1) * 360 + 200, G - 40, 3 + n);
+        x += w; especial('laberinto', x - w, x);
+      },
       palanca() {  // una palanca en alto abre la reja
         suelo(x, x + 1000); decorar(x, x + 400);
         const id = 'p' + N.elem.length; plat(x + 180, G - 160, 160, pl());
@@ -230,12 +246,14 @@
       }
     };
     const SEGUROS = { bosque: ['llano', 'patrulla', 'patrullaB', 'patrullaC', 'llave', 'puente', 'barranco', 'estacas', 'escalera', 'taikos', 'moviles', 'fragil', 'carreta', 'palanca', 'emboscada', 'roca', 'kunaiR', 'sierras', 'viento', 'ruptura', 'chimenea'], cueva: ['pasillo', 'bestias', 'llave', 'estalactitas', 'hongos', 'telaranas', 'arana', 'fuegos', 'barranco', 'estacas', 'taikos', 'moviles', 'fragil', 'carreta', 'palanca', 'emboscada', 'kunaiR', 'sierras', 'ruptura', 'puente'] };
+    SEGUROS.templo = ['llano', 'patrulla', 'patrullaB', 'patrullaC', 'escalera', 'taikos', 'moviles', 'fragil', 'kunaiR', 'sierras', 'viento', 'ruptura', 'chimenea', 'palanca', 'carreta', 'barranco', 'estacas', 'puente', 'laberinto', 'llave'];
     const FACIL = ['llano', 'puente', 'patrulla', 'escalera', 'pasillo'];
-    const LIMITE = { chimenea: 2, patrullaB: 3, patrullaC: 3, llave: 3, bestias: 3, roca: 2, emboscada: 3, carreta: 2, palanca: 2, viento: 2, ruptura: 2, taikos: 3, sierras: 3, kunaiR: 3, moviles: 3, fragil: 3, hongos: 2, telaranas: 2, estalactitas: 2 };
+    const LIMITE = { laberinto: 3, chimenea: 2, patrullaB: 3, patrullaC: 3, llave: 3, bestias: 3, roca: 2, emboscada: 3, carreta: 2, palanca: 2, viento: 2, ruptura: 2, taikos: 3, sierras: 3, kunaiR: 3, moviles: 3, fragil: 3, hongos: 2, telaranas: 2, estalactitas: 2 };
     const usados = {};   // (placas, pilares y puenteCadena solo entran por MUST: una vez cada uno en el bosque)
     // cada zona incluye SIEMPRE todos estos retos y enemigos (el resto se sortea)
     const MUST = {
       bosque: ['patrulla', 'patrulla', 'patrullaB', 'patrullaC', 'llave', 'emboscada', 'roca', 'taikos', 'moviles', 'fragil', 'carreta', 'palanca', 'kunaiR', 'sierras', 'viento', 'ruptura', 'chimenea', 'placas', 'pilares', 'puenteCadena'],
+      templo: ['laberinto', 'laberinto', 'laberinto', 'placas', 'pilares', 'puenteCadena', 'emboscada', 'roca', 'carreta', 'sierras', 'llave'],
       cueva: ['pasillo', 'pasillo', 'bestias', 'llave', 'ruptura', 'estalactitas', 'telaranas', 'fuegos', 'hongos', 'arana', 'emboscada', 'carreta', 'palanca', 'kunaiR', 'sierras', 'moviles', 'fragil', 'taikos']
     };
 
@@ -246,11 +264,12 @@
       const i = nEst++;
       const tabla = tablaPara(N.est.length);
       // los mecanismos nuevos (espejos de luz y balancín de pesas) salen SIEMPRE: 3.ª y 6.ª estación de cada zona
-      const FORZADA = { 2: 'espejos', 5: 'balancin' };
+      const FORZADA = zona === 'templo' ? { 1: 'tambores', 2: 'espejos', 3: 'balancin', 4: 'tambores', 5: 'tambores' } : { 2: 'espejos', 5: 'balancin' };
       const mec = mecOpc || FORZADA[i] || (i === 0 ? 'encender_farol' : rng.pick(MECS.filter(m => m !== mecAnt && (zona === 'bosque' || m !== 'empujar_carreta' || true))));
       mecAnt = mec;
-      const mecAc = mec === 'empujar_carreta' ? 'encender_farol' : mec === 'espejos' ? 'romper_bloques' : mec === 'balancin' ? 'balanza' : mec;
+      const mecAc = mec === 'empujar_carreta' ? 'encender_farol' : mec === 'espejos' ? 'romper_bloques' : (mec === 'balancin' || mec === 'tambores') ? 'balanza' : mec;
       let ac = Ac.crear({ rng: rng.derivar('est' + i), tabla, mecanica: mecAc, maestria });
+      if (mec === 'tambores') for (let k = 0; k < 60 && !Mec.sirveTambores(ac); k++) ac = Ac.crear({ rng: rng.derivar('est' + i + 'b' + k), tabla, mecanica: mecAc, maestria });
       if (mec === 'balancin') for (let k = 0; k < 40 && !Mec.sirveBalanza(ac); k++) ac = Ac.crear({ rng: rng.derivar('est' + i + 'b' + k), tabla, mecanica: mecAc, maestria });
       ac.mecanica = mec; if (mec === 'empujar_carreta') ac.enunciado = ac.enunciado.replace(/Enciende el farol con (la respuesta|el número que sigue):/, 'Empuja la carreta al número correcto:');
       const e = { i: N.est.length, zona, mecanica: mec, ac, x0: x, objetos: [], resuelta: false, errores: 0, puertaX: null, ancho: 0 };
@@ -270,6 +289,12 @@
         suelo(x, x + L.ancho); decorar(x, x + 120);
         e.mec = { lx: L.lx, mx: L.mx, by: L.by, estado: L.estado, girado: false }; e.objetos = L.crist; e.extra = [{ x: L.lx }, { x: L.mx }];
         e.puertaX = L.puertaX; e.ancho = L.ancho; x += L.ancho;
+      } else if (mec === 'tambores') {
+        const T = Mec.disposicionTambores({ G, x0: x, rng: rng.derivar('tam' + i), ac });
+        ac.mecanica = mec; ac.enunciado = 'Escucha el ritmo y repítelo: cuenta de ' + T.t + ' en ' + T.t + ' golpeando los tambores en orden. El último es ' + T.t + ' × ' + T.n;
+        suelo(x, x + T.ancho); decorar(x, x + 120);
+        e.tam = { t: T.t, n: T.n, sig: 0 }; e.objetos = T.tambores; e.extra = [{ x: x + 330 }, { x: x + 330 + (T.n - 1) * 175 }];
+        e.puertaX = T.puertaX; e.ancho = T.ancho; x += T.ancho;
       } else if (mec === 'balancin') {
         const B = Mec.disposicionBalancin({ x0: x, ac });
         suelo(x, x + B.ancho); decorar(x, x + 120);
@@ -297,7 +322,7 @@
       zona = nombre; const z0 = x; mecAnt = null; nEst = 0;
       const ant = []; const must = rng.shuffle(MUST[nombre].slice()); let quedan = nEstaciones * modsPorEst - 1;
       for (let e = 0; e < nEstaciones; e++) {
-        dif = Math.min(5, 1 + Math.floor(e / 2) + (nombre === 'cueva' ? 1 : 0));
+        dif = Math.min(5, 1 + Math.floor(e / 2) + (nombre === 'cueva' ? 1 : nombre === 'templo' ? 2 : 0));
         const cuantos = e === 0 ? modsPorEst - 1 : modsPorEst;
         for (let k = 0; k < cuantos; k++) {
           let m, tries = 0;
@@ -311,7 +336,7 @@
         if (e === nEstaciones - 1) while (must.length) { const m = must.shift(); usados[nombre + m] = (usados[nombre + m] || 0) + 1; MOD[m](); N.costo += COSTO[m] || 10; }   // lo que no salió por sorteo se añade antes del final
         if (nombre === 'cueva' && e === nEstaciones - 1) estacionAntorchas(); else estacion();
         // bosque: un punto de control cada dos acertijos; cueva (oscura y más difícil): tras CADA acertijo, y comida en la mitad de esos tramos
-        if ((nombre === 'cueva' ? true : e % 2 === 1) && e < nEstaciones - 1) { suelo(x, x + 220); N.ckp.push({ x: x + 110, activo: false, zona }); if (nombre === 'cueva' && e % 2 === 0) onigiri(x + 40, G - 60); if (e % 2 === 1) npc(e === 1 ? 'tanuki' : 'sensei', x + 185); x += 220; }
+        if ((nombre !== 'bosque' ? true : e % 2 === 1) && e < nEstaciones - 1) { suelo(x, x + 220); N.ckp.push({ x: x + 110, activo: false, zona }); if (nombre !== 'bosque' && e % 2 === 0) onigiri(x + 40, G - 60); if (e % 2 === 1) npc(e === 1 ? 'tanuki' : 'sensei', x + 185); x += 220; }
       }
       return z0;
     }
@@ -331,6 +356,12 @@
     suelo(x, x + 500); zona = 'cueva'; npc('sensei', x + 380); x += 500;
     zonaNueva('cueva', 8, 3);
     suelo(x, x + 300); N.zonas.push({ tipo: 'cueva', x0: z2, x1: x + 300 }); x += 300;
+    if (params.templo) {   // TERCERA ZONA: Templo de los mecanismos (tambores de ritmo, laberinto de compuertas y los demás retos de ingenio)
+      N.templo = { x: x - 200 }; const z3 = x;
+      suelo(x, x + 500); zona = 'templo'; N.ckp.push({ x: x + 160, activo: false, zona }); npc('sensei', x + 380); decorar(x, x + 500); x += 500;
+      zonaNueva('templo', 6, 2);
+      suelo(x, x + 300); N.zonas.push({ tipo: 'templo', x0: z3, x1: x + 300 }); x += 300;
+    }
     N.meta = { x: x - 150 };
     N.ancho = x; N.params = params; N.costoMin = Math.round(N.costo / 60 * 10) / 10;
     N.decoInfo = repartirDeco(N, rng.derivar('deco'));
@@ -446,10 +477,12 @@
       if (e.mecanica === 'antorchas' && e.objetos.length !== 4) f.push('antorchas mal');
       if (e.mecanica === 'empujar_carreta' && e.pads.filter(p => p.correcto).length !== 1) f.push('carreta sin pad correcto');
       if (e.mecanica === 'espejos' && (e.objetos.length !== 3 || e.objetos.filter(o => o.correcto).length !== 1 || e.objetos[e.mec.estado].correcto)) f.push('espejos mal');
+      if (e.mecanica === 'tambores' && !(e.tam && e.objetos.length === e.tam.n && e.tam.n >= 3 && e.tam.n <= 6 && e.objetos.some(o => o.k === e.tam.n - 1 && o.valor === e.tam.t * e.tam.n) && e.objetos.some((o, i) => o.k !== i))) f.push('tambores mal');
       if (e.mecanica === 'balancin' && !(e.bal && e.bal.b * e.bal.t === e.bal.N && e.bal.b >= 2 && e.bal.b <= 8)) f.push('balancin mal');
     });
     for (let i = 1; i < N.suelo.length; i++) if (N.suelo[i].x0 < N.suelo[i - 1].x1) f.push('suelos solapados');
-    if (N.est.length !== 16) f.push('faltan estaciones: ' + N.est.length);
+    const esperadas = N.params && N.params.templo ? 22 : 16;   // 8 + 8 (bosque y cueva) + 6 del Templo
+    if (N.est.length !== esperadas) f.push('faltan estaciones: ' + N.est.length + ' (esperadas ' + esperadas + ')');
     // las rejas se abren al resolver su reto y se hacen altas a propósito (con doble salto, planeo o gancho no se pueden saltar);
     // las paredes de chimenea flotan: por debajo se camina, así que no deben bajar de G-150
     N.muros.forEach(m => {

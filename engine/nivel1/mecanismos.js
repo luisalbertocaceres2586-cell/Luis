@@ -17,7 +17,9 @@
     'polea', 'balancin_tabla', 'pivote_piedra', 'contrapeso_roca', 'pesa_pequena'];
   const im = {}; let cargando = false;
   function cargar() { if (cargando) return; cargando = true; NOM.forEach(n => { const i = new Image(); i.onload = () => { im[n] = i; }; i.onerror = () => console.warn('[mecanismos] falta', n); i.src = A + n + '.png'; }); }
-  M.imagenes = im; cargar();
+  const EXTRA = { tambor_taiko: 'assets/nivel1/items_jefe/tambor_taiko.png', palanca_off: 'assets/nivel1/objetos_extra/palanca_apagada.png', palanca_on: 'assets/nivel1/objetos_extra/palanca_encendida.png' };
+  function cargarExtra() { Object.keys(EXTRA).forEach(n => { const i = new Image(); i.onload = () => { im[n] = i; }; i.onerror = () => console.warn('[mecanismos] falta', n); i.src = EXTRA[n]; }); }
+  M.imagenes = im; cargar(); cargarExtra();
 
   const FUENTE = 'Lilita One,Inter,system-ui,sans-serif';
   const lista = tipo => S().est.filter(e => e.mecanica === tipo);
@@ -195,19 +197,139 @@
   }
 
   // =====================================================================================================================
+  //  TAMBORES DE RITMO  (zona del Templo)
+  // =====================================================================================================================
+  let audio = null;
+  function tono(k) {   // una nota por tambor (do-re-mi…) para que el ritmo se OIGA; si el navegador no deja, no pasa nada
+    try {
+      audio = audio || new (window.AudioContext || window.webkitAudioContext)(); if (audio.state === 'suspended') audio.resume();
+      const o = audio.createOscillator(), g = audio.createGain(), f = [261.6, 293.7, 329.6, 392, 440, 523.3][k % 6], t = audio.currentTime;
+      o.type = 'triangle'; o.frequency.value = f; g.gain.setValueAtTime(.16, t); g.gain.exponentialRampToValueAtTime(.001, t + .45); o.connect(g); g.connect(audio.destination); o.start(t); o.stop(t + .5);
+    } catch (e) { /* sin sonido */ }
+  }
+  const CAJA_TAMBOR = d => rect(d.x - 72, G - 175, 144, 180);
+  function pasoTambores(e, dt) {
+    const s = S(), T = e.tam, h = s.h; if (T.t0 === undefined) { T.t0 = 0; T.fase = 'espera'; T.demo = 0; T.cd = 0; T.glow = {}; T.flash = {}; T.dado = {}; T.pausa = 0; T.dicho = false; }
+    T.t0 += dt; T.cd = Math.max(0, T.cd - dt);
+    Object.keys(T.glow).forEach(k => { if (T.glow[k] < 50) T.glow[k] = Math.max(0, T.glow[k] - dt); }); Object.keys(T.flash).forEach(k => { T.flash[k] = Math.max(0, T.flash[k] - dt); });
+    if (e.resuelta) { if (T.fase !== 'fin') { T.fase = 'fin'; e.objetos.forEach(d => { T.glow[d.k] = 99; }); } return; }
+    const primero = e.objetos[0];
+    if (T.fase === 'espera') { if (Math.abs(h.x - primero.x) < 760) { T.fase = 'demo'; T.demo = 0; T.dado = {}; if (!T.dicho) { T.dicho = true; s.aviso = { t: 4.4, s: 'TAMBORES: escucha el ritmo (cuenta de ' + T.t + ' en ' + T.t + ') y repítelo con la espada (C)' }; } } return; }
+    if (T.fase === 'pausa') { T.pausa -= dt; if (T.pausa <= 0) { T.fase = 'demo'; T.demo = 0; T.dado = {}; } return; }
+    if (T.fase === 'demo') {
+      T.demo += dt; const tm = L.tiemposDemo(T.n);
+      tm.forEach((t0, k) => { if (T.demo >= t0 && !T.dado[k]) { T.dado[k] = true; T.glow[k] = .6; tono(k); const d = e.objetos.find(q => q.k === k); core.chispas(d.x, d.y - 120, 6, '#ffd36a'); } });
+      if (T.demo > tm[T.n - 1] + .9) { T.fase = 'juego'; T.sig = 0; Object.keys(T.glow).forEach(k => { T.glow[k] = 0; }); s.aviso = { t: 2.4, s: '¡TU TURNO! Golpea los tambores en el mismo orden' }; }
+      return;
+    }
+    // fase de juego: un golpe de espada = un tambor (el más cercano al frente del héroe)
+    if (T.cd > 0) return; const c = s.tajo; let d = null;
+    if (c) { let mejor = 1e9; e.objetos.forEach(q => { if (cruza(c, CAJA_TAMBOR(q))) { const dd = Math.abs(q.x - (h.x + h.dir * 70)); if (dd < mejor) { mejor = dd; d = q; } } }); }
+    if (!d) s.shur.forEach(q => { if (d || q.golpe || q.obj) return; e.objetos.forEach(t => { if (!d && cruza(rect(q.x - 16, q.y - 16, 32, 32), CAJA_TAMBOR(t))) { d = t; q.golpe = true; q.t = 0; } }); });
+    if (!d) return;
+    T.cd = .28; const v = L.golpeTambor(T.sig, d.k, T.n); tono(d.k); core.chispas(d.x, d.y - 110, 10, '#ffd36a');
+    if (v === 'mal') {
+      T.flash[d.k] = .8; T.sig = 0; Object.keys(T.glow).forEach(k => { T.glow[k] = 0; }); resolver(e, false, d.x, d.y - 120); core.texto(d.x, d.y - 190, 'Escucha otra vez', '#ffb3a8'); s.shake = Math.max(s.shake || 0, .1);
+      T.fase = 'pausa'; T.pausa = 1.3;
+    } else {
+      T.glow[d.k] = 99; T.sig++;
+      if (v === 'termina') { resolver(e, true, d.x, d.y - 120); core.chispas(d.x, d.y - 120, 32, '#ffe27a'); }
+    }
+  }
+  function dibujarTambores(e, s) {
+    const T = e.tam, c = cx(); if (T.t0 === undefined) return; const im0 = im.tambor_taiko; if (!im0) return;
+    const w = 150, h = im0.height * w / im0.width;
+    e.objetos.forEach(d => {
+      const x = d.x - s.cam, g = T.glow[d.k] || 0, f = T.flash[d.k] || 0, vivo = g > 0, k = vivo ? 1 + (g < 50 ? Math.sin(Math.min(g, .6) / .6 * Math.PI) * .06 : 0) : 1;
+      c.save(); c.translate(x, G + 4); c.scale(k, k); c.drawImage(im0, -w / 2, -h, w, h); c.restore();
+      if (vivo || f > 0) { c.save(); c.globalCompositeOperation = 'lighter'; const a = g > 50 ? .55 : Math.min(1, g / .5) * .8, gr = c.createRadialGradient(x, G - h * .5, 6, x, G - h * .5, 120); gr.addColorStop(0, f > 0 ? 'rgba(255,80,50,' + f + ')' : 'rgba(255,210,100,' + a + ')'); gr.addColorStop(1, 'rgba(255,150,50,0)'); c.fillStyle = gr; c.fillRect(x - 130, G - h * .5 - 130, 260, 260); c.restore(); }
+      etiqueta(String(d.valor), x, G - h * .46, 34, f > 0 ? '#ff9a8a' : g > 50 ? '#9ff5b8' : '#fff');
+    });
+    // progreso: una fila de puntitos sobre los tambores (cuántos llevas del ritmo)
+    const cxm = (e.objetos[0].x + e.objetos[e.objetos.length - 1].x) / 2 - s.cam, py = G - h - 46;
+    for (let i = 0; i < T.n; i++) { c.beginPath(); c.arc(cxm + (i - (T.n - 1) / 2) * 30, py, 9, 0, 7); const on = e.resuelta || i < (T.sig || 0), pulso = T.fase === 'demo' && T.dado && T.dado[i]; c.fillStyle = on ? '#9ff5b8' : pulso ? '#ffd36a' : 'rgba(255,255,255,.25)'; c.fill(); c.lineWidth = 3; c.strokeStyle = 'rgba(10,6,28,.85)'; c.stroke(); }
+    if (T.fase === 'demo') etiqueta('🥁 escucha…', cxm, py - 34, 26, '#ffe27a'); else if (T.fase === 'juego' && !e.resuelta) etiqueta('tu turno', cxm, py - 34, 26, '#ffe27a');
+  }
+
+  // =====================================================================================================================
+  //  LABERINTO DE COMPUERTAS  (zona del Templo): palancas que cambian compuertas
+  // =====================================================================================================================
+  const COL = { rojo: '#ff5a4e', azul: '#4ea8ff', verde: '#5fe07a', dorado: '#ffd24a' };
+  function labs() {
+    const s = S(), N = s.N; if (!N._mec) N._mec = { pal: N.elem.filter(q => q.t === 'palancaT'), pan: N.elem.filter(q => q.t === 'labPanel') };
+    return N._mec;
+  }
+  const rejasDe = (ids) => S().N.muros.filter(m => ids.indexOf(m.id) >= 0);
+  function labAbierto(p) { return rejasDe(p.ids).every(m => m.abierta); }
+  function pasoLaberintos(dt) {
+    const s = S(), h = s.h, Q = labs(); if (!Q.pal.length) return;
+    Q.pal.forEach(l => { l.cd = Math.max(0, (l.cd || 0) - dt); });
+    Q.pan.forEach(p => {
+      if (Math.abs(h.x - p.x) > 900) return; p.cd = Math.max(0, (p.cd || 0) - dt);
+      if (!p.dicho) { p.dicho = true; p.golpes = 0; p.ayuda = 0; }
+      const pals = Q.pal.filter(l => l.lab === p.k);
+      // un solo golpe de espada mueve UNA palanca (la más cercana al frente del héroe); los shuriken no cuentan (así nadie se queda encerrado)
+      if (p.cd <= 0 && s.tajo) {
+        let l = null, mejor = 1e9; pals.forEach(q => { if (cruza(s.tajo, rect(q.x - 42, q.y - 100, 84, 110))) { const d = Math.abs(q.x - (h.x + h.dir * 70)); if (d < mejor) { mejor = d; l = q; } } });
+        if (l) {
+          p.cd = .4; l.on = !l.on; p.golpes++; rejasDe(l.toggles).forEach(m => { if (m.abierta && Math.abs(h.x - m.x) < 90) return; m.abierta = !m.abierta; core.chispas(m.x + 18, G - 260, 10, m.abierta ? '#8dff9d' : '#ff8a7a'); });
+          core.chispas(l.x, l.y - 60, 14, COL[l.color] || '#ffe27a'); core.texto(l.x, l.y - 130, '¡CLAC!', COL[l.color] || '#ffe27a'); s.shake = Math.max(s.shake || 0, .05);
+          if (!p.hecho && labAbierto(p)) { p.hecho = true; s.aviso = { t: 2.6, s: '¡TODAS LAS COMPUERTAS ABIERTAS!' }; rejasDe(p.ids).forEach(m => core.chispas(m.x + 18, G - 200, 18, '#8dff9d')); }
+          // ayuda: tras 12 golpes sin resolver, dice qué palancas tirar (calculado desde el estado actual)
+          else if (!p.hecho && p.golpes - p.ayuda * 12 >= 12) {
+            const M = pals.map(q => rejasDe(p.ids).map(m => q.toggles.indexOf(m.id) >= 0)), est = rejasDe(p.ids).map(m => !!m.abierta), sol = L.minimaSolucion(M, est);
+            if (sol) { p.ayuda++; s.aviso = { t: 5, s: 'PISTA: tira ' + (sol.length === 1 ? 'la palanca ' : 'las palancas ') + sol.map(i => pals[i].color).join(' y ') + ' (una vez cada una)' }; }
+          }
+        }
+      }
+      if (!p.visto && Math.abs(h.x - p.x) < 520) { p.visto = true; s.aviso = { t: 4.6, s: 'LABERINTO: cada palanca cambia algunas compuertas. ¡Deja TODAS abiertas! (espada C)' }; }
+    });
+  }
+  function dibujarLaberinto(capa, s) {
+    const c = cx(), Q = labs(); if (!Q.pal.length) return;
+    if (capa === 'atras') {
+      Q.pal.forEach(l => {
+        const x = l.x - s.cam; if (x < -150 || x > 1430) return; const o = l.on ? im.palanca_on : im.palanca_off; if (!o) return;
+        const bw = im.palanca_off ? im.palanca_off.width : o.width, w = 105 * o.width / bw, hh = o.height * w / o.width; c.drawImage(o, x - w / 2, l.y + 2 - hh, w, hh);
+        const col = COL[l.color] || '#fff', gy = l.y - 124 + Math.sin(s.t * 3 + l.x) * 3;
+        c.save(); c.globalCompositeOperation = 'lighter'; const g = c.createRadialGradient(x, gy, 2, x, gy, 30); g.addColorStop(0, col); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(x - 32, gy - 32, 64, 64); c.restore();
+        c.beginPath(); c.arc(x, gy, 11, 0, 7); c.fillStyle = col; c.fill(); c.lineWidth = 3.5; c.strokeStyle = 'rgba(10,6,28,.9)'; c.stroke();
+      });
+      Q.pan.forEach(p => {   // tablero de luces: una por compuerta (verde = abierta, roja = cerrada)
+        const rs = rejasDe(p.ids), x = p.x - s.cam, y = G - 292; if (x < -200 || x > 1480) return;
+        const wb = rs.length * 46 + 22; c.save(); c.fillStyle = 'rgba(14,10,36,.72)'; c.strokeStyle = 'rgba(255,226,122,.55)'; c.lineWidth = 3; c.beginPath(); c.roundRect(x - wb / 2, y - 26, wb, 52, 14); c.fill(); c.stroke(); c.restore();
+        rs.forEach((m, i) => { const lx = x - wb / 2 + 33 + i * 46; c.beginPath(); c.arc(lx, y, 14, 0, 7); c.fillStyle = m.abierta ? '#5ff08a' : '#ff5a4e'; c.fill(); c.lineWidth = 3; c.strokeStyle = 'rgba(10,6,28,.9)'; c.stroke(); etiqueta(String(i + 1), lx, y + 1, 17, '#10102a'); });
+      });
+    } else if (capa === 'frente') {   // sobre cada compuerta: su número y los puntitos de colores de las palancas que la cambian
+      Q.pan.forEach(p => {
+        const rs = rejasDe(p.ids); rs.forEach((m, i) => {
+          const x = m.x + m.w / 2 - s.cam; if (x < -80 || x > 1360 || Math.abs(s.h.x - m.x) > 1500) return;
+          const pals = Q.pal.filter(l => l.lab === p.k && l.toggles.indexOf(m.id) >= 0), y = G - 486;
+          c.save(); c.fillStyle = 'rgba(14,10,36,.78)'; c.strokeStyle = m.abierta ? '#5ff08a' : '#ff5a4e'; c.lineWidth = 3; c.beginPath(); c.roundRect(x - 34, y - 24, 68, 48, 12); c.fill(); c.stroke(); c.restore();
+          etiqueta(String(i + 1), x - 16, y - 1, 24, m.abierta ? '#9ff5b8' : '#ffb3a8');
+          pals.forEach((l, j) => { c.beginPath(); c.arc(x + 6 + (j - (pals.length - 1) / 2) * 16 + 8, y - 1, 6.5, 0, 7); c.fillStyle = COL[l.color] || '#fff'; c.fill(); c.lineWidth = 2; c.strokeStyle = 'rgba(10,6,28,.9)'; c.stroke(); });
+        });
+      });
+    }
+  }
+
+  // =====================================================================================================================
   //  ganchos de elementos.js
   // =====================================================================================================================
   M.paso = function (dt) {
     cargar(); const s = S(); if (!s || !s.est) return;
-    s.est.forEach(e => { if (!cerca(e, 1700)) return; if (e.mecanica === 'espejos') pasoEspejo(e, dt); else if (e.mecanica === 'balancin') pasoBalancin(e, dt); });
+    s.est.forEach(e => { if (!cerca(e, 1700)) return; if (e.mecanica === 'espejos') pasoEspejo(e, dt); else if (e.mecanica === 'balancin') pasoBalancin(e, dt); else if (e.mecanica === 'tambores') pasoTambores(e, dt); });
+    pasoLaberintos(dt);
   };
-  M.alReaparecer = function () {   // al reaparecer: lo resuelto queda resuelto; un balancín a medias se vacía
+  M.alReaparecer = function () {
+    { const s0 = S(); if (s0 && s0.est) s0.est.forEach(e => { if (e.mecanica === 'tambores' && e.tam && !e.resuelta) { e.tam.fase = 'espera'; e.tam.sig = 0; e.tam.glow = {}; e.tam.flash = {}; } }); }   // al reaparecer: lo resuelto queda resuelto; un balancín a medias se vacía
     const s = S(); if (!s || !s.est) return;
     s.est.forEach(e => { if (e.mecanica === 'balancin' && e.bal && !e.resuelta) { e.bal.total = 0; e.bal.pesas = 0; e.bal.cae = []; e.bal.pasa = 0; e.bal.ang = 0; e.bal.vel = 0; } });
   };
   M.dibujar = function (capa) {
-    if (capa !== 'atras') return; const s = S(); if (!s || !s.est) return;
+    const s = S(); if (!s || !s.est) return; if (capa === 'atras' || capa === 'frente') dibujarLaberinto(capa, s); if (capa !== 'atras') return;
     s.est.forEach(e => {
+      if (e.mecanica === 'tambores' && e.x0 < s.cam + 1280 + 200 && e.x0 + e.ancho > s.cam - 200) dibujarTambores(e, s);
       if (!(e.mecanica === 'espejos' || e.mecanica === 'balancin') || e.x0 > s.cam + 1280 + 200 || e.x0 + e.ancho < s.cam - 200) return;
       if (e.mecanica === 'espejos') {
         const m = e.mec; if (m.t === undefined) return;
