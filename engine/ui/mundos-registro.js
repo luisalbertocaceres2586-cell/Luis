@@ -165,6 +165,35 @@
         return { estado: est, estrellas: numero(n.estrellas), mejor: numero(n.mejor), veces: numero(n.intentos) };
       },
       url: p => 'nivel4.html?' + qs(p)
+    },
+    {
+      id: 'diorama',
+      nombre: 'Senda en Diorama 3D',
+      nivel: 'MUNDO 6',
+      lema: 'El viaje del Mundo 1 con un bosque en profundidad 3D: islas flotantes, cerezos y luciérnagas.',
+      tablas: 'Entrenamiento mixto',
+      duracion: '25–40 min',
+      dificultad: 1,
+      acento: '#ff8fc0', acento2: '#c2487f',
+      cielo: ['#2b2468', '#ff8f6b'],
+      fases: [{ nombre: 'Bosque diorama', far: EN + 'backgrounds/scenery/floating_islands_sakura.png', suelo: ['#7a3f6e', '#2a1230'] }],
+      flota: EN + 'backgrounds/scenery/floating_islands_sakura.png',
+      props: [
+        { img: N1 + 'decorado_extra/cerezo_sakura.png', x: 8, h: 66, capa: 'medio' },
+        { img: N1 + 'decorado/torii_activo.png', x: 40, h: 56, capa: 'medio' },
+        { img: N1 + 'decorado_extra/cerezo_sakura.png', x: 70, h: 60, capa: 'medio' },
+        { img: N1 + 'decorado/farol_templo.png', x: 88, h: 44, capa: 'cerca' }
+      ],
+      extra: { img: N1 + 'enemigos/ninja_sombra.png', lado: 'izq', h: 40, y: 0 },
+      heroe: 'corre',
+      demo: { tipo: 'lateral' },
+      particulas: 'petalos',
+      progreso: p => {
+        const n = (p && p.nivel6) || {};
+        const est = numero(n.completados) > 0 ? 'completado' : (numero(n.intentos) > 0 ? 'en_curso' : 'nuevo');
+        return { estado: est, estrellas: 0, veces: numero(n.completados) };
+      },
+      url: p => 'nivel6.html?' + qs(p)
     }
   ];
 
@@ -182,28 +211,15 @@
   }
   function obtener(id) { return lista.find(m => m.id === id) || null; }
 
-  /** Candados por progreso: para cada mundo de la ruta (sin "Próximamente" ni Clásico), dice si está bloqueado
-   *  y qué mundo hay que terminar antes. Reglas:
-   *   - el primer mundo siempre está abierto;
-   *   - un mundo se abre al TERMINAR el anterior;
-   *   - un mundo que el jugador ya empezó o terminó nunca se vuelve a bloquear (no se castiga a quien ya jugaba);
-   *   - modo libre (perfil.mundos.libre === true) abre todos: útil para docentes, padres o pruebas.
+  /** Candados por progreso: DESACTIVADOS. Todos los mundos de la ruta están siempre abiertos para que
+   *  el jugador elija el mundo que más le guste, en el orden que quiera. Se conserva la función (y su forma de
+   *  respuesta) para que el selector y las pruebas sigan funcionando; si algún día se quiere volver a bloquear,
+   *  basta con recuperar la regla "un mundo se abre al terminar el anterior" aquí.
    *  @returns {Record<string, {bloqueado: boolean, requiere: string|null, requiereNombre: string|null}>} */
   function candados(perfil) {
     /** @type {Record<string, {bloqueado: boolean, requiere: string|null, requiereNombre: string|null}>} */
     const out = {};
-    const libre = !!(perfil && perfil.mundos && perfil.mundos.libre === true);
-    const ruta = lista.filter(m => !m.fueraDeProgreso && !m.bloqueado);
-    ruta.forEach((m, i) => {
-      const previo = i > 0 ? ruta[i - 1] : null;
-      let bloqueado = false;
-      if (previo && !libre) {
-        const propio = m.progreso ? m.progreso(perfil) : { estado: 'nuevo' };
-        const prev = previo.progreso ? previo.progreso(perfil) : { estado: 'nuevo' };
-        bloqueado = prev.estado !== 'completado' && propio.estado === 'nuevo';
-      }
-      out[m.id] = { bloqueado, requiere: bloqueado && previo ? previo.id : null, requiereNombre: bloqueado && previo ? previo.nombre : null };
-    });
+    lista.filter(m => !m.fueraDeProgreso && !m.bloqueado).forEach(m => { out[m.id] = { bloqueado: false, requiere: null, requiereNombre: null }; });
     return out;
   }
 

@@ -1,0 +1,28 @@
+/* NINJA X — Portada 3D: escena en capas con los PNG/WebP de assets/intro-2026 (sin SVG) */
+.p3d{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden;perspective:1000px;opacity:0;transition:opacity 1.2s}
+.p3d.on{opacity:1}
+.p3d-dolly,.p3d-world{position:absolute;inset:0;transform-style:preserve-3d}
+.p3d.on .p3d-dolly{animation:p3Dolly 3.6s cubic-bezier(.2,.75,.2,1) both}
+.p3d-world{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));will-change:transform}
+.p3d-i{position:absolute;display:block;height:auto;max-width:none;transform:translateZ(var(--z,0px)) scale(var(--s,1));filter:var(--f,none)}
+.p3d.on .p3d-i{animation:p3Rise 1.4s cubic-bezier(.2,.9,.3,1) both;animation-delay:var(--d,0s)}
+.p3d-i.fl{animation:p3Rise 1.4s var(--d,0s) both,p3Bob var(--t,6s) ease-in-out calc(var(--d,0s) + 1.4s) infinite}
+.p3d-i.dr{animation:p3Rise 1.4s var(--d,0s) both,p3Drift var(--t,70s) ease-in-out calc(var(--d,0s) + 1.4s) infinite alternate}
+.p3d-rays{position:absolute;right:-20vmax;top:-30vmax;width:90vmax;height:90vmax;background:repeating-conic-gradient(from 0deg,rgba(190,220,255,.13) 0 6deg,transparent 6deg 18deg);-webkit-mask:radial-gradient(circle,#000 0,transparent 62%);mask:radial-gradient(circle,#000 0,transparent 62%);mix-blend-mode:screen;animation:p3Spin 160s linear infinite;transform:translateZ(-520px) scale(1.5)}
+.p3d-aura{-webkit-mask:radial-gradient(closest-side,#000 72%,transparent);mask:radial-gradient(closest-side,#000 72%,transparent);animation:p3Pulse 3.4s ease-in-out infinite!important}
+.p3d-fog{position:absolute;left:-12%;right:-12%;bottom:-6%;height:42%;background:linear-gradient(0deg,rgba(6,2,22,.92),rgba(40,12,70,.35) 55%,transparent);transform:translateZ(60px) scale(.9)}
+.p3d-vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 38%,rgba(4,1,16,.78))}
+.p3d canvas{position:absolute;inset:0;width:100%;height:100%}
+.p3d-side{display:none}
+@media (min-width:980px){.p3d-side{display:block}}
+/* botones secundarios con las placas del juego */
+#S0 .brow .pbtn.gh,#S0 #achievementsButton{background:url(assets/intro-2026/interfaz/boton_secundario.webp) center/100% 100% no-repeat!important;border:0!important;box-shadow:none!important;color:#fff;text-shadow:0 2px 4px #12002e,0 0 10px rgba(180,120,255,.7);min-height:46px;transition:transform .2s,filter .2s}
+#S0 .brow .pbtn.gh:hover,#S0 #achievementsButton:hover,#S0 .brow .pbtn.gh:focus-visible{transform:translateY(-3px) scale(1.04);filter:brightness(1.25) drop-shadow(0 0 14px rgba(255,170,230,.7));outline:none}
+#S0 .heroPick{animation:p3Rise 1.2s 1.6s both}
+@keyframes p3Dolly{from{transform:translateZ(340px) scale(1.14)}to{transform:none}}
+@keyframes p3Rise{from{opacity:0;margin-top:50px}to{opacity:var(--o,1);margin-top:0}}
+@keyframes p3Bob{50%{translate:0 -14px}}
+@keyframes p3Drift{from{translate:-4vw 0}to{translate:5vw 0}}
+@keyframes p3Spin{to{rotate:360deg}}
+@keyframes p3Pulse{50%{opacity:.55;scale:1.06}}
+@media (prefers-reduced-motion:reduce){.p3d *{animation:none!important}}

@@ -63,7 +63,7 @@
   }
   /* viento: -1..1, con calmas y ráfagas; cambia de dirección solo */
   const ondaViento = (t, fase) => clamp(.62 * Math.sin(t * .42 + fase) + .5 * Math.sin(t * 1.25 + fase * 2.3), -1, 1);
-  const zonaDe = (N, x) => (x > N.cueva.x + 120 ? 'cueva' : 'bosque');
+  const zonaDe = (N, x) => (N.templo && x > N.templo.x + 120 ? 'bosque' : x > N.cueva.x + 120 ? 'cueva' : 'bosque');   // el Templo es al aire libre: usa los eventos del bosque
   /* superficie más alta bajo x (suelo o plataforma), o null si es un hueco */
   function superficie(N, x) {
     let y = null;

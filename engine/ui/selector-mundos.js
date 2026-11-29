@@ -479,6 +479,7 @@
     // al reabrir, se enfoca el mundo sugerido y se centra
     const foco = tarjetas[first >= 0 ? first : 0];
     setTimeout(() => { if (!R) return; try { foco.card.focus({ preventScroll: true }); foco.card.scrollIntoView({ inline: 'center', block: 'nearest' }); } catch (e) {} }, 60);
+    if (root.NJ_PRECARGA && sig) root.NJ_PRECARGA.mundo(sig);   // baja en segundo plano el arte del próximo nivel
     R.raf = root.requestAnimationFrame(bucle);
 
     // ayuda para la primera visita de cada jugador

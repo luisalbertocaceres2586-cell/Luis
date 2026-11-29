@@ -17,12 +17,16 @@ function generar() {
   const A = [...activos].sort(), C = [...codigo].sort();
   const bytes = A.reduce((s, f) => s + tam(f), 0) + C.reduce((s, f) => s + tam(f), 0);
   const huella = crypto.createHash('sha1').update(A.concat(C).map(f => f + ':' + tam(f)).join('\n')).digest('hex').slice(0, 10);
+  // recursos propios de cada nivel (carpeta /nivelN/): los usa engine/core/precarga-niveles.js para bajar el nivel siguiente en segundo plano
+  const niveles = {};
+  for (const f of A) { const m = f.match(/\/(nivel\d+)\//); if (m) (niveles[m[1]] = niveles[m[1]] || []).push(f); }
   return {
     _nota: 'Generado por tools/generar_precache.js (lo hace solo GitHub al publicar). No editar a mano.',
     v: huella,
     mb: +(bytes / 1048576).toFixed(1),
     codigo: C,
     activos: A,
+    niveles,
   };
 }
 
