@@ -18,3 +18,9 @@ Ahora también: `potenciadores/reloj` = «tiempo ninja» (la pista va a 62 % dur
 Paisajes completos de los 6 mundos en `mundos/`: pano_bambu, pano_sakura, pano_aldea, pano_lava, pano_hielo, pano_trueno (JPG de 1160 px; originales en `assets/_originales/nivel3_arte/`).
 
 Decorado de los costados (Bambú, Aldea, Hielo y Trueno): se reutiliza el arte de `assets/nivel1/decorado/` y `assets/nivel2/extras/`; los faroles y el toro de piedra se copiaron a `mundos/lights/` para conservar su brillo.
+
+## v12 · arte nuevo (dibujado en vectores, fuentes en `assets/_originales/nivel3_arte_vectores/`)
+- `guardianes/g0…g5` — un guardián de frente por mundo (Panda, Cerezo, Farolillo, Dragón, Golem de Cristal, Raijin). Salen al final de cada mundo (el 6.º antes del jefe) con 3 preguntas seguidas.
+- `obstaculos/puente_hueco` — tablones rotos del hueco del puente (se pinta por franjas para dar perspectiva).
+- `mundos/pano_*_loop.jpg` — los 6 panoramas SIN costura; el motor los desliza en bucle. Los `pano_*.jpg` originales quedan de respaldo.
+- Los farolillos de cristal del mundo de hielo se dibujan por código (`cristalOrbe`), no son imagen.
