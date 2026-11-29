@@ -114,7 +114,9 @@
         if ((S.z || 0) > 8 && p.z <= 8) u.golpe(.012, 0, 0);
         if (p.z > 15 && (S.z || 0) <= 1) { u.golpe(.02, 0, 0); u.empuje(0, 8); }
       }
-      par.speed = clamp(S.boost || 0, 0, 1) * .8 + (S.vuelo ? .25 : 0);
+      // velocidad: el impulso marca las líneas fuertes; además, al avanzar el recorrido (la velocidad sube con cada pregunta) quedan unas líneas suaves de fondo
+      const crucero = (S.fase === 'tut' || S.jefe || S.vuelo) ? 0 : clamp(((S.v || 0) - 205) / 70, 0, 1) * .2;
+      par.speed = clamp(S.boost || 0, 0, 1) * .8 + (S.vuelo ? .25 : 0) + crucero;
       par.bars = S.jefe ? 1 : 0; par.zoom = (S.caido > 0 ? .03 : 0) + (S.jefe ? .01 : 0);
       par.roll = (S.vuelo ? Math.sin((S.t || 0) * 1.5) * .006 : 0);
       par.fin = S.est === 'gano' ? 1 : 0; par.latido = (S.vidas === 1 && !(S.caido > 0) && S.est === 'play') || S.caido > 0;

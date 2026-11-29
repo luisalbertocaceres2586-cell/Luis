@@ -59,4 +59,11 @@ ok('un error dentro del adaptador apaga la cámara sin romper el juego', () => {
   const { motor } = cargar(); const m = motor({ W: 100, H: 100, estado: () => ({}), pausado: () => false, leer() { throw new Error('boom'); } }); const w = console.warn; console.warn = () => { };
   m.antes(fakeCtx()); console.warn = w; assert.strictEqual(m._estado().off, true); const cx = fakeCtx(); m.antes(cx); assert.strictEqual(cx.calls.length, 0);
 });
+ok('Nivel 2: líneas de velocidad suaves al avanzar el recorrido, y ninguna en tutorial ni jefe', () => {
+  const S = s2(); S.v = 262; S.fase = 'ruta'; globalThis.Nivel2 = { _estado: () => S }; const { n2 } = cargar();
+  for (let i = 0; i < 90; i++) n2.antes(fakeCtx());
+  const E = n2._estado(); assert(E.speed > .08 && E.speed < .3, 'crucero suave: ' + E.speed);
+  S.fase = 'tut'; for (let i = 0; i < 90; i++) n2.antes(fakeCtx()); assert(E.speed < .05, 'sin líneas en el tutorial');
+  S.fase = 'ruta'; S.v = 200; for (let i = 0; i < 90; i++) n2.antes(fakeCtx()); assert(E.speed < .05, 'sin líneas a velocidad base');
+});
 console.log(n + ' pruebas OK');
