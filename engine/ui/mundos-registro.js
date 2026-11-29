@@ -170,7 +170,7 @@
       id: 'diorama',
       nombre: 'Senda en Diorama 3D',
       nivel: 'MUNDO 6',
-      lema: 'El viaje del Mundo 1 con un bosque en profundidad 3D: islas flotantes, cerezos y luciérnagas.',
+      lema: 'Un diorama 3D de verdad: corre y salta también hacia el fondo, de isla flotante en isla flotante.',
       tablas: 'Entrenamiento mixto',
       duracion: '25–40 min',
       dificultad: 1,
