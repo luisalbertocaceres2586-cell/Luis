@@ -261,9 +261,45 @@
       if (p.estado === 'cruje') { p.t -= dt; if (p.t <= 0) { p.estado = 'caida'; p.vy = 0; p.reset = 3.2; } }
       if (p.estado === 'caida') { p.vy += 1500 * dt; p.cy = (p.cy || 0) + p.vy * dt; if (p.fragil) { p.reset -= dt; if (p.reset <= 0 && Math.abs(S.h.x - p.x) > 260) { p.estado = 'firme'; p.cy = 0; } } }
       p.dX = p.X - ox; p.dY = p.Y - oy;
+      if (formaDe(p)) {   // estructura con peso (puente): se hunde donde pisa el héroe, se sacude al aterrizar y rebota al irse
+        const h = S.h, sg = p.sag || (p.sag = N1col.nuevo()), sobre = !!(h.suelo && h.pisando && h.pisando.tipo === 'plat' && h.pisando.p === p && h.muerto <= 0);
+        if (sg.sobre && !sobre && !h.suelo && h.vy < -150) N1col.despegue(sg);
+        N1col.paso(sg, dt, { sobre, u: (h.x - p.X) / p.w, anda: Math.abs(h.vx) > 40, t: S.t }); sg.sobre = sobre;
+      }
     });
   }
   const platY = p => p.Y + (p.cy || 0);
+
+  // ============ forma del piso de las estructuras ============
+  // Las plataformas planas siguen usando su línea horizontal. El puente de cuerda usa el perfil REAL de su dibujo (colgante.js): el héroe
+  // sube y baja con las tablas, y el puente se hunde con su peso. formaDe(p) devuelve null para todo lo que no tenga perfil.
+  const FORMA_IMG = { puente: 'puente' }, formaCache = new WeakMap();
+  function formaImg(im) {
+    if (formaCache.has(im)) return formaCache.get(im);
+    let pf = null;
+    try {
+      const w = Math.min(240, im.width), h = Math.round(im.height * w / im.width), c = document.createElement('canvas'); c.width = w; c.height = h;
+      const x = c.getContext('2d'); x.drawImage(im, 0, 0, w, h); const d = x.getImageData(0, 0, w, h).data, a = new Uint8Array(w * h);
+      for (let i = 0; i < a.length; i++) a[i] = d[i * 4 + 3];
+      pf = N1col.perfilDesdeAlfa(a, w, h);
+    } catch (e) { console.warn('[Nivel1] perfil del puente', e); }
+    formaCache.set(im, pf); return pf;
+  }
+  function formaDe(p) {
+    if (p._pf !== undefined) return p._pf;
+    const k = FORMA_IMG[p.tipo]; if (!window.N1col || !k) return (p._pf = null);
+    const im = img[k]; if (!im || !im.width) return null;            // la imagen aún no carga: se vuelve a intentar
+    p._pf = formaImg(im); p._hh = im.height * p.w / im.width; return p._pf;
+  }
+  /* y del piso de la plataforma p en la posición x del mundo */
+  function alturaPlat(p, x) {
+    const base = platY(p), pf = formaDe(p); if (!pf) return base;
+    const u = clamp((x - p.X) / p.w, 0, 1);
+    return base + N1col.caida(pf, u, p._hh) + (p.sag ? N1col.desplaza(p.sag, u) : 0);
+  }
+  /* pendiente del piso (dy/dx) en x: positiva = baja hacia la derecha */
+  const pendiente = (p, x) => (alturaPlat(p, x + 12) - alturaPlat(p, x - 12)) / 24;
+  core.alturaPlat = alturaPlat;
 
   // ============ simulación ============
   function bucle(now) {
@@ -284,7 +320,7 @@
     if (h.muerto > 0) { h.muerto -= dt; h.vy += 2300 * dt; h.y += h.vy * dt; if (h.muerto <= 0) reaparecer(); return; }
     if (window.N1dir) N1dir.paso(dt);   // observa al jugador, sortea eventos y fija S.mod
     actualizarPlataformas(dt);
-    if (h.pisando && h.pisando.tipo === 'plat' && h.suelo) { h.x += h.pisando.p.dX; h.y = platY(h.pisando.p); }
+    if (h.pisando && h.pisando.tipo === 'plat' && h.suelo) { h.x += h.pisando.p.dX; h.y = alturaPlat(h.pisando.p, h.x); }
 
     const dirIn = S.apunta ? 0 : (der() ? 1 : 0) - (izq() ? 1 : 0);
     const hab = window.N1hab ? N1hab.antes(dt, dirIn) : { skipMove: false, skipGrav: false, tope: 0 };   // dash, pared, doble salto, planeo, gancho
@@ -303,7 +339,8 @@
     const antesY = h.y; h.y += h.vy * dt; let apoyo = null;
     if (h.vy >= 0) {
       for (const s of N.suelo) if (h.x >= s.x0 - 8 && h.x <= s.x1 + 8 && antesY <= G + 6 && h.y >= G) { apoyo = { y: G, tipo: 'suelo', s }; break; }
-      for (const p of N.plat) { if (p.estado === 'caida') continue; const top = platY(p); if (h.x + h.w / 2 > p.X + 6 && h.x - h.w / 2 < p.X + p.w - 6 && antesY <= top + 8 && h.y >= top) { if (!apoyo || top < apoyo.y) apoyo = { y: top, tipo: 'plat', p }; } }
+      for (const p of N.plat) { if (p.estado === 'caida') continue; const top = alturaPlat(p, h.x); if (h.x + h.w / 2 > p.X + 6 && h.x - h.w / 2 < p.X + p.w - 6) { const pega = p._pf && h.suelo && h.pisando && h.pisando.p === p && h.y < top && top - h.y <= 22;   /* bajando por la curva del puente: se queda pegada al piso, no "vuela" */
+        if ((antesY <= top + 8 && h.y >= top) || pega) { if (!apoyo || top < apoyo.y) apoyo = { y: top, tipo: 'plat', p }; } } }
       for (const m of N.muros) { if (!muroSolido(m)) continue; if (h.x + h.w / 2 > m.x + 4 && h.x - h.w / 2 < m.x + m.w - 4 && antesY <= m.y + 8 && h.y >= m.y) { if (!apoyo || m.y < apoyo.y) apoyo = { y: m.y, tipo: 'muro', m }; } }
       N1elem.apoyos(h, antesY, (top, ref) => { if (!apoyo || top < apoyo.y) apoyo = { y: top, tipo: 'elem', ref }; });
     } else { for (const m of N.muros) { if (muroSolido(m) && h.x + h.w / 2 > m.x && h.x - h.w / 2 < m.x + m.w && antesY - h.h >= m.y + m.h - 4 && h.y - h.h < m.y + m.h) { h.y = m.y + m.h + h.h; h.vy = 80; } } }
@@ -316,8 +353,10 @@
       if (!estaba && h.vy > 500) chispas(h.x, apoyo.y, 5, '#c8b48a');
       h.y = apoyo.y; h.vy = 0; h.suelo = true; h.coyote = S.movil ? .14 : .1; h.pisando = apoyo;
       if (apoyo.tipo === 'suelo' && h.x > apoyo.s.x0 + 70 && h.x < apoyo.s.x1 - 70 && !hayEnemigoCerca()) S.seguro = { x: h.x, y: G };
-      if (apoyo.tipo === 'plat') { const p = apoyo.p; if (p.tipo === 'piedra_num') pisarPiedra(p); if (p.fragil && p.estado === 'firme') { p.estado = 'cruje'; p.t = .4; } }
+      if (apoyo.tipo === 'plat') { const p = apoyo.p; if (!estaba && p.sag) N1col.golpe(p.sag, vyPre, (h.x - p.X) / p.w); if (p.tipo === 'piedra_num') pisarPiedra(p); if (p.fragil && p.estado === 'firme') { p.estado = 'cruje'; p.t = .4; } }
     } else { if (h.suelo && h.vy >= 0) h.coyote = S.movil ? .14 : .1; h.suelo = false; h.pisando = null; }
+    { let ob = 0; if (h.suelo && h.pisando && h.pisando.tipo === 'plat' && h.pisando.p._pf) ob = clamp(Math.atan(pendiente(h.pisando.p, h.x)) * .9, -.42, .42);   // el cuerpo sigue la inclinación de las tablas
+      h.incl = (h.incl || 0) + (ob - (h.incl || 0)) * Math.min(1, dt * 14); if (Math.abs(h.incl) < .002) h.incl = 0; }
     if (window.FisicaVisual) { if (!S.fv) S.fv = FisicaVisual.nuevo(); const ev = FisicaVisual.paso(S.fv, dt, { suelo: h.suelo, vy: h.vy, vyImpacto: vyPre, vx: h.vx, vmax: 340, vref: 1000 }); if (ev && ev.tipo === 'aterriza' && ev.f > .45) chispas(h.x, h.y, 3 + Math.round(5 * ev.f), '#c8b48a'); else if (ev && ev.tipo === 'despega') chispas(h.x, h.y, 3, '#c8b48a'); }
     S.polvoT = (S.polvoT || 0) - dt; if (S.polvoT <= 0 && h.suelo && Math.abs(h.vx) > 150 && h.aturdido <= 0) { S.polvoT = .11; S.part.push({ x: h.x - h.dir * 16, y: h.y - 2, vx: -h.dir * (20 + Math.random() * 50), vy: -(25 + Math.random() * 60), t: .22 + Math.random() * .22, col: S.nivel2 ? '#e0c08a' : S.mezcla > .5 ? '#8fa3b8' : '#c8b48a', r: 2 + Math.random() * 2.5 }); }
     if (h.y > H + 160) { if (h.vida > 1) { h.vida--; texto(h.x, 300, '-1 ♥', '#ff6b6b'); S.shake = .3; reaparecer(); } else { h.vida = 0; h.muerto = .4; } return; }
@@ -658,12 +697,17 @@
       porAncho(img.toriiOn, S.N.meta.x - S.cam, G + 6, 300); porAncho(img.boca, S.N.cueva.x + 250 - S.cam, G + 10, 520);
     }
   }
+  /* puente que se hunde: se dibuja en franjas verticales, cada una desplazada lo que le toca (los postes de los extremos no se mueven) */
+  function dibujarColgante(im, p, dx, y, w, hh) {
+    const n = Math.max(8, Math.ceil(w / 4));
+    for (let i = 0; i < n; i++) { const u0 = i / n, u1 = (i + 1) / n; cx.drawImage(im, u0 * im.width, 0, (u1 - u0) * im.width, im.height, dx + u0 * w, y + N1col.desplaza(p.sag, (u0 + u1) / 2), (u1 - u0) * w + 1, hh); }
+  }
   function plataformas() {
     S.N.plat.forEach(p => {
       if (p.X + p.w < S.cam - 120 || p.X > S.cam + W + 120) return; const top = platY(p); if (p.estado === 'caida' && top > H + 100) return;
       const im = { puente: img.puente, bambu: img.bambu, roca: img.roca, viga: img.viga, piedra: img.piedra, piedra_num: img.piedra, tronco: img.tronco, flores: img.platFlores, losa: img.losa, loto: img.loto, cristal: img.platCristal, hongoPlat: img.hongoPlat }[p.tipo]; if (!im) return;
-      const w = p.tipo === 'piedra_num' ? p.w + 30 : p.w, hh = im.height * w / im.width, so = superficie(im) * hh; let dx = p.X - S.cam - (w - p.w) / 2; if (p.estado === 'cruje') dx += Math.sin(S.t * 70) * 3;
-      sprite(im, dx, top - so, w, hh); if (p.tipo === 'piedra_num' && p.valor !== null && p.valor !== undefined) etiqueta(String(p.valor), p.X + p.w / 2 - S.cam, top - 14, 26, p.fija ? '#fff' : '#ffe27a');
+      const w = p.tipo === 'piedra_num' ? p.w + 30 : p.w, hh = im.height * w / im.width, pf = formaDe(p), so = (pf ? pf.ref : superficie(im)) * hh; let dx = p.X - S.cam - (w - p.w) / 2; if (p.estado === 'cruje') dx += Math.sin(S.t * 70) * 3;
+      if (pf && p.sag && N1col.activo(p.sag)) dibujarColgante(im, p, dx, top - so, w, hh); else sprite(im, dx, top - so, w, hh); if (p.tipo === 'piedra_num' && p.valor !== null && p.valor !== undefined) etiqueta(String(p.valor), p.X + p.w / 2 - S.cam, top - 14, 26, p.fija ? '#fff' : '#ffe27a');
     });
     S.N.tambores.forEach(t => { if (t.x < S.cam - 100 || t.x > S.cam + W + 100) return; const sq = t.rebote > 0 ? 1 - Math.sin(t.rebote * 10) * .12 : 1; cx.save(); cx.translate(t.x - S.cam, t.y + 4); cx.scale(1 / sq, sq); porAncho(t.hongo ? img.hongo : img.taiko, 0, 0, t.hongo ? 120 : 130); cx.restore(); });
     S.N.haz.forEach(z => { if (z.x + z.w < S.cam - 20 || z.x > S.cam + W + 20) return; const k = img.kunai; if (k) { const hh = k.height * (z.w + 30) / k.width; sprite(k, z.x - S.cam - 15, z.y + z.h + 6 - hh, z.w + 30, hh); } });
@@ -758,7 +802,7 @@
     if (window.N1hab) N1hab.sprite = { im, ax, ay, w, hh };
     if (h.inv > 0 && Math.floor(S.t * 20) % 2) return;
     { const al = alturaSombra(h); if (!(window.N1prof && N1prof.sombraHeroe(h, al, ESC_HEROE))) { cx.fillStyle = 'rgba(0,0,0,' + (.25 * (1 - .5 * al)) + ')'; cx.beginPath(); cx.ellipse(h.x - S.cam, (h.pisando ? h.y : G) + 4, 30 * ESC_HEROE * (1 - .3 * al), 7 * ESC_HEROE * (1 - .3 * al), 0, 0, 7); cx.fill(); } }
-    cx.save(); cx.translate(h.x - S.cam, h.y + groundOffset); { const T = fvTransform(h); if (T) { cx.translate(0, T.oy); cx.rotate(T.rot); cx.scale(T.sx, T.sy); } } if (h.dir < 0) cx.scale(-1, 1); cx.drawImage(im, -ax, -ay, w, hh);
+    cx.save(); cx.translate(h.x - S.cam, h.y + groundOffset); if (h.incl) cx.rotate(h.incl); { const T = fvTransform(h); if (T) { cx.translate(0, T.oy); cx.rotate(T.rot); cx.scale(T.sx, T.sy); } } if (h.dir < 0) cx.scale(-1, 1); cx.drawImage(im, -ax, -ay, w, hh);
     if (S.osc > .2 && img.antorchaAnim) { const fw = img.antorchaAnim.width / 10, fr = Math.floor(S.t * 14) % 10; cx.drawImage(img.antorchaAnim, fr * fw, 0, fw, img.antorchaAnim.height, 14 * ESC_HEROE, -112 * ESC_HEROE, 52 * ESC_HEROE, 52 * ESC_HEROE * img.antorchaAnim.height / fw); }
     cx.restore();
     if (h.atk > 0 && !h.tajoAbajo) { const p = 1 - h.atk / .28; cx.save(); cx.translate(h.x - S.cam, h.y - 60 * ESC_HEROE); cx.scale(h.dir, 1); cx.globalAlpha = Math.sin(p * Math.PI) * .9; cx.strokeStyle = '#fff6c2'; cx.lineWidth = 9 * ESC_HEROE; cx.lineCap = 'round'; cx.beginPath(); cx.arc(10 * ESC_HEROE, 0, 86 * ESC_HEROE, -1.1 + p * .9, .35 + p * .9); cx.stroke(); cx.strokeStyle = '#ffc93c'; cx.lineWidth = 4; cx.stroke(); cx.restore(); }
@@ -781,7 +825,7 @@
     const f = arr[Math.min(idx, arr.length - 1)], im = img['h:' + set + ':' + Math.min(idx, arr.length - 1)] || img['h:idle:0']; if (!im || !f) return;
     const s = S.alto, w = f.w * s, hh = f.h * s, ax = f.ax * s, ay = f.ay * s; if (window.N1hab) N1hab.sprite = { im, ax, ay, w, hh }; if (h.inv > 0 && Math.floor(S.t * 20) % 2) return;
     { const al = alturaSombra(h); if (!(window.N1prof && N1prof.sombraHeroe(h, al, ESC_HEROE))) { cx.fillStyle = 'rgba(0,0,0,' + (.25 * (1 - .5 * al)) + ')'; cx.beginPath(); cx.ellipse(h.x - S.cam, (h.pisando ? h.y : G) + 4, 30 * ESC_HEROE * (1 - .3 * al), 7 * ESC_HEROE * (1 - .3 * al), 0, 0, 7); cx.fill(); } }
-    cx.save(); cx.translate(h.x - S.cam, h.y); { const T = fvTransform(h); if (T) { cx.translate(0, T.oy); cx.rotate(T.rot); cx.scale(T.sx, T.sy); } } if (h.dir < 0) cx.scale(-1, 1); cx.drawImage(im, -ax, -ay, w, hh);
+    cx.save(); cx.translate(h.x - S.cam, h.y); if (h.incl) cx.rotate(h.incl); { const T = fvTransform(h); if (T) { cx.translate(0, T.oy); cx.rotate(T.rot); cx.scale(T.sx, T.sy); } } if (h.dir < 0) cx.scale(-1, 1); cx.drawImage(im, -ax, -ay, w, hh);
     if (S.osc > .2 && img.antorchaAnim) { const fw = img.antorchaAnim.width / 10, fr = Math.floor(S.t * 14) % 10; cx.drawImage(img.antorchaAnim, fr * fw, 0, fw, img.antorchaAnim.height, 14 * ESC_HEROE, -112 * ESC_HEROE, 52 * ESC_HEROE, 52 * ESC_HEROE * img.antorchaAnim.height / fw); }
     cx.restore();
     if (h.atk > 0 && !h.tajoAbajo) { const p = 1 - h.atk / .28; cx.save(); cx.translate(h.x - S.cam, h.y - 60 * ESC_HEROE); cx.scale(h.dir, 1); cx.globalAlpha = Math.sin(p * Math.PI) * .9; cx.strokeStyle = '#fff6c2'; cx.lineWidth = 9 * ESC_HEROE; cx.lineCap = 'round'; cx.beginPath(); cx.arc(10 * ESC_HEROE, 0, 86 * ESC_HEROE, -1.1 + p * .9, .35 + p * .9); cx.stroke(); cx.strokeStyle = '#ffc93c'; cx.lineWidth = 4; cx.stroke(); cx.restore(); }
