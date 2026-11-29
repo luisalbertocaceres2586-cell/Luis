@@ -217,24 +217,61 @@
   }
 
   // =================== panel para elegir habilidad ===================
-  const CSS = `.n1HabGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
-.n1HabCard.n1Op{text-align:center}.n1HabCard h3{margin:4px 0 6px}.n1HabCard .ic{font-size:clamp(22px,5vw,36px);line-height:1.2}.n1HabCard .k{display:inline-block;margin-top:6px;padding:3px 7px;border-radius:6px;background:#f4ead0;color:#2a1a0a;font-size:clamp(7px,1.2vw,9px)}
-.n1HabCard.sel{border-color:#FFC93C;background:rgba(255,201,60,.18);box-shadow:0 0 18px rgba(255,201,60,.35)}@media(max-width:560px){.n1HabGrid{grid-template-columns:repeat(2,1fr)}}`;
+  // arte de la ventana (hojas recortadas en assets/ui/habilidades/); si una imagen no carga, se ve el emoji de siempre
+  const UIH = 'assets/ui/habilidades/';
+  // rutas completas de lo que usa la ventana (sirve para precargarlas y para que el precache offline las vea)
+  const ARTE_PANEL = ['assets/ui/habilidades/banner.webp', 'assets/ui/habilidades/tecla.webp', 'assets/ui/habilidades/pergamino.webp', 'assets/ui/habilidades/marco_normal.webp', 'assets/ui/habilidades/marco_sel.webp',
+    'assets/ui/habilidades/i_dash.webp', 'assets/ui/habilidades/i_doble.webp', 'assets/ui/habilidades/i_planeo.webp', 'assets/ui/habilidades/i_pared.webp', 'assets/ui/habilidades/i_tajoAereo.webp', 'assets/ui/habilidades/i_gancho.webp'];
+  let arteListo = false;
+  function precargarArte() { if (arteListo || typeof Image === 'undefined') return; arteListo = true; ARTE_PANEL.forEach(f => { try { new Image().src = f; } catch (e) { } }); }
+  if (typeof window !== 'undefined' && typeof setTimeout === 'function' && typeof Image !== 'undefined') setTimeout(precargarArte, 3000);
+  const CSS = `.n1HabW{--bh:clamp(60px,10.5vh,90px);--cw:clamp(84px,min(22vw,25vh),180px)}
+.n1HabBan{box-sizing:border-box;height:var(--bh);width:min(620px,94%);margin:0 auto 4px;display:flex;align-items:center;justify-content:center;border:0 solid transparent;border-image:url(${UIH}banner.webp) 0 56 fill/0 calc(var(--bh)*.315) stretch}
+.n1HabW .n1HabBan h2{margin:0;padding:0 2px;color:#5a2a06;text-shadow:0 1px 0 #ffe9b0;font-size:clamp(9px,1.9vw,16px);line-height:1.3}
+.n1HabW p.n1HabInfo{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap}.n1HabPerg{height:1.9em;width:auto;vertical-align:middle}
+.n1HabGrid{display:grid;grid-template-columns:repeat(3,var(--cw));justify-content:center;gap:clamp(6px,1.6vh,14px) clamp(8px,2.4vw,26px);margin:12px 0 8px}
+.n1HabCard.n1Op{display:flex;flex-direction:column;align-items:center;gap:4px;padding:0;border:0;background:none;border-radius:10px;text-align:center;font-size:inherit;line-height:1.4;-webkit-tap-highlight-color:transparent}
+.n1HabCard.n1Op:hover,.n1HabCard.n1Op:focus{background:none;border:0}
+.n1HabMarco{position:relative;display:block;width:100%;aspect-ratio:340/311;transition:transform .15s}
+.n1HabMarco img{position:absolute;display:block;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.n1HabMarco .mk{left:0;top:0;width:100%;height:100%}
+.n1HabMarco .ms{left:-2.4%;top:-9.3%;width:103.2%;height:120.6%;opacity:0;transition:opacity .15s}
+.n1HabMarco .ic{left:22%;top:25%;width:56%;height:50%;object-fit:contain;filter:drop-shadow(0 3px 3px rgba(0,0,0,.45))}
+.n1HabMarco .emo{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);font-size:clamp(26px,5vw,44px);text-align:center}
+.n1HabMarco .num{position:absolute;left:6%;top:4%;min-width:1.7em;padding:.15em .3em;border-radius:50%;background:#ffc93c;color:#4a2a00;font-size:clamp(8px,1.4vw,11px);line-height:1.2;box-shadow:0 2px 0 #8a5a00;z-index:2}
+.n1HabCard .nom{color:#FFE27A;font-size:clamp(7px,1.35vw,11px);line-height:1.35;text-shadow:0 2px 0 rgba(0,0,0,.6)}
+.n1HabCard.sel .nom{color:#fff}.n1HabCard.sel .n1HabMarco{transform:translateY(-3px) scale(1.04)}.n1HabCard.sel .n1HabMarco .ms{opacity:1}.n1HabCard.sel .n1HabMarco .mk{opacity:0}
+.n1HabDet{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center;margin:6px auto 4px;max-width:720px;padding:clamp(8px,1.6vh,14px) clamp(10px,2vw,18px);border-radius:12px;border:2px solid #7a4a12;background:linear-gradient(180deg,#fbe9c0,#ecd29a);box-shadow:inset 0 0 0 2px rgba(255,255,255,.35),0 4px 0 rgba(0,0,0,.35)}
+.n1HabDet .tx{flex:1 1 260px;text-align:left}.n1HabDet .t{color:#5a2a06;font-size:clamp(9px,1.6vw,13px);margin-bottom:5px}
+.n1HabDet .d{color:#4a3014;font-size:clamp(7px,1.3vw,10px);line-height:1.8}
+.n1HabDet .k,.n1HabCard .k{display:inline-block;box-sizing:border-box;height:2.5em;line-height:2.5em;margin-left:6px;padding:0 1.5em;border:0 solid transparent;border-image:url(${UIH}tecla.webp) 0 62 fill/0 .9em stretch;background:none;border-radius:0;color:#3a2108;font-size:clamp(7px,1.15vw,9px);white-space:nowrap;vertical-align:middle}
+.n1HabDet .n1Btn{flex:0 0 auto}.n1HabPie{margin-top:8px}
+@media(max-width:560px){.n1HabGrid{grid-template-columns:repeat(2,var(--cw))}}`;
+  const emo = d => '<span class="emo">' + d.icono + '</span>';
   function abrirPanel() {
-    const s = S(), A = s.hab, raiz = document.getElementById('n1Root'); if (!raiz) return;
+    const s = S(), A = s.hab, raiz = document.getElementById('n1Root'); if (!raiz) return; precargarArte();
     if (!document.getElementById('n1HabCss')) { const st = document.createElement('style'); st.id = 'n1HabCss'; st.textContent = CSS; document.head.appendChild(st); }
     const K = keysDe(); Object.keys(K).forEach(k => { K[k] = 0; });
     A.eligiendo = s.eligiendo = true; s.apunta = null;
     const lista = DEFS.filter(d => !A.tiene[d.id]), el = document.createElement('div'); el.className = 'n1Panel'; el.id = 'n1HabPanel';
-    el.innerHTML = '<div class="n1Card"><h2>¡NUEVA HABILIDAD NINJA!</h2><p>Llevas ' + s.pergaminos + ' 📜. Elige la que quieras: ← → y ENTER, el número, o toca una.</p><div class="n1HabGrid">' +
-      lista.map((d, i) => '<button class="n1Op n1HabCard" data-id="' + d.id + '"><div class="ic">' + d.icono + '</div><h3>' + (i + 1) + '. ' + d.nombre + '</h3>' + d.desc + '<br><span class="k">' + d.teclas.join(' + ') + '</span></button>').join('') +
-      '</div><p>' + (lista.length > 1 ? 'Las demás las ganas con más pergaminos.' : 'Esta es la última habilidad.') + '</p></div>';
+    const falla = 'onerror="this.style.display=\'none\'"';
+    el.innerHTML = '<div class="n1Card n1HabW"><div class="n1HabBan"><h2>¡NUEVA HABILIDAD NINJA!</h2></div>' +
+      '<p class="n1HabInfo">Llevas <img class="n1HabPerg" src="' + UIH + 'pergamino.webp" alt="📜" ' + falla + '> <b>' + s.pergaminos + '</b> pergaminos · Elige: ← → y ENTER, el número, o toca una (toca otra vez para confirmar).</p><div class="n1HabGrid">' +
+      lista.map((d, i) => '<button class="n1Op n1HabCard" type="button" data-id="' + d.id + '"><span class="n1HabMarco"><img class="mk" src="' + UIH + 'marco_normal.webp" alt="" ' + falla + '><img class="ms" src="' + UIH + 'marco_sel.webp" alt="" ' + falla + '>' +
+        '<img class="ic" src="' + UIH + 'i_' + d.id + '.webp" alt="' + d.icono + '" onerror="this.outerHTML=\'' + emo(d).replace(/'/g, '&#39;') + '\'"><span class="num">' + (i + 1) + '</span></span><span class="nom">' + d.nombre + '</span></button>').join('') +
+      '</div><div class="n1HabDet" id="n1HabDet"></div><p class="n1HabPie">' + (lista.length > 1 ? 'Las demás las ganas con más pergaminos.' : 'Esta es la última habilidad.') + '</p></div>';
     raiz.appendChild(el);
     A.panel = { el, lista, sel: 0, t0: performance.now() };
-    el.querySelectorAll('.n1HabCard').forEach(b => { b.addEventListener('click', () => { if (performance.now() - A.panel.t0 > 500) elegir(b.getAttribute('data-id')); }); });
+    el.querySelectorAll('.n1HabCard').forEach((b, i) => { b.addEventListener('click', () => { if (performance.now() - A.panel.t0 < 500) return; if (A.panel.sel === i) elegir(b.getAttribute('data-id')); else { A.panel.sel = i; marcar(); } }); });
     marcar();
   }
-  function marcar() { const A = S().hab; if (!A.panel) return; A.panel.el.querySelectorAll('.n1HabCard').forEach((b, i) => b.classList.toggle('sel', i === A.panel.sel)); }
+  function marcar() {
+    const A = S().hab; if (!A.panel) return; const sel = A.panel.lista[A.panel.sel];
+    A.panel.el.querySelectorAll('.n1HabCard').forEach((b, i) => b.classList.toggle('sel', i === A.panel.sel));
+    const det = A.panel.el.querySelector('#n1HabDet'); if (!det || !sel) return;
+    det.innerHTML = '<div class="tx"><div class="t">' + sel.nombre + sel.teclas.map(k => '<span class="k">' + k + '</span>').join('') + '</div><div class="d">' + sel.desc + '</div></div><button class="n1Btn" type="button" id="n1HabOk">✔ ELEGIR</button>';
+    det.querySelector('#n1HabOk').addEventListener('click', () => { if (performance.now() - A.panel.t0 > 500) elegir(sel.id); });
+  }
   function tecla(e) {
     const s = S(), A = s && s.hab; if (!A || !A.panel || e.repeat) return;
     const n = A.panel.lista.length, ok = performance.now() - A.panel.t0 > 500; let i = A.panel.sel;
@@ -346,7 +383,7 @@
   const api = { DEFS, UMBRALES, P, TUTOS, umbral, anclas, elegirAncla, restringirCuerda, rectTajo, DASH_KEYS, GANCHO_KEYS,
     iniciar, antes, despuesGravedad, alTajo, despuesTajo, alGolpear, invulnerable, alDanio, alReaparecer, revisar, tecla, pulsar, soltar,
     mundo, dibujarPared, estelas, encima, hud, sprite: null,
-    _elegir: elegir, _pogo: pogo };
+    _elegir: elegir, _abrirPanel: abrirPanel, _pogo: pogo };
   if (typeof window !== 'undefined' && window.N1core) window.N1core.alGolpear = alGolpear;
   return api;
 });
