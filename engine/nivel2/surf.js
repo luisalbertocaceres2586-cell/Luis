@@ -979,6 +979,7 @@
     }
     const sb = document.createElement('button'); sb.textContent = '✕'; sb.style.cssText = 'position:absolute;right:10px;top:10px;opacity:.55;border:0;border-radius:6px;padding:4px 8px'; sb.onclick = salir; root.appendChild(sb);
     const pb = document.createElement('button'); pb.textContent = 'II'; pb.style.cssText = 'position:absolute;right:50px;top:10px;opacity:.55;border:0;border-radius:6px;padding:4px 8px'; pb.onclick = () => { if (S && S.est === 'play') S.pausa = !S.pausa; }; root.appendChild(pb);
+    if (window.NJAudio && NJAudio.boton) { const mb = NJAudio.boton({ estilo: 'position:absolute;right:90px;top:10px;opacity:.55;border:0;border-radius:6px;padding:4px 8px' }); if (mb) root.appendChild(mb); }   // 🔊/🔇: silencio global
     const ombit = document.createElement('button'); ombit.textContent = 'OMITIR TUTORIAL ▶▶'; ombit.style.cssText = 'position:absolute;left:50%;transform:translateX(-50%);bottom:10px;border:1px solid #6fd6ff;border-radius:16px;padding:8px 16px;background:#120a2cdd;color:#fff;font:bold 14px ' + FUENTE + ';cursor:pointer;display:none'; ombit.onclick = omitirTutorial; ombit.addEventListener('pointerdown', e => e.stopPropagation()); root.appendChild(ombit);
     let sy0 = 0, sx0 = 0;
     const aDiseno = e => { const r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) * W / r.width, y: (e.clientY - r.top) * H / r.height }; };

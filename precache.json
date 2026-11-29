@@ -1,12 +1,13 @@
 {
  "_nota": "Generado por tools/generar_precache.js (lo hace solo GitHub al publicar). No editar a mano.",
- "v": "d3fd28dfd6",
+ "v": "889caf0f06",
  "mb": 75,
  "codigo": [
   "engine/combate/jefe-cinematica.js",
   "engine/combate/racha.js",
   "engine/core/ajustes-controles.js",
   "engine/core/android-fix.js",
+  "engine/core/audio-maestro.js",
   "engine/core/calidad.js",
   "engine/core/camara-niveles.js",
   "engine/core/compat.js",
