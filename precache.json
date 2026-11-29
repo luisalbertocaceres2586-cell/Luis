@@ -47,6 +47,7 @@
   "engine/nivel1/elementos.js",
   "engine/nivel1/gen-nivel.js",
   "engine/nivel1/guia.js",
+  "engine/nivel1/colgante.js",
   "engine/nivel1/habilidades.js",
   "engine/nivel1/mecanismos-logica.js",
   "engine/nivel1/mecanismos.js",

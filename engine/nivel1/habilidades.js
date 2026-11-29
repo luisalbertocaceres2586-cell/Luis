@@ -112,7 +112,7 @@
   function distSuelo(s) {
     const h = s.h; let d = Infinity;
     for (const g of s.N.suelo) if (h.x >= g.x0 - 8 && h.x <= g.x1 + 8 && h.y <= G + 6) d = Math.min(d, G - h.y);
-    for (const p of s.N.plat) { if (p.estado === 'caida') continue; const top = (p.Y !== undefined ? p.Y : p.y) + (p.cy || 0); if (h.x + h.w / 2 > (p.X !== undefined ? p.X : p.x) + 6 && h.x - h.w / 2 < (p.X !== undefined ? p.X : p.x) + p.w - 6 && top >= h.y - 4) d = Math.min(d, top - h.y); }
+    for (const p of s.N.plat) { if (p.estado === 'caida') continue; const top = window.N1core && window.N1core.alturaPlat ? window.N1core.alturaPlat(p, h.x) : (p.Y !== undefined ? p.Y : p.y) + (p.cy || 0); if (h.x + h.w / 2 > (p.X !== undefined ? p.X : p.x) + 6 && h.x - h.w / 2 < (p.X !== undefined ? p.X : p.x) + p.w - 6 && top >= h.y - 4) d = Math.min(d, top - h.y); }
     return d;
   }
   const recargar = A => { A.doble.usado = false; A.dash.usado = false; };
