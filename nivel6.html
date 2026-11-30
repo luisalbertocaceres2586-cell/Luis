@@ -42,6 +42,7 @@ canvas{display:block;width:100%;height:100%}
 <kbd>←</kbd><kbd>→</kbd> izquierda/derecha · <kbd>↑</kbd><kbd>↓</kbd> hacia el fondo / hacia ti · <kbd>Espacio</kbd> saltar · <kbd>Espacio</kbd> otra vez en el aire = <b>doble salto</b>. En el móvil: palanca y botón ▲.<br><b>¿Tu teclado no deja pulsar ← + ↑ + Espacio a la vez?</b> Es una limitación de muchos teclados. Salta con <kbd>Shift</kbd> (siempre funciona), con <kbd>K</kbd> o <kbd>J</kbd> usando WASD, con un <b>clic del ratón</b> o con un mando.<br>Fíjate en la <b>sombra</b> bajo Sakura: te muestra dónde vas a aterrizar.</p>
 <button id="go" type="button" disabled>Cargando…</button></div>
 <script src="engine/vendor/three.min.js"></script>
+<script src="engine/entorno-reactivo.js?v=1"></script>
 <script src="engine/nivel1/perfiles.js"></script>
 <script>
 (function(){
@@ -163,6 +164,20 @@ const shadow=new T.Mesh(new T.PlaneGeometry(2.4,2.4),new T.MeshBasicMaterial({ma
 function cloud(n,col,size,add,rx,ry,rz){const a=new Float32Array(n*3);for(let i=0;i<n;i++){a[i*3]=rnd(-rx,rx);a[i*3+1]=rnd(-ry,ry);a[i*3+2]=rnd(-rz,rz);}
  const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(a,3));const p=new T.Points(g,new T.PointsMaterial({map:glowT,color:col,size,transparent:true,depthWrite:false,blending:add?T.AdditiveBlending:T.NormalBlending}));p.frustumCulled=false;S.add(p);return{p,a,n,rx,ry,rz};}
 const petals=cloud(170,0xffa6c6,.32,false,40,18,40),flies=cloud(60,0xffe27a,.6,true,34,14,34);
+
+/* ===== Entorno reactivo: hierba, bambú y estanques que responden a Sakura (engine/entorno-reactivo.js) ===== */
+const ENV=new EntornoReactivo(T,S,{calidad:matchMedia('(pointer:coarse)').matches?'baja':'media',viento:1,radio:1.7,sinProfundidad:true});
+const HPV=new T.Vector3();let ENVL=false;
+{const od=(m,u,a)=>{(Array.isArray(m)?m:[m]).forEach(x=>x.renderOrder=O(u.x,u.z)+a);};
+ const tema=a=>a.startsWith('hielo')?{b:0x4a8fb8,t:0xe6f8ff}:a.startsWith('lava')?{b:0x2a0c0c,t:0xff7a3a}:{b:0x2f6b2a,t:0x9be26a};
+ PL.forEach((u,i)=>{if(u.mv)return;const c=tema(u.art),x1=u.x+u.w/2,z1=u.z+u.d/2,s=()=>u.top;
+  od(ENV.crearHierba({x:u.x,z:u.z,ancho:u.w-1.2,largo:u.d-1.2,cantidad:u.w*u.d*5,suelo:s,colorBase:c.b,colorPunta:c.t}),u,2);
+  /* flequillo delantero: hierba corta que queda por delante de Sakura al pisar el borde */
+  od(ENV.crearHierba({x:x1-.35,z:u.z,ancho:.7,largo:u.d-.8,cantidad:u.d*7,suelo:s,colorBase:c.b,colorPunta:c.t,alto:[.3,.6]}),u,8);
+  od(ENV.crearHierba({x:u.x,z:z1-.35,ancho:u.w-.8,largo:.7,cantidad:u.w*7,suelo:s,colorBase:c.b,colorPunta:c.t,alto:[.3,.6]}),u,8);
+  if([3,5,7,12].includes(i))od(ENV.crearBambu({x:u.x-u.w/2+1.3,z:u.z-u.d/2+1.3,ancho:1.8,largo:1.8,cantidad:14,altura:4.2,suelo:s}),u,3);});
+ [[0,2.4,-.8,2.2,1.5],[9,1.5,2,1.8,1.3],[15,.2,2.4,2.4,1.4]].forEach(([i,dx,dz,rx,rz])=>{const u=PL[i];
+  od(ENV.crearAgua({x:u.x+dx,z:u.z+dz,y:u.top+.04,ancho:rx*2,largo:rz*2,forma:'elipse'}),u,1);});}
 
 /* ===== Estado ===== */
 const p={x:0,y:0,z:2,vx:0,vz:0,vy:0,gr:false,dir:1,sq:0,coy:0,buf:0,jc:0,on:null},k={l:0,r:0,u:0,d:0,j:0},st={x:0,y:0};
@@ -291,6 +306,7 @@ function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/
    if(fl){a[j]+=Math.sin(t*.7+i)*.5*dt;a[j+1]+=Math.cos(t*.9+i*2)*.35*dt;}else{a[j]-=1.2*dt;a[j+1]-=(.7+(i%5)*.12)*dt;a[j+2]+=Math.sin(t+i)*.3*dt;}
    if(a[j]<-c.rx)a[j]+=c.rx*2;if(a[j]>c.rx)a[j]-=c.rx*2;if(a[j+2]<-c.rz)a[j+2]+=c.rz*2;if(a[j+2]>c.rz)a[j+2]-=c.rz*2;if(a[j+1]<-c.ry)a[j+1]=c.ry;if(a[j+1]>c.ry)a[j+1]=-c.ry;}
   c.p.position.set(cx,cy,cz);c.p.geometry.attributes.position.needsUpdate=true;c.p.renderOrder=99999;}
+ {HPV.set(p.x,p.y,p.z);ENV.actualizar(dt,HPV);const lt=p.landT>.1;if(lt&&!ENVL)ENV.salpicar(p.x,p.z,1.4);ENVL=lt;}
  R.render(S,cam);}
 window.__n6={p,PL,k,st,step:dt=>{t+=dt;step(dt);},go:()=>{run=true;},get orbs(){return orbs;},get hearts(){return hearts;},god:false};
 hud();requestAnimationFrame(loop);
