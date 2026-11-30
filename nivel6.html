@@ -39,7 +39,7 @@ canvas{display:block;width:100%;height:100%}
 <div id="tc"><div id="stick"><div id="knob"></div></div><div class="r"><button id="bj" aria-label="Saltar">▲</button></div></div>
 <div id="ini"><div class="mundo">Mundo 6</div><h1 id="tit">Senda en Diorama 3D</h1>
 <p id="msg">Ahora el mundo tiene <b>profundidad real</b>: Sakura puede correr y saltar hacia el fondo, de isla flotante en isla flotante. Junta los 3 orbes y cruza el portal.<br><br>
-<kbd>←</kbd><kbd>→</kbd> izquierda/derecha · <kbd>↑</kbd><kbd>↓</kbd> hacia el fondo / hacia ti · <kbd>Espacio</kbd> saltar · <kbd>Espacio</kbd> otra vez en el aire = <b>doble salto</b>. En el móvil: palanca y botón ▲.<br>Fíjate en la <b>sombra</b> bajo Sakura: te muestra dónde vas a aterrizar.</p>
+<kbd>←</kbd><kbd>→</kbd> izquierda/derecha · <kbd>↑</kbd><kbd>↓</kbd> hacia el fondo / hacia ti · <kbd>Espacio</kbd> saltar · <kbd>Espacio</kbd> otra vez en el aire = <b>doble salto</b>. En el móvil: palanca y botón ▲.<br><b>¿Tu teclado no deja pulsar ← + ↑ + Espacio a la vez?</b> Es una limitación de muchos teclados. Salta con <kbd>Shift</kbd> (siempre funciona), con <kbd>K</kbd> o <kbd>J</kbd> usando WASD, con un <b>clic del ratón</b> o con un mando.<br>Fíjate en la <b>sombra</b> bajo Sakura: te muestra dónde vas a aterrizar.</p>
 <button id="go" type="button" disabled>Cargando…</button></div>
 <script src="engine/vendor/three.min.js"></script>
 <script src="engine/nivel1/perfiles.js"></script>
@@ -177,12 +177,24 @@ function hurt(){if(inv>0||(window.__n6&&window.__n6.god))return;hearts--;inv=1.6
 function die(){toast('¡Casi! Vuelves a la última isla segura');respawn(safe);inv=.8;hud();}
 
 /* ===== Entrada ===== */
-const key=(e,v)=>{const c=e.code;if(c=='ArrowLeft'||c=='KeyA')k.l=v;if(c=='ArrowRight'||c=='KeyD')k.r=v;if(c=='ArrowUp'||c=='KeyW')k.u=v;if(c=='ArrowDown'||c=='KeyS')k.d=v;
- if(c=='Space'||c=='KeyJ'||c=='KeyK'||c=='KeyX'||c=='KeyZ'||c=='ShiftRight'){if(v&&!k.j)p.buf=.2;k.j=v;e.preventDefault();}if(c.startsWith('Arrow'))e.preventDefault();};
+/* Teclas: se guarda el conjunto de teclas pulsadas, así izquierda+arriba+salto funcionan a la vez y soltar una tecla no apaga a su "gemela" (A y ←).
+   Muchos teclados NO pueden enviar flecha+flecha+Espacio a la vez (ghosting de hardware). Por eso el salto también va en Shift (las teclas modificadoras
+   siempre se leen), en K/J/L (para usar con WASD), en el clic del ratón y en el mando. */
+const PR=new Set(),J={key:0,mouse:0,touch:0,pad:0},gp={x:0,y:0};
+const JK=['Space','ShiftLeft','ShiftRight','KeyK','KeyJ','KeyL','KeyX','KeyZ','KeyN','KeyM','Enter','NumpadEnter','Numpad0'];
+const setJ=(src,v)=>{J[src]=v?1:0;const a=J.key||J.mouse||J.touch||J.pad;if(a&&!k.j)p.buf=.2;k.j=a?1:0;};
+const upd=()=>{const h=(...c)=>c.some(x=>PR.has(x))?1:0;k.l=h('ArrowLeft','KeyA','Numpad4');k.r=h('ArrowRight','KeyD','Numpad6');k.u=h('ArrowUp','KeyW','Numpad8');k.d=h('ArrowDown','KeyS','Numpad5','Numpad2');};
+const key=(e,v)=>{const c=e.code;if(v)PR.add(c);else PR.delete(c);upd();if(JK.includes(c)){setJ('key',JK.some(x=>PR.has(x)));e.preventDefault();}if(c.startsWith('Arrow')||c=='Space')e.preventDefault();};
 addEventListener('keydown',e=>key(e,1));addEventListener('keyup',e=>key(e,0));
 const bindB=(id,f)=>{const b=$(id);b.addEventListener('pointerdown',e=>{e.preventDefault();try{b.setPointerCapture(e.pointerId);}catch(_){}f(1);});['pointerup','pointercancel','lostpointercapture'].forEach(n=>b.addEventListener(n,()=>f(0)));};
-addEventListener('blur',()=>{k.l=k.r=k.u=k.d=k.j=0;st.x=st.y=0;});
-bindB('bj',v=>{if(v&&!k.j)p.buf=.2;k.j=v;});
+const clearIn=()=>{PR.clear();upd();J.key=J.mouse=J.touch=0;k.j=0;st.x=st.y=0;};
+addEventListener('blur',clearIn);document.addEventListener('visibilitychange',()=>{if(document.hidden)clearIn();});
+bindB('bj',v=>setJ('touch',v));
+R.domElement.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button===0)setJ('mouse',1);});
+addEventListener('pointerup',e=>{if(e.pointerType==='mouse')setJ('mouse',0);});
+function pad(){const gs=navigator.getGamepads?navigator.getGamepads():[];for(const g of gs){if(!g||!g.connected)continue;let x=g.axes[0]||0,y=-(g.axes[1]||0);if(Math.hypot(x,y)<.22)x=y=0;const b=i=>g.buttons[i]&&g.buttons[i].pressed;
+  if(b(14))x=-1;if(b(15))x=1;if(b(12))y=1;if(b(13))y=-1;gp.x=x;gp.y=y;setJ('pad',b(0)||b(1)||b(2)||b(3)||b(7));return;}
+ gp.x=gp.y=0;if(J.pad)setJ('pad',0);}
 {const sk=$('stick'),kn=$('knob');let id=null;
  const mv=e=>{const r=sk.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),m=Math.hypot(dx,dy),mx=r.width/2-8,s=m>mx?mx/m:1;
   kn.style.transform='translate('+dx*s+'px,'+dy*s+'px)';const f=cl(m/mx,0,1),dd=m||1;st.x=dx/dd*f;st.y=-dy/dd*f;if(f<.18){st.x=0;st.y=0;}};
@@ -201,10 +213,13 @@ function step(dt){
  inv-=dt;
  for(const u of PL)if(u.mv){const o=u.x;u.x=u.bx+u.mv.amp*Math.sin(t*u.mv.sp);u.dx=u.x-o;if(p.on===u)p.x+=u.dx;}
  const c=Math.cos(yaw),s=Math.sin(yaw);
- let ix=cl(k.r-k.l+st.x,-1,1),iz=cl(k.u-k.d+st.y,-1,1);const m=Math.hypot(ix,iz);if(m>1){ix/=m;iz/=m;}
- const tx=(c*ix-s*iz)*SP,tz=(-s*ix-c*iz)*SP,ac=Math.min(1,(p.gr?34:13)*dt);
+ pad();
+ let ix=cl(k.r-k.l+st.x+gp.x,-1,1),iz=cl(k.u-k.d+st.y+gp.y,-1,1);const m=Math.hypot(ix,iz);if(m>1){ix/=m;iz/=m;}
+ /* palanca/mando: se pega a las 8 direcciones cuando estás casi alineado, para correr recto sin esfuerzo */
+ if(!(k.r||k.l||k.u||k.d)&&m>.2){const an=Math.atan2(iz,ix),sn=Math.round(an/(Math.PI/4))*(Math.PI/4);if(Math.abs(an-sn)<.17){const mm=Math.min(1,m);ix=Math.cos(sn)*mm;iz=Math.sin(sn)*mm;}}
+ const tx=(c*ix-s*iz)*SP,tz=(-s*ix-c*iz)*SP,ac=Math.min(1,(p.gr?34:13)*dt*((tx*p.vx+tz*p.vz)<0&&(ix||iz)?1.8:1));
  p.vx+=(tx-p.vx)*ac;p.vz+=(tz-p.vz)*ac;
- const sx=p.vx*c-p.vz*s;if(Math.abs(sx)>.6)p.dir=sx>0?1:-1;
+ if(Math.abs(ix)>.25)p.dir=ix>0?1:-1;else{const sx=p.vx*c-p.vz*s;if(Math.abs(sx)>.6)p.dir=sx>0?1:-1;}
  p.coy=p.gr?.16:p.coy-dt;p.buf-=dt;
  if(p.buf>0&&p.coy>0){p.vy=JV;p.jc=1;p.buf=0;p.coy=0;p.gr=false;p.sq=-.25;}
  else if(p.buf>0&&!p.gr&&!p.dj&&p.coy<=0){p.vy=JV*.92;p.dj=1;p.jc=1;p.buf=0;p.sq=-.2;p.vx*=1.05;p.vz*=1.05;}
