@@ -85,12 +85,14 @@
   }
 
   // ============ carga ============
+  function persp() { const m = /[?&]persp=(\d)/.exec(location.search); if (m) return m[1] === '1'; try { return localStorage.getItem('sakura_persp') === '1'; } catch (e) { return false; } }
   async function cargar(heroe, progreso) {
     const sakura = heroe !== 'kage';
     // 'kage' es el id guardado en los perfiles; el personaje que se dibuja ahora es Antarez (assets/characters/antarez/)
     const hm = sakura ? 'SAKURA_EVE_MANIFEST' : 'ANTAREZ_MANIFEST';
     const manifestPath = sakura ? 'assets/characters/sakura_assets/sakura/manifest.js' : 'assets/characters/antarez/manifest.js?v=an2';
     if (!window[hm]) await cargarScript(manifestPath);
+    if (sakura && persp()) { try { if (!window.SAKURA_PERSP_MANIFEST) await cargarScript('assets/characters/sakura_persp/manifest.js?v=1'); await cargarScript('assets/characters/sakura_persp/eve.js?v=1'); } catch (e) { } }   // Sakura con las hojas nuevas (?persp=1)
     let M = window[hm]; if (!M) throw new Error('No se encontró el manifest de ' + heroe);
     if (!sakura) M = adaptarAntarez(M);
     const base = M.base || 'assets/characters/' + (sakura ? heroe : 'antarez') + '/';
@@ -807,7 +809,7 @@
     if (anim.loop) idx %= count; else idx = Math.min(count - 1, idx);
     const f = anim.frames[idx]; if (!f) return; const im = img[f.file]; if (!im) return;
     // los fotogramas de lanzar kunai y tajo abajo salen de otra hoja (pose en cuclillas dibujada ~23 % más chica); ×1.3 iguala el tamaño de su cabeza con el de correr
-    const kAnim = (name === 'kunai' || name === 'special') ? 1.3 : 1, s = S.alto * 1.155 * kAnim, w = f.w * s, hh = f.h * s, ax = f.ax * s, ay = f.ay * s;
+    const kAnim = (name === 'kunai' || name === 'special') && !M.sinReescalaKunai ? 1.3 : 1, s = S.alto * 1.155 * kAnim, w = f.w * s, hh = f.h * s, ax = f.ax * s, ay = f.ay * s;
     const groundOffset = h.suelo ? 4 : 0;
     if (window.N1hab) N1hab.sprite = { im, ax, ay, w, hh };
     if (h.inv > 0 && Math.floor(S.t * 20) % 2) return;
