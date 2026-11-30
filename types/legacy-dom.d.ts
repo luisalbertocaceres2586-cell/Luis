@@ -30,4 +30,6 @@ declare global {
   interface Navigator { connection?: any; deviceMemory?: number }
   interface HTMLImageElement { _ax?: number; _ay?: number }
   interface Nivel3Datos { monedas?: number; farolillos?: string[] }
+  /** progreso de los poderes ninja del Nivel 1 (engine/nivel1/habilidades.js): poderes ganados, mejoras, sellos 🔱 y pergaminos acumulados */
+  interface Perfil { poderes?: { tiene?: Record<string, boolean>; orden?: string[]; mejoras?: Record<string, number>; sellos?: number; pergTotal?: number; mae?: Record<string, number> } }
 }
