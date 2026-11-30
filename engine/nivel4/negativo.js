@@ -83,6 +83,7 @@
   };
 
   function iniciar(o) {
+    mudo = !!(window.NJAudio && NJAudio.silenciado());   // arranca como lo dejó el jugador (silencio global)
     o = o || {};
     Object.keys(RUTA).forEach(k => IMG(RUTA[k]));
     const marco = document.getElementById('marco'), cv = document.getElementById('cv'), ctx = cv.getContext('2d');
@@ -581,8 +582,9 @@
     }
     function pausar() {
       if (!enJuego || (E && E.gana)) return; if (pausa) { pausa = false; pantalla(''); return; } pausa = true;
-      pantalla('<h1>PAUSA</h1>' + BARRA + '<button id="seg" type="button">▶ SEGUIR</button><button id="sal" type="button" class="sec">⟵ SALIR</button>', 'pausa');
+      pantalla('<h1>PAUSA</h1>' + BARRA + '<button id="seg" type="button">▶ SEGUIR</button><button id="mut" type="button" class="sec">' + (mudo ? '🔇 SONIDO APAGADO' : '🔊 SONIDO') + '</button><button id="sal" type="button" class="sec">⟵ SALIR</button>', 'pausa');
       document.getElementById('seg').onclick = () => { pausa = false; pantalla(''); }; document.getElementById('sal').onclick = () => salir();
+      { const bm = document.getElementById('mut'); if (bm) bm.onclick = () => { mudo = !mudo; if (window.NJAudio) NJAudio.silenciar(mudo); bm.textContent = mudo ? '🔇 SONIDO APAGADO' : '🔊 SONIDO'; }; }
     }
     function salir() { guardar(false); vivo = false; cancelAnimationFrame(raf); if (o.onSalir) o.onSalir(); }
     function estrellasSala() { return V.erroresSala <= 1 && V.pistasSala === 0 ? 3 : V.erroresSala <= 4 && V.pistasSala <= 1 ? 2 : 1; }
@@ -618,7 +620,7 @@
       if (k === 'ArrowLeft' || k === 'a' || k === 'A') accion('L'); else if (k === 'ArrowRight' || k === 'd' || k === 'D') accion('R');
       else if (k === 'q' || k === 'Q' || k === 'ArrowUp') accion('CCW'); else if (k === 'e' || k === 'E' || k === 'ArrowDown') accion('CW');
       else if (k === 'z' || k === 'Z' || k === 'Backspace') deshacer(); else if (k === 'r' || k === 'R') reiniciar(); else if (k === 'h' || k === 'H') pista(); else if (k === '?' || k === 'i' || k === 'I') ayuda();
-      else if (k === 'p' || k === 'P' || k === 'Escape') pausar(); else if (k === 'm' || k === 'M') { mudo = !mudo; toast(mudo ? '🔇 Sonido apagado' : '🔊 Sonido activado', '#fff', 1.2); }
+      else if (k === 'p' || k === 'P' || k === 'Escape') pausar(); else if (k === 'm' || k === 'M') { mudo = !mudo; if (window.NJAudio) NJAudio.silenciar(mudo); toast(mudo ? '🔇 Sonido apagado' : '🔊 Sonido activado', '#fff', 1.2); }
     });
     function punto(e) { const r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) * W / r.width, y: (e.clientY - r.top) * H / r.height }; }
     cv.addEventListener('pointerdown', e => {
