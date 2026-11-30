@@ -222,6 +222,7 @@
   function onKey(e) {
     if (!S) return;
     if (S.eligiendo) { e.preventDefault(); e.stopImmediatePropagation(); if (window.N1hab) N1hab.tecla(e); return; }
+    if (e.code === 'KeyM' && window.NJAudio) { const mudo = NJAudio.alternar(); S.aviso = { t: 1.4, s: mudo ? '🔇 SONIDO APAGADO' : '🔊 SONIDO ACTIVADO' }; e.stopImmediatePropagation(); return; }   // M: silencio global
     if (CTRL.indexOf(e.code) >= 0) e.preventDefault();
     if (e.code === 'Escape' || e.code === 'KeyP') { if (S.apunta) { S.apunta = null; } else if (!S.fin) S.pausa = !S.pausa; return; }
     if (S.pausa && e.code === 'KeyQ') { cerrar(); return; }
@@ -943,7 +944,7 @@
       cx.font = '16px Inter,system-ui,sans-serif'; cx.fillStyle = '#fff'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText(t.txt, W / 2, by + 74); cx.restore();
       if (img.sensei) { const sw = 84, sh = img.sensei.height * sw / img.sensei.width; sprite(img.sensei, bx - sw + 14, by + 104 - sh, sw, sh); }
     }
-    if (S.pausa) { cx.fillStyle = 'rgba(8,3,24,.75)'; cx.fillRect(0, 0, W, H); cx.fillStyle = '#ffc93c'; cx.font = '44px Lilita One,Inter,sans-serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText('PAUSA', W / 2, H / 2 - 20); cx.font = '18px Inter,system-ui,sans-serif'; cx.fillStyle = '#fff'; cx.fillText('ESC para seguir · Q para salir al menú', W / 2, H / 2 + 30); }
+    if (S.pausa) { cx.fillStyle = 'rgba(8,3,24,.75)'; cx.fillRect(0, 0, W, H); cx.fillStyle = '#ffc93c'; cx.font = '44px Lilita One,Inter,sans-serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText('PAUSA', W / 2, H / 2 - 20); cx.font = '18px Inter,system-ui,sans-serif'; cx.fillStyle = '#fff'; cx.fillText('ESC para seguir · Q para salir al menú', W / 2, H / 2 + 30); if (window.NJAudio) { cx.font = '16px Inter,system-ui,sans-serif'; cx.fillStyle = '#ffe27a'; cx.fillText((NJAudio.silenciado() ? '🔇 Sonido apagado' : '🔊 Sonido activado') + ' · M para cambiar', W / 2, H / 2 + 64); } }
   }
 
   window.Nivel1 = { iniciar, cerrar, _estado: () => S, _debug: { G, DT, paso: n => { for (let i = 0; i < (n || 1); i++) paso(DT); }, keys } };
