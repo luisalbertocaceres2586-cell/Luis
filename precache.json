@@ -1,6 +1,6 @@
 {
  "_nota": "Generado por tools/generar_precache.js (lo hace solo GitHub al publicar). No editar a mano.",
- "v": "715ba80b12",
+ "v": "4750f3332f",
  "mb": 79.4,
  "codigo": [
   "engine/combate/jefe-cinematica.js",
@@ -29,6 +29,7 @@
   "engine/core/webp-mapa.js",
   "engine/core/webp.js",
   "engine/educativo/repaso-errores.js",
+  "engine/entorno-reactivo.js",
   "engine/escenario/fondos-tema.js",
   "engine/escenario/islas.js",
   "engine/fx-engine.js",
