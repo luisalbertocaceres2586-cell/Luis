@@ -7579,7 +7579,11 @@ function startLevel(idx,phase){
   if(RAF){cancelAnimationFrame(RAF);RAF=null;}
   bgStop();stopTimer();closeQ();hideBonusOffer();
   _gdMode=false; _gdCurQ=null; _gdLanes=[]; _gdQAnswered=false;
-  camX=0; GS.level=idx; GS.phase=phase||GS.phase;
+  camX=0; GS.phase=phase||GS.phase;
+  // Una partida guardada puede apuntar a un nivel que no existe (p. ej. el 10 de 10 al terminar la última fase): sin este ajuste
+  // curLV() queda undefined y la pantalla se queda negra. Se lleva al último nivel válido de esa fase.
+  { const _L=curLevels(); if(_L.length&&!_L[idx]) idx=Math.max(0,Math.min(_L.length-1,Number.isFinite(+idx)?Math.floor(+idx):0)); }
+  GS.level=idx;
   // TRUE final level (Session 2's "El Trono del Caos Final", S2-5): a
   // genuinely longer journey — triple the world width so it takes far
   // longer to reach the epic boss, with three visually distinct zones

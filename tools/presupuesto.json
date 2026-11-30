@@ -1,7 +1,7 @@
 {
- "_nota": "Límites de peso del juego. Medido el 2026-11-26 (ya con WebP) + ~10 % de margen. Súbelos a propósito (en el mismo PR) solo si el juego crece de verdad. Por nivel (2026-11-27): lo de assets/nivelN/ cuenta para ese nivel; el resto es «común». Medido + ~10 % de margen.",
+ "_nota": "Límites de peso del juego. Medido el 2026-11-26 (ya con WebP) + ~10 % de margen. Súbelos a propósito (en el mismo PR) solo si el juego crece de verdad. Por nivel (2026-11-27): lo de assets/nivelN/ cuenta para ese nivel; el resto es «común». Medido + ~10 % de margen. 2026-11-29: el código propio sube a ~1910 KB por los niveles 5/6 y el diorama 3D; three.js (589 KB) se mide aparte en vendor_js_kb.",
  "index_html_kb": 100,
- "motor_js_kb": 1900,
+ "motor_js_kb": 2100,
  "recursos_total_mb": 80,
  "recurso_max_kb": 1500,
  "recurso_nuevo_max_kb": 1000,
@@ -9,10 +9,12 @@
  "carga_max_s": 90,
  "comun_max_mb": 55,
  "nivel_max_mb": {
-  "nivel1": 11,
+  "nivel1": 11.8,
   "nivel2": 6.1,
   "nivel3": 7.0,
-  "nivel4": 6
+  "nivel4": 6,
+  "nivel6": 4.2
  },
- "peor_caso_nivel_mb": 66
+ "peor_caso_nivel_mb": 66,
+ "vendor_js_kb": 650
 }

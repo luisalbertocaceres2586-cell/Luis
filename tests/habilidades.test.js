@@ -16,8 +16,13 @@ ok('hay 6 habilidades y 6 umbrales de pergaminos crecientes', () => {
   assert.deepStrictEqual(H.DEFS.map(d => d.id).sort(), ['dash', 'doble', 'gancho', 'pared', 'planeo', 'tajoAereo']);
   H.DEFS.forEach(d => assert(d.nombre && d.desc && d.icono && d.teclas.length, d.id));
 });
-ok('todas se pueden ganar en un nivel: el último umbral queda por debajo de los pergaminos fijos del nivel', () => {
-  for (let s = 1; s <= 40; s++) { const N = nivel(s); const perg = N.items.filter(i => i.tipo === 'pergamino').length; assert(perg > H.UMBRALES[5] + 10, 'semilla ' + s + ': ' + perg); }
+ok('los poderes NO se ganan todos en un nivel: el 1.º llega dentro del primer nivel, el último pide varias partidas completas', () => {
+  for (let s = 1; s <= 40; s++) {
+    const N = nivel(s); const perg = N.items.filter(i => i.tipo === 'pergamino').length;
+    assert(perg > H.UMBRALES[0] && perg > H.UMBRALES[1] - 20, 'semilla ' + s + ': el 1.º y el 2.º deben poder ganarse en un nivel (' + perg + ')');
+    assert(perg < H.UMBRALES[2], 'semilla ' + s + ': con un solo nivel no se llega al 3.º (' + perg + ')');
+    assert(H.UMBRALES[5] > perg * 3.5, 'semilla ' + s + ': el 6.º pide unas cinco partidas (' + perg + ')');
+  }
 });
 
 console.log('Gancho · argollas');

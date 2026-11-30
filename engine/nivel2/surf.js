@@ -430,7 +430,7 @@
       }
       if (!S.jefe && S.respondidas >= CONFIG.RONDAS && S.fase === 'ruta') {
         S.fase = 'jefe'; S.jefe = nuevoJefe(); S.obs = S.obs.filter(ob => ob.x < S.d + 500); S.drops = S.drops.filter(d => d.x < S.d + 500);
-        S.flags.push({ tipo: 'portal', x: S.d + 560 }); banner('¡' + S.jefeInfo.n + '!', 'Acierta ' + CONFIG.JEFE_HP + ' puertas para vencerlo', 3.2, '#ff7a6a'); beep(110, .6, 'sawtooth', .08);
+        S.flags.push({ tipo: 'portal', x: S.d + 560 }); banner('¡' + S.jefeInfo.n + '!', 'Acierta ' + CONFIG.JEFE_HP + ' puertas para vencerlo', 3.2, '#ff7a6a'); beep(110, .6, 'sawtooth', .08); if (window.N2Escenas) N2Escenas.jefe(S); setTimeout(() => beep(62, .7, 'sine', .1), 180);
       }
     }
     function daño() {
@@ -528,7 +528,7 @@
     function cambiarAmb(a) {
       S.ambPrev = S.amb; S.amb = a; S.ambT = 1; S.vuelo = !!AMBS[a].vuelo; S.laneF = S.ly; S.lane = clamp(Math.round(S.ly), 0, 2);
       if (S.fase === 'tut' || S.t < .5) return;
-      S.fade = .55; sonidoOk();
+      S.fade = .55; sonidoOk(); if (window.N2Escenas) N2Escenas.zona(S, a);
       banner(AMBS[a].n, a === 'cielo' ? '¡Vuelo libre! Mantén ▲ ▼ o arrastra el dedo' : a === 'mina' ? 'Tu vagoneta va sobre rieles · tira de la palanca correcta' : a === 'templo' ? 'El jefe te espera al final' : '', 3.2, '#8fe9ff');
     }
     function fxUpdate(dt) {
@@ -838,7 +838,7 @@
       if (S.fase === 'puente') dibujarPuente(); else for (let l = 0; l < 3; l++) { banda(l, cam); texturaBanda(l, cam); if (l === 2) primerPlano(cam); if (S.amb === 'mina') rieles(l, cam); guias(l, cam); dibujarLane(l, cam); }
       jefeRayos(cam); numerosPuertas(cam); dibujarBuitre();
       S.fx.forEach(p => { cx.globalAlpha = clamp(p.t / p.t0, 0, 1); cx.fillStyle = p.c; cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 7); cx.fill(); }); cx.globalAlpha = 1;
-      cx.restore(); if (window.NCam) NCam.n2.encima(cx); luzFinal(); hud();
+      cx.restore(); if (window.NCam) NCam.n2.encima(cx); if (window.N2Escenas) N2Escenas.dibujar(cx, S, W, H); luzFinal(); hud();
     }
 
     // ───────────────────────── interfaz ─────────────────────────
@@ -931,11 +931,20 @@
       if (S.est !== 'play') return; S.est = gano ? 'gano' : 'perdio'; if (gano) ganadasSesion++; beep(gano ? 988 : 120, .6, gano ? 'sine' : 'sawtooth');
       if (gano) { guardar(KCP, null); S.zorro = { est: 'celebra', t: 9 }; chispas(W / 2, 220, 60, ['#ffe27a', '#53e08a', '#fff', '#ff7fae'], 420, 1.6); }
       const estr = !gano ? 0 : S.caidas > 0 ? (S.err <= 5 ? 2 : 1) : S.err <= 1 ? 3 : S.err <= 4 ? 2 : 1;
+      const mejorAntes = (o.perfil && o.perfil.nivel2 && o.perfil.nivel2.mejor) || 0;   // el récord de antes de esta partida
       if (o.perfil && window.Perfiles && Perfiles.registrarHechos) { try { Perfiles.registrarHechos(o.perfil.id, S.hechos); } catch (e) {} }
       if (o.perfil && window.Perfiles) { try { Perfiles.actualizar(o.perfil.id, p => { p.nivel2 = p.nivel2 || {}; p.nivel2.fallos = S.fallos; p.nivel2.mejor = Math.max(p.nivel2.mejor || 0, S.punt); p.nivel2.intentos = (p.nivel2.intentos || 0) + 1; p.nivel2.estrellas = Math.max(p.nivel2.estrellas || 0, estr); if (gano) p.nivel2.completados = (p.nivel2.completados || 0) + 1; p.estadisticas = p.estadisticas || { aciertos: 0, errores: 0, minutos: 0 }; p.estadisticas.aciertos += S.aci; p.estadisticas.errores += S.err; p.estadisticas.minutos += Math.round(S.t / 6) / 10; }); } catch (e) {} }
       setTimeout(() => {
-        const p = document.createElement('div'); p.style.cssText = 'position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#000000b0;color:#fff;text-align:center;padding:20px';
         const url = id => ARTE[id] ? 'assets/nivel2/' + ARTE[id].frames[0].f : '', premio = [S.jefeInfo.id === 'escorpion' ? 'trofeo_escorpion' : 'cofre_abierto', 'bandera_meta'].filter(url);
+        if (window.N2Resultados && gano) {      // pantalla nueva (panel de cristal, estrellas que se encienden, puntos que suben); si falla, queda el panel clásico de abajo
+          try {
+            N2Resultados.mostrar(root, { gano, estr, aci: S.aci, err: S.err, punt: S.punt, caidas: S.caidas, mejorAntes, jefe: S.jefeInfo, premios: premio.map(url), sonido: (f, d) => beep(f, d, 'triangle', .06),
+              onRepetir: () => { const f = S.fallos; nuevo('ruta'); S.fallos = f; ult = 0; ombit.style.display = 'none'; }, onSalir: salir,
+              onNivel3: () => { location.href = 'nivel3.html?' + new URLSearchParams({ heroe: o.heroe || 'sakura', perfil: (o.perfil && o.perfil.id) || '' }).toString(); } });
+            return;
+          } catch (e) { /* panel clásico */ }
+        }
+        const p = document.createElement('div'); p.style.cssText = 'position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#000000b0;color:#fff;text-align:center;padding:20px';
         p.innerHTML = '<div style="display:flex;align-items:flex-end;gap:14px">' + premio.map(id => '<img src="' + url(id) + '" alt="" style="height:90px">').join('') + '</div><h1 style="margin:0;color:#ffe27a">¡DERROTASTE ' + S.jefeInfo.art + ' ' + S.jefeInfo.n + '!</h1><div style="font-size:44px;color:#ffe27a;letter-spacing:6px">' + '★'.repeat(estr) + '<span style="color:#554">' + '★'.repeat(3 - estr) + '</span></div>' +
           '<div>Aciertos ' + S.aci + ' · Errores ' + S.err + ' · Puntos ' + S.punt + ' · Récord ' + Math.max(S.punt, (o.perfil && o.perfil.nivel2 && o.perfil.nivel2.mejor) || 0) + (S.caidas ? ' · Caídas ' + S.caidas : '') + '</div>' +
           '<div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button id="r2">↻ REPETIR</button>' + (gano ? '<button id="n3">🏮 NIVEL 3</button>' : '') + '<button id="s2">VOLVER AL MENÚ</button></div>';
@@ -970,6 +979,7 @@
     }
     const sb = document.createElement('button'); sb.textContent = '✕'; sb.style.cssText = 'position:absolute;right:10px;top:10px;opacity:.55;border:0;border-radius:6px;padding:4px 8px'; sb.onclick = salir; root.appendChild(sb);
     const pb = document.createElement('button'); pb.textContent = 'II'; pb.style.cssText = 'position:absolute;right:50px;top:10px;opacity:.55;border:0;border-radius:6px;padding:4px 8px'; pb.onclick = () => { if (S && S.est === 'play') S.pausa = !S.pausa; }; root.appendChild(pb);
+    if (window.NJAudio && NJAudio.boton) { const mb = NJAudio.boton({ estilo: 'position:absolute;right:90px;top:10px;opacity:.55;border:0;border-radius:6px;padding:4px 8px' }); if (mb) root.appendChild(mb); }   // 🔊/🔇: silencio global
     const ombit = document.createElement('button'); ombit.textContent = 'OMITIR TUTORIAL ▶▶'; ombit.style.cssText = 'position:absolute;left:50%;transform:translateX(-50%);bottom:10px;border:1px solid #6fd6ff;border-radius:16px;padding:8px 16px;background:#120a2cdd;color:#fff;font:bold 14px ' + FUENTE + ';cursor:pointer;display:none'; ombit.onclick = omitirTutorial; ombit.addEventListener('pointerdown', e => e.stopPropagation()); root.appendChild(ombit);
     let sy0 = 0, sx0 = 0;
     const aDiseno = e => { const r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) * W / r.width, y: (e.clientY - r.top) * H / r.height }; };
