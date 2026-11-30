@@ -214,7 +214,7 @@
     let FAR = farCargar();
     const ov = document.createElement('div'); ov.id = 'ov'; marco.appendChild(ov);
     const bPausa = document.createElement('button'); bPausa.id = 'bPausa'; bPausa.type = 'button'; bPausa.textContent = ''; marco.appendChild(bPausa);
-    const bMudo = document.createElement('button'); bMudo.id = 'bMudo'; bMudo.type = 'button'; bMudo.textContent = '🔊'; marco.appendChild(bMudo);
+    const bMudo = document.createElement('button'); bMudo.id = 'bMudo'; bMudo.type = 'button'; mudo = !!(window.NJAudio && NJAudio.silenciado()); bMudo.textContent = mudo ? '🔇' : '🔊'; marco.appendChild(bMudo);   // arranca como lo dejó el jugador (silencio global)
 
     // ── ajuste de pantalla: columna 9:16 centrada (PC) o pantalla completa en vertical (celular) ──
     let q = 1, esc = 1;
@@ -1717,7 +1717,7 @@
       if (Math.abs(dx) > u && Math.abs(dx) > Math.abs(dy)) { accion(dx < 0 ? 'izq' : 'der'); t0.hecho = true; } else if (Math.abs(dy) > u) { accion(dy < 0 ? 'salta' : 'baja'); t0.hecho = true; }
     }, { passive: false });
     marco.addEventListener('touchend', () => { if (t0 && !t0.hecho && Date.now() - t0.ts < 350) accion('listo'); t0 = null; });
-    function alternarSonido() { mudo = !mudo; bMudo.textContent = mudo ? '🔇' : '🔊'; }
+    function alternarSonido() { mudo = !mudo; if (window.NJAudio) NJAudio.silenciar(mudo); bMudo.textContent = mudo ? '🔇' : '🔊'; }
     bPausa.onclick = () => pausar(); bMudo.onclick = alternarSonido;
     document.addEventListener('visibilitychange', () => { if (document.hidden) pausar(true); });
     window.addEventListener('pagehide', () => { if (S && !S.fin && S.corriendo) guardar(false); });

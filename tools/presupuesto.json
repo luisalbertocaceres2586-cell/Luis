@@ -12,7 +12,8 @@
   "nivel1": 11.8,
   "nivel2": 6.1,
   "nivel3": 7.0,
-  "nivel4": 6
+  "nivel4": 6,
+  "nivel6": 4.2
  },
  "peor_caso_nivel_mb": 66,
  "vendor_js_kb": 650

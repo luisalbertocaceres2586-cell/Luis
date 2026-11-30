@@ -223,6 +223,7 @@
   function onKey(e) {
     if (!S) return;
     if (S.eligiendo) { e.preventDefault(); e.stopImmediatePropagation(); if (window.N1hab) N1hab.tecla(e); return; }
+    if (e.code === 'KeyM' && window.NJAudio) { alternarSonido(); e.stopImmediatePropagation(); return; }   // M: silencio global
     if (CTRL.indexOf(e.code) >= 0) e.preventDefault();
     if (e.code === 'Escape' || e.code === 'KeyP') { if (S.apunta) { S.apunta = null; } else if (!S.fin) S.pausa = !S.pausa; return; }
     if (S.pausa && e.code === 'KeyU' && window.N1hab) { N1hab.abrirDojo(); return; }
@@ -230,7 +231,10 @@
     if (!keys[e.code]) pulsar(e.code); keys[e.code] = 1; e.stopImmediatePropagation();
   }
   function onKeyUp(e) { if (!S) return; if (keys[e.code]) soltar(e.code); keys[e.code] = 0; if (CTRL.indexOf(e.code) >= 0) { e.preventDefault(); e.stopImmediatePropagation(); } }
+  const ICONO_SONIDO = { x: W / 2 - 24, y: 8, w: 48, h: 46 };   // icono 🔊/🔇 arriba al centro (se dibuja en hud())
+  function alternarSonido() { const mudo = NJAudio.alternar(); S.aviso = { t: 1.4, s: mudo ? '🔇 SONIDO APAGADO' : '🔊 SONIDO ACTIVADO' }; }
   function onPointer(e) {   // toque o clic sobre un objetivo: lo elige y lanza
+    if (S && cv && window.NJAudio) { const r0 = cv.getBoundingClientRect(), x0 = (e.clientX - r0.left) * W / r0.width, y0 = (e.clientY - r0.top) * H / r0.height, I = ICONO_SONIDO; if (x0 >= I.x && x0 <= I.x + I.w && y0 >= I.y && y0 <= I.y + I.h) { alternarSonido(); return; } }
     if (!S || S.fin || S.pausa || S.eligiendo) return; const r = cv.getBoundingClientRect(), sp = { x: (e.clientX - r.left) * W / r.width, y: (e.clientY - r.top) * H / r.height }, q = window.N1persp ? N1persp.inv(sp.x, sp.y) : sp, pm = window.N1cam ? N1cam.mundo(q.x, q.y) : q, px = pm.x + S.cam, py = pm.y;   // N1cam.mundo deshace el zoom y el desplazamiento de la cámara
     const est = S.estSel; if (!est) return; const lst = objetivos(est);
     let mejor = null, d = 70; lst.forEach(o => { const dd = Math.hypot(o.x - px, o.y - py); if (dd < d) { d = dd; mejor = o; } }); if (mejor) disparar(mejor, est);
@@ -243,6 +247,7 @@
     const h = S.h; if (h.inv > 0 || h.muerto > 0) return; if (window.N1hab && N1hab.invulnerable()) return; cuanto = cuanto || 1;
     if (window.N1hab) N1hab.alDanio();
     if (window.N1dir) N1dir.alDanio();
+    if (window.N1sfx) N1sfx.danio();
     h.vida -= cuanto; h.inv = 1.4; h.aturdido = .28; h.vy = -420; h.vx = (kx || -h.dir) * 260; h.suelo = false; S.shake = .25; S.flash = .2; S.apunta = null;
     texto(h.x, h.y - 145, '-' + cuanto + ' ♥', '#ff6b6b'); chispas(h.x, h.y - 50, 10, '#ff6b6b'); if (h.vida <= 0) h.muerto = 1.2;
   }
@@ -329,7 +334,7 @@
     if (h.aturdido <= 0) {
       const tope = hab.tope || (h.lento > 0 ? 120 : (h.empuja ? 150 : 340)), a = h.suelo ? 3400 * S.mod.ag : 2300;
       if (hab.skipMove) { /* la habilidad manda sobre la velocidad horizontal */ } else if (dirIn) { h.vx += clamp(dirIn * tope + S.mod.vv - h.vx, -a * dt, a * dt); h.dir = dirIn; } else { const fr = 3000 * dt * (h.suelo ? S.mod.fr : 1); h.vx += clamp(S.mod.vv - h.vx, -fr, fr) * (h.suelo ? 1 : .4); }
-      if (h.buffer > 0 && (h.suelo || h.coyote > 0) && !S.apunta) { h.vy = -900 * S.mod.jv; h.suelo = false; h.coyote = 0; h.buffer = 0; h.cortado = false; h.saltoT = 0; S.saltos++; chispas(h.x, h.y, 4, '#c8b48a'); }
+      if (h.buffer > 0 && (h.suelo || h.coyote > 0) && !S.apunta) { h.vy = -900 * S.mod.jv; h.suelo = false; h.coyote = 0; h.buffer = 0; h.cortado = false; h.saltoT = 0; S.saltos++; if (window.N1sfx) N1sfx.salto(); chispas(h.x, h.y, 4, '#c8b48a'); }
       if (!salto() && h.vy < -330 && !h.cortado && (!S.movil || h.saltoT >= SALTO_MIN_MOVIL)) { h.vy *= S.movil ? SALTO_CORTE_MOVIL : SALTO_CORTE_PC; h.cortado = true; }
       if ((keys.KeyC || keys.KeyJ || keys.KeyZ) && h.atkCd <= 0 && !S.apunta) { h.atk = .28; h.atkCd = .38; h.tajoUsado = false; S.tajos++; if (window.N1hab) N1hab.alTajo(); }
     }
@@ -348,7 +353,7 @@
     } else { for (const m of N.muros) { if (muroSolido(m) && h.x + h.w / 2 > m.x && h.x - h.w / 2 < m.x + m.w && antesY - h.h >= m.y + m.h - 4 && h.y - h.h < m.y + m.h) { h.y = m.y + m.h + h.h; h.vy = 80; } } }
     for (const t of N.tambores) {
       t.cd = Math.max(0, (t.cd || 0) - dt); t.rebote = Math.max(0, (t.rebote || 0) - dt); const top = t.y - 52;
-      if (t.cd <= 0 && Math.abs(h.x - t.x) < 60 && h.y >= top && h.y <= t.y + 12 && h.vy >= 0) { h.y = top; h.vy = -1320 * S.mod.jv; h.suelo = false; t.rebote = .3; t.cd = .35; S.rebotes++; chispas(t.x, top, 10, t.hongo ? '#7ff' : '#ffe27a'); texto(t.x, top - 40, t.hongo ? '¡BOING!' : '¡BOOM!', '#ffe27a'); apoyo = null; }
+      if (t.cd <= 0 && Math.abs(h.x - t.x) < 60 && h.y >= top && h.y <= t.y + 12 && h.vy >= 0) { h.y = top; h.vy = -1320 * S.mod.jv; h.suelo = false; t.rebote = .3; t.cd = .35; if (window.N1sfx) N1sfx.rebote(); S.rebotes++; chispas(t.x, top, 10, t.hongo ? '#7ff' : '#ffe27a'); texto(t.x, top - 40, t.hongo ? '¡BOING!' : '¡BOOM!', '#ffe27a'); apoyo = null; }
     }
     const estaba = h.suelo, vyPre = h.vy;
     if (apoyo) {
@@ -359,7 +364,7 @@
     } else { if (h.suelo && h.vy >= 0) h.coyote = S.movil ? .14 : .1; h.suelo = false; h.pisando = null; }
     { let ob = 0; if (h.suelo && h.pisando && h.pisando.tipo === 'plat' && h.pisando.p._pf) ob = clamp(Math.atan(pendiente(h.pisando.p, h.x)) * .9, -.42, .42);   // el cuerpo sigue la inclinación de las tablas
       h.incl = (h.incl || 0) + (ob - (h.incl || 0)) * Math.min(1, dt * 14); if (Math.abs(h.incl) < .002) h.incl = 0; }
-    if (window.FisicaVisual) { if (!S.fv) S.fv = FisicaVisual.nuevo(); const ev = FisicaVisual.paso(S.fv, dt, { suelo: h.suelo, vy: h.vy, vyImpacto: vyPre, vx: h.vx, vmax: 340, vref: 1000 }); if (ev && ev.tipo === 'aterriza' && ev.f > .45) chispas(h.x, h.y, 3 + Math.round(5 * ev.f), '#c8b48a'); else if (ev && ev.tipo === 'despega') chispas(h.x, h.y, 3, '#c8b48a'); }
+    if (window.FisicaVisual) { if (!S.fv) S.fv = FisicaVisual.nuevo(); const ev = FisicaVisual.paso(S.fv, dt, { suelo: h.suelo, vy: h.vy, vyImpacto: vyPre, vx: h.vx, vmax: 340, vref: 1000 }); if (ev && ev.tipo === 'aterriza' && ev.f > .3 && window.N1sfx) N1sfx.aterriza(ev.f); if (ev && ev.tipo === 'aterriza' && ev.f > .45) chispas(h.x, h.y, 3 + Math.round(5 * ev.f), '#c8b48a'); else if (ev && ev.tipo === 'despega') chispas(h.x, h.y, 3, '#c8b48a'); }
     S.polvoT = (S.polvoT || 0) - dt; if (S.polvoT <= 0 && h.suelo && Math.abs(h.vx) > 150 && h.aturdido <= 0) { S.polvoT = .11; S.part.push({ x: h.x - h.dir * 16, y: h.y - 2, vx: -h.dir * (20 + Math.random() * 50), vy: -(25 + Math.random() * 60), t: .22 + Math.random() * .22, col: S.nivel2 ? '#e0c08a' : S.mezcla > .5 ? '#8fa3b8' : '#c8b48a', r: 2 + Math.random() * 2.5 }); }
     if (h.y > H + 160) { if (h.vida > 1) { h.vida--; texto(h.x, 300, '-1 ♥', '#ff6b6b'); S.shake = .3; reaparecer(); } else { h.vida = 0; h.muerto = .4; } return; }
 
@@ -428,6 +433,7 @@
   }
   function resolver(e, ok, x, y) {
     if (e.resuelta) return; S.maestria.registrar(e.ac.hecho, ok);
+    if (window.N1sfx) { if (ok) N1sfx.acierto(); else N1sfx.error(); }
     if (ok) {
       e.resuelta = true; S.aciertos++; if (e.errores === 0) { S.limpios++; if (window.N1hab) N1hab.aPrimera(S.limpios); } chispas(x, y, 30, '#7dff9a'); texto(x, y - 50, '¡CORRECTO!', '#7dff9a'); S.aviso = { t: 1.6, s: '¡MUY BIEN!' };
       if (e.puertaX !== null) texto(e.puertaX, G - 160, 'SE ABRE EL PASO', '#ffe27a'); S.items.push({ x, y: y - 20, tipo: 'pergamino', tomado: false });
@@ -438,7 +444,7 @@
     if (!e || e.resuelta) return;
     if (e.mecanica === 'antorchas') {
       if (o.estado === 'encendida') return;
-      if (o.idx === e.sig) { o.estado = 'encendida'; e.sig++; chispas(o.x, o.y, 14, '#ffb84a'); texto(o.x, o.y - 50, '✓', '#7dff9a'); if (e.sig === 4) resolver(e, true, o.x, o.y); }
+      if (o.idx === e.sig) { o.estado = 'encendida'; e.sig++; if (e.sig < 4 && window.N1sfx) N1sfx.paso(); chispas(o.x, o.y, 14, '#ffb84a'); texto(o.x, o.y - 50, '✓', '#7dff9a'); if (e.sig === 4) resolver(e, true, o.x, o.y); }
       else { e.objetos.forEach(q => { q.estado = 'apagada'; }); e.sig = 0; resolver(e, false, o.x, o.y); danio('antorchas', S.h.x < o.x ? -1 : 1, 1); }
       return;
     }
@@ -459,15 +465,15 @@
   function empezarApuntar() {
     const e = S.estSel, h = S.h; const lst = e ? objetivos(e).filter(o => Math.abs(o.x - h.x) < 900) : [];
     if (lst.length) { lst.sort((a, b) => a.x - b.x); let k = 0, d = 1e9; lst.forEach((o, i) => { const dd = Math.abs(o.x - h.x - h.dir * 150); if (dd < d) { d = dd; k = i; } }); S.apunta = { e, sel: k, lst, t: 0 }; }
-    else if (h.shCd <= 0 && h.aturdido <= 0) { h.shCd = .45; h.kunaiT = .34; S.tiros++; S.shur.push({ x: h.x + h.dir * 40, y: h.y - 58 * ESC_HEROE, vx: 760 * h.dir, vy: 0, t: 1.2, a: 0, recto: true, kunai: S.heroeId === 'sakura', n0: S.t, dx: h.dir, dy: 0 }); }
+    else if (h.shCd <= 0 && h.aturdido <= 0) { h.shCd = .45; h.kunaiT = .34; S.tiros++; if (window.N1sfx) N1sfx.kunai(); S.shur.push({ x: h.x + h.dir * 40, y: h.y - 58 * ESC_HEROE, vx: 760 * h.dir, vy: 0, t: 1.2, a: 0, recto: true, kunai: S.heroeId === 'sakura', n0: S.t, dx: h.dir, dy: 0 }); }
   }
   const cambiarObjetivo = d => { const a = S.apunta; if (a) a.sel = (a.sel + d + a.lst.length) % a.lst.length; };
   function disparar(o, e) { const h = S.h; h.kunaiT = .34; S.tiros++; S.shur.push({ x: h.x + h.dir * 40, y: h.y - 58 * ESC_HEROE, vx: 0, vy: 0, t: 1.5, a: 0, obj: o, est: e, kunai: S.heroeId === 'sakura', n0: S.t, dx: h.dir, dy: 0 }); }
-  function lanzar() { const a = S.apunta; if (!a) return; S.apunta = null; const o = a.lst[a.sel]; if (o && (o.estado === 'listo' || o.estado === 'apagada')) disparar(o, a.e); }
+  function lanzar() { const a = S.apunta; if (!a) return; S.apunta = null; const o = a.lst[a.sel]; if (o && (o.estado === 'listo' || o.estado === 'apagada')) { if (window.N1sfx) N1sfx.kunai(); disparar(o, a.e); } }
   Object.assign(core, { objetivos, golpearObjetivo, pisarPiedra });
 
   function terminar() {
-    if (S.fin) return; S.fin = { t: 0 }; const seg = Math.round(S.tiempo);
+    if (S.fin) return; S.fin = { t: 0 }; if (window.N1sfx) N1sfx.victoria(); const seg = Math.round(S.tiempo);
     if (window.N1hab) N1hab.guardar();   // pergaminos acumulados y práctica de los poderes
     if (!S.nivel2) Ruta.terminarActo(S.plan, {});
     if (S.perfil && window.Perfiles) Perfiles.actualizar(S.perfil.id, p => {
@@ -920,6 +926,7 @@
   function tecla(t, x, y) { cx.font = '20px Lilita One,Inter,sans-serif'; const w = Math.max(40, cx.measureText(t).width + 22); caja(x, y, w, 42, 8, '#f4ead0', '#7a5a2a'); cx.fillStyle = 'rgba(0,0,0,.2)'; cx.fillRect(x + 4, y + 34, w - 8, 5); cx.fillStyle = '#2a1a0a'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText(t, x + w / 2, y + 20); return w; }
   function hud() {
     const h = S.h;
+    if (window.NJAudio) { const I = ICONO_SONIDO; cx.save(); cx.globalAlpha = .8; caja(I.x, I.y + 4, I.w, I.h - 8, 10, 'rgba(10,4,30,.55)', 'rgba(255,201,60,.6)'); cx.font = '22px sans-serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillStyle = '#fff'; cx.fillText(NJAudio.silenciado() ? '🔇' : '🔊', I.x + I.w / 2, I.y + I.h / 2); cx.restore(); }
     for (let i = 0; i < S.vidaMax; i++) { cx.fillStyle = i < h.vida ? '#ff4d6d' : 'rgba(255,255,255,.18)'; cx.font = '30px sans-serif'; cx.textAlign = 'left'; cx.textBaseline = 'top'; cx.fillText('♥', 20 + i * 36, 14); }
     caja(20, 58, 120, 32, 8, 'rgba(10,4,30,.55)', 'rgba(255,201,60,.6)'); cx.font = '16px Lilita One,Inter,sans-serif'; cx.fillStyle = '#ffe27a'; cx.textAlign = 'left'; cx.fillText('📜 ' + S.pergaminos, 32, 65);
     const res = S.est.filter(e => e.resuelta).length; caja(W - 220, 14, 200, 38, 10, 'rgba(10,4,30,.55)', 'rgba(255,201,60,.6)'); cx.textAlign = 'center'; cx.fillStyle = '#fff'; cx.font = '15px Lilita One,Inter,sans-serif'; cx.fillText('PREGUNTAS ' + res + '/' + S.est.length, W - 120, 26);
@@ -945,7 +952,7 @@
       cx.font = '16px Inter,system-ui,sans-serif'; cx.fillStyle = '#fff'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText(t.txt, W / 2, by + 74); cx.restore();
       if (img.sensei) { const sw = 84, sh = img.sensei.height * sw / img.sensei.width; sprite(img.sensei, bx - sw + 14, by + 104 - sh, sw, sh); }
     }
-    if (S.pausa) { cx.fillStyle = 'rgba(8,3,24,.75)'; cx.fillRect(0, 0, W, H); cx.fillStyle = '#ffc93c'; cx.font = '44px Lilita One,Inter,sans-serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText('PAUSA', W / 2, H / 2 - 20); cx.font = '18px Inter,system-ui,sans-serif'; cx.fillStyle = '#fff'; cx.fillText('ESC para seguir · U: Dojo (mejorar poderes 🔱) · Q para salir al menú', W / 2, H / 2 + 30); }
+    if (S.pausa) { cx.fillStyle = 'rgba(8,3,24,.75)'; cx.fillRect(0, 0, W, H); cx.fillStyle = '#ffc93c'; cx.font = '44px Lilita One,Inter,sans-serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText('PAUSA', W / 2, H / 2 - 20); cx.font = '18px Inter,system-ui,sans-serif'; cx.fillStyle = '#fff'; cx.fillText('ESC para seguir · U: Dojo (mejorar poderes 🔱) · Q para salir al menú', W / 2, H / 2 + 30); if (window.NJAudio) { cx.font = '16px Inter,system-ui,sans-serif'; cx.fillStyle = '#ffe27a'; cx.fillText((NJAudio.silenciado() ? '🔇 Sonido apagado' : '🔊 Sonido activado') + ' · M para cambiar', W / 2, H / 2 + 64); } }
   }
 
   window.Nivel1 = { iniciar, cerrar, _estado: () => S, _debug: { G, DT, paso: n => { for (let i = 0; i < (n || 1); i++) paso(DT); }, keys } };
