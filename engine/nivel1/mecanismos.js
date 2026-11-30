@@ -223,7 +223,9 @@
       return;
     }
     // fase de juego: un golpe de espada = un tambor (el más cercano al frente del héroe)
-    if (T.cd > 0) return; const c = s.tajo; let d = null;
+    if (T.cd > 0) return; const c = s.tajo;
+    /** @type {any} */
+    let d = null;
     if (c) { let mejor = 1e9; e.objetos.forEach(q => { if (cruza(c, CAJA_TAMBOR(q))) { const dd = Math.abs(q.x - (h.x + h.dir * 70)); if (dd < mejor) { mejor = dd; d = q; } } }); }
     if (!d) s.shur.forEach(q => { if (d || q.golpe || q.obj) return; e.objetos.forEach(t => { if (!d && cruza(rect(q.x - 16, q.y - 16, 32, 32), CAJA_TAMBOR(t))) { d = t; q.golpe = true; q.t = 0; } }); });
     if (!d) return;
@@ -270,6 +272,7 @@
       const pals = Q.pal.filter(l => l.lab === p.k);
       // un solo golpe de espada mueve UNA palanca (la más cercana al frente del héroe); los shuriken no cuentan (así nadie se queda encerrado)
       if (p.cd <= 0 && s.tajo) {
+        /** @type {any} */
         let l = null, mejor = 1e9; pals.forEach(q => { if (cruza(s.tajo, rect(q.x - 42, q.y - 100, 84, 110))) { const d = Math.abs(q.x - (h.x + h.dir * 70)); if (d < mejor) { mejor = d; l = q; } } });
         if (l) {
           p.cd = .4; l.on = !l.on; p.golpes++; rejasDe(l.toggles).forEach(m => { if (m.abierta && Math.abs(h.x - m.x) < 90) return; m.abierta = !m.abierta; core.chispas(m.x + 18, G - 260, 10, m.abierta ? '#8dff9d' : '#ff8a7a'); });

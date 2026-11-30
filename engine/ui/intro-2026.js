@@ -328,7 +328,7 @@ function build(opts){
   if(root)root.remove();
   dead=false;phase='load';story=opts.story;flash=shake=0;bolt=null;shown=0;real=0;DIG.length=MOT.length=PET.length=SHARD.length=RING.length=0;
   document.documentElement.classList.add('ipActive');
-  root=mk('div','n26',document.body);p3=null;try{if(window.Portada3D)p3=Portada3D.montar(root,{z:0,petalos:false,activo:()=>!dead&&phase!=='story'});}catch(e){p3=null;}cv=mk('canvas','n26cv',root);cx=cv.getContext('2d');
+  root=mk('div','n26',document.body);p3=null;try{if(window["Portada3D"])p3=window["Portada3D"].montar(root,{z:0,petalos:false,activo:()=>!dead&&phase!=='story'});}catch(e){p3=null;}cv=mk('canvas','n26cv',root);cx=cv.getContext('2d');
   const bars=mk('div',null,root,'n26bars');mk('i',null,bars);mk('i',null,bars);
   mk('div','n26cap',root);
   const ld=mk('div','n26ld',root);const lg=mk('img',null,ld,'n26logo');lg.src='assets/logo-ninja-x/logo_completo.webp';lg.alt='NINJA X: Guardianes de las Tablas';lg.draggable=false;
