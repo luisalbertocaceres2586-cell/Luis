@@ -7,7 +7,7 @@
  * El dibujo y la simulación están en mecanismos.js; la colocación en el mundo la hace gen-nivel.js. */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory();
-  else root.MecLogica = factory();
+  else /** @type {any} */ (root).MecLogica = factory();
 })(typeof globalThis !== 'undefined' ? globalThis : typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 

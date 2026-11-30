@@ -74,7 +74,7 @@
     const sk = SKY[S.params && S.params.variante] || SKY.A, ancho = (S.N && S.N.ancho) || 12000, rr = rng(7), movil = D.movil;
     if (grp) { scene.remove(grp); grp.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); }); }
     if (!scene) scene = new T.Scene();
-    grp = new T.Group(); scene.add(grp); anim = { rayos: [], islas: [], nieblas: [], luci: null, nube: null };
+    grp = new T.Group(); scene.add(grp); anim = { rayos: [], islas: [], nieblas: [], luci: null, nubes: null };
     const cielo = new T.CanvasTexture(lienzoGrad([[0, sk[0]], [.55 * (G + 40) / H, sk[1]], [(G + 40) / H, sk[2]], [1, sk[2]]], 2, 256)); cielo.encoding = T.sRGBEncoding; scene.background = cielo;
     const fogCol = new T.Color(sk[1]).lerp(new T.Color(sk[0]), .35); scene.fog = new T.Fog(fogCol, D0 + 600, D0 + 5200);
     const tinte = f => new T.Color(0xffffff).lerp(new T.Color(sk[1]), f);
@@ -139,7 +139,7 @@
     anim.petalos = nube(movil ? 50 : 140, 0xffa6c6, 26, false, -700, 400); anim.luci = nube(movil ? 24 : 60, 0xffe27a, 34, true, -620, 150); t0 = performance.now() / 1000; lastT = t0;
   }
 
-  function dibujar() {
+  function dibujar(alfa) {
     const k = root.N1core, S = k && k.S && k.S(); if (!S || !k.cx) return false;
     if (!rend) crearRender(S);
     if (S !== S0) { S0 = S; montar(S); }

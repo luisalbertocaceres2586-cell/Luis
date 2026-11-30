@@ -577,6 +577,7 @@
     // recursos compartidos del repo (assets/environment): cordillera del desierto y nubes cálidas para el mundo de las dunas
     const EXT = {};
     function ext(src) { let m = EXT[src]; if (!m) { m = EXT[src] = new Image(); m.src = src; } return m.complete && m.naturalWidth ? m : null; }
+    /** @type {any[][]} */
     const NUBES_D = [['assets/environment/sky/clouds_warm/cloud_warm_i01.png', 40, 70, 46, .05], ['assets/environment/sky/clouds_warm/cloud_warm_i02.png', 560, 40, 38, .03], ['assets/environment/sky/clouds_warm/cloud_warm_i03.png', 1020, 118, 34, .07]];
     // banda de montañas que se repite en espejo: el empalme nunca se nota
     function cordillera(cam, par, y, alto, alfa) {
@@ -600,7 +601,8 @@
       // nubes cálidas a la deriva (se mueven aunque el héroe esté quieto)
       NUBES_D.forEach(([id, ix, iy, al, pp]) => { const m = ext(id); if (!m) return; const per = 1500, x = ((ix - cam * pp - S.t * 6) % per + per) % per - 240, w = m.naturalWidth * al / m.naturalHeight; cx.globalAlpha = .42; cx.drawImage(m, x, iy, w, al); }); cx.globalAlpha = 1;
       // montañas: una capa lejana apagada y una cercana más nítida (paralaje) · si no cargó la imagen, las pirámides de siempre
-      if (!(cordillera(cam, .05, 118, 150, .5) & cordillera(cam, .11, 150, 150, .95))) {
+      const mLejos = cordillera(cam, .05, 118, 150, .5), mCerca = cordillera(cam, .11, 150, 150, .95);
+      if (!(mLejos && mCerca)) {
         cx.fillStyle = '#3a2a63'; const pc = -cam * .08 % 700; for (let i = -1; i < 3; i++) { const px = pc + i * 700 + 300; cx.beginPath(); cx.moveTo(px - 70, 262); cx.lineTo(px, 182); cx.lineTo(px + 70, 262); cx.fill(); }
       }
       // neblina cálida en el horizonte: funde las montañas con la arena
