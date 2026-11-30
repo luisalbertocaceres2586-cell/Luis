@@ -574,14 +574,38 @@
     }
 
     // ───────────────────────── dibujo ─────────────────────────
+    // recursos compartidos del repo (assets/environment): cordillera del desierto y nubes cálidas para el mundo de las dunas
+    const EXT = {};
+    function ext(src) { let m = EXT[src]; if (!m) { m = EXT[src] = new Image(); m.src = src; } return m.complete && m.naturalWidth ? m : null; }
+    const NUBES_D = [['assets/environment/sky/clouds_warm/cloud_warm_i01.png', 40, 70, 46, .05], ['assets/environment/sky/clouds_warm/cloud_warm_i02.png', 560, 40, 38, .03], ['assets/environment/sky/clouds_warm/cloud_warm_i03.png', 1020, 118, 34, .07]];
+    // banda de montañas que se repite en espejo: el empalme nunca se nota
+    function cordillera(cam, par, y, alto, alfa) {
+      const m = ext('assets/environment/backgrounds/themes/montanas_desert.png'); if (!m) return false;
+      const w = m.naturalWidth * alto / m.naturalHeight, off = (((cam * par) % (2 * w)) + 2 * w) % (2 * w);
+      cx.save(); cx.globalAlpha = alfa;
+      for (let k = -1; k <= 2; k++) {
+        const x0 = k * w - off; if (x0 > W || x0 + w < 0) continue;
+        cx.save(); if (k & 1) { cx.translate(x0 + w, y); cx.scale(-1, 1); cx.drawImage(m, 0, 0, w, alto); } else cx.drawImage(m, x0, y, w, alto); cx.restore();
+      }
+      cx.restore(); return true;
+    }
     function fondoDunas(cam) {
-      const cie = cx.createLinearGradient(0, 0, 0, 330); cie.addColorStop(0, '#05061a'); cie.addColorStop(.6, '#2a1f55'); cie.addColorStop(1, '#a4506a');
+      const cie = cx.createLinearGradient(0, 0, 0, 330); cie.addColorStop(0, '#05061a'); cie.addColorStop(.55, '#2a1f55'); cie.addColorStop(1, '#c0607a');
       cx.fillStyle = cie; cx.fillRect(-10, -10, W + 20, H + 20);
       estrellas.forEach(s => { cx.globalAlpha = .4 + .6 * Math.abs(Math.sin(S.t + s.f)); cx.fillStyle = '#fff'; cx.fillRect(s.x, s.y, s.r, s.r); }); cx.globalAlpha = 1;
+      // luna con halo
+      const hl = cx.createRadialGradient(800, 92, 10, 800, 92, 120); hl.addColorStop(0, 'rgba(255,236,170,.34)'); hl.addColorStop(1, 'rgba(255,236,170,0)'); cx.fillStyle = hl; cx.fillRect(670, -30, 260, 250);
       cx.fillStyle = '#ffe9a8'; cx.beginPath(); cx.arc(800, 92, 38, 0, 7); cx.fill(); cx.fillStyle = '#2a1f55'; cx.beginPath(); cx.arc(815, 84, 34, 0, 7); cx.fill();
       cieloExtra(cam);
-      cx.fillStyle = '#3a2a63'; const pc = -cam * .08 % 700; for (let i = -1; i < 3; i++) { const px = pc + i * 700 + 300; cx.beginPath(); cx.moveTo(px - 70, 262); cx.lineTo(px, 182); cx.lineTo(px + 70, 262); cx.fill(); }
-      /** @type {any[][]} */ ([[.12, 258, '#3a2a63', 90], [.28, 292, '#5b3a6e', 60]]).forEach(([p, b, c, a]) => { cx.fillStyle = c; cx.beginPath(); cx.moveTo(0, H); for (let x = 0; x <= W; x += 16) cx.lineTo(x, b + Math.sin((x + cam * p) / 230) * a * .5); cx.lineTo(W, H); cx.fill(); });
+      // nubes cálidas a la deriva (se mueven aunque el héroe esté quieto)
+      NUBES_D.forEach(([id, ix, iy, al, pp]) => { const m = ext(id); if (!m) return; const per = 1500, x = ((ix - cam * pp - S.t * 6) % per + per) % per - 240, w = m.naturalWidth * al / m.naturalHeight; cx.globalAlpha = .42; cx.drawImage(m, x, iy, w, al); }); cx.globalAlpha = 1;
+      // montañas: una capa lejana apagada y una cercana más nítida (paralaje) · si no cargó la imagen, las pirámides de siempre
+      if (!(cordillera(cam, .05, 118, 150, .5) & cordillera(cam, .11, 150, 150, .95))) {
+        cx.fillStyle = '#3a2a63'; const pc = -cam * .08 % 700; for (let i = -1; i < 3; i++) { const px = pc + i * 700 + 300; cx.beginPath(); cx.moveTo(px - 70, 262); cx.lineTo(px, 182); cx.lineTo(px + 70, 262); cx.fill(); }
+      }
+      // neblina cálida en el horizonte: funde las montañas con la arena
+      const nb = cx.createLinearGradient(0, 215, 0, 300); nb.addColorStop(0, 'rgba(255,170,120,0)'); nb.addColorStop(1, 'rgba(255,170,120,.28)'); cx.fillStyle = nb; cx.fillRect(0, 215, W, 90);
+      /** @type {any[][]} */ ([[.12, 266, '#8a4a5c', 70], [.28, 296, '#b2694f', 50]]).forEach(([p, b, c, a]) => { cx.fillStyle = c; cx.beginPath(); cx.moveTo(0, H); for (let x = 0; x <= W; x += 16) cx.lineTo(x, b + Math.sin((x + cam * p) / 230) * a * .5); cx.lineTo(W, H); cx.fill(); });
     }
     function fondoAmb(amb, cam) {
       if (amb === 'dunas') return fondoDunas(cam);
@@ -694,7 +718,6 @@
         }
         if (g.tach === l && !g.res) { cx.strokeStyle = '#ff5a5a'; cx.lineWidth = 6; cx.beginPath(); cx.moveTo(x - 24, y - 70); cx.lineTo(x + 24, y - 24); cx.moveTo(x + 24, y - 70); cx.lineTo(x - 24, y - 24); cx.stroke(); }
         if (!g.res && g.ayuda && l === g.corr) T('▼', x, y - 118 + Math.sin(S.t * 7) * 6, 30, '#53e08a', 'center', 5);
-        if (!g.res && cerca && l === S.lane && g.x - S.d < 420) T('TU RESPUESTA', x, y - 126, 15, '#fff', 'center', 4);
       });
     }
     // números de las puertas: se dibujan al final para que ningún arco los tape
@@ -707,6 +730,8 @@
           const col = !g.res ? '#fff' : (mia ? (g.ok ? '#d6ffe4' : '#ffd0d0') : corr ? '#d6ffe4' : '#a79fc4');
           cx.globalAlpha = alfa * (g.tach === l && !g.res ? .35 : 1); T(txt, x, y + 12, txt.length > 2 ? 30 : 36, col, 'center', 7); cx.globalAlpha = 1;
         }
+        // rótulo sobre la puerta más alta: así ninguna puerta ni número lo tapa; el color es el del carril donde vas
+        if (!g.res && dx < 420 && g.x > S.d) T('TU RESPUESTA ▸ ' + String(g.q.ops[S.lane]), x, laneY(g.x, 0) - 136, 15, COL[S.lane], 'center', 4);
       });
     }
     function obsSprite(ob, x, y) {
