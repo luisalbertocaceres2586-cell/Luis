@@ -142,7 +142,7 @@
     oc = document.createElement('canvas'); oc.width = W + 120; oc.height = H + 700; ox = oc.getContext('2d');   // con margen: la cámara vertical desplaza el mundo
     if (S.movil) crearTactil();
     if (window.N1amb) N1amb.reiniciar();
-    if (window.N1hab) N1hab.iniciar(S, nivel2 ? Object.assign({}, o, { habilidades: ['dash', 'doble', 'planeo', 'pared', 'tajoAereo', 'gancho'] }) : o);
+    if (window.N1hab) N1hab.iniciar(S, o);   // cada jugador usa los poderes que se ganó (se guardan en su perfil); ya no se regalan en el desierto
     if (window.N1dir && !nivel2) N1dir.iniciar(S, o);
     if (window.N1guia) { try { N1guia.iniciar(S); } catch (e) {} }   // guía visual de los primeros minutos (guia.js)
     window.addEventListener('keydown', onKey, true); window.addEventListener('keyup', onKeyUp, true); window.addEventListener('resize', ajustar);
@@ -150,6 +150,7 @@
     ajustar(); last = performance.now(); acc = 0; raf = requestAnimationFrame(bucle);
   }
   function cerrar(silencioso) {
+    if (S && window.N1hab) N1hab.guardar();
     cancelAnimationFrame(raf); raf = 0;
     window.removeEventListener('keydown', onKey, true); window.removeEventListener('keyup', onKeyUp, true); window.removeEventListener('resize', ajustar);
     if (root) root.remove(); root = null; Object.keys(keys).forEach(k => delete keys[k]);
@@ -222,14 +223,18 @@
   function onKey(e) {
     if (!S) return;
     if (S.eligiendo) { e.preventDefault(); e.stopImmediatePropagation(); if (window.N1hab) N1hab.tecla(e); return; }
-    if (e.code === 'KeyM' && window.NJAudio) { const mudo = NJAudio.alternar(); S.aviso = { t: 1.4, s: mudo ? '🔇 SONIDO APAGADO' : '🔊 SONIDO ACTIVADO' }; e.stopImmediatePropagation(); return; }   // M: silencio global
+    if (e.code === 'KeyM' && window.NJAudio) { alternarSonido(); e.stopImmediatePropagation(); return; }   // M: silencio global
     if (CTRL.indexOf(e.code) >= 0) e.preventDefault();
     if (e.code === 'Escape' || e.code === 'KeyP') { if (S.apunta) { S.apunta = null; } else if (!S.fin) S.pausa = !S.pausa; return; }
+    if (S.pausa && e.code === 'KeyU' && window.N1hab) { N1hab.abrirDojo(); return; }
     if (S.pausa && e.code === 'KeyQ') { cerrar(); return; }
     if (!keys[e.code]) pulsar(e.code); keys[e.code] = 1; e.stopImmediatePropagation();
   }
   function onKeyUp(e) { if (!S) return; if (keys[e.code]) soltar(e.code); keys[e.code] = 0; if (CTRL.indexOf(e.code) >= 0) { e.preventDefault(); e.stopImmediatePropagation(); } }
+  const ICONO_SONIDO = { x: W / 2 - 24, y: 8, w: 48, h: 46 };   // icono 🔊/🔇 arriba al centro (se dibuja en hud())
+  function alternarSonido() { const mudo = NJAudio.alternar(); S.aviso = { t: 1.4, s: mudo ? '🔇 SONIDO APAGADO' : '🔊 SONIDO ACTIVADO' }; }
   function onPointer(e) {   // toque o clic sobre un objetivo: lo elige y lanza
+    if (S && cv && window.NJAudio) { const r0 = cv.getBoundingClientRect(), x0 = (e.clientX - r0.left) * W / r0.width, y0 = (e.clientY - r0.top) * H / r0.height, I = ICONO_SONIDO; if (x0 >= I.x && x0 <= I.x + I.w && y0 >= I.y && y0 <= I.y + I.h) { alternarSonido(); return; } }
     if (!S || S.fin || S.pausa || S.eligiendo) return; const r = cv.getBoundingClientRect(), sp = { x: (e.clientX - r.left) * W / r.width, y: (e.clientY - r.top) * H / r.height }, q = window.N1persp ? N1persp.inv(sp.x, sp.y) : sp, pm = window.N1cam ? N1cam.mundo(q.x, q.y) : q, px = pm.x + S.cam, py = pm.y;   // N1cam.mundo deshace el zoom y el desplazamiento de la cámara
     const est = S.estSel; if (!est) return; const lst = objetivos(est);
     let mejor = null, d = 70; lst.forEach(o => { const dd = Math.hypot(o.x - px, o.y - py); if (dd < d) { d = dd; mejor = o; } }); if (mejor) disparar(mejor, est);
@@ -430,7 +435,7 @@
     if (e.resuelta) return; S.maestria.registrar(e.ac.hecho, ok);
     if (window.N1sfx) { if (ok) N1sfx.acierto(); else N1sfx.error(); }
     if (ok) {
-      e.resuelta = true; S.aciertos++; if (e.errores === 0) S.limpios++; chispas(x, y, 30, '#7dff9a'); texto(x, y - 50, '¡CORRECTO!', '#7dff9a'); S.aviso = { t: 1.6, s: '¡MUY BIEN!' };
+      e.resuelta = true; S.aciertos++; if (e.errores === 0) { S.limpios++; if (window.N1hab) N1hab.aPrimera(S.limpios); } chispas(x, y, 30, '#7dff9a'); texto(x, y - 50, '¡CORRECTO!', '#7dff9a'); S.aviso = { t: 1.6, s: '¡MUY BIEN!' };
       if (e.puertaX !== null) texto(e.puertaX, G - 160, 'SE ABRE EL PASO', '#ffe27a'); S.items.push({ x, y: y - 20, tipo: 'pergamino', tomado: false });
     } else { e.errores++; S.errores++; texto(x, y - 40, '¡CASI!', '#ff8a8a'); e.pistaVisible = true; if (S.osc > .3) S.luz = Math.max(130, S.luz - 28); }
   }
@@ -469,6 +474,7 @@
 
   function terminar() {
     if (S.fin) return; S.fin = { t: 0 }; if (window.N1sfx) N1sfx.victoria(); const seg = Math.round(S.tiempo);
+    if (window.N1hab) N1hab.guardar();   // pergaminos acumulados y práctica de los poderes
     if (!S.nivel2) Ruta.terminarActo(S.plan, {});
     if (S.perfil && window.Perfiles) Perfiles.actualizar(S.perfil.id, p => {
       p.maestria = S.maestria.estado; p.tutoriales = S.tutoVisto;
@@ -523,13 +529,14 @@
     if (!S || !root) return; const ops = S.nivel2 || S.onSiguiente ? [] : S.plan.opciones || [];
     const titulo = S.nivel2 ? '¡NIVEL 2 COMPLETADO!' : '¡NIVEL 1 COMPLETADO!';
     const descripcion = S.nivel2 ? 'Superaste el Desierto Nocturno y dominaste las tablas ×4, ×5 y ×6.' : S.N.templo ? 'Atravesaste el Bosque de Bambú, la Cueva de las Luciérnagas y el Templo de los Mecanismos.' : 'Atravesaste el Bosque de Bambú y la Cueva de las Luciérnagas.';
-    const d = panel('<h2>' + titulo + '</h2><p>' + descripcion + '</p><div class="n1Stats"><div><b>' + S.aciertos + '/' + S.est.length + '</b>preguntas</div><div><b>' + S.limpios + '</b>a la primera</div><div><b>' + S.errores + '</b>errores</div><div><b>' + S.pergaminos + '</b>pergaminos</div>' + (window.N1dir && S.dir && S.dir.contados ? '<div><b>' + N1dir.contados() + '</b>eventos</div>' : '') + '<div><b>' + mm(S.tiempo) + '</b>tiempo</div></div>' + (ops.length ? '<p>¿Qué camino eliges? Lo que decidas cambia el resto del viaje.</p><div class="n1Opc" id="n1Ops"></div>' : '<p style="color:#ffc93c">' + (S.onSiguiente ? '¡Mundo terminado! Elige tu próxima aventura.' : '¡Buen trabajo, ninja!') + '</p><div class="n1Fila" id="n1Fin"></div>'));
+    const d = panel('<h2>' + titulo + '</h2><p>' + descripcion + '</p><div class="n1Stats"><div><b>' + S.aciertos + '/' + S.est.length + '</b>preguntas</div><div><b>' + S.limpios + '</b>a la primera</div><div><b>' + S.errores + '</b>errores</div><div><b>' + S.pergaminos + '</b>pergaminos</div>' + (window.N1hab && S.hab ? '<div><b>+' + S.hab.sellosRun + '</b>sellos 🔱</div>' : '') + (window.N1dir && S.dir && S.dir.contados ? '<div><b>' + N1dir.contados() + '</b>eventos</div>' : '') + '<div><b>' + mm(S.tiempo) + '</b>tiempo</div></div>' + (ops.length ? '<p>¿Qué camino eliges? Lo que decidas cambia el resto del viaje.</p><div class="n1Opc" id="n1Ops"></div>' : '<p style="color:#ffc93c">' + (S.onSiguiente ? '¡Mundo terminado! Elige tu próxima aventura.' : '¡Buen trabajo, ninja!') + '</p><div class="n1Fila" id="n1Fin"></div>'));
     if (!ops.length) { botonesFin(d.querySelector('#n1Fin')); return; }
     const cont = d.querySelector('#n1Ops');
     ops.forEach((o, i) => { const b = document.createElement('button'); b.className = 'n1Op'; b.setAttribute('data-acto', o.acto); const est = '★'.repeat(o.riesgo) + '☆'.repeat(Math.max(0, 4 - o.riesgo)), rec = o.recompensa.length ? o.recompensa.map(r => BANDERAS[r] || r).join(', ') : 'ninguna'; b.innerHTML = '<h3>' + (i + 1) + '. ' + o.nombre + '</h3>' + o.pista + '<br><br>Riesgo: ' + est + '<br>Recompensa: ' + rec; b.addEventListener('click', () => elegirCamino(o.acto, d)); cont.appendChild(b); });
   }
   function botonesFin(fila) {
-    fila.innerHTML = '<button class="n1Btn" id="n1Otra">↻ ' + (S.nivel2 ? 'REPETIR NIVEL 2' : 'JUGAR OTRO NIVEL 1') + '</button>' + (S.onSiguiente ? '<button class="n1Btn" id="n1Sig">🌍 ELEGIR OTRO MUNDO</button>' : '') + '<button class="n1Btn sec" id="n1Menu">VOLVER AL MENÚ</button>';
+    fila.innerHTML = (window.N1hab && S.hab ? '<button class="n1Btn" id="n1Dojo">🥋 DOJO · MEJORAR PODERES</button>' : '') + '<button class="n1Btn" id="n1Otra">↻ ' + (S.nivel2 ? 'REPETIR NIVEL 2' : 'JUGAR OTRO NIVEL 1') + '</button>' + (S.onSiguiente ? '<button class="n1Btn" id="n1Sig">🌍 ELEGIR OTRO MUNDO</button>' : '') + '<button class="n1Btn sec" id="n1Menu">VOLVER AL MENÚ</button>';
+    const bd = fila.querySelector('#n1Dojo'); if (bd) bd.onclick = () => N1hab.abrirDojo();
     fila.querySelector('#n1Otra').onclick = () => { const o2 = { heroe: S.heroeId, dispositivo: S.movil ? 'movil' : 'pc', perfil: S.perfil && window.Perfiles ? Perfiles.obtener(S.perfil.id) : null, onSalir: S.onSalir, onSiguiente: S.onSiguiente, nivel2: S.nivel2 }; iniciar(o2); };
     const bs = fila.querySelector('#n1Sig'); if (bs) bs.onclick = () => { const f = S.onSiguiente; cerrar(true); f(); };
     fila.querySelector('#n1Menu').onclick = () => cerrar();
@@ -919,6 +926,7 @@
   function tecla(t, x, y) { cx.font = '20px Lilita One,Inter,sans-serif'; const w = Math.max(40, cx.measureText(t).width + 22); caja(x, y, w, 42, 8, '#f4ead0', '#7a5a2a'); cx.fillStyle = 'rgba(0,0,0,.2)'; cx.fillRect(x + 4, y + 34, w - 8, 5); cx.fillStyle = '#2a1a0a'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText(t, x + w / 2, y + 20); return w; }
   function hud() {
     const h = S.h;
+    if (window.NJAudio) { const I = ICONO_SONIDO; cx.save(); cx.globalAlpha = .8; caja(I.x, I.y + 4, I.w, I.h - 8, 10, 'rgba(10,4,30,.55)', 'rgba(255,201,60,.6)'); cx.font = '22px sans-serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillStyle = '#fff'; cx.fillText(NJAudio.silenciado() ? '🔇' : '🔊', I.x + I.w / 2, I.y + I.h / 2); cx.restore(); }
     for (let i = 0; i < S.vidaMax; i++) { cx.fillStyle = i < h.vida ? '#ff4d6d' : 'rgba(255,255,255,.18)'; cx.font = '30px sans-serif'; cx.textAlign = 'left'; cx.textBaseline = 'top'; cx.fillText('♥', 20 + i * 36, 14); }
     caja(20, 58, 120, 32, 8, 'rgba(10,4,30,.55)', 'rgba(255,201,60,.6)'); cx.font = '16px Lilita One,Inter,sans-serif'; cx.fillStyle = '#ffe27a'; cx.textAlign = 'left'; cx.fillText('📜 ' + S.pergaminos, 32, 65);
     const res = S.est.filter(e => e.resuelta).length; caja(W - 220, 14, 200, 38, 10, 'rgba(10,4,30,.55)', 'rgba(255,201,60,.6)'); cx.textAlign = 'center'; cx.fillStyle = '#fff'; cx.font = '15px Lilita One,Inter,sans-serif'; cx.fillText('PREGUNTAS ' + res + '/' + S.est.length, W - 120, 26);
@@ -944,7 +952,7 @@
       cx.font = '16px Inter,system-ui,sans-serif'; cx.fillStyle = '#fff'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText(t.txt, W / 2, by + 74); cx.restore();
       if (img.sensei) { const sw = 84, sh = img.sensei.height * sw / img.sensei.width; sprite(img.sensei, bx - sw + 14, by + 104 - sh, sw, sh); }
     }
-    if (S.pausa) { cx.fillStyle = 'rgba(8,3,24,.75)'; cx.fillRect(0, 0, W, H); cx.fillStyle = '#ffc93c'; cx.font = '44px Lilita One,Inter,sans-serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText('PAUSA', W / 2, H / 2 - 20); cx.font = '18px Inter,system-ui,sans-serif'; cx.fillStyle = '#fff'; cx.fillText('ESC para seguir · Q para salir al menú', W / 2, H / 2 + 30); if (window.NJAudio) { cx.font = '16px Inter,system-ui,sans-serif'; cx.fillStyle = '#ffe27a'; cx.fillText((NJAudio.silenciado() ? '🔇 Sonido apagado' : '🔊 Sonido activado') + ' · M para cambiar', W / 2, H / 2 + 64); } }
+    if (S.pausa) { cx.fillStyle = 'rgba(8,3,24,.75)'; cx.fillRect(0, 0, W, H); cx.fillStyle = '#ffc93c'; cx.font = '44px Lilita One,Inter,sans-serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText('PAUSA', W / 2, H / 2 - 20); cx.font = '18px Inter,system-ui,sans-serif'; cx.fillStyle = '#fff'; cx.fillText('ESC para seguir · U: Dojo (mejorar poderes 🔱) · Q para salir al menú', W / 2, H / 2 + 30); if (window.NJAudio) { cx.font = '16px Inter,system-ui,sans-serif'; cx.fillStyle = '#ffe27a'; cx.fillText((NJAudio.silenciado() ? '🔇 Sonido apagado' : '🔊 Sonido activado') + ' · M para cambiar', W / 2, H / 2 + 64); } }
   }
 
   window.Nivel1 = { iniciar, cerrar, _estado: () => S, _debug: { G, DT, paso: n => { for (let i = 0; i < (n || 1); i++) paso(DT); }, keys } };

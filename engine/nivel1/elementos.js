@@ -100,7 +100,7 @@
     if (h.inv <= 0 && cruza(hb, e.caja) && !via) core.danio('oni', dx > 0 ? 1 : -1, e.estado === 'carga' ? 2 : 1);
   }
   function terminarJefe(e, el) {
-    const s = S(); e.vivo = false; el.estado = 2; core.jefeActivo = false; abrir(['jL', 'jR']); core.chispas(e.x, e.y - 100, 50, '#ffd54a'); s.aviso = { t: 3, s: '¡DERROTASTE AL ONI ROJO!' }; s.shake = .4;
+    const s = S(); e.vivo = false; el.estado = 2; core.jefeActivo = false; abrir(['jL', 'jR']); core.chispas(e.x, e.y - 100, 50, '#ffd54a'); s.aviso = { t: 3, s: '¡DERROTASTE AL ONI ROJO!' }; s.shake = .4; if (window.N1hab) N1hab.sello(2, 'JEFE');
     for (let i = 0; i < 6; i++) s.items.push({ x: e.x - 100 + i * 40, y: G - 60, tipo: 'pergamino', tomado: false }); s.items.push({ x: e.x, y: G - 90, tipo: 'onigiri', tomado: false }); s.items.push({ x: e.x + 60, y: G - 90, tipo: 'onigiri', tomado: false });
   }
   function cerrar(ids) { S().N.muros.forEach(m => { if (ids.indexOf(m.id) >= 0) m.abierta = false; }); }

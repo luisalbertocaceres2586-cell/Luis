@@ -4,7 +4,7 @@
  * Todo se calcula como función del tiempo `t` (sin estado acumulado), así que el bucle siempre es limpio.
  *
  *   PreviewMundos.montar(escena, tarjeta, mundo, heroe, { pausa: () => bool }) → { visible(bool), destruir() } | null
- *   El mundo debe traer  demo: { tipo: 'carril' | 'lateral' | 'vuelo' }  (ver mundos-registro.js).
+ *   El mundo debe traer  demo: { tipo: 'carril' | 'lateral' | 'vuelo' | 'sala' | 'diorama' }  (ver mundos-registro.js).
  * Cuando la primera imagen ya está lista, la tarjeta recibe la clase .demo-on (el CSS oculta entonces la escena estática). */
 (/** @param {any} root @param {(...deps: any[]) => any} factory */ function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory(root);
@@ -309,6 +309,121 @@
   }
 
   // ============================================================================================
+  //  SALA — El Mundo Negativo (Nivel 4): la sala en negativo gira 90°, Sakura cae al nuevo suelo,
+  //  pisa la losa con la respuesta y el color vuelve con una mancha de tinta. Se abre el portal.
+  // ============================================================================================
+  function crearSala(m, heroeId) {
+    const T = 13, H = HEROES[heroeId] || HEROES.sakura, N4 = A + 'nivel4/', HR = N4 + 'heroe/' + (heroeId === 'kage' ? 'antarez' : 'sakura') + '/', BG = m.fases[0].far;
+    const MURO = N4 + 'bloques/muro_piedra.png', FANT = N4 + 'bloques/bloque_fantasma.png', BCI = N4 + 'bloques/bloque_cian.png', L0 = N4 + 'bloques/losa_apagada.png', L1 = N4 + 'bloques/losa_encendida.png', PIN = N4 + 'bloques/pinchos_sombra.png';
+    const GEMA = N4 + 'objetos/gema_cian.png', PO0 = N4 + 'objetos/portal_cerrado.png', PO1 = N4 + 'objetos/portal_abierto.png', TINTA = N4 + 'efectos/mancha_tinta_1.png', ONDA = N4 + 'efectos/onda_de_color.png', ESP = N4 + 'efectos/espiral_de_giro.png', EST = N4 + 'efectos/lluvia_de_estrellas.png', FAROL = N4 + 'decorado/farolillo_flotante.png', HONGO = N4 + 'decorado/hongo_luminoso.png';
+    const P = { caer: [HR + 'caer_1.png', HR + 'caer_2.png'], aterr: HR + 'aterrizar.png', pens: HR + 'pensando.png', gira: HR + 'girar_mundo.png', cel: [HR + 'celebrar_1.png', HR + 'celebrar_2.png'] };
+    const imgs = [BG, MURO, FANT, BCI, L0, L1, PIN, GEMA, PO0, PO1, TINTA, ONDA, ESP, EST, FAROL, HONGO, P.aterr, P.pens, P.gira].concat(P.caer, P.cel, H.run);
+    let rc = null, r2 = null, gc = null, g2 = null;
+    const G = 7, th = tl => suave((tl - 3.7) / 1.0) * Math.PI / 2;
+    // posición local (en casillas) de Sakura
+    const loc = tl => tl < 2.2 ? 1.4 + 1.6 * suave(tl / 2.2) : tl < 4.7 ? 3 : tl < 5.2 ? 3 + 2.5 * Math.pow((tl - 4.7) / .5, 2) : 5.5;
+    function dibujar(c, W, Hh, t, op) {
+      const tl = mod(t, T), sinHud = !!(op && op.sinHud), cell = Math.min(W * .86, Hh * .62) / G, R = cell * G, cx = W / 2, cy = Hh * .52, a = th(tl);
+      if (!rc && doc) { rc = doc.createElement('canvas'); r2 = rc.getContext('2d'); gc = doc.createElement('canvas'); g2 = gc.getContext('2d'); }
+      if (!rc) return;
+      if (rc.width !== W || rc.height !== Hh) { rc.width = gc.width = W; rc.height = gc.height = Hh; }
+      const wp = (lx, ly) => { const dx = (lx - G / 2) * cell, dy = (ly - G / 2) * cell; return [cx + dx * Math.cos(a) - dy * Math.sin(a), cy + dx * Math.sin(a) + dy * Math.cos(a)]; };
+      // 1) el mundo en color
+      const q = r2; q.globalCompositeOperation = 'source-over'; q.globalAlpha = 1; q.clearRect(0, 0, W, Hh);
+      let g = q.createLinearGradient(0, 0, 0, Hh); g.addColorStop(0, m.cielo[0]); g.addColorStop(1, m.cielo[1]); q.fillStyle = g; q.fillRect(0, 0, W, Hh);
+      const bg = IM(BG); if (ok(bg)) { const hh = Hh * .8, ww = hh * iw(bg) / ih(bg); for (let x = -mod(t * 6, ww); x < W; x += ww) q.drawImage(bg, x, Hh - hh, ww, hh); }
+      /** @type {any[][]} */ ([[.1, .2, FAROL, .16], [.88, .3, FAROL, .12], [.9, .8, HONGO, .1], [.08, .78, HONGO, .12]]).forEach((d, i) => imagen(q, d[2], d[0] * W, d[1] * Hh + Math.sin(t * 1.3 + i * 2) * 5 + d[3] * Hh * .5, d[3] * Hh));
+      q.save(); q.translate(cx, cy); q.rotate(a); q.translate(-R / 2, -R / 2);
+      q.fillStyle = 'rgba(8,10,34,.62)'; q.fillRect(0, 0, R, R);
+      const T_ = (src, col, row, k) => imagen(q, src, (col + .5) * cell, (row + 1) * cell - (cell * (1 - (k || 1))) / 2 * 0, cell * (k || 1));
+      for (let i = 0; i < G; i++) { T_(MURO, i, 0); T_(MURO, i, G - 1); if (i > 0 && i < G - 1) { T_(MURO, 0, i); T_(MURO, G - 1, i); } }
+      T_(tl > 6.4 ? BCI : FANT, 3, 2); T_(tl > 6.4 ? BCI : FANT, 4, 2); T_(PIN, 1, 2, .9);
+      T_(L0, 1, 1, .8); T_(tl > 5.6 ? L1 : L0, 5, 5, .8);
+      if (tl < 1.6) { brillo(q, 2.5 * cell, 5.55 * cell, cell * .8, '120,230,255', .5); imagen(q, GEMA, 2.5 * cell, 5.95 * cell + Math.sin(t * 4) * 3, cell * .8); }
+      brillo(q, 5.5 * cell, 3.5 * cell, cell * (tl > 6.4 ? 1.4 : .7), tl > 6.4 ? '255,230,130' : '150,150,200', tl > 6.4 ? .6 : .25); imagen(q, tl > 6.4 ? PO1 : PO0, 5.5 * cell, 4.15 * cell, cell * 1.3);
+      q.restore();
+      // 2) versión en negativo (invertida y sin color)
+      const k = g2; k.globalCompositeOperation = 'source-over'; k.clearRect(0, 0, W, Hh); k.drawImage(rc, 0, 0);
+      k.globalCompositeOperation = 'difference'; k.fillStyle = '#fff'; k.fillRect(0, 0, W, Hh);
+      k.globalCompositeOperation = 'saturation'; k.fillStyle = '#000'; k.fillRect(0, 0, W, Hh);
+      k.globalCompositeOperation = 'multiply'; k.fillStyle = 'rgb(175,190,235)'; k.fillRect(0, 0, W, Hh); k.globalCompositeOperation = 'source-over';
+      c.drawImage(gc, 0, 0);
+      // 3) el color vuelve desde la losa (mancha de tinta que crece)
+      const [sx, sy] = wp(5.5, 5.5), s0 = tl - 5.7, rad = suave(s0 / 2.2) * R * 1.15, fin = clamp((T - .6 - tl) / .6, 0, 1);
+      if (rad > 2) {
+        c.save(); c.beginPath(); c.arc(sx, sy, rad, 0, 7); c.clip(); c.globalAlpha = fin; c.drawImage(rc, 0, 0); c.restore();
+        c.globalAlpha = clamp(1 - s0 / 2.4, 0, 1) * .85; c.strokeStyle = '#ffe9a0'; c.lineWidth = 3; c.beginPath(); c.arc(sx, sy, rad, 0, 7); c.stroke(); c.globalAlpha = 1;
+        imagen(c, TINTA, sx, sy + rad * .5, rad * 1.1, clamp(1 - s0 / 1.6, 0, 1) * .8);
+      }
+      // 4) efectos de giro, polvo y estrellas
+      if (tl > 3.4 && tl < 4.9) { c.save(); c.translate(cx, cy); c.rotate(tl * 5); c.globalAlpha = clamp(Math.min((tl - 3.4) / .3, (4.9 - tl) / .4), 0, 1) * .6; const e = IM(ESP); if (ok(e)) c.drawImage(e, -R * .38, -R * .38, R * .76, R * .76); c.restore(); c.globalAlpha = 1; }
+      if (tl > 5.1 && tl < 5.9) { imagen(c, ONDA, sx, sy + cell * .5, cell * 2.6 * (tl - 5.1) / .8 + 4, clamp(1 - (tl - 5.1) / .8, 0, 1)); chispas(c, sx, sy, tl - 5.2, 14, 1, '#bfeaff', 3); }
+      if (tl > 6.2 && tl < 9.5) imagen(c, EST, cx + R * .1, cy + R * .3, R * .6, clamp(Math.min((tl - 6.2) / .5, (9.5 - tl) / .8), 0, 1) * .75);
+      // 5) fichas con las respuestas (siempre de pie)
+      const chip = (lx, ly, s, al) => { const [x, y] = wp(lx, ly); c.globalAlpha = al; rr(c, x - cell * .5, y - cell * 1.15, cell, cell * .55, cell * .27); c.fillStyle = 'rgba(12,6,36,.85)'; c.fill(); c.lineWidth = 2; c.strokeStyle = m.acento; c.stroke(); texto(c, s, x, y - cell * .87, cell * .4, '#fff6c2'); c.globalAlpha = 1; };
+      if (tl < 5.3) chip(5.5, 5.5, '42', clamp((tl - 1.8) / .4, 0, 1)); chip(1.5, 1.5, '40', clamp((tl - 1.8) / .4, 0, 1) * (tl < 5.5 ? 1 : clamp(1 - (tl - 5.5) / .5, 0, 1)));
+      // 6) Sakura: siempre de pie, el mundo gira a su alrededor
+      const lx = loc(tl), [px, py] = wp(lx, 5.5), pies = py + cell * .5, h = cell * 1.3;
+      c.fillStyle = 'rgba(0,0,0,.35)'; c.beginPath(); c.ellipse(px, pies, cell * .32, cell * .07, 0, 0, 7); c.fill();
+      if (tl < 2.2) lado(c, H.run, t * 14, px, pies, h);
+      else if (tl < 3.4) imagen(c, P.pens, px, pies, h);
+      else if (tl < 4.7) imagen(c, P.gira, px, pies, h);
+      else if (tl < 5.2) imagen(c, P.caer[Math.floor(t * 8) % 2], px, pies, h);
+      else if (tl < 6.6) imagen(c, P.aterr, px, pies, h);
+      else imagen(c, P.cel[Math.floor(t * 3) % 2], px, pies, h);
+      if (tl < 1.9 && tl > 1.5) chispas(c, px, pies - cell * .5, tl - 1.5, 8, .7, '#7fe9ff', 5);
+      if (tl > 6.4 && tl < 7.6) { c.globalAlpha = clamp(1 - Math.abs((tl - 6.4) / 1.2 - .45) * 1.5, 0, 1); texto(c, '¡Color recuperado!', cx, cy + R * .6 + (tl - 6.4) * cell * .15, cell * .5, '#7dffb0'); c.globalAlpha = 1; }
+      if (!sinHud) pastilla(c, tl < 3.5 ? '¿Cuánto es 6 × 7?' : tl < 5.7 ? '¡Gira la sala!  ⟳' : '¡Devuelve el color!', W / 2, .1 * Hh, Math.min(W, Hh * .9) * .76, .06 * Hh, m.acento, .036 * Hh);
+      if (fin < 1) { c.fillStyle = 'rgba(5,6,16,' + (1 - fin) * .9 + ')'; c.fillRect(0, 0, W, Hh); }
+    }
+    return { dur: T, imgs, dibujar, listo: () => ok(IM(MURO)) && ok(IM(H.run[0])) };
+  }
+
+  // ============================================================================================
+  //  DIORAMA — Senda en Diorama 3D (Nivel 6): islas flotantes en perspectiva, el héroe salta hacia el fondo
+  // ============================================================================================
+  function crearDiorama(m, heroeId) {
+    const SEG = 1.6, N = 8, T = SEG * N, H = HEROES[heroeId] || HEROES.sakura, IS = A + 'nivel6/islas/';
+    const ISL = [{ f: 'cerezo_1', w: 363, h: 475, top: .518 }, { f: 'bambu_3', w: 363, h: 500, top: .57 }, { f: 'santuario_2', w: 367, h: 473, top: .416 }, { f: 'hielo_5', w: 378, h: 480, top: .456 }, { f: 'lava_4', w: 360, h: 489, top: .577 }, { f: 'cerezo_6', w: 353, h: 371, top: .407 }, { f: 'santuario_5', w: 362, h: 456, top: .507 }, { f: 'bambu_7', w: 364, h: 490, top: .535 }];
+    const XS = [0, 1.5, .5, -1.1, .2, 1.6, -.5, -1.5], X = n => XS[mod(n, N)];
+    const ORBE = N1 + 'items_jefe/orbe_energia.png', NUB = [N2 + 'ambientes/nube_a.png', N2 + 'ambientes/nube_b.png'], FLOTA = m.flota;
+    const imgs = [ORBE, FLOTA].concat(NUB, ISL.map(i => IS + i.f + '.webp'), H.run, H.jump).filter(Boolean);
+    function dibujar(c, W, Hh, t, op) {
+      const Ws = Math.min(W, Hh * 1.1), sinHud = !!(op && op.sinHud), cc = t / SEG, n0 = Math.floor(cc), ph = cc - n0, hy = .27 * Hh, yb = .74 * Hh, K = Ws * .3;
+      const hop = clamp((ph - .4) / .45, 0, 1), cam = suave(clamp((ph - .3) / .7, 0, 1));
+      const camX = X(n0) + (X(n0 + 1) - X(n0)) * cam, camZ = n0 + cam;
+      let g = c.createLinearGradient(0, 0, 0, Hh); g.addColorStop(0, m.cielo[0]); g.addColorStop(1, m.cielo[1]); c.fillStyle = g; c.fillRect(0, 0, W, Hh);
+      brillo(c, W * .5, hy, Hh * .6, '255,170,130', .4);
+      const fl = IM(FLOTA); if (ok(fl)) { const hh = Hh * .36, ww = hh * iw(fl) / ih(fl); c.globalAlpha = .55; for (let x = -mod(t * 5 + camX * 20, ww); x < W; x += ww) c.drawImage(fl, x, hy - hh * .8, ww, hh); c.globalAlpha = 1; }
+      NUB.forEach((n, i) => imagen(c, n, mod(i * W * .55 - t * (9 + i * 5), W * 1.4) - W * .2, Hh * (.17 + i * .09), Hh * .1, .75));
+      const pr = (x, z) => { const d = z - camZ, s = 1 / (1 + Math.max(d, -1.6) * .22); return { s, d, x: W / 2 + (x - camX) * K * s, y: hy + (yb - hy) * s }; };
+      for (let n = n0 + 8; n >= n0 - 2; n--) {
+        const p = pr(X(n), n), I = ISL[mod(n, N)], im = IM(IS + I.f + '.webp'); if (!ok(im)) continue;
+        const al = clamp((7.2 - p.d) / 1.6, 0, 1) * clamp((p.d + 1.6) / .9, 0, 1), w = Hh * .34 * p.s, h = w * I.h / I.w, by = p.y + Math.sin(t * 1.6 + n * 1.9) * .009 * Hh * p.s;
+        if (al <= .01) continue;
+        c.globalAlpha = al * .45; c.fillStyle = '#000'; c.beginPath(); c.ellipse(p.x, Hh * .93, w * .3, Hh * .012, 0, 0, 7); c.fill();
+        c.globalAlpha = al; c.drawImage(im, p.x - w / 2, by - I.top * h, w, h); c.globalAlpha = 1;
+        if (n === n0 + 1 && hop < .5) brillo(c, p.x, by - I.top * h, w * .55, '255,230,150', .22);
+      }
+      // orbe entre las islas (se recoge al pasar)
+      { const a = pr(X(n0), n0), b = pr(X(n0 + 1), n0 + 1), mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2 - Hh * .17 * (a.s + b.s) / 2;
+        if (hop < .5) { brillo(c, mx, my, Hh * .06, '150,210,255', .55); imagen(c, ORBE, mx, my + Hh * .03, Hh * .06); } else chispas(c, mx, my, (hop - .5) * 1.2, 8, .8, '#9ad7ff', n0 + 3); }
+      // Sakura salta de isla en isla
+      const a = pr(X(n0), n0), b = pr(X(n0 + 1), n0 + 1), u = suave(hop), sx = a.x + (b.x - a.x) * u, sy = a.y + (b.y - a.y) * u, s = a.s + (b.s - a.s) * u, aire = Math.sin(Math.PI * hop) * Hh * .2 * s;
+      const pies = sy + Hh * .006;
+      c.fillStyle = 'rgba(0,0,0,.35)'; c.beginPath(); c.ellipse(sx, pies, Hh * .06 * s * (1 - aire / (Hh * .4)), Hh * .012 * s, 0, 0, 7); c.fill();
+      if (hop > 0 && hop < 1) lado(c, H.jump, Math.min(.999, hop) * H.jump.length, sx, pies - aire, Hh * .22 * s);
+      else lado(c, H.run, t * 12, sx, pies, Hh * .22 * s);
+      if (ph > .86 && ph < 1) chispas(c, b.x, b.y, ph - .86, 8, .6, '#ffe9a0', n0 + 11);
+      // pétalos que caen
+      for (let i = 0; i < 18; i++) { const h = hash(i * 7 + 3), x = mod((h % 1000) / 1000 * W - t * 14 + Math.sin(t + i) * 10, W), y = mod(((h >> 10) % 1000) / 1000 * Hh + t * (22 + (h >> 20) % 18), Hh); c.globalAlpha = .6; c.fillStyle = '#ffc2dd'; c.beginPath(); c.ellipse(x, y, 3.2, 1.8, t + i, 0, 7); c.fill(); }
+      c.globalAlpha = 1;
+      if (!sinHud) pastilla(c, '¡Salta de isla en isla!', W / 2, .1 * Hh, Ws * .76, .06 * Hh, m.acento, .036 * Hh);
+    }
+    return { dur: T, imgs, dibujar, listo: () => ok(IM(IS + 'cerezo_1.webp')) && ok(IM(H.run[0])) };
+  }
+
+  // ============================================================================================
   //  MONTAJE — pantalla de carga: Sakura recorre los tres mundos (corre, salta, pelea, dispara, cruza portales).
   //  El mundo depende del progreso de carga (0–33 % La Senda · 33–66 % Viaje · 66–100 % Farolillos).
   // ============================================================================================
@@ -358,7 +473,7 @@
   // ============================================================================================
   //  Montaje en la tarjeta: un solo bucle compartido, solo anima lo que se ve, ~30 cuadros por segundo
   // ============================================================================================
-  const TIPOS = { carril: crearCarril, lateral: crearLateral, vuelo: crearVuelo };
+  const TIPOS = { carril: crearCarril, lateral: crearLateral, vuelo: crearVuelo, sala: crearSala, diorama: crearDiorama };
   const vivos = []; let raf = 0, ult = 0;
   function bucle(ts) {
     raf = root.requestAnimationFrame(bucle);
@@ -388,5 +503,5 @@
     return vivos.map(v => ({ mundo: v.tarjeta.getAttribute('data-id') || v.tarjeta.className, visible: v.vis, pausada: !!(v.pausa && v.pausa()), enMarcha: v.on, tamano: v.cv.clientWidth + 'x' + v.cv.clientHeight,
       imagenListo: (function () { try { return v.demo.listo(); } catch (e) { return String(e); } })(), error: v.error || null, segundos: Math.round(v.t * 10) / 10 }));
   }
-  return { diagnostico, montar, crearMontaje, precargar, crearCarril, crearLateral, crearVuelo, _cache: cache, _hash: hash };
+  return { diagnostico, montar, crearMontaje, precargar, crearCarril, crearLateral, crearVuelo, crearSala, crearDiorama, _cache: cache, _hash: hash };
 });

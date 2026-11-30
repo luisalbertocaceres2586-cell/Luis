@@ -157,7 +157,7 @@
       ],
       extra: { img: N1 + 'enemigos/guardia_piedra.png', lado: 'der', h: 42, y: 0 },
       heroe: 'corre',
-      demo: { tipo: 'lateral' },
+      demo: { tipo: 'sala' },
       particulas: 'cristales',
       progreso: p => {
         const n = (p && p.nivel4) || {};
@@ -186,7 +186,7 @@
       ],
       extra: { img: N1 + 'enemigos/ninja_sombra.png', lado: 'izq', h: 40, y: 0 },
       heroe: 'corre',
-      demo: { tipo: 'lateral' },
+      demo: { tipo: 'diorama' },
       particulas: 'petalos',
       progreso: p => {
         const n = (p && p.nivel6) || {};

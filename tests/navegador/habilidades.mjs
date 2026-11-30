@@ -7,6 +7,7 @@ const R=await page.evaluate(async()=>{
   const G=560, sleep=ms=>new Promise(r=>setTimeout(r,ms)), out={};
   async function nuevo(hab,semilla){
     document.getElementById('ini')&&document.getElementById('ini').remove();
+    try{localStorage.removeItem('n1_poderes');}catch(e){}   // los poderes ahora se guardan entre partidas: cada prueba empieza limpia
     await Nivel1.iniciar({heroe:'sakura',semilla:semilla||1,habilidades:hab,director:false});
     const S=Nivel1._estado();
     return {S,K:Nivel1._debug.keys,paso:Nivel1._debug.paso,core:window.N1core,h:S.h};
@@ -67,12 +68,12 @@ const R=await page.evaluate(async()=>{
 
   // ---------- panel para elegir (desbloqueo con pergaminos) ----------
   { const {S,K,paso,core,h}=await nuevo(undefined); llano(S,h); paso(3); const a0=S.hab.orden.length;
-    S.pergaminos=7; paso(2); const antes=!S.eligiendo; S.pergaminos=8; paso(2); const abre=!!S.eligiendo, tarjetas=document.querySelectorAll('.n1HabCard').length;
+    S.pergaminos=N1hab.umbral(0)-1; paso(2); const antes=!S.eligiendo; S.pergaminos=N1hab.umbral(0); paso(2); const abre=!!S.eligiendo, tarjetas=document.querySelectorAll('.n1HabCard').length;
     const t0=S.t; await sleep(350); const congelado=S.t===t0; await sleep(300);
     window.dispatchEvent(new KeyboardEvent('keydown',{code:'Digit3',bubbles:true})); await sleep(30);
     const eligio=S.hab.tiene.planeo&&!S.eligiendo&&!document.getElementById('n1HabPanel');
-    S.pergaminos=26; paso(2); const segundo=!!S.eligiendo&&document.querySelectorAll('.n1HabCard').length; await sleep(600);
-    document.querySelectorAll('.n1HabCard')[0].click(); await sleep(30);
+    S.pergaminos=N1hab.umbral(1); paso(2); const segundo=!!S.eligiendo&&document.querySelectorAll('.n1HabCard').length; await sleep(600);
+    document.querySelectorAll('.n1HabCard')[0].click(); document.querySelectorAll('.n1HabCard')[0].click(); await sleep(30);   // 1.er toque selecciona, el 2.º confirma
     out.panel={empezoSin:a0===0,noAbreAntes:antes,abreAlOcho:abre,tarjetas,juegoCongelado:congelado,eligioConNumero:eligio,segundaVez:segundo,eligioConToque:S.hab.orden.length===2&&!S.eligiendo,orden:S.hab.orden.join(',')}; }
 
   // ---------- todas juntas: nada se rompe ----------
@@ -88,7 +89,7 @@ const w=R.pared; chk('pared: con la habilidad se sube la chimenea y se llega al 
 const t=R.tajo; chk('tajo aéreo: mata al enemigo de abajo y rebota',t.enemigoCon.mato&&t.enemigoCon.vy<-500&&t.enemigoCon.pogos===1,t.enemigoCon); chk('tajo aéreo: sin habilidad no',!t.enemigoSin.mato,t.enemigoSin);
 chk('tajo aéreo: rebota en trampa de kunai sin daño',t.kunaiCon.vida===0&&t.kunaiCon.pogos===1,t.kunaiCon); chk('tajo aéreo: sin habilidad la trampa hiere',t.kunaiSin.vida<0,t.kunaiSin);
 const g=R.gancho; chk('gancho: se agarra a una argolla cercana',g.agarro,{largo:g.largo}); chk('gancho: la cuerda nunca se alarga',g.cuerdaCorta,{maxDist:g.maxDist,largo:g.largo}); chk('gancho: balancea al héroe al otro lado',g.cruzoLaArgolla); chk('gancho: al soltar sale con velocidad',g.soltado&&Math.abs(g.vxAlSoltar)>100,g.vxAlSoltar); chk('gancho: sin argolla cerca no se agarra',!R.ganchoSinArgolla.agarro); chk('gancho: el nivel trae argollas',g.anclas>=10,g.anclas);
-const pn=R.panel; chk('panel: empieza sin habilidades',pn.empezoSin); chk('panel: no se abre con 7 pergaminos',pn.noAbreAntes); chk('panel: se abre con 8 y muestra 6 tarjetas',pn.abreAlOcho&&pn.tarjetas===6,pn.tarjetas); chk('panel: el juego se congela mientras eliges',pn.juegoCongelado); chk('panel: se elige con el teclado (3 = planeo)',pn.eligioConNumero); chk('panel: la 2.ª habilidad sale a los 26 con 5 tarjetas',pn.segundaVez===5,pn.segundaVez); chk('panel: se elige tocando',pn.eligioConToque,pn.orden);
+const pn=R.panel; chk('panel: empieza sin habilidades',pn.empezoSin); chk('panel: no se abre un pergamino antes del primer umbral',pn.noAbreAntes); chk('panel: se abre en el primer umbral y muestra 6 tarjetas',pn.abreAlOcho&&pn.tarjetas===6,pn.tarjetas); chk('panel: el juego se congela mientras eliges',pn.juegoCongelado); chk('panel: se elige con el teclado (3 = planeo)',pn.eligioConNumero); chk('panel: la 2.ª habilidad sale en el segundo umbral con 5 tarjetas',pn.segundaVez===5,pn.segundaVez); chk('panel: se elige tocando',pn.eligioConToque,pn.orden);
 chk('todas las habilidades por URL/parámetro y 600 pasos sin morir ni fallar',R.todas.habilidades===6&&R.todas.vivo,R.todas);
 const errs=logs.filter(l=>/PAGEERROR|error:/i.test(l)&&!/favicon|ERR_FILE|Failed to load resource/i.test(l)); chk('sin errores en la consola',errs.length===0,errs.slice(0,3));
 

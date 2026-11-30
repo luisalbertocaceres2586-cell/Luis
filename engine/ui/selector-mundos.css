@@ -287,3 +287,14 @@
 .mw-req b{color:var(--acc,#ffd24a)}
 .mw-card[data-estado=bloqueado] .mw-req{display:block}
 .mw-card[data-estado=bloqueado] .mw-chips{display:none}
+
+/* ── Acabado "juego de verdad" de las tarjetas ── */
+.mw-card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:6;
+  background:linear-gradient(105deg,transparent 38%,#ffffff40 50%,transparent 62%);background-size:260% 100%;background-position:160% 0;opacity:0}
+.mw-card:hover::after,.mw-card.mw-act::after{opacity:1;animation:mwBrillo 1.6s ease-in-out infinite}
+@keyframes mwBrillo{0%{background-position:160% 0}60%,100%{background-position:-60% 0}}
+.mw-card:hover .mw-go,.mw-card.mw-act .mw-go{animation:mwJugar 1s ease-in-out infinite;box-shadow:0 3px 0 #0006,0 0 18px var(--acc)}
+@keyframes mwJugar{50%{transform:translateY(-2px) scale(1.06)}}
+.mw-card .mw-escena::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 40px #000b,inset 0 -70px 60px -30px #000c;z-index:3}
+.mw-card.demo-on .mw-demo{filter:saturate(1.12) contrast(1.04)}
+@media (prefers-reduced-motion:reduce){.mw-card:hover::after,.mw-card.mw-act::after,.mw-card:hover .mw-go{animation:none}}
