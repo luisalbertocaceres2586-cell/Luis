@@ -35,7 +35,7 @@
     for (let i = 0; i < n; i++) petalos.push({ x: x + (Math.random() - .5) * 60, y: y + (Math.random() - .5) * 50, vx: (vx || 0) * 40 + (Math.random() - .5) * 90, vy: -30 - Math.random() * 70, t: 1.1 + Math.random() * .9, t0: 2, ph: Math.random() * 6, col: cols[i % cols.length], r: tipo === 'luci' ? 3 : 4 + Math.random() * 3, rot: Math.random() * 6, vr: (Math.random() - .5) * 8, tipo });
   }
   function abrir(d) {
-    const s = S(), m = dim(d); d.abierto = true; s.secretos = (s.secretos || 0) + 1; const top = G - (m ? m.hh : 120);
+    const s = S(), m = dim(d); d.abierto = true; s.secretos = (s.secretos || 0) + 1; if (window.N1hab) N1hab.sello(1, 'SECRETO'); const top = G - (m ? m.hh : 120);
     core.chispas(d.x, G - (m ? m.hh * .5 : 60), 16, '#ffe27a'); s.shake = Math.max(s.shake || 0, .05);
     if (d.premio === 'cura' && s.h.vida < s.vidaMax) { s.h.vida = Math.min(s.vidaMax, s.h.vida + 1); core.texto(d.x, top - 10, '+1 ♥', '#7dff9a'); s.aviso = { t: 1.6, s: '¡EL AGUA TE CURA!' }; return; }
     const n = d.premio === 'cura' ? 2 : 3;
