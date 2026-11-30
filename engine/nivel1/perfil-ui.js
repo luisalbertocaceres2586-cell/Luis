@@ -217,6 +217,20 @@
   }
   function jugarNuevo(p) { abrirMundos(p); }
   let pasarClasico = false;   // deja pasar el clic de JUGAR cuando el selector lanza el torneo clásico
+  // Un avance guardado puede apuntar a un nivel que ya no existe (p. ej. «nivel 10» cuando la fase tiene 10 niveles, de 0 a 9, o fases viejas):
+  // startLevel fallaba y quedaba la pantalla negra. Aquí se lleva a un punto jugable: si terminó la fase fácil sigue en la difícil; si terminó todo, repite el último.
+  function nivelJugable(fase, nivel) {
+    let f = fase === 'hard' ? 'hard' : 'easy', n = Math.max(0, Math.floor(Number(nivel)) || 0);
+    const guardada = GS.phase;
+    try {
+      const largo = ff => { GS.phase = ff; return curLevels().length; };
+      let L = largo(f);
+      if (n >= L) { if (f === 'easy') { f = 'hard'; n = 0; L = largo(f); } else n = L - 1; }
+      if (n >= L) n = Math.max(0, L - 1);
+    } catch (e) { f = 'easy'; n = 0; }
+    GS.phase = guardada;
+    return { fase: f, nivel: n };
+  }
   function continuar(p) {
     if ((p.progreso.nivel || 0) === 0) {          // torneo clásico desde cero (con el jugador ya identificado)
       aplicar(p); listo = true; cerrar();
@@ -226,7 +240,8 @@
     }
     aplicar(p); listo = true; cerrar();
     try {
-      GS.phase = p.progreso.fase || 'easy'; GS.level = p.progreso.nivel || 0; GS.totalScore = p.progreso.puntos || 0;
+      const j = nivelJugable(p.progreso.fase, p.progreso.nivel);
+      GS.phase = j.fase; GS.level = j.nivel; GS.totalScore = p.progreso.puntos || 0;
       startLevel(GS.level, GS.phase);
     } catch (e) { const b = document.getElementById('btnStart'); if (b) { pasarClasico = true; try { b.click(); } finally { pasarClasico = false; } } }
   }
