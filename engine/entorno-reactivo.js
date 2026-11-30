@@ -89,7 +89,7 @@
       return mesh;
     }
 
-    crearHierba({ x = 0, z = 0, ancho = 6, largo = 4, cantidad = 2500, suelo = () => 0,
+    crearHierba({ x = 0, z = 0, ancho = 6, largo = 4, cantidad = 2500, suelo = /** @type {(x:number,z:number)=>number} */ (() => 0),
                   colorBase = 0x2f6b2a, colorPunta = 0x9be26a } = {}) {
       const T = this.THREE, n = Math.floor(cantidad * this.mult);
       const geo = new T.PlaneGeometry(0.14, 1, 1, 4);
@@ -113,7 +113,7 @@
       });
     }
 
-    crearBambu({ x = 0, z = 0, ancho = 4, largo = 3, cantidad = 30, altura = 5, suelo = () => 0,
+    crearBambu({ x = 0, z = 0, ancho = 4, largo = 3, cantidad = 30, altura = 5, suelo = /** @type {(x:number,z:number)=>number} */ (() => 0),
                  colorTallo = 0x6fa84a, colorNudo = 0x3e6b2a, colorHoja = 0x7fcf4f } = {}) {
       const T = this.THREE, n = Math.max(3, Math.floor(cantidad * this.mult));
       const tallos = [];
