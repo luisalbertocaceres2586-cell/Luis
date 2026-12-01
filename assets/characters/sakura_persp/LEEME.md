@@ -1,4 +1,4 @@
-# Sakura · perspectivas (hojas 1 y 2 de 6)
+# Sakura · perspectivas (6 hojas)
 
 Hojas generadas con ChatGPT a partir de la referencia de Sakura; recortadas a PNG con fondo transparente.
 Se quitaron a mano los parches blancos del falso "tablero" de transparencia que quedaron en la capa y la falda de la hoja de carrera.
@@ -10,5 +10,31 @@ Se quitaron a mano los parches blancos del falso "tablero" de transparencia que 
 
 - `ax` = centro de los pies, `ay` = suelas (en píxeles del PNG recortado). `refH` = alto de referencia.
 - Ver todo: abrir `preview.html` (animación de carrera + giro de 360° + las 8 vistas).
-- Aún **no** se cargan en ningún nivel: no pesan en el presupuesto hasta que un módulo los pida.
-- Próximas hojas: salto, lanzar kunai, carriles (de espalda y de frente) y acciones especiales.
+
+| Hoja | Archivos | Animación en el manifest |
+|---|---|---|
+| 3 | `salto_01..08_*.png` | `salto` (agacha, despegue, subida, recogida, cima, inicio caída, caída, aterriza) |
+| 4 | `kunai_01..08_*.png` | `kunai` (guardia, carga, lanza der., izq., doble, corriendo, en el aire, recupera) |
+| 5 | `espalda_*.png`, `frente_correr_a/b.png` | `carriles` (correr de espalda ×2, inclinación a/b, salto, deslizar, correr de frente ×2) |
+| 6 | `accion_*.png` | `acciones` (idle, agachar, deslizar, golpe, caída, doble salto, victoria, victoria de frente) |
+
+- `espalda_inclina_a/b`: comprobar hacia qué lado se inclina cada una antes de usarlas en el cambio de carril (si hace falta, se voltea el dibujo).
+- Diseño distinto al de Sakura Eve del juego actual (aquí: traje negro, sin katana en la espalda). Si se mezclan en un mismo nivel se nota.
+
+## Cómo se usa en el juego
+Abre cualquier página del juego con **`?persp=1`** (por ejemplo `nivel1.html?persp=1`, `nivel3.html?persp=1` o `index.html?persp=1`). Queda guardado en ese navegador; con **`?persp=0`** vuelve la Sakura anterior. Sin el parámetro no cambia nada.
+
+`eve.js` reemplaza `SAKURA_EVE_MANIFEST` (juego principal, niveles 1 y 2) y `NIVEL3_SAKURA_ESPALDA` (nivel 3):
+| En el juego | Cuadros nuevos |
+|---|---|
+| Correr / caminar / sprint | `run_lado` (8) |
+| Salto, subida, caída, aterrizaje | `salto` (8) |
+| Lanzar kunai, tajo (usa la pose de lanzar) y habilidad | `kunai` (8) |
+| Agacharse, deslizar, dash | `accion_agachar`, `accion_deslizar`, `run_lado_04` |
+| Daño, caída, derrota, victoria | `accion_golpe`, `accion_caida`, `accion_victoria*` |
+| Planeo / doble salto | `accion_doble_salto` |
+| Nivel 3: correr, saltar, deslizar, cambiar de carril | `espalda_*` (correr ×2, salto, deslizar, inclinación a/b) |
+| Reposo | `accion_idle` + `vista_lado_der` |
+
+Sin cuadros nuevos (conservan los anteriores): pared, planeo completo, daño/patineta/celebración del nivel 3.
+Prueba: `node tests/sakura-persp.test.js`. Los `.webp` son los que carga el juego; los `.png` son el original.
