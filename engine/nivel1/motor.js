@@ -92,7 +92,7 @@
     const hm = sakura ? 'SAKURA_EVE_MANIFEST' : 'ANTAREZ_MANIFEST';
     const manifestPath = sakura ? 'assets/characters/sakura_assets/sakura/manifest.js' : 'assets/characters/antarez/manifest.js?v=an2';
     if (!window[hm]) await cargarScript(manifestPath);
-    if (sakura && persp()) { try { if (!window.SAKURA_PERSP_MANIFEST) await cargarScript('assets/characters/sakura_persp/manifest.js?v=1'); await cargarScript('assets/characters/sakura_persp/eve.js?v=1'); } catch (e) { } }   // Sakura con las hojas nuevas (?persp=1)
+    if (sakura && persp()) { try { if (!window.SAKURA_PERSP_MANIFEST) await cargarScript('assets/characters/sakura_persp/manifest.js?v=1'); await cargarScript('assets/characters/sakura_persp/eve.js?v=2'); } catch (e) { } }   // Sakura con las hojas nuevas (?persp=1)
     let M = window[hm]; if (!M) throw new Error('No se encontró el manifest de ' + heroe);
     if (!sakura) M = adaptarAntarez(M);
     const base = M.base || 'assets/characters/' + (sakura ? heroe : 'antarez') + '/';

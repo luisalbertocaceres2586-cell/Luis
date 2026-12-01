@@ -66,12 +66,16 @@
       an3[n] = { fps: o.fps, loop: o.loop, frames: o.frames.map(function (f) { return { file: '../../nivel3/heroe/sakura/' + f.file, w: Math.round(f.w * k), h: Math.round(f.h * k), ax: Math.round(f.ax * k), ay: Math.round(f.ay * k) }; }) };
     });
     var q = function (l) { return l.map(function (n) { var f = F(n); return { file: f.file, w: f.w, h: f.h, ax: f.ax, ay: f.ay }; }); };
+    var viejo = function (n, i) { var f = an3[n].frames[i]; return f; };
+    var celebraViejo = an3.celebra ? [viejo('celebra', 6), viejo('celebra', 7)] : [];   // 6 y 7 = espera en la plaza (se conservan)
     Object.assign(an3, {
       run: { fps: 10, loop: true, frames: q(['espalda_correr_a', 'espalda_correr_b']) },
       run_b: { fps: 12, loop: true, frames: q(['espalda_correr_a', 'espalda_correr_b']) },
       jump: { fps: 12, loop: false, frames: q(['espalda_salto']) },
       roll: { fps: 11, loop: false, frames: q(['espalda_deslizar']) },
-      carril: { fps: 12, loop: false, frames: q(['espalda_correr_a', 'espalda_inclina_a', 'espalda_inclina_b', 'espalda_correr_b']) }
+      carril: { fps: 12, loop: false, frames: q(['espalda_correr_a', 'espalda_inclina_a', 'espalda_inclina_b', 'espalda_correr_b']) },
+      hurt: { fps: 14, loop: false, frames: q(['accion_golpe', 'accion_golpe', 'accion_caida', 'accion_caida']) },
+      celebra: { fps: 8, loop: false, frames: q(['accion_victoria_frente', 'accion_victoria', 'accion_victoria_frente', 'accion_victoria', 'accion_victoria_frente', 'accion_victoria']).concat(celebraViejo) }
     });
     root.NIVEL3_SAKURA_ESPALDA = { __persp: true, base: 'assets/characters/sakura_persp/', refH: refH, animations: an3 };
   }
