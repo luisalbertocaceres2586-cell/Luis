@@ -36,9 +36,17 @@ ok('nivel 2 con estrellas y nivel 3 completado', () => {
   assert.strictEqual(Sel.siguiente(p), 'negativo');
 });
 ok('"en curso" cuando hay intentos sin terminar', () => { assert.strictEqual(Sel.estado(base({ nivel3: { intentos: 2 } })).find(x => x.mundo.id === 'farolillos').prog.estado, 'en_curso'); });
-ok('Torneo Clásico solo si hay progreso antiguo', () => {
-  assert.ok(!Sel.estado(base()).some(x => x.mundo.id === 'clasico'));
-  assert.ok(Sel.estado(base({ progreso: { fase: 'easy', nivel: 2, puntos: 10 } })).some(x => x.mundo.id === 'clasico'));
+ok('el Torneo Clásico se ve SIEMPRE (también con un perfil nuevo): "nuevo" sin avance y "en curso" con avance', () => {
+  const nuevo = Sel.estado(base()).find(x => x.mundo.id === 'clasico'), viejo = Sel.estado(base({ progreso: { fase: 'easy', nivel: 2, puntos: 10 } })).find(x => x.mundo.id === 'clasico');
+  assert.ok(nuevo && viejo, 'la tarjeta aparece en los dos casos'); assert.strictEqual(nuevo.prog.estado, 'nuevo'); assert.strictEqual(viejo.prog.estado, 'en_curso');
+  assert.ok(Sel.estado(null).some(x => x.mundo.id === 'clasico'), 'y sin perfil no falla');
+});
+ok('el Mundo 5 (Diorama Giratorio) está registrado entre el 4 y el 6, abre nivel5-3d.html y no cuenta para el progreso', () => {
+  const nivel = Reg.lista.map(m => m.nivel); assert.deepStrictEqual(nivel, ['MUNDO 1', 'MUNDO 2', 'MUNDO 3', 'MUNDO 4', 'MUNDO 5', 'MUNDO 6', 'CLÁSICO'], 'numeración seguida y el clásico al final');
+  const m = Reg.obtener('giratorio'); assert.ok(m && !m.bloqueado && m.fueraDeProgreso && /^nivel5-3d\.html\?/.test(m.url({ id: 'a', avatar: 'sakura' })));
+  const e = Sel.estado(base()).find(x => x.mundo.id === 'giratorio'); assert.ok(e, 'aparece para un jugador nuevo'); assert.strictEqual(e.prog.estado, 'nuevo');
+  assert.notStrictEqual(Sel.siguiente(base()), 'giratorio', 'no se sugiere como siguiente');
+  const ids = Sel.estado(base()).map(x => x.mundo.id); assert.deepStrictEqual(ids, ['senda', 'viaje', 'farolillos', 'negativo', 'giratorio', 'diorama', 'clasico']);
 });
 
 console.log('Racha diaria');
