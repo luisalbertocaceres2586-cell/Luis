@@ -28,6 +28,15 @@
     3: ['🪨 La <b>sombra de piedra</b> también cae cuando giras la sala.', '◎ Tu meta: dejarla caer sobre el <b>interruptor</b>.', '⚠️ Los pinchos te mandan al inicio, ¡sin castigo!'],
     4: ['Aquí vienen <b>las 3 preguntas</b> juntas: resultado, secuencia y sombra.', '👉 El panel marca cuál conviene hacer <b>PRIMERO</b>.', '💡 Si te pierdes, toca 💡: te muestra los próximos pasos.']
   };
+  Object.assign(INTRO, {
+    5: ['📦 La <b>caja</b> se empuja caminando contra ella y <b>cae</b> cuando giras la sala.', '⚠️ Si la dejas caer sobre unos <b>pinchos</b>, los tapa y puedes pasar por encima.'],
+    6: ['📦 Las cajas sirven de <b>escalón</b>: déjalas caer donde necesites subir.', '🔄 Piensa hacia dónde caerán antes de girar.'],
+    7: ['🗝️ Pisa la <b>llave</b> y la <b>puerta</b> del mismo color se abre para siempre.', '🚪 Sin la llave, la puerta no te deja pasar.'],
+    8: ['🟩 La <b>placa de peso</b> mantiene abierta la puerta verde SOLO mientras algo la pisa.', '📦 Una caja puede quedarse ahí por ti… ¡pero cae cuando giras!'],
+    9: ['🌀 Hay dos <b>portales gemelos</b> (A y B): entras por uno y sales por el otro.', '⬇️ Al salir, la gravedad te hace caer otra vez.'],
+    10: ['🔴 Los <b>pinchos móviles</b> dan un paso cada vez que tú haces algo, y rebotan en las paredes.', '⟳ Esta sala tiene un <b>límite de giros</b>: míralo arriba a la derecha.'],
+    11: ['👹 ¡El <b>Guardián del Color</b>! Cada cristal que restauras REORDENA la sala.', '⚡ Son 3 fases, con todo lo que aprendiste: cajas, portales y pinchos que patrullan.', '💡 Si te pierdes, toca 💡.']
+  });
   const AYUDA_HTML = '<h1>¿CÓMO SE JUEGA?</h1><div class="reglas"><span>⟲ ⟳ <b>GIRAR</b>: toda la sala gira y cambia el suelo. Sakura cae hacia el nuevo suelo.</span><span>◀ ▶ <b>CAMINAR</b> por el suelo.</span>' +
     '<span>① ② ③ <b>PREGUNTAS</b>: cada una tiene su número y su color. Sus losas llevan ese mismo número y color.</span><span>👻 <b>FANTASMAS</b>: se atraviesan hasta que resuelvas la pregunta de su color.</span>' +
     '<span>💎 Resuelve todas las preguntas y se abre el 🌀 <b>PORTAL</b>.</span><span>↶ Deshacer · ↺ Reiniciar · 💡 Pista: te dice el siguiente paso</span></div>';
@@ -122,8 +131,8 @@
       // evitar repetir las preguntas que el niño ya domina: pesa más lo que falló
       Lg.rellenar(E, def.tablas, Math.random, null);
       pila = [];
-      V = { hx: E.hero.x, hy: E.hero.y, en: E.enemigos.map(e => ({ x: e.x, y: e.y })), ang: 0, angObj: 0, mira: 1, mov: 0, cola: [], seg: null, pend: null, inks: /** @type {any[]} */ ([]), ordenRest: [], restPos: {}, t0: performance.now() / 1000, fx: [], pista: null, ultimaAccion: performance.now() / 1000, aterrizaT: 0, susto: 0, tShake: {}, aviso: performance.now() / 1000, erroresSala: 0, pistasSala: 0, ganaT: 0, muertoT: 0, rVis: 0, orden: /** @type {number[]} */ ([]), coach: null, guiaPasos: null, guiaMeta: 0, nudge: false, idle: false };
-      try { const pl = Lg.plan(E, 400000); if (pl) V.orden = pl.orden; } catch (e) { /* sin plan: no se marca «primero» */ }
+      V = { hx: E.hero.x, hy: E.hero.y, en: E.enemigos.map(e => ({ x: e.x, y: e.y })), cj: E.cajas.map(e => ({ x: e.x, y: e.y })), pm: E.moviles.map(e => ({ x: e.x, y: e.y })), ang: 0, angObj: 0, mira: 1, mov: 0, cola: [], seg: null, pend: null, inks: /** @type {any[]} */ ([]), ordenRest: [], restPos: {}, t0: performance.now() / 1000, fx: [], pista: null, ultimaAccion: performance.now() / 1000, aterrizaT: 0, susto: 0, tShake: {}, aviso: performance.now() / 1000, erroresSala: 0, pistasSala: 0, ganaT: 0, muertoT: 0, rVis: 0, orden: /** @type {number[]} */ ([]), coach: null, guiaPasos: null, guiaMeta: 0, nudge: false, idle: false };
+      try { const pl = Lg.plan(E, 400000); if (pl) V.orden = pl.orden.slice(0, E.retos.length); } catch (e) { /* sin plan: no se marca «primero» */ }
       if (def.tinte0 > 0) V.inks.push({ cx: 0, cy: 0, t0: -99, rMax: def.tinte0 * 14 * T, base: true, lobes: lobulos(i + 7) });
       const ex = findXY('X'); if (ex && V.inks[0]) { V.inks[0].cx = (ex[0] + .5) * T; V.inks[0].cy = (ex[1] + .5) * T; }
       particulas = [];
@@ -139,17 +148,17 @@
       if (E.muerto) return;
       const antes = Lg.clonar(E), rAntes = E.r;
       const res = Lg.aplicar(E, a, true);
-      if (!res.valida) { if (a === 'L' || a === 'R') { V.tShake.hero = performance.now() / 1000; tono(110, 0.08, 'square', 0.04); } return; }
+      if (!res.valida) { if (a === 'L' || a === 'R') { V.tShake.hero = performance.now() / 1000; tono(110, 0.08, 'square', 0.04); } else if (res.sinGiros) { toast('🔄 ¡Sin giros! Solo puedes caminar. Toca ↶ para deshacer.', '#ffb3b3', 3); tono(140, 0.2, 'square', 0.05); } return; }
       pila.push(antes); if (pila.length > 200) pila.shift(); tot.pasos++; V.ultimaAccion = performance.now() / 1000; V.nudge = false; V.idle = false;
       if (V.guiaPasos) { if (V.guiaPasos[0] === a) { V.guiaPasos.shift(); V.pista = V.guiaPasos.length ? { a: V.guiaPasos[0], hasta: Infinity } : null; if (!V.guiaPasos.length) V.guiaPasos = null; } else { V.guiaPasos = null; V.pista = null; } }
       if (V.coach) { if (V.coach.paso === 0 && (a === 'L' || a === 'R')) V.coach.paso = 1; else if (V.coach.paso === 1 && (a === 'CW' || a === 'CCW')) V.coach.paso = 2; }
       V.mira = (a === 'L') ? -1 : (a === 'R') ? 1 : V.mira;
       const trazo = res.trazo || [];
-      if (a === 'CW' || a === 'CCW') { V.angObj += a === 'CW' ? 90 : -90; V.cola.push({ tipo: 'giro', dur: SPEED.giro, desde: V.ang, hasta: V.angObj }); sfx.giro(); vib(10); }
-      let prev = { hero: { x: antes.hero.x, y: antes.hero.y }, enemigos: antes.enemigos.map(e => ({ x: e.x, y: e.y })) };
+      if (a === 'CW' || a === 'CCW') { V.angObj += a === 'CW' ? 90 : -90; V.cola.push({ tipo: 'giro', dur: SPEED.giro, desde: V.ang, hasta: V.angObj }); sfx.giro(); vib(10); if (E.maxGiros != null) { const q = E.maxGiros - E.giros; if (q === 1) toast('⚠️ Te queda 1 giro', '#ffe27a', 2.2); else if (q === 0) toast('🔄 ¡Sin giros! Ahora solo caminas', '#ffb3b3', 2.6); } }
+      let prev = { hero: { x: antes.hero.x, y: antes.hero.y }, enemigos: antes.enemigos.map(e => ({ x: e.x, y: e.y })), cajas: antes.cajas.map(e => ({ x: e.x, y: e.y })) };
       trazo.forEach((s, i) => {
         if ((a === 'CW' || a === 'CCW') && i === 0) { prev = s; return; }
-        V.cola.push({ tipo: (i === 0 && (a === 'L' || a === 'R')) ? 'paso' : 'cae', dur: (i === 0 && (a === 'L' || a === 'R')) ? SPEED.paso : SPEED.cae, de: prev, a: s });
+        V.cola.push({ tipo: (i === 0 && (a === 'L' || a === 'R')) ? 'paso' : 'cae', dur: s.tp ? .26 : (i === 0 && (a === 'L' || a === 'R')) ? SPEED.paso : SPEED.cae, de: prev, a: s });
         prev = s;
       });
       V.cola.push({ tipo: 'fin', dur: 0, ev: res.ev });
@@ -160,10 +169,10 @@
         if (!V.seg) { if (!V.cola.length) break; V.seg = V.cola.shift(); V.seg.t = 0; if (V.seg.tipo === 'fin') { finAccion(V.seg.ev); V.seg = null; continue; } }
         const s = V.seg; s.t += dt; const k = clamp(s.t / s.dur, 0, 1);
         if (s.tipo === 'giro') V.ang = lerp(s.desde, s.hasta, ease(k) + (REDUCIR ? 0 : .045 * Math.sin(Math.PI * clamp((k - .55) / .45, 0, 1))));
-        else { V.hx = lerp(s.de.hero.x, s.a.hero.x, k); V.hy = lerp(s.de.hero.y, s.a.hero.y, k); V.en = s.a.enemigos.map((e, i) => ({ x: lerp(s.de.enemigos[i].x, e.x, k), y: lerp(s.de.enemigos[i].y, e.y, k) })); V.mov = 1; }
+        else { const kh = s.a.tp ? (k < .5 ? 0 : 1) : k; V.hx = lerp(s.de.hero.x, s.a.hero.x, kh); V.hy = lerp(s.de.hero.y, s.a.hero.y, kh); V.en = s.a.enemigos.map((e, i) => ({ x: lerp(s.de.enemigos[i].x, e.x, k), y: lerp(s.de.enemigos[i].y, e.y, k) })); V.cj = s.a.cajas.map((e, i) => ({ x: lerp(s.de.cajas[i].x, e.x, k), y: lerp(s.de.cajas[i].y, e.y, k) })); V.mov = s.a.tp ? 0 : 1; }
         if (k >= 1) { dt = s.t - s.dur; if (s.tipo === 'cae') { V.cn = (V.cn || 0) + 1; sfxAter(s); } else if (s.tipo === 'paso') sfx.paso(); V.seg = null; if (!V.cola.length) V.mov = 0; } else break;
       }
-      if (!V.seg && !V.cola.length) { V.mov = 0; V.hx = E.hero.x; V.hy = E.hero.y; V.en = E.enemigos.map(e => ({ x: e.x, y: e.y })); if (V.pend) { const p = V.pend; V.pend = null; accion(p); } }
+      if (!V.seg && !V.cola.length) { V.mov = 0; V.hx = E.hero.x; V.hy = E.hero.y; V.en = E.enemigos.map(e => ({ x: e.x, y: e.y })); V.cj = E.cajas.map(e => ({ x: e.x, y: e.y })); if (V.pend) { const p = V.pend; V.pend = null; accion(p); } }
     }
     function sfxAter(s) { if (s.a.hero.x === E.hero.x && s.a.hero.y === E.hero.y && !V.cola.some(c => c.tipo === 'cae')) { sfx.aterriza(); V.aterrizaT = performance.now() / 1000; const n = V.cn || 1; V.cn = 0; camara(2 + Math.min(6, n * 1.4), .26, .006 + Math.min(.02, n * .004)); vib(n > 2 ? 14 : 8); chispas((E.hero.x + .5) * T, (E.hero.y + 1) * T - 4, '#ffffff', 6 + Math.min(10, n * 2)); } }
 
@@ -172,7 +181,7 @@
       (ev || []).forEach(e => {
         if (e.t === 'cristal') {
           V.restPos[e.n] = [(e.x + .5) * T, (e.y + .5) * T]; V.ordenRest.push(e.n);
-          const idx = V.ordenRest.length, req = bits(E.req), frac = req <= 1 ? 1 : idx / req;
+          const idx = V.ordenRest.length, req = bits(E.req), frac = E.fases ? (E.fase + 1) / E.fases.length : (req <= 1 ? 1 : idx / req);
           V.inks.push({ n: e.n, cx: (e.x + .5) * T, cy: (e.y + .5) * T, t0: ahora, rMax: (frac >= 1 ? 15 : lerp(4.6, 10, Math.pow(frac, 1.3))) * T, lobes: lobulos(e.n * 13 + salaIdx) });
           chispas((e.x + .5) * T, (e.y + .5) * T, COL[e.n - 1], 46); sfx.cristal();
           V.hit = ahora + .09; camara(6.5, .6, .03, .09); vib([18, 40, 30]); destello((e.x + .5) * T, (e.y + .5) * T, COL[e.n - 1], T * 5, .9);
@@ -187,6 +196,17 @@
           if (r && r.tipo === 'mult') { registrar(r, false); toast('Casi… ' + r.q.T + ' × ' + r.q.n + ' no es ' + r.pads[e.pad].n + '. ¡Inténtalo otra vez!', '#ffb3b3', 3); if (r.malos >= 2) toast('💡 Cuenta de ' + r.q.T + ' en ' + r.q.T + ': ' + Lg.cuentaDe(r.q.T, r.q.n).join(', ') + ', …', '#ffe27a', 5); }
           else { toast('Ese no era el siguiente. ¡Empieza la secuencia de nuevo!', '#ffb3b3', 3); if (r && r.malos >= 2) toast('💡 Empieza por el ' + r.T + ', luego el ' + r.T * 2 + ', luego el ' + r.T * 3, '#ffe27a', 5); }
         } else if (e.t === 'interruptor') { chispas((e.x + .5) * T, (e.y + .5) * T, COL[2], 20); sfx.losa(); }
+        else if (e.t === 'empuja') { tono(120, .09, 'square', .06); tono(90, .12, 'triangle', .05, .05); chispas(cx(e.x), (e.y + 1) * T - 4, '#e6c79a', 8); camara(1.6, .15, 0); vib(6); }
+        else if (e.t === 'llave') { [880, 1175, 1568].forEach((f, i) => tono(f, .22, 'triangle', .09, i * .07)); const lc = e.n === 1 ? '#ffd84a' : '#ff6b6b'; chispas(cx(e.x), cx(e.y), lc, 26); destello(cx(e.x), cx(e.y), lc, T * 3, .7); camara(3, .3, .01); vib([12, 20, 12]); toast('🗝️ ¡Llave! La puerta ' + (e.n === 1 ? 'dorada' : 'roja') + ' se abre', lc, 2.6); }
+        else if (e.t === 'portal') { sfx.giro(); chispas(cx(e.x), cx(e.y), '#b57bff', 22); chispas(cx(e.x2), cx(e.y2), '#4be3d0', 22); destello(cx(e.x2), cx(e.y2), '#4be3d0', T * 3, .7); camara(2.4, .25, .008); vib(14); }
+        else if (e.t === 'fase') {
+          Lg.reordenar(E); pila = []; V.restPos = {}; V.ordenRest = []; V.abierto = false; V.guiaPasos = null; V.pista = null; V.inks.forEach(k => { if (!k.base) k.n = -1; });
+          lucesSala = -1; V.hx = E.hero.x; V.hy = E.hero.y; V.en = E.enemigos.map(q => ({ x: q.x, y: q.y })); V.cj = E.cajas.map(q => ({ x: q.x, y: q.y })); V.pm = E.moviles.map(q => ({ x: q.x, y: q.y }));
+          const dd = ((0 - V.angObj) % 360 + 540) % 360 - 180; V.angObj += dd; V.cola.push({ tipo: 'giro', dur: .7, desde: V.ang, hasta: V.angObj });
+          V.faseT = ahora; sfx.giro(); sfx.cristal(); camara(14, .9, .05); vib([30, 40, 30, 40, 80]); destello(RS / 2, RS / 2, '#c28bff', T * 8, 1.2);
+          toast('⚡ ¡El Guardián reordena la sala! Fase ' + (E.fase + 1) + ' de ' + E.fases.length, '#d9b3ff', 3.2);
+          try { const pl = Lg.plan(E, 400000); V.orden = pl ? pl.orden.slice(0, E.retos.length) : []; } catch (er) { V.orden = []; }
+        }
         else if (e.t === 'muerte') { sfx.muerte(); V.muertoT = ahora; V.hit = ahora + .08; camara(10, .6, .045, .08); vib([60, 30, 60]); chispas(cx(E.hero.x), cx(E.hero.y), '#ff4d6d', 38); destello(cx(E.hero.x), cx(E.hero.y), '#ff4d6d', T * 3.6, .6); setTimeout(() => { if (vivo) reaparecer(); }, 900); }
         else if (e.t === 'gana') { V.ganaT = ahora; camara(5, .7, .025); vib([20, 40, 20, 40, 60]); for (let i = 0; i < 4; i++) efecto('e_petalos', 1 + i * 2, -1, ahora + i * .3, 2.8, T * 1.6, T * 1.6, 9.5); efecto('e_estrellas', E.hero.x, E.hero.y - 1, ahora, 1.6, T * 1.4, T * 2.8); sfx.gana(); setTimeout(() => { if (vivo) salaCompletada(); }, 1500); }
       });
@@ -198,7 +218,15 @@
     const retoMult = () => E.retos.find(r => r.tipo === 'mult');
     function registrar(r, ok) { if (!r || !r.q || !r.q.T || !r.q.n) return; const k = r.q.T + 'x' + r.q.n; fallos[k] = Math.max(0, (fallos[k] || 0) + (ok ? -1 : 2)); if (!fallos[k]) delete fallos[k]; }
 
+    function retrocede() {   // salas con piezas nuevas: tras caer en pinchos se vuelve UNA acción atrás (las cajas y pinchos móviles vuelven con el héroe)
+      const m = E.muertes + 1, er = E.errores, ac = E.aciertos, e = pila.pop(); e.retos = E.retos; e.errores = er; e.aciertos = ac; e.muertes = m; e.def = E.def; e.tablas = E.tablas; E = e;
+      E.muerto = false; V.muertoT = 0; const d = ((E.r * 90 - V.angObj) % 360 + 540) % 360 - 180; V.angObj += d; V.cola.push({ tipo: 'giro', dur: 0.4, desde: V.ang, hasta: V.angObj });
+      V.hx = E.hero.x; V.hy = E.hero.y; V.en = E.enemigos.map(x => ({ x: x.x, y: x.y })); V.cj = E.cajas.map(x => ({ x: x.x, y: x.y })); V.pm = E.moviles.map(x => ({ x: x.x, y: x.y })); V.abierto = E.rest === E.req;
+      V.inks = V.inks.filter(k => k.base || (E.rest & (1 << (k.n - 1)))); V.ordenRest = V.ordenRest.filter(n => E.rest & (1 << (n - 1)));
+      toast('Los pinchos te devolvieron un paso. ¡Sin castigo!', '#ffe27a', 2.4);
+    }
     function reaparecer() {
+      if (E.def && E.def.id >= 5 && pila.length) { retrocede(); return; }
       E.muerto = false; V.muertoT = 0; E.muertes++; E.r = 0; E.hero.x = E.inicio.x; E.hero.y = E.inicio.y;
       let g = 0; while ((E.mapa[E.hero.y][E.hero.x] !== '.' && E.mapa[E.hero.y][E.hero.x] !== 'H') && g++ < 20) E.hero.y--;
       Lg.caer(E, null);
@@ -208,15 +236,15 @@
     }
     function deshacer() {
       if (!enJuego || pausa || V.seg || V.cola.length) return; if (!pila.length) { toast('No hay nada que deshacer', '#ffffff', 1.2); return; }
-      V.guiaPasos = null; V.pista = null; const e = pila.pop(); e.retos = E.retos; e.errores = E.errores; e.aciertos = E.aciertos; E = e; tot.deshacer++;
+      V.guiaPasos = null; V.pista = null; const e = pila.pop(); e.retos = E.retos; e.errores = E.errores; e.aciertos = E.aciertos; e.def = E.def; e.tablas = E.tablas; E = e; tot.deshacer++;
       const d = ((E.r * 90 - V.angObj) % 360 + 540) % 360 - 180; V.angObj += d; V.cola.push({ tipo: 'giro', dur: 0.3, desde: V.ang, hasta: V.angObj });
-      V.hx = E.hero.x; V.hy = E.hero.y; V.en = E.enemigos.map(x => ({ x: x.x, y: x.y })); V.abierto = E.rest === E.req;
+      V.hx = E.hero.x; V.hy = E.hero.y; V.en = E.enemigos.map(x => ({ x: x.x, y: x.y })); V.cj = E.cajas.map(x => ({ x: x.x, y: x.y })); V.pm = E.moviles.map(x => ({ x: x.x, y: x.y })); V.abierto = E.rest === E.req;
       V.inks = V.inks.filter(k => k.base || (E.rest & (1 << (k.n - 1)))); V.ordenRest = V.ordenRest.filter(n => E.rest & (1 << (n - 1))); sfx.paso();
     }
     function reiniciar() {
-      if (!enJuego || pausa) return; V.guiaPasos = null; V.pista = null; const nums = E.retos.map(r => JSON.parse(JSON.stringify({ q: r.q, pads: r.pads })));
-      const def = SA.copia(salaIdx); const antE = E.errores; const nuevoE = Lg.crear(def); nuevoE.retos.forEach((r, i) => { r.q = nums[i].q; r.pads = nums[i].pads; }); nuevoE.tablas = def.tablas; nuevoE.def = def; nuevoE.errores = antE;
-      E = nuevoE; pila = []; V.cola = []; V.seg = null; V.pend = null; V.hx = E.hero.x; V.hy = E.hero.y; V.en = E.enemigos.map(e => ({ x: e.x, y: e.y }));
+      if (!enJuego || pausa) return; V.guiaPasos = null; V.pista = null; const nums = E.todosRetos.map(r => JSON.parse(JSON.stringify({ q: r.q, pads: r.pads })));
+      const def = SA.copia(salaIdx); const antE = E.errores; const nuevoE = Lg.crear(def); nuevoE.todosRetos.forEach((r, i) => { r.q = nums[i].q; r.pads = nums[i].pads; }); nuevoE.tablas = def.tablas; nuevoE.def = def; nuevoE.errores = antE;
+      E = nuevoE; pila = []; V.cola = []; V.seg = null; V.pend = null; lucesSala = -1; V.hx = E.hero.x; V.hy = E.hero.y; V.en = E.enemigos.map(e => ({ x: e.x, y: e.y })); V.cj = E.cajas.map(e => ({ x: e.x, y: e.y })); V.pm = E.moviles.map(e => ({ x: e.x, y: e.y }));
       const d = ((0 - V.angObj) % 360 + 540) % 360 - 180; V.angObj += d; V.cola.push({ tipo: 'giro', dur: 0.4, desde: V.ang, hasta: V.angObj });
       V.inks = V.inks.filter(k => k.base); V.ordenRest = []; V.abierto = false; toast('Sala reiniciada', '#ffffff', 1.4);
     }
@@ -241,9 +269,15 @@
       const txt = r.tipo === 'mult' ? 'Resuelve ' + r.q.T + ' × ' + r.q.n + ' y pisa su resultado' : r.tipo === 'sec' ? 'Pisa ' + r.orden.map((_, i) => r.T * (i + 1)).join(' → ') + ' en orden' : 'Lleva la sombra de piedra al interruptor ◎';
       return { txt, c: COL[r.cristal - 1], n: E.retos.indexOf(r) + 1 };
     }
+    function ayudaHtml() {
+      if (!E || !E.def || E.def.id < 5) return AYUDA_HTML;
+      const extra = '<span>📦 <b>CAJA</b>: empújala caminando; cae con la gravedad. Tapa pinchos y sirve de escalón.</span><span>🗝️ <b>LLAVE</b> abre su puerta · 🟩 <b>PLACA</b> abre su puerta mientras algo la pisa.</span>' +
+        '<span>🌀 <b>PORTALES</b> A y B son gemelos · 🔴 <b>PINCHOS MÓVILES</b> dan un paso por cada acción tuya.</span><span>⟳ Algunas salas tienen <b>límite de giros</b>.</span>';
+      return AYUDA_HTML.replace(/<\/div>$/, extra + '</div>');
+    }
     function ayuda() {
       if (!enJuego || pausa || (E && E.gana)) return; pausa = true;
-      pantalla(AYUDA_HTML + '<button id="vale" type="button">▶ ¡A JUGAR!</button>', 'pausa');
+      pantalla(ayudaHtml() + '<button id="vale" type="button">▶ ¡A JUGAR!</button>', 'pausa');
       document.getElementById('vale').onclick = () => { pausa = false; pantalla(''); V.ultimaAccion = performance.now() / 1000; };
     }
 
@@ -290,6 +324,8 @@
       for (let y = 0; y < E.h; y++) for (let x = 0; x < E.w; x++) { const t = E.mapa[y][x]; if (t === '.' || t === '#' || Lg.esFantasma(t)) continue; local(g, cx(x), cx(y), () => especial(g, t, x, y, now)); }
       // sombras de piedra y héroe
       V.en.forEach(e => local(g, cx(e.x), cx(e.y), () => enemigo(g, now)));
+      V.cj.forEach(c => local(g, cx(c.x), cx(c.y), () => caja(g, now)));
+      V.pm.forEach((p, i) => local(g, cx(p.x), cx(p.y), () => movil(g, now, E.moviles[i])));
       local(g, cx(V.hx), cx(V.hy), () => dibujaHeroe(g, now));
       dibujaEfectos(g, now);
       // partículas
@@ -316,7 +352,67 @@
       g.globalAlpha = .5; g.lineWidth = 1.2; g.beginPath(); for (let i = -2; i <= 2; i++) { g.moveTo(-T / 2 + 6, i * 11 + 6 * Math.sin(now * 2 + i)); g.lineTo(T / 2 - 6, i * 11 - 8); } g.stroke(); g.globalAlpha = 1;
     }
     function texto(g, s, x, y, tam, col, borde, alin) { g.font = ''+tam + 'px ' + FUENTE; g.textAlign = alin || 'center'; g.textBaseline = 'middle'; if (borde) { g.lineWidth = Math.max(3, tam / 5); g.strokeStyle = borde; g.lineJoin = 'round'; g.strokeText(s, x, y); } g.fillStyle = col; g.fillText(s, x, y); }
+    // ───────────────────────── piezas nuevas: caja, llave, puertas, placa, portales gemelos, pinchos móviles ─────────────────────────
+    const pisada = (x, y) => (E.hero.x === x && E.hero.y === y) || E.enemigos.some(e => e.x === x && e.y === y) || E.cajas.some(e => e.x === x && e.y === y);
+    const placaActiva = () => E.placas.some(p => pisada(p[0], p[1]));
+    function caja(g, now) {
+      const w = T * .88, h = T * .88, x = -w / 2, y = T / 2 - h - 1;
+      g.fillStyle = 'rgba(10,6,30,.5)'; g.beginPath(); g.ellipse(0, T / 2 - 2, T * .4, 5, 0, 0, 6.283); g.fill();
+      const gr = g.createLinearGradient(0, y, 0, y + h); gr.addColorStop(0, '#d9a25a'); gr.addColorStop(1, '#7d4b21');
+      g.fillStyle = gr; rr(g, x, y, w, h, 6); g.fill();
+      g.strokeStyle = '#4e2a10'; g.lineWidth = 3; rr(g, x + 1, y + 1, w - 2, h - 2, 6); g.stroke();
+      g.lineWidth = 2.4; g.beginPath(); g.moveTo(x + 6, y + 6); g.lineTo(x + w - 6, y + h - 6); g.moveTo(x + w - 6, y + 6); g.lineTo(x + 6, y + h - 6); g.stroke();
+      g.strokeStyle = 'rgba(255,230,170,.55)'; g.lineWidth = 1.6; g.beginPath(); g.moveTo(x + 5, y + h * .5); g.lineTo(x + w - 5, y + h * .5); g.stroke();
+      g.fillStyle = '#ffe9b0'; [[x + 6, y + 6], [x + w - 6, y + 6], [x + 6, y + h - 6], [x + w - 6, y + h - 6]].forEach(q => { g.beginPath(); g.arc(q[0], q[1], 2.6, 0, 6.283); g.fill(); });
+    }
+    /** Pincho móvil: gira y muestra con una flechita hacia dónde patrulla (la dirección está en el mundo; aquí se rota a la vista). */
+    function movil(g, now, m) {
+      const r = T * .27, a = V.ang * Math.PI / 180;
+      g.save(); g.shadowColor = '#ff2e5b'; g.shadowBlur = 12 + 5 * Math.sin(now * 6); g.rotate(now * 2.6); g.fillStyle = '#ff5c7a';
+      for (let i = 0; i < 8; i++) { g.rotate(Math.PI / 4); g.beginPath(); g.moveTo(-5, -r); g.lineTo(0, -r - 11); g.lineTo(5, -r); g.closePath(); g.fill(); }
+      g.shadowBlur = 0; g.fillStyle = '#34102a'; g.beginPath(); g.arc(0, 0, r, 0, 6.283); g.fill(); g.lineWidth = 3; g.strokeStyle = '#ff8fa3'; g.stroke();
+      g.fillStyle = '#ffd1dc'; g.beginPath(); g.arc(0, 0, r * .38, 0, 6.283); g.fill(); g.restore();
+      if (m) { const dx = m.dx * Math.cos(a) - m.dy * Math.sin(a), dy = m.dx * Math.sin(a) + m.dy * Math.cos(a), ax = dx * T * .47, ay = dy * T * .47, ang = Math.atan2(dy, dx);
+        g.save(); g.translate(ax, ay); g.rotate(ang); g.fillStyle = 'rgba(255,215,225,.9)'; g.beginPath(); g.moveTo(6, 0); g.lineTo(-4, -5); g.lineTo(-4, 5); g.closePath(); g.fill(); g.restore(); }
+    }
+    function llaveDib(g, now, n) {
+      const c = n === 1 ? '#ffd84a' : '#ff6b6b', b = Math.sin(now * 3) * 3;
+      g.save(); g.translate(0, -2 + b); g.shadowColor = c; g.shadowBlur = 14; g.strokeStyle = c; g.lineWidth = 4.5; g.lineCap = 'round';
+      g.beginPath(); g.arc(-7, -7, 7, 0, 6.283); g.stroke(); g.beginPath(); g.moveTo(-2, -2); g.lineTo(12, 12); g.stroke();
+      g.beginPath(); g.moveTo(8, 8); g.lineTo(13, 3); g.moveTo(11, 11); g.lineTo(16, 6); g.stroke(); g.restore();
+    }
+    function puertaDib(g, cerrada, c, now) {
+      if (!cerrada) { g.globalAlpha = .5; g.strokeStyle = c; g.lineWidth = 2; g.setLineDash([5, 5]); rr(g, -T / 2 + 4, -T / 2 + 4, T - 8, T - 8, 6); g.stroke(); g.setLineDash([]); g.globalAlpha = 1; return; }
+      const gr = g.createLinearGradient(-T / 2, -T / 2, T / 2, T / 2); gr.addColorStop(0, '#5a4a7a'); gr.addColorStop(1, '#2b2147');
+      g.fillStyle = gr; rr(g, -T / 2 + 1, -T / 2 + 1, T - 2, T - 2, 6); g.fill();
+      g.strokeStyle = c; g.lineWidth = 3.5; rr(g, -T / 2 + 4, -T / 2 + 4, T - 8, T - 8, 5); g.stroke();
+      g.fillStyle = c; g.beginPath(); g.arc(0, -3, 8, 0, 6.283); g.fill(); g.fillRect(-3, 0, 6, 12);
+      g.fillStyle = '#1a1030'; g.beginPath(); g.arc(0, -3, 3, 0, 6.283); g.fill();
+    }
+    function placaDib(g, now, pis) {
+      const h = pis ? 4 : 9; g.fillStyle = 'rgba(10,6,30,.5)'; rr(g, -T * .4, T / 2 - h - 1, T * .8, h + 2, 3); g.fill();
+      g.save(); g.fillStyle = pis ? '#6dffc8' : '#2fbf9a'; if (pis) { g.shadowColor = '#6dffc8'; g.shadowBlur = 14; } rr(g, -T * .36, T / 2 - h, T * .72, h, 3); g.fill(); g.restore();
+    }
+    function portalDib(g, now, t) {
+      const c = t === 'W' ? '#b57bff' : '#4be3d0', r = T * .42, gr = g.createRadialGradient(0, 0, 2, 0, 0, r);
+      gr.addColorStop(0, 'rgba(255,255,255,.9)'); gr.addColorStop(.35, c); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.globalAlpha = .85; g.fillStyle = gr; g.beginPath(); g.arc(0, 0, r, 0, 6.283); g.fill(); g.globalAlpha = 1;
+      g.lineWidth = 3; g.strokeStyle = c; for (let i = 0; i < 3; i++) { g.save(); g.rotate(now * (1.6 + i * .5) * (i % 2 ? -1 : 1)); g.beginPath(); g.arc(0, 0, r * (.5 + i * .2), 0, 2.2); g.stroke(); g.restore(); }
+      texto(g, t === 'W' ? 'A' : 'B', 0, 1, 15, '#fff', 'rgba(10,0,40,.9)');
+    }
+    function nuevaPieza(g, t, x, y, now) {
+      if (t === 'K' || t === 'J') { const n = t === 'K' ? 1 : 2; if (!(E.llaves & n)) llaveDib(g, now, n); return true; }
+      if (t === 'D' || t === 'G') { puertaDib(g, !(E.llaves & (t === 'D' ? 1 : 2)), t === 'D' ? '#ffd84a' : '#ff6b6b', now); return true; }
+      if (t === 'T') { placaDib(g, now, pisada(x, y)); return true; }
+      if (t === 'P') { puertaDib(g, !placaActiva(), '#4be3d0', now); return true; }
+      if (t === 'W' || t === 'Z') { portalDib(g, now, t); return true; }
+      return false;
+    }
+    function suavizaMoviles(dt) {
+      if (!E || !V) return; if (!V.pm || V.pm.length !== E.moviles.length) V.pm = E.moviles.map(m => ({ x: m.x, y: m.y }));
+      const k = 1 - Math.exp(-dt * 16); E.moviles.forEach((m, i) => { const p = V.pm[i]; p.x += (m.x - p.x) * k; p.y += (m.y - p.y) * k; });
+    }
     function especial(g, t, x, y, now) {
+      if (nuevaPieza(g, t, x, y, now)) return;
       if (t === '^') { const im = IMG(listo(IMG(RUTA.n_pinchos)) ? RUTA.n_pinchos : RUTA.pinchos); if (listo(im)) { const w = T * .95, h = w * im.naturalHeight / im.naturalWidth; g.drawImage(im, -w / 2, T / 2 - h, w, h); } return; }
       if (t === 'S') { const on = E.retos.some((r, i) => r.tipo === 'sombra' && E.hechoReto[i]), nuevo = IMG(on ? RUTA.n_sw1 : RUTA.n_sw0); if (listo(nuevo)) { const h = T * (on ? 1.25 : 1.05), w = h * nuevo.naturalWidth / nuevo.naturalHeight; g.drawImage(nuevo, -w / 2, T / 2 - h + 2, w, h); return; } const im = IMG(RUTA.interr); const k = on ? 1 : .8 + .2 * Math.sin(now * 3); if (listo(im)) { const w = T * 1.05, h = w * im.naturalHeight / im.naturalWidth; g.globalAlpha = .75 + .25 * k; g.drawImage(im, -w / 2, T / 2 - h + 2, w, h); g.globalAlpha = 1; } else { g.fillStyle = COL[2]; g.fillRect(-T / 3, T / 2 - 8, T * .66, 8); } return; }
       if (t === 'X') {
@@ -363,6 +459,7 @@
       return null;
     }
     function dibujaHeroe(g, now) {
+      if (V.seg && V.seg.a && V.seg.a.tp) { const f = Math.abs(clamp(V.seg.t / V.seg.dur, 0, 1) - .5) * 2; g.scale(Math.max(.05, f), 1 + (1 - f) * .6); g.globalAlpha = f; }
       g.fillStyle = 'rgba(10,6,30,.5)'; g.beginPath(); g.ellipse(0, T / 2 - 2, T * .3, 5.5, 0, 0, 6.283); g.fill();
       const pn = poseHeroe(now);
       if (pn) {
@@ -504,14 +601,20 @@
     function panel(g, now) {
       g.fillStyle = 'rgba(12,12,32,.82)'; rr(g, PX - 6, 18, PW + 12, 504, 18); g.fill(); g.strokeStyle = 'rgba(255,255,255,.2)'; g.lineWidth = 2; g.stroke();
       const imr = IMG(retrato); if (listo(imr)) { g.save(); g.beginPath(); g.arc(PX + PW - 34, 56, 30, 0, 6.283); g.clip(); g.drawImage(imr, PX + PW - 64, 26, 60, 60); g.restore(); g.strokeStyle = '#ffe27a'; g.lineWidth = 3; g.beginPath(); g.arc(PX + PW - 34, 56, 30, 0, 6.283); g.stroke(); }
-      texto(g, 'SALA ' + (salaIdx + 1) + ' DE ' + SA.salas.length, PX + 8, 40, 14, '#9fb0ff', null, 'left');
+      texto(g, (E.fases ? '⚔️ JEFE · ' : '') + 'SALA ' + (salaIdx + 1) + ' DE ' + SA.salas.length, PX + 8, 40, 14, E.fases ? '#d9b3ff' : '#9fb0ff', null, 'left');
       texto(g, SA.salas[salaIdx].nombre, PX + 8, 68, 24, '#fff', 'rgba(0,0,30,.8)', 'left');
       // cristales
       const ns = [1, 2, 3].filter(n => E.req & (1 << (n - 1)));
       ns.forEach((n, i) => { const x = PX + 30 + i * 52; gema(g, x, 112, n, !!(E.rest & (1 << (n - 1))), now); });
       texto(g, bits(E.rest) + ' / ' + bits(E.req) + ' cristales', PX + 30 + ns.length * 52 + 8, 112, 15, '#d7d4ee', null, 'left');
+      { const inv = (E.llaves & 1 ? '🗝️' : '') + (E.llaves & 2 ? '🔑' : ''); if (inv) texto(g, inv, PX + PW - (E.maxGiros != null ? 84 : 8), 112, 20, '#fff', null, 'right');
+        if (E.maxGiros != null) { const qg = E.maxGiros - E.giros, cg = qg <= 1 ? '#ff9b9b' : '#ffe27a'; g.fillStyle = 'rgba(255,255,255,.08)'; rr(g, PX + PW - 74, 95, 70, 36, 12); g.fill(); g.strokeStyle = cg; g.lineWidth = 2; g.stroke(); texto(g, '⟳ ' + qg, PX + PW - 39, 108, 19, cg); texto(g, 'giros', PX + PW - 39, 123, 10, '#c9c6e6'); }
+        if (E.fases) { const n = E.fases.length, bx = PX + 40, bw = PW - 48, sw = bw / n, gi = IMG(RUTA.n_golem);
+          if (listo(gi)) { const hh = 30, ww = hh * gi.naturalWidth / gi.naturalHeight, tr = V.faseT && now - V.faseT < .8 ? Math.sin(now * 60) * 3 : 0; g.drawImage(gi, PX + 4 + tr, 132, ww, hh); }
+          texto(g, 'GUARDIÁN DEL COLOR · FASE ' + (E.fase + 1) + ' / ' + n, bx, 139, 11, '#d9b3ff', null, 'left');
+          for (let i = 0; i < n; i++) { g.fillStyle = i < E.fase ? '#4fd17f' : i === E.fase ? 'rgba(255,90,120,' + (.55 + .35 * Math.sin(now * 4)).toFixed(2) + ')' : 'rgba(255,255,255,.12)'; rr(g, bx + i * sw + 2, 147, sw - 4, 11, 5); g.fill(); } } }
       // retos: cada pregunta tiene su NÚMERO y su COLOR (los mismos que se ven en sus losas del tablero)
-      let y = 150; const rec = recomendado();
+      let y = E.fases ? 168 : 150; const rec = recomendado();
       E.retos.forEach((r, k) => {
         const ok = E.hechoReto[k] || !!(E.rest & (1 << (r.cristal - 1))), c = COL[r.cristal - 1], primero = !ok && rec === r.cristal && E.retos.length > 1;
         g.fillStyle = ok ? 'rgba(80,200,120,.18)' : 'rgba(255,255,255,.07)'; rr(g, PX, y, PW - 4, 58, 10); g.fill();
@@ -564,6 +667,9 @@
         if (t === 'X') L.push({ x: cx(x), y: cx(y), r: T * 3.4, c: [255, 226, 140], tipo: 'portal', b: 1 });
         else if (t === 'S') L.push({ x: cx(x), y: cx(y), r: T * 2, c: [120, 255, 215], tipo: 'sw', b: 1 });
         else if (t === '^') L.push({ x: cx(x), y: cx(y), r: T * 1.3, c: [255, 70, 110], tipo: 'pin', b: .6 });
+        else if (t === 'W') L.push({ x: cx(x), y: cx(y), r: T * 2.2, c: [181, 123, 255], tipo: 'pw', b: 1 });
+        else if (t === 'Z') L.push({ x: cx(x), y: cx(y), r: T * 2.2, c: [75, 227, 208], tipo: 'pz', b: 1 });
+        else if (t === 'K' || t === 'J') L.push({ x: cx(x), y: cx(y), r: T * 1.6, c: t === 'K' ? [255, 216, 74] : [255, 107, 107], tipo: 'llave', b: 1 });
         else if (t === '.' && x > 0 && x < 8 && y > 0 && y < 8 && hash(x + salaIdx * 9, y) > 0.88) {
           const d = Math.floor(hash(x * 3 + salaIdx, y * 7) * 8);
           if (d === 0) L.push({ x: cx(x), y: cx(y), r: T * 2.3, c: [255, 190, 110], tipo: 'farol', b: 1 });
@@ -619,6 +725,7 @@
       g.restore();
       // marco de la ventana y viñeta
       g.save(); rr(g, RX, RY, RS, RS, 14); g.clip(); const vg = g.createRadialGradient(RX + RS / 2, RY + RS / 2, RS * .32, RX + RS / 2, RY + RS / 2, RS * .75); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,12,.6)'); g.fillStyle = vg; g.fillRect(RX, RY, RS, RS);
+      if (V.faseT && now - V.faseT < 1.3) { const kf = (now - V.faseT) / 1.3; g.fillStyle = 'rgba(190,120,255,' + (.55 * (1 - kf)).toFixed(3) + ')'; g.fillRect(RX, RY, RS, RS); g.globalAlpha = Math.sin(Math.PI * clamp(kf * 1.1, 0, 1)); texto(g, '¡EL GUARDIÁN REORDENA LA SALA!', RX + RS / 2, RY + RS / 2, 26, '#fff', 'rgba(40,0,80,.9)'); g.globalAlpha = 1; }
       if (V.ganaT) { const k = clamp((now - V.ganaT) / 1.2, 0, 1); g.fillStyle = 'rgba(255,255,255,' + (.5 * (1 - k)) + ')'; g.fillRect(RX, RY, RS, RS); } g.restore();
       const col = bits(E.rest) ? COL[[1, 2, 3].filter(n => E.rest & (1 << (n - 1)))[0] - 1] : 'rgba(255,255,255,.35)'; g.strokeStyle = col; g.lineWidth = 3; g.shadowColor = col; g.shadowBlur = 14; rr(g, RX, RY, RS, RS, 14); g.stroke(); g.shadowBlur = 0;
       if ((enJuego || pausa) && !E.gana) { capaColor(g, now); bandas(g, now); }
@@ -702,7 +809,7 @@
     function bucle(t) {
       if (!vivo) return; raf = requestAnimationFrame(bucle); const dt = Math.min(0.05, (t - ultimo) / 1000 || 0); ultimo = t; const now = t / 1000;
       if (V && enJuego && !pausa && !V.seg && !V.cola.length && E && !E.gana && !E.muerto && now - V.ultimaAccion > 18) { V.idle = true; if (!V.nudge) { V.nudge = true; toast('💡 ¿Te atascaste? Toca 💡 para ver el siguiente paso', '#ffe27a', 4); } }
-      if (V) { if (!pausa) { if (now >= (V.hit || 0)) avanzaCola(dt); for (let i = particulas.length - 1; i >= 0; i--) { const p = particulas[i]; p.t += dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 180 * dt; if (p.t > p.vida) particulas.splice(i, 1); } }
+      if (V) { if (!pausa) { if (now >= (V.hit || 0)) avanzaCola(dt); suavizaMoviles(dt); for (let i = particulas.length - 1; i >= 0; i--) { const p = particulas[i]; p.t += dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 180 * dt; if (p.t > p.vida) particulas.splice(i, 1); } }
         dibuja(now); }
     }
     inicio(); raf = requestAnimationFrame(bucle);
