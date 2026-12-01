@@ -24,8 +24,8 @@ canvas{display:block;width:100%;height:100%}
 #ini h1{margin:0;font-size:clamp(30px,8vw,60px);line-height:1.05;color:var(--gold);text-shadow:0 3px 0 #5a3400d9;max-width:14ch}
 #ini p{margin:0;max-width:46ch;font-size:15px;color:#c3cbe0;line-height:1.5}
 #ini kbd{background:#ffffff22;border:1px solid #ffffff44;border-radius:6px;padding:1px 7px;font:inherit;font-size:13px}
-#go{font:800 1.15rem "Trebuchet MS",sans-serif;padding:15px 38px;border:0;border-radius:14px;background:linear-gradient(#ffb3d6,#ff6fa8);color:#3a0f26;cursor:pointer;box-shadow:0 6px 0 #b0396f}
-#go[disabled]{opacity:.55}#go:active{transform:translateY(3px);box-shadow:0 3px 0 #b0396f}
+#go,#seguir{font:800 1.15rem "Trebuchet MS",sans-serif;padding:15px 38px;border:0;border-radius:14px;background:linear-gradient(#ffb3d6,#ff6fa8);color:#3a0f26;cursor:pointer;box-shadow:0 6px 0 #b0396f}
+#go[disabled]{opacity:.55}#go:active,#seguir:active{transform:translateY(3px);box-shadow:0 3px 0 #b0396f}
 #tc{position:fixed;inset:auto 0 calc(16px + env(safe-area-inset-bottom,0px)) 0;display:none;justify-content:space-between;align-items:flex-end;padding:0 max(18px,env(safe-area-inset-left));pointer-events:none}
 #stick{width:132px;height:132px;border-radius:50%;background:#ffffff18;border:2px solid #ffffff44;position:relative;pointer-events:auto;touch-action:none}
 #knob{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px;border-radius:50%;background:#ffffff55;border:2px solid #fff8}
@@ -34,28 +34,39 @@ canvas{display:block;width:100%;height:100%}
 #tc #bj{width:84px;height:84px;font-size:1.8rem;background:#ff8fc055}
 @media (pointer:coarse){#tc{display:flex}}
 :focus-visible{outline:3px solid #16c8e8;outline-offset:3px}
+#dn{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 55%,#0000 38%,#ff2d4acc 100%);opacity:0;transition:opacity .35s}
+#pausa{position:fixed;inset:0;z-index:20;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:20px;background:#0a0618e0}
+#pausa h2{margin:0;font-size:clamp(28px,7vw,48px);color:var(--gold)}#pausa p{margin:0;color:#c3cbe0;font-size:15px}
+#sal2{color:#fff4e6;background:#ffffff1c;border:1px solid #ffffff44;border-radius:999px;padding:9px 18px;font:inherit;cursor:pointer}
+@media (prefers-reduced-motion:reduce){#dn{display:none}}
 </style></head><body>
-<div id="vig"></div>
-<div id="hud"><div class="l"><span id="hp">❤❤❤</span><span>📜 <b id="c">0</b>/<span id="t">0</span></span><span>🔮 <b id="o">0</b>/3</span></div><div><button id="ex" type="button">Salir</button></div></div>
+<div id="vig"></div><div id="dn"></div>
+<div id="hud"><div class="l"><span id="hp">❤❤❤</span><span>📜 <b id="c">0</b>/<span id="t">0</span></span><span>🔮 <b id="o">0</b>/3</span></div><div><button id="pz" type="button" aria-label="Pausa">⏸</button><button id="ex" type="button">Salir</button></div></div>
+<div id="pausa" role="dialog" aria-label="Pausa"><h2>Pausa</h2><p>Esc o P para continuar</p><button id="seguir" type="button">▶ Continuar</button><button id="sal2" type="button">Salir del nivel</button></div>
 <div id="toast"></div>
 <div id="reto"></div>
 <div id="tinte"></div>
 <div id="tc"><div id="stick"><div id="knob"></div></div><div class="r"><button id="bj" aria-label="Saltar">▲</button></div></div>
 <div id="ini"><div class="mundo">Mundo 6</div><h1 id="tit">Senda en Diorama 3D</h1>
 <p id="msg">Ahora el mundo tiene <b>profundidad real</b>: Sakura puede correr y saltar hacia el fondo, de isla flotante en isla flotante. En cada isla hay un <b>reto</b> (pergaminos, sellos, pinchos, acertijos, memoria, ninjas, una carrera contra el reloj): al resolverlo aparece el puente a la siguiente. Junta los 3 orbes y cruza el portal.<br><br>
-<kbd>←</kbd><kbd>→</kbd> izquierda/derecha · <kbd>↑</kbd><kbd>↓</kbd> hacia el fondo / hacia ti · <kbd>Espacio</kbd> saltar · <kbd>Espacio</kbd> otra vez en el aire = <b>doble salto</b>. En el móvil: palanca y botón ▲.<br><b>¿Tu teclado no deja pulsar ← + ↑ + Espacio a la vez?</b> Es una limitación de muchos teclados. Salta con <kbd>Shift</kbd> (siempre funciona), con <kbd>K</kbd> o <kbd>J</kbd> usando WASD, con un <b>clic del ratón</b> o con un mando.<br>Fíjate en la <b>sombra</b> bajo Sakura: te muestra dónde vas a aterrizar.</p>
+<kbd>←</kbd><kbd>→</kbd> izquierda/derecha · <kbd>↑</kbd><kbd>↓</kbd> hacia el fondo / hacia ti · <kbd>Espacio</kbd> saltar · <kbd>Espacio</kbd> otra vez en el aire = <b>doble salto</b>. En el móvil: palanca y botón ▲.<br><b>¿Tu teclado no deja pulsar ← + ↑ + Espacio a la vez?</b> Es una limitación de muchos teclados. Salta con <kbd>Shift</kbd> (siempre funciona), con <kbd>K</kbd> o <kbd>J</kbd> usando WASD, con un <b>clic del ratón</b> o con un mando.<br>Fíjate en la <b>sombra</b> bajo Sakura: te muestra dónde vas a aterrizar. <b>Pausa</b>: Esc o P · <b>Empezar</b>: Enter.</p>
 <button id="go" type="button" disabled>Cargando…</button></div>
 <script src="engine/vendor/three.min.js"></script>
 <script src="engine/entorno-reactivo.js?v=1"></script>
 <script src="engine/nivel1/perfiles.js"></script>
+<script src="engine/nivel1/sonidos.js?v=1"></script>
 <script>
 (function(){
 'use strict';
 const q=new URLSearchParams(location.search),T=THREE,$=id=>document.getElementById(id);
 const cl=(v,a,b)=>Math.max(a,Math.min(b,v)),rnd=(a,b)=>a+Math.random()*(b-a);
+/* sonidos del Nivel 1 (engine/nivel1/sonidos.js): respetan el silencio/volumen global; si no cargan, el nivel sigue sin sonido */
+const sfx=(n,a)=>{try{const Z=window.N1sfx;if(Z&&Z[n])Z[n](a);}catch(e){}};
 function volver(){try{sessionStorage.setItem('ninja_abrir_mundos','1');}catch(e){}location.href='index.html?mundos=1';}
 function registrar(f){try{var id=q.get('perfil');if(id&&window.Perfiles)Perfiles.actualizar(id,function(p){p.nivel6=p.nivel6||{};f(p.nivel6);});}catch(e){}}
 $('ex').onclick=()=>{if(q.get('perfil'))volver();else location.href='index.html';};
+/* botón de silencio 🔊/🔇 (engine/core/audio-maestro.js), junto a Pausa y Salir */
+try{const mb=window.NJAudio&&NJAudio.boton&&NJAudio.boton();if(mb){mb.id='mu';$('ex').parentNode.insertBefore(mb,$('pz'));}}catch(e){}
 
 /* ===== Texturas ===== */
 const heroe=q.get('heroe')==='kage'?'kage':'sakura',MS=window.SAKURA_EVE_MANIFEST,NUEVA=heroe==='sakura'&&!!MS&&!!MS.animations;
@@ -74,8 +85,12 @@ if(NUEVA){HT.idle=cuadros(['idle']);HT.run=cuadros(['run']);HT.rise=cuadros(['ju
 else{const K={idle:6,run:15};for(const s in K){HT[s]=[];for(let i=0;i<K[s];i++)HT[s].push({tex:ld('characters/kage/'+s+'_'+String(i).padStart(2,'0')+'.png')});}
  HT.rise=[HT.run[3],HT.run[3]];HT.fall=[HT.run[5],HT.run[5],HT.run[5]];HT.land=[HT.idle[0]];HT.hurt=[HT.idle[0]];}
 mgr.onError=u=>console.warn('No cargó',u);
+mgr.onProgress=(u,i,n)=>{if(go.disabled&&n)go.textContent='Cargando… '+Math.round(100*i/n)+'%';};
 const go=$('go');
-mgr.onLoad=()=>{try{build();go.disabled=false;go.textContent='▶ JUGAR';}catch(e){console.error(e);go.textContent='Error: '+e.message;}};
+mgr.onLoad=()=>{try{build();go.disabled=false;go.textContent='▶ JUGAR';}catch(e){console.error(e);fallo(e);}};
+/* si algo falla al preparar el nivel (p. ej. sin WebGL) se explica y se deja reintentar, con el detalle técnico a la vista */
+function fallo(e){const det=String((e&&e.message)||e);go.disabled=false;go.textContent='↻ Reintentar';go.onclick=()=>location.reload();$('tit').textContent='No se pudo iniciar el nivel';
+ $('msg').textContent=(/webgl|context/i.test(det)?'Tu navegador no pudo iniciar los gráficos 3D. Prueba con Chrome o Firefox actualizados. ':'Algo falló al preparar el nivel. Pulsa Reintentar; si sigue igual, avisa con este detalle. ')+'['+det+']';}
 
 /* ===== Datos del nivel: x,z = centro · w,d = tamaño · top = altura de la cara superior · th = grosor ===== */
 /* ===== Nivel: 11 islas grandes. Cada una tiene un reto; el puente a la siguiente aparece al resolverlo ===== */
@@ -219,7 +234,7 @@ for(const u of PL){const c=u.ch;if(!c)continue;
  if(c.t=='placas'||c.t=='reloj')c.pos.forEach(([dx,dz])=>{const q=placa(u,dx,dz,{sym:'★',col:c.t=='reloj'?0x55ccff:0xffd45a});q.dec=!!c.dur;});
  if(c.t=='acertijo')c.op.forEach(([tx,dx,dz,ok])=>placa(u,dx,dz,{lab:tx,ok:ok}));
  if(c.t=='simon'){placa(u,0,0,{sym:'▶',col:0xffffff,r:1.3});[[0,-4.5],[4.5,0],[0,4.5],[-4.5,0]].forEach(([dx,dz],j)=>{const q=placa(u,dx,dz,{col:COL[j],j,r:1.3});q.dec=1;});}}
-function solve(u){if(u.ok)return;u.ok=1;u.done=1;burst(u.x,u.top+1,u.z,70,0xffd45a,6,7);const b=u.bridge;if(b){b.rs=.0001;b.top=b.top0-5;}
+function solve(u){if(u.ok)return;u.ok=1;u.done=1;sfx('acierto');burst(u.x,u.top+1,u.z,70,0xffd45a,6,7);const b=u.bridge;if(b){b.rs=.0001;b.top=b.top0-5;}
  if(u.orbIt){u.orbIt.on=1;u.orbIt.m.visible=true;u.orbIt.g.visible=true;}
  if(u.ch.tm)u.tmr=u.ch.tm;toast(u.orbIt?'¡Reto superado! Apareció un orbe y el puente':'¡Reto superado! Aparece el puente');}
 const hit=(u,q)=>p.on===u&&p.y<u.top+1.2&&Math.hypot(p.x-q.x,p.z-q.z)<q.r*.85;
@@ -228,14 +243,14 @@ function chStep(dt){
  for(const u of PL){if(u.spkT){const ph=(t+u.spkT[1])%u.spkT[0];u.spkUp=ph<u.spkT[0]*.5;if(u.spkS){const vis=u.spkUp||(ph>u.spkT[0]*.85&&Math.floor(t*12)%2==0);for(const s of u.spkS)s.visible=vis;}}
   const c=u.ch;if(!c)continue;const pls=u.pls||[];
   for(const q of pls){if(q.cd>0){q.cd-=dt;if(q.cd<=0&&!q.on)q.m.material.color.set(GRIS);}if(q.on&&q.dec){q.t-=dt;if(q.t<=0)lit(q,0);}}
-  if(u.tmr>0){u.tmr-=dt;if(u.tmr<=0){u.tmr=0;u.ok=0;u.bridge.top=-9999;u.bridge.rs=0;pls.forEach(q=>lit(q,0));toast('El puente se apagó. ¡Inténtalo otra vez!');}}
+  if(u.tmr>0){u.tmr-=dt;if(u.tmr<=0){u.tmr=0;u.ok=0;u.bridge.top=-9999;u.bridge.rs=0;pls.forEach(q=>lit(q,0));toast('El puente se apagó. ¡Inténtalo otra vez!');sfx('error');}}
   if(u.ok||u.tmr>0)continue;
-  if(c.t=='placas'||c.t=='reloj'){let n=0;for(const q of pls){if(!q.on&&hit(u,q)){lit(q,1);q.t=c.dur||0;}if(q.on)n++;}u.cnt=n;if(n==pls.length)solve(u);}
-  else if(c.t=='acertijo'){for(const q of pls)if(q.cd<=0&&hit(u,q)){if(q.ok)solve(u);else{q.cd=1.3;q.m.material.color.set(0xff4d4d);toast('✗ No es esa. ¡Piensa otra vez!');}}}
+  if(c.t=='placas'||c.t=='reloj'){let n=0;for(const q of pls){if(!q.on&&hit(u,q)){lit(q,1);q.t=c.dur||0;sfx('paso');}if(q.on)n++;}u.cnt=n;if(n==pls.length)solve(u);}
+  else if(c.t=='acertijo'){for(const q of pls)if(q.cd<=0&&hit(u,q)){if(q.ok)solve(u);else{q.cd=1.3;q.m.material.color.set(0xff4d4d);toast('✗ No es esa. ¡Piensa otra vez!');sfx('error');}}}
   else if(c.t=='simon'){const Sm=u.sim||(u.sim={st:0,seq:[],i:0,t:0}),ctr=pls[0],ru=pls.slice(1);
    if(Sm.st==0){if(hit(u,ctr)){Sm.seq=[0,1,2,3].map(()=>Math.floor(Math.random()*4));Sm.st=1;Sm.t=0;}}
    else if(Sm.st==1){Sm.t+=dt;const ST=.9,ix=Math.floor(Sm.t/ST);ru.forEach((q,j)=>{lit(q,ix<4&&Sm.seq[ix]==j&&Sm.t%ST<ST*.7);q.t=9;});if(ix>=4){ru.forEach(q=>lit(q,0));Sm.st=2;Sm.i=0;}}
-   else for(const q of ru){const hh=hit(u,q);if(hh&&!q.in){lit(q,1);q.t=.4;if(Sm.seq[Sm.i]==q.j){if(++Sm.i>=4)solve(u);}else{Sm.st=0;toast('✗ Secuencia incorrecta. Pisa el ▶ para verla otra vez');ru.forEach(r=>lit(r,0));}}q.in=hh;}}
+   else for(const q of ru){const hh=hit(u,q);if(hh&&!q.in){lit(q,1);q.t=.4;if(Sm.seq[Sm.i]==q.j){sfx('paso');if(++Sm.i>=4)solve(u);}else{Sm.st=0;sfx('error');toast('✗ Secuencia incorrecta. Pisa el ▶ para verla otra vez');ru.forEach(r=>lit(r,0));}}q.in=hh;}}
   else if(c.t=='enemigos'){const tot=EN.filter(e=>e.p===u).length,n=EN.filter(e=>e.p===u&&e.alive).length;u.cnt=tot-n;if(!n)solve(u);}}}
 const TX2={items:u=>'📜 Reúne los pergaminos: '+(u.got||0)+'/'+u.scr.length,
  placas:u=>u.ch.msg||('⭐ Activa todos los sellos: '+(u.cnt||0)+'/'+u.pls.length+(u.ch.dur?' (se apagan solos)':'')),
@@ -253,9 +268,10 @@ const toast=s=>{const e=$('toast');e.textContent=s;e.style.opacity=1;clearTimeou
 const ex=u=>({x0:u.x-u.w/2,x1:u.x+u.w/2,z0:u.z-u.d/2,z1:u.z+u.d/2,b:u.top-u.th});
 const rot=d=>{yawT+=d*Math.PI/4;};
 function respawn(c){c=c||cp;let x=c.x,z=c.z;if(c.q&&c.q.mv){x=c.q.x;z=c.q.z;}p.x=x;p.y=c.y+.4;p.z=z;p.vx=p.vz=p.vy=0;}
-function hurt(){if(inv>0||(window.__n6&&window.__n6.god))return;hearts--;inv=1.6;p.vy=11;p.jc=0;p.gr=false;p.vx*=-1;p.vz*=-1;
+function flash(){const d=$('dn');d.style.opacity=.9;setTimeout(()=>{d.style.opacity=0;},180);}
+function hurt(){if(inv>0||(window.__n6&&window.__n6.god))return;hearts--;inv=1.6;sfx('danio');flash();p.vy=11;p.jc=0;p.gr=false;p.vx*=-1;p.vz*=-1;
  if(hearts<=0){hearts=3;toast('¡Sin corazones! Vuelves al último banderín');respawn();}hud();}
-function die(){toast('¡Casi! Vuelves a la última isla segura');respawn(safe);inv=.8;hud();}
+function die(){sfx('error');toast('¡Casi! Vuelves a la última isla segura');respawn(safe);inv=.8;hud();}
 
 /* ===== Entrada ===== */
 /* Teclas: se guarda el conjunto de teclas pulsadas, así izquierda+arriba+salto funcionan a la vez y soltar una tecla no apaga a su "gemela" (A y ←).
@@ -265,11 +281,19 @@ const PR=new Set(),J={key:0,mouse:0,touch:0,pad:0},gp={x:0,y:0};
 const JK=['Space','ShiftLeft','ShiftRight','KeyK','KeyJ','KeyL','KeyX','KeyZ','KeyN','KeyM','Enter','NumpadEnter','Numpad0'];
 const setJ=(src,v)=>{J[src]=v?1:0;const a=J.key||J.mouse||J.touch||J.pad;if(a&&!k.j)p.buf=.2;k.j=a?1:0;};
 const upd=()=>{const h=(...c)=>c.some(x=>PR.has(x))?1:0;k.l=h('ArrowLeft','KeyA','Numpad4');k.r=h('ArrowRight','KeyD','Numpad6');k.u=h('ArrowUp','KeyW','Numpad8');k.d=h('ArrowDown','KeyS','Numpad5','Numpad2');};
-const key=(e,v)=>{const c=e.code;if(v)PR.add(c);else PR.delete(c);upd();if(JK.includes(c)){setJ('key',JK.some(x=>PR.has(x)));e.preventDefault();}if(c.startsWith('Arrow')||c=='Space')e.preventDefault();};
+let paused=false;
+const iniVisible=()=>$('ini').style.display!=='none';
+const key=(e,v)=>{const c=e.code;
+ if(v&&!e.repeat&&(c==='Enter'||c==='NumpadEnter'||c==='Space')&&!run&&!over&&!go.disabled&&iniVisible()){e.preventDefault();go.click();return;}/* Enter/Espacio empieza */
+ if(v&&!e.repeat&&(c==='Escape'||c==='KeyP')){e.preventDefault();pausar();return;}
+ if(paused){if(v&&!e.repeat&&(c==='Enter'||c==='NumpadEnter'||c==='Space')){e.preventDefault();pausar(false);}return;}
+ if(v)PR.add(c);else PR.delete(c);upd();if(JK.includes(c)){setJ('key',JK.some(x=>PR.has(x)));e.preventDefault();}if(c.startsWith('Arrow')||c=='Space')e.preventDefault();};
 addEventListener('keydown',e=>key(e,1));addEventListener('keyup',e=>key(e,0));
 const bindB=(id,f)=>{const b=$(id);b.addEventListener('pointerdown',e=>{e.preventDefault();try{b.setPointerCapture(e.pointerId);}catch(_){}f(1);});['pointerup','pointercancel','lostpointercapture'].forEach(n=>b.addEventListener(n,()=>f(0)));};
 const clearIn=()=>{PR.clear();upd();J.key=J.mouse=J.touch=0;k.j=0;st.x=st.y=0;};
-addEventListener('blur',clearIn);document.addEventListener('visibilitychange',()=>{if(document.hidden)clearIn();});
+addEventListener('blur',clearIn);document.addEventListener('visibilitychange',()=>{if(document.hidden){clearIn();pausar(true);}});
+function pausar(v){if(over||!run)return;paused=v===undefined?!paused:!!v;if(paused)clearIn();$('pausa').style.display=paused?'flex':'none';}
+$('pz').onclick=()=>pausar();$('seguir').onclick=()=>pausar(false);$('sal2').onclick=$('ex').onclick;
 bindB('bj',v=>setJ('touch',v));
 R.domElement.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button===0)setJ('mouse',1);});
 addEventListener('pointerup',e=>{if(e.pointerType==='mouse')setJ('mouse',0);});
@@ -302,32 +326,32 @@ function step(dt){
  p.vx+=(tx-p.vx)*ac;p.vz+=(tz-p.vz)*ac;
  if(Math.abs(ix)>.25)p.dir=ix>0?1:-1;else{const sx=p.vx*c-p.vz*s;if(Math.abs(sx)>.6)p.dir=sx>0?1:-1;}
  p.coy=p.gr?.16:p.coy-dt;p.buf-=dt;
- if(p.buf>0&&p.coy>0){p.vy=JV;p.jc=1;p.buf=0;p.coy=0;p.gr=false;p.sq=-.25;}
- else if(p.buf>0&&!p.gr&&!p.dj&&p.coy<=0){p.vy=JV*.92;p.dj=1;p.jc=1;p.buf=0;p.sq=-.2;p.vx*=1.05;p.vz*=1.05;}
+ if(p.buf>0&&p.coy>0){p.vy=JV;p.jc=1;p.buf=0;p.coy=0;p.gr=false;p.sq=-.25;sfx('salto');}
+ else if(p.buf>0&&!p.gr&&!p.dj&&p.coy<=0){p.vy=JV*.92;p.dj=1;p.jc=1;p.buf=0;p.sq=-.2;p.vx*=1.05;p.vz*=1.05;sfx('salto');}
  if(p.jc&&!k.j&&p.vy>5)p.vy*=.6;
  p.vy=Math.max(-42,p.vy-GR*dt);
  /* ayuda de aterrizaje: si caes cerca de una isla, la física te acerca suavemente a ella */
  if(!p.gr&&p.vy<3){let bu=null,bd=0,bnx=0,bnz=0;for(const u of PL){if(u.top>p.y+.2||p.y-u.top>5)continue;const e=ex(u),nx=cl(p.x,e.x0,e.x1),nz=cl(p.z,e.z0,e.z1),d=Math.hypot(p.x-nx,p.z-nz);if(d<1.6&&(!bu||u.top>bu.top)){bu=u;bd=d;bnx=nx;bnz=nz;}}
   if(bu&&bd>.05){const mv=Math.min(bd,6*dt)/bd;p.x+=(bnx-p.x)*mv;p.z+=(bnz-p.z)*mv;}}
  moveAxis('x',p.vx*dt);moveAxis('z',p.vz*dt);
- const oy=p.y;p.y+=p.vy*dt;const was=p.gr;p.gr=false;let b=null;
+ const oy=p.y,vyIn=p.vy;p.y+=p.vy*dt;const was=p.gr;p.gr=false;let b=null;
  if(p.vy<=0)for(const u of PL){const e=ex(u);if(p.x>e.x0-EDGE&&p.x<e.x1+EDGE&&p.z>e.z0-EDGE&&p.z<e.z1+EDGE&&oy>=u.top-.15&&p.y<=u.top&&(!b||u.top>b.top))b=u;}
  else for(const u of PL){const e=ex(u);if(p.x>e.x0-.2&&p.x<e.x1+.2&&p.z>e.z0-.2&&p.z<e.z1+.2&&oy+HEAD<=e.b+.01&&p.y+HEAD>e.b){p.y=e.b-HEAD;p.vy=0;}}
- if(b){p.y=b.top;p.vy=0;p.gr=true;p.on=b;p.dj=0;if(!was){p.sq=.3;p.landT=.14;}
+ if(b){p.y=b.top;p.vy=0;p.gr=true;p.on=b;p.dj=0;if(!was){p.sq=.3;p.landT=.14;if(vyIn<-4)sfx('aterriza',cl(-vyIn/30,0,1));}
   {const e=ex(b);if(!b.tram&&p.x>e.x0+1&&p.x<e.x1-1&&p.z>e.z0+1&&p.z<e.z1-1)safe={x:p.x,y:b.top,z:p.z,q:b};}
-  if(b.tram&&Math.hypot(p.x-b.x,p.z-b.z)<1.7){p.vy=31;p.jc=0;p.gr=false;p.sq=-.35;}
-  if(b.cp&&cp.q!==b){cp={x:b.x,y:b.top,z:b.z,q:b};if(b.fl)b.fl.material.color.set(0xffffff);toast('¡Banderín alcanzado!');}
+  if(b.tram&&Math.hypot(p.x-b.x,p.z-b.z)<1.7){p.vy=31;p.jc=0;p.gr=false;p.sq=-.35;sfx('rebote');}
+  if(b.cp&&cp.q!==b){cp={x:b.x,y:b.top,z:b.z,q:b};if(b.fl)b.fl.material.color.set(0xffffff);toast('¡Banderín alcanzado!');sfx('acierto');}
  }else p.on=null;
  p.landT=Math.max(0,(p.landT||0)-dt);
  if(p.y<safe.y-16)die();
  for(const it of items)if(it.on&&Math.hypot(it.x-p.x,it.z-p.z)<1.4&&Math.abs(it.y-(p.y+1.1))<1.8){it.on=0;it.m.visible=false;if(it.g)it.g.visible=false;
-  if(it.type=='orb'){orbs++;toast('¡Orbe '+orbs+' de 3!');if(orbs==3){portal.material.color.set(0xffffff);portal.material.opacity=1;portal.userData.o=1;toast('¡Portal abierto! Salta hasta él');}}else{score++;if(it.req){it.req.got=(it.req.got||0)+1;if(it.req.got>=it.req.scr.length)solve(it.req);}}hud();}
+  if(it.type=='orb'){orbs++;sfx('acierto');toast('¡Orbe '+orbs+' de 3!');if(orbs==3){portal.material.color.set(0xffffff);portal.material.opacity=1;portal.userData.o=1;toast('¡Portal abierto! Salta hasta él');}}else{score++;sfx('paso');if(it.req){it.req.got=(it.req.got||0)+1;if(it.req.got>=it.req.scr.length)solve(it.req);}}hud();}
  for(const u of PL)if(u.spk){const [dx,dz,sw,sd]=u.spk;if(Math.abs(p.x-(u.x+dx))<sw/2+.2&&Math.abs(p.z-(u.z+dz))<sd/2+.2&&p.y<u.top+1&&(!u.spkT||u.spkUp))hurt();}
  for(const e of EN){if(!e.alive)continue;const u=e.p;
   if(e.k=='ninja'){e.x=u.x+e.amp*Math.sin(t*.9+e.ph);e.dirx=Math.cos(t*.9+e.ph)>0?1:-1;e.y=u.top;e.z=u.z+e.dz;}
   else{e.x=u.x+3*Math.sin(t*.8);e.z=u.z+3*Math.cos(t*.8);e.y=u.top+1.1+.4*Math.sin(t*2);}
-  if(Math.hypot(e.x-p.x,e.z-p.z)<1.1&&p.y<e.y+e.h&&p.y+HEAD>e.y){if(e.k=='ninja'&&p.vy<-2&&p.y>e.y+.8){e.alive=0;e.m.visible=false;p.vy=14;p.jc=0;p.gr=false;score+=3;hud();toast('¡Ninja derrotado!');}else hurt();}}
- if(!over&&orbs==3&&p.on===G&&Math.hypot(p.x-G.x,p.z-(G.z-2.5))<2.2){over=true;run=false;$('tit').innerHTML='¡Lo lograste,<br>'+(heroe=='kage'?'Kage':'Sakura')+'!';
+  if(Math.hypot(e.x-p.x,e.z-p.z)<1.1&&p.y<e.y+e.h&&p.y+HEAD>e.y){if(e.k=='ninja'&&p.vy<-2&&p.y>e.y+.8){e.alive=0;e.m.visible=false;p.vy=14;p.jc=0;p.gr=false;score+=3;hud();toast('¡Ninja derrotado!');sfx('kunai');}else hurt();}}
+ if(!over&&orbs==3&&p.on===G&&Math.hypot(p.x-G.x,p.z-(G.z-2.5))<2.2){over=true;run=false;sfx('victoria');$('tit').innerHTML='¡Lo lograste,<br>'+(heroe=='kage'?'Kage':'Sakura')+'!';
   $('msg').textContent='Mundo 6 completado. Pergaminos: '+score+' de '+totalScroll+'.';go.textContent='Jugar otra vez';$('ini').style.display='flex';
   registrar(n=>{n.completados=(n.completados||0)+1;});if(q.get('perfil')){go.onclick=volver;go.textContent='Volver a los mundos';}}
  else if(!over&&p.on===G&&orbs<3&&t%4<dt)toast('Te faltan '+(3-orbs)+' orbes');
@@ -335,7 +359,7 @@ function step(dt){
 
 let last=performance.now(),phase=0;
 let acc=0;const FD=1/60,V1=new T.Vector3(),V2=new T.Vector3();
-function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000);last=now;acc+=dt;let ns=0;while(acc>=FD&&ns<6){t+=FD;if(run)step(FD);acc-=FD;ns++;}if(ns>=6)acc=0;
+function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000);last=now;acc+=dt;let ns=0;while(acc>=FD&&ns<6){if(!paused)t+=FD;if(run&&!paused)step(FD);acc-=FD;ns++;}if(ns>=6)acc=0;
  /* cámara de diorama: fija a 45° (misma perspectiva en que están pintadas las islas), elevada y mirando un poco hacia el fondo */
  const sy=Math.sin(yaw),cyw=Math.cos(yaw);
  cx+=(p.x-cx)*Math.min(1,5*dt);cy+=(p.y+2.5-cy)*Math.min(1,3.5*dt);cz+=(p.z-cz)*Math.min(1,5*dt);
