@@ -139,7 +139,7 @@
       estanque() {  // rocas que se empujan para rellenar estanques (3 tableros cada vez más difíciles); al terminar se abre la reja
         const w = 1700, id = 're' + N.elem.length, x0 = x; suelo(x, x + w); decorar(x, x + 320);
         elem({ t: 'pista', x: x + 60, msg: 'Un estanque de piedras: ponte frente al pilar y pulsa E (o 💬) para mover las rocas' });
-        elem({ t: 'reto', tipo: 'estanque', id, x: x + 560, mitad: 240, x0, x1: x + w, resuelto: false, etapa: 0, etapas: Rl.SOKOBAN.length });
+        elem({ t: 'reto', tipo: 'estanque', id, x: x + 560, mitad: 240, x0, x1: x + w, resuelto: false, etapa: 0, etapas: Rl.SOKOBAN_TIERS.length, vs: Rl.variantes(rng.derivar('es' + N.elem.length), Rl.SOKOBAN_TIERS) });
         N.muros.push({ x: x + 1300, y: G - 520, w: 36, h: 520, tipo: 'reja', id, abierta: false, zona });
         arco(x + 760, x + 1200, G - 40, 4);
         x += w; especial('estanque', x0, x);
@@ -147,7 +147,7 @@
       espejosRayo() {  // girar espejos para llevar el rayo de luz a los cristales (3 tableros); al terminar se abre la reja
         const w = 1700, id = 'rs' + N.elem.length, x0 = x; suelo(x, x + w); decorar(x, x + 320);
         elem({ t: 'pista', x: x + 60, msg: 'Un santuario de espejos: pulsa E (o 💬) frente al farol para guiar el rayo de luz' });
-        elem({ t: 'reto', tipo: 'espejos', id, x: x + 560, mitad: 240, x0, x1: x + w, resuelto: false, etapa: 0, etapas: Rl.ESPEJOS.length });
+        elem({ t: 'reto', tipo: 'espejos', id, x: x + 560, mitad: 240, x0, x1: x + w, resuelto: false, etapa: 0, etapas: Rl.ESPEJOS_TIERS.length, vs: Rl.variantes(rng.derivar('em' + N.elem.length), Rl.ESPEJOS_TIERS) });
         N.muros.push({ x: x + 1300, y: G - 520, w: 36, h: 520, tipo: 'reja', id, abierta: false, zona });
         arco(x + 760, x + 1200, G - 40, 4);
         x += w; especial('espejosRayo', x0, x);
@@ -545,6 +545,7 @@
         if (e.tipo !== 'puente' && !N.muros.some(m => m.tipo === 'reja' && m.id === e.id)) f.push('reto sin reja ' + e.tipo);
         if (e.tipo === 'puente' && (!(e.piezas && e.piezas.length >= 5) || !Rl.solucionPuente({ u: e.u, piezas: e.piezas }) || !N.plat.some(p => p.tipo === 'puenteSeg' && p.id === e.id))) f.push('puente sin solución');
         if (e.tipo === 'balanza' && !Rl.balanzaSolucion(e.plan)) f.push('balanza sin solución');
+        if ((e.tipo === 'estanque' || e.tipo === 'espejos') && !(e.vs && e.vs.length === e.etapas && e.etapas === 3)) f.push('tableros sin sortear ' + e.tipo);
         if (e.tipo === 'linternas' && !(e.xs.length === 4 && e.seq.length >= 5)) f.push('linternas mal');
         if (e.tipo === 'sigilo' && !(e.esc.length === 3 && Rl.sigiloFactible({ escondites: e.esc.map(q => q - e.a0), espalda: e.espalda, aviso: e.aviso }, 200))) f.push('sigilo imposible');
       });

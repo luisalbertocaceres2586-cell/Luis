@@ -156,9 +156,10 @@
       const trazo = res.trazo || [];
       if (a === 'CW' || a === 'CCW') { V.angObj += a === 'CW' ? 90 : -90; V.cola.push({ tipo: 'giro', dur: SPEED.giro, desde: V.ang, hasta: V.angObj }); sfx.giro(); vib(10); if (E.maxGiros != null) { const q = E.maxGiros - E.giros; if (q === 1) toast('⚠️ Te queda 1 giro', '#ffe27a', 2.2); else if (q === 0) toast('🔄 ¡Sin giros! Ahora solo caminas', '#ffb3b3', 2.6); } }
       let prev = { hero: { x: antes.hero.x, y: antes.hero.y }, enemigos: antes.enemigos.map(e => ({ x: e.x, y: e.y })), cajas: antes.cajas.map(e => ({ x: e.x, y: e.y })) };
+      let ci = 0;   // cada casilla de caída tarda menos que la anterior: la gravedad ACELERA
       trazo.forEach((s, i) => {
         if ((a === 'CW' || a === 'CCW') && i === 0) { prev = s; return; }
-        V.cola.push({ tipo: (i === 0 && (a === 'L' || a === 'R')) ? 'paso' : 'cae', dur: s.tp ? .26 : (i === 0 && (a === 'L' || a === 'R')) ? SPEED.paso : SPEED.cae, de: prev, a: s });
+        V.cola.push({ tipo: (i === 0 && (a === 'L' || a === 'R')) ? 'paso' : 'cae', dur: s.tp ? .26 : (i === 0 && (a === 'L' || a === 'R')) ? SPEED.paso : Math.max(.04, SPEED.cae * Math.pow(.9, ci++) * 1.12), de: prev, a: s });
         prev = s;
       });
       V.cola.push({ tipo: 'fin', dur: 0, ev: res.ev });
@@ -169,12 +170,24 @@
         if (!V.seg) { if (!V.cola.length) break; V.seg = V.cola.shift(); V.seg.t = 0; if (V.seg.tipo === 'fin') { finAccion(V.seg.ev); V.seg = null; continue; } }
         const s = V.seg; s.t += dt; const k = clamp(s.t / s.dur, 0, 1);
         if (s.tipo === 'giro') V.ang = lerp(s.desde, s.hasta, ease(k) + (REDUCIR ? 0 : .045 * Math.sin(Math.PI * clamp((k - .55) / .45, 0, 1))));
-        else { const kh = s.a.tp ? (k < .5 ? 0 : 1) : k; V.hx = lerp(s.de.hero.x, s.a.hero.x, kh); V.hy = lerp(s.de.hero.y, s.a.hero.y, kh); V.en = s.a.enemigos.map((e, i) => ({ x: lerp(s.de.enemigos[i].x, e.x, k), y: lerp(s.de.enemigos[i].y, e.y, k) })); V.cj = s.a.cajas.map((e, i) => ({ x: lerp(s.de.cajas[i].x, e.x, k), y: lerp(s.de.cajas[i].y, e.y, k) })); V.mov = s.a.tp ? 0 : 1; }
-        if (k >= 1) { dt = s.t - s.dur; if (s.tipo === 'cae') { V.cn = (V.cn || 0) + 1; sfxAter(s); } else if (s.tipo === 'paso') sfx.paso(); V.seg = null; if (!V.cola.length) V.mov = 0; } else break;
+        else { const kh = s.a.tp ? (k < .5 ? 0 : 1) : k; V.hx = lerp(s.de.hero.x, s.a.hero.x, kh); V.hy = lerp(s.de.hero.y, s.a.hero.y, kh); V.en = s.a.enemigos.map((e, i) => ({ x: lerp(s.de.enemigos[i].x, e.x, k), y: lerp(s.de.enemigos[i].y, e.y, k) })); V.cj = s.a.cajas.map((e, i) => ({ x: lerp(s.de.cajas[i].x, e.x, k), y: lerp(s.de.cajas[i].y, e.y, k) })); V.mov = s.a.tp ? 0 : 1; if (s.tipo === 'paso') polvoEmpuje(s); }
+        if (k >= 1) { dt = s.t - s.dur; if (s.tipo === 'cae') { V.cn = (V.cn || 0) + 1; sfxCajas(s); sfxAter(s); } else if (s.tipo === 'paso') sfx.paso(); V.seg = null; if (!V.cola.length) V.mov = 0; } else break;
       }
       if (!V.seg && !V.cola.length) { V.mov = 0; V.hx = E.hero.x; V.hy = E.hero.y; V.en = E.enemigos.map(e => ({ x: e.x, y: e.y })); V.cj = E.cajas.map(e => ({ x: e.x, y: e.y })); if (V.pend) { const p = V.pend; V.pend = null; accion(p); } }
     }
-    function sfxAter(s) { if (s.a.hero.x === E.hero.x && s.a.hero.y === E.hero.y && !V.cola.some(c => c.tipo === 'cae')) { sfx.aterriza(); V.aterrizaT = performance.now() / 1000; const n = V.cn || 1; V.cn = 0; camara(2 + Math.min(6, n * 1.4), .26, .006 + Math.min(.02, n * .004)); vib(n > 2 ? 14 : 8); chispas((E.hero.x + .5) * T, (E.hero.y + 1) * T - 4, '#ffffff', 6 + Math.min(10, n * 2)); } }
+    /** Polvo al empujar una caja: se arrastra por el suelo. */
+    function polvoEmpuje(s) { if (!s.de.cajas) return; s.de.cajas.forEach((c, i) => { const b = s.a.cajas[i]; if ((c.x !== b.x || c.y !== b.y) && V.cj[i] && Math.random() < .5) chispas(cx(V.cj[i].x), cx(V.cj[i].y) + T * .38, '#e0cba0', 1); }); }
+    /** Una caja que deja de moverse = aterrizó: golpe seco, polvo, temblor según la altura y aplastamiento. */
+    function sfxCajas(s) {
+      if (!s.a.cajas) return; const ahora = performance.now() / 1000; V.cajaT = V.cajaT || []; V.cajaSq = V.cajaSq || [];
+      s.a.cajas.forEach((b, i) => {
+        const c = s.de.cajas[i]; if (c.x === b.x && c.y === b.y) return;
+        if (V.cola.some(q => q.a && q.a.cajas && q.a.cajas[i] && (q.a.cajas[i].x !== b.x || q.a.cajas[i].y !== b.y))) return;   // todavía va cayendo
+        const n = V.cn || 1; V.cajaT[i] = ahora; V.cajaSq[i] = Math.min(.3, .1 + n * .04);
+        tono(70, .16, 'square', .09); tono(46, .24, 'triangle', .08, .02); chispas(cx(b.x), cx(b.y) + T * .3, '#e0cba0', 8 + Math.min(10, n * 2)); camara(2 + Math.min(6, n * 1.2), .24, .004); vib(n > 2 ? 16 : 8);
+      });
+    }
+    function sfxAter(s) { if (s.a.hero.x === E.hero.x && s.a.hero.y === E.hero.y && !V.cola.some(c => c.tipo === 'cae')) { sfx.aterriza(); V.aterrizaT = performance.now() / 1000; const n = V.cn || 1; V.sq = Math.min(.26, .07 + n * .035); V.cn = 0; camara(2 + Math.min(6, n * 1.4), .26, .006 + Math.min(.02, n * .004)); vib(n > 2 ? 14 : 8); chispas((E.hero.x + .5) * T, (E.hero.y + 1) * T - 4, '#ffffff', 6 + Math.min(10, n * 2)); } }
 
     function finAccion(ev) {
       const ahora = performance.now() / 1000;
@@ -324,8 +337,8 @@
       for (let y = 0; y < E.h; y++) for (let x = 0; x < E.w; x++) { const t = E.mapa[y][x]; if (t === '.' || t === '#' || Lg.esFantasma(t)) continue; local(g, cx(x), cx(y), () => especial(g, t, x, y, now)); }
       // sombras de piedra y héroe
       V.en.forEach(e => local(g, cx(e.x), cx(e.y), () => enemigo(g, now)));
-      V.cj.forEach(c => local(g, cx(c.x), cx(c.y), () => caja(g, now)));
-      V.pm.forEach((p, i) => local(g, cx(p.x), cx(p.y), () => movil(g, now, E.moviles[i])));
+      V.cj.forEach((c, i) => local(g, cx(c.x), cx(c.y), () => { const tA = V.cajaT && V.cajaT[i] ? now - V.cajaT[i] : 9, q = tA < .4 && !REDUCIR ? (V.cajaSq[i] || .12) * Math.exp(-tA * 9) * Math.cos(tA * 24) : 0, enPlaca = E.placas.some(pl => E.cajas[i] && E.cajas[i].x === pl[0] && E.cajas[i].y === pl[1]); caja(g, now, q, enPlaca); }));
+      V.pm.forEach((p, i) => local(g, cx(p.x), cx(p.y), () => movil(g, now, E.moviles[i], p)));
       local(g, cx(V.hx), cx(V.hy), () => dibujaHeroe(g, now));
       dibujaEfectos(g, now);
       // partículas
@@ -355,61 +368,90 @@
     // ───────────────────────── piezas nuevas: caja, llave, puertas, placa, portales gemelos, pinchos móviles ─────────────────────────
     const pisada = (x, y) => (E.hero.x === x && E.hero.y === y) || E.enemigos.some(e => e.x === x && e.y === y) || E.cajas.some(e => e.x === x && e.y === y);
     const placaActiva = () => E.placas.some(p => pisada(p[0], p[1]));
-    function caja(g, now) {
+    /** Caja de madera: tablones con vetas, flejes con remaches, aplastamiento al caer y brillo verde si pesa sobre una placa. */
+    function caja(g, now, sq, verde) {
       const w = T * .88, h = T * .88, x = -w / 2, y = T / 2 - h - 1;
-      g.fillStyle = 'rgba(10,6,30,.5)'; g.beginPath(); g.ellipse(0, T / 2 - 2, T * .4, 5, 0, 0, 6.283); g.fill();
-      const gr = g.createLinearGradient(0, y, 0, y + h); gr.addColorStop(0, '#d9a25a'); gr.addColorStop(1, '#7d4b21');
-      g.fillStyle = gr; rr(g, x, y, w, h, 6); g.fill();
-      g.strokeStyle = '#4e2a10'; g.lineWidth = 3; rr(g, x + 1, y + 1, w - 2, h - 2, 6); g.stroke();
-      g.lineWidth = 2.4; g.beginPath(); g.moveTo(x + 6, y + 6); g.lineTo(x + w - 6, y + h - 6); g.moveTo(x + w - 6, y + 6); g.lineTo(x + 6, y + h - 6); g.stroke();
-      g.strokeStyle = 'rgba(255,230,170,.55)'; g.lineWidth = 1.6; g.beginPath(); g.moveTo(x + 5, y + h * .5); g.lineTo(x + w - 5, y + h * .5); g.stroke();
-      g.fillStyle = '#ffe9b0'; [[x + 6, y + 6], [x + w - 6, y + 6], [x + 6, y + h - 6], [x + w - 6, y + h - 6]].forEach(q => { g.beginPath(); g.arc(q[0], q[1], 2.6, 0, 6.283); g.fill(); });
+      g.save(); g.translate(0, T / 2); g.scale(1 + (sq || 0), 1 - (sq || 0)); g.translate(0, -T / 2);
+      const sh = g.createRadialGradient(0, T / 2 - 2, 2, 0, T / 2 - 2, T * .5); sh.addColorStop(0, 'rgba(8,4,24,.6)'); sh.addColorStop(1, 'rgba(8,4,24,0)'); g.fillStyle = sh; g.beginPath(); g.ellipse(0, T / 2 - 2, T * .5, 7, 0, 0, 6.283); g.fill();
+      if (verde) { g.shadowColor = '#6dffc8'; g.shadowBlur = 18; }
+      const gr = g.createLinearGradient(0, y, 0, y + h); gr.addColorStop(0, '#e0aa62'); gr.addColorStop(.5, '#b87a3a'); gr.addColorStop(1, '#6e421c');
+      g.fillStyle = gr; rr(g, x, y, w, h, 6); g.fill(); g.shadowBlur = 0;
+      g.save(); rr(g, x, y, w, h, 6); g.clip();
+      g.strokeStyle = 'rgba(70,36,12,.55)'; g.lineWidth = 1.4; for (let i = 1; i < 4; i++) { const yy = y + h * i / 4; g.beginPath(); g.moveTo(x, yy); g.lineTo(x + w, yy); g.stroke(); }
+      g.strokeStyle = 'rgba(255,225,170,.22)'; g.lineWidth = 1; for (let i = 0; i < 7; i++) { const yy = y + 5 + i * (h - 10) / 6, ox = (i % 3) * 7; g.beginPath(); g.moveTo(x + 4 + ox, yy); g.bezierCurveTo(x + w * .35, yy - 2, x + w * .6, yy + 2, x + w - 6, yy); g.stroke(); }
+      g.restore();
+      g.strokeStyle = '#3f200a'; g.lineWidth = 3; rr(g, x + 1, y + 1, w - 2, h - 2, 6); g.stroke();
+      g.fillStyle = '#4a4f66'; g.fillRect(x + 4, y + h * .42, w - 8, h * .16); g.fillStyle = 'rgba(255,255,255,.28)'; g.fillRect(x + 4, y + h * .42, w - 8, 2);
+      g.fillStyle = '#4a4f66'; g.fillRect(x + w * .42, y + 4, w * .16, h - 8); g.fillStyle = 'rgba(255,255,255,.2)'; g.fillRect(x + w * .42, y + 4, 2, h - 8);
+      g.fillStyle = '#d9dcef'; [[x + 8, y + 8], [x + w - 8, y + 8], [x + 8, y + h - 8], [x + w - 8, y + h - 8], [x + w * .5, y + h * .5]].forEach(q => { g.beginPath(); g.arc(q[0], q[1], 2.4, 0, 6.283); g.fill(); g.fillStyle = 'rgba(0,0,0,.35)'; g.beginPath(); g.arc(q[0] + .8, q[1] + .8, 1.1, 0, 6.283); g.fill(); g.fillStyle = '#d9dcef'; });
+      g.strokeStyle = 'rgba(255,240,200,.55)'; g.lineWidth = 2; g.beginPath(); g.moveTo(x + 7, y + 2); g.lineTo(x + w - 7, y + 2); g.stroke();
+      g.restore();
     }
-    /** Pincho móvil: gira y muestra con una flechita hacia dónde patrulla (la dirección está en el mundo; aquí se rota a la vista). */
-    function movil(g, now, m) {
-      const r = T * .27, a = V.ang * Math.PI / 180;
-      g.save(); g.shadowColor = '#ff2e5b'; g.shadowBlur = 12 + 5 * Math.sin(now * 6); g.rotate(now * 2.6); g.fillStyle = '#ff5c7a';
+    /** Pincho móvil: gira, deja una estela y muestra con una flechita hacia dónde patrulla (la dirección está en el mundo; aquí se rota a la vista). */
+    function movil(g, now, m, p) {
+      const r = T * .27, a = V.ang * Math.PI / 180, ca = Math.cos(a), sa = Math.sin(a);
+      if (m && p) { const vx = m.x - p.x, vy = m.y - p.y, d = Math.hypot(vx, vy);
+        if (d > .04 && !REDUCIR) { const ux = (vx * ca - vy * sa) / d, uy = (vx * sa + vy * ca) / d; for (let j = 3; j >= 1; j--) { g.globalAlpha = .16 * (4 - j) / 3; g.fillStyle = '#ff5c7a'; g.beginPath(); g.arc(-ux * j * T * .2, -uy * j * T * .2, r * (1 - j * .12), 0, 6.283); g.fill(); } g.globalAlpha = 1; } }
+      g.save(); g.shadowColor = '#ff2e5b'; g.shadowBlur = 14 + 6 * Math.sin(now * 6); g.rotate(now * 2.6); g.fillStyle = '#ff5c7a';
       for (let i = 0; i < 8; i++) { g.rotate(Math.PI / 4); g.beginPath(); g.moveTo(-5, -r); g.lineTo(0, -r - 11); g.lineTo(5, -r); g.closePath(); g.fill(); }
-      g.shadowBlur = 0; g.fillStyle = '#34102a'; g.beginPath(); g.arc(0, 0, r, 0, 6.283); g.fill(); g.lineWidth = 3; g.strokeStyle = '#ff8fa3'; g.stroke();
-      g.fillStyle = '#ffd1dc'; g.beginPath(); g.arc(0, 0, r * .38, 0, 6.283); g.fill(); g.restore();
-      if (m) { const dx = m.dx * Math.cos(a) - m.dy * Math.sin(a), dy = m.dx * Math.sin(a) + m.dy * Math.cos(a), ax = dx * T * .47, ay = dy * T * .47, ang = Math.atan2(dy, dx);
+      g.shadowBlur = 0; const cg = g.createRadialGradient(-3, -3, 1, 0, 0, r); cg.addColorStop(0, '#5a1f46'); cg.addColorStop(1, '#2a0c20'); g.fillStyle = cg; g.beginPath(); g.arc(0, 0, r, 0, 6.283); g.fill(); g.lineWidth = 3; g.strokeStyle = '#ff8fa3'; g.stroke();
+      g.fillStyle = '#ffd1dc'; g.beginPath(); g.arc(0, 0, r * .38, 0, 6.283); g.fill(); g.fillStyle = '#ff2e5b'; g.beginPath(); g.arc(0, 0, r * .16, 0, 6.283); g.fill(); g.restore();
+      if (m) { const dx = m.dx * ca - m.dy * sa, dy = m.dx * sa + m.dy * ca, ax = dx * T * .47, ay = dy * T * .47, ang = Math.atan2(dy, dx);
         g.save(); g.translate(ax, ay); g.rotate(ang); g.fillStyle = 'rgba(255,215,225,.9)'; g.beginPath(); g.moveTo(6, 0); g.lineTo(-4, -5); g.lineTo(-4, 5); g.closePath(); g.fill(); g.restore(); }
     }
+    /** Llave: gira como una moneda, brilla y suelta destellos. */
     function llaveDib(g, now, n) {
-      const c = n === 1 ? '#ffd84a' : '#ff6b6b', b = Math.sin(now * 3) * 3;
-      g.save(); g.translate(0, -2 + b); g.shadowColor = c; g.shadowBlur = 14; g.strokeStyle = c; g.lineWidth = 4.5; g.lineCap = 'round';
+      const c = n === 1 ? '#ffd84a' : '#ff6b6b', b = Math.sin(now * 3) * 3, gi = Math.cos(now * 2.2);
+      g.save(); g.translate(0, -2 + b); g.scale(Math.max(.28, Math.abs(gi)), 1); g.shadowColor = c; g.shadowBlur = 16; g.strokeStyle = c; g.lineWidth = 4.5; g.lineCap = 'round';
       g.beginPath(); g.arc(-7, -7, 7, 0, 6.283); g.stroke(); g.beginPath(); g.moveTo(-2, -2); g.lineTo(12, 12); g.stroke();
       g.beginPath(); g.moveTo(8, 8); g.lineTo(13, 3); g.moveTo(11, 11); g.lineTo(16, 6); g.stroke(); g.restore();
+      for (let i = 0; i < 3; i++) { const t = (now * .8 + i / 3) % 1; g.globalAlpha = Math.sin(Math.PI * t) * .9; g.fillStyle = '#fff'; const ox = Math.sin(i * 2.1 + 1) * T * .3, oy = -T * .3 + t * -T * .2; g.beginPath(); g.arc(ox, oy + b, 1.6, 0, 6.283); g.fill(); } g.globalAlpha = 1;
     }
-    function puertaDib(g, cerrada, c, now) {
-      if (!cerrada) { g.globalAlpha = .5; g.strokeStyle = c; g.lineWidth = 2; g.setLineDash([5, 5]); rr(g, -T / 2 + 4, -T / 2 + 4, T - 8, T - 8, 6); g.stroke(); g.setLineDash([]); g.globalAlpha = 1; return; }
+    /** Puerta que SE DESLIZA hacia arriba al abrirse (ap: 0 cerrada → 1 abierta). */
+    function puertaDib(g, ap, c, now) {
+      if (ap > .3) { g.globalAlpha = Math.min(.5, (ap - .3) * .8); g.strokeStyle = c; g.lineWidth = 2; g.setLineDash([5, 5]); rr(g, -T / 2 + 4, -T / 2 + 4, T - 8, T - 8, 6); g.stroke(); g.setLineDash([]); g.globalAlpha = 1; }
+      if (ap > .985) return;
+      g.save(); g.beginPath(); g.rect(-T / 2, -T / 2, T, T); g.clip(); g.translate(0, -ap * (T - 2));
       const gr = g.createLinearGradient(-T / 2, -T / 2, T / 2, T / 2); gr.addColorStop(0, '#5a4a7a'); gr.addColorStop(1, '#2b2147');
       g.fillStyle = gr; rr(g, -T / 2 + 1, -T / 2 + 1, T - 2, T - 2, 6); g.fill();
+      g.strokeStyle = 'rgba(255,255,255,.1)'; g.lineWidth = 1; for (let i = 1; i < 4; i++) { g.beginPath(); g.moveTo(-T / 2 + 5, -T / 2 + i * T / 4); g.lineTo(T / 2 - 5, -T / 2 + i * T / 4); g.stroke(); }
       g.strokeStyle = c; g.lineWidth = 3.5; rr(g, -T / 2 + 4, -T / 2 + 4, T - 8, T - 8, 5); g.stroke();
-      g.fillStyle = c; g.beginPath(); g.arc(0, -3, 8, 0, 6.283); g.fill(); g.fillRect(-3, 0, 6, 12);
+      g.shadowColor = c; g.shadowBlur = 8; g.fillStyle = c; g.beginPath(); g.arc(0, -3, 8, 0, 6.283); g.fill(); g.fillRect(-3, 0, 6, 12); g.shadowBlur = 0;
       g.fillStyle = '#1a1030'; g.beginPath(); g.arc(0, -3, 3, 0, 6.283); g.fill();
+      g.restore();
+      if (ap > .04 && ap < .96) { g.globalAlpha = .8; g.fillStyle = c; g.fillRect(-T / 2 + 3, T / 2 - 3 - ap * (T - 2), T - 6, 3); g.globalAlpha = 1; }
     }
-    function placaDib(g, now, pis) {
-      const h = pis ? 4 : 9; g.fillStyle = 'rgba(10,6,30,.5)'; rr(g, -T * .4, T / 2 - h - 1, T * .8, h + 2, 3); g.fill();
-      g.save(); g.fillStyle = pis ? '#6dffc8' : '#2fbf9a'; if (pis) { g.shadowColor = '#6dffc8'; g.shadowBlur = 14; } rr(g, -T * .36, T / 2 - h, T * .72, h, 3); g.fill(); g.restore();
+    /** Placa de peso: se hunde al pisarla y brilla. */
+    function placaDib(g, now, k) {
+      const h = 9 - 5 * k; g.fillStyle = 'rgba(10,6,30,.5)'; rr(g, -T * .4, T / 2 - 10, T * .8, 11, 3); g.fill();
+      g.save(); g.fillStyle = k > .5 ? '#6dffc8' : '#2fbf9a'; if (k > .05) { g.shadowColor = '#6dffc8'; g.shadowBlur = 16 * k; } rr(g, -T * .36, T / 2 - h - 1, T * .72, h, 3); g.fill(); g.restore();
+      g.fillStyle = 'rgba(255,255,255,.35)'; g.fillRect(-T * .3, T / 2 - h - 1, T * .6, 1.6);
     }
+    /** Portal gemelo: remolino con partículas que son "succionadas" hacia el centro. */
     function portalDib(g, now, t) {
-      const c = t === 'W' ? '#b57bff' : '#4be3d0', r = T * .42, gr = g.createRadialGradient(0, 0, 2, 0, 0, r);
-      gr.addColorStop(0, 'rgba(255,255,255,.9)'); gr.addColorStop(.35, c); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.globalAlpha = .85; g.fillStyle = gr; g.beginPath(); g.arc(0, 0, r, 0, 6.283); g.fill(); g.globalAlpha = 1;
-      g.lineWidth = 3; g.strokeStyle = c; for (let i = 0; i < 3; i++) { g.save(); g.rotate(now * (1.6 + i * .5) * (i % 2 ? -1 : 1)); g.beginPath(); g.arc(0, 0, r * (.5 + i * .2), 0, 2.2); g.stroke(); g.restore(); }
+      const c = t === 'W' ? '#b57bff' : '#4be3d0', r = T * .44, gr = g.createRadialGradient(0, 0, 2, 0, 0, r);
+      gr.addColorStop(0, 'rgba(255,255,255,.95)'); gr.addColorStop(.3, c); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.globalAlpha = .88; g.fillStyle = gr; g.beginPath(); g.arc(0, 0, r, 0, 6.283); g.fill(); g.globalAlpha = 1;
+      g.lineWidth = 3; g.strokeStyle = c; g.lineCap = 'round'; for (let i = 0; i < 3; i++) { g.save(); g.rotate(now * (1.6 + i * .5) * (i % 2 ? -1 : 1)); g.beginPath(); g.arc(0, 0, r * (.5 + i * .2), 0, 2.2); g.stroke(); g.restore(); }
+      if (!REDUCIR) for (let i = 0; i < 9; i++) { const u = (now * .7 + i / 9) % 1, rad = r * (1.15 - u), ang = now * 2.2 + i * .7 + u * 5; g.globalAlpha = Math.sin(Math.PI * u) * .9; g.fillStyle = '#fff'; g.beginPath(); g.arc(Math.cos(ang) * rad, Math.sin(ang) * rad, 1.7 * (1 - u * .5), 0, 6.283); g.fill(); } g.globalAlpha = 1;
       texto(g, t === 'W' ? 'A' : 'B', 0, 1, 15, '#fff', 'rgba(10,0,40,.9)');
     }
     function nuevaPieza(g, t, x, y, now) {
+      const ap = V.ap || { D: 0, G: 0, P: 0 };
       if (t === 'K' || t === 'J') { const n = t === 'K' ? 1 : 2; if (!(E.llaves & n)) llaveDib(g, now, n); return true; }
-      if (t === 'D' || t === 'G') { puertaDib(g, !(E.llaves & (t === 'D' ? 1 : 2)), t === 'D' ? '#ffd84a' : '#ff6b6b', now); return true; }
-      if (t === 'T') { placaDib(g, now, pisada(x, y)); return true; }
-      if (t === 'P') { puertaDib(g, !placaActiva(), '#4be3d0', now); return true; }
+      if (t === 'D' || t === 'G') { puertaDib(g, ap[t], t === 'D' ? '#ffd84a' : '#ff6b6b', now); return true; }
+      if (t === 'T') { V.pl = V.pl || {}; const kk = x + ',' + y; if (V.pl[kk] === undefined) V.pl[kk] = pisada(x, y) ? 1 : 0; placaDib(g, now, V.pl[kk]); return true; }
+      if (t === 'P') { puertaDib(g, ap.P, '#4be3d0', now); return true; }
       if (t === 'W' || t === 'Z') { portalDib(g, now, t); return true; }
       return false;
     }
+    /** Cada fotograma: los pinchos móviles, las puertas y las placas se mueven con suavidad (no de golpe). */
     function suavizaMoviles(dt) {
       if (!E || !V) return; if (!V.pm || V.pm.length !== E.moviles.length) V.pm = E.moviles.map(m => ({ x: m.x, y: m.y }));
       const k = 1 - Math.exp(-dt * 16); E.moviles.forEach((m, i) => { const p = V.pm[i]; p.x += (m.x - p.x) * k; p.y += (m.y - p.y) * k; });
+      V.ap = V.ap || { D: 0, G: 0, P: 0 }; const tgt = { D: E.llaves & 1 ? 1 : 0, G: E.llaves & 2 ? 1 : 0, P: E.placas.length && placaActiva() ? 1 : 0 }, ka = 1 - Math.exp(-dt * 6);
+      if (V.pAnt !== undefined && V.pAnt !== tgt.P) { tono(tgt.P ? 760 : 420, .09, 'square', .05); tono(tgt.P ? 1020 : 300, .12, 'triangle', .04, .06); camara(1.2, .18, 0); }
+      V.pAnt = tgt.P; ['D', 'G', 'P'].forEach(q => { V.ap[q] += (tgt[q] - V.ap[q]) * ka; });
+      if (V.pl) { const kp = 1 - Math.exp(-dt * 14); Object.keys(V.pl).forEach(q => { const [px, py] = q.split(',').map(Number); V.pl[q] += ((pisada(px, py) ? 1 : 0) - V.pl[q]) * kp; }); }
     }
     function especial(g, t, x, y, now) {
       if (nuevaPieza(g, t, x, y, now)) return;
@@ -461,6 +503,11 @@
     function dibujaHeroe(g, now) {
       if (V.seg && V.seg.a && V.seg.a.tp) { const f = Math.abs(clamp(V.seg.t / V.seg.dur, 0, 1) - .5) * 2; g.scale(Math.max(.05, f), 1 + (1 - f) * .6); g.globalAlpha = f; }
       g.fillStyle = 'rgba(10,6,30,.5)'; g.beginPath(); g.ellipse(0, T / 2 - 2, T * .3, 5.5, 0, 0, 6.283); g.fill();
+      if (!REDUCIR) {   // aplastar al aterrizar y estirarse al caer (sobre los pies)
+        const tA = V.aterrizaT ? now - V.aterrizaT : 9; let sx = 1, sy = 1;
+        if (tA < .35) { const q = (V.sq || .12) * Math.exp(-tA * 9) * Math.cos(tA * 26); sx = 1 + q; sy = 1 - q; } else if (V.seg && V.seg.tipo === 'cae' && V.mov) { sx = .93; sy = 1.09; }
+        g.translate(0, T / 2); g.scale(sx, sy); g.translate(0, -T / 2);
+      }
       const pn = poseHeroe(now);
       if (pn) {
         const pim = poseImg(pn), ref = poseImg('pensando');
@@ -669,7 +716,7 @@
         else if (t === '^') L.push({ x: cx(x), y: cx(y), r: T * 1.3, c: [255, 70, 110], tipo: 'pin', b: .6 });
         else if (t === 'W') L.push({ x: cx(x), y: cx(y), r: T * 2.2, c: [181, 123, 255], tipo: 'pw', b: 1 });
         else if (t === 'Z') L.push({ x: cx(x), y: cx(y), r: T * 2.2, c: [75, 227, 208], tipo: 'pz', b: 1 });
-        else if (t === 'K' || t === 'J') L.push({ x: cx(x), y: cx(y), r: T * 1.6, c: t === 'K' ? [255, 216, 74] : [255, 107, 107], tipo: 'llave', b: 1 });
+        else if (t === 'K' || t === 'J') L.push({ x: cx(x), y: cx(y), r: T * 1.6, c: t === 'K' ? [255, 216, 74] : [255, 107, 107], tipo: 'llave', n: t === 'K' ? 1 : 2, b: 1 });
         else if (t === '.' && x > 0 && x < 8 && y > 0 && y < 8 && hash(x + salaIdx * 9, y) > 0.88) {
           const d = Math.floor(hash(x * 3 + salaIdx, y * 7) * 8);
           if (d === 0) L.push({ x: cx(x), y: cx(y), r: T * 2.3, c: [255, 190, 110], tipo: 'farol', b: 1 });
@@ -682,8 +729,10 @@
       const sin = mundoSin(), L = lcx;
       L.setTransform(q, 0, 0, q, 0, 0); L.globalCompositeOperation = 'source-over'; L.clearRect(0, 0, RS, RS);
       L.fillStyle = 'rgba(6,8,28,' + (.04 + .40 * sin).toFixed(3) + ')'; L.fillRect(0, 0, RS, RS);
-      const ls = lucesDeSala().map((l, i) => ({ x: l.x, y: l.y, r: l.r * (1 + .05 * Math.sin(now * 6 + i * 2.1)), c: l.c, a: l.tipo === 'portal' ? (V.abierto ? 1 : .35) : 1, b: l.b }));
+      const ls = lucesDeSala().filter(l => !(l.tipo === 'llave' && (E.llaves & l.n))).map((l, i) => ({ x: l.x, y: l.y, r: l.r * (1 + .05 * Math.sin(now * 6 + i * 2.1)), c: l.c, a: l.tipo === 'portal' ? (V.abierto ? 1 : .35) : 1, b: l.b }));
       ls.push({ x: cx(V.hx), y: cx(V.hy), r: T * 2.7, c: [255, 214, 150], a: .9, b: .4 });
+      V.pm.forEach((p, i) => ls.push({ x: cx(p.x), y: cx(p.y), r: T * 1.9, c: [255, 70, 110], a: .8, b: .75 }));
+      V.cj.forEach((c, i) => { if (E.placas.some(pl => E.cajas[i] && E.cajas[i].x === pl[0] && E.cajas[i].y === pl[1])) ls.push({ x: cx(c.x), y: cx(c.y), r: T * 1.8, c: [109, 255, 200], a: .8, b: .8 }); });
       Object.keys(V.restPos).forEach((k, i) => { const p = V.restPos[k]; ls.push({ x: p[0], y: p[1], r: T * 3.1 * (1 + .06 * Math.sin(now * 3 + i)), c: rgb(COL[+k - 1]), a: .85, b: 1 }); });
       for (let i = destellos.length - 1; i >= 0; i--) { const d = destellos[i], k = (now - d.t0) / d.dur; if (k >= 1) { destellos.splice(i, 1); continue; } if (k < 0) continue; ls.push({ x: d.x, y: d.y, r: d.r * (.5 + .7 * k), c: rgb(d.c), a: 1 - k, b: 1.6 }); }
       L.globalCompositeOperation = 'destination-out';
