@@ -11,6 +11,7 @@
   /** @type {any} */ let el = null, st = null, def = null, api = null, cv = null, c = null, msgEl = null, btnsEl = null, tituloEl = null;
   let raf = 0, prevEleg = false;
   const sfx = (n, a) => { try { if (window.N1sfx && window.N1sfx[n]) window.N1sfx[n](a); } catch (e) { /* nada */ } };
+  const ahora = () => performance.now() / 1000, contarPista = s => { s.r.pistas = (s.r.pistas || 0) + 1; };
   const MAPA_CANA = { 2: 'bambu_a', 3: 'bambu_b', 4: 'bambu_c', 6: 'bambu_d' };
   const img = n => (api && api.imgs && api.imgs[n]) || null;
 
@@ -47,6 +48,7 @@
         const w = v * cell; if (tx + w > CW - 30) { tx = 36; ty += 56; } const usada = s.usadas.indexOf(i) >= 0;
         if (!dibImg(g, MAPA_CANA[v], tx, ty, w, 44, usada ? .22 : 1)) { g.fillStyle = usada ? 'rgba(111,170,58,.25)' : '#6faa3a'; g.fillRect(tx, ty, w, 44); }
         if (!usada) texto(g, String(v), tx + w / 2, ty + 22, 20, '#fff'); else texto(g, '✓', tx + w / 2, ty + 22, 16, 'rgba(255,255,255,.4)');
+        if (s.pista && s.pista.i === i && t < s.pista.hasta && !usada) { g.save(); g.strokeStyle = 'rgba(255,226,122,' + (.55 + .45 * Math.sin(t * 10)) + ')'; g.lineWidth = 4; g.shadowColor = '#ffe27a'; g.shadowBlur = 12; g.strokeRect(tx - 4, ty - 4, w + 8, 52); g.restore(); }
         s.caj.push({ x: tx, y: ty, w, h: 44, tipo: 'caña', i, usada }); tx += w + 16;
       });
     },
@@ -56,8 +58,13 @@
       else if (h.tipo === 'puesta') { s.usadas.splice(h.k, 1); sfx('paso'); decir('Quitaste una caña'); }
       refrescarBotones();
     },
+    pista(s) {
+      if (s.fin) return; contarPista(s); const p = RL().pistaPuente({ u: s.u, piezas: s.piezas }, s.usadas);
+      if (p.tipo === 'listo') decir('¡Ya mide justo! Pulsa CRUZAR'); else if (p.tipo === 'quitar') { decir('Pista: con lo que pusiste ya no se puede llegar. Quita una caña'); sfx('error'); }
+      else { s.pista = { i: p.i, hasta: ahora() + 3.5 }; decir('Pista: la caña que brilla te sirve'); }
+    },
     tecla(s, code) { if (code === 'Enter' || code === 'Space') cruzar(); else if (code === 'Backspace' || code === 'KeyZ') { s.usadas.pop(); refrescarBotones(); } else if (code === 'KeyR') { s.usadas = []; refrescarBotones(); } },
-    botones(s) { const su = this.suma(s); return [{ t: '✔ ¡CRUZAR!', f: cruzar, off: su !== s.u || s.usadas.length < 2 }, { t: '↩ Quitar última', f: () => { s.usadas.pop(); refrescarBotones(); }, sec: 1, off: !s.usadas.length }, { t: '⟲ Vaciar', f: () => { s.usadas = []; refrescarBotones(); }, sec: 1, off: !s.usadas.length }]; }
+    botones(s) { const su = this.suma(s); return [{ t: '✔ ¡CRUZAR!', f: cruzar, off: su !== s.u || s.usadas.length < 2 }, { t: '↩ Quitar última', f: () => { s.usadas.pop(); refrescarBotones(); }, sec: 1, off: !s.usadas.length }, { t: '⟲ Vaciar', f: () => { s.usadas = []; refrescarBotones(); }, sec: 1, off: !s.usadas.length }, { t: '💡 Pista', f: () => this.pista(s), sec: 1 }]; }
   };
   function cruzar() {
     if (!st || st.fin || def !== PUENTE) return; const su = PUENTE.suma(st);
@@ -71,7 +78,7 @@
   const ESTANQUE = {
     titulo: '🪨 ESTANQUE DE PIEDRAS',
     ayuda: 'Empuja las rocas contra el agua para rellenarla. Solo se empuja (no se jala) y el agua no se pisa. Flechas o toca el tablero. ¿Te atoraste? Deshacer o Reiniciar.',
-    init(s, r) { const RLg = RL(); s.etapa = r.etapa || 0; s.niv = RLg.SOKOBAN[s.etapa]; s.sk = RLg.sokoNuevo(s.niv); s.hist = []; },
+    init(s, r) { const RLg = RL(); s.etapa = r.etapa || 0; s.total = r.etapas || RLg.SOKOBAN_TIERS.length; s.niv = RLg.tableroSoko(s.etapa, (r.vs || [])[s.etapa]); s.sk = RLg.sokoNuevo(s.niv); s.hist = []; },
     medidas(s) { const k = s.sk, t = Math.min(76, Math.floor((CW - 40) / k.w), Math.floor((CH - 40) / k.h)); return { t, ox: Math.round((CW - k.w * t) / 2), oy: Math.round((CH - k.h * t) / 2) + 6 }; },
     pintar(g, s, t) {
       fondo(g); const k = s.sk, M = this.medidas(s), T = M.t, cel = (x, y) => [M.ox + x * T, M.oy + y * T]; const kc = (x, y) => x + ',' + y;
@@ -84,7 +91,8 @@
         else if (o.tipo === 'r') { const n = (o.x + Math.floor(o.y)) % 2 ? 'roca_musgo' : 'roca', m = img(n); if (m) { const w = T * .98, h = m.height * w / m.width; g.drawImage(m, px + (T - w) / 2, py + T - h + 2, w, h); } else { g.fillStyle = '#8a8f98'; g.beginPath(); g.arc(px + T / 2, py + T / 2, T * .4, 0, 7); g.fill(); } }
         else { g.save(); g.fillStyle = 'rgba(0,0,0,.3)'; g.beginPath(); g.ellipse(px + T / 2, py + T * .86, T * .3, T * .1, 0, 0, 7); g.fill(); g.font = Math.round(T * .78) + 'px serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('🥷', px + T / 2, py + T * .52 + Math.sin(t * 4) * 1.5); g.restore(); }
       });
-      texto(g, 'Etapa ' + (s.etapa + 1) + '/' + RL().SOKOBAN.length + ' · Estanques ' + k.rellenos.size + '/' + k.pozos.size + ' · Pasos ' + k.pasos, CW / 2, 20, 17, '#ffe27a');
+      if (s.pista && t < s.pista.hasta) { const [px, py] = cel(k.x, k.y), d = s.pista.d, off = Math.sin(t * 9) * 5; texto(g, d[0] > 0 ? '▶' : d[0] < 0 ? '◀' : d[1] > 0 ? '▼' : '▲', px + T / 2 + d[0] * (T * .85 + off), py + T / 2 + d[1] * (T * .85 + off), Math.round(T * .6), '#ffe27a'); }
+      texto(g, 'Etapa ' + (s.etapa + 1) + '/' + s.total + ' · Estanques ' + k.rellenos.size + '/' + k.pozos.size + ' · Pasos ' + k.pasos, CW / 2, 20, 17, '#ffe27a');
     },
     mover(s, dx, dy) {
       if (s.fin) return; const RLg = RL(), antes = RLg.sokoCopia(s.sk), res = RLg.sokoMover(s.sk, dx, dy);
@@ -92,10 +100,15 @@
       s.hist.push(antes); if (s.hist.length > 400) s.hist.shift(); sfx(res.relleno ? 'acierto' : 'paso');
       if (res.relleno) decir('¡Estanque relleno!');
       if (RLg.sokoResuelto(s.sk)) {
-        s.fin = performance.now(); const ult = s.etapa + 1 >= RLg.SOKOBAN.length; decir(ult ? '¡Todos los estanques rellenos!' : '¡Etapa superada! Viene una más difícil');
+        s.fin = performance.now(); const ult = s.etapa + 1 >= s.total; decir(ult ? '¡Todos los estanques rellenos!' : '¡Etapa superada! Viene una más difícil');
         s.accion = () => { s.r.etapa = s.etapa + 1; if (ult) api.resolver(s.r); else { P._siguiente(); } }; if (!ult) s.noCierra = true;
       }
       refrescarBotones();
+    },
+    pista(s) {
+      if (s.fin) return; contarPista(s); const c = RL().sokoCamino(s.sk);
+      if (!c) { decir('Pista: esta posición ya no tiene salida. Usa Deshacer o Reiniciar'); sfx('error'); return; } if (!c.dir) return;
+      s.pista = { d: c.dir, hasta: ahora() + 3 }; decir('Pista: mueve hacia ' + (c.dir[0] > 0 ? 'la derecha' : c.dir[0] < 0 ? 'la izquierda' : c.dir[1] > 0 ? 'abajo' : 'arriba') + ' (faltan ' + c.pasos + ' pasos)');
     },
     deshacer(s) { if (s.fin || !s.hist.length) return; s.sk = s.hist.pop(); sfx('paso'); refrescarBotones(); },
     reiniciar(s) { if (s.fin) return; s.sk = RL().sokoNuevo(s.niv); s.hist = []; decir('Tablero reiniciado'); refrescarBotones(); },
@@ -108,7 +121,7 @@
       else if (code === 'ArrowUp' || code === 'KeyW') this.mover(s, 0, -1); else if (code === 'ArrowDown' || code === 'KeyS') this.mover(s, 0, 1);
       else if (code === 'KeyZ' || code === 'Backspace') this.deshacer(s); else if (code === 'KeyR') this.reiniciar(s);
     },
-    botones(s) { return [{ t: '◀', f: () => this.mover(s, -1, 0), pad: 1 }, { t: '▲', f: () => this.mover(s, 0, -1), pad: 1 }, { t: '▼', f: () => this.mover(s, 0, 1), pad: 1 }, { t: '▶', f: () => this.mover(s, 1, 0), pad: 1 }, { t: '↩ Deshacer', f: () => this.deshacer(s), sec: 1, off: !s.hist.length }, { t: '⟲ Reiniciar', f: () => this.reiniciar(s), sec: 1 }]; }
+    botones(s) { return [{ t: '◀', f: () => this.mover(s, -1, 0), pad: 1 }, { t: '▲', f: () => this.mover(s, 0, -1), pad: 1 }, { t: '▼', f: () => this.mover(s, 0, 1), pad: 1 }, { t: '▶', f: () => this.mover(s, 1, 0), pad: 1 }, { t: '↩ Deshacer', f: () => this.deshacer(s), sec: 1, off: !s.hist.length }, { t: '⟲ Reiniciar', f: () => this.reiniciar(s), sec: 1 }, { t: '💡 Pista', f: () => this.pista(s), sec: 1 }]; }
   };
 
   // =====================================================================================================
@@ -117,7 +130,7 @@
   const ESPEJOS = {
     titulo: '🔆 SANTUARIO DE ESPEJOS',
     ayuda: 'El farol lanza un rayo hacia la derecha. Toca un espejo para girarlo ( / o \\ ). El rayo rebota en los espejos y se detiene en los pilares. ¡Enciende TODOS los cristales!',
-    init(s, r) { const RLg = RL(); s.etapa = r.etapa || 0; s.niv = RLg.ESPEJOS[s.etapa]; s.o = s.niv.espejos.map(m => m.o); s.sel = 0; s.tr = RLg.trazar(s.niv, s.o); },
+    init(s, r) { const RLg = RL(); s.etapa = r.etapa || 0; s.total = r.etapas || RLg.ESPEJOS_TIERS.length; s.niv = RLg.tableroEspejos(s.etapa, (r.vs || [])[s.etapa]); s.o = s.niv.espejos.map(m => m.o); s.sel = 0; s.tr = RLg.trazar(s.niv, s.o); },
     medidas(s) { const n = s.niv, t = Math.min(80, Math.floor((CW - 40) / n.w), Math.floor((CH - 50) / n.h)); return { t, ox: Math.round((CW - n.w * t) / 2), oy: Math.round((CH - n.h * t) / 2) + 10 }; },
     pintar(g, s, t) {
       fondo(g); const n = s.niv, M = this.medidas(s), T = M.t, cc = (x, y) => [M.ox + x * T, M.oy + y * T];
@@ -132,14 +145,14 @@
       if (!dib1('emisor', n.emisor.x, n.emisor.y, 1.05)) { const [px, py] = cc(n.emisor.x, n.emisor.y); g.fillStyle = '#c9a23c'; g.fillRect(px + 8, py + 8, T - 16, T - 16); }
       n.bloques.forEach(b => { if (!dib1('pilar_bloq', b.x, b.y, 1)) { const [px, py] = cc(b.x, b.y); pared(g, px + 6, py + 6, T - 12, T - 12); } });
       n.cristales.forEach((q, i) => { const on = tr.encendidos.has(i); if (!dib1(on ? 'cristal_on' : 'cristal_off', q.x, q.y, 1)) { const [px, py] = cc(q.x, q.y); g.fillStyle = on ? '#ffd23c' : '#9aa5b1'; g.beginPath(); g.arc(px + T / 2, py + T / 2, T * .3, 0, 7); g.fill(); } });
-      n.espejos.forEach((m, i) => { const sel = i === s.sel; if (!dib1(s.o[i] === 0 ? 'espejo_a' : 'espejo_b', m.x, m.y, 1)) { const [px, py] = cc(m.x, m.y); g.save(); g.strokeStyle = '#9fd4ff'; g.lineWidth = 6; g.beginPath(); if (s.o[i] === 0) { g.moveTo(px + 10, py + T - 10); g.lineTo(px + T - 10, py + 10); } else { g.moveTo(px + 10, py + 10); g.lineTo(px + T - 10, py + T - 10); } g.stroke(); g.restore(); }
-        const [px, py] = cc(m.x, m.y); g.save(); g.strokeStyle = sel ? '#ffffff' : 'rgba(255,226,122,' + (.35 + .25 * Math.sin(t * 4 + i)) + ')'; g.lineWidth = sel ? 4 : 2; g.setLineDash(sel ? [] : [5, 5]); g.strokeRect(px + 3, py + 3, T - 6, T - 6); g.restore(); });
-      texto(g, 'Etapa ' + (s.etapa + 1) + '/' + RL().ESPEJOS.length + ' · Cristales ' + tr.encendidos.size + '/' + n.cristales.length, CW / 2, 20, 17, '#ffe27a');
+      n.espejos.forEach((m, i) => { const sel = i === s.sel, pis = s.pista && s.pista.i === i && t < s.pista.hasta; if (!dib1(s.o[i] === 0 ? 'espejo_a' : 'espejo_b', m.x, m.y, 1)) { const [px, py] = cc(m.x, m.y); g.save(); g.strokeStyle = '#9fd4ff'; g.lineWidth = 6; g.beginPath(); if (s.o[i] === 0) { g.moveTo(px + 10, py + T - 10); g.lineTo(px + T - 10, py + 10); } else { g.moveTo(px + 10, py + 10); g.lineTo(px + T - 10, py + T - 10); } g.stroke(); g.restore(); }
+        const [px, py] = cc(m.x, m.y); g.save(); g.strokeStyle = pis ? 'rgba(255,226,122,' + (.6 + .4 * Math.sin(t * 10)) + ')' : sel ? '#ffffff' : 'rgba(255,226,122,' + (.35 + .25 * Math.sin(t * 4 + i)) + ')'; g.lineWidth = pis ? 6 : sel ? 4 : 2; if (pis) { g.shadowColor = '#ffe27a'; g.shadowBlur = 14; } g.setLineDash(sel || pis ? [] : [5, 5]); g.strokeRect(px + 3, py + 3, T - 6, T - 6); g.restore(); });
+      texto(g, 'Etapa ' + (s.etapa + 1) + '/' + s.total + ' · Cristales ' + tr.encendidos.size + '/' + n.cristales.length, CW / 2, 20, 17, '#ffe27a');
     },
     girar(s, i) {
       if (s.fin || i < 0 || i >= s.o.length) return; const RLg = RL(); s.o[i] ^= 1; s.sel = i; s.tr = RLg.trazar(s.niv, s.o); sfx('paso');
       if (RLg.espejosResuelto(s.niv, s.o)) {
-        s.fin = performance.now(); const ult = s.etapa + 1 >= RLg.ESPEJOS.length; sfx('acierto'); decir(ult ? '¡Todos los cristales encendidos!' : '¡Cristal encendido! Viene un tablero más difícil');
+        s.fin = performance.now(); const ult = s.etapa + 1 >= s.total; sfx('acierto'); decir(ult ? '¡Todos los cristales encendidos!' : '¡Cristal encendido! Viene un tablero más difícil');
         s.accion = () => { s.r.etapa = s.etapa + 1; if (ult) api.resolver(s.r); else P._siguiente(); }; if (!ult) s.noCierra = true;
       } else decir(s.tr.encendidos.size ? 'Vas bien: ' + s.tr.encendidos.size + ' de ' + s.niv.cristales.length + ' cristales' : 'El rayo todavía no llega a un cristal');
       refrescarBotones();
@@ -150,8 +163,9 @@
       else if (code === 'ArrowLeft' || code === 'KeyA' || code === 'ArrowUp' || code === 'KeyW') { s.sel = (s.sel + n - 1) % n; }
       else if (code === 'Space' || code === 'Enter') this.girar(s, s.sel); else if (code === 'KeyR') this.reiniciar(s);
     },
+    pista(s) { if (s.fin) return; contarPista(s); const i = RL().espejosPista(s.niv, s.o); if (i < 0) return; s.sel = i; s.pista = { i, hasta: ahora() + 3.5 }; decir('Pista: prueba girar el espejo que brilla'); },
     reiniciar(s) { if (s.fin) return; s.o = s.niv.espejos.map(m => m.o); s.tr = RL().trazar(s.niv, s.o); decir('Espejos como al inicio'); refrescarBotones(); },
-    botones(s) { return [{ t: '↻ Girar el espejo marcado', f: () => this.girar(s, s.sel) }, { t: '⟲ Reiniciar', f: () => this.reiniciar(s), sec: 1 }]; }
+    botones(s) { return [{ t: '↻ Girar el espejo marcado', f: () => this.girar(s, s.sel) }, { t: '⟲ Reiniciar', f: () => this.reiniciar(s), sec: 1 }, { t: '💡 Pista', f: () => this.pista(s), sec: 1 }]; }
   };
 
   // =====================================================================================================
@@ -183,6 +197,7 @@
         const usadas = s.der.filter(q => q === v).length, quedan = pl.stock[v] - usadas, bx = CW / 2 + (k - 1.5) * 150, w = ancho(v) * 1.15, m = img('pesa_' + v), h = m ? m.height * w / m.width : w, by = 392;
         if (m) { g.save(); g.globalAlpha = quedan > 0 ? 1 : .25; g.drawImage(m, bx - w / 2, by - h, w, h); g.restore(); }
         texto(g, '×' + quedan, bx + w / 2 + 18, by - 14, 18, quedan > 0 ? '#ffe27a' : 'rgba(255,255,255,.4)'); s.cajas.push({ x: bx - w / 2 - 6, y: by - h - 6, w: w + 12, h: h + 12, tipo: 'pesa', v, quedan });
+        if (s.pista && s.pista.v === v && t < s.pista.hasta) { g.save(); g.strokeStyle = 'rgba(255,226,122,' + (.55 + .45 * Math.sin(t * 10)) + ')'; g.lineWidth = 4; g.shadowColor = '#ffe27a'; g.shadowBlur = 12; g.strokeRect(bx - w / 2 - 6, by - h - 6, w + 12, h + 12); g.restore(); }
       });
     },
     poner(s, v) {
@@ -195,8 +210,13 @@
       const h = s.cajas.find(q => x >= q.x && x <= q.x + q.w && y >= q.y && y <= q.y + q.h); if (!h || s.fin) return;
       if (h.tipo === 'pesa') this.poner(s, h.v); else if (h.tipo === 'puesta') { s.der.splice(h.i, 1); sfx('paso'); decir('Quitaste una pesa'); refrescarBotones(); }
     },
+    pista(s) {
+      if (s.fin) return; contarPista(s); const p = RL().pistaBalanza(s.plan, s.der);
+      if (p.tipo === 'quitar') { decir('Pista: con lo que hay ya no se puede equilibrar. Quita la última pesa'); sfx('error'); }
+      else if (p.tipo === 'pesa') { s.pista = { v: p.v, hasta: ahora() + 3.5 }; decir('Pista: pon una pesa de ' + p.v + ' (la que brilla)'); }
+    },
     tecla(s, code) { const m = { Digit1: 1, Digit2: 2, Digit3: 5, Digit4: 10, Numpad1: 1, Numpad2: 2, Numpad3: 5, Numpad4: 10 }[code]; if (m) this.poner(s, m); else if (code === 'Backspace' || code === 'KeyZ') { s.der.pop(); refrescarBotones(); } else if (code === 'KeyR') { s.der = []; refrescarBotones(); } },
-    botones(s) { return [{ t: '↩ Quitar última', f: () => { if (!s.fin) { s.der.pop(); refrescarBotones(); } }, sec: 1, off: !s.der.length }, { t: '⟲ Vaciar plato', f: () => { if (!s.fin) { s.der = []; refrescarBotones(); } }, sec: 1, off: !s.der.length }]; }
+    botones(s) { return [{ t: '↩ Quitar última', f: () => { if (!s.fin) { s.der.pop(); refrescarBotones(); } }, sec: 1, off: !s.der.length }, { t: '⟲ Vaciar plato', f: () => { if (!s.fin) { s.der = []; refrescarBotones(); } }, sec: 1, off: !s.der.length }, { t: '💡 Pista', f: () => this.pista(s), sec: 1 }]; }
   };
 
   const DEFS = { puente: PUENTE, estanque: ESTANQUE, espejos: ESPEJOS, balanza: BALANZA };

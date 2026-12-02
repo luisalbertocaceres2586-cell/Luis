@@ -6,10 +6,10 @@ const Ruta = require('../engine/nivel1/ruta.js');
 const G = 560; let n = 0; const ok = (name, fn) => { fn(); n++; console.log('  ✓ ' + name); };
 
 console.log('Lógica pura (retos-logica.js)');
-ok('estanque: los 3 tableros tienen solución, no empiezan resueltos y la dificultad sube', () => {
-  const pasos = RL.SOKOBAN.map(f => RL.sokoResolver(f)); pasos.forEach(p => assert(p > 0, 'sin solución'));
-  assert.deepStrictEqual(pasos, pasos.slice().sort((a, b) => a - b), 'cada tablero pide más pasos que el anterior');
-  RL.SOKOBAN.forEach(f => assert(!RL.sokoResuelto(RL.sokoNuevo(f))));
+ok('estanque: cada variante de cada etapa tiene solución, no empieza resuelta y la dificultad sube de etapa en etapa', () => {
+  const pasos = RL.SOKOBAN_TIERS.map(t => t.map(f => RL.sokoResolver(f))); pasos.forEach(t => assert(t.length >= 2 && t.every(p => p > 0), 'sin solución'));
+  for (let i = 1; i < pasos.length; i++) assert(Math.max.apply(null, pasos[i - 1]) < Math.min.apply(null, pasos[i]), 'la etapa ' + (i + 1) + ' debe ser más difícil que la anterior');
+  RL.SOKOBAN_TIERS.forEach(t => t.forEach(f => assert(!RL.sokoResuelto(RL.sokoNuevo(f)))));
 });
 ok('estanque: el agua no se pisa, no se empuja una roca contra otra ni contra un pilar, y la roca rellena el pozo', () => {
   const st = RL.sokoNuevo(['#####', '#@$.#', '#####']); const a = RL.sokoMover(st, 0, -1); assert(!a.ok);
@@ -17,8 +17,8 @@ ok('estanque: el agua no se pisa, no se empuja una roca contra otra ni contra un
   const s2 = RL.sokoNuevo(['######', '#@ .$#', '######']); RL.sokoMover(s2, 1, 0); const w = RL.sokoMover(s2, 1, 0); assert(!w.ok && w.agua, 'el agua bloquea');
   const s3 = RL.sokoNuevo(['#####', '#@$$#', '#####']); assert(!RL.sokoMover(s3, 1, 0).ok, 'dos rocas seguidas no se empujan');
 });
-ok('espejos: cada tablero tiene solución, empieza sin resolver y el rayo rebota como debe', () => {
-  RL.ESPEJOS.forEach((e, i) => { assert(!RL.espejosResuelto(e, e.espejos.map(m => m.o)), 'tablero ' + i + ' ya resuelto'); assert(RL.espejosSoluciones(e).length >= 1, 'tablero ' + i + ' sin solución'); });
+ok('espejos: cada variante tiene solución, empieza sin resolver y el rayo rebota como debe', () => {
+  RL.ESPEJOS_TIERS.forEach((t, k) => { assert(t.length >= 2); t.forEach((e, i) => { assert(!RL.espejosResuelto(e, e.espejos.map(m => m.o)), 'tablero ' + k + '.' + i + ' ya resuelto'); assert(RL.espejosSoluciones(e).length >= 1, 'tablero ' + k + '.' + i + ' sin solución'); }); });
   const e = { w: 5, h: 5, emisor: { x: 0, y: 2 }, cristales: [{ x: 2, y: 0 }], bloques: [], espejos: [{ x: 2, y: 2, o: 0 }] };
   assert(RL.espejosResuelto(e, [0]), '"/" manda el rayo hacia arriba'); assert(!RL.espejosResuelto(e, [1]), '"\\" lo manda hacia abajo');
   const b = { w: 5, h: 3, emisor: { x: 0, y: 1 }, cristales: [{ x: 4, y: 1 }], bloques: [{ x: 2, y: 1 }], espejos: [] }; assert(!RL.espejosResuelto(b, []), 'el pilar detiene el rayo');
@@ -39,7 +39,7 @@ ok('400 semillas con retos: valida, trae los 6 retos (3 bosque, 2 cueva, 1 templ
     const N = Gen.generar({ semilla: s, tablas: [2, 3, 5], templo: true, retos: true }, null); assert.deepStrictEqual(Gen.validar(N), [], 'semilla ' + s);
     const por = {}; N.elem.filter(e => e.t === 'reto').forEach(e => { por[e.zona] = (por[e.zona] || []).concat(e.tipo).sort(); });
     assert.deepStrictEqual(por, { bosque: ['estanque', 'puente', 'sigilo'], cueva: ['espejos', 'linternas'], templo: ['balanza'] }, 'semilla ' + s);
-    N.elem.filter(e => e.t === 'reto').forEach(e => { if (e.tipo !== 'puente') assert(N.muros.some(m => m.id === e.id && m.tipo === 'reja' && !m.abierta)); });
+    N.elem.filter(e => e.t === 'reto').forEach(e => { if (e.tipo !== 'puente') assert(N.muros.some(m => m.id === e.id && m.tipo === 'reja' && !m.abierta)); if (e.tipo === 'estanque' || e.tipo === 'espejos') { assert.strictEqual(e.vs.length, 3); e.vs.forEach((v, i) => assert(v >= 0 && v < (e.tipo === 'estanque' ? RL.SOKOBAN_TIERS : RL.ESPEJOS_TIERS)[i].length)); } });
   }
 });
 ok('sin la bandera (Nivel 2) el nivel no cambia: ningún reto nuevo', () => {
@@ -113,7 +113,7 @@ ok('todas las ventanas dibujan sin errores en cualquier estado', () => {
 ok('estanque: resolver las 3 etapas con las flechas abre la reja (y las etapas intermedias no cierran la ventana)', () => {
   const N = nuevo(23), r = reto(N, 'estanque'); PAN.abrir(r, apiP()); const d = PAN._defs.estanque;
   for (let e = 0; e < 3; e++) {
-    const st = PAN._ventana().st; assert.strictEqual(st.etapa, e); const ruta = caminoSoko(RL.SOKOBAN[e]); assert(ruta); ruta.forEach(([dx, dy]) => d.mover(st, dx, dy)); assert(st.fin, 'etapa ' + e + ' resuelta');
+    const st = PAN._ventana().st; assert.strictEqual(st.etapa, e); const ruta = caminoSoko(st.niv); assert(ruta); ruta.forEach(([dx, dy]) => d.mover(st, dx, dy)); assert(st.fin, 'etapa ' + e + ' resuelta');
     const antes = cerrados; PAN._ventana().avanzar(); if (e < 2) assert.strictEqual(cerrados, antes, 'sigue abierta');
   }
   assert(r.resuelto && resueltos.includes('estanque') && !PAN.activo());
@@ -124,7 +124,7 @@ ok('estanque: deshacer devuelve la roca y reiniciar deja el tablero como al inic
 });
 ok('espejos: girar los espejos correctos resuelve cada tablero y al final abre la reja', () => {
   const N = nuevo(25), r = reto(N, 'espejos'); PAN.abrir(r, apiP()); const d = PAN._defs.espejos;
-  for (let e = 0; e < 3; e++) { const st = PAN._ventana().st, sol = RL.espejosSoluciones(RL.ESPEJOS[e])[0]; sol.forEach((o, i) => { if (st.o[i] !== o) d.girar(st, i); }); assert(st.fin, 'tablero ' + e); PAN._ventana().avanzar(); }
+  for (let e = 0; e < 3; e++) { const st = PAN._ventana().st, sol = RL.espejosSoluciones(st.niv)[0]; sol.forEach((o, i) => { if (st.o[i] !== o) d.girar(st, i); }); assert(st.fin, 'tablero ' + e); PAN._ventana().avanzar(); }
   assert(r.resuelto && resueltos.includes('espejos'));
 });
 ok('balanza: poner las pesas de la solución equilibra y resuelve; no deja pasarse de las existencias', () => {
@@ -138,5 +138,39 @@ ok('puente: no deja cruzar con la medida equivocada y arma con la correcta', () 
 });
 ok('reaparecer cierra la ventana abierta y conserva lo resuelto', () => {
   const N = nuevo(29), r = reto(N, 'balanza'); PAN.abrir(r, apiP()); P.alReaparecer(); assert(!PAN.activo() || (cerrarTodo(), true)); const s = reto(N, 'sigilo'); s.resuelto = true; P.alReaparecer(); assert(s.resuelto);
+});
+
+console.log('Variedad y pistas');
+ok('los niveles sortean tableros distintos: en 60 semillas aparece cada variante de cada etapa', () => {
+  const vistos = { estanque: [new Set(), new Set(), new Set()], espejos: [new Set(), new Set(), new Set()] };
+  for (let s = 1; s <= 60; s++) { const N = Gen.generar({ semilla: s, tablas: [2], templo: true, retos: true }, null); N.elem.filter(e => e.vs).forEach(e => e.vs.forEach((v, i) => vistos[e.tipo][i].add(v))); }
+  RL.SOKOBAN_TIERS.forEach((t, i) => assert.strictEqual(vistos.estanque[i].size, t.length, 'estanque etapa ' + i)); RL.ESPEJOS_TIERS.forEach((t, i) => assert.strictEqual(vistos.espejos[i].size, t.length, 'espejos etapa ' + i));
+});
+ok('pista del estanque: su primer paso lleva a la solución más corta y detecta cuando ya no hay salida', () => {
+  RL.SOKOBAN_TIERS.forEach(t => t.forEach(f => { const st = RL.sokoNuevo(f), c = RL.sokoCamino(st); assert(c && c.dir && c.pasos === RL.sokoResolver(f)); const t2 = RL.sokoCopia(st); RL.sokoMover(t2, c.dir[0], c.dir[1]); assert.strictEqual(RL.sokoCamino(t2).pasos, c.pasos - 1, 'cada pista acorta el camino'); }));
+  const atorado = RL.sokoNuevo(['#####', '#@$ #', '# . #', '#####']); RL.sokoMover(atorado, 1, 0); RL.sokoMover(atorado, 1, 0);   // roca contra la pared del fondo: ya no se puede bajar
+  assert.strictEqual(RL.sokoCamino(atorado), null);
+});
+ok('pista de espejos: señala un espejo que hay que girar y gira hasta resolver', () => {
+  RL.ESPEJOS_TIERS.forEach(t => t.forEach(n => { const o = n.espejos.map(m => m.o); let g = 0; while (!RL.espejosResuelto(n, o) && g++ < 10) { const i = RL.espejosPista(n, o); assert(i >= 0); o[i] ^= 1; } assert(RL.espejosResuelto(n, o), 'siguiendo las pistas se resuelve'); assert.strictEqual(RL.espejosPista(n, o), -1); }));
+});
+ok('pista del puente y la balanza: siguiéndolas siempre se llega, y avisan cuando hay que quitar', () => {
+  for (let s = 1; s <= 300; s++) {
+    const p = RL.planPuente(Ruta.crearRng(s, 'pb')), us = []; let g = 0, h; while ((h = RL.pistaPuente(p, us)).tipo === 'cana' && g++ < 10) us.push(h.i); assert.strictEqual(h.tipo, 'listo', 'puente semilla ' + s); assert.strictEqual(us.reduce((a, i) => a + p.piezas[i], 0), p.u);
+    const b = RL.planBalanza(Ruta.crearRng(s, 'bd'), 2 + (s % 9)), der = []; g = 0; while ((h = RL.pistaBalanza(b, der)).tipo === 'pesa' && g++ < 30) der.push(h.v); assert.strictEqual(h.tipo, 'listo', 'balanza semilla ' + s); assert.strictEqual(der.reduce((a, v) => a + v, 0), b.total);
+  }
+  assert.strictEqual(RL.pistaPuente({ u: 9, piezas: [6, 4, 3] }, [0, 1]).tipo, 'quitar'); assert.strictEqual(RL.pistaBalanza({ total: 10, stock: { 1: 3, 2: 3, 5: 2, 10: 1 } }, [10, 1]).tipo, 'quitar');
+});
+ok('las ventanas ofrecen el botón 💡 Pista y mostrarla funciona en las cuatro', () => {
+  const N = nuevo(41); ['puente', 'estanque', 'espejos', 'balanza'].forEach(t => {
+    const r = reto(N, t); PAN.abrir(r, apiP()); const v = PAN._ventana(), d = v.def, b = d.botones(v.st).find(x => /Pista/.test(x.t)); assert(b, t + ' sin botón de pista'); b.f(); assert(/Pista|justo/.test(v.st.msg) || v.st.pista, t + ' sin mensaje'); assert(r.pistas >= 1);
+    d.pintar(ctxFalso(), v.st, performance.now() / 1000); cerrarTodo();
+  });
+});
+ok('contador y premio: al resolver los 6 retos el héroe gana un corazón extra una sola vez', () => {
+  const N = nuevo(42), rs = N.elem.filter(e => e.t === 'reto'); S.h.x = rs[0].x; const hud = []; const caja = (...a) => hud.push(a); const c = ctxFalso();
+  P.hud(c, caja); assert(hud.length >= 1, 'se ve el contador cerca de un reto'); S.items.length = 0;
+  rs.forEach((r, i) => { P.resolver(r); const n = S.items.filter(q => q.tipo === 'corazon').length; assert.strictEqual(n, i === rs.length - 1 ? 1 : 0, 'corazón solo con el sexto'); });
+  P.resolver(rs[0]); assert.strictEqual(S.items.filter(q => q.tipo === 'corazon').length, 1); assert(S.maestroIngenio); assert.strictEqual(S.retosResueltos, 6);
 });
 console.log(n + ' pruebas OK');

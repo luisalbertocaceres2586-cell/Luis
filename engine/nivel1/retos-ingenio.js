@@ -49,6 +49,12 @@
     if (r.resuelto) return; r.resuelto = true; r.t0 = S().t;
     S().N.muros.forEach(m => { if (m.tipo === 'reja' && m.id === r.id) m.abierta = true; });
     recompensa(r, x);
+    const todos = retos(); if (todos.length && todos.every(q => q.resuelto) && !S().maestroIngenio) maestro(x === undefined ? r.x : x);
+  }
+  /** Los 6 retos resueltos: título y un corazón extra (+1 ♥ máx.), una sola vez por partida. */
+  function maestro(x) {
+    const s = S(); s.maestroIngenio = true; s.aviso = { t: 5, s: '🧩 ¡MAESTRO DEL INGENIO! Resolviste los 6 retos' }; core.chispas(x, G - 160, 40, '#ffd23c'); core.texto(x, G - 230, '¡MAESTRO DEL INGENIO!', '#ffe27a');
+    s.items.push({ x: x + 150, y: G - 90, tipo: 'corazon', tomado: false });
   }
   P.resolver = resolver;
   const consola = ['puente', 'estanque', 'espejos', 'balanza'];
@@ -260,5 +266,11 @@
     const s = S(); if (!s) return;
     retos().forEach(r => { if (r.tipo !== 'linternas' || Math.abs(r.x - s.h.x) > 1100) return; r.xs.forEach((x, i) => { const on = r.enc && r.enc[i] > 0 || r.resuelto; L.push({ x, y: G - 190, r: on ? 210 : 95 }); }); });
   };
-  P.hud = function () { /* sin marcador propio: los avisos usan el cartel del juego */ };
+  // contador "Retos n/6": aparece al acercarte al primero y se queda; se pone dorado al completarlos todos
+  P.hud = function (c, caja) {
+    const s = S(); if (!s) return; const rs = retos(); if (!rs.length) return; const hechos = rs.filter(r => r.resuelto).length;
+    if (!hechos && !rs.some(r => Math.abs(r.x - s.h.x) < 2600)) return; const todos = hechos === rs.length;
+    caja(20, 144, 156, 34, 10, 'rgba(10,4,30,.55)', todos ? '#7dff9a' : 'rgba(255,201,60,.6)');
+    c.save(); c.font = 'bold 17px Lilita One,Inter,sans-serif'; c.textBaseline = 'middle'; c.fillStyle = todos ? '#7dff9a' : '#ffe27a'; c.fillText('🧩 Retos ' + hechos + '/' + rs.length, 34, 162); c.restore();
+  };
 })();
