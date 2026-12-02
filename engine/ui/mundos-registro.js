@@ -161,6 +161,7 @@
       fases: [{ nombre: 'Islas de hielo', far: EN + 'backgrounds/themes/montanas_ice.png', suelo: ['#8fd0f0', '#2a5a8a'],
         props: [{ img: N2 + 'extras/isla_cristal.png', x: 10, h: 34, capa: 'medio' }, { img: N2 + 'extras/isla_hielo.png', x: 58, h: 30, capa: 'medio' }, { img: N2 + 'extras/trampolin.png', x: 84, h: 16, capa: 'cerca' }] }],
       heroe: 'corre',
+      demo: { tipo: 'lateral' },
       particulas: 'cristales',
       fueraDeProgreso: true,   // la página aún no guarda avance en el perfil: no cuenta para «X de N mundos» ni bloquea nada
       progreso: () => ({ estado: 'nuevo', estrellas: 0 }),
@@ -206,6 +207,7 @@
       fases: [{ nombre: 'Torneo', far: EN + 'backgrounds/themes/montanas_lava.png', suelo: ['#7a2f1c', '#2a0e0a'] }],
       props: [{ img: EN + 'props/lights/fire_brazier_c.png', x: 16, h: 34, capa: 'medio' }, { img: EN + 'props/structures/ruined_pillars_b.png', x: 66, h: 44, capa: 'medio' }],
       heroe: 'corre',
+      demo: { tipo: 'lateral' },
       particulas: 'brasas',
       fueraDeProgreso: true,
       progreso: p => ({ estado: p && p.progreso && (numero(p.progreso.nivel) > 0 || numero(p.progreso.puntos) > 0) ? 'en_curso' : 'nuevo', estrellas: 0 })

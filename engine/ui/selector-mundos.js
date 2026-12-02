@@ -17,7 +17,7 @@
   /** Solo se usa en el navegador (en Node las funciones que lo necesitan no se llaman). */
   const doc = /** @type {Document} */ (typeof document !== 'undefined' ? document : null);
   const VISTO_KEY = 'ninja_mundos_visto_v1';
-  const CSS_HREF = 'engine/ui/selector-mundos.css?v=6';
+  const CSS_HREF = 'engine/ui/selector-mundos.css?v=7';
 
   const pad = (n, w) => String(n).padStart(w || 2, '0');
   const rango = (pre, a, b, suf, w) => { const r = []; for (let i = a; i <= b; i++) r.push(pre + pad(i, w) + suf); return r; };
@@ -284,7 +284,7 @@
   function activar(t, on) {
     if (t.activo === on) return; t.activo = on; t.card.classList.toggle('mw-act', on && sinHover());
     fijarRitmo(t);
-    if (R && on) { R.fondo(t.bgIdx); if (R.sonar && !sinHover()) SND.mover(); }
+    if (R && on && !(sinHover() && R.root.classList.contains('mw-rejilla'))) { R.fondo(t.bgIdx); if (R.sonar && !sinHover()) SND.mover(); }
   }
 
   // ---------- bucle de frames de sprites ----------
@@ -405,6 +405,7 @@
     rootEl.appendChild(top);
 
     const track = el('div', 'mw-track'); track.setAttribute('role', 'listbox');
+    rootEl.classList.add('mw-rejilla'); track.style.setProperty('--cols', String(Math.max(1, Math.ceil(items.length / 2)))); track.style.setProperty('--rows', '2');   // vista en 2 filas; en vertical el CSS pasa a 2 columnas
     const tarjetas = items.map((it, i) => crearTarjeta(it, i, ctx));
     tarjetas.forEach(t => track.appendChild(t.card));
     rootEl.appendChild(track);
@@ -422,7 +423,7 @@
     root.addEventListener('pointerup', () => { if (arr && arr.mov) { arrastro = true; setTimeout(() => { arrastro = false; }, 60); } arr = null; track.classList.remove('mw-arr'); });
     track.addEventListener('click', e => { if (arrastro) { e.stopPropagation(); e.preventDefault(); } }, true);
     track.addEventListener('scroll', actualizarNav, { passive: true }); root.addEventListener('resize', actualizarNav); setTimeout(actualizarNav, 400);
-    rootEl.appendChild(el('footer', 'mw-pie', 'Elige el mundo que más te guste · puedes jugarlos en el orden que quieras · <kbd>←</kbd> <kbd>→</kbd> <kbd>Enter</kbd> · <kbd>1</kbd>–<kbd>4</kbd>'));
+    rootEl.appendChild(el('footer', 'mw-pie', 'Elige el mundo que más te guste · puedes jugarlos en el orden que quieras · <kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd> <kbd>Enter</kbd> · <kbd>1</kbd>–<kbd>' + Math.min(9, items.length) + '</kbd>'));
     const iris = el('div', 'mw-iris', '<small>PREPÁRATE</small><h2></h2><div class="mw-carga"><i></i></div>'); rootEl.appendChild(iris);
 
     // el juego escucha el teclado en todo el documento: aquí las teclas son solo del selector
@@ -465,9 +466,10 @@
       if (R.panel) { if (e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); cerrarPanel(); return; } if (e.key !== 'Tab') { e.stopImmediatePropagation(); if (e.key === 'Enter' || e.key === ' ') return; e.preventDefault(); return; } return; }
       e.stopImmediatePropagation();   // el juego no debe reaccionar a teclas mientras el selector está abierto
       const idx = tarjetas.findIndex(t => t.card === doc.activeElement);
-      const ir = k => { const t = tarjetas[Math.max(0, Math.min(tarjetas.length - 1, k))]; t.card.focus({ preventScroll: true }); t.card.scrollIntoView({ behavior: reducido() ? 'auto' : 'smooth', inline: 'center', block: 'nearest' }); };
+      const ir = k => { const t = tarjetas[Math.max(0, Math.min(tarjetas.length - 1, k))]; t.card.focus({ preventScroll: true }); t.card.scrollIntoView({ behavior: reducido() ? 'auto' : 'smooth', inline: 'nearest', block: 'nearest' }); };
       if (e.key === 'ArrowRight') { e.preventDefault(); ir(idx < 0 ? 0 : idx + 1); }
       else if (e.key === 'ArrowLeft') { e.preventDefault(); ir(idx < 0 ? 0 : idx - 1); }
+      else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); const cols = Math.max(1, parseInt(root.getComputedStyle(track).getPropertyValue('--cols'), 10) || 4); ir(idx < 0 ? 0 : idx + (e.key === 'ArrowDown' ? cols : -cols)); }
       else if (e.key === 'Home') { e.preventDefault(); ir(0); } else if (e.key === 'End') { e.preventDefault(); ir(tarjetas.length - 1); }
       else if ((e.key === 'Enter' || e.key === ' ') && idx >= 0) { e.preventDefault(); elegir(tarjetas[idx]); }
       else if (/^[1-9]$/.test(e.key) && tarjetas[+e.key - 1]) { e.preventDefault(); const t = tarjetas[+e.key - 1]; t.card.focus({ preventScroll: true }); elegir(t); }
@@ -478,7 +480,7 @@
 
     // al reabrir, se enfoca el mundo sugerido y se centra
     const foco = tarjetas[first >= 0 ? first : 0];
-    setTimeout(() => { if (!R) return; try { foco.card.focus({ preventScroll: true }); foco.card.scrollIntoView({ inline: 'center', block: 'nearest' }); } catch (e) {} }, 60);
+    setTimeout(() => { if (!R) return; try { foco.card.focus({ preventScroll: true }); foco.card.scrollIntoView({ inline: 'nearest', block: 'nearest' }); } catch (e) {} }, 60);
     if (root.NJ_PRECARGA && sig) root.NJ_PRECARGA.mundo(sig);   // baja en segundo plano el arte del próximo nivel
     R.raf = root.requestAnimationFrame(bucle);
 

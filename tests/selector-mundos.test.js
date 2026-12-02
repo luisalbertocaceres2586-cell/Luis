@@ -41,6 +41,14 @@ ok('el Torneo Clásico se ve SIEMPRE (también con un perfil nuevo): "nuevo" sin
   assert.ok(nuevo && viejo, 'la tarjeta aparece en los dos casos'); assert.strictEqual(nuevo.prog.estado, 'nuevo'); assert.strictEqual(viejo.prog.estado, 'en_curso');
   assert.ok(Sel.estado(null).some(x => x.mundo.id === 'clasico'), 'y sin perfil no falla');
 });
+ok('todos los mundos jugables tienen mini-partida viva con un tipo de demo que existe (Sakura se ve jugando en cada tarjeta)', () => {
+  const Prev = require('../engine/ui/preview-mundos.js'); const tipos = ['carril', 'lateral', 'vuelo', 'sala', 'diorama'];
+  Reg.lista.filter(m => !m.bloqueado).forEach(m => { assert.ok(m.demo && tipos.indexOf(m.demo.tipo) >= 0, m.id + ' necesita demo: { tipo: ... }'); assert.strictEqual(typeof Prev['crear' + m.demo.tipo[0].toUpperCase() + m.demo.tipo.slice(1)], 'function', m.id); });
+});
+ok('la rejilla de dos filas existe en los estilos (columnas y filas adaptativas, 2 columnas en vertical)', () => {
+  const css = require('fs').readFileSync(require('path').join(__dirname, '..', 'engine/ui/selector-mundos.css'), 'utf8');
+  ['.mw-rejilla .mw-track', '--cols', '--rows', '--cw', 'container-type:size', 'orientation:portrait'].forEach(k => assert.ok(css.includes(k), 'falta ' + k));
+});
 ok('el Mundo 5 (Diorama Giratorio) está registrado entre el 4 y el 6, abre nivel5-3d.html y no cuenta para el progreso', () => {
   const nivel = Reg.lista.map(m => m.nivel); assert.deepStrictEqual(nivel, ['MUNDO 1', 'MUNDO 2', 'MUNDO 3', 'MUNDO 4', 'MUNDO 5', 'MUNDO 6', 'CLÁSICO'], 'numeración seguida y el clásico al final');
   const m = Reg.obtener('giratorio'); assert.ok(m && !m.bloqueado && m.fueraDeProgreso && /^nivel5-3d\.html\?/.test(m.url({ id: 'a', avatar: 'sakura' })));
