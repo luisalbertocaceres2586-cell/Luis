@@ -846,6 +846,15 @@
       S.polvoT -= dt; if (S.polvoT <= 0 && S.cae <= 0 && S.jh <= S.base + 1) { S.polvoT = S.slide > 0 ? 0.025 : 0.07; const hx = W / 2 + (S.px - 1) * LW; S.polvo.push({ x: hx + R(-16, 16), y: PY - S.base - 2 + R(-3, 3), vx: R(-35, 35), vy: R(-70, -25), life: R(0.35, 0.6), t: 0, r: R(6, 12) }); }
       for (const p of S.polvo) { p.t += dt; p.x += p.vx * dt; p.y += p.vy * dt; p.r += dt * 14; } S.polvo = S.polvo.filter(p => p.t < p.life); S.ondas = (S.ondas || []).filter(o => (o.t += dt) < 0.45); S.bump = Math.max(0, (S.bump || 0) - dt * 3.5); escalones(dt);
       for (const r of S.rings) r.t += dt; S.rings = S.rings.filter(r => r.t < r.dur);
+      { // pétalos de cerezo que se desprenden del pelo y la bufanda (más al ir rápido, en dash o en racha); no hay copias del personaje
+        S.petalos = S.petalos || [];
+        if (!S.lite && S.celeb == null && !S.plaza && !S.fin && S.cae <= 0) {
+          const vel = clamp((S.v - CFG.VEL0) / (CFG.VEL_MAX - CFG.VEL0), 0, 1), rate = 2.5 + 9 * vel + (S.dash > 0 ? 16 : 0) + (S.racha >= 4 ? 5 : 0);
+          if (S.petalos.length < 26 && Math.random() < dt * rate) { const hx = W / 2 + (S.px - 1) * LW; const lado = Math.random() < 0.5 ? -1 : 1; S.petalos.push({ x: hx + lado * R(36, 84), y: PY - (S.jh || 0) - R(90, 210), vx: lado * R(15, 70), vy: R(10, 45), t: 0, life: R(0.9, 1.6), r: R(5, 9), rot: R(0, 6.3), vr: R(-5, 5), ph: R(0, 6.3), c: Math.random() < 0.5 ? '#ffd0e6' : '#ff9ccb' }); }
+        }
+        for (const p of S.petalos) { p.t += dt; p.x += (p.vx + Math.sin(p.t * 5 + p.ph) * 32) * dt; p.y += (p.vy + 150 * p.t) * dt; p.rot += p.vr * dt; }
+        S.petalos = S.petalos.filter(p => p.t < p.life);
+      }
       const n2 = S.lite ? 0 : 16; while (S.lineas.length < n2) S.lineas.push({ a: 0, r: R(60, 900), l: 100, reset: true }); if (S.lineas.length > n2) S.lineas.length = n2;
       for (const l of S.lineas) { if (l.reset || l.r > 1100) { l.a = Math.PI / 2 + (Math.random() < 0.5 ? -1 : 1) * R(0.42, 1.1); l.r = R(80, 260); l.l = R(70, 170); l.reset = false; } l.r += (650 + S.v * 80) * dt; }
     }
@@ -1431,7 +1440,8 @@
       if (inclina) ctx.rotate(clamp((S.tl - S.px) * 0.16, -0.2, 0.2));
       if (S._fx && !clon) { ctx.translate(0, S._fx.oy); ctx.scale(S._fx.sx, S._fx.sy); }
       if (mir) ctx.scale(-1, 1);
-      ctx.drawImage(im, -f.ax * k, -f.ay * k, f.w * k, f.h * k);
+      if (!clon && !S.lite) { ctx.shadowColor = S.hurt > 0 ? 'rgba(255,70,70,.9)' : S.dash > 0 ? 'rgba(120,230,255,.9)' : S.escudo > 0 ? 'rgba(150,215,255,.8)' : S.racha >= 4 ? 'rgba(255,205,100,.85)' : 'rgba(255,130,205,.6)'; ctx.shadowBlur = 14; }   // luz de contorno que cambia con el estado
+      ctx.drawImage(im, -f.ax * k, -f.ay * k, f.w * k, f.h * k); ctx.shadowBlur = 0; ctx.shadowColor = 'transparent';
       ctx.restore(); ctx.globalAlpha = 1;
     }
     function pintaHeroe(x, y, k, estado, flip, alpha) {
@@ -1461,7 +1471,7 @@
       pintaZorro(hx);
       if (S.skate > 0 && HB) { const iv = IMG(ART.fx_vel); if (listo(iv)) { [-1, 1].forEach(sg => { ctx.save(); ctx.globalAlpha = 0.5 + 0.2 * Math.sin(S.t * 18 + sg); ctx.translate(hx + sg * 88, hy - 70); ctx.rotate(Math.PI / 2 * sg); const ww = 150, hh2 = ww * iv.naturalHeight / iv.naturalWidth; ctx.drawImage(iv, -ww / 2, -hh2 / 2, ww, hh2); ctx.restore(); }); } }
       { // sombra en el suelo (se encoge y aclara con la altura) + estela al cambiar de carril
-        const alt = clamp(S.jh / 260, 0, 1); if (S.vuelo <= 0) { ctx.fillStyle = 'rgba(0,0,0,' + (0.38 * (1 - 0.65 * alt)) + ')'; ctx.beginPath(); ctx.ellipse(hx, PY + 4 - (S.escal || 0), 49 * (1 - 0.35 * alt), 11 * (1 - 0.35 * alt), 0, 0, 7); ctx.fill(); }
+        const alt = clamp(S.jh / 260, 0, 1); if (S.vuelo <= 0) { const sa = 0.5 * (1 - 0.65 * alt), sr = 56 * (1 - 0.35 * alt); ctx.save(); ctx.translate(hx, PY + 4 - (S.escal || 0)); ctx.scale(1, 0.23); const gs = ctx.createRadialGradient(0, 0, 0, 0, 0, sr); gs.addColorStop(0, 'rgba(0,0,0,' + sa + ')'); gs.addColorStop(0.55, 'rgba(0,0,0,' + sa * 0.5 + ')'); gs.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = gs; ctx.beginPath(); ctx.arc(0, 0, sr, 0, 7); ctx.fill(); ctx.restore(); }   // sombra de contacto suave: centro más oscuro y borde difuso
         if (!S.lite && Math.abs(S.tl - S.px) > 0.2 && S.celeb == null) for (let g = 2; g >= 1; g--) { const h = S.hist.find(e => e.t >= S.t - 0.05 * g) || S.hist[0]; if (h) pintaHeroe(W / 2 + (h.px - 1) * LW, hy, kHeroe, est, flip, 0.16 * (3 - g)); }
         let sx = 1, sy = 1, oy = 0;
         if (S.jh - S.base > 1 || S.vuelo > 0) { const st = S.vuelo > 0 ? 0 : clamp(Math.abs(S.jv) / 1200, 0, 1); sy = 1 + 0.16 * st; sx = 1 - 0.1 * st; if (S.sj != null && S.t - S.sj < 0.18) { const k = (S.t - S.sj) / 0.18; sy += 0.12 * (1 - k); sx -= 0.08 * (1 - k); } }
@@ -1470,6 +1480,10 @@
         if (S.hop && S.t - S.hop.t0 < 0.2 && S.jh - S.base <= 1) { const q = Math.sin(Math.PI * (S.t - S.hop.t0) / 0.2); sy *= 1 + 0.1 * q; sx *= 1 - 0.06 * q; }
         S._fx = { sx, sy, oy };
       }
+      if (!S.lite && S.iman > 0 && S.vuelo <= 0) {   // aura del imán: anillo en el suelo con destellos que giran (alcance real: 1,7 carriles)
+        const rx = LW * 1.7, ry = rx * 0.2, al = clamp(S.iman / 1.5, 0, 1) * (0.5 + 0.12 * Math.sin(S.t * 7)); ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.strokeStyle = 'rgba(190,150,255,' + al * 0.55 + ')'; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(hx, PY + 4 - (S.escal || 0), rx, ry, 0, 0, 7); ctx.stroke();
+        for (let k = 0; k < 6; k++) { const a = S.t * 1.8 + k * Math.PI / 3; brillo(hx + Math.cos(a) * rx, PY + 4 - (S.escal || 0) + Math.sin(a) * ry, 15, '215,185,255', al); } ctx.restore(); }
+      for (const p of (S.petalos || [])) { const a = clamp(Math.min(p.t / 0.15, (p.life - p.t) / 0.5), 0, 1); ctx.save(); ctx.globalAlpha = 0.9 * a; ctx.fillStyle = p.c; ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.scale(1, 0.55 + 0.45 * Math.abs(Math.sin(p.t * 6 + p.ph))); ctx.beginPath(); ctx.ellipse(0, 0, p.r, p.r * 0.55, 0, 0, 7); ctx.fill(); ctx.restore(); }
       if (!parpadeo) pintaHeroe(hx, hy, kHeroe * (S.escK || 1), est, flip, 1);
       S._fx = null;
       if (S.hurt > 0) { const ie = IMG(ART.fx_estr); if (listo(ie)) { const ww = 112, hh2 = ww * ie.naturalHeight / ie.naturalWidth; ctx.save(); ctx.globalAlpha = clamp(S.hurt / 0.4, 0, 1); ctx.translate(hx, hy - 212); ctx.rotate(S.t * 5); ctx.drawImage(ie, -ww / 2, -hh2 / 2, ww, hh2); ctx.restore(); } }
