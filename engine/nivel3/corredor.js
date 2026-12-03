@@ -663,10 +663,11 @@
     function paso(dt) {
       if (!S || !S.corriendo || S.pausa) return;
       dt = Math.min(dt, 0.05); S.t += dt;
+      if (!S.introHecho && S.t >= 0.8) { S.introHecho = true; const cx = W / 2 + (S.px - 1) * LW; chispas(cx, PY - 6, '#ffe9b8', 14); anillo(cx, PY, '#ffffff', 1.2); petalosRafaga(cx, PY - 120, 10, '#ffd0e6', '#ff9ccb'); }   // aterriza tras la entrada
       if (S.fin) {
         if (S.celeb != null) S.px += clamp(1 - S.px, -dt * 3, dt * 3);
         for (const p of S.parts) { p.t += dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 700 * dt; } S.parts = S.parts.filter(p => p.t < p.life); for (const e of S.fx) e.t += dt; S.fx = S.fx.filter(e => e.t < e.dur); for (const r of S.rings) r.t += dt; S.rings = S.rings.filter(r => r.t < r.dur);
-        if (S.celeb != null && S.t - S.celeb < 2.3) { S.confT = (S.confT || 0) - dt; if (S.confT <= 0) { S.confT = 0.22; const cx = W / 2 + (S.px - 1) * LW; chispas(cx + R(-60, 60), PY - 230, ['#ffe27a', '#ff9ad5', '#7dffb0', '#9ad7ff'][RI(0, 3)], 14); } }
+        if (S.celeb != null && S.t - S.celeb < 2.3) { S.confT = (S.confT || 0) - dt; if (S.confT <= 0) { S.confT = 0.22; const cx = W / 2 + (S.px - 1) * LW; chispas(cx + R(-60, 60), PY - 230, ['#ffe27a', '#ff9ad5', '#7dffb0', '#9ad7ff'][RI(0, 3)], 14); petalosRafaga(cx + R(-90, 90), PY - 250, 7, '#ffd0e6', '#ff9ccb'); } }
         return;
       }
       // la pista se frena sola al llegar a la plaza de pregunta y espera (sin reloj) hasta que el niño decida
@@ -1464,7 +1465,7 @@
       ctx.restore(); ctx.globalAlpha = 1;
     }
     function dibujaHeroes() {
-      const hx = W / 2 + (S.px - 1) * LW + (S.escX || 0), hy = PY - S.jh - (S.escal || 0) - (S.escHop || 0), est = (S.celeb != null && HB) ? 'win' : S.hurt > 0 ? 'hurt' : S.vuelo > 0 ? 'vuelo' : (S.alegre > 0 && HB && S.jh - S.base <= 1) ? 'win' : (S.espera && HB && S.skate <= 0 && S.jh - S.base <= 1) ? 'espera' : S.jh - S.base > 1 ? 'jump' : S.slide > 0 ? 'slide' : 'run', flip = S.tl < S.px - 0.15, parpadeo = S.inv > 0 && S.dash <= 0 && S.celeb == null && Math.floor(S.t * 14) % 2 === 0;
+      const hx = W / 2 + (S.px - 1) * LW + (S.escX || 0), hy = PY - S.jh - (S.escal || 0) - (S.escHop || 0) + (S.t < 0.8 ? 300 * Math.pow(1 - S.t / 0.8, 3) : 0), est = (S.celeb != null && HB) ? 'win' : S.hurt > 0 ? 'hurt' : S.vuelo > 0 ? 'vuelo' : (S.alegre > 0 && HB && S.jh - S.base <= 1) ? 'win' : (S.espera && HB && S.skate <= 0 && S.jh - S.base <= 1) ? 'espera' : S.jh - S.base > 1 ? 'jump' : S.slide > 0 ? 'slide' : 'run', flip = S.tl < S.px - 0.15, parpadeo = S.inv > 0 && S.dash <= 0 && S.celeb == null && Math.floor(S.t * 14) % 2 === 0;
       S._fx = null; if (S.racha >= 4) brillo(hx, hy - 100, 150, '255,200,90', 0.22 + 0.06 * Math.sin(S.t * 6));
       if (S.dash > 0) {   // la única "copia" del personaje: estela corta y con intención, solo mientras dura el dash (antes las copias de la racha parecían un error)
         brillo(hx, hy - 100, 170, '120,230,255', 0.35 + 0.08 * Math.sin(S.t * 30));

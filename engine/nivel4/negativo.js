@@ -123,7 +123,7 @@
     const tot = { errores: 0, aciertos: 0, pistas: 0, pasos: 0, deshacer: 0, estrellas: [] };
     const fallos = Object.assign({}, (o.perfil && o.perfil.nivel4 && o.perfil.nivel4.fallos) || {});
     const toasts = []; let particulas = [];
-    const toast = (t, c, d) => toasts.push({ t, c: c || '#fff', d: d || 2.2, t0: performance.now() / 1000 });
+    const toast = (t, c, d) => !toasts.some(x => x.t === t) && toasts.push({ t, c: c || '#fff', d: d || 2.2, t0: performance.now() / 1000 });
 
     function cargarSala(i, mantenerNumeros) {
       salaIdx = i; const def = SA.copia(i);
@@ -184,10 +184,10 @@
         const c = s.de.cajas[i]; if (c.x === b.x && c.y === b.y) return;
         if (V.cola.some(q => q.a && q.a.cajas && q.a.cajas[i] && (q.a.cajas[i].x !== b.x || q.a.cajas[i].y !== b.y))) return;   // todavía va cayendo
         const n = V.cn || 1; V.cajaT[i] = ahora; V.cajaSq[i] = Math.min(.3, .1 + n * .04);
-        tono(70, .16, 'square', .09); tono(46, .24, 'triangle', .08, .02); chispas(cx(b.x), cx(b.y) + T * .3, '#e0cba0', 8 + Math.min(10, n * 2)); camara(2 + Math.min(6, n * 1.2), .24, .004); vib(n > 2 ? 16 : 8);
+        tono(70, .16, 'square', .09); tono(46, .24, 'triangle', .08, .02); chispas(cx(b.x), cx(b.y) + T * .3, '#e0cba0', 8 + Math.min(10, n * 2)); camara(2 + Math.min(6, n * 1.2), .24, .004); vib(n > 2 ? 16 : 8); if (n >= 3) destello(cx(b.x), cx(b.y) + T * .3, '#ffe9b0', T * 2.2, .35);
       });
     }
-    function sfxAter(s) { if (s.a.hero.x === E.hero.x && s.a.hero.y === E.hero.y && !V.cola.some(c => c.tipo === 'cae')) { sfx.aterriza(); V.aterrizaT = performance.now() / 1000; const n = V.cn || 1; V.sq = Math.min(.26, .07 + n * .035); V.cn = 0; camara(2 + Math.min(6, n * 1.4), .26, .006 + Math.min(.02, n * .004)); vib(n > 2 ? 14 : 8); chispas((E.hero.x + .5) * T, (E.hero.y + 1) * T - 4, '#ffffff', 6 + Math.min(10, n * 2)); } }
+    function sfxAter(s) { if (s.a.hero.x === E.hero.x && s.a.hero.y === E.hero.y && !V.cola.some(c => c.tipo === 'cae')) { sfx.aterriza(); V.aterrizaT = performance.now() / 1000; const n = V.cn || 1; V.sq = Math.min(.26, .07 + n * .035); if (n >= 3) destello(cx(E.hero.x), cx(E.hero.y) + T * .3, '#ffffff', T * 2.4, .4); V.cn = 0; camara(2 + Math.min(6, n * 1.4), .26, .006 + Math.min(.02, n * .004)); vib(n > 2 ? 14 : 8); chispas((E.hero.x + .5) * T, (E.hero.y + 1) * T - 4, '#ffffff', 6 + Math.min(10, n * 2)); } }
 
     function finAccion(ev) {
       const ahora = performance.now() / 1000;
@@ -216,7 +216,7 @@
           Lg.reordenar(E); pila = []; V.restPos = {}; V.ordenRest = []; V.abierto = false; V.guiaPasos = null; V.pista = null; V.inks.forEach(k => { if (!k.base) k.n = -1; });
           lucesSala = -1; V.hx = E.hero.x; V.hy = E.hero.y; V.en = E.enemigos.map(q => ({ x: q.x, y: q.y })); V.cj = E.cajas.map(q => ({ x: q.x, y: q.y })); V.pm = E.moviles.map(q => ({ x: q.x, y: q.y }));
           const dd = ((0 - V.angObj) % 360 + 540) % 360 - 180; V.angObj += dd; V.cola.push({ tipo: 'giro', dur: .7, desde: V.ang, hasta: V.angObj });
-          V.faseT = ahora; sfx.giro(); sfx.cristal(); camara(14, .9, .05); vib([30, 40, 30, 40, 80]); destello(RS / 2, RS / 2, '#c28bff', T * 8, 1.2);
+          V.faseT = ahora; for (let q = 0; q < 26; q++) chispas(Math.random() * RS, Math.random() * RS, q % 2 ? '#9a90c8' : '#d9b3ff', 2); sfx.giro(); sfx.cristal(); camara(14, .9, .05); vib([30, 40, 30, 40, 80]); destello(RS / 2, RS / 2, '#c28bff', T * 8, 1.2);
           toast('⚡ ¡El Guardián reordena la sala! Fase ' + (E.fase + 1) + ' de ' + E.fases.length, '#d9b3ff', 3.2);
           try { const pl = Lg.plan(E, 400000); V.orden = pl ? pl.orden.slice(0, E.retos.length) : []; } catch (er) { V.orden = []; }
         }
@@ -305,12 +305,14 @@
       });
     }
     // ───────────────────────── partículas ─────────────────────────
-    function chispas(x, y, c, n) { for (let i = 0; i < n; i++) { const a = Math.random() * 6.283, v = 40 + Math.random() * 190; particulas.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 30, t: 0, vida: 0.6 + Math.random() * 0.8, c, r: 2 + Math.random() * 3.5 }); } }
+    function chispas(x, y, c, n) { const ga = V ? V.ang * Math.PI / 180 : 0, gx = Math.sin(ga), gy = Math.cos(ga); for (let i = 0; i < n; i++) { const a = Math.random() * 6.283, v = 40 + Math.random() * 190; particulas.push({ x, y, vx: Math.cos(a) * v - gx * 30, vy: Math.sin(a) * v - gy * 30, t: 0, vida: 0.6 + Math.random() * 0.8, c, r: 2 + Math.random() * 3.5 }); } }
 
     // ───────────────────────── dibujo ─────────────────────────
     function rr(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
     function local(g, x, y, fn) { g.save(); g.translate(x, y); g.rotate(-V.ang * Math.PI / 180); fn(); g.restore(); }
     const cx = x => (x + .5) * T;
+    /** Inercia: al girar la sala, héroe, cajas y sombras se balancean como péndulos sobre sus pies. */
+    function balanceo(g) { if (REDUCIR || !V || !V.dA) return; const r = clamp(-V.dA * .025, -.3, .3); g.translate(0, T / 2); g.rotate(r); g.translate(0, -T / 2); }
     function solidoVis(x, y) { const t = E.mapa[y][x]; if (t === '#') return true; if (!Lg.esFantasma(t)) return false; const n = t.charCodeAt(0) - 49; if (!(E.rest & (1 << (n + 0)))) return false;
       const k = V.inks.find(k => k.n === n + 1); if (!k) return true; const d = Math.hypot(cx(x) - k.cx, cx(y) - k.cy), r = k.rMax * ease(clamp((performance.now() / 1000 - k.t0) / 1.1, 0, 1)); return d <= r || (performance.now() / 1000 - k.t0) > 1.4; }
 
@@ -320,6 +322,8 @@
     function dibujaSala(now) {
       const g = rcx; g.setTransform(q, 0, 0, q, 0, 0); g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, RS, RS);
       const gr = g.createLinearGradient(0, 0, RS, RS); gr.addColorStop(0, '#ffe3f1'); gr.addColorStop(.5, '#ffc9a8'); gr.addColorStop(1, '#9fe3ff'); g.fillStyle = gr; g.fillRect(0, 0, RS, RS);
+      if (E.fases && !REDUCIR) { const gi = IMG(RUTA.n_golem); if (listo(gi)) { const tf = V.faseT ? clamp(1 - (now - V.faseT) / 1.4, 0, 1) : 0;
+        local(g, RS / 2, RS / 2, () => { const h = RS * .84, w = h * gi.naturalWidth / gi.naturalHeight; g.globalAlpha = .2 + .06 * Math.sin(now * 1.4) + .3 * tf; g.drawImage(gi, -w / 2, -h / 2 + Math.sin(now * 1.4) * 4, w, h); g.globalAlpha = 1; }); } }
       // rejilla tenue + decorado de fondo (de pie)
       g.strokeStyle = 'rgba(80,40,120,.10)'; g.lineWidth = 1; for (let i = 1; i < 9; i++) { g.beginPath(); g.moveTo(i * T, 0); g.lineTo(i * T, RS); g.moveTo(0, i * T); g.lineTo(RS, i * T); g.stroke(); }
       const deco = [RUTA.farol, RUTA.kitsune, RUTA.bambu, RUTA.torii];
@@ -371,7 +375,7 @@
     /** Caja de madera: tablones con vetas, flejes con remaches, aplastamiento al caer y brillo verde si pesa sobre una placa. */
     function caja(g, now, sq, verde) {
       const w = T * .88, h = T * .88, x = -w / 2, y = T / 2 - h - 1;
-      g.save(); g.translate(0, T / 2); g.scale(1 + (sq || 0), 1 - (sq || 0)); g.translate(0, -T / 2);
+      g.save(); balanceo(g); g.translate(0, T / 2); g.scale(1 + (sq || 0), 1 - (sq || 0)); g.translate(0, -T / 2);
       const sh = g.createRadialGradient(0, T / 2 - 2, 2, 0, T / 2 - 2, T * .5); sh.addColorStop(0, 'rgba(8,4,24,.6)'); sh.addColorStop(1, 'rgba(8,4,24,0)'); g.fillStyle = sh; g.beginPath(); g.ellipse(0, T / 2 - 2, T * .5, 7, 0, 0, 6.283); g.fill();
       if (verde) { g.shadowColor = '#6dffc8'; g.shadowBlur = 18; }
       const gr = g.createLinearGradient(0, y, 0, y + h); gr.addColorStop(0, '#e0aa62'); gr.addColorStop(.5, '#b87a3a'); gr.addColorStop(1, '#6e421c');
@@ -485,6 +489,7 @@
       if (reto.tipo === 'sec') texto(g, '', 0, -T * .5, 10, '#fff');
     }
     function enemigo(g, now) {
+      balanceo(g);
       const im = IMG(listo(IMG(RUTA.n_golem)) ? RUTA.n_golem : RUTA.guardia); g.fillStyle = 'rgba(10,6,30,.5)'; g.beginPath(); g.ellipse(0, T / 2 - 2, T * .38, 6, 0, 0, 6.283); g.fill();
       if (listo(im)) { const h = T * 1.08 + Math.sin(now * 2) * 1.2, w = h * im.naturalWidth / im.naturalHeight; g.drawImage(im, -w / 2, T / 2 - h + 2, w, h); } else { g.fillStyle = '#777'; g.fillRect(-T / 3, -T / 3, T * .66, T * .8); }
     }
@@ -507,6 +512,11 @@
         const tA = V.aterrizaT ? now - V.aterrizaT : 9; let sx = 1, sy = 1;
         if (tA < .35) { const q = (V.sq || .12) * Math.exp(-tA * 9) * Math.cos(tA * 26); sx = 1 + q; sy = 1 - q; } else if (V.seg && V.seg.tipo === 'cae' && V.mov) { sx = .93; sy = 1.09; }
         g.translate(0, T / 2); g.scale(sx, sy); g.translate(0, -T / 2);
+      }
+      balanceo(g);
+      if (V.seg && V.seg.tipo === 'paso' && !REDUCIR) {   // al caminar: pequeño salto y ladeo hacia donde va
+        const k = clamp(V.seg.t / V.seg.dur, 0, 1), a = V.ang * Math.PI / 180, dxw = V.seg.a.hero.x - V.seg.de.hero.x, dyw = V.seg.a.hero.y - V.seg.de.hero.y, sxs = dxw * Math.cos(a) - dyw * Math.sin(a);
+        g.translate(0, -Math.sin(Math.PI * k) * T * .07); g.translate(0, T / 2); g.rotate(Math.sign(sxs) * .1 * Math.sin(Math.PI * k)); g.translate(0, -T / 2);
       }
       const pn = poseHeroe(now);
       if (pn) {
@@ -750,7 +760,7 @@
     /** Dibuja la sala dentro de su ventana: cámara (sacudida/zoom), estela de giro y luz. Se llama con el recorte ya aplicado. */
     function ventana(g, now) {
       const cm = camaraAhora(now), giro = V.seg && V.seg.tipo === 'giro' ? clamp(V.seg.t / V.seg.dur, 0, 1) : -1;
-      let dA = V.angPrev === undefined ? 0 : V.ang - V.angPrev; V.angPrev = V.ang; if (Math.abs(dA) > 25) dA = 0;
+      let dA = V.angPrev === undefined ? 0 : V.ang - V.angPrev; V.angPrev = V.ang; if (Math.abs(dA) > 25) dA = 0; V.dA = dA;
       const z = 1 + cm.z - (giro >= 0 && !REDUCIR ? .05 * Math.sin(Math.PI * giro) : 0);
       g.save(); g.translate(RX + RS / 2 + cm.ox, RY + RS / 2 + cm.oy); g.scale(z, z); g.rotate(V.ang * Math.PI / 180);
       if (!REDUCIR && Math.abs(dA) > .4) for (let j = 2; j >= 1; j--) { g.save(); g.rotate(-dA * j * 1.4 * Math.PI / 180); g.globalAlpha = clamp(Math.abs(dA) * .035, 0, .3) / j; g.drawImage(nc, -RS / 2, -RS / 2, RS, RS); g.drawImage(vc, -RS / 2, -RS / 2, RS, RS); g.restore(); }
@@ -781,7 +791,7 @@
       panel(g, now);
       // avisos
       let ty = 74; for (let i = toasts.length - 1; i >= 0; i--) { const t = toasts[i], e = now - t.t0; if (e > t.d) { toasts.splice(i, 1); continue; } }
-      toasts.slice(-2).forEach((t, i) => { const e = now - t.t0, a = clamp(Math.min(e / 0.2, (t.d - e) / 0.4), 0, 1); g.globalAlpha = a; g.font = '18px ' + FUENTE; const w = g.measureText(t.t).width + 34; g.fillStyle = 'rgba(10,10,30,.88)'; rr(g, RX + RS / 2 - w / 2, ty + i * 44 - 4, w, 36, 18); g.fill(); g.strokeStyle = t.c; g.lineWidth = 2; g.stroke(); texto(g, t.t, RX + RS / 2, ty + i * 44 + 14, 18, t.c); g.globalAlpha = 1; });
+      toasts.slice(-2).forEach((t, i) => { const e = now - t.t0, a = clamp(Math.min(e / 0.2, (t.d - e) / 0.4), 0, 1); g.globalAlpha = a * .93; g.font = '16px ' + FUENTE; const w = g.measureText(t.t).width + 28; g.fillStyle = 'rgba(10,10,30,.8)'; rr(g, RX + RS / 2 - w / 2, ty + i * 36 - 4, w, 30, 15); g.fill(); g.strokeStyle = t.c; g.lineWidth = 2; g.stroke(); texto(g, t.t, RX + RS / 2, ty + i * 36 + 11, 16, t.c); g.globalAlpha = 1; });
     }
 
     // ───────────────────────── pantallas ─────────────────────────
@@ -858,7 +868,7 @@
     function bucle(t) {
       if (!vivo) return; raf = requestAnimationFrame(bucle); const dt = Math.min(0.05, (t - ultimo) / 1000 || 0); ultimo = t; const now = t / 1000;
       if (V && enJuego && !pausa && !V.seg && !V.cola.length && E && !E.gana && !E.muerto && now - V.ultimaAccion > 18) { V.idle = true; if (!V.nudge) { V.nudge = true; toast('💡 ¿Te atascaste? Toca 💡 para ver el siguiente paso', '#ffe27a', 4); } }
-      if (V) { if (!pausa) { if (now >= (V.hit || 0)) avanzaCola(dt); suavizaMoviles(dt); for (let i = particulas.length - 1; i >= 0; i--) { const p = particulas[i]; p.t += dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 180 * dt; if (p.t > p.vida) particulas.splice(i, 1); } }
+      if (V) { if (!pausa) { if (now >= (V.hit || 0)) avanzaCola(dt); suavizaMoviles(dt); const gaa = (V.ang || 0) * Math.PI / 180, gxs = Math.sin(gaa), gys = Math.cos(gaa); for (let i = particulas.length - 1; i >= 0; i--) { const p = particulas[i]; p.t += dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vx += gxs * 180 * dt; p.vy += gys * 180 * dt; if (p.t > p.vida) particulas.splice(i, 1); } }
         dibuja(now); }
     }
     inicio(); raf = requestAnimationFrame(bucle);

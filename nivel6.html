@@ -97,7 +97,7 @@ function fallo(e){const det=String((e&&e.message)||e);go.disabled=false;go.textC
 
 /* ===== Datos del nivel: x,z = centro · w,d = tamaño · top = altura de la cara superior · th = grosor ===== */
 /* ===== Nivel: 11 islas grandes. Cada una tiene un reto; el puente a la siguiente aparece al resolverlo ===== */
-const GAP=21,DIRS=[[0,-1],[0,-1],[0,-1],[-1,0],[-1,0],[-1,0],[0,-1],[0,-1],[0,-1],[-1,0]];
+const GAP=17,DIRS=[[0,-1],[0,-1],[0,-1],[-1,0],[-1,0],[-1,0],[0,-1],[0,-1],[0,-1],[-1,0]];
 const COL=[0xff5a5a,0xffd447,0x5fe07a,0x5ab4ff];
 const NOMS=['Calentamiento','Los cuatro sellos','Pinchos al ritmo','El acertijo de piedra','La memoria de las runas','Arena ninja','Faroles de hielo','Acertijo de palabras','Carrera contra el reloj','El patrón helado','El portal'];
 const SPEC=[
@@ -115,7 +115,7 @@ const SPEC=[
 const PL=[];let prev=null;
 SPEC.forEach((s,i)=>{let x=0,z=0;if(prev){const d=DIRS[i-1];x=prev.x+d[0]*((prev.w+s.w)/2+GAP);z=prev.z+d[1]*((prev.d+s.d)/2+GAP);}
  const u=Object.assign({x,z,top:i*1.2,th:3.5,n:i},s);if(i){const d=DIRS[i-1];u.rsp=d[0]?[s.w/2-2.5,0]:[0,s.d/2-2.5];}
- if(prev){const d=DIRS[i-1],b={x:prev.x+d[0]*(prev.w/2+GAP/2),z:prev.z+d[1]*(prev.d/2+GAP/2),w:6,d:6,top:(prev.top+u.top)/2,th:2.5,br:1,art:'cerezo_5'};b.top0=b.top;b.top=-9999;prev.bridge=b;prev.next=u;PL.push(b);}
+ if(prev){const d=DIRS[i-1],b={x:prev.x+d[0]*(prev.w/2+GAP/2),z:prev.z+d[1]*(prev.d/2+GAP/2),w:7,d:7,top:(prev.top+u.top)/2,th:2.5,br:1,art:'cerezo_5'};b.top0=b.top;b.top=-9999;prev.bridge=b;prev.next=u;PL.push(b);}
  PL.push(u);prev=u;});
 const BX0=Math.min(...PL.map(u=>u.x)),BX1=Math.max(...PL.map(u=>u.x)),BZ0=Math.min(...PL.map(u=>u.z)),BZ1=Math.max(...PL.map(u=>u.z)),TOPMAX=Math.max(...PL.filter(u=>!u.br).map(u=>u.top));
 for(const k in ISL){ISL[k].tex=L.load(ISL[k].f);ISL[k].tex.encoding=T.sRGBEncoding;ISL[k].tex.anisotropy=4;}
@@ -213,7 +213,7 @@ pPts.frustumCulled=false;pPts.renderOrder=99999;S.add(pPts);
 function burst(x,y,z,n,col,sp,up){const c=new T.Color(col);for(let k=0;k<n;k++){const i=PI++%PN,a=Math.random()*6.283,s=sp*(.35+Math.random()*.65);PQ[i*3]=x;PQ[i*3+1]=y;PQ[i*3+2]=z;PV[i*3]=Math.cos(a)*s;PV[i*3+1]=up*(.4+Math.random()*.6);PV[i*3+2]=Math.sin(a)*s;PLF[i]=1;PC[i*3]=c.r;PC[i*3+1]=c.g;PC[i*3+2]=c.b;}}
 const gTex=cv(128,128,x=>{x.strokeStyle='#cfeaff';x.lineWidth=7;x.setLineDash([16,11]);x.strokeRect(8,8,112,112);x.setLineDash([]);x.fillStyle='#cfeaff55';x.fillRect(8,8,112,112);});
 for(const u of PL){const b=u.bridge;if(!b)continue;
- const m=new T.Mesh(new T.PlaneGeometry(6,6),new T.MeshBasicMaterial({map:gTex,transparent:true,depthTest:false,depthWrite:false,fog:false,opacity:.2}));
+ const m=new T.Mesh(new T.PlaneGeometry(7,7),new T.MeshBasicMaterial({map:gTex,transparent:true,depthTest:false,depthWrite:false,fog:false,opacity:.2}));
  m.rotation.x=-Math.PI/2;m.position.set(b.x,b.top0+.05,b.z);m.renderOrder=O(b.x,b.z);S.add(m);
  u.ghost={m,b:spr(glowT,3.2,10,b.x,b.top0+5,b.z,{add:1,color:0xffe08a,op:0,host:b})};}
 function fxStep(dt){
