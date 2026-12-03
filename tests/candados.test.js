@@ -8,7 +8,7 @@ const bloq = p => Object.fromEntries(Object.entries(Reg.candados(p)).map(([k, v]
 
 console.log('Mundos siempre abiertos');
 ok('jugador nuevo: todos los mundos están abiertos', () => {
-  assert.deepStrictEqual(bloq({}), { senda: false, viaje: false, farolillos: false, negativo: false, diorama: false });
+  assert.deepStrictEqual(bloq({}), { senda: false, viaje: false, farolillos: false, negativo: false, diorama: false, gemas: false });
   assert.doesNotThrow(() => Reg.candados(null));
 });
 ok('ningún mundo pide terminar otro antes', () => {

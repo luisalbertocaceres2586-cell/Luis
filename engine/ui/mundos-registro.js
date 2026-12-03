@@ -194,6 +194,33 @@
         return { estado: est, estrellas: 0, veces: numero(n.completados) };
       },
       url: p => 'nivel6.html?' + qs(p)
+    },
+    {
+      id: 'gemas',
+      nombre: 'Festival de Gemas Ninja',
+      nivel: 'MUNDO 7',
+      lema: 'Cambia, combina y rompe sellos: junta gemas, resuelve pergaminos y carga el poder de Sakura y Antarez. 12 subniveles.',
+      tablas: 'Tablas 2–9 (pergaminos y metas)',
+      duracion: '30–50 min',
+      dificultad: 2,
+      acento: '#ff4fd8', acento2: '#7a2a9e',
+      cielo: ['#171a4f', '#6a3aa8'],
+      fases: [{ nombre: 'Festival', far: EN + 'backgrounds/scenery/floating_islands_sakura.png', suelo: ['#5a2a7a', '#1a0a30'] }],
+      flota: EN + 'backgrounds/scenery/floating_islands_sakura.png',
+      props: [
+        { img: N1 + 'decorado_extra/cerezo_sakura.png', x: 10, h: 62, capa: 'medio' },
+        { img: N1 + 'decorado/farol_templo.png', x: 88, h: 44, capa: 'cerca' }
+      ],
+      extra: { img: N1 + 'items_jefe/pergamino.png', lado: 'der', h: 34, y: 0 },
+      heroe: 'corre',
+      demo: { tipo: 'gemas' },
+      particulas: 'petalos',
+      progreso: p => {
+        const n = (p && p.nivel7) || {};
+        const est = n.completado ? 'completado' : (numero(n.completados) > 0 || numero(n.intentos) > 0 ? 'en_curso' : 'nuevo');
+        return { estado: est, estrellas: Math.min(3, Math.floor(numero(n.estrellas) / 12)), veces: numero(n.completados) };
+      },
+      url: p => 'nivel7.html?' + qs(p)
     }
   ];
 

@@ -1,7 +1,7 @@
 {
  "_nota": "Generado por tools/generar_precache.js (lo hace solo GitHub al publicar). No editar a mano.",
- "v": "a5dab8414a",
- "mb": 78.3,
+ "v": "b1251b86c8",
+ "mb": 78.4,
  "codigo": [
   "engine/combate/jefe-cinematica.js",
   "engine/combate/racha.js",
@@ -68,6 +68,8 @@
   "engine/nivel4/logica.js",
   "engine/nivel4/negativo.js",
   "engine/nivel4/salas.js",
+  "engine/nivel7/logica.js",
+  "engine/nivel7/niveles.js",
   "engine/nube.js",
   "engine/poderes/iconos.js",
   "engine/poderes/impacto-poderes.js",
@@ -134,6 +136,7 @@
   "nivel4.html",
   "nivel5-3d.html",
   "nivel6.html",
+  "nivel7.html",
   "portada3d.css",
   "portada3d.js"
  ],
