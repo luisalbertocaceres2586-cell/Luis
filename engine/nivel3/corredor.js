@@ -495,6 +495,10 @@
       const k = row.T + 'x' + row.n; S.fallos[k] = (S.fallos[k] || 0) + 1; const h = (S.hechos = S.hechos || {}); (h[k] = h[k] || { a: 0, e: 0 }).e++;
       if (!row.repaso && !S.repasos.some(x => x.q.T === row.T && x.q.n === row.n)) S.repasos.push({ q: row.q0, espera: 1 });
     }
+    function petalosRafaga(x, y, n, c1, c2) {   // ráfaga de pétalos al acertar o tomar un poder (no hay copias del personaje; en modo ligero no se dibuja)
+      if (S.lite) return; S.petalos = S.petalos || [];
+      for (let i = 0; i < n && S.petalos.length < 44; i++) S.petalos.push({ x: x + R(-14, 14), y: y + R(-10, 10), vx: R(-170, 170), vy: R(-300, -70), t: 0, life: R(0.9, 1.5), r: R(6, 11), rot: R(0, 6.3), vr: R(-7, 7), ph: R(0, 6.3), c: Math.random() < 0.5 ? c1 : c2 });
+    }
     function recoge(it, x, y) {
       const row = it.row; it.tomado = true; row.res = true;
       if (row.reto) { recogeReto(it, row, x, y); return; }
@@ -506,7 +510,7 @@
         { const k = row.T + 'x' + row.n, h = (S.hechos = S.hechos || {}); (h[k] = h[k] || { a: 0, e: 0 }).a++; }
         S.aciertos++; S.racha++; S.mejorRacha = Math.max(S.mejorRacha, S.racha); const gan = row.repaso ? 3 : 5 + Math.min(S.racha, 5);
         S.monedas += gan; S.puntos += 10 + Math.min(S.racha, 10) * 2; S.alegre = 1.1; S.alegreT = S.t; S.pista = null;
-        sfx.bien(S.racha - 1); fx('fx_dest', x, y, 0.6, 120, 270); chispas(x, y, '#ffe27a', 28); chispas(x, y, '#ffffff', 10); anillo(x, y, '#ffd35a', 1.3); S.flashB = Math.max(S.flashB, 0.12);
+        sfx.bien(S.racha - 1); fx('fx_dest', x, y, 0.6, 120, 270); chispas(x, y, '#ffe27a', 28); chispas(x, y, '#ffffff', 10); anillo(x, y, '#ffd35a', 1.3); petalosRafaga(x, y, 10 + Math.min(S.racha, 8), '#ffd0e6', '#ff9ccb'); S.flashB = Math.max(S.flashB, 0.12);
         if (S.racha % 3 === 0) { S.items.push({ k: 'pat', d: row.d + 8, lane: S.tl, tomado: false }); toast('¡' + S.racha + ' seguidas! 🛹 ¡Premio!', '#7dffb0', 1.8); }
         else toast(['¡Bien!', '¡Eso es!', '¡Perfecto!', '¡Genial!'][RI(0, 3)] + ' +' + gan + ' 🪙', '#7dffb0', 1.2);
       } else {
@@ -546,7 +550,7 @@
     }
     // ── v10: poderes, combo y choques ──
     function darPoder(x, y) {
-      const k = ['dash', 'iman', 'escudo'][S.nPod++ % 3]; sfx.poder(); chispas(x, y, '#d9b3ff', 26); anillo(x, y, '#d9b3ff', 1.4); S.puntos += 20; S.monedas += 5; S.flashB = Math.max(S.flashB, 0.1);
+      const k = ['dash', 'iman', 'escudo'][S.nPod++ % 3]; sfx.poder(); chispas(x, y, '#d9b3ff', 26); anillo(x, y, '#d9b3ff', 1.4); anillo(x, y, '#ffffff', 2.4); petalosRafaga(x, y, 18, '#e6ccff', '#b98cff'); S.puntos += 20; S.monedas += 5; S.flashB = Math.max(S.flashB, 0.1);
       if (k === 'dash') { S.dash = 3; S.inv = Math.max(S.inv, 0.3); toast('⚡ ¡DASH NINJA! 3 s', '#7fe9ff', 2.2); }
       else if (k === 'iman') { S.iman = 10; toast('🧲 ¡Imán de monedas!', '#e0c8ff', 2); }
       else { S.escudo = 12; toast('🛡 ¡Escudo!', '#9ad7ff', 2); }
@@ -659,10 +663,11 @@
     function paso(dt) {
       if (!S || !S.corriendo || S.pausa) return;
       dt = Math.min(dt, 0.05); S.t += dt;
+      if (!S.introHecho && S.t >= 0.8) { S.introHecho = true; const cx = W / 2 + (S.px - 1) * LW; chispas(cx, PY - 6, '#ffe9b8', 14); anillo(cx, PY, '#ffffff', 1.2); petalosRafaga(cx, PY - 120, 10, '#ffd0e6', '#ff9ccb'); }   // aterriza tras la entrada
       if (S.fin) {
         if (S.celeb != null) S.px += clamp(1 - S.px, -dt * 3, dt * 3);
         for (const p of S.parts) { p.t += dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 700 * dt; } S.parts = S.parts.filter(p => p.t < p.life); for (const e of S.fx) e.t += dt; S.fx = S.fx.filter(e => e.t < e.dur); for (const r of S.rings) r.t += dt; S.rings = S.rings.filter(r => r.t < r.dur);
-        if (S.celeb != null && S.t - S.celeb < 2.3) { S.confT = (S.confT || 0) - dt; if (S.confT <= 0) { S.confT = 0.22; const cx = W / 2 + (S.px - 1) * LW; chispas(cx + R(-60, 60), PY - 230, ['#ffe27a', '#ff9ad5', '#7dffb0', '#9ad7ff'][RI(0, 3)], 14); } }
+        if (S.celeb != null && S.t - S.celeb < 2.3) { S.confT = (S.confT || 0) - dt; if (S.confT <= 0) { S.confT = 0.22; const cx = W / 2 + (S.px - 1) * LW; chispas(cx + R(-60, 60), PY - 230, ['#ffe27a', '#ff9ad5', '#7dffb0', '#9ad7ff'][RI(0, 3)], 14); petalosRafaga(cx + R(-90, 90), PY - 250, 7, '#ffd0e6', '#ff9ccb'); } }
         return;
       }
       // la pista se frena sola al llegar a la plaza de pregunta y espera (sin reloj) hasta que el niño decida
@@ -1460,7 +1465,7 @@
       ctx.restore(); ctx.globalAlpha = 1;
     }
     function dibujaHeroes() {
-      const hx = W / 2 + (S.px - 1) * LW + (S.escX || 0), hy = PY - S.jh - (S.escal || 0) - (S.escHop || 0), est = (S.celeb != null && HB) ? 'win' : S.hurt > 0 ? 'hurt' : S.vuelo > 0 ? 'vuelo' : (S.alegre > 0 && HB && S.jh - S.base <= 1) ? 'win' : (S.espera && HB && S.skate <= 0 && S.jh - S.base <= 1) ? 'espera' : S.jh - S.base > 1 ? 'jump' : S.slide > 0 ? 'slide' : 'run', flip = S.tl < S.px - 0.15, parpadeo = S.inv > 0 && S.dash <= 0 && S.celeb == null && Math.floor(S.t * 14) % 2 === 0;
+      const hx = W / 2 + (S.px - 1) * LW + (S.escX || 0), hy = PY - S.jh - (S.escal || 0) - (S.escHop || 0) + (S.t < 0.8 ? 300 * Math.pow(1 - S.t / 0.8, 3) : 0), est = (S.celeb != null && HB) ? 'win' : S.hurt > 0 ? 'hurt' : S.vuelo > 0 ? 'vuelo' : (S.alegre > 0 && HB && S.jh - S.base <= 1) ? 'win' : (S.espera && HB && S.skate <= 0 && S.jh - S.base <= 1) ? 'espera' : S.jh - S.base > 1 ? 'jump' : S.slide > 0 ? 'slide' : 'run', flip = S.tl < S.px - 0.15, parpadeo = S.inv > 0 && S.dash <= 0 && S.celeb == null && Math.floor(S.t * 14) % 2 === 0;
       S._fx = null; if (S.racha >= 4) brillo(hx, hy - 100, 150, '255,200,90', 0.22 + 0.06 * Math.sin(S.t * 6));
       if (S.dash > 0) {   // la única "copia" del personaje: estela corta y con intención, solo mientras dura el dash (antes las copias de la racha parecían un error)
         brillo(hx, hy - 100, 170, '120,230,255', 0.35 + 0.08 * Math.sin(S.t * 30));
