@@ -86,6 +86,10 @@ ok('puente: al armarlo el tramo crece hasta su largo, se resuelve y no se puede 
   const N = nuevo(14), r = reto(N, 'puente'), p = N.plat.find(q => q.id === r.id); const sel = RL.solucionPuente({ u: r.u, piezas: r.piezas });
   S.h.x = r.x; paso(1); assert.strictEqual(S.retoCerca, r); P.armar(r, sel); paso(60); assert(p.w > 0 && p.w < p.len); paso(120); assert.strictEqual(p.w, p.len); assert(r.resuelto); const k = r.sel.length; P.armar(r, [0, 1]); assert.strictEqual(r.sel.length, k);
 });
+ok('la simulación nunca pisa el tipo de los elementos: tras jugar siguen siendo 6 retos y el nivel valida', () => {
+  const N = nuevo(16), l = reto(N, 'linternas'), sg = reto(N, 'sigilo'); S.h.x = l.xs[0] - 300; paso(300); S.h.x = sg.a0 + 40; paso(600); S.h.x = reto(N, 'puente').x; paso(60);
+  assert.strictEqual(N.elem.filter(e => e.t === 'reto').length, 6); assert.deepStrictEqual(Gen.validar(N), []);
+});
 ok('dibujo: todas las capas se dibujan sin errores en cada reto, resueltos o no', () => {
   const N = nuevo(15); ['atras', 'enemigos', 'frente'].forEach(capa => N.elem.filter(e => e.t === 'reto').forEach(r => { S.cam = r.x - 640; S.h.x = r.x; paso(2); P.dibujar(capa); }));
   N.elem.filter(e => e.t === 'reto').forEach(r => { r.resuelto = true; S.cam = r.x - 640; S.h.x = r.x; P.dibujar('atras'); P.dibujar('frente'); }); const L = []; P.luces(L); assert(Array.isArray(L));

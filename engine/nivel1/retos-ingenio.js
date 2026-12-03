@@ -31,6 +31,7 @@
     balanza: '¡BALANZA EN EQUILIBRIO! Se abre la reja', linternas: '¡LAS LINTERNAS TE OBEDECEN! Se abre la reja', sigilo: '¡PASASTE SIN QUE TE VIERAN! Se abre la reja' };
 
   // ---------- utilidades ----------
+  // OJO: el cronómetro de cada reto es r.tm. Nunca usar r.t: es el TIPO del elemento ('reto') y pisarlo lo saca del nivel.
   const retos = () => { const N = S().N; if (!N._r) N._r = N.elem.filter(e => e.t === 'reto'); return N._r; };
   const platPuente = r => S().N.plat.find(p => p.tipo === 'puenteSeg' && p.id === r.id);
   function golpe(caja) {   // tajo o shuriken sobre una caja: igual que los pilares de colores
@@ -84,21 +85,21 @@
   // linternas: memoria de orden. Fases: espera → mostrar → turno → (pausa|error) → mostrar … → resuelto
   function pasoLinternas(r, dt) {
     const s = S(), h = s.h;
-    if (r.fase === undefined) { r.fase = 'espera'; r.ronda = 0; r.t = 0; r.prog = 0; r.err = 0; r.enc = [0, 0, 0, 0]; r.cd = [0, 0, 0, 0]; }
+    if (r.fase === undefined) { r.fase = 'espera'; r.ronda = 0; r.tm = 0; r.prog = 0; r.err = 0; r.enc = [0, 0, 0, 0]; r.cd = [0, 0, 0, 0]; }
     for (let i = 0; i < 4; i++) { r.enc[i] = Math.max(0, r.enc[i] - dt); r.cd[i] = Math.max(0, r.cd[i] - dt); }
     if (r.resuelto) { r.fase = 'fin'; return; }
     const largo = r.rondas[r.ronda], paso = r.err >= 2 ? 1.2 : .9;   // si falla dos veces, la secuencia se muestra más despacio
-    const mostrar = (t0) => { r.fase = 'mostrar'; r.t = t0; r.ultI = -1; s.aviso = { t: 2.4, s: 'OBSERVA: ' + r.rondas[r.ronda] + ' luces' }; };
+    const mostrar = (t0) => { r.fase = 'mostrar'; r.tm = t0; r.ultI = -1; s.aviso = { t: 2.4, s: 'OBSERVA: ' + r.rondas[r.ronda] + ' luces' }; };
     if (r.fase === 'espera') { if (h.x > r.xs[0] - 700 && h.x < r.xs[3] + 400 && h.suelo) mostrar(-.9); return; }
     if (r.fase === 'mostrar') {
       if (Math.abs(h.x - r.x) > 1500) { r.fase = 'espera'; return; }
-      r.t += dt; if (r.t < 0) return;
-      const i = Math.floor(r.t / paso), dentro = (r.t % paso) < paso * .62;
+      r.tm += dt; if (r.tm < 0) return;
+      const i = Math.floor(r.tm / paso), dentro = (r.tm % paso) < paso * .62;
       if (i < largo) { if (dentro && r.ultI !== i) { r.ultI = i; const l = r.seq[i]; r.enc[l] = paso * .62; sfx('nota', l); } }
-      else { r.fase = 'turno'; r.prog = 0; r.t = 0; s.aviso = { t: 2.2, s: 'TU TURNO: golpea las linternas en el mismo orden' }; }
+      else { r.fase = 'turno'; r.prog = 0; r.tm = 0; s.aviso = { t: 2.2, s: 'TU TURNO: golpea las linternas en el mismo orden' }; }
       return;
     }
-    if (r.fase === 'pausa' || r.fase === 'error') { r.t += dt; if (r.t > (r.fase === 'pausa' ? 1.6 : 1.3)) mostrar(-.6); return; }
+    if (r.fase === 'pausa' || r.fase === 'error') { r.tm += dt; if (r.tm > (r.fase === 'pausa' ? 1.6 : 1.3)) mostrar(-.6); return; }
     if (r.fase === 'turno') {
       let mejor = -1, d0 = 1e9;
       for (let i = 0; i < 4; i++) {
@@ -112,10 +113,10 @@
         if (r.prog >= largo) {
           r.ronda++;
           if (r.ronda >= r.rondas.length) { r.enc = [1.2, 1.2, 1.2, 1.2]; resolver(r, r.xs[1] + 95); }
-          else { r.fase = 'pausa'; r.t = 0; sfx('acierto'); s.aviso = { t: 2.2, s: '¡BIEN! Ahora con ' + r.rondas[r.ronda] + ' luces' }; core.texto(r.xs[1] + 95, G - 330, 'RONDA ' + r.ronda + '/' + r.rondas.length, '#ffe27a'); }
+          else { r.fase = 'pausa'; r.tm = 0; sfx('acierto'); s.aviso = { t: 2.2, s: '¡BIEN! Ahora con ' + r.rondas[r.ronda] + ' luces' }; core.texto(r.xs[1] + 95, G - 330, 'RONDA ' + r.ronda + '/' + r.rondas.length, '#ffe27a'); }
         }
       } else {
-        r.err++; r.fase = 'error'; r.t = 0; sfx('error'); s.shake = Math.max(s.shake || 0, .2); core.texto(r.xs[i], G - 330, '¡Orden equivocado!', '#ff8a7a');
+        r.err++; r.fase = 'error'; r.tm = 0; sfx('error'); s.shake = Math.max(s.shake || 0, .2); core.texto(r.xs[i], G - 330, '¡Orden equivocado!', '#ff8a7a');
         if (r.err === 2) s.aviso = { t: 3, s: 'Tranquilo: ahora se muestra más despacio' };
       }
     }
@@ -124,18 +125,18 @@
   // sigilo: el guardián alterna espalda → aviso → mira. Si te mueves mientras mira y no estás escondido, vuelves al inicio del tramo (sin daño).
   function pasoSigilo(r, dt) {
     const s = S(), h = s.h;
-    if (r.fase === undefined) { r.fase = 'espalda'; r.t = 0; r.vistos = 0; r.ult = h.x; r.alerta = 0; }
+    if (r.fase === undefined) { r.fase = 'espalda'; r.tm = 0; r.vistos = 0; r.ult = h.x; r.alerta = 0; }
     r.alerta = Math.max(0, r.alerta - dt);
     if (r.resuelto) { r.fase = 'rendido'; return; }
     const dentro = h.x > r.a0 - 10 && h.x < r.a1 + 20, mov = Math.abs(h.x - r.ult) > .35 || !h.suelo; r.ult = h.x;
-    if (!dentro) { r.fase = 'espalda'; r.t = 0; r.oculto = false; return; }   // fuera del tramo el ciclo se reinicia para que siempre empiece con la espalda vuelta
-    r.t += dt;
-    if (r.fase === 'espalda' && r.t >= r.espalda) { r.fase = 'aviso'; r.t = 0; }
-    else if (r.fase === 'aviso' && r.t >= r.aviso) { r.fase = 'mira'; r.t = 0; }
-    else if (r.fase === 'mira' && r.t >= r.mira) { r.fase = 'espalda'; r.t = 0; }
+    if (!dentro) { r.fase = 'espalda'; r.tm = 0; r.oculto = false; return; }   // fuera del tramo el ciclo se reinicia para que siempre empiece con la espalda vuelta
+    r.tm += dt;
+    if (r.fase === 'espalda' && r.tm >= r.espalda) { r.fase = 'aviso'; r.tm = 0; }
+    else if (r.fase === 'aviso' && r.tm >= r.aviso) { r.fase = 'mira'; r.tm = 0; }
+    else if (r.fase === 'mira' && r.tm >= r.mira) { r.fase = 'espalda'; r.tm = 0; }
     r.oculto = r.esc.some(e => Math.abs(h.x - e) < 62);
     if (r.fase === 'mira' && mov && !r.oculto && !(h.muerto > 0)) {
-      r.vistos++; r.alerta = 1.2; r.fase = 'espalda'; r.t = 0; s.shake = Math.max(s.shake || 0, .3); sfx('error');
+      r.vistos++; r.alerta = 1.2; r.fase = 'espalda'; r.tm = 0; s.shake = Math.max(s.shake || 0, .3); sfx('error');
       core.texto(h.x, G - 200, '¡TE VIERON!', '#ff6a5a'); s.aviso = { t: 2.6, s: r.vistos >= 2 ? '¡TE VIERON! Espera quieto cuando mire. Usa el bambú para esconderte' : '¡TE VIERON! Vuelves al inicio del tramo' };
       h.x = r.a0 - 80; h.y = G; h.vy = 0; h.vx = 0; h.suelo = true; r.ult = h.x; return;
     }
@@ -147,7 +148,7 @@
     s.N._r.forEach(r => {
       if (r.resuelto) return;
       if (r.tipo === 'linternas' && r.fase !== undefined && r.fase !== 'espera') { r.fase = 'espera'; r.prog = 0; }
-      if (r.tipo === 'sigilo') { r.fase = 'espalda'; r.t = 0; r.ult = s.h.x; }
+      if (r.tipo === 'sigilo') { r.fase = 'espalda'; r.tm = 0; r.ult = s.h.x; }
     });
     if (window.N1retPan && window.N1retPan.activo()) window.N1retPan.cerrar();
   };
