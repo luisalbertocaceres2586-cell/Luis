@@ -417,7 +417,7 @@ function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/
   c.p.position.set(cx,cy,cz);c.p.geometry.attributes.position.needsUpdate=true;c.p.renderOrder=99999;}
  {HPV.set(p.x,p.y,p.z);ENV.actualizar(dt,HPV);const lt=p.landT>.1;if(lt&&!ENVL){ENV.salpicar(p.x,p.z,1.4);burst(p.x,p.y+.15,p.z,9,0xe9dcc4,2,1.5);SND.pum();}ENVL=lt;}
  R.render(S,cam);}
-window.__n6={p,PL,k,st,step:dt=>{t+=dt;step(dt);},go:()=>{run=true;},get orbs(){return orbs;},get hearts(){return hearts;},god:false};
+window.__n6={p,PL,EN,k,st,step:dt=>{t+=dt;step(dt);},go:()=>{run=true;},get orbs(){return orbs;},get hearts(){return hearts;},god:false};
 hud();requestAnimationFrame(loop);
 }
 if(q.get('auto')||q.get('perfil'))(function w(){if(!go.disabled)go.click();else setTimeout(w,100);})();

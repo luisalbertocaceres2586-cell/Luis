@@ -31,6 +31,11 @@ function crearEntorno(opts) {
     requestAnimationFrame: f => { win.__raf = f; return 1; }, AudioContext: undefined
   });
   win.__els = els;
+  if (opts.semilla != null) {   // azar reproducible (acertijos, runas…): Math.random del nivel pasa a ser una secuencia fija
+    let q = (opts.semilla >>> 0) || 1;
+    win.__rand = () => { q = (q + 0x6D2B79F5) >>> 0; let x = q; x = Math.imul(x ^ x >>> 15, x | 1); x ^= x + Math.imul(x ^ x >>> 7, x | 61); return ((x ^ x >>> 14) >>> 0) / 4294967296; };
+    vm.runInContext('Math.random = __rand', ctx);
+  }
   const lanzar = (nombre, codigo) => { try { vm.runInContext(codigo, ctx, { filename: nombre }); } catch (e) { win.__errores = (win.__errores || []); win.__errores.push(nombre + ': ' + e.message); } };
   // THREE real, con cargador de texturas y renderer simulados (no hay GL ni red)
   const parchear = () => {
