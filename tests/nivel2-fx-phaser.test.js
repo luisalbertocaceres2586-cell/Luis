@@ -8,3 +8,5 @@ const fx = require('../engine/nivel2/fx-phaser.js');
 const c = fx.montar(null, null, null, 960, 540);   // sin contenedor: devuelve un controlador vacío
 assert.strictEqual(typeof c.destruir, 'function'); c.destruir();
 console.log('nivel2-fx-phaser OK');
+// el controlador acepta eventos aunque no haya Phaser (no debe lanzar errores)
+const c2 = fx.montar(null, null, null, 960, 540); assert.doesNotThrow(() => { if (c2.evento) c2.evento('acierto', 1, 2); });

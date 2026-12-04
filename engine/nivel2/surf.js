@@ -100,6 +100,7 @@
     root.appendChild(cv); document.body.appendChild(root);
     const cx = cv.getContext('2d');
     let fxPhaser = null; try { if (window.N2Phaser) fxPhaser = window.N2Phaser.montar(root, cv, () => S, W, H); } catch (e) { fxPhaser = null; }   // capa de partículas con Phaser (opcional)
+    const fxe = (t, x, y) => { try { if (fxPhaser && fxPhaser.evento) fxPhaser.evento(t, x, y); } catch (e) { /* sin efectos */ } };
     const kage = o.heroe === 'kage', hero = kage ? 'kage' : 'sakura';
     // vehículo y tabla se eligen en nivel2.html (se recuerdan en n2cfg); el jefe rota con cada victoria
     let cfg = {}; try { cfg = JSON.parse(localStorage.getItem('n2cfg') || '{}') || {}; } catch (e) {}
@@ -405,7 +406,7 @@
     function segundaOportunidad(g, gx, gy) {
       const [a, b] = g.q.key.split('x').map(Number), nx = S.d + 1150, lej = x => x < S.d - 60 || x > nx + 150;
       S.err++; S.racha = 0; S.errSeg++; S.fallos[g.q.key] = (S.fallos[g.q.key] || 0) + 1; hecho(g.q.key, false); S.zorro = { est: 'alerta', t: 2 };
-      chispas(gx, gy, 16, ['#ffb347', '#ffe27a'], 220, .8); msg('¡Casi! ' + a + ' × ' + b + ' = ' + a * b + ' · ¡otra oportunidad!', 2.8); beep(300, .18, 'triangle');
+      chispas(gx, gy, 16, ['#ffb347', '#ffe27a'], 220, .8); fxe('error', gx, gy); msg('¡Casi! ' + a + ' × ' + b + ' = ' + a * b + ' · ¡otra oportunidad!', 2.8); beep(300, .18, 'triangle');
       S.obs = S.obs.filter(ob => lej(ob.x)); S.drops = S.drops.filter(d => lej(d.x)); S.pows = S.pows.filter(p => lej(p.x)); S.cofres = S.cofres.filter(c => lej(c.x)); S.pads = S.pads.filter(p => lej(p.x)); S.balas = [];
       const ng = nuevaPuerta(nx, pregunta(S.fallos, false, [a, b]), true); ng.reint = true; ng.amb = g.amb; S.gates.sort((u, v) => u.x - v.x);
       S.flags.forEach(f => { if (!f.tipo && !f.tomada && f.x < nx + 300) f.x = nx + 300; });
@@ -419,30 +420,30 @@
       S.respondidas++;
       if (ok) {
         S.aci++; hecho(g.q.key, true); S.racha++; S.errSeg = 0; const pts = 100 + Math.min(S.racha, 6) * 25; S.punt += pts; S.boost = .9; S.flash = .22; S.zorro = { est: 'celebra', t: 1.3 };
-        chispas(gx, gy, 34, ['#53e08a', '#ffe27a', '#fff', '#6fd6ff'], 320, 1.1); pop('+' + pts, gx, gy - 40, '#53e08a', 34); sonidoOk();
+        chispas(gx, gy, 34, ['#53e08a', '#ffe27a', '#fff', '#6fd6ff'], 320, 1.1); fxe('acierto', gx, gy); pop('+' + pts, gx, gy - 40, '#53e08a', 34); sonidoOk();
         msg(S.racha >= 3 ? '¡RACHA ×' + S.racha + '!' : '¡CORRECTO! ' + g.q.txt.replace('?', g.q.ans), 1.6);
         if (CONFIG.RACHA_VIDA && S.racha % 3 === 0 && S.vidas < CONFIG.VIDAS) { S.vidas++; msg('¡RACHA ×' + S.racha + '! +1 corazón', 2.2); pop('+1 ♥', gx, gy - 80, '#ff6f8f', 34); }
         if (S.jefe) { S.jefe.hp--; S.jefe.golpe = 1; S.jefe.atq = null; S.shake = .5; if (S.jefe.hp <= 0) return terminar(true); }
       } else {
         const [a, b] = g.q.key.split('x').map(Number);
         S.err++; S.racha = 0; S.errSeg++; S.fallos[g.q.key] = (S.fallos[g.q.key] || 0) + 1; hecho(g.q.key, false); S.zorro = { est: 'alerta', t: 1.8 };
-        chispas(gx, gy, 18, ['#ff5a5a', '#ffb0a0'], 240, .8); msg('¡Era ' + a + ' × ' + b + ' = ' + a * b + '!', 2.4);
+        chispas(gx, gy, 18, ['#ff5a5a', '#ffb0a0'], 240, .8); fxe('error', gx, gy); msg('¡Era ' + a + ' × ' + b + ' = ' + a * b + '!', 2.4);
         daño(); if (S.errSeg === CONFIG.PISTA_TRAS_ERRORES) setTimeout(() => S && S.est === 'play' && msg('Zorrito te ayudará con una pista ✨', 2.2), 1400);
       }
       if (!S.jefe && S.respondidas >= CONFIG.RONDAS && S.fase === 'ruta') {
         S.fase = 'jefe'; S.jefe = nuevoJefe(); S.obs = S.obs.filter(ob => ob.x < S.d + 500); S.drops = S.drops.filter(d => d.x < S.d + 500);
-        S.flags.push({ tipo: 'portal', x: S.d + 560 }); banner('¡' + S.jefeInfo.n + '!', 'Acierta ' + CONFIG.JEFE_HP + ' puertas para vencerlo', 3.2, '#ff7a6a'); beep(110, .6, 'sawtooth', .08); if (window.N2Escenas) N2Escenas.jefe(S); setTimeout(() => beep(62, .7, 'sine', .1), 180);
+        S.flags.push({ tipo: 'portal', x: S.d + 560 }); banner('¡' + S.jefeInfo.n + '!', 'Acierta ' + CONFIG.JEFE_HP + ' puertas para vencerlo', 3.2, '#ff7a6a'); beep(110, .6, 'sawtooth', .08); if (window.N2Escenas) N2Escenas.jefe(S); fxe('jefe'); setTimeout(() => beep(62, .7, 'sine', .1), 180);
       }
     }
     function daño() {
       if (S.inv > 0 || S.caido > 0) return false;
-      if (S.escudo) { S.escudo = false; S.inv = 1.2; S.shake = .15; pop('¡Escudo!', X_H, laneY(S.d, S.lane) - 150, '#6fd6ff', 30); chispas(X_H, laneY(S.d, S.lane) - 60, 20, ['#6fd6ff', '#fff'], 260, .7); beep(500, .12, 'triangle'); return false; }
-      S.vidas--; S.inv = 1.8; S.v = Math.min(S.v, 140); S.shake = .35; beep(150, .3, 'sawtooth');
+      if (S.escudo) { S.escudo = false; S.inv = 1.2; S.shake = .15; pop('¡Escudo!', X_H, laneY(S.d, S.lane) - 150, '#6fd6ff', 30); chispas(X_H, laneY(S.d, S.lane) - 60, 20, ['#6fd6ff', '#fff'], 260, .7); fxe('escudo', X_H, laneY(S.d, S.lane) - 60); beep(500, .12, 'triangle'); return false; }
+      S.vidas--; S.inv = 1.8; S.v = Math.min(S.v, 140); S.shake = .35; beep(150, .3, 'sawtooth'); fxe('dano', X_H, laneY(S.d, S.lane) - 60);
       if (S.vidas <= 0) { S.caido = 2.3; S.caidas++; S.racha = 0; banner('¡SIN CORAZONES!', 'Volverás a la última bandera', 2.3, '#ff6b6b'); }
       return true;
     }
     function recogerGota(g, hx, hy) {
-      g.ok = true; S.punt += 10; S.gotasTot++; S.gotas++; beep(900 + S.gotas * 40, .06, 'sine');
+      g.ok = true; S.punt += 10; S.gotasTot++; S.gotas++; beep(900 + S.gotas * 40, .06, 'sine'); fxe('gota', hx, hy);
       S.vuelos.push({ x: hx, y: hy, sx: hx, sy: hy, tx: 28, ty: 84, t: 0, id: 'gota_agua', h: 24 });
       if (S.gotas >= CONFIG.GOTAS_X_CORAZON) {
         S.gotas = 0; S.medidor = 1;
@@ -455,7 +456,7 @@
     function checkpoint(f) {
       f.tomada = true; const cura = S.vidas < CONFIG.VIDAS; if (cura) S.vidas++; else S.punt += 200; S.cp = { ronda: f.n, punt: S.punt, jefe: f.n === CONFIG.RONDAS }; guardar(KCP, S.cp);
       banner('CHECKPOINT', cura ? 'Avance guardado · +1 corazón' : 'Avance guardado · +200 puntos', 2.4, '#ffe27a'); S.zorro = { est: 'celebra', t: 1.5 }; sonidoOk(); if (f.puente) S.puenteT = 1.1;
-      chispas(f.x - (S.d - X_H), laneY(f.x, 1) - 70, 36, ['#ffe27a', '#fff', '#ffad58'], 330, 1.1);
+      chispas(f.x - (S.d - X_H), laneY(f.x, 1) - 70, 36, ['#ffe27a', '#fff', '#ffad58'], 330, 1.1); fxe('checkpoint', f.x - (S.d - X_H), laneY(f.x, 1) - 70);
     }
 
     // ───────────────────────── actualización ─────────────────────────
@@ -957,7 +958,7 @@
     // ───────────────────────── fin de partida ─────────────────────────
     function terminar(gano) {
       if (S.est !== 'play') return; S.est = gano ? 'gano' : 'perdio'; if (gano) ganadasSesion++; beep(gano ? 988 : 120, .6, gano ? 'sine' : 'sawtooth');
-      if (gano) { guardar(KCP, null); S.zorro = { est: 'celebra', t: 9 }; chispas(W / 2, 220, 60, ['#ffe27a', '#53e08a', '#fff', '#ff7fae'], 420, 1.6); }
+      if (gano) { guardar(KCP, null); S.zorro = { est: 'celebra', t: 9 }; chispas(W / 2, 220, 60, ['#ffe27a', '#53e08a', '#fff', '#ff7fae'], 420, 1.6); fxe('victoria'); }
       const estr = !gano ? 0 : S.caidas > 0 ? (S.err <= 5 ? 2 : 1) : S.err <= 1 ? 3 : S.err <= 4 ? 2 : 1;
       const mejorAntes = (o.perfil && o.perfil.nivel2 && o.perfil.nivel2.mejor) || 0;   // el récord de antes de esta partida
       if (o.perfil && window.Perfiles && Perfiles.registrarHechos) { try { Perfiles.registrarHechos(o.perfil.id, S.hechos); } catch (e) {} }
