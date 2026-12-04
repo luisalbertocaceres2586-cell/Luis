@@ -7,6 +7,7 @@
  * La lógica (preguntas, puertas, checkpoints) NO cambia: esta capa solo LEE el estado S.
  * Seguridad: phaser.min.js se descarga recién al empezar el nivel; si falla, el juego sigue igual.
  * Apagar: ?fx=0 en la dirección, o «reducir movimiento» del sistema (queda casi sin partículas).
+ * Rayos de luz suaves que se mecen según el mundo (azul en la mina, dorado en el templo, rosado en el cielo, lunar en las dunas).
  * Además lanza RÁFAGAS en los momentos clave:  ctl.evento('acierto'|'error'|'dano'|'escudo'|'gota'|'checkpoint'|'jefe'|'victoria', x, y)
  *   N2Phaser.montar(root, canvasJuego, () => S, W, H)  →  { destruir(), evento(tipo, x, y) }                          */
 (function (root, factory) {
@@ -41,6 +42,14 @@
     templo: { tex: 'n2_punto', tint: [0xffa347, 0xff6a3a, 0xe3b8ff], y: [300, 560], freq: 45, vida: [2000, 3400], vx: [-100, -30], vy: [-110, -35], esc: [1.0, 0], alfa: [1, 0], mezcla: 'ADD' },
   };
 
+  // Rayos de luz: color, intensidad máxima y de dónde caen (x en pantalla)
+  const RAYOS = {
+    dunas:  { tint: 0xcdd8ff, a: 0.10, xs: [700, 800, 880], ang: -0.42 },
+    mina:   { tint: 0x6fd6ff, a: 0.16, xs: [150, 420, 700, 900], ang: 0.22 },
+    cielo:  { tint: 0xffd9a0, a: 0.15, xs: [200, 480, 760], ang: -0.3 },
+    templo: { tint: 0xffc86a, a: 0.17, xs: [130, 400, 640, 880], ang: 0.2 },
+  };
+
   function montar(contenedor, lienzoJuego, leerS, W, H) {
     const nulo = { destruir() {} };
     if (apagado() || !contenedor || !leerS) return nulo;
@@ -64,6 +73,23 @@
           g.fillStyle(0xffffff, 1); g.fillRoundedRect(0, 0, 64, 4, 2); g.generateTexture('n2_raya', 64, 4); g.clear();
           g.lineStyle(6, 0xffffff, 1); g.strokeCircle(64, 64, 58); g.generateTexture('n2_aro', 128, 128); g.clear();
           g.fillStyle(0xffffff, 1); g.fillRect(0, 0, 10, 16); g.generateTexture('n2_confeti', 10, 16); g.destroy();
+          // textura del rayo: franja vertical que se funde arriba, abajo y en los bordes
+          const ct = this.textures.createCanvas('n2_rayo', 96, 512), c2 = ct.getContext();
+          const gv = c2.createLinearGradient(0, 0, 0, 512); gv.addColorStop(0, 'rgba(255,255,255,0.9)'); gv.addColorStop(0.55, 'rgba(255,255,255,0.35)'); gv.addColorStop(1, 'rgba(255,255,255,0)');
+          c2.fillStyle = gv; c2.fillRect(0, 0, 96, 512);
+          c2.globalCompositeOperation = 'destination-in';
+          const gh = c2.createLinearGradient(0, 0, 96, 0); gh.addColorStop(0, 'rgba(0,0,0,0)'); gh.addColorStop(0.5, 'rgba(0,0,0,1)'); gh.addColorStop(1, 'rgba(0,0,0,0)');
+          c2.fillStyle = gh; c2.fillRect(0, 0, 96, 512); ct.refresh();
+          this.rayos = [];
+          Object.keys(RAYOS).forEach(id => {
+            const R = RAYOS[id];
+            R.xs.forEach((x, k) => {
+              const im = this.add.image(x, -10, 'n2_rayo').setOrigin(0.5, 0).setBlendMode('ADD').setTint(R.tint).setAlpha(0);
+              im.setScale(1.2 + (k % 2) * 0.9, 0.78); im.setRotation(R.ang + (k - 1) * 0.05);
+              this.tweens.add({ targets: im, rotation: im.rotation + 0.09, duration: 4200 + k * 900, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+              this.rayos.push({ im, id, max: R.a * (0.7 + 0.3 * ((k * 37) % 3) / 2), fase: k * 1.7 });
+            });
+          });
           this.ex = {};
           const radial = (tex, tint, vel, vida, esc, extra) => this.add.particles(0, 0, tex, Object.assign({
             speed: { min: vel[0], max: vel[1] }, angle: { min: 0, max: 360 }, lifespan: { min: vida[0], max: vida[1] },
@@ -130,6 +156,11 @@
           this.k += (v - this.k) * 0.08;
           const amb = S.puente || S.fase === 'puente' ? 'templo' : S.amb;
           this.poner(AMB[amb] ? amb : 'dunas');
+          const t = this.time.now / 1000, red = reducido();
+          this.rayos.forEach(r => {   // cada rayo se enciende en su mundo y se apaga al salir; «respira» despacio
+            const meta = r.id === this.actual ? r.max * (0.75 + 0.25 * Math.sin(t * 0.9 + r.fase)) * (red ? 0.5 : 1) : 0;
+            r.im.alpha += (meta - r.im.alpha) * 0.04;
+          });
           // en pausa o al terminar se congelan las partículas (el canvas queda estático detrás del menú)
           Object.keys(this.em).forEach(id => { this.em[id].timeScale = jugando ? 1 : 0; });
           Object.keys(this.ex).forEach(id => { this.ex[id].timeScale = S.pausa ? 0 : 1; });   // las ráfagas siguen en la pantalla de victoria, solo se detienen con la pausa

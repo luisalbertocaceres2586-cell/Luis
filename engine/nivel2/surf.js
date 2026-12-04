@@ -611,16 +611,39 @@
       const nb = cx.createLinearGradient(0, 215, 0, 300); nb.addColorStop(0, 'rgba(255,170,120,0)'); nb.addColorStop(1, 'rgba(255,170,120,.28)'); cx.fillStyle = nb; cx.fillRect(0, 215, W, 90);
       /** @type {any[][]} */ ([[.12, 266, '#8a4a5c', 70], [.28, 296, '#b2694f', 50]]).forEach(([p, b, c, a]) => { cx.fillStyle = c; cx.beginPath(); cx.moveTo(0, H); for (let x = 0; x <= W; x += 16) cx.lineTo(x, b + Math.sin((x + cam * p) / 230) * a * .5); cx.lineTo(W, H); cx.fill(); });
     }
+    // ── capas de profundidad (paralaje) para mina, cielo y templo: siluetas lejanas, brillos y neblina que se mueven a distinta velocidad ──
+    const rep = (cam, pp, per, fn) => { const o = cam * pp; for (let i = Math.floor(o / per) - 1; i * per - o < W + per; i++) fn(i * per - o + per / 2, i); };
+    const hh = (i, m) => (((i * 2654435761) >>> 0) % m);   // «azar» fijo por posición: el paisaje nunca parpadea
+    const brillo = (x, y, r, rgb, a) => { const g = cx.createRadialGradient(x, y, 1, x, y, r); g.addColorStop(0, 'rgba(' + rgb + ',' + a + ')'); g.addColorStop(1, 'rgba(' + rgb + ',0)'); cx.fillStyle = g; cx.fillRect(x - r, y - r, 2 * r, 2 * r); };
+    const neblina = (y0, y1, rgb, a) => { const g = cx.createLinearGradient(0, y0, 0, y1); g.addColorStop(0, 'rgba(' + rgb + ',0)'); g.addColorStop(1, 'rgba(' + rgb + ',' + a + ')'); cx.fillStyle = g; cx.fillRect(0, y0, W, y1 - y0); };
+    function profundidad(amb, cam) {
+      cx.save();
+      if (amb === 'mina') {
+        rep(cam, .2, 250, (x, i) => { const h = 70 + hh(i, 5) * 24, w = 56 + hh(i + 3, 4) * 16; cx.fillStyle = 'rgba(6,8,40,.6)'; cx.beginPath(); cx.moveTo(x - w / 2, 316); cx.lineTo(x + hh(i + 9, 24) - 12, 316 - h); cx.lineTo(x + w / 2, 316); cx.fill(); });
+        rep(cam, .32, 330, (x, i) => { const rgb = i & 1 ? '111,230,255' : '255,120,220', p = .75 + .25 * Math.sin(S.t * 2 + i * 1.7); brillo(x, 282, 64, rgb, .34 * p); cx.fillStyle = 'rgba(' + rgb + ',.85)'; cx.beginPath(); cx.moveTo(x - 9, 308); cx.lineTo(x - 2, 270); cx.lineTo(x + 5, 280); cx.lineTo(x + 11, 308); cx.fill(); });
+        neblina(236, 330, '70,110,230', .3 + .06 * Math.sin(S.t * .8));
+      } else if (amb === 'cielo') {
+        rep(cam, .14, 540, (x, i) => { const y = 118 + hh(i, 4) * 30, w = 80 + hh(i + 5, 3) * 34; cx.fillStyle = 'rgba(90,50,160,.2)'; cx.beginPath(); cx.ellipse(x, y, w, 11, 0, 0, 7); cx.fill(); cx.beginPath(); cx.moveTo(x - w * .85, y + 3); cx.lineTo(x, y + 30 + hh(i, 3) * 8); cx.lineTo(x + w * .85, y + 3); cx.fill(); });
+        rep(cam, .36, 400, (x, i) => { const y = 200 + hh(i + 2, 5) * 22, dx = Math.sin(S.t * .25 + i) * 18; cx.fillStyle = 'rgba(255,205,235,.17)'; cx.beginPath(); cx.ellipse(x + dx, y, 130, 19, 0, 0, 7); cx.fill(); cx.beginPath(); cx.ellipse(x + dx + 60, y - 12, 80, 14, 0, 0, 7); cx.fill(); });
+        neblina(250, 330, '255,190,230', .2);
+      } else if (amb === 'templo') {
+        rep(cam, .18, 290, (x, i) => { const h = 120 + hh(i, 4) * 26; cx.fillStyle = 'rgba(18,6,22,.55)'; cx.fillRect(x - 15, 316 - h, 30, h); cx.fillRect(x - 24, 316 - h - 9, 48, 11); cx.fillRect(x - 21, 312, 42, 6); });
+        rep(cam, .26, 430, (x, i) => { const f = .65 + .35 * Math.sin(S.t * 8 + i * 2.3) * Math.sin(S.t * 5.1 + i); brillo(x, 200, 90, '255,150,60', .34 * f); cx.fillStyle = 'rgba(255,214,120,' + (.55 + .35 * f) + ')'; cx.beginPath(); cx.ellipse(x, 204, 5, 10 + 3 * f, 0, 0, 7); cx.fill(); });
+        neblina(240, 330, '255,170,90', .22);
+      }
+      cx.restore();
+    }
     function fondoAmb(amb, cam) {
       if (amb === 'dunas') return fondoDunas(cam);
       const A = AMBS[amb], m = img(A.fondo, 0); cx.fillStyle = A.base; cx.fillRect(-10, -10, W + 20, H + 20);
-      if (!m) return;
+      if (!m) return profundidad(amb, cam);
       const alto = 322, w = m.naturalWidth * alto / m.naturalHeight, off = (((cam * (amb === 'cielo' ? .08 : .12)) % (2 * w)) + 2 * w) % (2 * w);
       for (let k = -1; k <= 2; k++) {      // espejo alterno: el borde nunca se nota
         const x0 = k * w - off; if (x0 > W || x0 + w < 0) continue;
         cx.save(); if (k & 1) { cx.translate(x0 + w, 0); cx.scale(-1, 1); cx.drawImage(m, 0, 0, w, alto); } else cx.drawImage(m, x0, 0, w, alto); cx.restore();
       }
       if (amb === 'cielo') /** @type {any[][]} */ ([['nube_a', 0, 70, 52, .35], ['nube_b', 520, 150, 44, .5], ['nube_a', 1040, 215, 40, .65], ['nube_b', 1560, 105, 56, .4]]).forEach(([id, ix, iy, al, pp]) => { const per = 2100, x = ((ix - cam * pp) % per + per) % per - 260; spr(id, 0, x, iy + al + Math.sin(S.t * .6 + ix) * 4, al, false, .8); });
+      profundidad(amb, cam);
     }
     function fondo(cam) {
       if (S.ambT > 0 && S.ambPrev) { fondoAmb(S.ambPrev, cam); cx.globalAlpha = 1 - S.ambT; fondoAmb(S.amb, cam); cx.globalAlpha = 1; } else fondoAmb(S.amb, cam);
