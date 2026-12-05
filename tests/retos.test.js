@@ -90,6 +90,21 @@ ok('la simulación nunca pisa el tipo de los elementos: tras jugar siguen siendo
   const N = nuevo(16), l = reto(N, 'linternas'), sg = reto(N, 'sigilo'); S.h.x = l.xs[0] - 300; paso(300); S.h.x = sg.a0 + 40; paso(600); S.h.x = reto(N, 'puente').x; paso(60);
   assert.strictEqual(N.elem.filter(e => e.t === 'reto').length, 6); assert.deepStrictEqual(Gen.validar(N), []);
 });
+ok('semáforo del sigilo: el indicador fijo en pantalla aparece solo dentro del tramo y cambia con la fase', () => {
+  const N = nuevo(17), r = reto(N, 'sigilo'), cajas = []; const caja = (...a) => cajas.push(a), c = ctxFalso();
+  S.h.x = r.a0 - 600; P.hud(c, caja); const fuera = cajas.length; cajas.length = 0; S.h.x = r.a0 + 40; paso(1); P.hud(c, caja); assert.strictEqual(cajas.length, fuera + 1, 'una caja más dentro del tramo');
+  const col = f => { r.fase = f; cajas.length = 0; P.hud(c, caja); return cajas[0][6]; }; assert.notStrictEqual(col('mira'), col('espalda')); assert.notStrictEqual(col('aviso'), col('mira'));
+  r.resuelto = true; cajas.length = 0; P.hud(c, caja); assert.strictEqual(cajas.length, fuera, 'resuelto: sin semáforo');
+});
+ok('marcador de las linternas: aparece en pantalla al empezar la secuencia y se va al resolver', () => {
+  const N = nuevo(18), r = reto(N, 'linternas'), cajas = []; const caja = (...a) => cajas.push(a), c = ctxFalso(); S.h.x = r.xs[0] - 300; P.hud(c, caja); const base = cajas.length;
+  paso(2); assert.strictEqual(r.fase, 'mostrar'); cajas.length = 0; P.hud(c, caja); assert.strictEqual(cajas.length, base + 1, 'marcador visible mientras observas');
+  r.resuelto = true; cajas.length = 0; P.hud(c, caja); assert.strictEqual(cajas.length, base);
+});
+ok('el contador "Retos n/6" se dibuja alineado a la izquierda aunque otro texto haya dejado el contexto centrado', () => {
+  const N = nuevo(19), r = reto(N, 'puente'); S.h.x = r.x; const visto = []; const falso = { textAlign: 'center', textBaseline: 'alphabetic', font: '', fillStyle: '', save() { this._p = this.textAlign; }, restore() { this.textAlign = this._p; }, fillText(t) { visto.push([t, this.textAlign]); }, beginPath() {}, arc() {}, fill() {}, set shadowColor(v) {}, set shadowBlur(v) {} };
+  P.hud(falso, () => {}); const q = visto.find(v => /Retos/.test(v[0])); assert(q, 'dibuja el contador'); assert.strictEqual(q[1], 'left');
+});
 ok('dibujo: todas las capas se dibujan sin errores en cada reto, resueltos o no', () => {
   const N = nuevo(15); ['atras', 'enemigos', 'frente'].forEach(capa => N.elem.filter(e => e.t === 'reto').forEach(r => { S.cam = r.x - 640; S.h.x = r.x; paso(2); P.dibujar(capa); }));
   N.elem.filter(e => e.t === 'reto').forEach(r => { r.resuelto = true; S.cam = r.x - 640; S.h.x = r.x; P.dibujar('atras'); P.dibujar('frente'); }); const L = []; P.luces(L); assert(Array.isArray(L));
@@ -139,6 +154,9 @@ ok('balanza: poner las pesas de la solución equilibra y resuelve; no deja pasar
 ok('puente: no deja cruzar con la medida equivocada y arma con la correcta', () => {
   const N = nuevo(28), r = reto(N, 'puente'); armados.length = 0; PAN.abrir(r, apiP()); const st = PAN._ventana().st; st.usadas = [0]; PAN.tecla({ code: 'Enter' }); assert(!st.fin, 'una caña sola no basta');
   st.usadas = RL.solucionPuente({ u: r.u, piezas: r.piezas }); PAN.tecla({ code: 'Enter' }); assert(st.fin); PAN._ventana().avanzar(); assert.strictEqual(armados.length, 1); assert(!PAN.activo());
+});
+ok('puente: la bandeja de cañas siempre cabe dentro del lienzo (430 px), con cualquier combinación', () => {
+  const d = PAN._defs.puente; for (let s = 1; s <= 600; s++) { const p = RL.planPuente(Ruta.crearRng(s, 'pb')), st = {}; d.init(st, { u: p.u, piezas: p.piezas }); d.pintar(ctxFalso(), st, 0); assert(st.caj.length >= p.piezas.length); assert(st.caj.every(q => q.y + q.h <= 430 && q.x + q.w <= 720), 'semilla ' + s); }
 });
 ok('reaparecer cierra la ventana abierta y conserva lo resuelto', () => {
   const N = nuevo(29), r = reto(N, 'balanza'); PAN.abrir(r, apiP()); P.alReaparecer(); assert(!PAN.activo() || (cerrarTodo(), true)); const s = reto(N, 'sigilo'); s.resuelto = true; P.alReaparecer(); assert(s.resuelto);

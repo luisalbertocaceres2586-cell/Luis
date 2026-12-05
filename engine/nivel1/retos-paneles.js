@@ -31,7 +31,7 @@
   const PUENTE = {
     titulo: '🌉 MESA DE ARMADO · PUENTE DE BAMBÚ',
     ayuda: 'El abismo mide {u} tramos. Toca las cañas de abajo para armar el puente: tiene que medir EXACTAMENTE {u}. Toca una caña puesta para quitarla.',
-    init(s, r) { s.u = r.u; s.piezas = r.piezas; s.usadas = []; s.cell = Math.min(54, Math.floor((CW - 90) / r.u)); s.caj = []; },
+    init(s, r) { s.u = r.u; s.piezas = r.piezas; s.usadas = []; const suma = r.piezas.reduce((a, v) => a + v, 0); s.cell = Math.max(30, Math.min(54, Math.floor((CW - 90) / r.u), Math.floor((2 * (CW - 90) * .9 - 16 * r.piezas.length) / suma))); s.caj = []; },
     suma(s) { return s.usadas.reduce((a, i) => a + s.piezas[i], 0); },
     pintar(g, s, t) {
       fondo(g); const cell = s.cell, x0 = Math.round((CW - s.u * cell) / 2), yS = 118, suma = this.suma(s);
@@ -43,9 +43,9 @@
       const ok = suma === s.u, pasado = suma > s.u;
       texto(g, ok ? '¡Justo! ' + suma + ' de ' + s.u : pasado ? 'Te pasaste por ' + (suma - s.u) : 'Llevas ' + suma + ' de ' + s.u + (suma ? ' · faltan ' + (s.u - suma) : ''), CW / 2, 84, 24, ok ? '#7dff9a' : pasado ? '#ff8a7a' : '#ffe27a');
       if (ok) { g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = 'rgba(125,255,154,' + (.12 + .08 * Math.sin(t * 6)) + ')'; g.fillRect(x0, yS - 6, s.u * cell, 56); g.restore(); }
-      texto(g, 'Cañas disponibles (el número es su medida)', CW / 2, 262, 15, '#c9b8ff');
-      let tx = 36, ty = 292; s.piezas.forEach((v, i) => {
-        const w = v * cell; if (tx + w > CW - 30) { tx = 36; ty += 56; } const usada = s.usadas.indexOf(i) >= 0;
+      texto(g, 'Cañas disponibles (el número es su medida)', CW / 2, 246, 15, '#c9b8ff');
+      let tx = 36, ty = 266; s.piezas.forEach((v, i) => {
+        const w = v * cell; if (tx + w > CW - 30) { tx = 36; ty += 54; } const usada = s.usadas.indexOf(i) >= 0;
         if (!dibImg(g, MAPA_CANA[v], tx, ty, w, 44, usada ? .22 : 1)) { g.fillStyle = usada ? 'rgba(111,170,58,.25)' : '#6faa3a'; g.fillRect(tx, ty, w, 44); }
         if (!usada) texto(g, String(v), tx + w / 2, ty + 22, 20, '#fff'); else texto(g, '✓', tx + w / 2, ty + 22, 16, 'rgba(255,255,255,.4)');
         if (s.pista && s.pista.i === i && t < s.pista.hasta && !usada) { g.save(); g.strokeStyle = 'rgba(255,226,122,' + (.55 + .45 * Math.sin(t * 10)) + ')'; g.lineWidth = 4; g.shadowColor = '#ffe27a'; g.shadowBlur = 12; g.strokeRect(tx - 4, ty - 4, w + 8, 52); g.restore(); }
@@ -190,11 +190,11 @@
       s.cajas = []; const ancho = v => ({ 1: 38, 2: 46, 5: 54, 10: 62 }[v]); let acum = 0; s.der.forEach(v => acum += ancho(v) * .72);
       let x = px + L * cs - acum / 2; s.der.forEach((v, i) => { const w = ancho(v), m = img('pesa_' + v), h = m ? m.height * w / m.width : w, aw = w * .72; if (m) g.drawImage(m, x + (aw - w) / 2, ry - h + 6, w, h); s.cajas.push({ x: x - 4, y: ry - h, w: aw + 8, h, tipo: 'puesta', i }); x += aw; });
       texto(g, 'Plato derecho: ' + der, px + L * cs, ry + 20, 20, dif === 0 ? '#7dff9a' : '#fff');
-      if (dif === 0) { g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = 'rgba(125,255,154,' + (.12 + .08 * Math.sin(t * 6)) + ')'; g.fillRect(0, 0, CW, CH); g.restore(); texto(g, '¡EQUILIBRIO!', px, 52, 30, '#7dff9a'); }
-      else texto(g, dif > 0 ? 'Falta peso a la derecha' : 'Te pasaste de peso', px, 52, 20, dif > 0 ? '#ffe27a' : '#ff8a7a');
+      if (dif === 0) { g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = 'rgba(125,255,154,' + (.12 + .08 * Math.sin(t * 6)) + ')'; g.fillRect(0, 0, CW, CH); g.restore(); texto(g, '¡EQUILIBRIO!', px, 26, 30, '#7dff9a'); }
+      else texto(g, dif > 0 ? 'Falta peso a la derecha' : 'Te pasaste de peso', px, 26, 20, dif > 0 ? '#ffe27a' : '#ff8a7a');
       // existencias
       RL().PESAS.forEach((v, k) => {
-        const usadas = s.der.filter(q => q === v).length, quedan = pl.stock[v] - usadas, bx = CW / 2 + (k - 1.5) * 150, w = ancho(v) * 1.15, m = img('pesa_' + v), h = m ? m.height * w / m.width : w, by = 392;
+        const usadas = s.der.filter(q => q === v).length, quedan = pl.stock[v] - usadas, bx = CW / 2 + (k - 1.5) * 150, w = ancho(v) * 1.4, m = img('pesa_' + v), h = m ? m.height * w / m.width : w, by = 420;
         if (m) { g.save(); g.globalAlpha = quedan > 0 ? 1 : .25; g.drawImage(m, bx - w / 2, by - h, w, h); g.restore(); }
         texto(g, '×' + quedan, bx + w / 2 + 18, by - 14, 18, quedan > 0 ? '#ffe27a' : 'rgba(255,255,255,.4)'); s.cajas.push({ x: bx - w / 2 - 6, y: by - h - 6, w: w + 12, h: h + 12, tipo: 'pesa', v, quedan });
         if (s.pista && s.pista.v === v && t < s.pista.hasta) { g.save(); g.strokeStyle = 'rgba(255,226,122,' + (.55 + .45 * Math.sin(t * 10)) + ')'; g.lineWidth = 4; g.shadowColor = '#ffe27a'; g.shadowBlur = 12; g.strokeRect(bx - w / 2 - 6, by - h - 6, w + 12, h + 12); g.restore(); }

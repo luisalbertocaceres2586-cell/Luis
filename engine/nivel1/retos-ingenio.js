@@ -233,7 +233,9 @@
   function bambuEsc(x, s, a) {   // matorral de bambú (procedural): esconde al héroe cuando se dibuja delante de él
     const c = cx(); c.save(); c.globalAlpha = a; const hs = [196, 224, 178, 212, 190];
     hs.forEach((hh, i) => { const bx = x - 46 + i * 23 + Math.sin(s.t * .9 + i) * 1.2; c.fillStyle = i % 2 ? '#5c9a34' : '#6fb23d'; c.strokeStyle = '#1d3a10'; c.lineWidth = 2.5; c.beginPath(); if (c.roundRect) c.roundRect(bx - 8, G - hh, 16, hh + 6, 7); else c.rect(bx - 8, G - hh, 16, hh + 6); c.fill(); c.stroke(); c.strokeStyle = 'rgba(20,50,10,.7)'; c.lineWidth = 2; for (let k = 1; k < 5; k++) { c.beginPath(); c.moveTo(bx - 8, G - hh + k * hh / 5); c.lineTo(bx + 8, G - hh + k * hh / 5); c.stroke(); } });
-    c.fillStyle = '#3d7a28'; c.beginPath(); c.ellipse(x, G - 150, 62, 22, 0, 0, 7); c.fill(); c.restore();
+    c.fillStyle = '#4f9a30'; c.strokeStyle = '#1d3a10'; c.lineWidth = 1.5;   // hojas en la punta de cada caña (nada de platos planos)
+    hs.forEach((hh, i) => { const bx = x - 46 + i * 23 + Math.sin(s.t * .9 + i) * 1.2; [-1, 1].forEach(d => { c.save(); c.translate(bx, G - hh + 8 + (i % 2) * 6); c.rotate(d * (.75 + .1 * Math.sin(s.t * 1.3 + i))); c.beginPath(); c.ellipse(d * 15, 0, 17, 5, 0, 0, 7); c.fill(); c.stroke(); c.restore(); }); });
+    c.restore();
   }
   function dibujarSigilo(r, s, capa) {
     const c = cx(), gx = r.gx - s.cam; if (r.a1 + 400 < s.cam || r.a0 - 500 > s.cam + W) return;
@@ -269,9 +271,27 @@
   };
   // contador "Retos n/6": aparece al acercarte al primero y se queda; se pone dorado al completarlos todos
   P.hud = function (c, caja) {
-    const s = S(); if (!s) return; const rs = retos(); if (!rs.length) return; const hechos = rs.filter(r => r.resuelto).length;
+    const s = S(); if (!s) return; const rs = retos(); if (!rs.length) return;
+    // semáforo del sigilo siempre a la vista: el guardián puede quedar fuera de pantalla al inicio del tramo
+    const sg = rs.find(r => r.tipo === 'sigilo' && !r.resuelto && s.h.x > r.a0 - 260 && s.h.x < r.a1 + 60);
+    if (sg) {
+      const mira = sg.fase === 'mira', av = sg.fase === 'aviso', col = mira ? '#ff4a3a' : av ? '#ffc93c' : '#4ade6b', txt = mira ? '¡QUIETO!' : av ? '¡CUIDADO!' : '¡AVANZA!';
+      caja(W / 2 - 84, 62, 168, 36, 10, 'rgba(10,4,30,.72)', col);
+      c.save(); c.fillStyle = col; c.shadowColor = col; c.shadowBlur = 10; c.beginPath(); c.arc(W / 2 - 58, 80, 9, 0, 7); c.fill(); c.shadowBlur = 0;
+      c.font = 'bold 19px Lilita One,Inter,sans-serif'; c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillStyle = '#fff'; c.fillText(txt, W / 2 - 40, 81); c.restore();
+    }
+    // linternas: el rótulo del mundo se oscurece con la cueva, así que el estado va también en un marcador fijo
+    const ln = rs.find(r => r.tipo === 'linternas' && !r.resuelto && r.fase && r.fase !== 'espera' && Math.abs(r.x - s.h.x) < 1100);
+    if (ln) {
+      const turno = ln.fase === 'turno', err = ln.fase === 'error', col = turno ? '#7dff9a' : err ? '#ff8a7a' : '#ffe27a';
+      const txt = turno ? 'TU TURNO ' + ln.prog + '/' + ln.rondas[ln.ronda] : err ? '¡OTRA VEZ!' : ln.fase === 'pausa' ? '¡BIEN!' : 'OBSERVA…';
+      caja(W / 2 - 100, 62, 200, 52, 10, 'rgba(10,4,30,.72)', col);
+      c.save(); c.font = 'bold 19px Lilita One,Inter,sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = col; c.fillText(txt, W / 2, 80);
+      for (let i = 0; i < ln.rondas.length; i++) { c.beginPath(); c.arc(W / 2 - 22 + i * 22, 102, 6, 0, 7); c.fillStyle = i < ln.ronda ? '#ffd23c' : 'rgba(255,255,255,.28)'; c.fill(); } c.restore();
+    }
+    const hechos = rs.filter(r => r.resuelto).length;
     if (!hechos && !rs.some(r => Math.abs(r.x - s.h.x) < 2600)) return; const todos = hechos === rs.length;
     caja(20, 144, 156, 34, 10, 'rgba(10,4,30,.55)', todos ? '#7dff9a' : 'rgba(255,201,60,.6)');
-    c.save(); c.font = 'bold 17px Lilita One,Inter,sans-serif'; c.textBaseline = 'middle'; c.fillStyle = todos ? '#7dff9a' : '#ffe27a'; c.fillText('🧩 Retos ' + hechos + '/' + rs.length, 34, 162); c.restore();
+    c.save(); c.font = 'bold 17px Lilita One,Inter,sans-serif'; c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillStyle = todos ? '#7dff9a' : '#ffe27a'; c.fillText('🧩 Retos ' + hechos + '/' + rs.length, 34, 162); c.restore();
   };
 })();
