@@ -25,7 +25,6 @@
     "types/**/*.d.ts",
     "engine/**/*.js",
     "manifest.js",
-    "intro-premium.js",
     "engine/juego-principal.js"
   ],
   "exclude": [

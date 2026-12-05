@@ -1,5 +1,5 @@
 /* NINJA X — Portada 3D: capas con profundidad, parallax, pétalos y personajes (todo con tus imágenes).
-   Portada3D.montar(padre,{antes,petalos,activo}) -> {raiz,quitar}. Se usa en la intro (#n26) y en el menú (#S0). */
+   Portada3D.montar(padre,{antes,petalos,activo}) -> {raiz,quitar}. Se usa en la intro (#n26); el menú tiene su propia escena (escena-2026.js). */
 (function(){'use strict';
 var A='assets/intro-2026/',calm=matchMedia('(prefers-reduced-motion:reduce)').matches,fine=matchMedia('(pointer:fine)').matches;
 var L=[
@@ -46,8 +46,4 @@ function tick(t){requestAnimationFrame(tick);if(document.hidden)return;
   if(!calm){var sw=Math.sin(t/3000);it.rx+=((-ty*5+sw*.6)-it.rx)*.06;it.ry+=((tx*8+sw*1.2)-it.ry)*.06;it.world.style.cssText='--rx:'+it.rx.toFixed(2)+'deg;--ry:'+it.ry.toFixed(2)+'deg'}
   if(it.fx)it.fx()}}
 window.Portada3D={montar:montar};
-/* menú principal (#S0) */
-var S0=document.getElementById('S0');
-if(S0&&!S0.dataset.p3d){S0.dataset.p3d='1';var bg=S0.querySelector('#introBg');
- montar(S0,{antes:bg?bg.nextSibling:null,activo:function(){return S0.classList.contains('on')}})}
 })();
