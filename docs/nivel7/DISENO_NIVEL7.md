@@ -15,3 +15,7 @@ Obstáculos: losas (1 o 2 golpes), sellos de piedra (se rompen con combinaciones
 ## Cómo agregar un subnivel
 Copiar un objeto de `LISTA` en `niveles.js` (mapa, tipos 4–6, movs, metas, estrellas, tablas). `tests/nivel7.test.js` comprueba que se pueda ganar.
 Imágenes usadas: `assets/nivel4/objetos/gema_*`, `ui/poderes/{life,rainbowstorm,meteor}`, `nivel2/extras/{bola_fuego,onigiri}`, `nivel1/items_jefe/{pergamino,sello_piedra}`, retratos `nivel4/heroe/*`, fondos de zona.
+
+## Sprites nuevos (assets/nivel7/)
+Conectados en `nivel7.html` (objeto `FX`): gemas (6 colores con forma propia), efectos de desaparición según la línea (vertical/horizontal/radial) y la cascada, especiales (raya, bomba, arcoíris), poderes de Sakura (ráfaga, sello, kunai) y Antarez (tajo, explosión), orbes de carga en las barras, selección/pista/movimiento inválido, flor y capullo en el Bosque, farolillos en la Noche, portal de pergaminos, vórtice al barajar, fuegos y cofre/campanas al ganar, y un tutorial táctil breve en 7-1 (`?tuto=1` lo fuerza; se omite o se desactiva desde su propio cuadro).
+Quedan guardados sin usar (sin mecánica que los pida): `objetos/` restantes (barril, roca, bambú, caja, hielo, escudos, cofres, mapas…), `gemas/gema_morada`, `gema_orbe_naranja` y `gemas/alternativa_v1/`.
