@@ -63,7 +63,37 @@ html,body{margin:0;height:100%;background:#0a0618;color:var(--nj-text,#f4f6fc);f
 <script src="engine/nivel1/director.js?v=3"></script>
 <script src="engine/nivel1/guia.js?v=2"></script>
 <script>
+/* Red de seguridad: si el nivel no logra arrancar, en vez de pantalla negra se muestra qué pasó y cómo seguir. */
+(function(){
+  var errores=0,panel=null,vigilando=false;
+  function persp(){try{return /[?&]persp=1/.test(location.search)||localStorage.getItem('sakura_persp')==='1';}catch(e){return false;}}
+  function arrancado(){return !document.getElementById('n1Carga')&&!!document.querySelector('canvas');}
+  function mostrar(titulo,detalle){
+    if(panel)return;panel=document.createElement('div');
+    panel.setAttribute('role','alert');
+    panel.style.cssText='position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center;background:#120a26;color:#fff4e6;font:600 1rem system-ui,sans-serif';
+    var h=document.createElement('div');h.style.cssText='font-size:1.4rem;font-weight:800;color:#ffc93c';h.textContent=titulo;panel.appendChild(h);
+    var d=document.createElement('div');d.style.cssText='max-width:36ch;opacity:.9;line-height:1.45';d.textContent=detalle;panel.appendChild(d);
+    function boton(t,f){var b=document.createElement('button');b.type='button';b.textContent=t;b.style.cssText='font:800 1rem system-ui;padding:12px 26px;border:0;border-radius:12px;background:#ffc93c;color:#2a1450;cursor:pointer';b.onclick=f;panel.appendChild(b);}
+    boton('Reintentar',function(){location.reload();});
+    boton('Abrir sin mejoras nuevas',function(){try{localStorage.setItem('sakura_persp','0');}catch(e){}location.href='nivel1.html?persp=0&sw=0&auto=1';});
+    var a=document.createElement('a');a.href='index.html';a.textContent='Volver al selector de mundos';a.style.cssText='color:#ffc93c';panel.appendChild(a);
+    document.body.appendChild(panel);
+  }
+  function fallo(msg){
+    errores++;
+    /* si falló con Sakura nueva (?persp=1), se desactiva sola y se reintenta una vez */
+    if(persp()&&!sessionStorage.getItem('n1_persp_off')){try{sessionStorage.setItem('n1_persp_off','1');localStorage.setItem('sakura_persp','0');}catch(e){}location.replace(location.pathname+'?persp=0&auto=1');return;}
+    if(!arrancado()||errores>=5)mostrar('El nivel no pudo arrancar','Toca «Reintentar». Si sigue igual, usa «Abrir sin mejoras nuevas». '+(msg?'('+String(msg).slice(0,90)+')':''));
+  }
+  window.addEventListener('error',function(e){fallo(e&&e.message);});
+  window.addEventListener('unhandledrejection',function(e){fallo(e&&e.reason&&e.reason.message);});
+  window.__n1Vigila=function(){ if(vigilando)return;vigilando=true;
+    setTimeout(function(){if(!arrancado())mostrar('Está tardando demasiado','Puede ser la conexión. Toca «Reintentar»; si se repite, usa «Abrir sin mejoras nuevas».');},25000); };
+})();
+</script>
+<script>
 const q=new URLSearchParams(location.search);
-function arrancar(){document.getElementById('ini').remove();Nivel1.iniciar({heroe:q.get('heroe')||'sakura',semilla:q.get('semilla')?+q.get('semilla'):undefined,dispositivo:q.get('movil')?'movil':'pc',habilidades:q.get('hab')?q.get('hab').split(','):undefined,director:q.get('director')==='0'?false:undefined,evento:q.get('evento')||undefined,onSalir:()=>location.reload()});}
+function arrancar(){document.getElementById('ini').remove();window.__n1Vigila&&window.__n1Vigila();Nivel1.iniciar({heroe:q.get('heroe')||'sakura',semilla:q.get('semilla')?+q.get('semilla'):undefined,dispositivo:q.get('movil')?'movil':'pc',habilidades:q.get('hab')?q.get('hab').split(','):undefined,director:q.get('director')==='0'?false:undefined,evento:q.get('evento')||undefined,onSalir:()=>location.reload()});}
 document.getElementById('go').onclick=arrancar; if(q.get('auto'))arrancar();
 </script></body></html>
