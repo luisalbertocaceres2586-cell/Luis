@@ -1,0 +1,24 @@
+/* Prioridad de carga — la intro y el título bajan primero; los cientos de sprites del juego bajan después.
+   Antes el navegador pedía ~800 imágenes de golpe (27 MB) y la página se quedaba congelada.
+   · Las imágenes que el juego crea desde scripts esperan a que la intro esté lista (o 12 s como máximo) y se sueltan en tandas pequeñas.
+   · Las de la intro, el logo y la portada no esperan.  · PrioridadCarga.liberar() las suelta todas de inmediato.
+   · ?carga=0 desactiva este mecanismo.  Nada se cancela: solo cambia el orden en que se piden. */
+(function(){'use strict';
+var P=window.HTMLImageElement&&HTMLImageElement.prototype,d=P&&Object.getOwnPropertyDescriptor(P,'src');
+if(!d||!d.set||/[?&]carga=0/.test(location.search))return;
+var URG=/assets\/(intro-2026|logo-ninja-x|intro-premium)\/|f6bc290b80|ui\/select\/(sakura|antarez)_3|floating_islands_sakura|villain\/portrait|explosion_magia_a|fx_grieta_cielo_magia|sakura_run_01|antarez_run_01|\.svg|^data:|^blob:/;
+var cola=[],activo=true,timer=0,PO='fetchPriority' in P;
+function soltar(el){var v=el.__ps;if(v===undefined)return;el.__ps=undefined;try{d.set.call(el,v);}catch(e){}}
+function tanda(){timer=0;var n=0;while(cola.length&&n++<4)soltar(cola.shift());if(cola.length)timer=setTimeout(tanda,60);}
+function liberar(todo){activo=false;if(todo){while(cola.length)soltar(cola.shift());}else if(!timer&&cola.length)timer=setTimeout(tanda,0);}
+Object.defineProperty(P,'src',{configurable:true,enumerable:d.enumerable,
+ get:function(){if(this.__ps!==undefined){try{return new URL(this.__ps,location.href).href;}catch(e){return this.__ps;}}return d.get.call(this);},
+ set:function(v){var s=String(v);
+  if(PO&&!URG.test(s)){try{this.fetchPriority='low';}catch(e){}}
+  if(activo&&!URG.test(s)&&s){if(this.__ps===undefined)cola.push(this);this.__ps=v;return;}
+  this.__ps=undefined;d.set.call(this,v);}});
+window.PrioridadCarga={liberar:liberar,pendientes:function(){return cola.length;}};
+setTimeout(function(){liberar(false);},12000);
+addEventListener('introdone',function(){liberar(false);});
+addEventListener('pointerdown',function(){if(!activo&&cola.length)liberar(true);},true);
+})();
