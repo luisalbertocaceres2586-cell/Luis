@@ -4,7 +4,7 @@
  * Todo se calcula como función del tiempo `t` (sin estado acumulado), así que el bucle siempre es limpio.
  *
  *   PreviewMundos.montar(escena, tarjeta, mundo, heroe, { pausa: () => bool }) → { visible(bool), destruir() } | null
- *   El mundo debe traer  demo: { tipo: 'carril' | 'lateral' | 'vuelo' | 'sala' | 'diorama' }  (ver mundos-registro.js).
+ *   El mundo debe traer  demo: { tipo: 'carril' | 'lateral' | 'vuelo' | 'sala' | 'diorama' | 'gemas' }  (ver mundos-registro.js).
  * Cuando la primera imagen ya está lista, la tarjeta recibe la clase .demo-on (el CSS oculta entonces la escena estática). */
 (/** @param {any} root @param {(...deps: any[]) => any} factory */ function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory(root);
@@ -13,7 +13,7 @@
   'use strict';
   const doc = typeof document !== 'undefined' ? document : null;
   const A = 'assets/', EN = A + 'environment/', P = EN + 'props/', N1 = A + 'nivel1/', N2 = A + 'nivel2/';
-  const B3 = A + 'nivel3/heroe/sakura/', SK = A + 'characters/sakura_assets/sakura/frames/', AN = A + 'characters/antarez/';
+  const N4 = A + 'nivel4/', B3 = A + 'nivel3/heroe/sakura/', SK = A + 'characters/sakura_assets/sakura/frames/', AN = A + 'characters/antarez/';
   const COIN = A + 'ui/hud/animados/moneda_girando.png';
   const FONT = 'Lilita One,Trebuchet MS,Verdana,sans-serif';
   const pad = n => String(n).padStart(2, '0');
@@ -423,6 +423,37 @@
     return { dur: T, imgs, dibujar, listo: () => ok(IM(IS + 'cerezo_1.webp')) && ok(IM(H.run[0])) };
   }
 
+  function crearGemas(m, heroeId) {
+    const H = HEROES[heroeId] || HEROES.sakura, GEM = [N4 + 'objetos/gema_cian.png', N4 + 'objetos/gema_magenta.png', A + 'ui/poderes/life.png', N4 + 'objetos/gema_dorada.png'];
+    const FONDO = m.flota, N = 5, T = 4.2, imgs = GEM.concat([FONDO]).concat(H.special).filter(Boolean);
+    function dibujar(c, W, Hh, t, op) {
+      const Ws = Math.min(W, Hh * 1.1), sinHud = !!(op && op.sinHud), k = Math.floor(t / T), ph = (t - k * T) / T;
+      let g = c.createLinearGradient(0, 0, 0, Hh); g.addColorStop(0, m.cielo[0]); g.addColorStop(1, m.cielo[1]); c.fillStyle = g; c.fillRect(0, 0, W, Hh);
+      const fl = IM(FONDO); if (ok(fl)) { const hh = Hh * .5, ww = hh * iw(fl) / ih(fl); c.globalAlpha = .5; for (let x = -mod(t * 6, ww); x < W; x += ww) c.drawImage(fl, x, Hh * .1, ww, hh); c.globalAlpha = 1; }
+      const cell = Math.min(Ws * .15, Hh * .15), bw = cell * N, bx = (W - bw) / 2 + Ws * .06, by = Hh * .5 - bw / 2 + Hh * .02;
+      c.fillStyle = 'rgba(14,8,44,.62)'; c.beginPath(); (c.roundRect ? c.roundRect(bx - 6, by - 6, bw + 12, bw + 12, 14) : c.rect(bx - 6, by - 6, bw + 12, bw + 12)); c.fill();
+      c.strokeStyle = m.acento; c.lineWidth = 3; c.stroke();
+      const col = (r, q) => { if (r === 2 && q < 2) return 0; if (r === 2 && q === 2) return 1; if (r === 1 && q === 2) return 0; return hash(r * 7 + q * 3 + k * 11) % 4; };
+      const sw = clamp((ph - .22) / .2, 0, 1), pop = clamp((ph - .45) / .22, 0, 1), caida = clamp((ph - .67) / .3, 0, 1);
+      for (let r = 0; r < N; r++) for (let q = 0; q < N; q++) {
+        let gx = q, gy = r, cc = col(r, q), esc = 1, al = 1;
+        if (q === 2 && r === 2) { gy = 2 - suave(sw); cc = 1; }
+        if (q === 2 && r === 1) { gy = 1 + suave(sw); cc = 0; }
+        const hit = r === 2 && q <= 2 && sw >= 1;
+        if (hit && pop > 0) { esc = 1 + pop * .4; al = 1 - pop; }
+        if (hit && caida > 0) { gy = r - (1 - suave(caida)) * 1.6; al = clamp(caida * 2, 0, 1); esc = 1; cc = hash(q * 5 + k) % 4; }
+        const im = IM(GEM[cc]); if (!ok(im)) continue;
+        const sz = cell * .84 * esc, sc = sz / Math.max(iw(im), ih(im)), w = iw(im) * sc, h = ih(im) * sc;
+        c.globalAlpha = al; c.drawImage(im, bx + (gx + .5) * cell - w / 2, by + (gy + .5) * cell - h / 2, w, h); c.globalAlpha = 1;
+      }
+      if (pop > 0 && pop < 1) chispas(c, bx + 1 * cell + cell / 2, by + 2.5 * cell, pop, 14, cell * 1.4, '#ffe27a', k + 5);
+      if (ph < .22) { c.strokeStyle = 'rgba(255,240,140,' + (.5 + .5 * Math.sin(t * 9)) + ')'; c.lineWidth = 3; c.strokeRect(bx + 2 * cell + 2, by + 1 * cell + 2, cell - 4, cell * 2 - 4); }
+      lado(c, H.special, t * 8, W * .14, Hh * .86, Hh * .34);
+      if (!sinHud) pastilla(c, '¡Combina gemas y resuelve pergaminos!', W / 2, .1 * Hh, Ws * .86, .06 * Hh, m.acento, .034 * Hh);
+    }
+    return { dur: T * 3, imgs, dibujar, listo: () => ok(IM(GEM[0])) && ok(IM(H.special[0])) };
+  }
+
   // ============================================================================================
   //  MONTAJE — pantalla de carga: Sakura recorre los tres mundos (corre, salta, pelea, dispara, cruza portales).
   //  El mundo depende del progreso de carga (0–33 % La Senda · 33–66 % Viaje · 66–100 % Farolillos).
@@ -473,7 +504,7 @@
   // ============================================================================================
   //  Montaje en la tarjeta: un solo bucle compartido, solo anima lo que se ve, ~30 cuadros por segundo
   // ============================================================================================
-  const TIPOS = { carril: crearCarril, lateral: crearLateral, vuelo: crearVuelo, sala: crearSala, diorama: crearDiorama };
+  const TIPOS = { carril: crearCarril, lateral: crearLateral, vuelo: crearVuelo, sala: crearSala, diorama: crearDiorama, gemas: crearGemas };
   const vivos = []; let raf = 0, ult = 0;
   function bucle(ts) {
     raf = root.requestAnimationFrame(bucle);
@@ -503,5 +534,5 @@
     return vivos.map(v => ({ mundo: v.tarjeta.getAttribute('data-id') || v.tarjeta.className, visible: v.vis, pausada: !!(v.pausa && v.pausa()), enMarcha: v.on, tamano: v.cv.clientWidth + 'x' + v.cv.clientHeight,
       imagenListo: (function () { try { return v.demo.listo(); } catch (e) { return String(e); } })(), error: v.error || null, segundos: Math.round(v.t * 10) / 10 }));
   }
-  return { diagnostico, montar, crearMontaje, precargar, crearCarril, crearLateral, crearVuelo, crearSala, crearDiorama, _cache: cache, _hash: hash };
+  return { diagnostico, montar, crearMontaje, precargar, crearCarril, crearLateral, crearVuelo, crearSala, crearDiorama, crearGemas, _cache: cache, _hash: hash };
 });
