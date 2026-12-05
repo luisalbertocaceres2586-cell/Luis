@@ -11,7 +11,7 @@ const boot=()=>{const b=document.getElementById('bootSplash');if(b){b.classList.
 const S0=document.getElementById('S0');
 const oldCine=document.getElementById('cineIntro');if(oldCine)oldCine.click();      /* cierra la intro antigua (cancela sus temporizadores) */
 let volviendo=false;try{volviendo=sessionStorage.getItem('ninja_abrir_mundos')==='1';}catch(e){}
-if(!S0||/[?&]intro=0/.test(Q)||/[?&]mundos=1/.test(Q)||volviendo){boot();window.__introDone=true;window.IntroPro={replay(){},skip(){}};return;}
+if(!S0||/[?&]intro=0/.test(Q)||/[?&]mundos=1/.test(Q)||volviendo){boot();try{if(window.PrioridadCarga)PrioridadCarga.liberar(true);}catch(e){}window.__introDone=true;window.IntroPro={replay(){},skip(){}};return;}
 let hasSave=false;try{hasSave=!!(localStorage.getItem('mpl_v10_sv')||localStorage.getItem('ninja_perfiles_v1'));}catch(e){}
 const FORCE=/[?&]intro=full/.test(Q);
 const REDUCED=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -273,15 +273,16 @@ function drawLoadBG(){const el=(performance.now()-loadStart)/1000;
   drawParticles(1,.4);vignette(1);}
 
 /* ---------- carga real ---------- */
-const MINC=2.6; /* segundos mínimos de pantalla de carga (para que se vea el recorrido por los mundos) */
+const MINC=1.1; /* segundos mínimos de pantalla de carga (para que se vea el recorrido por los mundos) */
 function runLoader(){const items=[];
-  const wait=i=>new Promise(res=>{if(!i||(i.complete))return res();let d=false;const f=()=>{if(d)return;d=true;res();};i.addEventListener('load',f,{once:true});i.addEventListener('error',f,{once:true});setTimeout(f,9000);});
+  /* Solo se espera lo imprescindible para el primer cuadro (fondo, logo y la escena 3D), con tope de 3,5 s por imagen.
+     Sprites, nubes, efectos y el resto del juego siguen bajando en segundo plano con prioridad baja. */
+  const wait=i=>new Promise(res=>{if(!i||(i.complete))return res();let d=false;const f=()=>{if(d)return;d=true;res();};i.addEventListener('load',f,{once:true});i.addEventListener('error',f,{once:true});setTimeout(f,3500);});
   const add=p=>items.push(Promise.resolve(p).catch(()=>null));
-  Object.values(IM).forEach(i=>add(wait(i)));CLOUDS.forEach(i=>add(wait(i)));
-  [SK,SKI,SKA,KG,KGI,KGA].forEach(a=>a.forEach(f=>add(wait(f.img))));
-  ['assets/ui/select/sakura_3.png','assets/ui/select/antarez_3.png','assets/embebidas/ab8b337fd0.jpg'].forEach(s=>add(wait(img(s))));
-  if(document.fonts&&document.fonts.load)add(document.fonts.load('800 14px Inter').catch(()=>{}));
-  if(document.readyState!=='complete')add(new Promise(r=>addEventListener('load',r,{once:true})));
+  add(wait(IM.bg));add(wait(IM.logo));
+  if(p3&&p3.raiz)p3.raiz.querySelectorAll('img').forEach(i=>add(wait(i)));
+  const f1=SK[0]&&SK[0].img;if(f1)add(wait(f1));
+  if(document.fonts&&document.fonts.load)add(Promise.race([document.fonts.load('800 14px Inter').catch(()=>{}),new Promise(r=>setTimeout(r,1500))]));
   let done=0;real=0;items.forEach(p=>p.then(()=>{done++;real=done/items.length;}));}
 
 /* ---------- ciclo ---------- */
@@ -311,7 +312,7 @@ function loop(ts){
       document.getElementById('n26pct').textContent=pct+'%';document.getElementById('n26fill').style.width=pct+'%';
       const run=document.getElementById('n26run');run.style.left=pct+'%';run.style.display=MON?'none':'';const rx=run.getContext('2d');rx.clearRect(0,0,184,184);
       const f=fr(SK,el,16);if(f&&ok(f.img)){const s=150/NSK;rx.drawImage(f.img,92-f.ax*s,170-f.ay*s,f.img.naturalWidth*s,f.img.naturalHeight*s);}
-      if(shown>.995&&el>=(MINC)){phase='ready';tapT0=performance.now();
+      if(shown>.995&&el>=(MINC)){phase='ready';try{if(window.PrioridadCarga)PrioridadCarga.liberar(false);}catch(e){}tapT0=performance.now();
         if(story){document.getElementById('n26tap').classList.add('on');}else{setTimeout(()=>{if(!dead&&phase==='ready')startOut();},700);}}}
     else if(phase==='ready'&&story&&performance.now()-tapT0>7000)startStory(false);
     drawLoadBG();
