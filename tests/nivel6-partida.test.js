@@ -61,6 +61,16 @@ async function jugar(semilla) {
     if (!(u.sim && u.sim.st === 2)) falla('la secuencia de runas no terminó de mostrarse');
     for (const j of u.sim.seq.slice()) { const q = ru.find(r => r.j === j); ir(ctr.x, ctr.z, .8); ir(q.x, q.z, .5); tick(); tick(); }
   }
+  // El Guardián del portal: el robot le lanza kunai (el apuntado automático los dirige) hasta vencerlo.
+  function jefe(u) {
+    const b = n.boss, t0 = t; let lanzados = 0;
+    while (b.alive) {
+      if (t - t0 > 60) falla('no se pudo vencer al guardián (le quedan ' + b.hp + ' de ' + b.maxhp + ')');
+      n.attack(b.x - p.x, b.z - p.z); lanzados++;
+      for (let i = 0; i < 24; i++) tick();   // 0,4 s hasta el siguiente kunai
+    }
+    assert(lanzados >= b.maxhp, 'el guardián cayó con menos kunai de los que tiene de vida');
+  }
   function resolver(u) {
     const c = u.ch; if (!c) return;
     if (c.t === 'items') for (const [dx, dz] of u.scr) ir(u.x + dx, u.z + dz, .6);
@@ -68,12 +78,14 @@ async function jugar(semilla) {
     else if (c.t === 'acertijo') { const q = u.pls.find(r => r.ok); if (!q) falla('el acertijo no tiene opción correcta'); ir(q.x, q.z, .5); }
     else if (c.t === 'simon') simon(u);
     else if (c.t === 'enemigos') aplastar(u);
+    else if (c.t === 'jefe') jefe(u);
     else falla('tipo de reto desconocido: ' + c.t);
     for (let i = 0; i < 30 && !u.ok; i++) tick();
     if (!u.ok) falla('el reto «' + c.t + '» no se dio por resuelto');
   }
 
   const islas = PL.filter(u => !u.br); assert(islas.length >= 11, 'faltan islas');
+  assert.strictEqual(n.CF.length, 10, 'debe haber un cofre por cada isla con reto (menos la del guardián)');
   const margenes = [];
   for (let i = 0; i < PL.length; i += 2) {
     const u = PL[i]; donde = 'isla ' + (i / 2 + 1) + ' (' + u.art + ')';
@@ -89,6 +101,7 @@ async function jugar(semilla) {
   donde = 'portal'; const G = PL[PL.length - 1];
   assert.strictEqual(n.orbs, 3, 'faltaron orbes: ' + n.orbs + ' de 3');
   ir(G.x, G.z - 2.5, 1.2); for (let k = 0; k < 20; k++) tick();
+  assert.strictEqual(n.boss.alive, 0, 'el guardián sigue vivo');
   assert(/lograste/i.test(E.els.tit.innerHTML), 'no apareció la pantalla de victoria: «' + E.els.tit.innerHTML + '»');
   return { islas: islas.length, seg: t, margenes };
 }
