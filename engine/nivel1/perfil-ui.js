@@ -192,7 +192,8 @@
     cargarNivel1().then(() => {
       const fresco = Perfiles.obtener(p.id);
       Nivel1.iniciar({ heroe: p.avatar, dispositivo: p.dispositivo, perfil: fresco, onSalir: () => abrirMundos(Perfiles.obtener(p.id)), onSiguiente: () => abrirMundos(Perfiles.obtener(p.id)) });
-    }).catch(e => { alert('No se pudo abrir el Nivel 1: ' + e.message); });
+      try { if (window.CargaNivel) CargaNivel.ocultar(); } catch (e) {}
+    }).catch(e => { try { if (window.CargaNivel) CargaNivel.ocultar(); } catch (x) {} alert('No se pudo abrir el Nivel 1: ' + e.message); });
   }
   function nivel3Nuevo(p) {
     if (!p) return;
