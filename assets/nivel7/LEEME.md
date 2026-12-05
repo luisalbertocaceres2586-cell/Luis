@@ -1,0 +1,12 @@
+# assets/nivel7 · Sprites nuevos del Mundo 7 (Festival de Gemas Ninja)
+
+Todos son PNG con transparencia real (recortados de hojas de 8 sprites). Aún NO están conectados a `nivel7.html`.
+
+| Carpeta | Contenido | Uso previsto |
+|---|---|---|
+| `gemas/` | 8 gemas facetadas (roja, azul gota, verde hexágono, dorada estrella, morada, corazón magenta, copo blanca, orbe naranja) | Sustituir las 3 gemas provisionales (`life.png`, `bola_fuego.png`, `onigiri.png`) y mejorar las otras 3. `alternativa_v1/` es la primera versión, por si sirve en otro nivel. |
+| `efectos_desaparicion/` | 16 efectos al borrarse un trío: `vanish_a_*` y `vanish_b_*` | Se dibujan sobre la línea de gemas en el paso `limpia`. |
+| `especiales/` | raya H/V, bomba, arcoíris, flor, capullo, fragmentos, destello | Gemas especiales y estados. |
+| `poderes/` | tajo de fuego, explosión, ráfaga Sakura, sello, orbes, poder combinado | Poderes de Sakura y Antarez. |
+| `feedback/` | anillo de selección, mano, flechas, inválido, combo, fuegos, farolillo, pétalos | Tutorial táctil y recompensas. |
+| `objetos/` | 32 objetos (obstáculos, pergaminos, cofres, escudos, portales, armas ninja) | Otros niveles / recompensas / obstáculos. |
