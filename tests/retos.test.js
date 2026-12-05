@@ -158,6 +158,20 @@ ok('puente: no deja cruzar con la medida equivocada y arma con la correcta', () 
 ok('puente: la bandeja de cañas siempre cabe dentro del lienzo (430 px), con cualquier combinación', () => {
   const d = PAN._defs.puente; for (let s = 1; s <= 600; s++) { const p = RL.planPuente(Ruta.crearRng(s, 'pb')), st = {}; d.init(st, { u: p.u, piezas: p.piezas }); d.pintar(ctxFalso(), st, 0); assert(st.caj.length >= p.piezas.length); assert(st.caj.every(q => q.y + q.h <= 430 && q.x + q.w <= 720), 'semilla ' + s); }
 });
+ok('resumen para el perfil: cuenta resueltos, pistas, errores y segundos de cada reto', () => {
+  const N = nuevo(43), sg = reto(N, 'sigilo'), ln = reto(N, 'linternas'), pu = reto(N, 'puente'), es = reto(N, 'estanque'), ba = reto(N, 'balanza');
+  let r0 = P.resumen(); assert.strictEqual(r0.total, 6); assert.strictEqual(r0.resueltos, 0); assert.strictEqual(r0.pistas, 0);
+  // sigilo: te ven una vez y luego llegas; el tiempo corre desde que entras al tramo
+  S.h.x = sg.a0 + 40; paso(1); let g = 0; while (sg.fase !== 'mira' && g++ < 2000) paso(); S.h.x += 20; paso(1); assert.strictEqual(sg.vistos, 1);
+  g = 0; while (sg.fase !== 'espalda' && g++ < 2000) paso(); S.h.x = sg.a1 + 5; S.h.suelo = true; paso(2); assert(sg.resuelto && sg.seg >= 1, 'segundos: ' + sg.seg);
+  // ventanas: pistas y errores
+  PAN.abrir(ba, apiP()); let v = PAN._ventana(); assert.strictEqual(ba.intentos || 0, 0); v.def.pista(v.st); v.def.poner(v.st, 10); v.def.poner(v.st, 10); v.def.poner(v.st, 10); cerrarTodo();
+  assert(ba.pistas >= 1); S.h.x = es.x; paso(1); assert(P.interactuar()); assert.strictEqual(es.intentos, 1); assert(es.tIni !== undefined);
+  v = PAN._ventana(); v.def.mover(v.st, 0, -1); v.def.reiniciar(v.st); cerrarTodo(); assert(es.errores >= 1);
+  S.h.x = pu.x; paso(1); PAN.abrir(pu, apiP()); v = PAN._ventana(); v.st.usadas = [0]; PAN.tecla({ code: 'Enter' }); assert(pu.errores >= 1); cerrarTodo();
+  const r1 = P.resumen(); assert.strictEqual(r1.resueltos, 1); assert(r1.pistas >= 1 && r1.errores >= 3); assert.strictEqual(r1.porReto.sigilo.errores, 1); assert(r1.porReto.sigilo.resuelto && !r1.porReto.puente.resuelto);
+  ln.resuelto = true; assert.strictEqual(P.resumen().resueltos, 2);
+});
 ok('reaparecer cierra la ventana abierta y conserva lo resuelto', () => {
   const N = nuevo(29), r = reto(N, 'balanza'); PAN.abrir(r, apiP()); P.alReaparecer(); assert(!PAN.activo() || (cerrarTodo(), true)); const s = reto(N, 'sigilo'); s.resuelto = true; P.alReaparecer(); assert(s.resuelto);
 });
