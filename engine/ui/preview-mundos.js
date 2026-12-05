@@ -4,7 +4,7 @@
  * Todo se calcula como función del tiempo `t` (sin estado acumulado), así que el bucle siempre es limpio.
  *
  *   PreviewMundos.montar(escena, tarjeta, mundo, heroe, { pausa: () => bool }) → { visible(bool), destruir() } | null
- *   El mundo debe traer  demo: { tipo: 'carril' | 'lateral' | 'vuelo' | 'sala' | 'diorama' | 'gemas' }  (ver mundos-registro.js).
+ *   El mundo debe traer  demo: { tipo: 'carril' | 'lateral' | 'vuelo' | 'sala' | 'diorama' | 'gemas' | 'burbujas' }  (ver mundos-registro.js).
  * Cuando la primera imagen ya está lista, la tarjeta recibe la clase .demo-on (el CSS oculta entonces la escena estática). */
 (/** @param {any} root @param {(...deps: any[]) => any} factory */ function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory(root);
@@ -454,6 +454,42 @@
     return { dur: T * 3, imgs, dibujar, listo: () => ok(IM(GEM[0])) && ok(IM(H.special[0])) };
   }
 
+  /** Mundo 8 · Burbujas Ninja: un racimo de burbujas con gemas, un tiro que rebota, un combo que revienta y las colgantes que caen. */
+  function crearBurbujas(m, heroeId) {
+    const H = HEROES[heroeId] || HEROES.sakura, N7 = A + 'nivel7/', FONDO = m.flota;
+    const GEMS = ['azul_gota', 'corazon_magenta', 'verde_hexagono', 'dorada_estrella'].map(n => N7 + 'gemas/gema_' + n + '.png'), COLS = ['#37c8ff', '#ff4fd8', '#4fe07a', '#ffd23c'];
+    const T = 4.4, imgs = GEMS.concat([FONDO]).concat(H.special).filter(Boolean);
+    const ROWS = [[0, 1, 1, 2, 0, 3, 2], [1, 0, 1, 2, 3, 0], [2, 1, 0, 0, 3, 2, 1], [3, 2, 1, 2, 0, 1], [0, 3, 2, 1, 1]];
+    function dibujar(c, W, Hh, t, op) {
+      const Ws = Math.min(W, Hh * 1.1), sinHud = !!(op && op.sinHud), k = Math.floor(t / T), ph = (t - k * T) / T;
+      let g = c.createLinearGradient(0, 0, 0, Hh); g.addColorStop(0, m.cielo[0]); g.addColorStop(1, m.cielo[1]); c.fillStyle = g; c.fillRect(0, 0, W, Hh);
+      const fl = IM(FONDO); if (ok(fl)) { const hh = Hh * .5, ww = hh * iw(fl) / ih(fl); c.globalAlpha = .5; for (let x = -mod(t * 6, ww); x < W; x += ww) c.drawImage(fl, x, Hh * .1, ww, hh); c.globalAlpha = 1; }
+      const d = Math.min(Ws * .13, Hh * .13), cx0 = W / 2 - d * 3.5 + Ws * .04, y0 = Hh * .2;
+      const vuelo = clamp(ph / .3, 0, 1), pop = clamp((ph - .3) / .2, 0, 1), cae = clamp((ph - .5) / .4, 0, 1);
+      const tx = cx0 + 2.5 * d, ty = y0 + 2.6 * d * .866, sx = W / 2 + Ws * .04, sy = Hh * .8;
+      ROWS.forEach((fila, r) => fila.forEach((cc, q) => {
+        let x = cx0 + (q + .5 + (r % 2 ? .5 : 0)) * d, y = y0 + (r * .866 + .5) * d, al = 1, esc = 1;
+        const golpe = (r === 2 && q <= 3 && q >= 2) || (r === 1 && q === 2) || (r === 3 && q === 1), cuelga = r >= 3 && q >= 3;
+        if (golpe && pop > 0) { esc = 1 + pop * .45; al = 1 - pop; }
+        if (cuelga && cae > 0) { y += cae * cae * Hh * .5; al = 1 - clamp((cae - .4) / .6, 0, 1); }
+        if (al <= 0) return;
+        c.save(); c.globalAlpha = al; c.translate(x, y); c.scale(esc, esc);
+        const R = d * .48, gr = c.createRadialGradient(-R * .3, -R * .35, R * .1, 0, 0, R); gr.addColorStop(0, COLS[cc] + 'ee'); gr.addColorStop(1, COLS[cc] + '55');
+        c.fillStyle = gr; c.beginPath(); c.arc(0, 0, R, 0, 6.283); c.fill(); c.strokeStyle = 'rgba(255,255,255,.8)'; c.lineWidth = 2; c.stroke();
+        const im = IM(GEMS[cc]); if (ok(im)) { const sc = d * .66 / Math.max(iw(im), ih(im)); c.drawImage(im, -iw(im) * sc / 2, -ih(im) * sc / 2, iw(im) * sc, ih(im) * sc); }
+        c.restore();
+      }));
+      // el tiro: sale del lanzador, rebota en la pared derecha y pega en el racimo
+      if (ph < .3) { const u = vuelo, px = u < .5 ? sx + (W * .46 + d * 2.6 - sx) * (u / .5) : (W * .46 + d * 2.6) + (tx - (W * .46 + d * 2.6)) * ((u - .5) / .5), py = sy + (ty - sy) * u;
+        c.fillStyle = COLS[1]; c.beginPath(); c.arc(px, py, d * .45, 0, 6.283); c.fill(); c.strokeStyle = '#fff'; c.lineWidth = 2; c.stroke(); }
+      else { c.save(); c.globalAlpha = .9; c.fillStyle = COLS[1]; c.beginPath(); c.arc(sx, sy, d * .45, 0, 6.283); c.fill(); c.strokeStyle = '#fff'; c.lineWidth = 2; c.stroke(); c.restore(); }
+      if (pop > 0 && pop < 1) chispas(c, tx, ty, pop, 16, d * 1.6, '#ffe27a', k + 9);
+      lado(c, H.special, t * 8, W * .14, Hh * .88, Hh * .34);
+      if (!sinHud) pastilla(c, '¡Apunta, rebota y revienta burbujas!', W / 2, .1 * Hh, Ws * .86, .06 * Hh, m.acento, .034 * Hh);
+    }
+    return { dur: T * 3, imgs, dibujar, listo: () => ok(IM(GEMS[0])) && ok(IM(H.special[0])) };
+  }
+
   // ============================================================================================
   //  MONTAJE — pantalla de carga: Sakura recorre los tres mundos (corre, salta, pelea, dispara, cruza portales).
   //  El mundo depende del progreso de carga (0–33 % La Senda · 33–66 % Viaje · 66–100 % Farolillos).
@@ -504,7 +540,7 @@
   // ============================================================================================
   //  Montaje en la tarjeta: un solo bucle compartido, solo anima lo que se ve, ~30 cuadros por segundo
   // ============================================================================================
-  const TIPOS = { carril: crearCarril, lateral: crearLateral, vuelo: crearVuelo, sala: crearSala, diorama: crearDiorama, gemas: crearGemas };
+  const TIPOS = { carril: crearCarril, lateral: crearLateral, vuelo: crearVuelo, sala: crearSala, diorama: crearDiorama, gemas: crearGemas, burbujas: crearBurbujas };
   const vivos = []; let raf = 0, ult = 0;
   function bucle(ts) {
     raf = root.requestAnimationFrame(bucle);
@@ -534,5 +570,5 @@
     return vivos.map(v => ({ mundo: v.tarjeta.getAttribute('data-id') || v.tarjeta.className, visible: v.vis, pausada: !!(v.pausa && v.pausa()), enMarcha: v.on, tamano: v.cv.clientWidth + 'x' + v.cv.clientHeight,
       imagenListo: (function () { try { return v.demo.listo(); } catch (e) { return String(e); } })(), error: v.error || null, segundos: Math.round(v.t * 10) / 10 }));
   }
-  return { diagnostico, montar, crearMontaje, precargar, crearCarril, crearLateral, crearVuelo, crearSala, crearDiorama, crearGemas, _cache: cache, _hash: hash };
+  return { diagnostico, montar, crearMontaje, precargar, crearCarril, crearLateral, crearVuelo, crearSala, crearDiorama, crearGemas, crearBurbujas, _cache: cache, _hash: hash };
 });
