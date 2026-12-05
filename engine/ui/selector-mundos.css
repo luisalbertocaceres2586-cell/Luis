@@ -298,3 +298,76 @@
 .mw-card .mw-escena::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 40px #000b,inset 0 -70px 60px -30px #000c;z-index:3}
 .mw-card.demo-on .mw-demo{filter:saturate(1.12) contrast(1.04)}
 @media (prefers-reduced-motion:reduce){.mw-card:hover::after,.mw-card.mw-act::after,.mw-card:hover .mw-go{animation:none}}
+
+/* ═══════════════════════════════════════════════════════════════════════════════════════════
+   VISTA EN REJILLA (v2) — dos filas que se adaptan a la pantalla. Cada tarjeta es solo la mini-partida
+   viva + el título del mundo; el botón JUGAR aparece al pasar el ratón. El tamaño sale de lo que cabe:
+   --cw = el menor entre «lo que cabe a lo ancho» y «lo que cabe a lo alto», siempre con proporción 4:3.
+   (--cols y --rows los pone selector-mundos.js; en vertical pasan a 2 columnas y la lista se desplaza.)
+   ═══════════════════════════════════════════════════════════════════════════════════════════ */
+.mw-rejilla .mw-track{--gap:clamp(8px,1.5vw,18px);--cols:4;--rows:2;
+  container-type:size;display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:var(--gap);
+  overflow:hidden;scroll-snap-type:none;perspective:none;cursor:default;padding:clamp(8px,1.6vh,18px) clamp(8px,2vw,28px) clamp(4px,1vh,10px);
+  --cw:min(520px,calc((100cqw - (var(--cols) - 1) * var(--gap)) / var(--cols) - .6px),calc((100cqh - (var(--rows) - 1) * var(--gap)) / var(--rows) * 1.34))}
+@supports not (width:1cqw){
+  .mw-rejilla .mw-track{--cw:min(520px,calc((100vw - 56px - (var(--cols) - 1) * var(--gap)) / var(--cols) - .6px),calc((100vh - 190px - (var(--rows) - 1) * var(--gap)) / var(--rows) * 1.34))}
+}
+.mw-rejilla .mw-track::before,.mw-rejilla .mw-track::after,.mw-rejilla .mw-nav{display:none}
+.mw-rejilla .mw-track.mw-arr{cursor:default}
+
+/* tarjeta pequeña: --u = 1 % de su ancho (todo se escala con ella) */
+.mw-rejilla .mw-card{--u:calc(var(--cw) / 100);width:var(--cw);height:auto;aspect-ratio:4/3;flex:none;scroll-snap-align:none;border-radius:calc(var(--u) * 6.5);
+  transform-style:flat;transform:perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));
+  box-shadow:0 calc(var(--u) * 3) calc(var(--u) * 8) #000b,0 0 0 2px color-mix(in srgb,var(--acc) 45%,#ffffff22);
+  animation:mwCard .6s cubic-bezier(.2,.9,.25,1.1) both,mwFlota 5.2s ease-in-out calc(var(--i,0) * -.8s) infinite alternate;animation-delay:calc(var(--i,0) * 90ms + 150ms),0s}
+@keyframes mwFlota{from{translate:0 0}to{translate:0 calc(var(--u,2px) * -1.1)}}
+.mw-rejilla .mw-card:hover,.mw-rejilla .mw-card:focus-visible{transform:perspective(900px) translateY(-6px) rotateX(var(--rx)) rotateY(var(--ry)) scale(1.05);z-index:3;
+  box-shadow:0 calc(var(--u) * 7) calc(var(--u) * 14) #000d,0 0 0 3px var(--acc),0 0 calc(var(--u) * 11) 2px color-mix(in srgb,var(--acc) 60%,transparent)}
+.mw-rejilla .mw-card:focus-visible{box-shadow:0 calc(var(--u) * 7) calc(var(--u) * 14) #000d,0 0 0 3px #fff,0 0 calc(var(--u) * 11) 3px var(--acc)}
+.mw-rejilla .mw-card:active{transform:perspective(900px) scale(.97)}
+
+/* textos: solo el título (y lo mínimo para entender el estado) */
+.mw-rejilla .mw-info{top:0;justify-content:flex-end;gap:0;padding:calc(var(--u) * 3.5) calc(var(--u) * 5) calc(var(--u) * 4.2);pointer-events:none;
+  background:linear-gradient(transparent 56%,#0a0618c8 84%,#0a0618f0)}
+.mw-rejilla .mw-info h2{font-size:max(12px,calc(var(--u) * 7.6));line-height:1.05;letter-spacing:.01em;text-shadow:0 2px 0 #000b,0 0 calc(var(--u) * 4) #000}
+.mw-rejilla .mw-info p,.mw-rejilla .mw-chips,.mw-rejilla .mw-dots,.mw-rejilla .mw-fasenom{display:none}
+.mw-rejilla .mw-estrellas{position:absolute;right:calc(var(--u) * 4);bottom:calc(var(--u) * 4.2);font-size:max(10px,calc(var(--u) * 5.2));letter-spacing:1px}
+.mw-rejilla .mw-card[data-estado=completado] .mw-info h2{padding-right:calc(var(--u) * 17)}
+.mw-rejilla .mw-badge{top:calc(var(--u) * 3);left:calc(var(--u) * 3);padding:calc(var(--u) * .8) calc(var(--u) * 3);font-size:max(8px,calc(var(--u) * 3.7));letter-spacing:.14em}
+.mw-rejilla .mw-tag{top:calc(var(--u) * 3);left:auto;right:calc(var(--u) * 3);font-size:max(8px,calc(var(--u) * 3.4));padding:calc(var(--u) * .7) calc(var(--u) * 2.4)}
+.mw-rejilla .mw-sello{right:calc(var(--u) * 2);top:calc(var(--u) * 11);width:calc(var(--u) * 22);border-width:3px}
+.mw-rejilla .mw-sello b{font-size:calc(var(--u) * 7)}.mw-rejilla .mw-sello small{font-size:max(6px,calc(var(--u) * 2.6))}
+.mw-rejilla .mw-lock{font-size:calc(var(--u) * 16);top:40%}
+.mw-rejilla .mw-req{top:calc(40% + var(--u) * 10);font-size:max(9px,calc(var(--u) * 4.1));padding:calc(var(--u) * 2) calc(var(--u) * 3);width:88%}
+.mw-rejilla .mw-flecha{top:calc(var(--u) * -4.2);font-size:max(8px,calc(var(--u) * 3.5));padding:1px calc(var(--u) * 3)}
+.mw-rejilla .mw-sig{inset:-4px;border-radius:calc(var(--u) * 7.4);border-width:2px}
+
+/* botón JUGAR: aparece sobre la escena al pasar el ratón o enfocar con el teclado (en pantallas táctiles basta tocar la tarjeta) */
+.mw-rejilla .mw-go{position:absolute;left:50%;top:41%;translate:-50% -50%;margin:0;opacity:0;scale:.6;pointer-events:none;white-space:nowrap;
+  font-size:max(10px,calc(var(--u) * 5.4));padding:calc(var(--u) * 1.9) calc(var(--u) * 6);border-radius:calc(var(--u) * 4);transition:opacity .22s,scale .3s cubic-bezier(.2,1.5,.4,1)}
+.mw-rejilla .mw-card:hover .mw-go,.mw-rejilla .mw-card:focus-visible .mw-go{opacity:1;scale:1}
+@media (hover:none){.mw-rejilla .mw-go{display:none}
+  /* al tocar, todas las tarjetas visibles se «despiertan»: que no se levanten todas a la vez */
+  .mw-rejilla .mw-card.mw-act:not(:focus-visible){transform:perspective(900px);box-shadow:0 calc(var(--u) * 3) calc(var(--u) * 8) #000b,0 0 0 2px color-mix(in srgb,var(--acc) 45%,#ffffff22)}
+  .mw-rejilla .mw-card.mw-act::after{opacity:0;animation:none}}
+
+/* pantallas bajas (celular horizontal): cabecera mínima para darle el sitio a las tarjetas */
+@media (max-height:430px){
+  .mw-rejilla .mw-top{padding-top:6px;gap:10px}.mw-rejilla .mw-title small{display:none}.mw-rejilla .mw-title h1{font-size:clamp(15px,4.6vh,22px)}
+  .mw-rejilla .mw-track{padding-top:6px;padding-bottom:4px}
+}
+
+/* pantalla vertical: 2 columnas y la lista se desplaza hacia abajo */
+@media (orientation:portrait){
+  .mw-rejilla .mw-track{--cols:2!important;--rows:4!important;container-type:inline-size;overflow-x:hidden;overflow-y:auto;align-content:flex-start;-webkit-overflow-scrolling:touch;
+    --cw:calc((100cqw - var(--gap)) / 2 - .6px)}
+  .mw-rejilla .mw-card{width:var(--cw)}
+  @supports not (width:1cqw){.mw-rejilla .mw-track{--cw:calc((100vw - 28px - var(--gap)) / 2 - .6px)}}
+}
+@media (prefers-reduced-motion:reduce){.mw-rejilla .mw-card{animation:none}}
+
+/* viñeta más ligera: las escenas originales eran altas y se oscurecían mucho abajo; aquí el suelo y la acción se ven */
+.mw-rejilla .mw-vig{background:radial-gradient(circle at var(--mx) var(--my),#ffffff26,transparent 38%),linear-gradient(transparent 60%,#0a061880 100%),linear-gradient(#0a061866,transparent 18%)}
+.mw-rejilla .mw-card .mw-escena::after{box-shadow:inset 0 0 calc(var(--u) * 9) #000a,inset 0 calc(var(--u) * -14) calc(var(--u) * 12) calc(var(--u) * -8) #0008}
+/* la pantalla nunca se desplaza sola de lado (el fondo borroso sobresale un poco y scrollIntoView la corría) */
+.mw-rejilla.mw-root{overflow:hidden;overflow:clip}

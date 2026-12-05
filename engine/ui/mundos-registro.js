@@ -125,22 +125,6 @@
       url: p => 'nivel3.html?' + qs(p)
     },
     {
-      id: 'clasico',
-      nombre: 'Torneo Clásico',
-      nivel: 'CLÁSICO',
-      lema: 'Tu partida original por fases y niveles de tablas.',
-      tablas: 'Todas las tablas', duracion: 'Libre', dificultad: 1,
-      acento: '#ff7a4a', acento2: '#d4472a',
-      cielo: ['#2a0c1e', '#c8552b'],
-      fases: [{ nombre: 'Torneo', far: EN + 'backgrounds/themes/montanas_lava.png', suelo: ['#7a2f1c', '#2a0e0a'] }],
-      props: [],
-      heroe: 'corre',
-      particulas: 'brasas',
-      fueraDeProgreso: true,
-      visible: p => !!(p && p.progreso && (p.progreso.nivel > 0 || p.progreso.puntos > 0)),
-      progreso: () => ({ estado: 'en_curso', estrellas: 0 })
-    },
-    {
       id: 'negativo',
       nombre: 'El Mundo Negativo',
       nivel: 'MUNDO 4',
@@ -165,6 +149,23 @@
         return { estado: est, estrellas: numero(n.estrellas), mejor: numero(n.mejor), veces: numero(n.intentos) };
       },
       url: p => 'nivel4.html?' + qs(p)
+    },
+    {
+      id: 'giratorio',
+      nombre: 'El Diorama Giratorio',
+      nivel: 'MUNDO 5',
+      lema: 'Junta los 3 orbes y cruza el portal. Gira el diorama para alcanzar plataformas lejanas.',
+      tablas: 'Plataformas y giros', duracion: '5–10 min', dificultad: 2,
+      acento: '#5fd4ff', acento2: '#2a7fd1',
+      cielo: ['#1b2a6b', '#6fb8ff'],
+      fases: [{ nombre: 'Islas de hielo', far: EN + 'backgrounds/themes/montanas_ice.png', suelo: ['#8fd0f0', '#2a5a8a'],
+        props: [{ img: N2 + 'extras/isla_cristal.png', x: 10, h: 34, capa: 'medio' }, { img: N2 + 'extras/isla_hielo.png', x: 58, h: 30, capa: 'medio' }, { img: N2 + 'extras/trampolin.png', x: 84, h: 16, capa: 'cerca' }] }],
+      heroe: 'corre',
+      demo: { tipo: 'lateral' },
+      particulas: 'cristales',
+      fueraDeProgreso: true,   // la página aún no guarda avance en el perfil: no cuenta para «X de N mundos» ni bloquea nada
+      progreso: () => ({ estado: 'nuevo', estrellas: 0 }),
+      url: p => 'nivel5-3d.html?' + qs(p)
     },
     {
       id: 'diorama',
@@ -221,6 +222,22 @@
         return { estado: est, estrellas: Math.min(3, Math.floor(numero(n.estrellas) / 12)), veces: numero(n.completados) };
       },
       url: p => 'nivel7.html?' + qs(p)
+    },
+    {
+      id: 'clasico',
+      nombre: 'Torneo Clásico',
+      nivel: 'CLÁSICO',
+      lema: 'Tu partida original por fases y niveles de tablas.',
+      tablas: 'Todas las tablas', duracion: 'Libre', dificultad: 1,
+      acento: '#ff7a4a', acento2: '#d4472a',
+      cielo: ['#2a0c1e', '#c8552b'],
+      fases: [{ nombre: 'Torneo', far: EN + 'backgrounds/themes/montanas_lava.png', suelo: ['#7a2f1c', '#2a0e0a'] }],
+      props: [{ img: EN + 'props/lights/fire_brazier_c.png', x: 16, h: 34, capa: 'medio' }, { img: EN + 'props/structures/ruined_pillars_b.png', x: 66, h: 44, capa: 'medio' }],
+      heroe: 'corre',
+      demo: { tipo: 'lateral' },
+      particulas: 'brasas',
+      fueraDeProgreso: true,
+      progreso: p => ({ estado: p && p.progreso && (numero(p.progreso.nivel) > 0 || numero(p.progreso.puntos) > 0) ? 'en_curso' : 'nuevo', estrellas: 0 })
     }
   ];
 
