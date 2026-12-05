@@ -585,15 +585,64 @@
     try { if (perfil && root.Perfiles) root.Perfiles.actualizar(perfil.id, q => { q.mundos = q.mundos || {}; q.mundos.ultimo = t.m.id; }); } catch (e) {}
     const espera = reducido() ? 80 : 1750;
     setTimeout(() => {
+      mostrarCarga(t.m.nombre, t.m.acento2);      // primero la pantalla de carga, luego se quita el selector: nunca se ve la elección de personaje
       cerrar(true);
       const f = opts.lanzar && opts.lanzar[t.m.id];
       const fresco = (perfil && root.Perfiles && root.Perfiles.obtener(perfil.id)) || perfil;
-      if (f) f(fresco, t.m);
+      if (f) { vigilarNivel(); try { f(fresco, t.m); } catch (e) { ocultarCarga(); throw e; } }
       else if (t.m.url) root.location.href = t.m.url(fresco);
+      else ocultarCarga();
     }, espera);
   }
 
   function quitarCarga() { if (LOAD) { LOAD.remove(); LOAD = null; } }
+
+  // ---------- pantalla de carga del nivel ----------
+  // Al elegir un mundo el selector se cierra, pero el nivel tarda en abrirse (otra página o scripts por descargar).
+  // Sin esto se veía durante unos segundos la pantalla de elegir personaje, como si algo hubiera fallado.
+  // Esta pantalla toma el relevo del iris SIN hueco y se queda hasta que el nivel esté listo (o la página cambie).
+  let CARGANDO = null, VIGIA = 0;
+  function estiloCarga() {
+    if (doc.getElementById('mw-cargando-css')) return;
+    const s = doc.createElement('style'); s.id = 'mw-cargando-css';
+    s.textContent = '.mw-cargando{position:fixed;inset:0;z-index:100001;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;color:#fff;' +
+      'background:radial-gradient(circle,var(--acc2,#e0752d),#120826 75%);opacity:1;transition:opacity .45s ease;font-family:var(--nj-font-ui,system-ui,sans-serif)}' +
+      '.mw-cargando.fuera{opacity:0;pointer-events:none}' +
+      '.mw-cargando small{letter-spacing:.3em;color:#ffe27a;font-size:13px}' +
+      '.mw-cargando h2{margin:0;font-family:var(--nj-font-brand,"Lilita One",sans-serif);font-weight:400;font-size:clamp(24px,6vh,46px);text-shadow:0 0 26px #000}' +
+      '.mw-cargando .mw-cg{width:min(260px,56vw);height:7px;border-radius:9px;background:#0005;overflow:hidden}' +
+      '.mw-cargando .mw-cg i{display:block;height:100%;width:40%;border-radius:9px;background:#fff;animation:mwCgVai 1.15s ease-in-out infinite}' +
+      '.mw-cargando p{margin:4px 0 0;font-size:13px;opacity:.8}' +
+      '@keyframes mwCgVai{0%{transform:translateX(-110%)}100%{transform:translateX(280%)}}' +
+      '@media (prefers-reduced-motion:reduce){.mw-cargando .mw-cg i{animation:none;width:100%}}';
+    doc.head.appendChild(s);
+  }
+  function mostrarCarga(nombre, acc2) {
+    if (!doc) return; estiloCarga(); ocultarCarga(true);
+    const o = el('div', 'mw-cargando', '<small>✦ CARGANDO NIVEL ✦</small><h2></h2><div class="mw-cg"><i></i></div><p>Preparando tu aventura…</p>');
+    o.setAttribute('role', 'status'); o.setAttribute('aria-live', 'polite');
+    if (acc2) o.style.setProperty('--acc2', acc2);
+    o.querySelector('h2').textContent = nombre || '';
+    doc.body.appendChild(o); CARGANDO = o;
+  }
+  function ocultarCarga(ya) {
+    root.clearInterval(VIGIA); VIGIA = 0;
+    const o = CARGANDO; if (!o) return; CARGANDO = null;
+    if (ya) { o.remove(); return; }
+    o.classList.add('fuera'); setTimeout(() => o.remove(), 500);
+  }
+  // Niveles que se abren en esta misma página: se quita sola cuando el nivel clásico ya está en pantalla (S2),
+  // o cuando el lanzador avisa con CargaNivel.ocultar(). Tope de seguridad: 25 s.
+  function vigilarNivel() {
+    const t0 = Date.now(); root.clearInterval(VIGIA);
+    VIGIA = root.setInterval(() => {
+      if (!CARGANDO) { root.clearInterval(VIGIA); VIGIA = 0; return; }
+      const s2 = doc.getElementById('S2'), listo = s2 && s2.classList.contains('on');
+      if ((listo && Date.now() - t0 > 600) || Date.now() - t0 > 25000) ocultarCarga();
+    }, 150);
+  }
+  root.addEventListener('pageshow', e => { if (e.persisted) ocultarCarga(true); });
+  root.CargaNivel = { mostrar: mostrarCarga, ocultar: () => setTimeout(ocultarCarga, 350), activa: () => !!CARGANDO };
 
   function cerrar(silencioso) {
     if (!R) { quitarCarga(); return; } const r = R; R = null;
