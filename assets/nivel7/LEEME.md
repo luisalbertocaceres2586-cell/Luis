@@ -10,3 +10,4 @@ Todos son PNG con transparencia real (recortados de hojas de 8 sprites). Aún NO
 | `poderes/` | tajo de fuego, explosión, ráfaga Sakura, sello, orbes, poder combinado | Poderes de Sakura y Antarez. |
 | `feedback/` | anillo de selección, mano, flechas, inválido, combo, fuegos, farolillo, pétalos | Tutorial táctil y recompensas. |
 | `objetos/` | 32 objetos (obstáculos, pergaminos, cofres, escudos, portales, armas ninja) | Otros niveles / recompensas / obstáculos. |
+| `obstaculos/` | mina (intacta / cargada / derrumbada), roca grande agrietada, roca con musgo, cuenca vacía, cuenca con agua y loto, camino de piedra | Conectados: losas = cuencas (vacía → con agua al encenderse), sellos = rocas (2 golpes grande, 1 golpe musgo), camino bajo la fila final en niveles de pergaminos, mina en el mapa de la Zona 2 según el avance. |

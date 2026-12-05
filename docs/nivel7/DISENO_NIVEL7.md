@@ -18,4 +18,5 @@ Imágenes usadas: `assets/nivel4/objetos/gema_*`, `ui/poderes/{life,rainbowstorm
 
 ## Sprites nuevos (assets/nivel7/)
 Conectados en `nivel7.html` (objeto `FX`): gemas (6 colores con forma propia), efectos de desaparición según la línea (vertical/horizontal/radial) y la cascada, especiales (raya, bomba, arcoíris), poderes de Sakura (ráfaga, sello, kunai) y Antarez (tajo, explosión), orbes de carga en las barras, selección/pista/movimiento inválido, flor y capullo en el Bosque, farolillos en la Noche, portal de pergaminos, vórtice al barajar, fuegos y cofre/campanas al ganar, y un tutorial táctil breve en 7-1 (`?tuto=1` lo fuerza; se omite o se desactiva desde su propio cuadro).
+Obstáculos (`assets/nivel7/obstaculos/`): losas = cuencas de piedra, sellos = rocas, camino bajo la fila final con pergaminos, mina en el mapa de la Zona 2.
 Quedan guardados sin usar (sin mecánica que los pida): `objetos/` restantes (barril, roca, bambú, caja, hielo, escudos, cofres, mapas…), `gemas/gema_morada`, `gema_orbe_naranja` y `gemas/alternativa_v1/`.
