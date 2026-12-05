@@ -1,6 +1,6 @@
 {
  "_nota": "Generado por tools/generar_precache.js (lo hace solo GitHub al publicar). No editar a mano.",
- "v": "7256c9962f",
+ "v": "40d0cd0733",
  "mb": 82.7,
  "codigo": [
   "engine/combate/jefe-cinematica.js",
@@ -22,6 +22,7 @@
   "engine/core/movil-niveles.js",
   "engine/core/orientacion.js",
   "engine/core/precarga-niveles.js",
+  "engine/core/prioridad-carga.js",
   "engine/core/progreso.js",
   "engine/core/sw-registro.js",
   "engine/core/tactil.js",
