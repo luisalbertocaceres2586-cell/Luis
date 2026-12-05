@@ -224,6 +224,33 @@
       url: p => 'nivel7.html?' + qs(p)
     },
     {
+      id: 'burbujas',
+      nombre: 'Burbujas Ninja',
+      nivel: 'MUNDO 8',
+      lema: 'Apunta, rebota y revienta burbujas con gemas. Suelta pergaminos, rompe sellos y lanza los poderes de Sakura y Antarez. 8 subniveles.',
+      tablas: 'Tablas 2–9 (pergaminos y metas)',
+      duracion: '25–40 min',
+      dificultad: 2,
+      acento: '#37c8ff', acento2: '#2a5fd1',
+      cielo: ['#0e1a3a', '#2f6fc0'],
+      fases: [{ nombre: 'Dojo de burbujas', far: EN + 'backgrounds/themes/montanas_night.png', suelo: ['#1c3a7a', '#0a1230'] }],
+      flota: EN + 'backgrounds/themes/montanas_night.png',
+      props: [
+        { img: N1 + 'decorado/farol_templo.png', x: 12, h: 44, capa: 'cerca' },
+        { img: N1 + 'decorado_extra/cerezo_sakura.png', x: 86, h: 58, capa: 'medio' }
+      ],
+      extra: { img: 'assets/nivel7/objetos/obj_d_shuriken_azul_gema.png', lado: 'der', h: 30, y: 0 },
+      heroe: 'corre',
+      demo: { tipo: 'burbujas' },
+      particulas: 'petalos',
+      progreso: p => {
+        const n = (p && p.nivel8) || {};
+        const est = n.completado ? 'completado' : (numero(n.completados) > 0 || numero(n.intentos) > 0 ? 'en_curso' : 'nuevo');
+        return { estado: est, estrellas: Math.min(3, Math.floor(numero(n.estrellas) / 8)), veces: numero(n.completados) };
+      },
+      url: p => 'nivel8.html?' + qs(p)
+    },
+    {
       id: 'clasico',
       nombre: 'Torneo Clásico',
       nivel: 'CLÁSICO',
