@@ -38,7 +38,7 @@ for(const k in F)TX[k]=ld(F[k]);
 for(const k in HF){HT[k]=[];for(let i=0;i<HF[k];i++)HT[k].push(ld('characters/sakura/'+k+'_'+String(i).padStart(2,'0')+'.png'));}
 mgr.onError=u=>console.warn('No cargó',u);
 const go=document.getElementById('go');
-mgr.onLoad=()=>{try{build();go.disabled=false;go.textContent='Jugar';}catch(e){console.error(e);go.textContent='Error: '+e.message;}};
+mgr.onLoad=()=>{try{build();go.disabled=false;go.textContent='Jugar';}catch(e){console.error(e);go.textContent='No se pudo abrir el 3D';var m=document.getElementById('msg');if(m)m.innerHTML='Este dispositivo no pudo iniciar el modo 3D ('+String(e.message).replace(/</g,'&lt;').slice(0,80)+').<br><a href="nivel1.html" style="color:#ffc93c;font-weight:800">Abrir el Nivel 1 normal</a>';}};
 
 function build(){
 const ar=t=>t.image?t.image.width/t.image.height:1;

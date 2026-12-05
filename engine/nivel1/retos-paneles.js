@@ -11,7 +11,7 @@
   /** @type {any} */ let el = null, st = null, def = null, api = null, cv = null, c = null, msgEl = null, btnsEl = null, tituloEl = null;
   let raf = 0, prevEleg = false;
   const sfx = (n, a) => { try { if (window.N1sfx && window.N1sfx[n]) window.N1sfx[n](a); } catch (e) { /* nada */ } };
-  const ahora = () => performance.now() / 1000, contarPista = s => { s.r.pistas = (s.r.pistas || 0) + 1; };
+  const ahora = () => performance.now() / 1000, contarPista = s => { s.r.pistas = (s.r.pistas || 0) + 1; }, contarError = s => { s.r.errores = (s.r.errores || 0) + 1; };
   const MAPA_CANA = { 2: 'bambu_a', 3: 'bambu_b', 4: 'bambu_c', 6: 'bambu_d' };
   const img = n => (api && api.imgs && api.imgs[n]) || null;
 
@@ -68,7 +68,7 @@
   };
   function cruzar() {
     if (!st || st.fin || def !== PUENTE) return; const su = PUENTE.suma(st);
-    if (su !== st.u || st.usadas.length < 2) { decir(su < st.u ? 'Todavía no llega: faltan ' + (st.u - su) : 'Te pasaste por ' + (su - st.u)); sfx('error'); return; }
+    if (su !== st.u || st.usadas.length < 2) { contarError(st); decir(su < st.u ? 'Todavía no llega: faltan ' + (st.u - su) : 'Te pasaste por ' + (su - st.u)); sfx('error'); return; }
     const rr = st.r, sel = st.usadas.slice(); st.fin = performance.now(); st.accion = () => api.armar(rr, sel); sfx('acierto'); decir('¡El puente se arma!'); refrescarBotones();
   }
 
@@ -96,7 +96,7 @@
     },
     mover(s, dx, dy) {
       if (s.fin) return; const RLg = RL(), antes = RLg.sokoCopia(s.sk), res = RLg.sokoMover(s.sk, dx, dy);
-      if (!res.ok) { if (res.agua) { decir('¡El agua no se pisa! Empuja una roca para rellenarla'); sfx('error'); } return; }
+      if (!res.ok) { if (res.agua) { contarError(s); decir('¡El agua no se pisa! Empuja una roca para rellenarla'); sfx('error'); } return; }
       s.hist.push(antes); if (s.hist.length > 400) s.hist.shift(); sfx(res.relleno ? 'acierto' : 'paso');
       if (res.relleno) decir('¡Estanque relleno!');
       if (RLg.sokoResuelto(s.sk)) {
@@ -111,7 +111,7 @@
       s.pista = { d: c.dir, hasta: ahora() + 3 }; decir('Pista: mueve hacia ' + (c.dir[0] > 0 ? 'la derecha' : c.dir[0] < 0 ? 'la izquierda' : c.dir[1] > 0 ? 'abajo' : 'arriba') + ' (faltan ' + c.pasos + ' pasos)');
     },
     deshacer(s) { if (s.fin || !s.hist.length) return; s.sk = s.hist.pop(); sfx('paso'); refrescarBotones(); },
-    reiniciar(s) { if (s.fin) return; s.sk = RL().sokoNuevo(s.niv); s.hist = []; decir('Tablero reiniciado'); refrescarBotones(); },
+    reiniciar(s) { if (s.fin) return; contarError(s); s.sk = RL().sokoNuevo(s.niv); s.hist = []; decir('Tablero reiniciado'); refrescarBotones(); },
     clic(s, x, y) {
       const M = this.medidas(s), cx0 = Math.floor((x - M.ox) / M.t), cy0 = Math.floor((y - M.oy) / M.t); if (cx0 < 0 || cy0 < 0 || cx0 >= s.sk.w || cy0 >= s.sk.h) return;
       const dx = cx0 - s.sk.x, dy = cy0 - s.sk.y; if (!dx && !dy) return; if (Math.abs(dx) >= Math.abs(dy)) this.mover(s, Math.sign(dx), 0); else this.mover(s, 0, Math.sign(dy));
@@ -164,7 +164,7 @@
       else if (code === 'Space' || code === 'Enter') this.girar(s, s.sel); else if (code === 'KeyR') this.reiniciar(s);
     },
     pista(s) { if (s.fin) return; contarPista(s); const i = RL().espejosPista(s.niv, s.o); if (i < 0) return; s.sel = i; s.pista = { i, hasta: ahora() + 3.5 }; decir('Pista: prueba girar el espejo que brilla'); },
-    reiniciar(s) { if (s.fin) return; s.o = s.niv.espejos.map(m => m.o); s.tr = RL().trazar(s.niv, s.o); decir('Espejos como al inicio'); refrescarBotones(); },
+    reiniciar(s) { if (s.fin) return; contarError(s); s.o = s.niv.espejos.map(m => m.o); s.tr = RL().trazar(s.niv, s.o); decir('Espejos como al inicio'); refrescarBotones(); },
     botones(s) { return [{ t: '↻ Girar el espejo marcado', f: () => this.girar(s, s.sel) }, { t: '⟲ Reiniciar', f: () => this.reiniciar(s), sec: 1 }, { t: '💡 Pista', f: () => this.pista(s), sec: 1 }]; }
   };
 
@@ -204,7 +204,7 @@
       if (s.fin) return; const usadas = s.der.filter(q => q === v).length; if (usadas >= s.plan.stock[v]) { decir('Ya no quedan pesas de ' + v); sfx('error'); return; }
       s.der.push(v); sfx('paso'); const su = this.suma(s), tot = s.plan.tabla * s.plan.k;
       if (su === tot) { s.fin = performance.now(); sfx('acierto'); decir('¡Equilibrio! ' + s.plan.tabla + ' × ' + s.plan.k + ' = ' + tot + ' y usaste ' + s.der.length + ' pesas'); s.accion = () => api.resolver(s.r); }
-      else decir(su > tot ? 'Te pasaste por ' + (su - tot) : 'Llevas ' + su + ' en el plato derecho'); refrescarBotones();
+      else { if (su > tot) contarError(s); decir(su > tot ? 'Te pasaste por ' + (su - tot) : 'Llevas ' + su + ' en el plato derecho'); } refrescarBotones();
     },
     clic(s, x, y) {
       const h = s.cajas.find(q => x >= q.x && x <= q.x + q.w && y >= q.y && y <= q.y + q.h); if (!h || s.fin) return;

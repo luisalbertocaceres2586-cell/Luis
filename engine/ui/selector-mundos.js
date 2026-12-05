@@ -590,7 +590,7 @@
       const f = opts.lanzar && opts.lanzar[t.m.id];
       const fresco = (perfil && root.Perfiles && root.Perfiles.obtener(perfil.id)) || perfil;
       if (f) { vigilarNivel(); try { f(fresco, t.m); } catch (e) { ocultarCarga(); throw e; } }
-      else if (t.m.url) root.location.href = t.m.url(fresco);
+      else if (t.m.url) { if (root.PortalNivel) root.PortalNivel.preparar(t.m.nombre, t.m.acento2); root.location.href = t.m.url(fresco); }
       else ocultarCarga();
     }, espera);
   }
@@ -618,7 +618,10 @@
     doc.head.appendChild(s);
   }
   function mostrarCarga(nombre, acc2) {
-    if (!doc) return; estiloCarga(); ocultarCarga(true);
+    if (!doc) return;
+    // Con el módulo del portal (engine/ui/portal-entrada.js) la carga es un portal violeta que sigue igual en la página del nivel.
+    if (root.PortalNivel) { ocultarCarga(true); root.PortalNivel.mostrar({ nombre, acento: acc2, entrada: true }); CARGANDO = { portal: true }; return; }
+    estiloCarga(); ocultarCarga(true);
     const o = el('div', 'mw-cargando', '<small>✦ CARGANDO NIVEL ✦</small><h2></h2><div class="mw-cg"><i></i></div><p>Preparando tu aventura…</p>');
     o.setAttribute('role', 'status'); o.setAttribute('aria-live', 'polite');
     if (acc2) o.style.setProperty('--acc2', acc2);
@@ -628,6 +631,7 @@
   function ocultarCarga(ya) {
     root.clearInterval(VIGIA); VIGIA = 0;
     const o = CARGANDO; if (!o) return; CARGANDO = null;
+    if (o.portal) { if (root.PortalNivel) { if (ya) root.PortalNivel.quitar(); else root.PortalNivel.revelar(); } return; }
     if (ya) { o.remove(); return; }
     o.classList.add('fuera'); setTimeout(() => o.remove(), 500);
   }
@@ -641,7 +645,7 @@
       if ((listo && Date.now() - t0 > 600) || Date.now() - t0 > 25000) ocultarCarga();
     }, 150);
   }
-  root.addEventListener('pageshow', e => { if (e.persisted) ocultarCarga(true); });
+  if (typeof root.addEventListener === 'function') root.addEventListener('pageshow', e => { if (e.persisted) ocultarCarga(true); });
   root.CargaNivel = { mostrar: mostrarCarga, ocultar: () => setTimeout(ocultarCarga, 350), activa: () => !!CARGANDO };
 
   function cerrar(silencioso) {

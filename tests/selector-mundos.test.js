@@ -54,7 +54,7 @@ ok('el Mundo 5 (Diorama Giratorio) está registrado entre el 4 y el 6, abre nive
   const m = Reg.obtener('giratorio'); assert.ok(m && !m.bloqueado && m.fueraDeProgreso && /^nivel5-3d\.html\?/.test(m.url({ id: 'a', avatar: 'sakura' })));
   const e = Sel.estado(base()).find(x => x.mundo.id === 'giratorio'); assert.ok(e, 'aparece para un jugador nuevo'); assert.strictEqual(e.prog.estado, 'nuevo');
   assert.notStrictEqual(Sel.siguiente(base()), 'giratorio', 'no se sugiere como siguiente');
-  const ids = Sel.estado(base()).map(x => x.mundo.id); assert.deepStrictEqual(ids, ['senda', 'viaje', 'farolillos', 'negativo', 'giratorio', 'diorama', 'clasico']);
+  const ids = Sel.estado(base()).map(x => x.mundo.id); assert.deepStrictEqual(ids, ['senda', 'viaje', 'farolillos', 'negativo', 'giratorio', 'diorama', 'gemas', 'clasico']);
 });
 
 console.log('Racha diaria');

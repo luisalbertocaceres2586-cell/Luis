@@ -47,7 +47,7 @@
   }
   /** Marca el reto como resuelto, abre su reja y da el premio. Lo llaman los paneles y las simulaciones. */
   function resolver(r, x) {
-    if (r.resuelto) return; r.resuelto = true; r.t0 = S().t;
+    if (r.resuelto) return; r.resuelto = true; r.t0 = S().t; r.seg = Math.max(0, Math.round(S().t - (r.tIni === undefined ? S().t : r.tIni)));
     S().N.muros.forEach(m => { if (m.tipo === 'reja' && m.id === r.id) m.abierta = true; });
     recompensa(r, x);
     const todos = retos(); if (todos.length && todos.every(q => q.resuelto) && !S().maestroIngenio) maestro(x === undefined ? r.x : x);
@@ -89,7 +89,7 @@
     for (let i = 0; i < 4; i++) { r.enc[i] = Math.max(0, r.enc[i] - dt); r.cd[i] = Math.max(0, r.cd[i] - dt); }
     if (r.resuelto) { r.fase = 'fin'; return; }
     const largo = r.rondas[r.ronda], paso = r.err >= 2 ? 1.2 : .9;   // si falla dos veces, la secuencia se muestra más despacio
-    const mostrar = (t0) => { r.fase = 'mostrar'; r.tm = t0; r.ultI = -1; s.aviso = { t: 2.4, s: 'OBSERVA: ' + r.rondas[r.ronda] + ' luces' }; };
+    const mostrar = (t0) => { if (r.tIni === undefined) r.tIni = s.t; r.fase = 'mostrar'; r.tm = t0; r.ultI = -1; s.aviso = { t: 2.4, s: 'OBSERVA: ' + r.rondas[r.ronda] + ' luces' }; };
     if (r.fase === 'espera') { if (h.x > r.xs[0] - 700 && h.x < r.xs[3] + 400 && h.suelo) mostrar(-.9); return; }
     if (r.fase === 'mostrar') {
       if (Math.abs(h.x - r.x) > 1500) { r.fase = 'espera'; return; }
@@ -130,7 +130,7 @@
     if (r.resuelto) { r.fase = 'rendido'; return; }
     const dentro = h.x > r.a0 - 10 && h.x < r.a1 + 20, mov = Math.abs(h.x - r.ult) > .35 || !h.suelo; r.ult = h.x;
     if (!dentro) { r.fase = 'espalda'; r.tm = 0; r.oculto = false; return; }   // fuera del tramo el ciclo se reinicia para que siempre empiece con la espalda vuelta
-    r.tm += dt;
+    if (r.tIni === undefined) r.tIni = s.t; r.tm += dt;
     if (r.fase === 'espalda' && r.tm >= r.espalda) { r.fase = 'aviso'; r.tm = 0; }
     else if (r.fase === 'aviso' && r.tm >= r.aviso) { r.fase = 'mira'; r.tm = 0; }
     else if (r.fase === 'mira' && r.tm >= r.mira) { r.fase = 'espalda'; r.tm = 0; }
@@ -143,6 +143,13 @@
     if (h.x >= r.a1 && h.suelo) resolver(r, r.gx);
   }
 
+  /** Resumen para el perfil del estudiante y la pantalla final: cuántos retos resolvió y cómo le fue en cada uno (pistas, errores, segundos). */
+  P.resumen = function () {
+    const s = S(); if (!s) return { total: 0, resueltos: 0, pistas: 0, errores: 0, porReto: {} };
+    const rs = retos(), porReto = {}; let pistas = 0, errores = 0;
+    rs.forEach(r => { const e = (r.errores || 0) + (r.err || 0) + (r.vistos || 0), p = r.pistas || 0; pistas += p; errores += e; porReto[r.tipo] = { resuelto: !!r.resuelto, pistas: p, errores: e, segundos: r.seg || 0, intentos: r.intentos || 0 }; });
+    return { total: rs.length, resueltos: rs.filter(r => r.resuelto).length, pistas, errores, maestro: !!s.maestroIngenio, porReto };
+  };
   P.alReaparecer = function () {   // lo resuelto se queda resuelto; lo demás vuelve a empezar su ciclo
     const s = S(); if (!s || !s.N._r) return;
     s.N._r.forEach(r => {
@@ -156,7 +163,7 @@
   // ---------- interacción (tecla E / botón 💬): abre la ventana del reto que tengas delante ----------
   P.activo = () => !!(window.N1retPan && window.N1retPan.activo());
   P.interactuar = function () {
-    const r = cercano(); if (!r || !window.N1retPan) return false;
+    const r = cercano(); if (!r || !window.N1retPan) return false; if (r.tIni === undefined) r.tIni = S().t; r.intentos = (r.intentos || 0) + 1;
     window.N1retPan.abrir(r, { S, core, imgs: im, resolver, armar: P.armar }); return true;
   };
   P.tecla = e => { if (window.N1retPan) window.N1retPan.tecla(e); };
