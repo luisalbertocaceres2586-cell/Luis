@@ -99,6 +99,7 @@
     cv.style.cssText = 'width:min(100vw,177.7vh);height:auto;max-height:100vh;background:#0a0c26';
     root.appendChild(cv); document.body.appendChild(root);
     const cx = cv.getContext('2d');
+    let fxPhaser = null; try { if (window.N2Phaser) fxPhaser = window.N2Phaser.montar(root, cv, () => S, W, H); } catch (e) { fxPhaser = null; }   // capa de partículas con Phaser (opcional)
     const kage = o.heroe === 'kage', hero = kage ? 'kage' : 'sakura';
     // vehículo y tabla se eligen en nivel2.html (se recuerdan en n2cfg); el jefe rota con cada victoria
     let cfg = {}; try { cfg = JSON.parse(localStorage.getItem('n2cfg') || '{}') || {}; } catch (e) {}
@@ -981,7 +982,7 @@
       }, gano ? 1800 : 0);
     }
 
-    function salir() { cancelAnimationFrame(raf); removeEventListener('keydown', kd); removeEventListener('keyup', ku); document.removeEventListener('visibilitychange', vis); root.remove(); (o.onSalir || (() => { try { sessionStorage.setItem('ninja_abrir_mundos', '1'); } catch (e) {} location.href = 'index.html?mundos=1'; }))(); }
+    function salir() { cancelAnimationFrame(raf); if (fxPhaser) fxPhaser.destruir(); removeEventListener('keydown', kd); removeEventListener('keyup', ku); document.removeEventListener('visibilitychange', vis); root.remove(); (o.onSalir || (() => { try { sessionStorage.setItem('ninja_abrir_mundos', '1'); } catch (e) {} location.href = 'index.html?mundos=1'; }))(); }
 
     // ───────────────────────── controles ─────────────────────────
     const lane = n => { if (S && S.est === 'play' && !S.pausa && S.fase !== 'puente') { S.lane = clamp(n, 0, 2); S.laneF = S.lane; } };
