@@ -23,4 +23,7 @@
 @keyframes p3Pulse{50%{opacity:.55;scale:1.06}}
 @media (prefers-reduced-motion:reduce){.p3d *{animation:none!important}}
 
-.p3d-lite .p3d-i{filter:none!important}.p3d-lite .p3d-rays,.p3d-lite .p3d-aura{display:none}.p3d-lite .p3d-world{will-change:auto}
+.p3d-lite .p3d-i{filter:none!important}.p3d-boom{opacity:0!important;mix-blend-mode:screen}.p3d-boom.go{animation:p3Boom 1s ease-out both!important}
+@keyframes p3Boom{0%{scale:.3;opacity:0}25%{opacity:.95}100%{scale:1.35;opacity:0}}
+.p3d-lite .p3d-boom{display:none}
+.p3d-lite .p3d-rays,.p3d-lite .p3d-aura{display:none}.p3d-lite .p3d-world{will-change:auto}
