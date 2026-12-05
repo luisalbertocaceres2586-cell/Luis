@@ -175,6 +175,7 @@
   E.paso = function (dt, hb) {
     const s = S(), h = s.h;
     if (window.N1puz) window.N1puz.paso(dt, hb);   // retos de ingenio: cajas, placas, pilares, puente
+    if (window.N1ret) window.N1ret.paso(dt);   // retos de ingenio v2: puente de bambú, estanque, espejos, balanza, linternas, sigilo
     if (window.N1mec) window.N1mec.paso(dt);   // espejos de luz y balancín de pesas
     s.enemigos.forEach(e => actualizarEnemigo(e, dt, hb));
     s.flechas.forEach(f => { f.x += f.vx * dt; f.t -= dt; if (h.inv <= 0 && cruza(hb, rect(f.x - 22, f.y - 6, 44, 12))) { core.danio('flecha', f.vx > 0 ? 1 : -1); f.t = 0; } s.N.muros.forEach(m => { if (core.muroSolido(m) && cruza(rect(f.x - 6, f.y - 4, 12, 8), m)) f.t = 0; }); });
@@ -189,6 +190,7 @@
   E.alReaparecer = function () {
     const s = S(); if (!s) return; s.flechas = [];
     if (window.N1puz) window.N1puz.alReaparecer();
+    if (window.N1ret) window.N1ret.alReaparecer();
     if (window.N1mec) window.N1mec.alReaparecer();
     s.N.elem.forEach(t => {
       if (t.t === 'emb' && t.estado === 1) { t.estado = 0; abrir([t.idL, t.idR]); s.enemigos.forEach(q => { if (q.emb === t) q.vivo = false; }); core.emboscadaActiva = false; }
@@ -304,6 +306,7 @@
     }
   }
   E.interactuar = function () {
+    if (window.N1ret && window.N1ret.interactuar()) return;   // ventana del reto que tengas delante
     const s = S(), h = s.h; const t = s.N.elem.find(q => q.t === 'npc' && q.who === 'tanuki' && Math.abs(q.x - h.x) < 180); if (!t) return;
     if (t.usos < 2 && s.pergaminos >= 8) { s.pergaminos -= 8; t.usos++; h.vida = Math.min(s.vidaMax, h.vida + 2); core.chispas(t.x, G - 80, 24, '#ff8fb8'); core.texto(t.x, G - 160, '+2 ♥', '#7dff9a'); s.aviso = { t: 1.8, s: '¡GRACIAS, AMIGO!' }; }
   };
@@ -311,10 +314,12 @@
     const s = S(); if (capa === 'enemigos') { s.enemigos.forEach(dibujarEnemigo); const c = cx(); s.flechas.forEach(f => { const x = f.x - s.cam, d = f.vx > 0 ? 1 : -1; c.save(); c.translate(x, f.y); c.scale(d, 1); c.strokeStyle = '#5a3a1a'; c.lineWidth = 4; c.beginPath(); c.moveTo(-22, 0); c.lineTo(16, 0); c.stroke(); c.fillStyle = '#cfd6e0'; c.beginPath(); c.moveTo(24, 0); c.lineTo(12, -7); c.lineTo(12, 7); c.fill(); c.fillStyle = '#d8321f'; c.fillRect(-24, -5, 7, 10); c.restore(); }); }
     s.N.elem.forEach(t => { if (t.x === undefined || Math.abs(t.x - s.h.x) < 1900) dibujarElem(t, capa); });
     if (window.N1puz) window.N1puz.dibujar(capa);
+    if (window.N1ret) window.N1ret.dibujar(capa);
     if (window.N1mec) window.N1mec.dibujar(capa);
   };
   E.luces = function (L) {
     if (window.N1mec) window.N1mec.luces(L);
+    if (window.N1ret) window.N1ret.luces(L);
     const s = S(); s.enemigos.forEach(e => { if (e.vivo && (e.kind === 'fuego' || e.kind === 'fantasma') && Math.abs(e.x - s.h.x) < 900) L.push({ x: e.x, y: e.y, r: 135 }); });
   };
   E.ojos = function () {
@@ -326,6 +331,7 @@
   };
   E.hud = function (c, caja) {
     if (window.N1puz) window.N1puz.hud(c, caja);
+    if (window.N1ret) window.N1ret.hud(c, caja);
     const s = S(); const o = s.enemigos.find(q => q.kind === 'oni' && q.vivo);
     if (core.jefeActivo && o) { caja(W / 2 - 220, H - 60, 440, 32, 10, 'rgba(10,4,30,.7)', '#ff5a3a'); c.fillStyle = '#ff3a3a'; c.fillRect(W / 2 - 214, H - 54, 428 * clamp(o.hp / o.hpMax, 0, 1), 20); c.font = '14px Lilita One,Inter,sans-serif'; c.fillStyle = '#fff'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('ONI ROJO', W / 2, H - 44); }
     const em = s.N.elem.find(t => t.t === 'emb' && t.estado === 1); if (em) { caja(W / 2 - 110, 100, 220, 34, 10, 'rgba(10,4,30,.75)', '#ff9a3a'); c.font = '15px Lilita One,Inter,sans-serif'; c.fillStyle = '#ffe27a'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('GRUPO ' + (em.ola + 1) + '/' + em.olas.length + ' · quedan ' + s.enemigos.filter(q => q.emb === em && q.vivo).length, W / 2, 117); }

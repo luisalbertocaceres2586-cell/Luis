@@ -2,14 +2,15 @@
  * Junta "módulos" (cada uno es un reto distinto) y 16 estaciones de acertijo (algunas son los mecanismos nuevos: espejos de luz y balancín de pesas). Todo son datos; el motor
  * los dibuja y simula. Se puede probar en Node. */
 (/** @param {any} root @param {(...deps: any[]) => any} factory */ function (root, factory) {
-  if (typeof module === 'object' && module.exports) module.exports = factory(require('./ruta.js'), require('./acertijos.js'), require('./mecanismos-logica.js'));
-  else root.GenNivel = factory(root.Ruta, root.Acertijos, root.MecLogica);
-})(typeof globalThis !== 'undefined' ? globalThis : typeof self !== 'undefined' ? self : this, function (Ruta, Ac, Mec) {
+  if (typeof module === 'object' && module.exports) module.exports = factory(require('./ruta.js'), require('./acertijos.js'), require('./mecanismos-logica.js'), require('./retos-logica.js'));
+  else root.GenNivel = factory(root.Ruta, root.Acertijos, root.MecLogica, root.RetosLogica);
+})(typeof globalThis !== 'undefined' ? globalThis : typeof self !== 'undefined' ? self : this, function (Ruta, Ac, Mec, Rl) {
   const G = 560;
 
   // segundos que tarda, de media, un estudiante en cada cosa (para estimar la duración)
   const COSTO = { llano: 6, patrulla: 16, puente: 8, barranco: 12, estacas: 9, escalera: 12, taikos: 16, moviles: 18, fragil: 12, carreta: 26, palanca: 20, emboscada: 32, roca: 24, kunaiR: 15, sierras: 16, viento: 14, ruptura: 12, chimenea: 12,
-    patrullaB: 24, patrullaC: 26, llave: 20, bestias: 24, pasillo: 18, estalactitas: 14, hongos: 14, telaranas: 14, arana: 16, fuegos: 18, estacion: 42, espejos: 120, balancin: 110, tambores: 140, laberinto: 80, jefe: 60, final: 50, placas: 70, pilares: 55, puenteCadena: 80, porton: 10 };
+    patrullaB: 24, patrullaC: 26, llave: 20, bestias: 24, pasillo: 18, estalactitas: 14, hongos: 14, telaranas: 14, arana: 16, fuegos: 18, estacion: 42, espejos: 120, balancin: 110, tambores: 140, laberinto: 80, jefe: 60, final: 50, placas: 70, pilares: 55, puenteCadena: 80, porton: 10,
+    puenteBambu: 70, estanque: 110, espejosRayo: 100, balanzaDojo: 80, linternas: 70, sigilo: 50 };
 
   function generar(params, maestria) {
     const rng = Ruta.crearRng(params.semilla, 'nivel1');
@@ -124,6 +125,58 @@
         elem({ t: 'enlace', accion: 'seg', id: id + '3', placas: [id + 'pc'], x0: s3, len: g, mat: 'seg_bambu', deck: .40, latch: true, gema: 'dorado', x: s3 });
         arco(s1 + 40, s1 + g - 40, G - 120, 3); arco(s3 + 40, s3 + g - 40, G - 120, 3);
         x = fin; especial('puenteCadena', x0, x);
+      },
+      // ---------- RETOS DE INGENIO v2 (retos-logica.js + retos-ingenio.js): solo salen con params.retos (Nivel 1) ----------
+      puenteBambu() {  // un abismo de u tramos y cañas de 2, 3, 4 y 6: se arma el puente sumando justo u (mesa de armado: tecla E)
+        const pl_ = Rl.planPuente(rng.derivar('pb' + N.elem.length)), U = 56, g = pl_.u * U, a = 1000, b = 700, id = 'rp' + N.elem.length, x0 = x;
+        suelo(x, x + a); decorar(x, x + 380); hueco(x + a, x + a + g); suelo(x + a + g, x + a + g + b);
+        N.plat.push({ x: x + a - 20, y: G, w: 0, len: g + 40, tipo: 'puenteSeg', id, zona });   // mide 0 hasta que se arma; el validador usa len
+        elem({ t: 'pista', x: x + 60, msg: 'Un abismo y cañas de bambú: ponte frente a la mesa y pulsa E (o 💬) para armar el puente' });
+        elem({ t: 'reto', tipo: 'puente', id, x: x + 560, mitad: 260, x0, x1: x + a + g + b, gx: x + a, g, U, u: pl_.u, piezas: pl_.piezas, resuelto: false });
+        arco(x + a + 50, x + a + g - 50, G - 50, 5); arco(x + a + g + 120, x + a + g + b - 120, G - 30, 3);
+        x += a + g + b; especial('puenteBambu', x0, x);
+      },
+      estanque() {  // rocas que se empujan para rellenar estanques (3 tableros cada vez más difíciles); al terminar se abre la reja
+        const w = 1700, id = 're' + N.elem.length, x0 = x; suelo(x, x + w); decorar(x, x + 320);
+        elem({ t: 'pista', x: x + 60, msg: 'Un estanque de piedras: ponte frente al pilar y pulsa E (o 💬) para mover las rocas' });
+        elem({ t: 'reto', tipo: 'estanque', id, x: x + 560, mitad: 240, x0, x1: x + w, resuelto: false, etapa: 0, etapas: Rl.SOKOBAN_TIERS.length, vs: Rl.variantes(rng.derivar('es' + N.elem.length), Rl.SOKOBAN_TIERS) });
+        N.muros.push({ x: x + 1300, y: G - 520, w: 36, h: 520, tipo: 'reja', id, abierta: false, zona });
+        arco(x + 760, x + 1200, G - 40, 4);
+        x += w; especial('estanque', x0, x);
+      },
+      espejosRayo() {  // girar espejos para llevar el rayo de luz a los cristales (3 tableros); al terminar se abre la reja
+        const w = 1700, id = 'rs' + N.elem.length, x0 = x; suelo(x, x + w); decorar(x, x + 320);
+        elem({ t: 'pista', x: x + 60, msg: 'Un santuario de espejos: pulsa E (o 💬) frente al farol para guiar el rayo de luz' });
+        elem({ t: 'reto', tipo: 'espejos', id, x: x + 560, mitad: 240, x0, x1: x + w, resuelto: false, etapa: 0, etapas: Rl.ESPEJOS_TIERS.length, vs: Rl.variantes(rng.derivar('em' + N.elem.length), Rl.ESPEJOS_TIERS) });
+        N.muros.push({ x: x + 1300, y: G - 520, w: 36, h: 520, tipo: 'reja', id, abierta: false, zona });
+        arco(x + 760, x + 1200, G - 40, 4);
+        x += w; especial('espejosRayo', x0, x);
+      },
+      balanzaDojo() {  // equilibrar la balanza: tabla × k en un plato y pesas de 1, 2, 5 y 10 (limitadas) en el otro
+        const w = 1700, id = 'rb' + N.elem.length, x0 = x, pl_ = Rl.planBalanza(rng.derivar('bd' + N.elem.length), tablaPara(N.est.length)); suelo(x, x + w); decorar(x, x + 320);
+        elem({ t: 'pista', x: x + 60, msg: 'La balanza del dojo: pulsa E (o 💬) frente a ella y pon pesas hasta equilibrarla' });
+        elem({ t: 'reto', tipo: 'balanza', id, x: x + 560, mitad: 240, x0, x1: x + w, resuelto: false, plan: pl_ });
+        N.muros.push({ x: x + 1300, y: G - 520, w: 36, h: 520, tipo: 'reja', id, abierta: false, zona });
+        arco(x + 760, x + 1200, G - 40, 4);
+        x += w; especial('balanzaDojo', x0, x);
+      },
+      linternas() {  // cuatro linternas se encienden en un orden; hay que repetirlo con tajos (3, 4 y 5 luces); al terminar se abre la reja
+        const w = 1900, id = 'rl' + N.elem.length, x0 = x, pl_ = Rl.planLinternas(rng.derivar('ln' + N.elem.length)); suelo(x, x + w); decorar(x, x + 300);
+        const cx0 = x + 760, xs = [0, 1, 2, 3].map(i => cx0 + i * 190);
+        elem({ t: 'pista', x: x + 60, msg: 'Cuatro linternas: mira con calma el orden en que se encienden y repítelo con tajos o shuriken' });
+        elem({ t: 'reto', tipo: 'linternas', id, x: cx0 + 285, mitad: 420, x0, x1: x + w, xs, seq: pl_.seq, rondas: pl_.rondas, resuelto: false });
+        N.muros.push({ x: x + 1560, y: G - 520, w: 36, h: 520, tipo: 'reja', id, abierta: false, zona });
+        arco(x + 400, x + 700, G - 40, 3); arco(x + 1300, x + 1500, G - 40, 3);
+        x += w; especial('linternas', x0, x);
+      },
+      sigilo() {  // el guardián mira o da la espalda por turnos: avanza cuando no mira y espera quieto (o escóndete en el bambú) cuando mira
+        const P_ = Rl.planSigilo(rng.derivar('sg' + N.elem.length)), pre = 560, a0 = x + pre, a1 = a0 + P_.w, w = pre + P_.w + 640, id = 'rg' + N.elem.length, x0 = x;
+        suelo(x, x + w); decorar(x, x + 380);
+        elem({ t: 'pista', x: x + 60, msg: 'Sombras del guardián: cuando MIRA no te muevas; cuando da la espalda, avanza. El bambú te esconde' });
+        elem({ t: 'reto', tipo: 'sigilo', id, x: (a0 + a1) / 2, mitad: P_.w / 2 + 60, x0, x1: x + w, a0, a1, gx: a1 + 150, esc: P_.escondites.map(e => a0 + e), mira: P_.mira, aviso: P_.aviso, espalda: P_.espalda, resuelto: false });
+        N.muros.push({ x: a1 + 380, y: G - 520, w: 36, h: 520, tipo: 'reja', id, abierta: false, zona });
+        arco(a0 + 120, a1 - 60, G - 30, 7);
+        x += w; especial('sigilo', x0, x);
       },
       porton() {  // portón sellado: se abre cuando tienes las tres gemas (círculo rojo, triángulo azul, cuadrado dorado)
         suelo(x, x + 700); const id = 'pt' + N.elem.length;
@@ -257,6 +310,10 @@
       cueva: ['pasillo', 'pasillo', 'bestias', 'llave', 'ruptura', 'estalactitas', 'telaranas', 'fuegos', 'hongos', 'arana', 'emboscada', 'carreta', 'palanca', 'kunaiR', 'sierras', 'moviles', 'fragil', 'taikos']
     };
 
+    if (params.retos) {   // Nivel 1: los 6 retos nuevos de ingenio (3 en el bosque, 2 en la cueva y 1 en el templo)
+      MUST.bosque.push('puenteBambu', 'estanque', 'sigilo'); MUST.cueva.push('linternas', 'espejosRayo'); MUST.templo.push('balanzaDojo');
+    }
+
     // ---------------- ESTACIONES ----------------
     const MECS = ['encender_farol', 'romper_bloques', 'diana', 'piedras', 'empujar_carreta'];
     let mecAnt = null, nEst = 0;
@@ -384,7 +441,7 @@
     cueva: { grande: ['arco'], medio: ['cristal', 'hongo', 'hongoGigante', 'columna', 'floresLuz', 'altar', 'paredMineral'] } };
   const PREMIABLE = { cerezo: 'pergaminos', helechos: 'pergaminos', rocas: 'pergaminos', toro: 'pergaminos', fuente: 'cura' };   // se abren de un tajo (solo bosque)
   const AVISO_ENEM = { arquero: '¡Un arquero! Salta sus flechas', lancero: '¡Un lancero embiste!', tengu: '¡Cuervos tengu en el aire!', rana: '¡Ranas que saltan!', kappa: '¡Un kappa!', zorro: '¡Un zorro veloz!', ninjaAtk: '¡Ninjas que embisten!', ninja: 'Hay ninjas adelante' };
-  const AVISO_ELEM = { roca: '¡Una roca gigante te perseguirá! Corre', emb: '¡Emboscada! Prepárate', sierra: 'Sierras de shuriken: mira el ritmo', kunaiR: 'Kunai a ritmo: espera y pasa', viento: 'Una corriente de viento te sube', carreta: 'Empuja la carreta contra el muro', palanca: 'Busca la palanca para abrir la reja', jefe: '¡El Oni rojo te espera!', porton: 'Un portón sellado con tres gemas' };
+  const AVISO_ELEM = { roca: '¡Una roca gigante te perseguirá! Corre', emb: '¡Emboscada! Prepárate', sierra: 'Sierras de shuriken: mira el ritmo', kunaiR: 'Kunai a ritmo: espera y pasa', viento: 'Una corriente de viento te sube', carreta: 'Empuja la carreta contra el muro', palanca: 'Busca la palanca para abrir la reja', jefe: '¡El Oni rojo te espera!', porton: 'Un portón sellado con tres gemas', reto: 'Un reto de ingenio: piensa antes de actuar' };
   function repartirDeco(N, rng) {
     const R = [], res = (a, b) => R.push([a, b]);
     N.est.forEach(e => {
@@ -402,6 +459,7 @@
       else if (e.t === 'emb' || e.t === 'jefe') res(e.x0 - 60, e.x1 + 60);
       else if (e.t === 'carreta') res(e.min - 40, e.max + e.w + 40);
       else if (e.t === 'pista' || e.t === 'enlace' || e.t === 'porton') { /* marcas invisibles o ya cubiertas por su muro */ }
+      else if (e.t === 'reto') res(e.x - (e.mitad || 240), e.x + (e.mitad || 240));
       else if (e.t === 'placa' || e.t === 'pilar') res(e.x - 95, e.x + 95);
       else if (e.t === 'tablero') res(e.x - 190, e.x + 190);
       else if (e.t === 'caja') res(e.x - 140, e.x + 140);
@@ -480,6 +538,18 @@
       if (e.mecanica === 'tambores' && !(e.tam && e.objetos.length === e.tam.n && e.tam.n >= 3 && e.tam.n <= 6 && e.objetos.some(o => o.k === e.tam.n - 1 && o.valor === e.tam.t * e.tam.n) && e.objetos.some((o, i) => o.k !== i))) f.push('tambores mal');
       if (e.mecanica === 'balancin' && !(e.bal && e.bal.b * e.bal.t === e.bal.N && e.bal.b >= 2 && e.bal.b <= 8)) f.push('balancin mal');
     });
+    if (N.params && N.params.retos) {   // retos de ingenio v2: los seis deben estar y cada uno con sus datos
+      const tipos = N.elem.filter(e => e.t === 'reto').map(e => e.tipo).sort().join(',');
+      if (tipos !== 'balanza,espejos,estanque,linternas,puente,sigilo') f.push('retos de ingenio: ' + tipos);
+      N.elem.filter(e => e.t === 'reto').forEach(e => {
+        if (e.tipo !== 'puente' && !N.muros.some(m => m.tipo === 'reja' && m.id === e.id)) f.push('reto sin reja ' + e.tipo);
+        if (e.tipo === 'puente' && (!(e.piezas && e.piezas.length >= 5) || !Rl.solucionPuente({ u: e.u, piezas: e.piezas }) || !N.plat.some(p => p.tipo === 'puenteSeg' && p.id === e.id))) f.push('puente sin solución');
+        if (e.tipo === 'balanza' && !Rl.balanzaSolucion(e.plan)) f.push('balanza sin solución');
+        if ((e.tipo === 'estanque' || e.tipo === 'espejos') && !(e.vs && e.vs.length === e.etapas && e.etapas === 3)) f.push('tableros sin sortear ' + e.tipo);
+        if (e.tipo === 'linternas' && !(e.xs.length === 4 && e.seq.length >= 5)) f.push('linternas mal');
+        if (e.tipo === 'sigilo' && !(e.esc.length === 3 && Rl.sigiloFactible({ escondites: e.esc.map(q => q - e.a0), espalda: e.espalda, aviso: e.aviso }, 200))) f.push('sigilo imposible');
+      });
+    }
     for (let i = 1; i < N.suelo.length; i++) if (N.suelo[i].x0 < N.suelo[i - 1].x1) f.push('suelos solapados');
     const esperadas = N.params && N.params.templo ? 22 : 16;   // 8 + 8 (bosque y cueva) + 6 del Templo
     if (N.est.length !== esperadas) f.push('faltan estaciones: ' + N.est.length + ' (esperadas ' + esperadas + ')');

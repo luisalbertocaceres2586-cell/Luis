@@ -92,7 +92,7 @@
     const hm = sakura ? 'SAKURA_EVE_MANIFEST' : 'ANTAREZ_MANIFEST';
     const manifestPath = sakura ? 'assets/characters/sakura_assets/sakura/manifest.js' : 'assets/characters/antarez/manifest.js?v=an2';
     if (!window[hm]) await cargarScript(manifestPath);
-    if (sakura && persp()) { try { if (!window.SAKURA_PERSP_MANIFEST) await cargarScript('assets/characters/sakura_persp/manifest.js?v=1'); await cargarScript('assets/characters/sakura_persp/eve.js?v=1'); } catch (e) { } }   // Sakura con las hojas nuevas (?persp=1)
+    if (sakura && persp()) { try { if (!window.SAKURA_PERSP_MANIFEST) await cargarScript('assets/characters/sakura_persp/manifest.js?v=1'); await cargarScript('assets/characters/sakura_persp/eve.js?v=2'); } catch (e) { } }   // Sakura con las hojas nuevas (?persp=1)
     let M = window[hm]; if (!M) throw new Error('No se encontró el manifest de ' + heroe);
     if (!sakura) M = adaptarAntarez(M);
     const base = M.base || 'assets/characters/' + (sakura ? heroe : 'antarez') + '/';
@@ -126,7 +126,7 @@
       ? { params: { semilla: o.semilla || plan.semilla, dificultad: 3, preguntas: 16, tablas: [4, 5, 6], tema: 'desierto-noche', enemySpeed: 1.35, variante: 'A' } }
       : plan.opciones.find(x => x.acto === 'bosque') || plan.ultimo;
     const maestria = Acertijos.crearMaestria(o.perfil && o.perfil.maestria ? o.perfil.maestria : {});
-    const N = GenNivel.generar(Object.assign({}, op.params, { preguntas: 16, templo: !nivel2 }), maestria);
+    const N = GenNivel.generar(Object.assign({}, op.params, { preguntas: 16, templo: !nivel2, retos: !nivel2 }), maestria);
     if (nivel2) N.enem.forEach(e => { if (e.vx) e.vx *= op.params.enemySpeed; if (e.kind === 'ninjaAtk') e.chargeSpeed = 620; });
     const visto = Object.assign({}, o.perfil && o.perfil.tutoriales);
     S = {
@@ -224,7 +224,7 @@
   core.pulsar = pulsar; core.soltar = soltar;
   function onKey(e) {
     if (!S) return;
-    if (S.eligiendo) { e.preventDefault(); e.stopImmediatePropagation(); if (window.N1hab) N1hab.tecla(e); return; }
+    if (S.eligiendo) { e.preventDefault(); e.stopImmediatePropagation(); if (window.N1ret && N1ret.activo()) N1ret.tecla(e); else if (window.N1hab) N1hab.tecla(e); return; }
     if (e.code === 'KeyM' && window.NJAudio) { alternarSonido(); e.stopImmediatePropagation(); return; }   // M: silencio global
     if (CTRL.indexOf(e.code) >= 0) e.preventDefault();
     if (e.code === 'Escape' || e.code === 'KeyP') { if (S.apunta) { S.apunta = null; } else if (!S.fin) S.pausa = !S.pausa; return; }

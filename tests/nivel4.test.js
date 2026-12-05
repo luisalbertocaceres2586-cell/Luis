@@ -59,9 +59,9 @@ ok('una casilla fantasma que se solidifica con alguien dentro espera (no atrapa)
 });
 
 console.log('Salas del mundo');
-ok('hay 4 salas y cada una tiene mapa 9×9 con héroe y portal', () => {
-  assert.strictEqual(S.salas.length, 4);
-  S.salas.forEach(s => { assert.strictEqual(s.mapa.length, 9); s.mapa.forEach(f => assert.strictEqual(f.length, 9)); const j = s.mapa.join(''); assert.ok(j.includes('H') && j.includes('X'), s.nombre); });
+ok('hay 11 salas y cada mapa (o fase de jefe) es de 9×9 con héroe y portal', () => {
+  assert.strictEqual(S.salas.length, 11);
+  S.salas.forEach(s => (s.fases ? s.fases.map(f => f.mapa) : [s.mapa]).forEach(m => { assert.strictEqual(m.length, 9); m.forEach(f => assert.strictEqual(f.length, 9)); const j = m.join(''); assert.ok(j.includes('H') && j.includes('X'), s.nombre); }));
 });
 ok('TODAS las salas tienen solución y esta gana de verdad', () => {
   S.salas.forEach((s, i) => {
@@ -89,6 +89,73 @@ ok('la respuesta correcta está entre las losas y los distractores son distintos
     E.retos.filter(r => r.tipo === 'sec').forEach(r => { assert.deepStrictEqual(r.orden.map(p => r.pads[p].n), r.orden.map((_, i) => r.T * (i + 1))); });
   }
 });
+
+console.log('Piezas nuevas: caja, llave, placa, portales, pinchos móviles, límite de giros y jefe');
+const suelo = (huecos) => { const c = []; for (let x = 1; x <= 7; x++) c.push([x, 7, '#']); return c.concat(huecos); };   // suelo en la fila 7: se camina por la fila 6
+ok('la caja se empuja caminando y cae con la gravedad; no se empuja contra pared ni contra otra caja', () => {
+  const E = L.crear(sala(con([[2, 7, 'H'], [3, 7, 'B']]))); const r = L.aplicar(E, 'R');
+  assert.ok(r.valida && r.ev.some(e => e.t === 'empuja')); assert.deepStrictEqual([E.hero.x, E.cajas[0].x], [3, 4]);
+  const F = L.crear(sala(con([[4, 3, 'B'], [1, 7, 'H']]))); L.aplicar(F, 'R'); assert.strictEqual(F.cajas[0].y, 7, 'la caja cae al suelo');
+  const G = L.crear(sala(con([[2, 7, 'H'], [3, 7, 'B'], [4, 7, 'B']]))); assert.strictEqual(L.aplicar(G, 'R').valida, false, 'dos cajas seguidas no se empujan');
+  const W = L.crear(sala(con([[6, 7, 'H'], [7, 7, 'B']]))); assert.strictEqual(L.aplicar(W, 'R').valida, false, 'contra la pared tampoco');
+});
+ok('la caja tapa unos pinchos: sin ella caminar sobre el hueco mata, con ella se pasa por encima', () => {
+  const base = suelo([[4, 7, '^'], [1, 6, 'H']]);
+  const sin = L.crear(sala(con(base))); L.aplicar(sin, 'R'); L.aplicar(sin, 'R'); L.aplicar(sin, 'R'); assert.ok(sin.muerto, 'cae en los pinchos');
+  const E = L.crear(sala(con(base.concat([[2, 6, 'B']])))); L.aplicar(E, 'R'); L.aplicar(E, 'R');
+  assert.deepStrictEqual([E.cajas[0].x, E.cajas[0].y], [4, 7], 'la caja cae dentro del hueco de pinchos'); assert.ok(!E.muerto);
+  L.aplicar(E, 'R'); L.aplicar(E, 'R'); assert.ok(!E.muerto, 'cruza por encima de la caja'); assert.deepStrictEqual([E.hero.x, E.hero.y], [5, 6]);
+});
+ok('la llave abre su puerta para siempre; sin ella la puerta no deja pasar', () => {
+  const E = L.crear(sala(con([[1, 7, 'H'], [3, 7, 'K'], [5, 7, 'D']]))); L.aplicar(E, 'R'); L.aplicar(E, 'R');
+  assert.strictEqual(E.llaves, 1); L.aplicar(E, 'R'); assert.ok(L.aplicar(E, 'R').valida, 'la puerta dorada ya no bloquea'); assert.strictEqual(E.hero.x, 5);
+  const F = L.crear(sala(con([[4, 7, 'H'], [5, 7, 'D']]))); assert.strictEqual(L.aplicar(F, 'R').valida, false);
+  const G = L.crear(sala(con([[4, 7, 'H'], [5, 7, 'G'], [2, 7, 'K']]))); assert.strictEqual(L.aplicar(G, 'R').valida, false, 'la llave dorada no abre la puerta roja');
+});
+ok('la placa de peso abre su puerta solo mientras algo la pisa (la caja sirve)', () => {
+  const m = con([[4, 7, 'H'], [2, 7, 'T'], [5, 7, 'P']]).map(f => f.split('')); const E = L.crear(sala(m.map(f => f.join('')))); E.cajas.push({ x: 2, y: 7 });
+  assert.ok(L.aplicar(E, 'R').valida, 'con la caja sobre la placa la puerta está abierta');
+  const F = L.crear(sala(m.map(f => f.join('')))); assert.strictEqual(L.aplicar(F, 'R').valida, false, 'sin nada sobre la placa, cerrada');
+});
+ok('los portales gemelos teletransportan y no rebotan; se vuelve a caer al salir', () => {
+  const E = L.crear(sala(con([[1, 7, 'H'], [3, 7, 'W'], [6, 3, 'Z']]))); L.aplicar(E, 'R'); const r = L.aplicar(E, 'R');
+  assert.ok(r.ev.some(e => e.t === 'portal')); assert.deepStrictEqual([E.hero.x, E.hero.y], [6, 7], 'sale por Z y cae al suelo');
+  const F = L.crear(sala(con([[1, 7, 'H'], [3, 7, 'W'], [6, 7, 'Z']]))); L.aplicar(F, 'R'); L.aplicar(F, 'R'); assert.strictEqual(F.hero.x, 6, 'no vuelve a entrar por el portal de salida');
+});
+ok('los pinchos móviles patrullan un paso por acción, rebotan en la pared y matan al tocarte', () => {
+  const E = L.crear(sala(con([[1, 7, 'H'], [4, 3, 'M']]))); const xs = []; ['R', 'R', 'R', 'R', 'R'].forEach(a => { L.aplicar(E, a); xs.push(E.moviles[0].x); });
+  assert.deepStrictEqual(xs, [5, 6, 7, 6, 5], 'avanza y rebota');
+  const F = L.crear(sala(con([[5, 7, 'H'], [3, 7, 'M']]))); L.aplicar(F, 'L'); assert.ok(F.muerto, 'el pincho móvil alcanza al héroe');
+  const G = L.crear(sala(con([[2, 7, 'H'], [4, 7, 'M']]))); L.aplicar(G, 'R'); assert.ok(G.muerto || G.moviles[0].x !== 4);
+});
+ok('límite de giros: al llegar al máximo los giros son inválidos (y avisa)', () => {
+  const E = L.crear(Object.assign(sala(con([[3, 7, 'H']])), { maxGiros: 1 })); assert.ok(L.aplicar(E, 'CW').valida);
+  const r = L.aplicar(E, 'CW'); assert.strictEqual(r.valida, false); assert.strictEqual(r.sinGiros, true); assert.ok(L.aplicar(E, 'L').valida || true);
+});
+ok('cada pieza nueva es IMPRESCINDIBLE en su sala (sin ella no hay solución o es más larga)', () => {
+  const sol = i => { const d = S.copia(i); return L.resolver(L.crear(d)); };
+  const sin = (i, c, por) => { const d = S.copia(i); d.mapa = d.mapa.map(f => f.split(c).join(por || '.')); return L.resolver(L.crear(d)); };
+  const peor = (i, c, por) => { const a = sol(i), b = sin(i, c, por); return !b || b.length > a.length; };
+  assert.ok(peor(4, 'B'), 'sala 5: la caja'); assert.ok(peor(5, 'B'), 'sala 6: las cajas'); assert.ok(!sin(6, 'D', '#'), 'sala 7: la puerta dorada');
+  assert.ok(!sin(7, 'B'), 'sala 8: la caja sobre la placa'); assert.ok(!sin(8, 'W'), 'sala 9: los portales');
+});
+ok('sala 10: la solución respeta el límite de giros y está dentro de él', () => {
+  const d = S.copia(9); assert.strictEqual(d.maxGiros, 6); const sol = L.resolver(L.crear(d)); assert.ok(sol.filter(a => a === 'CW' || a === 'CCW').length <= 6);
+});
+ok('jefe: al restaurar el cristal el Guardián REORDENA la sala (3 fases, la fase espera a la animación)', () => {
+  const d = S.copia(10), E = L.crear(d); L.rellenar(E, d.tablas); assert.strictEqual(E.fases.length, 3); assert.strictEqual(E.fase, 0);
+  const pl = L.plan(E), F = L.clonar(E); let vistas = 0, mapas = new Set([F.mapa.join('|')]);
+  pl.sol.forEach(a => { const r = L.aplicar(F, a, true); if (r.ev.some(e => e.t === 'fase')) { assert.ok(F.faseLista, 'pendiente hasta que termine la animación'); L.reordenar(F); vistas++; assert.strictEqual(F.rest, 0); assert.strictEqual(F.r, 0); mapas.add(F.mapa.join('|')); } });
+  assert.strictEqual(vistas, 2); assert.strictEqual(mapas.size, 3, 'cada fase es una sala distinta'); assert.ok(F.gana); assert.strictEqual(F.errores, 0);
+  const G = L.crear(S.copia(10)); L.rellenar(G, d.tablas); L.plan(G).sol.forEach(a => L.aplicar(G, a)); assert.ok(G.gana, 'sin animación el cambio de fase es automático');
+});
+ok('la clave del solucionador distingue cajas, pinchos móviles, llaves, giros y fase', () => {
+  const E = L.crear(sala(con([[1, 7, 'H'], [3, 7, 'B'], [4, 3, 'M'], [6, 7, 'K']]))), k0 = L.clave(E);
+  const A = L.clonar(E); A.cajas[0].x = 4; assert.notStrictEqual(L.clave(A), k0); const B = L.clonar(E); B.moviles[0].x = 5; assert.notStrictEqual(L.clave(B), k0);
+  const C = L.clonar(E); C.llaves = 1; assert.notStrictEqual(L.clave(C), k0);
+  const D = L.crear(Object.assign(sala(con([[1, 7, 'H']])), { maxGiros: 3 })), kd = L.clave(D); L.aplicar(D, 'CW'); L.aplicar(D, 'CCW'); assert.notStrictEqual(L.clave(D), kd, 'gastar giros cambia el estado');
+});
+
 console.log('Arte del Mundo 4');
 ok('todas las imágenes de assets/nivel4 que usa el juego existen', () => {
   const fs = require('fs'), path = require('path'), src = fs.readFileSync(path.join(__dirname, '../engine/nivel4/negativo.js'), 'utf8');
@@ -105,7 +172,7 @@ ok('plan(): en TODAS las salas la ayuda gana SIN pisar ninguna losa equivocada y
   S.salas.forEach((_, i) => {
     const d = S.copia(i), E = L.crear(d); L.rellenar(E, d.tablas); const p = L.plan(E); assert.ok(p && p.sol.length > 0, 'sala ' + (i + 1));
     const F = L.clonar(E); p.sol.forEach(a => L.aplicar(F, a)); assert.ok(F.gana, 'el plan gana en la sala ' + (i + 1)); assert.strictEqual(F.errores, 0, 'sin errores en la sala ' + (i + 1));
-    assert.deepStrictEqual(p.orden.slice().sort(), d.retos.map(r => r.cristal).sort(), 'un cristal por reto en la sala ' + (i + 1));
+    const retosDe = d.fases ? [].concat.apply([], d.fases.map(f => f.retos)) : d.retos; assert.deepStrictEqual(p.orden.slice().sort(), retosDe.map(r => r.cristal).sort(), 'un cristal por reto en la sala ' + (i + 1));
   });
 });
 ok('plan(): sirve desde cualquier punto (tras un paso sigue habiendo plan más corto) y da null si no hay salida', () => {

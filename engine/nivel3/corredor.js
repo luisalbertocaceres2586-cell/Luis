@@ -495,6 +495,10 @@
       const k = row.T + 'x' + row.n; S.fallos[k] = (S.fallos[k] || 0) + 1; const h = (S.hechos = S.hechos || {}); (h[k] = h[k] || { a: 0, e: 0 }).e++;
       if (!row.repaso && !S.repasos.some(x => x.q.T === row.T && x.q.n === row.n)) S.repasos.push({ q: row.q0, espera: 1 });
     }
+    function petalosRafaga(x, y, n, c1, c2) {   // ráfaga de pétalos al acertar o tomar un poder (no hay copias del personaje; en modo ligero no se dibuja)
+      if (S.lite) return; S.petalos = S.petalos || [];
+      for (let i = 0; i < n && S.petalos.length < 44; i++) S.petalos.push({ x: x + R(-14, 14), y: y + R(-10, 10), vx: R(-170, 170), vy: R(-300, -70), t: 0, life: R(0.9, 1.5), r: R(6, 11), rot: R(0, 6.3), vr: R(-7, 7), ph: R(0, 6.3), c: Math.random() < 0.5 ? c1 : c2 });
+    }
     function recoge(it, x, y) {
       const row = it.row; it.tomado = true; row.res = true;
       if (row.reto) { recogeReto(it, row, x, y); return; }
@@ -506,7 +510,7 @@
         { const k = row.T + 'x' + row.n, h = (S.hechos = S.hechos || {}); (h[k] = h[k] || { a: 0, e: 0 }).a++; }
         S.aciertos++; S.racha++; S.mejorRacha = Math.max(S.mejorRacha, S.racha); const gan = row.repaso ? 3 : 5 + Math.min(S.racha, 5);
         S.monedas += gan; S.puntos += 10 + Math.min(S.racha, 10) * 2; S.alegre = 1.1; S.alegreT = S.t; S.pista = null;
-        sfx.bien(S.racha - 1); fx('fx_dest', x, y, 0.6, 120, 270); chispas(x, y, '#ffe27a', 28); chispas(x, y, '#ffffff', 10); anillo(x, y, '#ffd35a', 1.3); S.flashB = Math.max(S.flashB, 0.12);
+        sfx.bien(S.racha - 1); fx('fx_dest', x, y, 0.6, 120, 270); chispas(x, y, '#ffe27a', 28); chispas(x, y, '#ffffff', 10); anillo(x, y, '#ffd35a', 1.3); petalosRafaga(x, y, 10 + Math.min(S.racha, 8), '#ffd0e6', '#ff9ccb'); S.flashB = Math.max(S.flashB, 0.12);
         if (S.racha % 3 === 0) { S.items.push({ k: 'pat', d: row.d + 8, lane: S.tl, tomado: false }); toast('¡' + S.racha + ' seguidas! 🛹 ¡Premio!', '#7dffb0', 1.8); }
         else toast(['¡Bien!', '¡Eso es!', '¡Perfecto!', '¡Genial!'][RI(0, 3)] + ' +' + gan + ' 🪙', '#7dffb0', 1.2);
       } else {
@@ -546,7 +550,7 @@
     }
     // ── v10: poderes, combo y choques ──
     function darPoder(x, y) {
-      const k = ['dash', 'iman', 'escudo'][S.nPod++ % 3]; sfx.poder(); chispas(x, y, '#d9b3ff', 26); anillo(x, y, '#d9b3ff', 1.4); S.puntos += 20; S.monedas += 5; S.flashB = Math.max(S.flashB, 0.1);
+      const k = ['dash', 'iman', 'escudo'][S.nPod++ % 3]; sfx.poder(); chispas(x, y, '#d9b3ff', 26); anillo(x, y, '#d9b3ff', 1.4); anillo(x, y, '#ffffff', 2.4); petalosRafaga(x, y, 18, '#e6ccff', '#b98cff'); S.puntos += 20; S.monedas += 5; S.flashB = Math.max(S.flashB, 0.1);
       if (k === 'dash') { S.dash = 3; S.inv = Math.max(S.inv, 0.3); toast('⚡ ¡DASH NINJA! 3 s', '#7fe9ff', 2.2); }
       else if (k === 'iman') { S.iman = 10; toast('🧲 ¡Imán de monedas!', '#e0c8ff', 2); }
       else { S.escudo = 12; toast('🛡 ¡Escudo!', '#9ad7ff', 2); }
@@ -659,10 +663,11 @@
     function paso(dt) {
       if (!S || !S.corriendo || S.pausa) return;
       dt = Math.min(dt, 0.05); S.t += dt;
+      if (!S.introHecho && S.t >= 0.8) { S.introHecho = true; const cx = W / 2 + (S.px - 1) * LW; chispas(cx, PY - 6, '#ffe9b8', 14); anillo(cx, PY, '#ffffff', 1.2); petalosRafaga(cx, PY - 120, 10, '#ffd0e6', '#ff9ccb'); }   // aterriza tras la entrada
       if (S.fin) {
         if (S.celeb != null) S.px += clamp(1 - S.px, -dt * 3, dt * 3);
         for (const p of S.parts) { p.t += dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 700 * dt; } S.parts = S.parts.filter(p => p.t < p.life); for (const e of S.fx) e.t += dt; S.fx = S.fx.filter(e => e.t < e.dur); for (const r of S.rings) r.t += dt; S.rings = S.rings.filter(r => r.t < r.dur);
-        if (S.celeb != null && S.t - S.celeb < 2.3) { S.confT = (S.confT || 0) - dt; if (S.confT <= 0) { S.confT = 0.22; const cx = W / 2 + (S.px - 1) * LW; chispas(cx + R(-60, 60), PY - 230, ['#ffe27a', '#ff9ad5', '#7dffb0', '#9ad7ff'][RI(0, 3)], 14); } }
+        if (S.celeb != null && S.t - S.celeb < 2.3) { S.confT = (S.confT || 0) - dt; if (S.confT <= 0) { S.confT = 0.22; const cx = W / 2 + (S.px - 1) * LW; chispas(cx + R(-60, 60), PY - 230, ['#ffe27a', '#ff9ad5', '#7dffb0', '#9ad7ff'][RI(0, 3)], 14); petalosRafaga(cx + R(-90, 90), PY - 250, 7, '#ffd0e6', '#ff9ccb'); } }
         return;
       }
       // la pista se frena sola al llegar a la plaza de pregunta y espera (sin reloj) hasta que el niño decida
@@ -846,6 +851,15 @@
       S.polvoT -= dt; if (S.polvoT <= 0 && S.cae <= 0 && S.jh <= S.base + 1) { S.polvoT = S.slide > 0 ? 0.025 : 0.07; const hx = W / 2 + (S.px - 1) * LW; S.polvo.push({ x: hx + R(-16, 16), y: PY - S.base - 2 + R(-3, 3), vx: R(-35, 35), vy: R(-70, -25), life: R(0.35, 0.6), t: 0, r: R(6, 12) }); }
       for (const p of S.polvo) { p.t += dt; p.x += p.vx * dt; p.y += p.vy * dt; p.r += dt * 14; } S.polvo = S.polvo.filter(p => p.t < p.life); S.ondas = (S.ondas || []).filter(o => (o.t += dt) < 0.45); S.bump = Math.max(0, (S.bump || 0) - dt * 3.5); escalones(dt);
       for (const r of S.rings) r.t += dt; S.rings = S.rings.filter(r => r.t < r.dur);
+      { // pétalos de cerezo que se desprenden del pelo y la bufanda (más al ir rápido, en dash o en racha); no hay copias del personaje
+        S.petalos = S.petalos || [];
+        if (!S.lite && S.celeb == null && !S.plaza && !S.fin && S.cae <= 0) {
+          const vel = clamp((S.v - CFG.VEL0) / (CFG.VEL_MAX - CFG.VEL0), 0, 1), rate = 2.5 + 9 * vel + (S.dash > 0 ? 16 : 0) + (S.racha >= 4 ? 5 : 0);
+          if (S.petalos.length < 26 && Math.random() < dt * rate) { const hx = W / 2 + (S.px - 1) * LW; const lado = Math.random() < 0.5 ? -1 : 1; S.petalos.push({ x: hx + lado * R(36, 84), y: PY - (S.jh || 0) - R(90, 210), vx: lado * R(15, 70), vy: R(10, 45), t: 0, life: R(0.9, 1.6), r: R(5, 9), rot: R(0, 6.3), vr: R(-5, 5), ph: R(0, 6.3), c: Math.random() < 0.5 ? '#ffd0e6' : '#ff9ccb' }); }
+        }
+        for (const p of S.petalos) { p.t += dt; p.x += (p.vx + Math.sin(p.t * 5 + p.ph) * 32) * dt; p.y += (p.vy + 150 * p.t) * dt; p.rot += p.vr * dt; }
+        S.petalos = S.petalos.filter(p => p.t < p.life);
+      }
       const n2 = S.lite ? 0 : 16; while (S.lineas.length < n2) S.lineas.push({ a: 0, r: R(60, 900), l: 100, reset: true }); if (S.lineas.length > n2) S.lineas.length = n2;
       for (const l of S.lineas) { if (l.reset || l.r > 1100) { l.a = Math.PI / 2 + (Math.random() < 0.5 ? -1 : 1) * R(0.42, 1.1); l.r = R(80, 260); l.l = R(70, 170); l.reset = false; } l.r += (650 + S.v * 80) * dt; }
     }
@@ -1431,7 +1445,8 @@
       if (inclina) ctx.rotate(clamp((S.tl - S.px) * 0.16, -0.2, 0.2));
       if (S._fx && !clon) { ctx.translate(0, S._fx.oy); ctx.scale(S._fx.sx, S._fx.sy); }
       if (mir) ctx.scale(-1, 1);
-      ctx.drawImage(im, -f.ax * k, -f.ay * k, f.w * k, f.h * k);
+      if (!clon && !S.lite) { ctx.shadowColor = S.hurt > 0 ? 'rgba(255,70,70,.9)' : S.dash > 0 ? 'rgba(120,230,255,.9)' : S.escudo > 0 ? 'rgba(150,215,255,.8)' : S.racha >= 4 ? 'rgba(255,205,100,.85)' : 'rgba(255,130,205,.6)'; ctx.shadowBlur = 14; }   // luz de contorno que cambia con el estado
+      ctx.drawImage(im, -f.ax * k, -f.ay * k, f.w * k, f.h * k); ctx.shadowBlur = 0; ctx.shadowColor = 'transparent';
       ctx.restore(); ctx.globalAlpha = 1;
     }
     function pintaHeroe(x, y, k, estado, flip, alpha) {
@@ -1450,7 +1465,7 @@
       ctx.restore(); ctx.globalAlpha = 1;
     }
     function dibujaHeroes() {
-      const hx = W / 2 + (S.px - 1) * LW + (S.escX || 0), hy = PY - S.jh - (S.escal || 0) - (S.escHop || 0), est = (S.celeb != null && HB) ? 'win' : S.hurt > 0 ? 'hurt' : S.vuelo > 0 ? 'vuelo' : (S.alegre > 0 && HB && S.jh - S.base <= 1) ? 'win' : (S.espera && HB && S.skate <= 0 && S.jh - S.base <= 1) ? 'espera' : S.jh - S.base > 1 ? 'jump' : S.slide > 0 ? 'slide' : 'run', flip = S.tl < S.px - 0.15, parpadeo = S.inv > 0 && S.dash <= 0 && S.celeb == null && Math.floor(S.t * 14) % 2 === 0;
+      const hx = W / 2 + (S.px - 1) * LW + (S.escX || 0), hy = PY - S.jh - (S.escal || 0) - (S.escHop || 0) + (S.t < 0.8 ? 300 * Math.pow(1 - S.t / 0.8, 3) : 0), est = (S.celeb != null && HB) ? 'win' : S.hurt > 0 ? 'hurt' : S.vuelo > 0 ? 'vuelo' : (S.alegre > 0 && HB && S.jh - S.base <= 1) ? 'win' : (S.espera && HB && S.skate <= 0 && S.jh - S.base <= 1) ? 'espera' : S.jh - S.base > 1 ? 'jump' : S.slide > 0 ? 'slide' : 'run', flip = S.tl < S.px - 0.15, parpadeo = S.inv > 0 && S.dash <= 0 && S.celeb == null && Math.floor(S.t * 14) % 2 === 0;
       S._fx = null; if (S.racha >= 4) brillo(hx, hy - 100, 150, '255,200,90', 0.22 + 0.06 * Math.sin(S.t * 6));
       if (S.dash > 0) {   // la única "copia" del personaje: estela corta y con intención, solo mientras dura el dash (antes las copias de la racha parecían un error)
         brillo(hx, hy - 100, 170, '120,230,255', 0.35 + 0.08 * Math.sin(S.t * 30));
@@ -1461,7 +1476,7 @@
       pintaZorro(hx);
       if (S.skate > 0 && HB) { const iv = IMG(ART.fx_vel); if (listo(iv)) { [-1, 1].forEach(sg => { ctx.save(); ctx.globalAlpha = 0.5 + 0.2 * Math.sin(S.t * 18 + sg); ctx.translate(hx + sg * 88, hy - 70); ctx.rotate(Math.PI / 2 * sg); const ww = 150, hh2 = ww * iv.naturalHeight / iv.naturalWidth; ctx.drawImage(iv, -ww / 2, -hh2 / 2, ww, hh2); ctx.restore(); }); } }
       { // sombra en el suelo (se encoge y aclara con la altura) + estela al cambiar de carril
-        const alt = clamp(S.jh / 260, 0, 1); if (S.vuelo <= 0) { ctx.fillStyle = 'rgba(0,0,0,' + (0.38 * (1 - 0.65 * alt)) + ')'; ctx.beginPath(); ctx.ellipse(hx, PY + 4 - (S.escal || 0), 49 * (1 - 0.35 * alt), 11 * (1 - 0.35 * alt), 0, 0, 7); ctx.fill(); }
+        const alt = clamp(S.jh / 260, 0, 1); if (S.vuelo <= 0) { const sa = 0.5 * (1 - 0.65 * alt), sr = 56 * (1 - 0.35 * alt); ctx.save(); ctx.translate(hx, PY + 4 - (S.escal || 0)); ctx.scale(1, 0.23); const gs = ctx.createRadialGradient(0, 0, 0, 0, 0, sr); gs.addColorStop(0, 'rgba(0,0,0,' + sa + ')'); gs.addColorStop(0.55, 'rgba(0,0,0,' + sa * 0.5 + ')'); gs.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = gs; ctx.beginPath(); ctx.arc(0, 0, sr, 0, 7); ctx.fill(); ctx.restore(); }   // sombra de contacto suave: centro más oscuro y borde difuso
         if (!S.lite && Math.abs(S.tl - S.px) > 0.2 && S.celeb == null) for (let g = 2; g >= 1; g--) { const h = S.hist.find(e => e.t >= S.t - 0.05 * g) || S.hist[0]; if (h) pintaHeroe(W / 2 + (h.px - 1) * LW, hy, kHeroe, est, flip, 0.16 * (3 - g)); }
         let sx = 1, sy = 1, oy = 0;
         if (S.jh - S.base > 1 || S.vuelo > 0) { const st = S.vuelo > 0 ? 0 : clamp(Math.abs(S.jv) / 1200, 0, 1); sy = 1 + 0.16 * st; sx = 1 - 0.1 * st; if (S.sj != null && S.t - S.sj < 0.18) { const k = (S.t - S.sj) / 0.18; sy += 0.12 * (1 - k); sx -= 0.08 * (1 - k); } }
@@ -1470,6 +1485,10 @@
         if (S.hop && S.t - S.hop.t0 < 0.2 && S.jh - S.base <= 1) { const q = Math.sin(Math.PI * (S.t - S.hop.t0) / 0.2); sy *= 1 + 0.1 * q; sx *= 1 - 0.06 * q; }
         S._fx = { sx, sy, oy };
       }
+      if (!S.lite && S.iman > 0 && S.vuelo <= 0) {   // aura del imán: anillo en el suelo con destellos que giran (alcance real: 1,7 carriles)
+        const rx = LW * 1.7, ry = rx * 0.2, al = clamp(S.iman / 1.5, 0, 1) * (0.5 + 0.12 * Math.sin(S.t * 7)); ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.strokeStyle = 'rgba(190,150,255,' + al * 0.55 + ')'; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(hx, PY + 4 - (S.escal || 0), rx, ry, 0, 0, 7); ctx.stroke();
+        for (let k = 0; k < 6; k++) { const a = S.t * 1.8 + k * Math.PI / 3; brillo(hx + Math.cos(a) * rx, PY + 4 - (S.escal || 0) + Math.sin(a) * ry, 15, '215,185,255', al); } ctx.restore(); }
+      for (const p of (S.petalos || [])) { const a = clamp(Math.min(p.t / 0.15, (p.life - p.t) / 0.5), 0, 1); ctx.save(); ctx.globalAlpha = 0.9 * a; ctx.fillStyle = p.c; ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.scale(1, 0.55 + 0.45 * Math.abs(Math.sin(p.t * 6 + p.ph))); ctx.beginPath(); ctx.ellipse(0, 0, p.r, p.r * 0.55, 0, 0, 7); ctx.fill(); ctx.restore(); }
       if (!parpadeo) pintaHeroe(hx, hy, kHeroe * (S.escK || 1), est, flip, 1);
       S._fx = null;
       if (S.hurt > 0) { const ie = IMG(ART.fx_estr); if (listo(ie)) { const ww = 112, hh2 = ww * ie.naturalHeight / ie.naturalWidth; ctx.save(); ctx.globalAlpha = clamp(S.hurt / 0.4, 0, 1); ctx.translate(hx, hy - 212); ctx.rotate(S.t * 5); ctx.drawImage(ie, -ww / 2, -hh2 / 2, ww, hh2); ctx.restore(); } }
