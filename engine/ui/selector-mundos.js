@@ -641,7 +641,7 @@
       if ((listo && Date.now() - t0 > 600) || Date.now() - t0 > 25000) ocultarCarga();
     }, 150);
   }
-  root.addEventListener('pageshow', e => { if (e.persisted) ocultarCarga(true); });
+  if (typeof root.addEventListener === 'function') root.addEventListener('pageshow', e => { if (e.persisted) ocultarCarga(true); });
   root.CargaNivel = { mostrar: mostrarCarga, ocultar: () => setTimeout(ocultarCarga, 350), activa: () => !!CARGANDO };
 
   function cerrar(silencioso) {
