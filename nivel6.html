@@ -40,19 +40,23 @@ canvas{display:block;width:100%;height:100%}
 #pausa{position:fixed;inset:0;z-index:20;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:20px;background:#0a0618e0}
 #pausa h2{margin:0;font-size:clamp(28px,7vw,48px);color:var(--gold)}#pausa p{margin:0;color:#c3cbe0;font-size:15px}
 #sal2{color:#fff4e6;background:#ffffff1c;border:1px solid #ffffff44;border-radius:999px;padding:9px 18px;font:inherit;cursor:pointer}
+#boss{position:fixed;top:calc(96px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:min(60vw,320px);height:12px;border-radius:8px;background:#0008;border:1px solid #fff5;opacity:0;transition:opacity .3s;pointer-events:none;overflow:hidden}#boss i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#ff5a8a,#b07aff);transition:width .2s}
+#mini{position:fixed;right:max(14px,env(safe-area-inset-right,0px));top:calc(62px + env(safe-area-inset-top,0px));width:150px;height:150px;border-radius:14px;background:#0a0618aa;border:1px solid #ffffff33;box-shadow:0 4px 14px #0008;pointer-events:none}
+@media (max-width:700px),(max-height:480px){#mini{display:none}}
+#tc #ba{background:#8fe8ff44;font-size:1.5rem}
 @media (prefers-reduced-motion:reduce){#dn{display:none}}
 </style></head><body>
 <div id="vig"></div><div id="dn"></div>
-<div id="hud"><div class="l"><span id="hp">❤❤❤</span><span>📜 <b id="c">0</b>/<span id="t">0</span></span><span>🔮 <b id="o">0</b>/3</span></div><div><button id="pz" type="button" aria-label="Pausa">⏸</button><button id="ex" type="button">Salir</button></div></div>
+<div id="hud"><div class="l"><span id="hp">❤❤❤</span><span>📜 <b id="c">0</b>/<span id="t">0</span></span><span>🔮 <b id="o">0</b>/3</span><span>🎁 <b id="cf">0</b>/<span id="cft">0</span></span></div><div><button id="pz" type="button" aria-label="Pausa">⏸</button><button id="ex" type="button">Salir</button></div></div>
 <div id="pausa" role="dialog" aria-label="Pausa"><h2>Pausa</h2><p>Esc o P para continuar</p><button id="seguir" type="button">▶ Continuar</button><button id="sal2" type="button">Salir del nivel</button></div>
-<div id="toast"></div>
+<canvas id="mini" width="264" height="264"></canvas><div id="boss"><i></i></div><div id="toast"></div>
 <div id="reto"></div>
 <div id="tinte"></div>
 
-<div id="tc"><div id="stick"><div id="knob"></div></div><div class="r"><button id="bj" aria-label="Saltar">▲</button></div></div>
+<div id="tc"><div id="stick"><div id="knob"></div></div><div class="r"><button id="ba" aria-label="Lanzar kunai">🗡</button><button id="bj" aria-label="Saltar">▲</button></div></div>
 <div id="ini"><div class="mundo">Mundo 6</div><h1 id="tit">Senda en Diorama 3D</h1>
 <p id="msg">Ahora el mundo tiene <b>profundidad real</b>: Sakura puede correr y saltar hacia el fondo, de isla flotante en isla flotante. En cada isla hay un <b>reto</b> (pergaminos, sellos, pinchos, acertijos, memoria, ninjas, una carrera contra el reloj): al resolverlo aparece el puente a la siguiente. Junta los 3 orbes y cruza el portal.<br><br>
-<kbd>←</kbd><kbd>→</kbd> izquierda/derecha · <kbd>↑</kbd><kbd>↓</kbd> hacia el fondo / hacia ti · <kbd>Espacio</kbd> saltar · <kbd>Espacio</kbd> otra vez en el aire = <b>doble salto</b>. En el móvil: palanca y botón ▲.<br><b>¿Tu teclado no deja pulsar ← + ↑ + Espacio a la vez?</b> Es una limitación de muchos teclados. Salta con <kbd>Shift</kbd> (siempre funciona), con <kbd>K</kbd> o <kbd>J</kbd> usando WASD, con un <b>clic del ratón</b> o con un mando.<br>Fíjate en la <b>sombra</b> bajo Sakura: te muestra dónde vas a aterrizar. <b>Pausa</b>: Esc o P · <b>Empezar</b>: Enter.</p>
+<kbd>←</kbd><kbd>→</kbd> izquierda/derecha · <kbd>↑</kbd><kbd>↓</kbd> hacia el fondo / hacia ti · <kbd>Espacio</kbd> saltar · <kbd>Espacio</kbd> otra vez en el aire = <b>doble salto</b>. En el móvil: palanca y botón ▲.<br><b>¿Tu teclado no deja pulsar ← + ↑ + Espacio a la vez?</b> Es una limitación de muchos teclados. Salta con <kbd>Shift</kbd> (siempre funciona), con <kbd>K</kbd> o <kbd>J</kbd> usando WASD, con un <b>clic del ratón</b> o con un mando.<br>Lanza <b>kunai</b> con <kbd>F</kbd>, clic derecho o el botón 🗡: al final te espera el <b>Oni Guardián</b>. Un <b>zorro</b> te acompaña y da pistas, y cada reto superado deja un <b>cofre</b>.<br>Fíjate en la <b>sombra</b> bajo Sakura: te muestra dónde vas a aterrizar. <b>Pausa</b>: Esc o P · <b>Empezar</b>: Enter.</p>
 <button id="go" type="button" disabled>Cargando…</button></div>
 <script src="engine/vendor/three.min.js"></script>
 <script src="engine/entorno-reactivo.js?v=1"></script>
@@ -74,7 +78,7 @@ try{const mb=window.NJAudio&&NJAudio.boton&&NJAudio.boton();if(mb){mb.id='mu';$(
 
 /* ===== Texturas ===== */
 const heroe=q.get('heroe')==='kage'?'kage':'sakura',MS=window.SAKURA_EVE_MANIFEST,NUEVA=heroe==='sakura'&&!!MS&&!!MS.animations;
-const A='assets/',F={cerezo:'nivel1/decorado_extra/cerezo_sakura.png',torii:'nivel1/decorado/torii_activo.png',farol:'nivel1/decorado/farol_templo.png',
+const A='assets/',F={cerezo:'nivel1/decorado_extra/cerezo_sakura.png',torii:'nivel1/decorado/torii_activo.png',farol:'nivel1/decorado/farol_templo.png',oniR:'nivel1/items_jefe/oni_guardian_reposo.png',oniA:'nivel1/items_jefe/oni_guardian_ataque.png',cofreC:'nivel1/items_jefe/cofre_cerrado.png',cofreO:'nivel1/items_jefe/cofre_abierto.png',zi:'nivel2/companero/zorro_idle.png',zr0:'nivel2/companero/zorro_run_00.png',zr1:'nivel2/companero/zorro_run_01.png',zr2:'nivel2/companero/zorro_run_02.png',zal:'nivel2/companero/zorro_alerta.png',zce:'nivel2/companero/zorro_celebra.png',
  i1:'nivel1/terreno/roca_cueva_flotante.png',i2:'nivel2/extras/isla_cristal.png',i3:'nivel2/extras/isla_hierba.png',
  perg:'nivel1/items_jefe/pergamino.png',orb:'nivel1/items_jefe/orbe_energia.png',flag:'nivel2/extras/bandera_checkpoint.png',portal:'nivel1/decorado/portal_azul.png',
  tram:'nivel2/extras/trampolin.png',pin:'nivel2/extras/pinchos.png',ninja:'nivel1/enemigos_anim/ninja_caminar_8.png',fuego:'nivel1/enemigos_anim/fuego_flotar_8.png',
@@ -100,7 +104,7 @@ function fallo(e){const det=String((e&&e.message)||e);go.disabled=false;go.textC
 /* ===== Nivel: 11 islas grandes. Cada una tiene un reto; el puente a la siguiente aparece al resolverlo ===== */
 const GAP=17,DIRS=[[0,-1],[0,-1],[0,-1],[-1,0],[-1,0],[-1,0],[0,-1],[0,-1],[0,-1],[-1,0]];
 const COL=[0xff5a5a,0xffd447,0x5fe07a,0x5ab4ff];
-const NOMS=['Calentamiento','Los cuatro sellos','Pinchos al ritmo','El acertijo de piedra','La memoria de las runas','Arena ninja','Faroles de hielo','Acertijo de palabras','Carrera contra el reloj','El patrón helado','El portal'];
+const NOMS=['Calentamiento','Los cuatro sellos','Pinchos al ritmo','El acertijo de piedra','La memoria de las runas','Arena ninja','Faroles de hielo','Acertijo de palabras','Carrera contra el reloj','El patrón helado','El Guardián del portal'];
 const SPEC=[
  {w:12,d:12,art:'cerezo_4',deco:[['torii',0,-4.5,5.5],['cerezo',-4.5,3,6],['farol',4.5,3.5,2.6]],scr:[[-3.5,-1],[3.5,-2.5],[0,3.5]],pond:[-3.2,-3.6,2,1.4],ch:{t:'items'}},
  {w:14,d:14,art:'cerezo_7',deco:[['cerezo',-5.8,0,6]],scb:[[0,0]],ch:{t:'placas',pos:[[-3.5,-3.5],[3.5,-3.5],[-3.5,3.5],[3.5,3.5]]}},
@@ -112,7 +116,7 @@ const SPEC=[
  {w:14,d:14,art:'bambu_4',bam:1,ch:{t:'acertijo',banco:'len',q:'Un sinónimo de «veloz» es…',op:[['rápido',-4,0,1],['lento',0,0],['pesado',4,0]]}},
  {w:12,d:20,art:'lava_1',cp:1,scb:[[-4,-5]],en:[{ph:0,dz:-2,amp:4},{ph:2.5,dz:3,amp:4}],ch:{t:'reloj',tm:8,pos:[[-4.5,8]]}},
  {w:14,d:14,art:'hielo_1',orb:[0,-3.5],bam:1,pond:[4.2,4.4,1.8,1.3],ch:{t:'acertijo',banco:'pat',q:'2, 4, 8, 16, … ¿qué número sigue?',op:[['24',-4,0],['32',0,0,1],['20',4,0]]}},
- {w:14,d:14,art:'cerezo_3',goal:1,deco:[['cerezo',-5,2,6],['farol',5,3.5,2.6]]}];
+ {w:14,d:14,art:'cerezo_3',goal:1,ch:{t:'jefe'},deco:[['cerezo',-5,2,6],['farol',5,3.5,2.6]]}];
 const PL=[];let prev=null;
 SPEC.forEach((s,i)=>{let x=0,z=0;if(prev){const d=DIRS[i-1];x=prev.x+d[0]*((prev.w+s.w)/2+GAP);z=prev.z+d[1]*((prev.d+s.d)/2+GAP);}
  const u=Object.assign({x,z,top:i*1.2,th:3.5,n:i},s);if(i){const d=DIRS[i-1];u.rsp=d[0]?[s.w/2-2.5,0]:[0,s.d/2-2.5];}
@@ -199,6 +203,20 @@ const strip=(t,n)=>{const c=t.clone();c.needsUpdate=true;c.repeat.set(1/n,1);ret
 const EN=[];
 for(const p of PL)for(const d of (p.en||[])){const k=d.k||'ninja',tt=strip(TX[k],8),hh=k=='ninja'?2.3:1.7,m=spr(tt,hh*TX[k].image.width/8/TX[k].image.height,hh,p.x,p.top+hh/2,p.z,{host:p});EN.push({k,t:tt,m,h:hh,p,alive:1,ph:d.ph||0,dz:d.dz||0,amp:d.amp||3.2,x:p.x,y:p.top,z:p.z,dirx:1});}
 const G=PL.find(u=>u.goal),portal=sprB(TX.portal,6,G.x,G.top,G.z-2.5,{color:0x666688,op:.75,host:G}),pg=spr(glowT,10,10,G.x,G.top+3,G.z-2.7,{add:1,color:0x55aaff,op:0,host:G});
+/* ===== Guardián (jefe), kunai, bolas de fuego, cofres y zorro compañero ===== */
+const KN=[],FB=[];
+for(let i=0;i<6;i++){const m=spr(glowT,1.3,1.3,0,0,0,{add:1,color:0xff9ad0,op:.95});m.visible=false;KN.push({m,on:0,life:0,x:0,y:0,z:0,vx:0,vy:0,vz:0});}
+for(let i=0;i<14;i++){const m=spr(glowT,1.6,1.6,0,0,0,{add:1,color:0xff7a2a,op:.95});m.visible=false;FB.push({m,on:0,life:0,x:0,y:0,z:0,vx:0,vy:0,vz:0});}
+const boss=(()=>{const h=7.4,m=spr(TX.oniR,h*ar(TX.oniR),h,G.x,G.top+h/2,G.z,{host:G}),g=spr(glowT,12,12,G.x,G.top+3.5,G.z,{add:1,color:0xff3a2a,op:.3,host:G});
+ return{k:'jefe',m,g,h,p:G,alive:1,x:G.x,y:G.top,z:G.z,hp:8,maxhp:8,ft:3,dirx:1,flash:0,atk:0,phase:1};})();
+EN.push(boss);
+const CF=[],CFM=new Map();
+for(const u of PL){if(!u.ch||u===G)continue;const x=u.x+Math.min(u.w/2-1,5.2),z=u.z+Math.min(u.d/2-1,5.2),m=sprB(TX.cofreC,2.2,x,u.top,z,{host:u});m.visible=false;const c={m,x,z,host:u,on:false,open:false};CF.push(c);CFM.set(u,c);}
+$('cft').textContent=CF.length;
+const fox=new T.Mesh(new T.PlaneGeometry(1,1),new T.MeshBasicMaterial({map:TX.zi,transparent:true,depthTest:false,depthWrite:false,fog:false,alphaTest:.04,side:T.DoubleSide}));S.add(fox);
+const FOX={x:1.5,y:0,z:4,dir:1,cel:0,al:0,ph:0};
+const PISTA={items:'Junta todos los pergaminos dorados de la isla.',placas:'Pisa todos los sellos brillantes de la isla.',reloj:'Pisa el sello y corre al puente antes de que se apague.',acertijo:'Lee la pregunta y párate sobre la respuesta correcta.',simon:'Pisa ▶, mira el orden de las runas y repítelo.',enemigos:'Salta encima de los ninjas o lánzales kunai (F, clic derecho o 🗡).',jefe:'Apunta tus kunai al Oni (F, clic derecho o 🗡) y esquiva su fuego.'};
+let hintT=0,perfectos=0,cofres=0;
 
 /* héroe y sombra */
 const hero=new T.Mesh(new T.PlaneGeometry(1,1),new T.MeshBasicMaterial({map:HT.idle[0].tex,transparent:true,alphaTest:.04,fog:false,depthTest:false,depthWrite:false,side:T.DoubleSide}));S.add(hero);
@@ -271,7 +289,7 @@ for(const u of PL){const c=u.ch;if(!c)continue;
  if(c.t=='placas'||c.t=='reloj')c.pos.forEach(([dx,dz])=>{const q=placa(u,dx,dz,{sym:'★',col:c.t=='reloj'?0x55ccff:0xffd45a});q.dec=!!c.dur;});
  if(c.t=='acertijo')c.op.forEach(([tx,dx,dz,ok])=>placa(u,dx,dz,{lab:tx,ok:ok}));
  if(c.t=='simon'){placa(u,0,0,{sym:'▶',col:0xffffff,r:1.3});[[0,-4.5],[4.5,0],[0,4.5],[-4.5,0]].forEach(([dx,dz],j)=>{const q=placa(u,dx,dz,{col:COL[j],j,r:1.3});q.dec=1;});}}
-function solve(u){if(u.ok)return;u.ok=1;u.done=1;burst(u.x,u.top+1,u.z,70,0xffd45a,6,7);SND.ok();SND.puente();const b=u.bridge;if(b){b.rs=.0001;b.top=b.top0-5;burst(b.x,b.top0+.5,b.z,26,0x8fe8ff,6,.8);}
+function solve(u){if(u.ok)return;u.ok=1;u.done=1;FOX.cel=2.4;{const cf=CFM.get(u);if(cf){cf.on=true;cf.m.visible=true;burst(cf.x,u.top+1,cf.z,14,0xffd84a,5,6);setTimeout(()=>toast('🎁 ¡Apareció un cofre en la isla!'),2300);}}burst(u.x,u.top+1,u.z,70,0xffd45a,6,7);SND.ok();SND.puente();const b=u.bridge;if(b){b.rs=.0001;b.top=b.top0-5;burst(b.x,b.top0+.5,b.z,26,0x8fe8ff,6,.8);}
  if(u.orbIt){u.orbIt.on=1;u.orbIt.m.visible=true;u.orbIt.g.visible=true;}
  if(u.ch.tm)u.tmr=u.ch.tm;toast(u.orbIt?'¡Reto superado! Apareció un orbe y el puente de luz':'¡Reto superado! Se forma el puente de luz');}
 const hit=(u,q)=>p.on===u&&p.y<u.top+1.2&&Math.hypot(p.x-q.x,p.z-q.z)<q.r*.85;
@@ -294,13 +312,14 @@ const TX2={items:u=>'📜 Reúne los pergaminos: '+(u.got||0)+'/'+u.scr.length,
  reloj:u=>u.tmr>0?'⏳ '+Math.ceil(u.tmr)+' s · ¡corre al puente!':'⏳ Pisa el sello y corre al puente antes de que se apague',
  acertijo:u=>'🧩 '+u.ch.q,
  simon:u=>!u.sim||u.sim.st==0?'👁 Pisa ▶ y memoriza la secuencia de runas':u.sim.st==1?'👁 Mira bien la secuencia…':'🎵 Repite la secuencia: '+u.sim.i+'/4',
+ jefe:u=>boss.alive?'👹 Derrota al guardián con tus kunai: '+boss.hp+'/'+boss.maxhp:'✔ Guardián derrotado · cruza el portal',
  enemigos:u=>'⚔ Derrota a los ninjas: '+(u.cnt||0)+'/'+EN.filter(e=>e.p===u).length};
 const RT=$('reto');
 
 /* ===== Estado ===== */
 const p={x:0,y:0,z:2,vx:0,vz:0,vy:0,gr:false,dir:1,sq:0,coy:0,buf:0,jc:0,on:null},k={l:0,r:0,u:0,d:0,j:0},st={x:0,y:0};
 let yawT=Math.PI/4,yaw=Math.PI/4,safe={x:0,y:0,z:2,q:null},cp={x:0,y:0,z:2},hearts=3,inv=0,score=0,orbs=0,run=false,over=false,t=0,cx=0,cy=0,cz=2,tt=0;
-const hud=()=>{$('hp').textContent='❤'.repeat(hearts)+'♡'.repeat(3-hearts);$('c').textContent=score;$('o').textContent=orbs;};
+const hud=()=>{$('hp').textContent='❤'.repeat(hearts)+'♡'.repeat(3-hearts);$('c').textContent=score;$('o').textContent=orbs;$('cf').textContent=cofres;};
 const toast=s=>{const e=$('toast');e.textContent=s;e.style.opacity=1;clearTimeout(tt);tt=setTimeout(()=>e.style.opacity=0,2200);};
 const ex=u=>({x0:u.x-u.w/2,x1:u.x+u.w/2,z0:u.z-u.d/2,z1:u.z+u.d/2,b:u.top-u.th});
 const rot=d=>{yawT+=d*Math.PI/4;};
@@ -323,6 +342,7 @@ const iniVisible=()=>$('ini').style.display!=='none';
 const key=(e,v)=>{const c=e.code;
  if(v&&!e.repeat&&(c==='Enter'||c==='NumpadEnter'||c==='Space')&&!run&&!over&&!go.disabled&&iniVisible()){e.preventDefault();go.click();return;}/* Enter/Espacio empieza */
  if(v&&!e.repeat&&(c==='Escape'||c==='KeyP')){e.preventDefault();pausar();return;}
+ if(v&&!e.repeat&&c==='KeyF'&&!paused){e.preventDefault();attack();return;}
  if(paused){if(v&&!e.repeat&&(c==='Enter'||c==='NumpadEnter'||c==='Space')){e.preventDefault();pausar(false);}return;}
  if(v)PR.add(c);else PR.delete(c);upd();if(JK.includes(c)){setJ('key',JK.some(x=>PR.has(x)));e.preventDefault();}if(c.startsWith('Arrow')||c=='Space')e.preventDefault();};
 addEventListener('keydown',e=>key(e,1));addEventListener('keyup',e=>key(e,0));
@@ -332,6 +352,8 @@ addEventListener('blur',clearIn);document.addEventListener('visibilitychange',()
 function pausar(v){if(over||!run)return;paused=v===undefined?!paused:!!v;if(paused)clearIn();$('pausa').style.display=paused?'flex':'none';}
 $('pz').onclick=()=>pausar();$('seguir').onclick=()=>pausar(false);$('sal2').onclick=$('ex').onclick;
 bindB('bj',v=>setJ('touch',v));
+$('ba').addEventListener('pointerdown',e=>{e.preventDefault();attack();});
+R.domElement.addEventListener('contextmenu',e=>{e.preventDefault();attack();});
 R.domElement.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button===0)setJ('mouse',1);});
 addEventListener('pointerup',e=>{if(e.pointerType==='mouse')setJ('mouse',0);});
 function pad(){const gs=navigator.getGamepads?navigator.getGamepads():[];for(const g of gs){if(!g||!g.connected)continue;let x=g.axes[0]||0,y=-(g.axes[1]||0);if(Math.hypot(x,y)<.22)x=y=0;const b=i=>g.buttons[i]&&g.buttons[i].pressed;
@@ -351,8 +373,56 @@ const RAD=.4,HEAD=2.1,SP=9.5,GR=34,JV=16.2,EDGE=.7;
 function moveAxis(ax,d){if(!d)return;p[ax]+=d;
  for(const u of PL){const e=ex(u);if(p.y+HEAD<=e.b+.01||p.y>=u.top-.25)continue;
   if(p.x>e.x0-RAD&&p.x<e.x1+RAD&&p.z>e.z0-RAD&&p.z<e.z1+RAD){if(p.y>=u.top-1.3&&p.vy<9){p.y=u.top;p.vy=0;continue;}/* subida automática al borde */if(ax=='x'){p.x=d>0?e.x0-RAD:e.x1+RAD;p.vx=0;}else{p.z=d>0?e.z0-RAD:e.z1+RAD;p.vz=0;}}}}
+/* ===== Kunai, jefe, bolas de fuego, cofres y pistas del zorro ===== */
+const abrirPortal=()=>{portal.material.color.set(0xffffff);portal.material.opacity=1;portal.userData.o=1;toast('¡Portal abierto! Salta hasta él');};
+function killEnemy(e){sfx('kunai');e.alive=0;e.m.visible=false;if(e.g)e.g.visible=false;burst(e.x,e.y+1,e.z,14,0xffffff,5,3);}
+function fireball(x,y,z,tx,ty,tz){const f=FB.find(f=>!f.on);if(!f)return;const dx=tx-x,dy=ty-y,dz=tz-z,d=Math.hypot(dx,dy,dz)||1;f.on=1;f.life=3;f.x=x;f.y=y;f.z=z;f.vx=dx/d*9;f.vy=dy/d*9;f.vz=dz/d*9;f.m.visible=true;burst(x,y,z,6,0xff8a3a,3,2);}
+function bossHit(e){sfx('acierto');e.hp--;e.flash=1;burst(e.x,e.y+e.h/2,e.z,12,0xd9b8ff,6,3);
+ if(e.hp<=0){e.alive=0;e.m.visible=false;e.g.visible=false;burst(e.x,e.y+e.h/2,e.z,40,0xd9b8ff,10,6);for(const f of FB){f.on=0;f.m.visible=false;}
+  solve(G);toast('¡Guardián derrotado!'+(orbs==3?' El portal está abierto':' Junta los orbes que faltan'));if(orbs==3)abrirPortal();}}
+function attack(ox_,oz_){if(!run||paused||over||(p.atkCd||0)>0)return;p.atkCd=.38;sfx('kunai');const c=Math.cos(yaw),s=Math.sin(yaw);
+ let ax=c*p.dir,az=-s*p.dir;if(ox_||oz_){ax=ox_;az=oz_;}const l=Math.hypot(ax,az)||1;ax/=l;az/=l;
+ if(Math.abs(ax*c-az*s)>.2)p.dir=(ax*c-az*s)>=0?1:-1;
+ const bx=p.x+ax*.6,by=p.y+1.4,bz=p.z+az*.6,cand=[];
+ for(const e of EN)if(e.alive)cand.push({x:e.x,y:e.y+(e.k=='jefe'?e.h/2:1),z:e.z});for(const f of FB)if(f.on)cand.push(f);
+ let best=null,ba=.5;for(const q_ of cand){const dx=q_.x-bx,dz=q_.z-bz,d=Math.hypot(dx,dz);if(d>22||d<.4)continue;const a=Math.acos(cl((dx*ax+dz*az)/d,-1,1));if(a<ba){ba=a;best=q_;}}
+ let vx=ax*24,vy=0,vz=az*24;if(best){const dx=best.x-bx,dy=best.y-by,dz=best.z-bz,d=Math.hypot(dx,dy,dz)||1;vx=dx/d*24;vy=dy/d*24;vz=dz/d*24;}
+ const k=KN.find(k=>!k.on);if(!k)return;k.on=1;k.life=1;k.x=bx;k.y=by;k.z=bz;k.vx=vx;k.vy=vy;k.vz=vz;k.m.visible=true;}
+function extras(dt){
+ p.atkCd=Math.max(0,(p.atkCd||0)-dt);
+ const u=boss.p;
+ if(boss.alive){const a=t*.5;boss.x=u.x+Math.cos(a)*5;boss.z=u.z+Math.sin(a)*5;boss.y=u.top;boss.flash=Math.max(0,boss.flash-dt*3);boss.atk=Math.max(0,boss.atk-dt);
+  boss.dirx=((p.x-boss.x)*Math.cos(yaw)-(p.z-boss.z)*Math.sin(yaw))>=0?1:-1;
+  const ph=boss.hp>boss.maxhp*.6?1:boss.hp>boss.maxhp*.25?2:3;
+  if(ph!==boss.phase){boss.phase=ph;toast(ph==2?'¡El Oni lanza más fuego!':'¡El Oni se enfurece!');}
+  if(Math.hypot(p.x-u.x,p.z-u.z)<24&&Math.abs(p.y-u.top)<10){boss.ft-=dt;if(boss.ft<=0){const cy=boss.y+boss.h*.55;boss.ft=ph==1?2:ph==2?1.7:1.35;boss.atk=.5;fireball(boss.x,cy,boss.z,p.x,p.y+1.1,p.z);
+    if(ph>=2){fireball(boss.x,cy,boss.z,p.x+3.2,p.y+1.1,p.z);fireball(boss.x,cy,boss.z,p.x-3.2,p.y+1.1,p.z);}
+    if(ph==3)for(let r=0;r<8;r++){const an=r*Math.PI/4+t;fireball(boss.x,cy,boss.z,boss.x+Math.cos(an)*10,cy,boss.z+Math.sin(an)*10);}}}}
+ for(const k of KN){if(!k.on)continue;k.life-=dt;k.x+=k.vx*dt;k.y+=k.vy*dt;k.z+=k.vz*dt;let hit=false;
+  for(const e of EN)if(e.alive){if(e.k=='jefe'){if(Math.hypot(e.x-k.x,e.z-k.z)<3&&Math.abs(e.y+e.h/2-k.y)<3.2){bossHit(e);hit=true;break;}}else if(Math.hypot(e.x-k.x,e.z-k.z)<1.2&&Math.abs(e.y+1-k.y)<1.6){killEnemy(e);hit=true;break;}}
+  if(!hit)for(const f of FB)if(f.on&&Math.hypot(f.x-k.x,f.z-k.z)<1.1&&Math.abs(f.y-k.y)<1.3){f.on=0;f.m.visible=false;burst(f.x,f.y,f.z,8,0xff9a4a,4,3);hit=true;break;}
+  if(hit||k.life<=0){k.on=0;k.m.visible=false;if(hit)burst(k.x,k.y,k.z,6,0xffc0e0,3,2);}}
+ for(const f of FB){if(!f.on)continue;f.life-=dt;f.x+=f.vx*dt;f.y+=f.vy*dt;f.z+=f.vz*dt;
+  if(Math.hypot(f.x-p.x,f.z-p.z)<.9&&Math.abs(f.y-(p.y+1.1))<1.4){f.on=0;f.m.visible=false;burst(f.x,f.y,f.z,10,0xff9a4a,4,3);hurt();}
+  else if(f.life<=0){f.on=0;f.m.visible=false;}}
+ for(const c of CF)if(c.on&&!c.open&&Math.hypot(c.x-p.x,c.z-p.z)<2&&Math.abs(p.y-c.host.top)<2.5){c.open=true;c.m.material.map=TX.cofreO;c.m.scale.set(.96,1.26,1);c.m.position.y+=.285;cofres++;sfx('acierto');
+  if(hearts<3){hearts++;toast('🎁 ¡Cofre abierto! +1 corazón');}else toast('🎁 ¡Cofre abierto!');burst(c.x,c.m.position.y,c.z,30,0xffd84a,8,6);FOX.cel=2;hud();}
+ hintT+=dt;{const cur=p.on&&p.on.ch&&!p.on.done?p.on:null;if(cur){if(hintT>40){hintT=-25;FOX.al=3;toast('🦊 '+(PISTA[cur.ch.t]||'¡Tú puedes!'));}}else hintT=Math.min(hintT,0);}
+}
+/* minimapa: islas (según su reto), puentes, Sakura y el guardián */
+const MM=$('mini'),mx=MM.getContext('2d');let mmN=0;
+function drawMini(){if(matchMedia('(max-width:700px),(max-height:480px)').matches)return;const W=264,H=264,pad=24,ys=Math.sin(yaw),yc=Math.cos(yaw),P=(x,z)=>[x*yc-z*ys,x*ys+z*yc];
+ let a=1e9,b=-1e9,c=1e9,d=-1e9;const vis=PL.filter(u=>!u.br||u.top>-9000);
+ for(const u of vis)for(const [sx,sz] of [[-1,-1],[1,-1],[1,1],[-1,1]]){const [X,Y]=P(u.x+sx*u.w/2,u.z+sz*u.d/2);a=Math.min(a,X);b=Math.max(b,X);c=Math.min(c,Y);d=Math.max(d,Y);}
+ const sc=Math.min((W-pad*2)/Math.max(1,b-a),(H-pad*2)/Math.max(1,d-c)),ox=W/2-(a+b)/2*sc,oy=H/2-(c+d)/2*sc,T_=(x,z)=>{const [X,Y]=P(x,z);return[ox+X*sc,oy+Y*sc];};
+ mx.clearRect(0,0,W,H);
+ for(const u of vis){mx.beginPath();[[-1,-1],[1,-1],[1,1],[-1,1]].forEach(([sx,sz],i)=>{const [X,Y]=T_(u.x+sx*u.w/2,u.z+sz*u.d/2);i?mx.lineTo(X,Y):mx.moveTo(X,Y);});mx.closePath();
+  mx.fillStyle=u.rock?'#cfd6ff88':u.br?'#8fe8ffcc':u.done?'#5fe07acc':u.ch?'#ffd45acc':'#8f86c8cc';mx.fill();mx.lineWidth=p.on===u?5:u.rock?1:2;mx.strokeStyle=p.on===u?'#fff':'#0a0618';mx.stroke();}
+ if(boss.alive){const [X,Y]=T_(boss.x,boss.z);mx.fillStyle='#ff4a6a';mx.beginPath();mx.arc(X,Y,8,0,7);mx.fill();}
+ {const [X,Y]=T_(p.x,p.z);mx.fillStyle='#fff';mx.strokeStyle='#ff6fa8';mx.lineWidth=4;mx.beginPath();mx.arc(X,Y,7,0,7);mx.fill();mx.stroke();}}
+
 function step(dt){
- inv-=dt;chStep(dt);fxStep(dt);
+ inv-=dt;chStep(dt);fxStep(dt);extras(dt);
  for(const u of PL)if(u.mv){const o=u.x;u.x=u.bx+u.mv.amp*Math.sin(t*u.mv.sp);u.dx=u.x-o;if(p.on===u)p.x+=u.dx;}
  const c=Math.cos(yaw),s=Math.sin(yaw);
  pad();
@@ -382,16 +452,17 @@ function step(dt){
  p.landT=Math.max(0,(p.landT||0)-dt);
  if(p.y<safe.y-16)die();
  for(const it of items)if(it.on&&Math.hypot(it.x-p.x,it.z-p.z)<1.4&&Math.abs(it.y-(p.y+1.1))<1.8){it.on=0;it.m.visible=false;if(it.g)it.g.visible=false;
-  if(it.type=='orb'){orbs++;sfx('acierto');toast('¡Orbe '+orbs+' de 3!');if(orbs==3){portal.material.color.set(0xffffff);portal.material.opacity=1;portal.userData.o=1;toast('¡Portal abierto! Salta hasta él');}}else{score++;sfx('paso');if(it.req){it.req.got=(it.req.got||0)+1;if(it.req.got>=it.req.scr.length)solve(it.req);}}hud();}
+  if(it.type=='orb'){orbs++;sfx('acierto');toast('¡Orbe '+orbs+' de 3!');if(orbs==3){if(boss.alive)toast('¡3 orbes! Ahora derrota al guardián para abrir el portal');else abrirPortal();}}else{score++;sfx('paso');if(it.req){it.req.got=(it.req.got||0)+1;if(it.req.got>=it.req.scr.length)solve(it.req);}}hud();}
  for(const u of PL)if(u.spk){const [dx,dz,sw,sd]=u.spk;if(Math.abs(p.x-(u.x+dx))<sw/2+.2&&Math.abs(p.z-(u.z+dz))<sd/2+.2&&p.y<u.top+1&&(!u.spkT||u.spkUp))hurt();}
- for(const e of EN){if(!e.alive)continue;const u=e.p;
+ for(const e of EN){if(!e.alive||e.k=='jefe')continue;const u=e.p;
   if(e.k=='ninja'){e.x=u.x+e.amp*Math.sin(t*.9+e.ph);e.dirx=Math.cos(t*.9+e.ph)>0?1:-1;e.y=u.top;e.z=u.z+e.dz;}
   else{e.x=u.x+3*Math.sin(t*.8);e.z=u.z+3*Math.cos(t*.8);e.y=u.top+1.1+.4*Math.sin(t*2);}
   if(Math.hypot(e.x-p.x,e.z-p.z)<1.1&&p.y<e.y+e.h&&p.y+HEAD>e.y){if(e.k=='ninja'&&p.vy<-2&&p.y>e.y+.8){e.alive=0;e.m.visible=false;p.vy=14;p.jc=0;p.gr=false;score+=3;hud();toast('¡Ninja derrotado!');sfx('kunai');}else hurt();}}
- if(!over&&orbs==3&&p.on===G&&Math.hypot(p.x-G.x,p.z-(G.z-2.5))<2.2){over=true;run=false;sfx('victoria');$('tit').innerHTML='¡Lo lograste,<br>'+(heroe=='kage'?'Kage':'Sakura')+'!';
-  $('msg').textContent='Mundo 6 completado. Pergaminos: '+score+' de '+totalScroll+'.';go.textContent='Jugar otra vez';$('ini').style.display='flex';
+ if(!over&&orbs==3&&!boss.alive&&p.on===G&&Math.hypot(p.x-G.x,p.z-(G.z-2.5))<2.2){over=true;run=false;sfx('victoria');$('tit').innerHTML='¡Lo lograste,<br>'+(heroe=='kage'?'Kage':'Sakura')+'!';
+  $('msg').textContent='Mundo 6 completado. Pergaminos: '+score+' de '+totalScroll+' · Cofres: '+cofres+' de '+CF.length+'.';go.textContent='Jugar otra vez';$('ini').style.display='flex';
   registrar(n=>{n.completados=(n.completados||0)+1;});if(q.get('perfil')){go.onclick=volver;go.textContent='Volver a los mundos';}}
  else if(!over&&p.on===G&&orbs<3&&t%4<dt)toast('Te faltan '+(3-orbs)+' orbes');
+ else if(!over&&p.on===G&&boss.alive&&t%6<dt)toast('Derrota al guardián con tus kunai (F, clic derecho o 🗡)');
 }
 
 const CAMD=30,CAMH=CAMD*Math.cos(Math.PI/6),CAMV=CAMD*Math.sin(Math.PI/6);   /* distancia 30 · elevación 30° */
@@ -425,8 +496,8 @@ function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/
  shadow.renderOrder=hero.renderOrder-.05;
  if(gy<-900){shadow.visible=false;}else{shadow.visible=true;shadow.position.set(p.x,gy+.05,p.z);const s=Math.max(.35,1.1-(p.y-gy)*.05);shadow.scale.set(s,s,1);shadow.material.opacity=Math.max(.35,s);}
  for(const it of items){if(!it.on)continue;const by=it.y0+Math.sin(t*2.5+it.x)*.22;it.m.position.y=by;if(it.g){it.g.position.y=by;it.g.material.opacity=.5+.25*Math.sin(t*4);}}
- for(const e of EN){if(!e.alive)continue;e.t.offset.x=(Math.floor(t*(e.k=='ninja'?9:7))%8)/8;e.m.position.set(e.x,e.y+e.h/2,e.z);e.m.scale.x=(e.k=='ninja'&&e.dirx<0)?-1:1;}
- if(orbs==3)pg.material.opacity=.4+.2*Math.sin(t*3);
+ for(const e of EN){if(!e.alive||e.k=='jefe')continue;e.t.offset.x=(Math.floor(t*(e.k=='ninja'?9:7))%8)/8;e.m.position.set(e.x,e.y+e.h/2,e.z);e.m.scale.x=(e.k=='ninja'&&e.dirx<0)?-1:1;}
+ if(orbs==3&&!boss.alive)pg.material.opacity=.4+.2*Math.sin(t*3);
  /* islas pintadas: la cara superior pintada queda justo sobre (x, top, z) */
  for(const u of PL){const m=u.m,d=m.userData,dx=(d.cx-.5)*d.W,dy=(.5-d.top)*d.Hh;
   m.quaternion.copy(cam.quaternion);m.position.set(u.x-rv.x*dx-uv.x*dy,u.top-rv.y*dx-uv.y*dy,u.z-rv.z*dx-uv.z*dy);m.renderOrder=O(u.x,u.z);
@@ -438,8 +509,22 @@ function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/
    if(a[j]<-c.rx)a[j]+=c.rx*2;if(a[j]>c.rx)a[j]-=c.rx*2;if(a[j+2]<-c.rz)a[j+2]+=c.rz*2;if(a[j+2]>c.rz)a[j+2]-=c.rz*2;if(a[j+1]<-c.ry)a[j+1]=c.ry;if(a[j+1]>c.ry)a[j+1]=-c.ry;}
   c.p.position.set(cx,cy,cz);c.p.geometry.attributes.position.needsUpdate=true;c.p.renderOrder=99999;}
  {HPV.set(p.x,p.y,p.z);ENV.actualizar(dt,HPV);const lt=p.landT>.1;if(lt&&!ENVL){ENV.salpicar(p.x,p.z,1.4);burst(p.x,p.y+.15,p.z,9,0xe9dcc4,2,1.5);SND.pum();}ENVL=lt;}
+
+  /* guardián: sprite según ataque, destello al recibir un kunai */
+  if(boss.alive){const at=boss.atk>0,iR=TX.oniR.image,iA=TX.oniA.image,sx=at?iA.width/iR.width:1,sy=at?iA.height/iR.height:1;boss.m.material.map=at?TX.oniA:TX.oniR;boss.m.scale.set(sx*boss.dirx,sy,1);
+   boss.m.position.set(boss.x,boss.y+boss.h*sy/2,boss.z);boss.g.position.set(boss.x,boss.y+3.5,boss.z);boss.g.material.opacity=.3+.15*Math.sin(t*4);boss.m.material.color.setRGB(1,1-boss.flash*.6,1-boss.flash*.6);}
+  for(const f of FB)if(f.on)f.m.position.set(f.x,f.y,f.z);for(const k_ of KN)if(k_.on)k_.m.position.set(k_.x,k_.y,k_.z);
+  {const bb=$('boss');if(boss.alive&&host===G){bb.style.opacity=1;bb.firstElementChild.style.width=(boss.hp/boss.maxhp*100)+'%';}else bb.style.opacity=0;}
+  /* zorro compañero: te sigue, se alerta con una pista y celebra al resolver retos */
+  {const f=FOX,tx_=p.x-p.dir*2*Math.cos(yaw),tz_=p.z+p.dir*2*Math.sin(yaw);
+   if(Math.hypot(f.x-p.x,f.z-p.z)>14){f.x=tx_;f.z=tz_;f.y=p.y;}
+   const dx=tx_-f.x,dz=tz_-f.z,d=Math.hypot(dx,dz),sp_=Math.min(d*3,10);if(d>.3){f.x+=dx/d*sp_*dt;f.z+=dz/d*sp_*dt;f.ph+=dt*sp_*1.2;if(Math.abs(dx*Math.cos(yaw)-dz*Math.sin(yaw))>.15)f.dir=(dx*Math.cos(yaw)-dz*Math.sin(yaw))>0?1:-1;}
+   const fy=host&&!host.br?host.top:(gy>-900?gy:f.y);f.y+=(fy-f.y)*Math.min(1,6*dt);f.cel=Math.max(0,f.cel-dt);f.al=Math.max(0,f.al-dt);
+   const ft=f.cel>0?TX.zce:f.al>0?TX.zal:sp_>1.5?[TX.zr0,TX.zr1,TX.zr2][Math.floor(f.ph)%3]:TX.zi,fh=1.7,fw=fh*ar(ft);
+   fox.material.map=ft;fox.quaternion.copy(cam.quaternion);fox.scale.set(fw*f.dir,fh,1);fox.position.set(f.x+uv.x*fh/2,f.y+uv.y*fh/2,f.z+uv.z*fh/2);fox.renderOrder=hero.renderOrder-.15;}
+  if(run&&!paused&&++mmN%6===0)drawMini();
  R.render(S,cam);}
-window.__n6={p,PL:PL.filter(u=>!u.rock),ROCAS:PL.filter(u=>u.rock),EN,k,st,step:dt=>{t+=dt;step(dt);},go:()=>{run=true;},get orbs(){return orbs;},get hearts(){return hearts;},god:false};
+window.__n6={p,PL:PL.filter(u=>!u.rock),ROCAS:PL.filter(u=>u.rock),EN,boss,KN,FB,CF,FOX,attack,get cofres(){return cofres;},k,st,step:dt=>{t+=dt;step(dt);},go:()=>{run=true;},get orbs(){return orbs;},get hearts(){return hearts;},god:false};
 hud();requestAnimationFrame(loop);
 }
 if(q.get('auto')||q.get('perfil'))(function w(){if(!go.disabled)go.click();else setTimeout(w,100);})();
