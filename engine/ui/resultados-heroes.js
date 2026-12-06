@@ -1,0 +1,90 @@
+/* engine/ui — El ninja elegido aparece en las pantallas de resultado del juego clásico (assets/intro-2026: sakura/, kage/, efectos/, auras/).
+   · Nivel completado (S3): salta (pose salto) y aterriza celebrando (victoria) con su aura de color y un estallido.
+   · Fin de la sesión (SWIN): los dos ninjas hacen su movimiento (giro / ataque), luego celebran junto a un anillo de poder.
+   · Game over (S4): Sakura queda cabizbaja (idle, apagada); Antarez se desvanece en sombras con humo oscuro.
+   Solo añade una capa detrás del panel (z-index -1); no toca los botones ni la lógica. Respeta prefers-reduced-motion. Se oculta en pantallas angostas. */
+(function () {
+  'use strict';
+  const A = 'assets/intro-2026/';
+  const CARP = { mario: 'sakura', peach: 'kage' };
+  const calm = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const pose = (id, n) => A + CARP[id] + '/' + CARP[id] + '_' + n + '.webp';
+  const AURA = { mario: 'efectos/aura_rosa.webp', peach: 'efectos/aura_violeta.webp' };
+
+  const s = document.createElement('style'); s.id = 'rh-css';
+  s.textContent =
+    '.rh{position:absolute;bottom:1%;height:min(54vh,430px);aspect-ratio:.82;z-index:-1;pointer-events:none}' +
+    '.rh.izq{left:3%}.rh.der{right:3%}' +
+    '.rh img{position:absolute;left:50%;max-width:none;translate:-50% 0;user-select:none}' +
+    '.rh .p{bottom:0;height:100%;filter:drop-shadow(0 12px 18px rgba(0,0,0,.6))}' +
+    '.rh .a{bottom:6%;width:150%;mix-blend-mode:screen;opacity:.75;animation:rhGira 16s linear infinite}' +
+    '.rh .f{bottom:0;width:140%;mix-blend-mode:screen;opacity:0}' +
+    '.rh .f.go{animation:rhBoom 1s ease-out both}' +
+    '.rh .h{bottom:-2%;width:130%;mix-blend-mode:screen;opacity:.8;animation:rhSube 3.5s ease-in-out infinite}' +
+    '.rh.salta .p{animation:rhSalto .7s cubic-bezier(.3,.7,.4,1) both}' +
+    '.rh.baja .p{filter:grayscale(.55) brightness(.75) drop-shadow(0 12px 18px rgba(0,0,0,.6));animation:rhBaja 4s ease-in-out infinite}' +
+    '.rh.baja .a{display:none}' +
+    '.rh.festeja .p{animation:rhFiesta 1.4s ease-in-out infinite}' +
+    '@keyframes rhGira{to{rotate:360deg}}' +
+    '@keyframes rhBoom{0%{scale:.3;opacity:0}25%{opacity:.95}100%{scale:1.3;opacity:0}}' +
+    '@keyframes rhSalto{0%{translate:-50% 8%}55%{translate:-50% -34%}100%{translate:-50% 0}}' +
+    '@keyframes rhBaja{50%{translate:-50% 2.5%}}' +
+    '@keyframes rhFiesta{50%{translate:-50% -3%}}' +
+    '@keyframes rhSube{0%{translate:-50% 8%;opacity:.15}50%{opacity:.85}100%{translate:-50% -14%;opacity:0}}' +
+    '@media (max-width:760px),(max-height:430px){.rh{display:none}}' +
+    '@media (prefers-reduced-motion:reduce){.rh *,.rh{animation:none!important}}';
+  document.head.appendChild(s);
+
+  function nuevo(pant, id, lado, extra) {
+    quitar(pant);
+    const d = document.createElement('div'); d.className = 'rh ' + lado; d.setAttribute('aria-hidden', 'true'); if (extra) d.classList.add(extra);
+    d.innerHTML = '<img class="a" alt="" draggable="false" src="' + A + AURA[id] + '">' +
+      '<img class="p" alt="" draggable="false" src="' + pose(id, 'ready') + '"><img class="f" alt="" draggable="false" src="' + A + 'efectos/explosion_magica.webp">';
+    pant.insertBefore(d, pant.firstChild); return d;
+  }
+  function quitar(pant) { pant.querySelectorAll('.rh').forEach(e => { clearTimeout(e.__t1); clearTimeout(e.__t2); e.remove(); }); }
+  const poner = (d, id, n) => { const p = d.querySelector('.p'); p.src = pose(id, n); };
+  const boom = d => { const f = d.querySelector('.f'); f.classList.remove('go'); void f.offsetWidth; f.classList.add('go'); };
+  const heroe = () => { let c = 'mario'; try { c = (typeof _char !== 'undefined' && _char) || document.getElementById('S0').dataset.sel || 'mario'; } catch (e) { } return c === 'peach' ? 'peach' : 'mario'; };
+
+  function nivelCompleto(pant) {
+    const id = heroe(), d = nuevo(pant, id, 'izq', calm ? '' : 'salta');
+    poner(d, id, calm ? 'victoria' : 'salto');
+    if (calm) return;
+    d.__t1 = setTimeout(() => { poner(d, id, 'victoria'); d.classList.remove('salta'); d.classList.add('festeja'); boom(d); }, 650);
+  }
+  function derrota(pant) {
+    const id = heroe(), d = nuevo(pant, id, 'izq', 'baja');
+    d.querySelector('.a').remove();
+    if (id === 'peach') {
+      poner(d, id, 'sombra');
+      const h = new Image(); h.className = 'h'; h.alt = ''; h.src = A + 'auras/humo_oscuro.webp'; d.insertBefore(h, d.firstChild);
+    } else poner(d, id, 'idle');
+  }
+  function sesionCompleta(pant) {
+    const dl = nuevo(pant, 'mario', 'izq', calm ? '' : 'festeja'), dr = nuevo2(pant, 'peach', 'der', calm ? '' : 'festeja');
+    [[dl, 'mario', 'giro'], [dr, 'peach', 'ataque']].forEach(([d, id, mov]) => {
+      poner(d, id, calm ? 'victoria' : mov);
+      if (calm) return;
+      boom(d); d.__t1 = setTimeout(() => { poner(d, id, 'victoria'); boom(d); }, 900);
+      const r = new Image(); r.className = 'a'; r.alt = ''; r.src = A + 'auras/anillo_poder.webp'; d.insertBefore(r, d.firstChild);
+    });
+  }
+  function nuevo2(pant, id, lado, extra) { // segundo héroe: no borra al primero
+    const d = document.createElement('div'); d.className = 'rh ' + lado + (extra ? ' ' + extra : ''); d.setAttribute('aria-hidden', 'true');
+    d.innerHTML = '<img class="a" alt="" draggable="false" src="' + A + AURA[id] + '"><img class="p" alt="" draggable="false" src="' + pose(id, 'ready') + '"><img class="f" alt="" draggable="false" src="' + A + 'efectos/explosion_magica.webp">';
+    pant.insertBefore(d, pant.firstChild); return d;
+  }
+
+  const PANT = { S3: nivelCompleto, S4: derrota, SWIN: sesionCompleta };
+  Object.keys(PANT).forEach(k => {
+    const el = document.getElementById(k); if (!el) return;
+    let was = el.classList.contains('on');
+    new MutationObserver(() => {
+      const now = el.classList.contains('on');
+      if (now && !was) { try { PANT[k](el); } catch (e) { } } else if (!now && was) quitar(el);
+      was = now;
+    }).observe(el, { attributes: true, attributeFilter: ['class'] });
+  });
+  ['mario', 'peach'].forEach(id => ['salto', 'victoria', 'sombra', 'idle', 'giro', 'ataque'].forEach(n => { setTimeout(() => { const i = new Image(); i.src = pose(id, n); }, 4000); }));
+})();

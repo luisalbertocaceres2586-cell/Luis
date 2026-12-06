@@ -312,7 +312,7 @@ function loop(ts){
       document.getElementById('n26pct').textContent=pct+'%';document.getElementById('n26fill').style.width=pct+'%';
       const run=document.getElementById('n26run');run.style.left=pct+'%';run.style.display=MON?'none':'';const rx=run.getContext('2d');rx.clearRect(0,0,184,184);
       const f=fr(SK,el,16);if(f&&ok(f.img)){const s=150/NSK;rx.drawImage(f.img,92-f.ax*s,170-f.ay*s,f.img.naturalWidth*s,f.img.naturalHeight*s);}
-      if(shown>.995&&el>=(MINC)){phase='ready';try{if(window.PrioridadCarga)PrioridadCarga.liberar(false);}catch(e){}tapT0=performance.now();
+      if(shown>.995&&el>=(MINC)){phase='ready';try{if(window.PrioridadCarga)PrioridadCarga.liberar(false);}catch(e){}try{if(p3&&p3.pose)p3.pose('victoria');}catch(e){}tapT0=performance.now();
         if(story){document.getElementById('n26tap').classList.add('on');}else{setTimeout(()=>{if(!dead&&phase==='ready')startOut();},700);}}}
     else if(phase==='ready'&&story&&performance.now()-tapT0>7000)startStory(false);
     drawLoadBG();
