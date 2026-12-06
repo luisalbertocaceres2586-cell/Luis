@@ -24,3 +24,6 @@ Quedan guardados sin usar (sin mecánica que los pida): `objetos/` restantes (ba
 ## Vida en pantalla (gemas y héroes)
 - Gemas: brillo diagonal que barre el tablero cada ~4,3 s (se desactiva con «reducir movimiento» del sistema), estiramiento al caer y rebote al aterrizar (más fuerte si caen de más alto), y estela luminosa al intercambiar.
 - Héroes: saltan con combos de 2 y celebran con combos de 3 o más; saltan al llegar al 50 % y 75 % de carga y celebran con «¡Poder listo!» al 100 % (y dan saltitos cada pocos segundos mientras esperan que los toques); con ≤15 % de los movimientos (mínimo 3) se asustan, se agachan y tiemblan.
+
+## Interfaz nueva (assets/nivel7/ui/)
+Marco del tablero por zona (9 trozos, el tablero se reduce ~7 % para dejarle sitio), estrellas vacía/llena en la victoria, medalla (o escudo con corona en 7-12), cartel «¡Meta cumplida!» al completar cada meta, cinta detrás del texto de combo, check verde en las metas hechas, cronómetro/alerta en Movs, botón de pausa y adornos de zona en el mapa. Catálogo completo con descripciones en `assets/nivel7/ui/LEEME.md`.

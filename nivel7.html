@@ -42,7 +42,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 .meta .t small{font-weight:600;font-size:.72em;color:#c3cbe0;white-space:nowrap}
 .meta .bar{position:absolute;left:0;bottom:0;height:3px;background:linear-gradient(90deg,#16c8e8,#7dffb1);width:0;transition:width .35s}
 .meta.hecho{border-color:#7dffb1;background:#0d3d2ae0}
-.meta.hecho::after{content:"✔";position:absolute;right:6px;top:3px;color:#7dffb1;font-size:13px}
+.meta.hecho::after{content:"";position:absolute;right:3px;top:2px;width:22px;height:22px;background:url('assets/nivel7/ui/hud/check_verde.png') center/contain no-repeat;animation:stPop .5s cubic-bezier(.2,1.7,.4,1) both}
 .meta.pregunta{border-color:var(--gold);cursor:pointer;animation:pulso 1.6s infinite}
 @keyframes pulso{50%{box-shadow:0 0 0 4px #ffc24744}}
 
@@ -99,7 +99,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 
 /* ---------- fin de nivel ---------- */
 .estrellas{display:flex;justify-content:center;gap:4px;margin:4px 0 6px}
-.estrellas img{width:clamp(54px,14vw,78px);height:auto;opacity:.28;filter:grayscale(1);transform:scale(.6)}
+.estrellas img{width:clamp(54px,14vw,78px);height:auto;opacity:.75;filter:saturate(.6) brightness(.8);transform:scale(.6)}
 .estrellas img.on{opacity:1;filter:none;animation:stPop .7s cubic-bezier(.2,1.7,.4,1) both;animation-delay:var(--d,0s)}
 @keyframes stPop{0%{transform:scale(0) rotate(-140deg);opacity:0}100%{transform:scale(1) rotate(0)}}
 .filas{display:grid;gap:3px;margin:6px auto 8px;max-width:340px;font-size:15px}
@@ -146,7 +146,6 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 .camino.mini{margin:4px 0;padding:4px}.camino.mini .far{pointer-events:none}.camino.mini .far img{height:34px}.camino.mini .far.jefe img{height:40px}
 @keyframes balanceo{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
 @keyframes encender{0%{transform:scale(.6);filter:brightness(.6)}60%{transform:scale(1.35);filter:brightness(1.8) drop-shadow(0 0 16px #fff)}100%{transform:scale(1)}}
-.zmarco{float:right;height:46px;width:auto;margin:0 0 0 8px;opacity:.95}
 #tubo{position:fixed;left:50%;transform:translateX(-50%);width:min(86vw,330px);height:22px;z-index:4;pointer-events:none}
 #tubo .tv,#tubo .tl{position:absolute;left:0;top:0;width:100%;height:100%}
 #tubo .tl{clip-path:inset(0 100% 0 0);transition:clip-path .45s ease-out}
@@ -154,14 +153,21 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 #tubo .st{position:absolute;top:-10px;width:28px;height:28px;transform:translateX(-50%);filter:grayscale(1) opacity(.65);transition:filter .3s,transform .3s}
 #tubo .st.on{filter:drop-shadow(0 0 6px #ffd76a);transform:translateX(-50%) scale(1.3)}
 @media (prefers-reduced-motion:reduce){.far.sig img,.far.nuevo img{animation:none}}
+#cartelMeta{position:fixed;z-index:7;left:50%;top:15%;width:min(82vw,350px);margin-left:calc(min(82vw,350px)/-2);aspect-ratio:507/299;background:url('assets/nivel7/ui/carteles/cartel_meta_corona.png') center/100% 100% no-repeat;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:19% 13% 11%;box-sizing:border-box;color:#6b2a10;font-weight:900;line-height:1.1;pointer-events:none;filter:drop-shadow(0 6px 10px #0009)}
+#cartelMeta.on{display:flex;animation:cartelIn 2s both}
+#cartelMeta b{font-size:clamp(15px,4.6vw,22px);letter-spacing:.02em}
+#cartelMeta small{font-size:clamp(11px,3.2vw,14px);font-weight:800;color:#8a4a22;margin-top:2px}
+@keyframes cartelIn{0%{transform:translateY(-120%) scale(.7);opacity:0}14%{transform:translateY(0) scale(1.07);opacity:1}22%{transform:scale(1)}80%{transform:translateY(0);opacity:1}100%{transform:translateY(-30%) scale(.96);opacity:0}}
+.stat small img{height:14px;width:auto;vertical-align:-3px;margin-right:3px}
+#bMenu img{width:100%;height:100%;object-fit:contain}
 </style></head><body>
 <div id="fondo"></div>
 <canvas id="cv" aria-label="Tablero de gemas"></canvas>
 
 <div id="top" class="oculto">
- <button class="bt" id="bMenu" type="button" aria-label="Pausa">☰</button>
+ <button class="bt" id="bMenu" type="button" aria-label="Pausa"><img alt="" src="assets/nivel7/ui/botones/boton_pausa.png"></button>
  <div id="tit"><small id="titZ">MUNDO 7</small><span id="titN">Festival de Gemas Ninja</span></div>
- <div class="stat" id="stMov"><small>Movs</small><b id="mv">0</b></div>
+ <div class="stat" id="stMov"><small><img id="stMovIc" alt="" src="assets/nivel7/ui/hud/cronometro_cerezo.png">Movs</small><b id="mv">0</b></div>
  <div class="stat"><small>Puntos</small><b id="pt">0</b></div>
  <button class="bt" id="bPista" type="button" aria-label="Pista">💡</button>
  <button class="bt" id="bSon" type="button" aria-label="Sonido">🔊</button>
@@ -170,6 +176,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 <div id="metas" class="oculto"></div>
 <button id="sabio" class="oculto" type="button"><img src="assets/nivel7/objetos/obj_b_pergamino_sakura.png" alt=""><span class="t"><span id="sabioT">Pergamino del Sensei</span><small id="sabioS">Rompe gemas para cargarlo</small></span><i class="rell" id="sabioR"></i></button>
 <div id="toast" role="status" aria-live="polite"></div>
+<div id="cartelMeta" aria-live="polite"></div>
 <div id="tuto" aria-live="polite"></div>
 <div id="mapa" class="oculto"></div>
 <div id="modal"></div>
@@ -196,7 +203,7 @@ const A='assets/';
 const SRC={
  gema:[A+'nivel7/gemas2/gema_azul_ola.png',A+'nivel7/gemas2/gema_rosa_flor.png',A+'nivel7/gemas2/gema_verde_hoja.png',A+'nivel7/gemas2/gema_amarilla_sol.png',A+'nivel7/gemas2/gema_roja_llama.png',A+'nivel7/gemas2/gema_morada_luna.png'],
  perg:A+'nivel7/obstaculos/pergamino_brillante.png',piedra:A+'nivel1/items_jefe/sello_piedra.png',arco:A+'ui/poderes/rainbowstorm.png',bomba:A+'ui/poderes/meteor.png',
- estL:A+'ui/habilidades/estrella_llena.webp',estV:A+'ui/habilidades/estrella_vacia.webp',
+ estL:A+'nivel7/ui/estrellas/estrella_llena.png',estV:A+'nivel7/ui/estrellas/estrella_vacia.png',
  nubeA:A+'nivel2/ambientes/nube_a.png',nubeB:A+'nivel2/ambientes/nube_b.png',cerezo:A+'nivel1/decorado_extra/cerezo_sakura.png',farol:A+'environment/props/lights/hanging_lantern_c.png',
  cristal:A+'environment/props/crystals/crystal_blue_d.png',cristal2:A+'environment/props/crystals/crystal_purple_a.png',
  retS:A+'nivel4/heroe/sakura/',retA:A+'nivel4/heroe/antarez/'
@@ -221,7 +228,10 @@ const FX={
  hielo:N7+'capas/hielo_entero.png',hieloR:N7+'capas/hielo_roto.png',tuboV:N7+'marcos/tubo_vacio.png',tuboL:N7+'marcos/tubo_lleno.png',estP:N7+'marcos/estrella_premio.png',cofreF:N7+'marcos/cofre_festival.png',
  fOff:N7+'camino/farol_apagado.png',fOn:[N7+'camino/farol_rosa.png',N7+'camino/farol_azul.png',N7+'camino/farol_amarillo.png',N7+'camino/farol_rojo.png'],jOff:N7+'camino/farol_jefe_apagado.png',jOn:N7+'camino/farol_jefe_encendido.png',cuerda:N7+'camino/cuerda_borlas.png',
  marco:[N7+'marcos/marco_cerezo.png',N7+'marcos/marco_cristal.png',N7+'marcos/marco_nubes.png',N7+'marcos/marco_noche.png'],
- selloD:N7+'obstaculos/sello_agrietado.png',torii:N7+'obstaculos/puerta_templo.png',nubeC:N7+'obstaculos/nube_cascada.png'
+ selloD:N7+'obstaculos/sello_agrietado.png',
+ marcoB:N7+'ui/marcos/marco_bosque.png',marcoM:N7+'ui/marcos/marco_mina.png',marcoI:N7+'ui/marcos/marco_islas.png',marcoN:N7+'ui/marcos/marco_noche.png',
+ cartel:N7+'ui/carteles/cartel_meta_corona.png',cinta:N7+'ui/carteles/cinta_combo_roja.png',check:N7+'ui/hud/check_verde.png',alerta:N7+'ui/hud/alerta_triangulo.png',cronometro:N7+'ui/hud/cronometro_cerezo.png',
+ estandarte:N7+'ui/insignias/estandarte_sakura.png',escudo:N7+'ui/insignias/escudo_corona.png',medalla:N7+'ui/insignias/medalla_estrella.png',bolsa:N7+'ui/hud/bolsa_gemas.png',pausa:N7+'ui/botones/boton_pausa.png',torii:N7+'obstaculos/puerta_templo.png',nubeC:N7+'obstaculos/nube_cascada.png'
 };
 const COL=['#3a8bff','#ff7fb8','#3fd36b','#ffd23c','#ff4a4a','#a45cff'];
 const NOMBRE_GEMA=['azules','rosas','verdes','amarillas','rojas','moradas'];
@@ -422,8 +432,8 @@ function dibujarTablero(now){
  for(let r=0;r<H;r++)for(let c=0;c<W;c++){if(E.muro[r][c])continue;const x=bx+c*cell,y=by+r*cell;rr(c2,x+1.5,y+1.5,cell-3,cell-3,cell*.18);c2.fillStyle=(r+c)%2?'rgba(255,255,255,.075)':'rgba(255,255,255,.13)';c2.fill();
   if(r===H-1&&tienePerg&&ok(imCam)){c2.save();c2.globalAlpha=.5;encajar(imCam,x+cell/2,y+cell/2,cell*.98);c2.restore();}
   const lh=uiLosa[r]&&uiLosa[r][c],imCV=IM(FX.cuencaV),imCA=IM(FX.cuencaA),orig=!!(NIV.mapa[r]&&'jJ'.indexOf(NIV.mapa[r][c])>=0);
-  if(orig&&lh<=0&&ok(imCA))encajar(imCA,x+cell/2,y+cell/2,cell*1.0);
-  if(lh>0&&ok(imCV)){encajar(imCV,x+cell/2,y+cell/2,cell*1.0);if(lh>=2){rr(c2,x+3,y+3,cell-6,cell-6,cell*.16);c2.lineWidth=cell*.075;c2.strokeStyle='rgba(255,225,130,.95)';c2.stroke();}}
+  if(orig&&lh<=0&&ok(imCA))encajar(imCA,x+cell/2,y+cell/2,cell*1.12);
+  if(lh>0&&ok(imCV)){encajar(imCV,x+cell/2,y+cell/2,cell*1.12);if(lh>=2){rr(c2,x+3,y+3,cell-6,cell-6,cell*.16);c2.lineWidth=cell*.075;c2.strokeStyle='rgba(255,225,130,.95)';c2.stroke();}}
   else if(lh>0){rr(c2,x+3,y+3,cell-6,cell-6,cell*.16);const gg=c2.createLinearGradient(x,y,x+cell,y+cell);if(lh>=2){gg.addColorStop(0,'rgba(255,170,230,.55)');gg.addColorStop(1,'rgba(150,120,255,.5)');}else{gg.addColorStop(0,'rgba(170,240,255,.42)');gg.addColorStop(1,'rgba(90,190,255,.30)');}
    c2.fillStyle=gg;c2.fill();c2.lineWidth=lh>=2?cell*.075:cell*.045;c2.strokeStyle=lh>=2?'rgba(255,225,130,.95)':'rgba(205,250,255,.9)';c2.stroke();
    c2.save();c2.clip();c2.globalAlpha=.35;c2.fillStyle='#fff';c2.beginPath();c2.moveTo(x,y+cell*.45);c2.lineTo(x+cell*.45,y);c2.lineTo(x+cell*.62,y);c2.lineTo(x,y+cell*.62);c2.fill();c2.restore();}}
@@ -437,6 +447,7 @@ function dibujarTablero(now){
  if(armado&&LAY.ptr){const r=cl(Math.floor((LAY.ptr.y-by)/cell),0,H-1),c=cl(Math.floor((LAY.ptr.x-bx)/cell),0,W-1);c2.fillStyle=HERO[armado].col+'55';c2.strokeStyle=HERO[armado].col;c2.lineWidth=cell*.07;
   if(armado==='sakura'){rr(c2,bx,by+r*cell,W*cell,cell,cell*.15);c2.fill();c2.stroke();}else{rr(c2,bx+(c-1)*cell,by+(r-1)*cell,cell*3,cell*3,cell*.2);c2.fill();c2.stroke();}}
  c2.restore();
+ dibujarMarco();
  // piezas (las que caen se dibujan al final)
  const lista=Array.from(SP.values()).sort((a,b)=>a.y-b.y);
  lista.forEach(s=>dibujarPieza(s,now));
@@ -452,6 +463,18 @@ function brilloGema(img,t,u){
  return TMP;
 }
 function imgPieza(s){if(!s||s.k!=='g')return null;const i=s.e==='a'?IM(FX.arco):IM(SRC.gema[s.t]);return ok(i)?i:null;}
+/** Marco de la zona alrededor del tablero: esquinas con adorno y lados estirados (9 trozos). */
+function dibujarMarco(){
+ const im=IM([FX.marcoB,FX.marcoM,FX.marcoI,FX.marcoN][NIV.zona]||FX.marcoB);if(!ok(im)||!LAY.fm)return;
+ const cell=LAY.cell,fm=LAY.fm,sw=im.naturalWidth||im.width,sh=im.naturalHeight||im.height,cx=Math.round(sw*.3),cy=Math.round(sh*.3),cd=cell*.95;
+ const ox=LAY.bx-fm,oy=LAY.by-fm,ow=E.w*cell+2*fm,oh=E.h*cell+2*fm;
+ c2.save();
+ c2.drawImage(im,0,0,cx,cy,ox,oy,cd,cd);c2.drawImage(im,sw-cx,0,cx,cy,ox+ow-cd,oy,cd,cd);
+ c2.drawImage(im,0,sh-cy,cx,cy,ox,oy+oh-cd,cd,cd);c2.drawImage(im,sw-cx,sh-cy,cx,cy,ox+ow-cd,oy+oh-cd,cd,cd);
+ c2.drawImage(im,cx,0,sw-2*cx,cy,ox+cd,oy,ow-2*cd,cd);c2.drawImage(im,cx,sh-cy,sw-2*cx,cy,ox+cd,oy+oh-cd,ow-2*cd,cd);
+ c2.drawImage(im,0,cy,cx,sh-2*cy,ox,oy+cd,cd,oh-2*cd);c2.drawImage(im,sw-cx,cy,cx,sh-2*cy,ox+ow-cd,oy+cd,cd,oh-2*cd);
+ c2.restore();
+}
 function dibujarPieza(s,now){
  const cell=LAY.cell,px=LAY.bx+(s.x+.5)*cell,py=LAY.by+(s.y+.5)*cell;
  c2.save();c2.translate(px,py);if(s.rot)c2.rotate(s.rot);if(s.s!==1)c2.scale(s.s,s.s);c2.globalAlpha=cl(s.a,0,1);
@@ -525,7 +548,8 @@ function layout(){
  let B,bx,by;
  if(land){B=Math.min(H-topH-34,W*.52);bx=(W-B)/2;by=topH+(H-topH-B)/2;}
  else{const metasH=96,heroH=Math.max(120,H*.2);B=Math.min(W-26,H-topH-metasH-heroH-14);bx=(W-B)/2;by=topH+metasH+Math.max(0,(H-topH-metasH-heroH-B)/2);}
- const cols=E.w,rows=E.h,cell=Math.floor(Math.min(B/cols,B/rows));LAY.cell=cell;
+ B=B/1.16;
+ const cols=E.w,rows=E.h,cell=Math.floor(Math.min(B/cols,B/rows));LAY.cell=cell;LAY.fm=Math.round(cell*.62);
  LAY.bx=bx+(B-cell*cols)/2;LAY.by=by+(B-cell*rows)/2;
  const m=$('metas'),sb=$('sabio');
  if(land){
@@ -606,7 +630,7 @@ async function paso(p){
    if(p.crea.length)SON.esp();
    quitar.forEach(o=>{const pt=cel(o.s.y,o.s.x);chispas(pt.x,pt.y,[o.s.t>=0?COL[o.s.t]:'#fff','#fff'],6,LAY.cell*3,LAY.cell*.07,'e');});
    efectosLimpia(p,quitar);
-   if(casc>=2){const mid=quitar[Math.floor(quitar.length/2)];const pt=mid?cel(mid.s.y,mid.s.x):{x:LAY.w/2,y:LAY.h/2};flotante(pt.x,pt.y-LAY.cell*.4,casc>=4?'¡Increíble! x'+casc:casc>=3?'¡Genial! x'+casc:'¡Combo x'+casc+'!','#ffe27a',LAY.cell*.5);}
+   if(casc>=2){const mid=quitar[Math.floor(quitar.length/2)];const pt=mid?cel(mid.s.y,mid.s.x):{x:LAY.w/2,y:LAY.h/2};fx(IM(FX.cinta),pt.x,pt.y-LAY.cell*.1,LAY.cell*(3.1+Math.min(casc,5)*.25),1.1,{sc0:.4,sc1:1,vy:-LAY.cell*.7});flotante(pt.x,pt.y-LAY.cell*.4,casc>=4?'¡Increíble! x'+casc:casc>=3?'¡Genial! x'+casc:'¡Combo x'+casc+'!','#ffe27a',LAY.cell*.5);}
    else if(quitar.length){const pt=cel(quitar[0].s.y,quitar[0].s.x);flotante(pt.x,pt.y-LAY.cell*.3,'+'+p.puntos,'#fff');}
    if(casc>=3)sacudida=Math.max(sacudida,.5);
    reaccionCombo(casc,p);
@@ -784,8 +808,10 @@ function etiquetaMeta(p,i,conNum){
  if(p.k==='cascada')return{t:'Logra un combo x'+p.meta,s:'mejor x'+p.actual+' / x'+p.meta};
  return{t:'Enciende las losas',s:p.actual+' / '+p.meta};
 }
+let metasHechas=new Set();
+function cartelMeta(titulo,sub){const el=$('cartelMeta');el.innerHTML='<b>'+titulo+'</b><small>'+sub+'</small>';el.classList.remove('on');void el.offsetWidth;el.classList.add('on');clearTimeout(cartelMeta.t);cartelMeta.t=setTimeout(()=>el.classList.remove('on'),2100);}
 function construirMetas(){
- const box=$('metas');box.innerHTML='';
+ const box=$('metas');box.innerHTML='';metasHechas=new Set(L.progreso(E).map((p,i)=>p.hecho?i:-1).filter(i=>i>=0));
  L.progreso(E).forEach((p,i)=>{const d=document.createElement('div');d.className='meta';d.dataset.i=i;
   d.innerHTML='<img alt="" src="'+iconoMeta(p)+'"><span class="t"><span class="n"></span><small class="s"></small></span><i class="bar"></i>';
   if(p.k==='gema'){d.classList.add('pregunta');d.setAttribute('role','button');d.tabIndex=0;d.onclick=()=>preguntarMeta(i);d.onkeydown=ev=>{if(ev.key==='Enter'||ev.key===' ')preguntarMeta(i);};}
@@ -793,9 +819,10 @@ function construirMetas(){
 }
 function hud(){
  if(!E)return;
- $('mv').textContent=E.movs;$('stMov').classList.toggle('pocos',E.movs<=3&&E.estado==='jugando');
+ $('mv').textContent=E.movs;{const po=E.movs<=3&&E.estado==='jugando';$('stMov').classList.toggle('pocos',po);const ic=po?FX.alerta:FX.cronometro;if($('stMovIc').getAttribute('src')!==ic)$('stMovIc').setAttribute('src',ic);}
  const pr=L.progreso(E);
  Array.from($('metas').children).forEach((d,i)=>{const p=pr[i],et=etiquetaMeta(p,i);d.querySelector('.n').textContent=et.t;d.querySelector('.s').textContent=et.s;d.classList.toggle('hecho',p.hecho);
+  if(p.hecho&&!metasHechas.has(i)){metasHechas.add(i);cartelMeta('¡Meta cumplida!',et.t);try{SON.bien();}catch(e){}}
   d.querySelector('.bar').style.width=(p.meta?Math.round(100*p.actual/p.meta):0)+'%';
   if(p.k==='gema'){d.classList.toggle('pregunta',!p.hecho&&!revelado[i]);}});
  {const est=E.estrellas,tot=E.puntos+(E.estado==='jugando'?E.movs*300:0),D=est[2]*1.08;
@@ -911,7 +938,7 @@ async function terminar(){
  const repaso=f.length?'<div class="repaso">📚 <b>Repasa estas:</b> '+f.slice(0,6).map(x=>x[0]+' × '+x[1]+' = '+x[0]*x[1]).join(' &nbsp;·&nbsp; ')+'</div>':'';
  let html;
  if(gano){
-  html='<div class="tarj"><img alt="" src="'+(NV.siguiente(NIV.id)?FX.cofreF:FX.campanas)+'" style="height:64px;display:block;margin:0 auto -2px"><h2>¡Subnivel superado!</h2><p class="sub">'+NIV.id+' · '+NIV.nombre+'</p>'
+  html='<div class="tarj"><img alt="" src="'+(NV.siguiente(NIV.id)?FX.medalla:FX.escudo)+'" style="height:74px;display:block;margin:0 auto -2px"><h2>¡Subnivel superado!</h2><p class="sub">'+NIV.id+' · '+NIV.nombre+'</p>'
    +'<div class="dial"><img alt="" src="'+SRC.retS+'celebrar_1.png"><div class="estrellas" style="flex:1;margin:0">'+[0,1,2].map(i=>'<img alt="" class="'+(i<est?'on':'')+'" style="--d:'+(.25+i*.28)+'s" src="'+(i<est?SRC.estL:SRC.estV)+'">').join('')+'</div><img alt="" src="'+SRC.retA+'celebrar_2.png"></div>'
    +caminoHTML(leerProg(),NIV.id,true)+'<div class="filas"><div><span>Puntos</span><b>'+fmt(E.puntos)+'</b></div><div><span>Movimientos sobrantes ('+E.movs+' × 300)</span><b>+'+fmt(bonus)+'</b></div><div><span>Total</span><b>'+fmt(total)+'</b></div>'
    +'<div><span>Pergaminos acertados</span><b>'+E.preguntas.ok+'</b></div></div>'+repaso
@@ -950,7 +977,7 @@ function irMapa(){
  let h='<div class="cab"><button class="bt" id="mSal" type="button" aria-label="Salir">⬅</button><h1><small>MUNDO 7</small>Festival de Gemas Ninja</h1><div class="tot">⭐ '+est+' / '+NV.LISTA.length*3+'</div><button class="bt" id="mSon" type="button" aria-label="Sonido">🔊</button></div>';
  h+=caminoHTML(n,null,false);
  NV.ZONAS.forEach((z,zi)=>{
-  h+='<section class="zona" style="background-image:url('+z.fondo+')"><div class="zi"><img class="zmarco" alt="" src="'+FX.marco[zi%4]+'"><h2 style="color:'+z.acento+'">Zona '+(zi+1)+' · '+z.nombre+'</h2>'+(zi===1?(()=>{const hechos=NV.deZona(zi).filter(l=>(n.niveles[l.id]||{}).e>0).length;return '<img class="zimg" alt="" src="'+(hechos>=NV.deZona(zi).length?FX.mina2:hechos>0?FX.mina1:FX.mina0)+'">';})():'')+'<p>'+z.lema+'</p><div class="nodos">';
+  h+='<section class="zona" style="background-image:url('+z.fondo+')"><div class="zi"><h2 style="color:'+z.acento+'">Zona '+(zi+1)+' · '+z.nombre+'</h2>'+(zi!==1?'<img class="zimg" alt="" src="'+[FX.estandarte,'',FX.torii,FX.farol][zi]+'">':(()=>{const hechos=NV.deZona(zi).filter(l=>(n.niveles[l.id]||{}).e>0).length;return '<img class="zimg" alt="" src="'+(hechos>=NV.deZona(zi).length?FX.mina2:hechos>0?FX.mina1:FX.mina0)+'">';})())+'<p>'+z.lema+'</p><div class="nodos">';
   NV.deZona(zi).forEach(l=>{const r=n.niveles[l.id]||{e:0};h+='<button class="nodo '+(r.e>0?'ok ':'')+(l.id===primero?'sig':'')+'" data-id="'+l.id+'" type="button"><span class="num">'+l.id.replace('7-','')+'</span><span class="nom">'+l.nombre+'</span><span class="est">'+[0,1,2].map(i=>i<r.e?'★':'<i>★</i>').join('')+'</span></button>';});
   h+='</div></div></section>';
  });

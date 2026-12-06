@@ -475,7 +475,7 @@
   const cambiarObjetivo = d => { const a = S.apunta; if (a) a.sel = (a.sel + d + a.lst.length) % a.lst.length; };
   function disparar(o, e) { const h = S.h; h.kunaiT = .34; S.tiros++; S.shur.push({ x: h.x + h.dir * 40, y: h.y - 58 * ESC_HEROE, vx: 0, vy: 0, t: 1.5, a: 0, obj: o, est: e, kunai: S.heroeId === 'sakura', n0: S.t, dx: h.dir, dy: 0 }); }
   function lanzar() { const a = S.apunta; if (!a) return; S.apunta = null; const o = a.lst[a.sel]; if (o && (o.estado === 'listo' || o.estado === 'apagada')) { if (window.N1sfx) N1sfx.kunai(); disparar(o, a.e); } }
-  Object.assign(core, { objetivos, golpearObjetivo, pisarPiedra });
+  Object.assign(core, { objetivos, golpearObjetivo, pisarPiedra, resolver });   // resolver: lo usan los mecanismos y el robot de pruebas
 
   function terminar() {
     if (S.fin) return; S.fin = { t: 0 }; if (window.N1sfx) N1sfx.victoria(); const seg = Math.round(S.tiempo);
