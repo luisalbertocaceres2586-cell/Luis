@@ -545,13 +545,16 @@ function layout(){
  if(!E)return;
  const land=W/H>1.05;LAY.land=land;
  const topH=Math.max(52,Math.min(64,H*.1))+6+26;{const tb=$('tubo');if(tb)tb.style.top=(topH-24)+'px';}
- let B,bx,by;
- if(land){B=Math.min(H-topH-34,W*.52);bx=(W-B)/2;by=topH+(H-topH-B)/2;}
- else{const metasH=96,heroH=Math.max(120,H*.2);B=Math.min(W-26,H-topH-metasH-heroH-14);bx=(W-B)/2;by=topH+metasH+Math.max(0,(H-topH-metasH-heroH-B)/2);}
- B=B/1.16;
- const cols=E.w,rows=E.h,cell=Math.floor(Math.min(B/cols,B/rows));LAY.cell=cell;LAY.fm=Math.round(cell*.62);
- LAY.bx=bx+(B-cell*cols)/2;LAY.by=by+(B-cell*rows)/2;
  const m=$('metas'),sb=$('sabio');
+ // alto real de las metas (1-3 filas): se mide para no dejar huecos ni tapar el tablero
+ let metasH=96;if(!land&&m){m.className='';m.style.cssText='left:6px;top:'+(topH+4)+'px;width:'+(W-12)+'px';const mh=m.offsetHeight;if(mh>0)metasH=Math.round(mh+10);}
+ // Caja del tablero = tablero + marco (el marco sobresale .62 casilla por lado). Se centra en la pantalla y se agranda al máximo.
+ const FR=1.24,cols=E.w,rows=E.h;
+ let Bx,By,bx,by;
+ if(land){const sideMin=Math.max(150,W*.2);By=H-topH-10;Bx=Math.min(W-2*sideMin,By*cols/rows*1.0+0);const k=Math.min(Bx/(cols+FR),By/(rows+FR));Bx=k*(cols+FR);By=k*(rows+FR);bx=(W-Bx)/2;by=topH+(H-topH-By)/2;}
+ else{const sbH=(sb&&sb.offsetHeight>0?sb.offsetHeight:86)+Math.max(40,H*.06)+10,heroH=Math.max(96,H*.15,sbH),libre=H-topH-metasH-heroH-4;const k=Math.min((W-14)/(cols+FR),libre/(rows+FR));Bx=k*(cols+FR);By=k*(rows+FR);bx=(W-Bx)/2;by=topH+metasH+Math.max(0,(H-topH-metasH-heroH-By)/2);}
+ const cell=Math.max(10,Math.floor(Math.min(Bx/(cols+FR),By/(rows+FR))));LAY.cell=cell;LAY.fm=Math.round(cell*.62);
+ LAY.bx=bx+(Bx-cell*cols)/2;LAY.by=by+(By-cell*rows)/2;LAY.cajaX=bx;LAY.cajaW=Bx;
  if(land){
   const sideW=Math.max(0,bx-12);
   const hs=Math.min(H*.46,sideW*1.25,330);
@@ -564,7 +567,7 @@ function layout(){
   const hs=Math.min(H*.2,W*.34,190),hy=H-Math.max(44,H*.07);
   LAY.hero.sakura={x:W*.2,y:hy,alto:hs,bw:Math.min(W*.34,170),by:hy+6};
   LAY.hero.antarez={x:W*.8,y:hy,alto:hs,bw:Math.min(W*.34,170),by:hy+6};
-  m.className='';m.style.cssText='left:'+Math.max(6,bx)+'px;top:'+(topH+4)+'px;width:'+Math.min(W-12,B)+'px';
+  m.className='';m.style.cssText='left:'+Math.max(6,bx)+'px;top:'+(topH+4)+'px;width:'+Math.min(W-12,Math.max(Bx,W*.9))+'px';
   sb.style.cssText='left:50%;transform:translateX(-50%);right:auto;top:auto;bottom:'+(Math.max(40,H*.06)+6)+'px;width:min(34vw,170px);min-width:0;flex-direction:column;text-align:center;gap:2px;padding:6px 6px';
  }
  ['sakura','antarez'].forEach(k=>{const hh=LAY.hero[k];hh.rect={x0:hh.x-Math.max(hh.bw,hh.alto*.5)/1.6,x1:hh.x+Math.max(hh.bw,hh.alto*.5)/1.6,y0:hh.y-hh.alto*1.0,y1:hh.by+LAY.cell*.7};});
@@ -990,7 +993,7 @@ function irMapa(){
 }
 
 /* ======================== Arranque ======================== */
-window.addEventListener('resize',layout);window.addEventListener('orientationchange',()=>setTimeout(layout,200));
+window.addEventListener('resize',layout);window.addEventListener('orientationchange',()=>{setTimeout(layout,200);setTimeout(layout,700);});if(window.visualViewport)window.visualViewport.addEventListener('resize',layout);setTimeout(layout,600);
 pintarSonido();
 const arranque=()=>{
  $('carga').remove();requestAnimationFrame(frame);layout();
