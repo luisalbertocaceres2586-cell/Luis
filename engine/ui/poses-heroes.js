@@ -1,6 +1,7 @@
 /* engine/ui — Poses de los héroes en el menú principal (usa las ilustraciones de assets/intro-2026/sakura y /kage).
    · Al entrar al menú (termina la intro): cada ninja APARECE con su pose de aparición (Kage se teletransporta primero) y luego sigue su animación normal.
    · Al pulsar JUGAR: el ninja elegido celebra con su pose de VICTORIA un momento, justo antes del portal.
+   · Al elegir un ninja hace su movimiento (Sakura gira con viento, Antarez ataca con estela) y, en reposo, un gesto cada ~15 s (viento / salto).
    Solo se superpone una imagen sobre el canvas del héroe (menu-2026.js sigue dibujando igual). Respeta prefers-reduced-motion y el modo de pocos efectos. */
 (function () {
   'use strict';
@@ -20,7 +21,10 @@
     '#m26 .m26-hero .ph-boom{position:absolute;left:50%;top:calc(var(--hh)*.78);width:92%;max-width:none;translate:-50% -50%;z-index:4;pointer-events:none;opacity:0;mix-blend-mode:screen}' +
     '#m26 .m26-hero .ph-boom.go{animation:phBoom .95s ease-out both}' +
     '@keyframes phBoom{0%{scale:.25;opacity:0}25%{opacity:.95}100%{scale:1.3;opacity:0}}' +
-    'html.fx-low #m26 .ph-boom{display:none}';
+    '#m26 .m26-hero .ph-fx{position:absolute;left:50%;top:calc(var(--hh)*.5);width:120%;max-width:none;translate:-50% -50%;z-index:4;pointer-events:none;opacity:0;mix-blend-mode:screen}' +
+    '#m26 .m26-hero .ph-fx.go{animation:phFx 1.05s ease-out both}' +
+    '@keyframes phFx{0%{scale:.4;rotate:-40deg;opacity:0}30%{opacity:.95}100%{scale:1.25;rotate:120deg;opacity:0}}' +
+    'html.fx-low #m26 .ph-boom,html.fx-low #m26 .ph-fx{display:none}';
   document.head.appendChild(s);
 
   const hero = id => S0.querySelector('.m26-hero[data-hero="' + id + '"]');
@@ -65,5 +69,31 @@
     pose(sel, 'victoria', 1600, true);
   }, true);
 
-  window.PosesHeroes = { pose, quitar, entrada };
+  /* efecto suelto sobre el héroe (vórtice, estela…) */
+  function fx(id, ruta) {
+    const b = hero(id); if (!b) return;
+    let e = b.querySelector('.ph-fx');
+    if (!e) { e = new Image(); e.className = 'ph-fx'; e.alt = ''; e.draggable = false; b.appendChild(e); }
+    e.src = A + ruta; e.classList.remove('go'); void e.offsetWidth; e.classList.add('go');
+  }
+  const LISTO = { mario: ['aparicion', 'giro', 'viento'], peach: ['aparicion', 'ataque', 'salto'] };
+  ['mario', 'peach'].forEach(id => LISTO[id].forEach(n => { const i = new Image(); i.src = url(id, n); }));
+  /* movimiento propio del ninja al elegirlo; y un gesto de vez en cuando mientras el menú está en reposo */
+  const MOV = { mario: ['giro', 'auras/aura_viento_rosa.webp'], peach: ['ataque', 'efectos/estela_energia.webp'] };
+  const GESTO = { mario: ['viento', 'efectos/vortice_viento.webp'], peach: ['salto', 'efectos/estela_energia.webp'] };
+  const libre = () => S0.classList.contains('on') && S0.classList.contains('n26In') && !document.getElementById('n26') && !document.getElementById('pfOverlay') && !document.getElementById('pn26') && !document.hidden;
+  let sel = S0.dataset.sel;
+  new MutationObserver(() => {
+    const nuevo = S0.dataset.sel; if (nuevo === sel) return; sel = nuevo;
+    if (!libre() || !MOV[nuevo]) return;
+    pose(nuevo, MOV[nuevo][0], 950, true); fx(nuevo, MOV[nuevo][1]);
+  }).observe(S0, { attributes: true, attributeFilter: ['data-sel'] });
+  (function gesto() {
+    setTimeout(() => {
+      if (libre() && !document.documentElement.classList.contains('fx-low') && GESTO[sel]) { pose(sel, GESTO[sel][0], 1000, false); fx(sel, GESTO[sel][1]); }
+      gesto();
+    }, 11000 + Math.random() * 6000);
+  })();
+
+  window.PosesHeroes = { pose, quitar, entrada, fx };
 })();

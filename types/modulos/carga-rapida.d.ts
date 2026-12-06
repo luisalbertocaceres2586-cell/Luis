@@ -9,5 +9,5 @@ declare global {
   var PortalNivel: { mostrar(o?: { nombre?: string; acento?: string; entrada?: boolean; tope?: number }): void; revelar(): void; preparar(nombre?: string, acento?: string): void; quitar(): void; activo(): boolean };
 }
 declare global {
-  var PosesHeroes: { pose(id: 'mario' | 'peach', nombre: string, ms?: number, conBoom?: boolean): void; quitar(id: 'mario' | 'peach'): void; entrada(): void };
+  var PosesHeroes: { pose(id: 'mario' | 'peach', nombre: string, ms?: number, conBoom?: boolean): void; quitar(id: 'mario' | 'peach'): void; entrada(): void; fx(id: 'mario' | 'peach', ruta: string): void };
 }
