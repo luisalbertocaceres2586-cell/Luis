@@ -178,7 +178,7 @@
   function cargarNivel1() {
     if (window.Nivel1) return Promise.resolve();
     if (cargaN1) return cargaN1;
-    const lista = ['ruta', 'acertijos', 'mecanismos-logica', 'gen-nivel', 'motor', 'profundidad', 'camara', 'perspectiva', 'elementos', 'puzzles', 'mecanismos', 'ambiente', 'detalles', 'habilidades', 'director', 'guia'];   // mismo orden que nivel1.html (puzzles = barreras, pilares, cajas y placas)
+    const lista = ['ruta', 'acertijos', 'mecanismos-logica', 'retos-logica', 'gen-nivel', 'colgante', 'sonidos', 'motor', 'profundidad', 'camara', 'perspectiva', 'elementos', 'puzzles', 'retos-ingenio', 'retos-paneles', 'mecanismos', 'ambiente', 'detalles', 'habilidades', 'director', 'guia'];   // MISMO orden que nivel1.html (tests/nivel1-carga.test.js lo vigila)
     cargaN1 = lista.reduce((pr, n) => pr.then(() => new Promise((ok, mal) => { const s = document.createElement('script'); s.src = 'engine/nivel1/' + n + '.js?v=17'; s.onload = () => ok(); s.onerror = () => mal(new Error('No se pudo cargar ' + n)); document.head.appendChild(s); })), Promise.resolve());
     return cargaN1;
   }
