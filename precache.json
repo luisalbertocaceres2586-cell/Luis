@@ -1,7 +1,7 @@
 {
  "_nota": "Generado por tools/generar_precache.js (lo hace solo GitHub al publicar). No editar a mano.",
- "v": "6aa4fb7379",
- "mb": 92.5,
+ "v": "684bbfae63",
+ "mb": 94.3,
  "codigo": [
   "engine/combate/jefe-cinematica.js",
   "engine/combate/racha.js",
@@ -1860,6 +1860,20 @@
   "assets/nivel7/poderes/rafaga_sakura.png",
   "assets/nivel7/poderes/sello_luz_sakura.png",
   "assets/nivel7/poderes/tajo_fuego_antarez.png",
+  "assets/nivel7/ui/botones/boton_pausa.png",
+  "assets/nivel7/ui/carteles/cartel_meta_corona.png",
+  "assets/nivel7/ui/carteles/cinta_combo_roja.png",
+  "assets/nivel7/ui/hud/alerta_triangulo.png",
+  "assets/nivel7/ui/hud/bolsa_gemas.png",
+  "assets/nivel7/ui/hud/check_verde.png",
+  "assets/nivel7/ui/hud/cronometro_cerezo.png",
+  "assets/nivel7/ui/insignias/escudo_corona.png",
+  "assets/nivel7/ui/insignias/estandarte_sakura.png",
+  "assets/nivel7/ui/insignias/medalla_estrella.png",
+  "assets/nivel7/ui/marcos/marco_bosque.png",
+  "assets/nivel7/ui/marcos/marco_islas.png",
+  "assets/nivel7/ui/marcos/marco_mina.png",
+  "assets/nivel7/ui/marcos/marco_noche.png",
   "assets/ui/habilidades/banner.webp",
   "assets/ui/habilidades/estrella_llena.webp",
   "assets/ui/habilidades/estrella_vacia.webp",
@@ -2558,7 +2572,21 @@
    "assets/nivel7/poderes/poder_combinado.png",
    "assets/nivel7/poderes/rafaga_sakura.png",
    "assets/nivel7/poderes/sello_luz_sakura.png",
-   "assets/nivel7/poderes/tajo_fuego_antarez.png"
+   "assets/nivel7/poderes/tajo_fuego_antarez.png",
+   "assets/nivel7/ui/botones/boton_pausa.png",
+   "assets/nivel7/ui/carteles/cartel_meta_corona.png",
+   "assets/nivel7/ui/carteles/cinta_combo_roja.png",
+   "assets/nivel7/ui/hud/alerta_triangulo.png",
+   "assets/nivel7/ui/hud/bolsa_gemas.png",
+   "assets/nivel7/ui/hud/check_verde.png",
+   "assets/nivel7/ui/hud/cronometro_cerezo.png",
+   "assets/nivel7/ui/insignias/escudo_corona.png",
+   "assets/nivel7/ui/insignias/estandarte_sakura.png",
+   "assets/nivel7/ui/insignias/medalla_estrella.png",
+   "assets/nivel7/ui/marcos/marco_bosque.png",
+   "assets/nivel7/ui/marcos/marco_islas.png",
+   "assets/nivel7/ui/marcos/marco_mina.png",
+   "assets/nivel7/ui/marcos/marco_noche.png"
   ]
  }
 }
