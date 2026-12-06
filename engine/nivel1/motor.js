@@ -104,8 +104,11 @@
     } else {
       ['idle', 'run', 'jump', 'atk', 'hurt', 'death'].forEach(set => (M[set] || []).forEach((f, i) => lista.push(['h:' + set + ':' + i, base + f.file])));
     }
-    let n = 0; await Promise.all(lista.map(async ([k, src]) => { img[k] = await cargarImg(src); progreso(++n / lista.length); }));
-    if (M.animations) Object.keys(M.animations).forEach(name => M.animations[name].frames.forEach((f, i) => { img['h:' + name + ':' + i] = img[f.file]; }));
+    let n = 0; const todas = Promise.all(lista.map(async ([k, src]) => { img[k] = await cargarImg(src); progreso(++n / lista.length); }));
+    const alias = () => { if (M.animations) Object.keys(M.animations).forEach(name => M.animations[name].frames.forEach((f, i) => { img['h:' + name + ':' + i] = img[f.file]; })); };
+    /* Si una imagen se atasca (red lenta o cortada), no dejar el nivel en la barra de carga para siempre: tras el tope arranca y las que falten aparecen al llegar. */
+    await Promise.race([todas, new Promise(r => setTimeout(r, window.N1_TOPE_CARGA || 35000))]);
+    alias(); todas.then(alias);
     Object.keys(IMGS_EXTRA).forEach(k => { cargarImg(A + IMGS_EXTRA[k] + '.png').then(im => { img[k] = im; }); });
     return M;
   }
