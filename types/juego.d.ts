@@ -21,6 +21,7 @@ declare global {
   interface Nivel2Datos { plan?: unknown; semilla?: unknown; intentos?: number; completados?: number; estrellas?: number; mejor?: number; tutorial?: boolean; fallos?: Record<string, number> }
   interface Nivel4Datos { intentos?: number; completado?: boolean; estrellas?: number; mejor?: number; salaMax?: number; fallos?: Record<string, number> }
   interface Nivel6Datos { intentos?: number; completados?: number }
+  interface Nivel8Datos { intentos?: number; completados?: number; estrellas?: number; completado?: boolean }
   interface Nivel7Datos { intentos?: number; completados?: number; estrellas?: number; completado?: boolean; ultimo?: string; niveles?: Record<string, { e: number; m: number; v?: number }> }
   interface Nivel3Datos { intentos?: number; completado?: boolean; estrellas?: number; mejor?: number; fallos?: Record<string, number> }
 
@@ -40,6 +41,7 @@ declare global {
     nivel4?: Nivel4Datos;
     nivel6?: Nivel6Datos;
     nivel7?: Nivel7Datos;
+    nivel8?: Nivel8Datos;
     maestria?: Maestria;
     racha?: Racha;
     mundos?: { ultimo?: string };
@@ -57,7 +59,7 @@ declare global {
   type TipoParticulas = 'luciernagas' | 'arena' | 'cristales' | 'petalos' | 'farolillos' | 'brasas';
 
   /** Mini-partida en bucle que se dibuja dentro de la tarjeta (engine/ui/preview-mundos.js). */
-  interface DemoMundo { tipo: 'lateral' | 'vuelo' | 'carril' | 'sala' | 'diorama' | 'gemas'; ruta?: [string, string]; [opcion: string]: unknown }
+  interface DemoMundo { tipo: 'lateral' | 'vuelo' | 'carril' | 'sala' | 'diorama' | 'gemas' | 'burbujas'; ruta?: [string, string]; [opcion: string]: unknown }
 
   interface Mundo {
     id: string;

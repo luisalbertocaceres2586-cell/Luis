@@ -37,18 +37,22 @@
     return img;
   }
   function boom(b) {
+    /** @type {any} */
     let e = b.querySelector('.ph-boom');
     if (!e) { e = new Image(); e.className = 'ph-boom'; e.alt = ''; e.draggable = false; e.src = A + 'efectos/explosion_magica.webp'; b.appendChild(e); }
     e.classList.remove('go'); void e.offsetWidth; e.classList.add('go');
   }
   /* muestra una pose sobre el héroe; ms = cuánto se queda (0 = hasta la siguiente orden) */
   function pose(id, nombre, ms, conBoom) {
+    /** @type {any} */
     const b = hero(id); if (!b) return;
     const img = capa(b); img.src = url(id, nombre);
     b.classList.add('ph-on'); if (conBoom) boom(b);
     clearTimeout(b.__ph); if (ms) b.__ph = setTimeout(() => b.classList.remove('ph-on'), ms);
   }
-  function quitar(id) { const b = hero(id); if (b) { clearTimeout(b.__ph); b.classList.remove('ph-on'); } }
+  function quitar(id) {
+    /** @type {any} */
+    const b = hero(id); if (b) { clearTimeout(b.__ph); b.classList.remove('ph-on'); } }
 
   /* entrada: Sakura aparece; el ninja oscuro se teletransporta y aparece */
   function entrada() {
@@ -72,6 +76,7 @@
   /* efecto suelto sobre el héroe (vórtice, estela…) */
   function fx(id, ruta) {
     const b = hero(id); if (!b) return;
+    /** @type {any} */
     let e = b.querySelector('.ph-fx');
     if (!e) { e = new Image(); e.className = 'ph-fx'; e.alt = ''; e.draggable = false; b.appendChild(e); }
     e.src = A + ruta; e.classList.remove('go'); void e.offsetWidth; e.classList.add('go');
