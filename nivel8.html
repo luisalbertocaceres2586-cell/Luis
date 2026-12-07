@@ -32,18 +32,18 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 #metas{position:fixed;display:flex;gap:6px;flex-wrap:wrap;z-index:4}
 #metas:not(.v) .meta{flex:1 1 0;min-width:0;padding:3px 6px 3px 4px;gap:4px;font-size:11.5px}#metas:not(.v) .meta img{width:22px;height:22px}.meta .t{min-width:0}.meta .t>span,.meta .t small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #metas.v{flex-direction:column;flex-wrap:nowrap}
-.meta{display:flex;align-items:center;gap:7px;background:#0e1a3ad9;border:1.5px solid #ffffff44;border-radius:14px;padding:4px 10px 4px 6px;font-weight:800;font-size:clamp(11.5px,2.8vw,15px);position:relative;overflow:hidden;min-height:38px}
-.meta img{width:28px;height:28px;object-fit:contain;flex:none}
+.meta{display:flex;align-items:center;gap:7px;background:#0e1a3ad9;border:1.5px solid #ffffff44;border-radius:14px;padding:4px 10px 4px 6px;font-weight:800;font-size:var(--mf,clamp(11.5px,2.8vw,15px));position:relative;overflow:hidden;min-height:38px}
+.meta img{width:var(--mi,28px);height:var(--mi,28px);object-fit:contain;flex:none}
 .meta .t{display:flex;flex-direction:column;line-height:1.1;min-width:0}
 .meta .t small{font-weight:600;font-size:.72em;color:#c3cbe0;white-space:nowrap}
 .meta .bar{position:absolute;left:0;bottom:0;height:3px;background:linear-gradient(90deg,#16c8e8,#7dffb1);width:0;transition:width .35s}
 .meta.hecho{border-color:#7dffb1;background:#0d3d2ae0}
 .meta.pregunta{border-color:var(--gold);cursor:pointer;animation:pulso 1.6s infinite}
 @keyframes pulso{50%{box-shadow:0 0 0 4px #ffc24744}}
-#sabio{position:fixed;z-index:4;display:flex;align-items:center;gap:8px;padding:5px 10px 5px 7px;border-radius:16px;border:2px solid #ffffff55;background:#0e1a3ad9;font-weight:800;font-size:clamp(11px,2.5vw,14px);overflow:hidden}
+#sabio{position:fixed;z-index:4;display:flex;align-items:center;gap:8px;padding:5px 10px 5px 7px;border-radius:16px;border:2px solid #ffffff55;background:#0e1a3ad9;font-weight:800;font-size:var(--mf,clamp(11px,2.5vw,14px));overflow:hidden}
 #sabio.mini{font-size:11px;line-height:1.05}#sabio.mini img{width:24px;height:24px}#sabio.mini .t small{font-size:10px}
 @media (max-width:440px){#tit small{display:none}.stat{min-width:52px;padding:3px 8px}}
-#sabio img{width:32px;height:32px;object-fit:contain;flex:none;filter:grayscale(.8) brightness(.8)}
+#sabio img{width:var(--mi,32px);height:var(--mi,32px);object-fit:contain;flex:none;filter:grayscale(.8) brightness(.8)}
 #sabio .t small{display:block;font-weight:600;font-size:.78em;color:#c3cbe0}
 #sabio .rell{position:absolute;left:0;bottom:0;height:4px;background:linear-gradient(90deg,#ffc247,#ffe9a0);width:0;transition:width .3s}
 #sabio.listo{border-color:var(--gold);background:linear-gradient(#5a3a10ee,#2b1a08ee);animation:pulso 1.2s infinite}
@@ -109,6 +109,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 #carga{position:fixed;inset:0;z-index:30;display:grid;place-items:center;background:#0a0618;font-weight:800;color:var(--gold);font-size:20px}
 :focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important}}
+@media (max-width:700px){#bFull{display:none}}
 </style></head><body>
 <div id="fondo"></div>
 <canvas id="cv" aria-label="Tablero de burbujas ninja"></canvas>
@@ -119,6 +120,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
  <div class="stat"><small>Puntos</small><b id="pt">0</b></div>
  <button class="bt" id="bPista" type="button" aria-label="Pista">💡</button>
  <button class="bt" id="bSon" type="button" aria-label="Sonido">🔊</button>
+ <button class="bt" id="bFull" type="button" aria-label="Pantalla completa">⛶</button>
 </div>
 <div id="metas" class="oculto"></div>
 <button id="sabio" class="oculto" type="button"><img src="assets/nivel7/objetos/obj_b_pergamino_sakura.png" alt=""><span class="t"><span id="sabioT">Pergamino del Sensei</span><small id="sabioS">Revienta burbujas para cargarlo</small></span><i class="rell" id="sabioR"></i></button>
@@ -281,18 +283,43 @@ function barraPoder(k,now){
 
 /* ======================== Layout ======================== */
 function layout(){
- const dpr=Math.min(2,window.devicePixelRatio||1),W=window.innerWidth,H=window.innerHeight;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);LAY.w=W;LAY.h=H;LAY.dpr=dpr;
- const land=W/H>1.05,topH=Math.max(52,Math.min(64,H*.1))+6,metasH=land?0:50;LAY.land=land;
- const u=Math.floor(Math.min((W-(land?240:14))/9.5,(H-topH-metasH-6)/13.95));LAY.u=Math.max(16,u);
- LAY.bx=Math.round((W-9*LAY.u)/2);LAY.by=topH+metasH+4+Math.round(.75*LAY.u);
- LAY.lx=LAY.bx+4.5*LAY.u;LAY.ly=LAY.by+(LIM*HF+.5+1.2*HF)*LAY.u;
- const feet=LAY.by+12.1*LAY.u,alto=LAY.u*3,bw=LAY.u*2.5;
- LAY.hero.sakura={x:LAY.bx+1.35*LAY.u,y:feet,alto,bw,by:feet+LAY.u*.1};LAY.hero.antarez={x:LAY.bx+7.65*LAY.u,y:feet,alto,bw,by:feet+LAY.u*.1};
- ['sakura','antarez'].forEach(k=>{const h=LAY.hero[k];h.rect={x0:h.x-LAY.u*1.3,x1:h.x+LAY.u*1.3,y0:h.y-h.alto,y1:h.by+LAY.u*.8};});
- const m=$('metas'),sb=$('sabio'),bw2=9*LAY.u;
- if(land){const sideW=Math.max(120,LAY.bx-14);m.className='v';m.style.cssText='left:8px;top:'+(topH+6)+'px;width:'+sideW+'px';sb.style.cssText='right:8px;left:auto;top:'+(topH+6)+'px;width:'+sideW+'px';}
- else{m.className='';m.style.cssText='left:'+LAY.bx+'px;top:'+(topH+2)+'px;width:'+Math.round(bw2*.63)+'px';sb.style.cssText='left:'+(LAY.bx+Math.round(bw2*.65))+'px;top:'+(topH+2)+'px;width:'+Math.round(bw2*.35)+'px;height:'+(metasH-6)+'px;padding:3px 6px;gap:5px';}
+ const dpr=Math.min(2,window.devicePixelRatio||1),W=window.innerWidth,H=window.innerHeight;
+ cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);LAY.w=W;LAY.h=H;LAY.dpr=dpr;
+ const land=W/H>1.05;LAY.land=land;
+ const m=$('metas'),sb=$('sabio');
+ let topH,metasH=0,u,off;
+ if(land){
+  topH=Math.max(46,Math.min(60,H*.09))+4;
+  u=Math.max(16,Math.floor(Math.min((W-264)/9,(H-topH-12)/12.35)));
+  off=Math.max(0,Math.floor((H-topH-12-12.35*u)*.5));
+ }else{
+  topH=Math.max(52,Math.min(64,H*.1))+6;metasH=50;
+  u=Math.max(16,Math.floor(Math.min((W-8)/9,(H-topH-metasH-8)/13.2)));
+  off=Math.max(0,Math.floor((H-topH-metasH-8-13.2*u)*.45));
+ }
+ LAY.u=u;LAY.bx=Math.round((W-9*u)/2);LAY.by=topH+metasH+4+off;
+ LAY.lx=LAY.bx+4.5*u;LAY.ly=LAY.by+(LIM*HF+.5+1.2*HF)*u;
+ const bw2=9*u;
+ if(land){
+  const panelW=Math.max(110,Math.min(LAY.bx-22,Math.round(u*6.5))),
+   lp=Math.max(8,LAY.bx-panelW-14),rp=Math.min(W-8-panelW,LAY.bx+bw2+14),
+   feet=LAY.by+11.35*u,alto=Math.min(u*4.4,panelW*1.7),bw=Math.min(u*3,panelW-8),
+   mf=Math.round(Math.max(12,Math.min(22,u*.36))),mi=Math.round(Math.max(26,Math.min(44,u*.8))),
+   vars=';--mf:'+mf+'px;--mi:'+mi+'px';
+  LAY.hero.sakura={x:lp+panelW/2,y:feet,alto,bw,by:feet+u*.1};
+  LAY.hero.antarez={x:rp+panelW/2,y:feet,alto,bw,by:feet+u*.1};
+  m.className='v';m.style.cssText='left:'+lp+'px;top:'+LAY.by+'px;width:'+panelW+'px'+vars;
+  sb.style.cssText='left:'+rp+'px;top:'+LAY.by+'px;width:'+panelW+'px'+vars;
+ }else{
+  const feet=LAY.by+12.1*u,alto=u*3,bw=u*2.5;
+  LAY.hero.sakura={x:LAY.bx+1.35*u,y:feet,alto,bw,by:feet+u*.1};
+  LAY.hero.antarez={x:LAY.bx+7.65*u,y:feet,alto,bw,by:feet+u*.1};
+  m.className='';m.style.cssText='left:'+LAY.bx+'px;top:'+(topH+2+off)+'px;width:'+Math.round(bw2*.63)+'px';
+  sb.style.cssText='left:'+(LAY.bx+Math.round(bw2*.65))+'px;top:'+(topH+2+off)+'px;width:'+Math.round(bw2*.35)+'px;height:'+(metasH-6)+'px;padding:3px 6px;gap:5px';
+ }
+ ['sakura','antarez'].forEach(k=>{const h=LAY.hero[k],half=Math.max(u*1.3,h.bw/2);h.rect={x0:h.x-half,x1:h.x+half,y0:h.y-h.alto,y1:h.by+u*.8};});
  sb.classList.toggle('mini',!land);
+ if(E)hud();
 }
 
 /* ======================== Dibujo ======================== */
@@ -654,6 +681,10 @@ function irMapa(){
 
 /* ======================== Arranque ======================== */
 window.addEventListener('resize',layout);window.addEventListener('orientationchange',()=>setTimeout(layout,200));
+if(window.visualViewport)window.visualViewport.addEventListener('resize',layout);
+document.addEventListener('fullscreenchange',()=>setTimeout(layout,100));
+(function(){const b=$('bFull');if(!b)return;if(!document.documentElement.requestFullscreen){b.classList.add('oculto');return;}
+ b.onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();}catch(e){}};})();
 pintarSonido();
 const arranque=()=>{$('carga').remove();requestAnimationFrame(frame);layout();const d=q.get('nivel');if(d&&NV.obtener(d))empezar(d);else irMapa();};
 if(document.readyState==='complete')arranque();else window.addEventListener('load',arranque);
