@@ -371,6 +371,32 @@ Islas `isla_101` a `isla_115` (hoja 1) e `isla_201` a `isla_215` (hoja 2). Cada 
 | `ui/select/sakura_3.png` | Ilustración de cuerpo completo en pose de combate: select/sakura_1-3.png y select/kage_1-3.png. | Pantalla de elegir personaje (se elige con ?sel=1|2|3). · Usado en: Juego (selección de personaje) | 398×560 | sakura, kage, ilustración, selección |  |
 | `ui/intro/villain.png` | Ilustración del villano para la introducción (acto 2). | Introducción del juego. · Usado en: Juego (intro) | — | villano, intro, ilustración |  |
 
+## Nivel 8 · burbujas especiales
+
+| Archivo | Qué es | Para qué sirve | Tamaño | Etiquetas | Nota |
+|---|---|---|---|---|---|
+| `nivel8/burbujas/burbuja_capullo.png` | Esfera de cristal rosa con un capullo de flor de cerezo cerrado y pétalos flotando. | Mundo 8: capullo que florece a los 4 tiros; si lo revientas antes regala una arcoíris. · Usado en: nivel8.html | 256×253 | burbuja, capullo, cerezo, rosa, mundo8 |  |
+| `nivel8/burbujas/burbuja_capullo_floreciendo.png` | Esfera de cristal ámbar con la flor de cerezo ya abierta, centro dorado brillante y pétalos al aire. | Mundo 8: aviso de que el capullo está a punto de florecer (siembra burbujas). · Usado en: nivel8.html | 256×253 | burbuja, flor, cerezo, aviso, mundo8 |  |
+| `nivel8/burbujas/burbuja_sombra.png` | Esfera morada oscura con humo violeta en remolino y una gema negra en el centro (color oculto). | Mundo 8: burbuja cuyo color está oculto hasta que revienta una vecina o la ilumina una linterna. · Usado en: nivel8.html | 256×253 | burbuja, sombra, misterio, morado, mundo8 |  |
+| `nivel8/burbujas/burbuja_humo_oni.png` | Esfera gris carbón con humo y llamas rojas dentro y dos cuernos de oni asomando arriba. | Mundo 8: obstáculo sin color que se disuelve al reventar una vecina; parte del jefe Oni. · Usado en: nivel8.html | 256×253 | burbuja, oni, humo, peligro, mundo8 |  |
+| `nivel8/burbujas/burbuja_linterna.png` | Esfera naranja con un farolillo de papel rojo con flores de cerezo encendido dentro. | Mundo 8: al reventar a su lado ilumina y revela las burbujas sombra cercanas. · Usado en: nivel8.html | 256×254 | burbuja, linterna, farolillo, luz, mundo8 |  |
+| `nivel8/burbujas/burbuja_nudo_soga.png` | Esfera verde con un nudo grueso de soga de cáñamo y pétalos al viento. | Mundo 8: ancla que sostiene lo que cuelga de ella; al soltarla cae lo que sujetaba (pergaminos). · Usado en: nivel8.html | 256×254 | burbuja, soga, nudo, pergamino, mundo8 |  |
+| `nivel8/burbujas/burbuja_espejo_bronce.png` | Disco de bronce pulido con remaches y ondas grabadas; no es de cristal. | Mundo 8: rebotador; el tiro rebota en él en lugar de pegarse. · Usado en: nivel8.html | 256×254 | espejo, bronce, rebote, metal, mundo8 |  |
+| `nivel8/burbujas/burbuja_kunai_extra.png` | Esfera azul con dos kunai dorados cruzados y un remolino de energía. | Mundo 8: al reventar a su lado regala +1 tiro. · Usado en: nivel8.html | 256×254 | burbuja, kunai, bonus, tiro extra, mundo8 |  |
+
+## Ítems comunes · coleccionables y poderes
+
+| Archivo | Qué es | Para qué sirve | Tamaño | Etiquetas | Nota |
+|---|---|---|---|---|---|
+| `items-comunes/burbuja_cristal_azul.png` | Esfera de cristal azul brillante con reflejos. | Burbuja genérica azul para cualquier juego de burbujas, vidas o energía. · Usado en: sin usar todavía (para cualquier nivel) | 256×246 | burbuja, azul, cristal |  |
+| `items-comunes/gema_verde_diamante.png` | Esmeralda tallada en forma de diamante con destello. | Coleccionable, gema de puntos, recompensa. · Usado en: sin usar todavía (para cualquier nivel) | 256×256 | gema, verde, diamante, coleccionable |  |
+| `items-comunes/estrella_dorada.png` | Estrella gruesa dorada con borde anaranjado. | Estrellas de nivel, puntos, recompensas, logros. · Usado en: sin usar todavía (para cualquier nivel) | 256×245 | estrella, dorado, recompensa |  |
+| `items-comunes/cubo_amatista.png` | Gema hexagonal morada en forma de cubo con destello. | Coleccionable raro, gema especial. · Usado en: sin usar todavía (para cualquier nivel) | 216×256 | gema, morado, cubo, coleccionable |  |
+| `items-comunes/corazon_rojo.png` | Corazón rojo brillante con reflejos. | Vidas, salud, recuperar corazones. · Usado en: sin usar todavía (para cualquier nivel) | 256×217 | corazón, vida, rojo, salud |  |
+| `items-comunes/rayo_dorado.png` | Rayo amarillo con borde naranja. | Poder de velocidad o energía, turbo, relámpago. · Usado en: sin usar todavía (para cualquier nivel) | 202×256 | rayo, energía, poder, dorado |  |
+| `items-comunes/pocion_azul.png` | Frasco redondo de vidrio con líquido azul, burbujas y corcho. | Poción de maná, pista, ayuda temporal. · Usado en: sin usar todavía (para cualquier nivel) | 189×256 | poción, azul, maná, objeto |  |
+| `items-comunes/iman_rojo.png` | Imán en forma de herradura rojo con puntas plateadas. | Poder para atraer monedas o gemas. · Usado en: sin usar todavía (para cualquier nivel) | 250×256 | imán, rojo, poder, objeto |  |
+
 ## App
 
 | Archivo | Qué es | Para qué sirve | Tamaño | Etiquetas | Nota |

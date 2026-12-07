@@ -40,7 +40,7 @@ function montar(padre,o){o=o||{};
  function boom(h){var b=raiz.querySelector('.p3d-boom[data-h="'+h+'"]');if(!b||calm)return;b.classList.remove('go');void b.offsetWidth;b.classList.add('go')}
  var itx={hold:false};
  HE.forEach(function(im){var h=im.dataset.h,sec=SEC[h]||[];
-  ['aparicion','ready','victoria','teletransporte'].forEach(function(n){var i=new Image();i.src=A+h+'/'+h+'_'+n+'.webp'});
+  (h==='kage'?['aparicion','ready','victoria','teletransporte']:['aparicion','ready','victoria']).forEach(function(n){var i=new Image();i.src=A+h+'/'+h+'_'+n+'.webp'});
   if(!calm)sec.forEach(function(s){setTimeout(function(){if(itx.hold||!raiz.isConnected)return;poner(im,s[0]);if(s[2])boom(h)},(o.retraso!=null?o.retraso:1300)+s[1])});
   else poner(im,'ready')});
 

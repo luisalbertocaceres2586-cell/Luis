@@ -6,7 +6,9 @@
    sellos de piedra que se rompen con combos a su lado, burbuja bomba y burbuja arcoíris.
    El estado E se actualiza AL INSTANTE; cada acción devuelve `pasos` (datos planos) para que la pantalla los anime:
      {t:'vuelo',path,r,c,b} {t:'pop',celdas,pts,casc} {t:'cae',celdas} {t:'perg',celdas} {t:'piedra',celdas} {t:'baja',fila,par} {t:'poder',quien,r,c,celdas}
-   Celdas: {k:'g',t:0..5,e:null|'b'|'a'} burbuja · {k:'perg'} pergamino · {k:'stone',hp} sello de piedra · null vacío. */
+   Celdas: {k:'g',t:0..5,e:null|'b'|'a'} burbuja · {k:'perg'} pergamino · {k:'stone',hp} sello de piedra · {k:'sombra',t} burbuja de color oculto
+     · {k:'esp',s:'capullo'|'linterna'|'humo'|'kunai'|'nudo'|'espejo',edad} pieza especial · null vacío.
+   Pasos extra: {t:'esp',celdas} {t:'revela',celdas} {t:'florece',celdas}. */
 (/** @param {any} root @param {(...deps: any[]) => any} factory */ function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory();
   else root.Nivel8Logica = factory();
@@ -15,6 +17,7 @@
 
   const W = 9, LIM = 11, HF = Math.sqrt(3) / 2;      // columnas, fila-límite (si una burbuja llega aquí se pierde), alto de fila
   const CARGA_PODER = 100, CARGA_SABIO = 12, GANA_CARGA = 8, MIN_ANG = 0.2;
+  const ESP = { c: 'capullo', l: 'linterna', h: 'humo', k: 'kunai', n: 'nudo', m: 'espejo' };   // piezas especiales del mapa
   const EQUIPO = [0, 0, 0, 1, 1, 1];                  // colores 0-2 cargan a Sakura, 3-5 a Antarez
 
   function azar(E) {
@@ -48,6 +51,9 @@
         else if (ch === '?') p = burb(entero(E, E.tipos));
         else if (ch === 's' || ch === 'S') { p = { k: 'stone', hp: ch === 'S' ? 2 : 1 }; E.piedrasIni++; }
         else if (ch === 'p') { p = { k: 'perg' }; E.pergIni++; }
+        else if (ESP[ch]) p = { k: 'esp', s: ESP[ch], edad: 0 };
+        else if (ch === 'O') p = { k: 'sombra', t: entero(E, E.tipos) };
+        else if (/[A-F]/.test(ch)) p = { k: 'sombra', t: ch.charCodeAt(0) - 65 };
         fila.push(p);
       }
       E.rows.push(fila);
@@ -59,7 +65,7 @@
   /** Elige un color que todavía exista en el tablero (así nunca te quedas sin jugada). */
   function nuevaBurbuja(E) {
     const hay = new Set();
-    E.rows.forEach(f => f.forEach(p => { if (p && p.k === 'g' && p.t >= 0) hay.add(p.t); }));
+    E.rows.forEach(f => f.forEach(p => { if (p && (p.k === 'g' || p.k === 'sombra') && p.t >= 0) hay.add(p.t); }));
     const lista = hay.size ? Array.from(hay) : Array.from({ length: E.tipos }, (_, i) => i);
     return burb(lista[entero(E, lista.length)]);
   }
@@ -74,33 +80,36 @@
   /** Dirección: ang en radianes desde la vertical (negativo = izquierda). Devuelve la ruta (vértices) y la casilla donde se pega. */
   function trayectoria(E, ang) {
     const lim = Math.PI / 2 - MIN_ANG; ang = Math.max(-lim, Math.min(lim, ang));
-    let x = W / 2, y = posY(E.lim + 1.2), vx = Math.sin(ang), vy = -Math.cos(ang), pasos = 0;
+    let x = W / 2, y = posY(E.lim + 1.2), vx = Math.sin(ang), vy = -Math.cos(ang), pasos = 0, rebotes = 0;
     const path = [{ x, y }], paso = 0.05; let golpe = null;
     while (pasos++ < 4000) {
       x += vx * paso; y += vy * paso;
       if (x < 0.5) { x = 0.5 + (0.5 - x); vx = -vx; path.push({ x: 0.5, y }); }
       else if (x > W - 0.5) { x = W - 0.5 - (x - (W - 0.5)); vx = -vx; path.push({ x: W - 0.5, y }); }
       if (y <= 0.5) { y = 0.5; break; }
-      const r0 = Math.round((y - 0.5) / HF); let choca = false;
+      const r0 = Math.round((y - 0.5) / HF); let choca = false, espejo = null;
       for (let r = Math.max(0, r0 - 1); r <= Math.min(E.rows.length - 1, r0 + 1) && !choca; r++) {
         for (let c = 0; c < E.rows[r].length; c++) {
-          if (!E.rows[r][c]) continue;
+          const p = E.rows[r][c]; if (!p) continue;
           const dx = posX(E, r, c) - x, dy = posY(r) - y;
-          if (dx * dx + dy * dy < 0.78 * 0.78) { choca = true; golpe = [r, c]; break; }
+          if (dx * dx + dy * dy < 0.78 * 0.78) { if (p.k === 'esp' && p.s === 'espejo') espejo = [r, c]; else { choca = true; golpe = [r, c]; break; } }
+        }
+      }
+      if (!choca && espejo) {               // el espejo desvía el tiro; si lo mandaría hacia abajo, se pega a él
+        const nx0 = x - posX(E, espejo[0], espejo[1]), ny0 = y - posY(espejo[0]), ln = Math.hypot(nx0, ny0) || 1, nx = nx0 / ln, ny = ny0 / ln, dot = vx * nx + vy * ny;
+        if (dot < 0) {
+          vx -= 2 * dot * nx; vy -= 2 * dot * ny; rebotes++; path.push({ x, y });
+          if (vy > -0.05 || rebotes > 5) { choca = true; golpe = espejo; } else { x += nx * 0.12; y += ny * 0.12; }
         }
       }
       if (choca) break;
     }
     path.push({ x, y });
-    // casilla vacía más cercana al punto final (entre las vecinas del golpe, o la fila 0)
-    let mejor = null, md = 1e9;
-    const cand = [];
+    let mejor = null, md = 1e9; const cand = [];
     if (golpe) vecinos(E, golpe[0], golpe[1]).forEach(v => cand.push(v));
     else for (let c = 0; c < ancho(E, 0); c++) cand.push([0, c]);
-    // si hay que bajar de la última fila, se permite crecer una fila más
     cand.forEach(([r, c]) => { if (celda(E, r, c)) return; const d = (posX(E, r, c) - x) ** 2 + (posY(r) - y) ** 2; if (d < md) { md = d; mejor = [r, c]; } });
-    // filas nuevas debajo (el golpe está en la última fila)
-    if (golpe && golpe[0] + 1 >= E.rows.length) {
+    if (golpe && golpe[0] + 1 >= E.rows.length) {       // el golpe está en la última fila: se permite crecer una fila más
       const r = golpe[0] + 1, o = ((r + E.par) & 1) === 1, n = o ? W - 1 : W;
       for (let c = 0; c < n; c++) { const px = c + 0.5 + (o ? 0.5 : 0), d = (px - x) ** 2 + (posY(r) - y) ** 2; if (Math.abs(px - posX(E, golpe[0], golpe[1])) <= 1.01 && d < md) { md = d; mejor = [r, c]; } }
     }
@@ -116,45 +125,71 @@
   }
   function contar(E, p) { if (p.k === 'g' && p.t >= 0) E.cuenta[p.t]++; }
 
-  /** Quita una lista de [r,c] (burbujas o pergaminos), golpea los sellos vecinos y deja caer lo que quede sin sostén. */
+  /** Reacción de una pieza especial al romperse (por combo a su lado, poder o bomba). */
+  function reaccion(E, p, r, c, pasos, extra) {
+    if (p.s === 'capullo') E.premio = 'a';                    // reventarlo a tiempo regala una arcoíris
+    else if (p.s === 'kunai') E.movs++;                       // +1 tiro
+    else if (p.s === 'linterna') {                            // ilumina las sombras cercanas
+      const lista = [];
+      E.rows.forEach((f, rr) => f.forEach((q, cc) => { if (q && q.k === 'sombra' && (posX(E, rr, cc) - posX(E, r, c)) ** 2 + (posY(rr) - posY(r)) ** 2 <= 2.3 * 2.3) lista.push([rr, cc]); }));
+      extra.push(...lista);
+    }
+  }
+  const frag = p => p && p.k === 'esp' && p.s !== 'espejo';
+
+  /** Quita una lista de [r,c] (burbujas o pergaminos), golpea los sellos y piezas vecinas y deja caer lo que quede sin sostén. */
   function limpiar(E, lista, pasos, casc, directo) {
-    const celdas = [], vistos = new Set(), K = (r, c) => r * 100 + c;
+    const celdas = [], vistos = new Set(), K = (r, c) => r * 100 + c, espR = [], ilum = [];
     lista.forEach(([r, c]) => {
       const p = celda(E, r, c); if (!p || vistos.has(K(r, c))) return; vistos.add(K(r, c));
+      if (p.k === 'perg') return;                       // los pergaminos no se rompen: solo se recogen cuando caen
       if (p.k === 'stone') { if (directo) { E.rows[r][c] = null; E.piedras++; celdas.push({ r, c, b: p, piedra: true }); } return; }
-      celdas.push({ r, c, b: Object.assign({}, p) }); E.rows[r][c] = null;
-      if (p.k === 'g') { E.sabio++; sumaCarga(E, p); contar(E, p); }
+      if (p.k === 'esp') { if (directo && frag(p)) { E.rows[r][c] = null; espR.push({ r, c, s: p.s }); reaccion(E, p, r, c, pasos, ilum); } return; }
+      const b = p.k === 'sombra' ? { k: 'g', t: p.t, e: null } : Object.assign({}, p);
+      celdas.push({ r, c, b }); E.rows[r][c] = null;
+      if (b.k === 'g') { E.sabio++; sumaCarga(E, b); contar(E, b); }
     });
-    if (!celdas.length) return 0;
+    if (!celdas.length && !espR.length) return 0;
     const n = celdas.filter(o => o.b.k === 'g').length, pts = n * 60 * Math.max(1, casc);
     E.puntos += pts; E.mejorCascada = Math.max(E.mejorCascada, casc);
-    pasos.push({ t: 'pop', celdas, pts, casc });
-    // sellos pegados a lo que se rompió
-    const golpes = new Map();
-    celdas.forEach(o => vecinos(E, o.r, o.c).forEach(([r, c]) => { const p = celda(E, r, c); if (p && p.k === 'stone') golpes.set(K(r, c), [r, c]); }));
+    if (celdas.length) pasos.push({ t: 'pop', celdas, pts, casc });
+    // lo que está pegado a lo que se rompió: sellos (golpe), piezas especiales (se rompen) y sombras (se revelan)
+    const golpes = new Map(), rotas = new Map(), revel = new Map();
+    celdas.concat(espR).forEach(o => vecinos(E, o.r, o.c).forEach(([r, c]) => {
+      const q = celda(E, r, c); if (!q) return;
+      if (q.k === 'stone') golpes.set(K(r, c), [r, c]); else if (frag(q)) rotas.set(K(r, c), [r, c]); else if (q.k === 'sombra') revel.set(K(r, c), [r, c]);
+    }));
     if (golpes.size) {
       const lst = [];
       golpes.forEach(([r, c]) => { const p = E.rows[r][c]; p.hp--; if (p.hp <= 0) { E.rows[r][c] = null; E.piedras++; lst.push({ r, c, hp: 0 }); } else lst.push({ r, c, hp: p.hp }); });
       pasos.push({ t: 'piedra', celdas: lst }); E.puntos += lst.filter(o => o.hp <= 0).length * 300;
     }
-    caidas(E, pasos, casc + 0);
-    return n;
+    rotas.forEach(([r, c]) => { const q = E.rows[r][c]; E.rows[r][c] = null; espR.push({ r, c, s: q.s }); reaccion(E, q, r, c, pasos, ilum); });
+    if (espR.length) { E.puntos += espR.length * 150; pasos.push({ t: 'esp', celdas: espR.map(o => Object.assign({}, o)) }); }
+    ilum.forEach(([r, c]) => revel.set(K(r, c), [r, c]));
+    if (revel.size) {
+      const lst = []; revel.forEach(([r, c]) => { const q = E.rows[r][c]; if (q && q.k === 'sombra') { E.rows[r][c] = { k: 'g', t: q.t, e: null }; lst.push({ r, c, t: q.t }); } });
+      if (lst.length) pasos.push({ t: 'revela', celdas: lst });
+    }
+    caidas(E, pasos, casc);
+    return n + espR.length;
   }
 
-  /** Todo lo que no esté unido al techo (fila 0) cae: las burbujas valen doble y los pergaminos se recogen. */
+  /** Todo lo que no esté unido al techo (fila 0) ni a un nudo de soga cae: las burbujas valen doble y los pergaminos se recogen. */
   function caidas(E, pasos, casc) {
     const conect = new Set(), K = (r, c) => r * 100 + c, pila = [];
-    E.rows[0] && E.rows[0].forEach((p, c) => { if (p) { conect.add(K(0, c)); pila.push([0, c]); } });
+    E.rows.forEach((f, r) => f.forEach((p, c) => { if (p && (r === 0 || (p.k === 'esp' && p.s === 'nudo'))) { conect.add(K(r, c)); pila.push([r, c]); } }));
     while (pila.length) { const [r, c] = pila.pop(); vecinos(E, r, c).forEach(([a, b]) => { if (celda(E, a, b) && !conect.has(K(a, b))) { conect.add(K(a, b)); pila.push([a, b]); } }); }
-    const caen = [], perg = [], piedras = [];
+    const caen = [], perg = [];
     E.rows.forEach((f, r) => f.forEach((p, c) => {
       if (!p || conect.has(K(r, c))) return;
       if (p.k === 'perg') { perg.push({ r, c, b: p }); E.colect++; }
-      else if (p.k === 'stone') { piedras.push({ r, c, b: p }); E.piedras++; }
-      else { caen.push({ r, c, b: Object.assign({}, p) }); E.sabio++; sumaCarga(E, p); contar(E, p); }
+      else if (p.k === 'stone') { caen.push({ r, c, b: p }); E.piedras++; }
+      else if (p.k === 'esp') { caen.push({ r, c, b: p }); if (p.s === 'kunai') E.movs++; }
+      else { const b = p.k === 'sombra' ? { k: 'g', t: p.t, e: null } : Object.assign({}, p); caen.push({ r, c, b }); E.sabio++; sumaCarga(E, b); contar(E, b); }
       E.rows[r][c] = null;
     }));
-    if (caen.length || piedras.length) { const pts = (caen.length + piedras.length) * 120 * Math.max(1, casc); E.puntos += pts; pasos.push({ t: 'cae', celdas: caen.concat(piedras), pts }); }
+    if (caen.length) { const pts = caen.length * 120 * Math.max(1, casc); E.puntos += pts; pasos.push({ t: 'cae', celdas: caen, pts }); }
     if (perg.length) { E.puntos += perg.length * 400; pasos.push({ t: 'perg', celdas: perg }); }
   }
 
@@ -189,9 +224,24 @@
     if (!hizo) caidas(E, pasos, 1);
     // el techo baja cuando fallas varias veces seguidas
     if (!hizo && E.fallosSeguidos >= E.cada && E.movs > 0 && !metasCumplidas(E)) { E.fallosSeguidos = 0; bajarTecho(E, pasos); }
+    florecer(E, pasos);
     recortar(E);
     cerrar(E, pasos);
     return { valido: true, pasos };
+  }
+
+  /** Cada tiro envejece los capullos: a los 3 avisan y al 4.º florecen, sembrando hasta 2 burbujas a su alrededor. */
+  function florecer(E, pasos) {
+    const lst = [];
+    E.rows.forEach((f, r) => f.forEach((p, c) => {
+      if (!p || p.k !== 'esp' || p.s !== 'capullo') return;
+      p.edad = (p.edad || 0) + 1; if (p.edad < 4) return;
+      const madre = burb(entero(E, E.tipos)); E.rows[r][c] = madre;
+      const sem = vecinos(E, r, c).filter(([a, b]) => !celda(E, a, b)); const sembradas = [];
+      for (let i = 0; i < 2 && sem.length; i++) { const [a, b] = sem.splice(entero(E, sem.length), 1)[0]; const q = burb(entero(E, E.tipos)); E.rows[a][b] = q; sembradas.push({ r: a, c: b, b: Object.assign({}, q) }); }
+      lst.push({ r, c, b: Object.assign({}, madre), sem: sembradas });
+    }));
+    if (lst.length) pasos.push({ t: 'florece', celdas: lst });
   }
 
   function bajarTecho(E, pasos) {
@@ -220,7 +270,7 @@
     if (quien === 'sakura') E.rows[r].forEach((p, cc) => { if (p) lista.push([r, cc]); });       // lluvia de kunai: toda la fila
     else { const x0 = posX(E, r, Math.min(c, ancho(E, r) - 1)), y0 = posY(r); E.rows.forEach((f, rr) => f.forEach((p, cc) => { if (p && (posX(E, rr, cc) - x0) ** 2 + (posY(rr) - y0) ** 2 <= 2.1 * 2.1) lista.push([rr, cc]); })); }   // tajo de fuego: radio ~2
     pasos.push({ t: 'poder', quien, r, c, celdas: lista.map(([a, b]) => ({ r: a, c: b })) });
-    limpiar(E, lista, pasos, 2, true); E.cargas[quien] = 0; recortar(E); cerrarTurnoPoder(E);   // el poder no se recarga con sus propias víctimas
+    limpiar(E, lista, pasos, 2, true); E.cargas[quien] = 0; if (E.premio) { E.sig = burb(E.sig.t, E.premio); E.premio = null; } recortar(E); cerrarTurnoPoder(E);   // el poder no se recarga con sus propias víctimas
     return { valido: true, pasos };
   }
   function cerrarTurnoPoder(E) { if (metasCumplidas(E)) E.estado = 'ganado'; }
@@ -248,7 +298,7 @@
       else if (o.k === 'gema') { meta = o.mult[0] * o.mult[1]; actual = Math.min(E.cuenta[o.t], meta); }
       else if (o.k === 'perg') { meta = E.pergIni; actual = Math.min(E.colect, meta); }
       else if (o.k === 'piedras') { meta = E.piedrasIni; actual = Math.min(E.piedras, meta); }
-      else { const total = E.rows.reduce((s, f) => s + f.filter(p => p && p.k !== 'stone').length, 0); meta = 1; actual = total === 0 ? 1 : 0; }
+      else { const total = E.rows.reduce((s, f) => s + f.filter(p => p && p.k !== 'stone' && !(p.k === 'esp' && p.s === 'espejo')).length, 0); meta = 1; actual = total === 0 ? 1 : 0; }
       return Object.assign({}, o, { actual, meta, hecho: actual >= meta });
     });
   }
@@ -267,5 +317,5 @@
     return { ang: mejor, pts: mp };
   }
 
-  return { W, LIM, HF, CARGA_PODER, CARGA_SABIO, crear, trayectoria, disparar, cambiar, usarPoder, poderListo, sabioListo, pregunta, responderSabio, progreso, metasCumplidas, estrellas, bonusFinal, mejorTiro, posX, posY, ancho, impar, vecinos, nuevaBurbuja };
+  return { W, LIM, HF, CARGA_PODER, CARGA_SABIO, crear, trayectoria, disparar, cambiar, usarPoder, poderListo, sabioListo, pregunta, responderSabio, progreso, metasCumplidas, estrellas, bonusFinal, mejorTiro, florecer, caidas, posX, posY, ancho, impar, vecinos, nuevaBurbuja };
 });
