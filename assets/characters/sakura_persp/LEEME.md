@@ -1,5 +1,7 @@
 # Sakura · perspectivas (6 hojas)
 
+> 🔎 **Para buscar un cuadro rápido: [`INDICE.md`](INDICE.md)** (catálogo con descripción, tamaño y ancla de los 48 cuadros, y receta para caminar en 8 direcciones) y la imagen [`hoja_contacto.webp`](hoja_contacto.webp) con todo a la vista. El Nivel 6 ya usa estos sprites en todas las direcciones.
+
 Hojas generadas con ChatGPT a partir de la referencia de Sakura; recortadas a PNG con fondo transparente.
 Se quitaron a mano los parches blancos del falso "tablero" de transparencia que quedaron en la capa y la falda de la hoja de carrera.
 
