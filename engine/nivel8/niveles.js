@@ -3,7 +3,7 @@
    · 'c' capullo (florece al 4.º tiro) · 'O' o 'A'-'F' burbuja sombra (color oculto) · 'l' linterna · 'h' humo del Oni · 'k' kunai extra (+1 tiro)
    · 'n' nudo de soga (ancla: al romperlo cae lo que cuelga de él) · 'm' espejo de bronce (rebota el tiro)
    · 's' sello de piedra · 'S' sello doble · 'p' pergamino (cae cuando lo sueltas del techo; no lo pongas en la fila 0, que es el techo).
-   Colores (t): 0 cian · 1 magenta · 2 verde (Sakura) — 3 dorada · 4 roja · 5 blanca (Antarez).
+   Colores (t) = elementos: 0 agua · 1 cerezo · 2 bambú (equipo de Sakura) — 3 farolillo · 4 fuego · 5 shuriken (equipo de Antarez).
    Campos: tipos (colores en juego) · movs (lanzamientos) · cada (fallos seguidos antes de que baje el techo) · tablas (para el Pergamino)
    Metas: {k:'puntos',n} · {k:'gema',t,mult:[a,b]} (a × b burbujas) · {k:'piedras'} · {k:'perg'} · {k:'limpiar'} */
 (/** @param {any} root @param {(...deps: any[]) => any} factory */ function (root, factory) {
@@ -52,8 +52,8 @@
     { id: '8-7', zona: 3, nombre: 'Farolillos Dorados', tipos: 5, movs: 36, cada: 5, tablas: [6, 7, 8, 9],
       mapa: ['0h1122hh3', '0h11223h', '3h0122h33', '3h01h223', '0122h3300', '011223h.'],
       obj: [{ k: 'gema', t: 3, mult: [3, 4] }, { k: 'puntos', n: 6000 }], estrellas: [7000, 13000, 19000],
-      dialogo: { sakura: '3 × 4 burbujas doradas… ¿Ya sabes cuántas son?', antarez: 'El humo del Oni estorba: se disuelve al reventar una vecina.' } },
-    { id: '8-8', zona: 3, nombre: 'Gran Festival', tipos: 6, movs: 38, cada: 5, tablas: [2, 3, 4, 5, 6, 7, 8, 9],
+      dialogo: { sakura: '3 × 4 burbujas de farolillo… ¿Ya sabes cuántas son?', antarez: 'El humo del Oni estorba: se disuelve al reventar una vecina.' } },
+    { id: '8-8', zona: 3, nombre: 'Gran Festival', tipos: 5, movs: 38, cada: 5, tablas: [2, 3, 4, 5, 6, 7, 8, 9],
       mapa: ['0s1c22s33', '0S11O2S3', '3O0lO2233', '3n0cn223', '30p1p2233', '1122.331'],
       obj: [{ k: 'perg' }, { k: 'piedras' }], estrellas: [9000, 16000, 23000],
       dialogo: { sakura: '¡La última prueba! Pergaminos y sellos juntos.', antarez: 'Juntos somos imparables, Sakura. ¡A brillar!' } }

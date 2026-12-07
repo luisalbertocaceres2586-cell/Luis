@@ -18,7 +18,7 @@
   const W = 9, LIM = 11, HF = Math.sqrt(3) / 2;      // columnas, fila-límite (si una burbuja llega aquí se pierde), alto de fila
   const CARGA_PODER = 100, CARGA_SABIO = 12, GANA_CARGA = 8, MIN_ANG = 0.2;
   const ESP = { c: 'capullo', l: 'linterna', h: 'humo', k: 'kunai', n: 'nudo', m: 'espejo' };   // piezas especiales del mapa
-  const EQUIPO = [0, 0, 0, 1, 1, 1];                  // colores 0-2 cargan a Sakura, 3-5 a Antarez
+  const EQUIPO = [0, 0, 0, 1, 1, 1];                  // agua, cerezo y bambú cargan a Sakura; farolillo, fuego y shuriken a Antarez
 
   function azar(E) {
     E.sem = (E.sem + 0x6D2B79F5) | 0;

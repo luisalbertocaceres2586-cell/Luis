@@ -277,7 +277,7 @@ function drawLoadBG(){const el=(performance.now()-loadStart)/1000;
 
 /* ---------- carga real ---------- */
 const MSG=[[0,'Afilando los kunai…'],[18,'Desplegando los pergaminos de tablas…'],[45,'Despertando a Sakura y Antarez…'],[75,'Encendiendo los faroles…'],[97,'¡Listo para entrenar!']];let msgI=0;
-function setMsg(pct){let k=0;for(let i=0;i<MSG.length;i++)if(pct>=MSG[i][0])k=i;if(k===msgI)return;msgI=k;const m=document.getElementById('n26msg');if(!m)return;m.textContent=MSG[k][1];if(!REDUCED){m.style.animation='none';void m.offsetWidth;m.style.animation='n26msgin .35s ease both';}}
+function setMsg(pct){let k=0;for(let i=0;i<MSG.length;i++)if(pct>=MSG[i][0])k=i;if(k===msgI)return;msgI=k;const m=document.getElementById('n26msg');if(!m)return;m.textContent=String(MSG[k][1]);if(!REDUCED){m.style.animation='none';void m.offsetWidth;m.style.animation='n26msgin .35s ease both';}}
 const MINC=1.1; /* segundos mínimos de pantalla de carga (para que se vea el recorrido por los mundos) */
 function runLoader(){const items=[];
   /* Solo se espera lo imprescindible para el primer cuadro (fondo, logo y la escena 3D), con tope de 3,5 s por imagen.
