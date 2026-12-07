@@ -37,7 +37,7 @@
 
   function nuevo(pant, id, lado, extra) {
     quitar(pant);
-    const d = document.createElement('div'); d.className = 'rh ' + lado; d.setAttribute('aria-hidden', 'true'); if (extra) d.classList.add(extra);
+    /** @type {any} */ const d = document.createElement('div'); d.className = 'rh ' + lado; d.setAttribute('aria-hidden', 'true'); if (extra) d.classList.add(extra);
     d.innerHTML = '<img class="a" alt="" draggable="false" src="' + A + AURA[id] + '">' +
       '<img class="p" alt="" draggable="false" src="' + pose(id, 'ready') + '"><img class="f" alt="" draggable="false" src="' + A + 'efectos/explosion_magica.webp">';
     pant.insertBefore(d, pant.firstChild); return d;
@@ -71,7 +71,7 @@
     });
   }
   function nuevo2(pant, id, lado, extra) { // segundo héroe: no borra al primero
-    const d = document.createElement('div'); d.className = 'rh ' + lado + (extra ? ' ' + extra : ''); d.setAttribute('aria-hidden', 'true');
+    /** @type {any} */ const d = document.createElement('div'); d.className = 'rh ' + lado + (extra ? ' ' + extra : ''); d.setAttribute('aria-hidden', 'true');
     d.innerHTML = '<img class="a" alt="" draggable="false" src="' + A + AURA[id] + '"><img class="p" alt="" draggable="false" src="' + pose(id, 'ready') + '"><img class="f" alt="" draggable="false" src="' + A + 'efectos/explosion_magica.webp">';
     pant.insertBefore(d, pant.firstChild); return d;
   }

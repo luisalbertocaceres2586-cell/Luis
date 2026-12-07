@@ -41,5 +41,7 @@ const ISL = {
   "bambu_5": {"f":"assets/nivel6/islas/bambu_5.webp","w":369,"h":469,"top":0.531,"cx":0.496,"span":0.981},
   "bambu_6": {"f":"assets/nivel6/islas/bambu_6.webp","w":360,"h":505,"top":0.562,"cx":0.499,"span":0.992},
   "bambu_7": {"f":"assets/nivel6/islas/bambu_7.webp","w":364,"h":490,"top":0.535,"cx":0.501,"span":0.986},
-  "bambu_8": {"f":"assets/nivel6/islas/bambu_8.webp","w":368,"h":510,"top":0.545,"cx":0.49,"span":0.981}
+  "bambu_8": {"f":"assets/nivel6/islas/bambu_8.webp","w":368,"h":510,"top":0.545,"cx":0.49,"span":0.981},
+  /* roca flotante (no es una isla del catálogo de decorado: la usan las rocas opcionales del nivel) */
+  "rock": {"f":"assets/nivel1/terreno/roca_cueva_flotante.png","w":459,"h":249,"top":0.3,"cx":0.5,"span":0.96}
 };
