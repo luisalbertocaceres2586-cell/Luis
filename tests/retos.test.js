@@ -122,6 +122,14 @@ function caminoSoko(filas) {   // BFS que devuelve las direcciones de una soluci
   for (let i = 0; i < cola.length; i++) { const [s, ruta] = cola[i]; if (RL.sokoResuelto(s)) return ruta; for (const d of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const t = RL.sokoCopia(s); if (!RL.sokoMover(t, d[0], d[1]).ok) continue; const c = clave(t); if (!vis.has(c)) { vis.add(c); cola.push([t, ruta.concat([d])]); } } }
   return null;
 }
+ok('los botones de las ventanas usan el arte del juego: flechas en cruz (giradas), deshacer, reiniciar y pista; Salir y los demás conservan su texto', () => {
+  const N = nuevo(30), r = reto(N, 'estanque'); PAN.abrir(r, apiP()); const el = raiz.children[raiz.children.length - 1], bt = el._q['.rtBtns'], pad = bt.children[0];
+  assert.strictEqual(pad.className, 'rtPad'); assert.strictEqual(pad.children.length, 4); assert(pad.children.every(b => /rtIc/.test(b.className)), 'las 4 flechas son botones ilustrados');
+  assert.strictEqual(pad.children.filter(b => /rot/.test(b.className)).length, 2, 'arriba y abajo son la flecha izquierda girada');
+  const resto = bt.children.slice(1); assert.strictEqual(resto.filter(b => /rtIc/.test(b.className)).length, 3, 'deshacer, reiniciar y pista'); assert(/Salir/.test(resto[resto.length - 1].textContent), 'Salir sigue con texto');
+  cerrarTodo(); const r2 = reto(nuevo(31), 'puente'); PAN.abrir(r2, apiP()); const bt2 = raiz.children[raiz.children.length - 1]._q['.rtBtns'];
+  assert(bt2.children.some(b => /rtOk/.test(b.className)), '¡CRUZAR! es el botón principal destacado'); cerrarTodo();
+});
 ok('abrir pausa el juego, cerrar lo reanuda, y Escape cierra', () => {
   const N = nuevo(21), r = reto(N, 'balanza'); PAN.abrir(r, apiP()); assert(PAN.activo() && S.eligiendo === true); PAN.tecla({ code: 'Escape' }); assert(!PAN.activo() && S.eligiendo === false);
   S.h.x = r.x; paso(1); assert.strictEqual(S.retoCerca, r); assert(P.interactuar()); assert(PAN.activo() && P.activo()); cerrarTodo();
