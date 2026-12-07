@@ -1,7 +1,7 @@
 {
  "_nota": "Generado por tools/generar_precache.js (lo hace solo GitHub al publicar). No editar a mano.",
- "v": "e40257d863",
- "mb": 96.4,
+ "v": "adf3ec92a7",
+ "mb": 97.8,
  "codigo": [
   "engine/combate/jefe-cinematica.js",
   "engine/combate/racha.js",
@@ -1261,6 +1261,14 @@
   "assets/intro-premium/petalo_sakura.png",
   "assets/intro-premium/shuriken_azul.png",
   "assets/intro-premium/tajo_violeta.png",
+  "assets/items-comunes/burbuja_cristal_azul.png",
+  "assets/items-comunes/corazon_rojo.png",
+  "assets/items-comunes/cubo_amatista.png",
+  "assets/items-comunes/estrella_dorada.png",
+  "assets/items-comunes/gema_verde_diamante.png",
+  "assets/items-comunes/iman_rojo.png",
+  "assets/items-comunes/pocion_azul.png",
+  "assets/items-comunes/rayo_dorado.png",
   "assets/logo-ninja-x/aura.webp",
   "assets/logo-ninja-x/emblema_x.webp",
   "assets/logo-ninja-x/fx_brillo.webp",
@@ -1892,6 +1900,14 @@
   "assets/nivel7/ui/marcos/marco_islas.png",
   "assets/nivel7/ui/marcos/marco_mina.png",
   "assets/nivel7/ui/marcos/marco_noche.png",
+  "assets/nivel8/burbujas/burbuja_capullo.png",
+  "assets/nivel8/burbujas/burbuja_capullo_floreciendo.png",
+  "assets/nivel8/burbujas/burbuja_espejo_bronce.png",
+  "assets/nivel8/burbujas/burbuja_humo_oni.png",
+  "assets/nivel8/burbujas/burbuja_kunai_extra.png",
+  "assets/nivel8/burbujas/burbuja_linterna.png",
+  "assets/nivel8/burbujas/burbuja_nudo_soga.png",
+  "assets/nivel8/burbujas/burbuja_sombra.png",
   "assets/ui/habilidades/banner.webp",
   "assets/ui/habilidades/estrella_llena.webp",
   "assets/ui/habilidades/estrella_vacia.webp",
@@ -2623,6 +2639,16 @@
    "assets/nivel7/ui/marcos/marco_islas.png",
    "assets/nivel7/ui/marcos/marco_mina.png",
    "assets/nivel7/ui/marcos/marco_noche.png"
+  ],
+  "nivel8": [
+   "assets/nivel8/burbujas/burbuja_capullo.png",
+   "assets/nivel8/burbujas/burbuja_capullo_floreciendo.png",
+   "assets/nivel8/burbujas/burbuja_espejo_bronce.png",
+   "assets/nivel8/burbujas/burbuja_humo_oni.png",
+   "assets/nivel8/burbujas/burbuja_kunai_extra.png",
+   "assets/nivel8/burbujas/burbuja_linterna.png",
+   "assets/nivel8/burbujas/burbuja_nudo_soga.png",
+   "assets/nivel8/burbujas/burbuja_sombra.png"
   ]
  }
 }
