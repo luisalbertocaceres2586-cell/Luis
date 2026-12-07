@@ -43,6 +43,15 @@
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), lerp = (a, b, t) => a + (b - a) * t;
   const ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
   const tactil = () => { try { return matchMedia('(pointer:coarse)').matches || 'ontouchstart' in window; } catch (e) { return false; } };
+  // Zonas del Mundo 4: cada grupo de salas tiene su propio paisaje (menos monotonía) y el color se recupera por zona.
+  const ZONAS = [
+    { ini: 0, tema: 't_ice', nombre: 'Valle helado' },
+    { ini: 3, tema: 't_night', nombre: 'Noche de tinta' },
+    { ini: 6, tema: 't_storm', nombre: 'Cumbres de tormenta' },
+    { ini: 9, tema: 't_lava', nombre: 'Corazón del Guardián' }
+  ];
+  const zonaDe = i => { let z = 0; ZONAS.forEach((c, k) => { if (i >= c.ini) z = k; }); return z; };
+  const zonaFin = z => (z + 1 < ZONAS.length ? ZONAS[z + 1].ini - 1 : SA.salas.length - 1);
   const hash = (x, y) => { const v = Math.sin(x * 127.1 + y * 311.7 + 1.7) * 43758.5453; return v - Math.floor(v); };
 
   // ───────────────────────── imágenes (todas ya existen en el repositorio) ─────────────────────────
@@ -64,7 +73,10 @@
     e_estrellas: A + 'nivel4/efectos/lluvia_de_estrellas.png', e_petalos: A + 'nivel4/efectos/petalos_de_cerezo.png', e_niebla: A + 'nivel4/efectos/niebla_gris.png', e_espiral: A + 'nivel4/efectos/espiral_de_giro.png',
     b_CCW: A + 'nivel4/botones/boton_giro_antihorario.png', b_L: A + 'nivel4/botones/boton_izquierda.png', b_R: A + 'nivel4/botones/boton_derecha.png', b_CW: A + 'nivel4/botones/boton_giro_horario.png',
     b_deshacer: A + 'nivel4/botones/boton_deshacer.png', b_reiniciar: A + 'nivel4/botones/boton_reiniciar.png', b_pista: A + 'nivel4/botones/boton_pista.png', b_pausa: A + 'nivel4/botones/boton_pausa.png',
-    n_g1: A + 'nivel4/objetos/gema_cian.png', n_g2: A + 'nivel4/objetos/gema_magenta.png', n_g3: A + 'nivel4/objetos/gema_dorada.png'
+    n_g1: A + 'nivel4/objetos/gema_cian.png', n_g2: A + 'nivel4/objetos/gema_magenta.png', n_g3: A + 'nivel4/objetos/gema_dorada.png',
+    // fondos por zona (ya existen en el repositorio; cada zona del nivel tiene su paisaje)
+    t_ice: A + 'environment/backgrounds/themes/montanas_ice.png', t_night: A + 'environment/backgrounds/themes/montanas_night.png',
+    t_storm: A + 'environment/backgrounds/themes/montanas_storm.png', t_lava: A + 'environment/backgrounds/themes/montanas_lava.png'
   };
   const cache = {};
   function IMG(src) { let i = cache[src]; if (!i) { i = new Image(); i.src = src; cache[src] = i; } return i; }
@@ -88,7 +100,9 @@
     cristal() { [392, 523, 659, 784, 1047, 1319].forEach((f, i) => tono(f, 0.45, 'sine', 0.09, i * 0.07)); },
     error() { tono(200, 0.22, 'square', 0.05); tono(150, 0.28, 'square', 0.05, 0.12); },
     muerte() { tono(300, 0.4, 'sawtooth', 0.07, 0, 60); },
-    gana() { [523, 659, 784, 1047, 1319, 1568].forEach((f, i) => tono(f, 0.4, 'triangle', 0.12, i * 0.12)); }
+    gana() { [523, 659, 784, 1047, 1319, 1568].forEach((f, i) => tono(f, 0.4, 'triangle', 0.12, i * 0.12)); },
+    transicion() { tono(140, 0.8, 'sawtooth', 0.04, 0, 520); tono(520, 0.5, 'sine', 0.05, 0.6, 880); },
+    zona() { [392, 494, 587, 784].forEach((f, i) => tono(f, 0.5, 'triangle', 0.08, 0.15 + i * 0.1)); }
   };
 
   function iniciar(o) {
@@ -108,13 +122,13 @@
     const ov = document.createElement('div'); ov.id = 'ov'; marco.appendChild(ov);
 
     // ── lienzos auxiliares (a la resolución del lienzo principal) ──
-    let q = 1, esc = 1, rc, nc, vc, tc, mc, lc, rcx, ncx, vcx, tcx, mcx, lcx, bgNeg = null;
+    let q = 1, esc = 1, rc, nc, vc, tc, mc, lc, rcx, ncx, vcx, tcx, mcx, lcx, bgNeg = /** @type {any} */ ({});
     const mk = () => { const c = document.createElement('canvas'); c.width = c.height = Math.round(RS * q); return c; };
     function ajustar() {
       const iw = window.innerWidth, ih = window.innerHeight; esc = Math.min(iw / W, ih / H);
       marco.style.width = Math.floor(W * esc) + 'px'; marco.style.height = Math.floor(H * esc) + 'px'; marco.style.setProperty('--u', (esc * 0.62) + 'px');
       q = clamp(esc * Math.min(window.devicePixelRatio || 1, 2), 0.6, 2); cv.width = Math.round(W * q); cv.height = Math.round(H * q); cv.style.width = '100%'; cv.style.height = '100%';
-      rc = mk(); nc = mk(); vc = mk(); tc = mk(); mc = mk(); lc = mk(); lcx = lc.getContext('2d'); rcx = rc.getContext('2d'); ncx = nc.getContext('2d'); vcx = vc.getContext('2d'); tcx = tc.getContext('2d'); mcx = mc.getContext('2d'); bgNeg = null;
+      rc = mk(); nc = mk(); vc = mk(); tc = mk(); mc = mk(); lc = mk(); lcx = lc.getContext('2d'); rcx = rc.getContext('2d'); ncx = nc.getContext('2d'); vcx = vc.getContext('2d'); tcx = tc.getContext('2d'); mcx = mc.getContext('2d'); bgNeg = {};
     }
     window.addEventListener('resize', ajustar); ajustar();
 
@@ -123,10 +137,14 @@
     const tot = { errores: 0, aciertos: 0, pistas: 0, pasos: 0, deshacer: 0, estrellas: [] };
     const fallos = Object.assign({}, (o.perfil && o.perfil.nivel4 && o.perfil.nivel4.fallos) || {});
     const toasts = []; let particulas = [];
+    const zonaVis = { cur: -1, prev: -1, t0: -99 };   // zona cuyo paisaje se ve (y la anterior, mientras dura el fundido)
+    /** @type {any} */ let trans = null;                  // transición entre salas (sale → título → abre)
+    const nearB = /** @type {any} */ ({});             // capa cercana del paisaje, ya horneada por tema
     const toast = (t, c, d) => !toasts.some(x => x.t === t) && toasts.push({ t, c: c || '#fff', d: d || 2.2, t0: performance.now() / 1000 });
 
     function cargarSala(i, mantenerNumeros) {
       salaIdx = i; const def = SA.copia(i);
+      { const z = zonaDe(i); if (zonaVis.cur < 0) zonaVis.cur = z; else if (z !== zonaVis.cur) { zonaVis.prev = zonaVis.cur; zonaVis.cur = z; zonaVis.t0 = performance.now() / 1000; } }
       E = Lg.crear(def); E.tablas = def.tablas; E.def = def;
       // evitar repetir las preguntas que el niño ya domina: pesa más lo que falló
       Lg.rellenar(E, def.tablas, Math.random, null);
@@ -316,12 +334,49 @@
     function solidoVis(x, y) { const t = E.mapa[y][x]; if (t === '#') return true; if (!Lg.esFantasma(t)) return false; const n = t.charCodeAt(0) - 49; if (!(E.rest & (1 << (n + 0)))) return false;
       const k = V.inks.find(k => k.n === n + 1); if (!k) return true; const d = Math.hypot(cx(x) - k.cx, cx(y) - k.cy), r = k.rMax * ease(clamp((performance.now() / 1000 - k.t0) / 1.1, 0, 1)); return d <= r || (performance.now() / 1000 - k.t0) > 1.4; }
 
-    function mundoColor() { const total = SA.salas.length; let f = salaIdx; if (E && E.req) f += bits(E.rest) / bits(E.req); if (V && V.ganaT) f = salaIdx + 1; return clamp(f / total, 0, 1); }
+    /** 0 = zona sin color · 1 = zona restaurada (el color vuelve poco a poco dentro de CADA zona). */
+    function colorZona() {
+      const z = Math.max(0, zonaVis.cur), ini = ZONAS[z].ini, n = zonaFin(z) - ini + 1;
+      const frac = V && V.ganaT ? 1 : (E && E.req ? bits(E.rest) / bits(E.req) : 0);
+      return clamp((salaIdx - ini + frac) / n, 0, 1);
+    }
 
     // — sala en color (mundo normal), se dibuja sin rotar; luego se convierte a negativo —
+    // ───────────────────────── paisaje por zonas con parallax ─────────────────────────
+    /** Capa cercana: la mitad baja del paisaje, oscurecida y con el borde de arriba desvanecido (se hornea una vez por tema). */
+    function capaCercana(clave, im) {
+      let c = nearB[clave]; if (c) return c;
+      const nh = im.naturalHeight, sh = Math.round(nh * .6);
+      c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = sh; const b = c.getContext('2d');
+      b.drawImage(im, 0, nh - sh, im.naturalWidth, sh, 0, 0, im.naturalWidth, sh);
+      b.globalCompositeOperation = 'multiply'; b.fillStyle = 'rgb(150,150,185)'; b.fillRect(0, 0, c.width, sh);
+      b.globalCompositeOperation = 'destination-in'; const gr = b.createLinearGradient(0, 0, 0, sh); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(.5, 'rgba(0,0,0,1)'); gr.addColorStop(1, 'rgba(0,0,0,1)'); b.fillStyle = gr; b.fillRect(0, 0, c.width, sh);
+      nearB[clave] = c; return c;
+    }
+    /** Dos capas que se mueven a distinta velocidad (lejana y cercana). La sala gira, pero el paisaje se queda de pie; al girar y al avanzar de sala el paisaje se desplaza. */
+    function capasPaisaje(g, clave, a, now) {
+      const im = IMG(RUTA[clave]); if (!listo(im) || a <= 0) return;
+      const frac = V && V.ganaT ? 1 : (E && E.req ? bits(E.rest) / bits(E.req) : 0), prog = clamp((salaIdx + frac) / SA.salas.length, 0, 1);
+      const ang = (V ? V.ang : 0) * Math.PI / 180, calma = REDUCIR ? 0 : 1, deriva = Math.sin(now * .045) * .04 * calma;
+      const nw = im.naturalWidth, nh = im.naturalHeight, HH = RS * 1.45;   // cubre el cuadrado aunque gire
+      g.save(); g.translate(RS / 2, RS / 2); g.rotate(-ang);
+      { const sc = HH / nh, w = nw * sc, u = clamp(.5 + .07 * Math.sin(ang) + .28 * (prog - .5) + deriva, 0, 1);
+        g.globalAlpha = .5 * a; g.drawImage(im, -HH / 2 - u * (w - HH), -HH / 2, w, HH); }
+      { const cer = capaCercana(clave, im), sc = HH / nh * 1.3, w = cer.width * sc, h = cer.height * sc, u = clamp(.5 + .16 * Math.sin(ang) + .6 * (prog - .5) + deriva * 2, 0, 1);
+        g.globalAlpha = .55 * a; g.drawImage(cer, -HH / 2 - u * (w - HH), HH / 2 - h + 12 * Math.cos(ang) * calma, w, h); }
+      g.restore(); g.globalAlpha = 1;
+    }
+    function paisajeSala(g, now) {
+      if (zonaVis.cur < 0) return;
+      const k = zonaVis.prev >= 0 ? clamp((now - zonaVis.t0) / 1.6, 0, 1) : 1;
+      if (k < 1) capasPaisaje(g, ZONAS[zonaVis.prev].tema, 1, now);
+      capasPaisaje(g, ZONAS[zonaVis.cur].tema, k, now);
+    }
+
     function dibujaSala(now) {
       const g = rcx; g.setTransform(q, 0, 0, q, 0, 0); g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, RS, RS);
       const gr = g.createLinearGradient(0, 0, RS, RS); gr.addColorStop(0, '#ffe3f1'); gr.addColorStop(.5, '#ffc9a8'); gr.addColorStop(1, '#9fe3ff'); g.fillStyle = gr; g.fillRect(0, 0, RS, RS);
+      paisajeSala(g, now);
       if (E.fases && !REDUCIR) { const gi = IMG(RUTA.n_golem); if (listo(gi)) { const tf = V.faseT ? clamp(1 - (now - V.faseT) / 1.4, 0, 1) : 0;
         local(g, RS / 2, RS / 2, () => { const h = RS * .84, w = h * gi.naturalWidth / gi.naturalHeight; g.globalAlpha = .2 + .06 * Math.sin(now * 1.4) + .3 * tf; g.drawImage(gi, -w / 2, -h / 2 + Math.sin(now * 1.4) * 4, w, h); g.globalAlpha = 1; }); } }
       // rejilla tenue + decorado de fondo (de pie)
@@ -551,14 +606,26 @@
     }
     function blob(m, x, y, r) { if (r < 1) return; const gr = m.createRadialGradient(x, y, r * .78, x, y, r); gr.addColorStop(0, 'rgba(0,0,0,1)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); m.fillStyle = gr; m.beginPath(); m.arc(x, y, r, 0, 6.283); m.fill(); }
 
+    /** Fondo exterior (márgenes y detrás del panel): el paisaje de la zona, en negativo, que va recuperando su color. */
+    function fondoTema(g, clave, a, color) {
+      const im = IMG(RUTA[clave]); if (!listo(im) || a <= 0) return;
+      const s = Math.max(W / im.naturalWidth, H / im.naturalHeight), dx = (W - im.naturalWidth * s) / 2, dy = (H - im.naturalHeight * s) / 2, dw = im.naturalWidth * s, dh = im.naturalHeight * s;
+      let b = bgNeg[clave];
+      if (!b) { b = bgNeg[clave] = document.createElement('canvas'); b.width = Math.round(W * q); b.height = Math.round(H * q); const c = b.getContext('2d'); c.setTransform(q, 0, 0, q, 0, 0);
+        c.drawImage(im, dx, dy, dw, dh);
+        c.globalCompositeOperation = 'difference'; c.fillStyle = '#fff'; c.fillRect(0, 0, W, H); c.globalCompositeOperation = 'saturation'; c.fillStyle = '#808080'; c.fillRect(0, 0, W, H); c.globalCompositeOperation = 'multiply'; c.fillStyle = 'rgb(190,200,225)'; c.fillRect(0, 0, W, H); }
+      g.globalAlpha = a; g.drawImage(b, 0, 0, W, H);
+      if (color > 0) { g.globalAlpha = a * color; g.drawImage(im, dx, dy, dw, dh); }
+      g.globalAlpha = 1;
+    }
     function fondo(g, now) {
-      const im = IMG(RUTA.fondo), mc2 = mundoColor();
-      if (listo(im) && !bgNeg) { bgNeg = document.createElement('canvas'); bgNeg.width = Math.round(W * q); bgNeg.height = Math.round(H * q); const b = bgNeg.getContext('2d'); b.setTransform(q, 0, 0, q, 0, 0);
-        const s = Math.max(W / im.naturalWidth, H / im.naturalHeight); b.drawImage(im, (W - im.naturalWidth * s) / 2, (H - im.naturalHeight * s) / 2, im.naturalWidth * s, im.naturalHeight * s);
-        b.globalCompositeOperation = 'difference'; b.fillStyle = '#fff'; b.fillRect(0, 0, W, H); b.globalCompositeOperation = 'saturation'; b.fillStyle = '#808080'; b.fillRect(0, 0, W, H); b.globalCompositeOperation = 'multiply'; b.fillStyle = 'rgb(190,200,225)'; b.fillRect(0, 0, W, H); }
       g.fillStyle = '#080a18'; g.fillRect(0, 0, W, H);
-      if (bgNeg) { g.drawImage(bgNeg, 0, 0, W, H); }
-      if (listo(im) && mc2 > 0) { g.globalAlpha = mc2; const s = Math.max(W / im.naturalWidth, H / im.naturalHeight); g.drawImage(im, (W - im.naturalWidth * s) / 2, (H - im.naturalHeight * s) / 2, im.naturalWidth * s, im.naturalHeight * s); g.globalAlpha = 1; }
+      if (zonaVis.cur >= 0) {
+        const k = zonaVis.prev >= 0 ? clamp((now - zonaVis.t0) / 1.6, 0, 1) : 1;
+        if (k < 1) fondoTema(g, ZONAS[zonaVis.prev].tema, 1, 1);
+        fondoTema(g, ZONAS[zonaVis.cur].tema, k, colorZona());
+        if (k >= 1) Object.keys(bgNeg).forEach(c => { if (c !== ZONAS[zonaVis.cur].tema) delete bgNeg[c]; });   // libera memoria de la zona anterior
+      }
       g.fillStyle = 'rgba(6,8,20,.55)'; g.fillRect(0, 0, W, H);
     }
 
@@ -770,8 +837,78 @@
       if (V.muertoT && now - V.muertoT < .7) { const k = (now - V.muertoT) / .7, cxm = RX + RS / 2, cym = RY + RS / 2, gr = g.createRadialGradient(cxm, cym, RS * .15, cxm, cym, RS * .75); gr.addColorStop(0, 'rgba(255,40,70,0)'); gr.addColorStop(1, 'rgba(255,40,70,' + (.55 * (1 - k)).toFixed(3) + ')'); g.fillStyle = gr; g.fillRect(RX, RY, RS, RS); }
     }
 
+    // ───────────────────────── transición entre salas ─────────────────────────
+    // 1) «sale»: zoom hacia el portal y se cierra un iris de tinta · 2) «título»: tarjeta con zona, sala y ruta · 3) «abre»: el iris se abre sobre el héroe.
+    const T_SALE = .95, T_TITULO = 1.8, T_ABRE = 1.05, R_IRIS = Math.hypot(W, H) * 1.05;
+    function transicion(alCargar, alTerminar) {
+      const now = performance.now() / 1000, xy = findXY('X') || [4, 4], pp = pantallaDe(xy[0], xy[1]);
+      trans = { fase: 'sale', t0: now, px: pp[0], py: pp[1], alCargar, alTerminar, zonaNueva: false, salta: false, finT: 0 };
+      sfx.transicion();
+    }
+    const durTitulo = t => (t.finT ? t.finT - t.t0 + .3 : T_TITULO);
+    function pasoTrans(now) {
+      const t = trans; if (!t) return; const e = now - t.t0;
+      if (t.fase === 'sale' && e >= T_SALE) {
+        const z0 = zonaVis.cur; t.alCargar(); t.zonaNueva = zonaVis.cur !== z0; t.fase = 'titulo'; t.t0 = now; if (t.zonaNueva) sfx.zona();
+      } else if (t.fase === 'titulo') {
+        if (t.salta && !t.finT) t.finT = now;
+        if (e >= durTitulo(t)) { t.fase = 'abre'; t.t0 = now; const hp = pantallaDe(V.hx, V.hy); t.px = hp[0]; t.py = hp[1]; destello(cx(V.hx), cx(V.hy), '#ffe27a', T * 3, 1); sfx.aterriza(); }
+      } else if (t.fase === 'abre' && e >= T_ABRE) { const fin = t.alTerminar; trans = null; fin(); }
+    }
+    /** Zoom de cámara alrededor del portal (al salir) o del héroe (al entrar). */
+    function zoomTrans(now) {
+      if (!trans || REDUCIR) return null; const t = trans, e = now - t.t0;
+      if (t.fase === 'sale') return { x: t.px, y: t.py, s: 1 + .6 * ease(clamp(e / T_SALE, 0, 1)) };
+      if (t.fase === 'abre') return { x: t.px, y: t.py, s: 1 + .25 * (1 - ease(clamp(e / T_ABRE, 0, 1))) };
+      return null;
+    }
+    function iris(g, x, y, r) {
+      if (r >= R_IRIS) return; if (r <= 1) { g.fillStyle = '#04050c'; g.fillRect(0, 0, W, H); return; }
+      const gr = g.createRadialGradient(x, y, r * .72, x, y, r); gr.addColorStop(0, 'rgba(4,5,12,0)'); gr.addColorStop(1, 'rgba(4,5,12,1)'); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+    }
+    function irisTrans(g, now) {
+      if (!trans || trans.fase === 'titulo') return; const t = trans, e = now - t.t0;
+      if (t.fase === 'sale') {
+        const k = clamp(e / T_SALE, 0, 1);
+        if (REDUCIR) { g.fillStyle = 'rgba(4,5,12,' + k.toFixed(3) + ')'; g.fillRect(0, 0, W, H); return; }
+        const on = IMG(RUTA.e_onda); if (listo(on) && k < .7) { const sz = lerp(T, T * 7, ease(k / .7)); g.save(); g.globalAlpha = .85 * (1 - k / .7); g.drawImage(on, t.px - sz / 2, t.py - sz * on.naturalHeight / on.naturalWidth / 2, sz, sz * on.naturalHeight / on.naturalWidth); g.restore(); }
+        iris(g, t.px, t.py, R_IRIS * Math.pow(1 - ease(k), 1.3));
+      } else {
+        const k = clamp(e / T_ABRE, 0, 1);
+        if (REDUCIR) { g.fillStyle = 'rgba(4,5,12,' + (1 - k).toFixed(3) + ')'; g.fillRect(0, 0, W, H); return; }
+        iris(g, t.px, t.py, R_IRIS * (1 - Math.pow(1 - k, 2.2)));
+      }
+    }
+    /** Tarjeta de título de la sala: zona (si cambia), «SALA n DE N», nombre y la ruta de las salas con sus estrellas. */
+    function dibujaTitulo(g, now) {
+      const t = trans, e = now - t.t0, D = durTitulo(t), ap = (d, dur) => ease(clamp((e - d) / (dur || .45), 0, 1));
+      const gr = g.createRadialGradient(W / 2, H * .46, 40, W / 2, H * .46, W * .62); gr.addColorStop(0, 'rgba(70,40,130,.5)'); gr.addColorStop(1, 'rgba(4,5,12,.86)'); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+      const sala = SA.salas[salaIdx], n = SA.salas.length, z = ZONAS[Math.max(0, zonaVis.cur)];
+      if (t.zonaNueva) { const a = ap(.1); g.globalAlpha = a; texto(g, 'ZONA ' + (zonaVis.cur + 1) + ' · ' + z.nombre.toUpperCase(), W / 2 - (REDUCIR ? 0 : (1 - a) * 70), 138, 26, '#ffe27a', 'rgba(60,20,0,.85)');
+        g.strokeStyle = 'rgba(255,226,122,' + (.7 * a).toFixed(3) + ')'; g.lineWidth = 2; g.beginPath(); g.moveTo(W / 2 - 150 * a, 164); g.lineTo(W / 2 + 150 * a, 164); g.stroke(); g.globalAlpha = 1; }
+      { const a = ap(.3); g.globalAlpha = a; texto(g, 'SALA ' + sala.id + ' DE ' + n, W / 2, 214, 20, '#9fb0ff'); g.globalAlpha = 1; }
+      { const a = ap(.45, .55); g.globalAlpha = a; texto(g, sala.nombre, W / 2, 278 + (REDUCIR ? 0 : (1 - a) * 24), 54, '#fff', 'rgba(0,0,30,.85)'); g.globalAlpha = 1; }
+      const hi = poseImg('girar_mundo');
+      if (listo(hi)) { const h = 170, w = h * hi.naturalWidth / hi.naturalHeight, a = ap(.35, .6); g.save(); g.globalAlpha = a; g.translate(W * .87, 300 + Math.sin(now * 2) * 6); g.rotate(REDUCIR ? 0 : (1 - a) * -1.4 + Math.sin(now * 1.3) * .05); g.drawImage(hi, -w / 2, -h / 2, w, h); g.restore(); }
+      // ruta de salas: hechas (según sus estrellas), la actual late y las que faltan, apagadas
+      { const a = ap(.6, .5), sep = Math.min(56, 600 / Math.max(1, n - 1)), x0 = W / 2 - (n - 1) * sep / 2, y0 = 388; g.globalAlpha = a;
+        g.strokeStyle = 'rgba(255,255,255,.18)'; g.lineWidth = 4; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x0 + (n - 1) * sep, y0); g.stroke();
+        g.strokeStyle = '#ffd84a'; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x0 + salaIdx * sep, y0); g.stroke();
+        for (let i = 0; i < n; i++) { const x = x0 + i * sep, hecha = i < salaIdx, act = i === salaIdx, est = tot.estrellas[i] || 0, r = act ? 14 + 2.5 * Math.sin(now * 5) : 10;
+          g.fillStyle = hecha ? (est >= 3 ? '#ffd84a' : est === 2 ? '#d7defa' : est === 1 ? '#e3a56f' : '#8f93b8') : act ? '#35d6ff' : 'rgba(255,255,255,.14)';
+          if (act) { g.shadowColor = '#35d6ff'; g.shadowBlur = 16; } g.beginPath(); g.arc(x, y0, r, 0, 6.283); g.fill(); g.shadowBlur = 0;
+          texto(g, String(i + 1), x, y0 + 1, act ? 14 : 11, hecha || act ? '#10102a' : '#8f93b8'); }
+        g.globalAlpha = 1; }
+      if (e > .7 && !t.finT) { g.globalAlpha = .45 + .3 * Math.sin(now * 4); texto(g, tactil() ? 'Toca para continuar' : 'Pulsa Espacio o toca para continuar', W / 2, 500, 14, '#9d9bc4'); g.globalAlpha = 1; }
+      const neg = Math.max(1 - clamp(e / .4, 0, 1), clamp((e - (D - .3)) / .3, 0, 1));   // entra y sale desde negro
+      if (neg > 0) { g.fillStyle = 'rgba(4,5,12,' + neg.toFixed(3) + ')'; g.fillRect(0, 0, W, H); }
+    }
+
     function dibuja(now) {
       const g = ctx; g.setTransform(q, 0, 0, q, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
+      pasoTrans(now);
+      if (trans && trans.fase === 'titulo') { fondo(g, now); dibujaTitulo(g, now); return; }
+      const zm = zoomTrans(now); if (zm) { g.save(); g.translate(zm.x, zm.y); g.scale(zm.s, zm.s); g.translate(-zm.x, -zm.y); }
       fondo(g, now); dibujaSala(now); componer(now);
       g.save(); rr(g, RX, RY, RS, RS, 14); g.clip(); g.fillStyle = '#04050c'; g.fillRect(RX, RY, RS, RS);
       ventana(g, now); g.restore();
@@ -792,6 +929,8 @@
       // avisos
       let ty = 74; for (let i = toasts.length - 1; i >= 0; i--) { const t = toasts[i], e = now - t.t0; if (e > t.d) { toasts.splice(i, 1); continue; } }
       toasts.slice(-2).forEach((t, i) => { const e = now - t.t0, a = clamp(Math.min(e / 0.2, (t.d - e) / 0.4), 0, 1); g.globalAlpha = a * .93; g.font = '16px ' + FUENTE; const w = g.measureText(t.t).width + 28; g.fillStyle = 'rgba(10,10,30,.8)'; rr(g, RX + RS / 2 - w / 2, ty + i * 36 - 4, w, 30, 15); g.fill(); g.strokeStyle = t.c; g.lineWidth = 2; g.stroke(); texto(g, t.t, RX + RS / 2, ty + i * 36 + 11, 16, t.c); g.globalAlpha = 1; });
+      if (zm) g.restore();
+      irisTrans(g, now);
     }
 
     // ───────────────────────── pantallas ─────────────────────────
@@ -827,7 +966,7 @@
       const estH = '<div class="estrellas">' + [0, 1, 2].map(i => i < est ? '<span class="st" style="animation-delay:' + (0.3 + i * 0.35) + 's">⭐</span>' : '<span class="st0">⭐</span>').join('') + '</div>';
       if (!ultima) {
         pantalla(retratoH() + '<h1>¡SALA RESTAURADA!</h1>' + BARRA + estH + '<p>' + SA.salas[salaIdx].nombre + ' recuperó su color. Errores: <b>' + V.erroresSala + '</b> · Pistas: <b>' + V.pistasSala + '</b></p><button id="sig" type="button">SIGUIENTE SALA ▶</button><button id="sal2" type="button" class="sec">⟵ SALIR</button>', 'fin');
-        document.getElementById('sig').onclick = () => { V0.coachHecho = true; cargarSala(salaIdx + 1); introSala(arranca); };
+        document.getElementById('sig').onclick = () => { pantalla(''); transicion(() => { V0.coachHecho = true; cargarSala(salaIdx + 1); }, () => introSala(arranca)); };
         document.getElementById('sal2').onclick = () => salir();
       } else {
         const m = mediaEstrellas();
@@ -851,6 +990,7 @@
     // ───────────────────────── controles ─────────────────────────
     window.addEventListener('keydown', e => {
       const k = e.key; if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', ' '].indexOf(k) >= 0) e.preventDefault();
+      if (trans) { if (trans.fase === 'titulo' && (k === ' ' || k === 'Enter')) trans.salta = true; return; }   // durante la transición no se juega
       if (k === 'ArrowLeft' || k === 'a' || k === 'A') accion('L'); else if (k === 'ArrowRight' || k === 'd' || k === 'D') accion('R');
       else if (k === 'q' || k === 'Q' || k === 'ArrowUp') accion('CCW'); else if (k === 'e' || k === 'E' || k === 'ArrowDown') accion('CW');
       else if (k === 'z' || k === 'Z' || k === 'Backspace') deshacer(); else if (k === 'r' || k === 'R') reiniciar(); else if (k === 'h' || k === 'H') pista(); else if (k === '?' || k === 'i' || k === 'I') ayuda();
@@ -858,6 +998,7 @@
     });
     function punto(e) { const r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) * W / r.width, y: (e.clientY - r.top) * H / r.height }; }
     cv.addEventListener('pointerdown', e => {
+      if (trans) { if (trans.fase === 'titulo') trans.salta = true; return; }
       const p = punto(e); const b = BTN.find(b => p.x >= b.x && p.x <= b.x + b.w && p.y >= b.y && p.y <= b.y + b.h); if (!b) return; e.preventDefault();
       try { ac() && ac().resume && ac().resume(); } catch (er) { }
       presion[b.id] = performance.now() / 1000; if (b.id === 'deshacer') deshacer(); else if (b.id === 'reiniciar') reiniciar(); else if (b.id === 'pista') pista(); else if (b.id === 'ayuda') ayuda(); else if (b.id === 'pausa') pausar(); else accion(b.id);
