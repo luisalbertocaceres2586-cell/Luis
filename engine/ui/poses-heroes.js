@@ -1,6 +1,7 @@
 /* engine/ui — Poses de los héroes en el menú principal (usa las ilustraciones de assets/intro-2026/sakura y /kage).
    · Al entrar al menú (termina la intro): cada ninja APARECE con su pose de aparición (Kage se teletransporta primero) y luego sigue su animación normal.
    · Al pulsar JUGAR: el ninja elegido celebra con su pose de VICTORIA un momento, justo antes del portal.
+   · A los 30 s sin tocar nada el ninja elegido descansa (Sakura medita; assets/intro-2026/sakura/sakura_meditacion.webp).
    · Al elegir un ninja hace su movimiento (Sakura gira con viento, Antarez ataca con estela) y, en reposo, un gesto cada ~15 s (viento / salto).
    Solo se superpone una imagen sobre el canvas del héroe (menu-2026.js sigue dibujando igual). Respeta prefers-reduced-motion y el modo de pocos efectos. */
 (function () {
@@ -24,6 +25,8 @@
     '#m26 .m26-hero .ph-fx{position:absolute;left:50%;top:calc(var(--hh)*.5);width:120%;max-width:none;translate:-50% -50%;z-index:4;pointer-events:none;opacity:0;mix-blend-mode:screen}' +
     '#m26 .m26-hero .ph-fx.go{animation:phFx 1.05s ease-out both}' +
     '@keyframes phFx{0%{scale:.4;rotate:-40deg;opacity:0}30%{opacity:.95}100%{scale:1.25;rotate:120deg;opacity:0}}' +
+    '#m26 .m26-hero.ph-calma .ph-fx{animation:phCalma 4.2s ease-in-out infinite}' +
+    '@keyframes phCalma{0%,100%{scale:.85;opacity:.25}50%{scale:1.05;opacity:.75}}' +
     'html.fx-low #m26 .ph-boom,html.fx-low #m26 .ph-fx{display:none}';
   document.head.appendChild(s);
 
@@ -34,7 +37,10 @@
 
   function capa(b) {
     let img = b.querySelector('.ph-pose');
-    if (!img) { img = new Image(); img.className = 'ph-pose'; img.alt = ''; img.draggable = false; b.appendChild(img); }
+    if (!img) {
+      img = new Image(); img.className = 'ph-pose'; img.alt = ''; img.draggable = false; b.appendChild(img);
+      img.onerror = () => { const id = b.dataset.hero; if (/meditacion/.test(img.src) && CARPETA[id]) img.src = url(id, 'idle'); };   // meditación sin archivo válido → pose normal
+    }
     return img;
   }
   function boom(b) {
@@ -100,6 +106,24 @@
       gesto();
     }, 11000 + Math.random() * 6000);
   })();
+
+  /* Reposo largo (30 s sin tocar nada): el ninja elegido descansa — Sakura medita con un aura rosa, Antarez se queda en guardia con aura violeta.
+     Cualquier toque, tecla o movimiento del mouse lo despierta. Usa la pose de meditación; si su archivo falla, usa la pose normal. */
+  const CALMA = { mario: ['meditacion', 'efectos/aura_rosa.webp'], peach: ['idle', 'efectos/aura_violeta.webp'] };
+  let dormido = null, reloj = 0;
+  function despertar() {
+    if (dormido) { const b = hero(dormido); if (b) b.classList.remove('ph-calma'); quitar(dormido); dormido = null; }
+    clearTimeout(reloj); reloj = setTimeout(descansar, 30000);
+  }
+  function descansar() {
+    if (!libre() || !CALMA[sel] || dormido) { reloj = setTimeout(descansar, 8000); return; }
+    const b = hero(sel); if (!b) return;
+    dormido = sel; pose(sel, CALMA[sel][0], 0, false); fx(sel, CALMA[sel][1]);
+    const e = b.querySelector('.ph-fx'); if (e) { e.classList.remove('go'); b.classList.add('ph-calma'); }
+  }
+  ['pointerdown', 'keydown', 'touchstart', 'wheel'].forEach(ev => document.addEventListener(ev, despertar, { passive: true, capture: true }));
+  let mv = 0; document.addEventListener('pointermove', () => { const n = Date.now(); if (dormido || n - mv > 2500) { mv = n; despertar(); } }, { passive: true, capture: true });
+  reloj = setTimeout(descansar, 30000);
 
   window.PosesHeroes = { pose, quitar, entrada, fx };
 })();
