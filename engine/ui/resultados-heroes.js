@@ -86,5 +86,6 @@
       was = now;
     }).observe(el, { attributes: true, attributeFilter: ['class'] });
   });
-  ['mario', 'peach'].forEach(id => ['salto', 'victoria', 'sombra', 'idle', 'giro', 'ataque'].forEach(n => { setTimeout(() => { const i = new Image(); i.src = pose(id, n); }, 4000); }));
+  const TIENE = { mario: ['salto', 'victoria', 'idle', 'giro'], peach: ['salto', 'victoria', 'sombra', 'idle', 'ataque'] };   // solo las poses que existen
+  ['mario', 'peach'].forEach(id => TIENE[id].forEach(n => { setTimeout(() => { const i = new Image(); i.src = pose(id, n); }, 4000); }));
 })();

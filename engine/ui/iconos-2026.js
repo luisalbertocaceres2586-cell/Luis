@@ -7,9 +7,15 @@ const MAP={Ranking:['interfaz/icono_estrella','estrella'],Logros:['interfaz/icon
 function marcar(i){
   const b=i.closest('.m26-d'),l=b&&b.querySelector('.m26-l');if(!l)return;
   const m=MAP[(l.textContent||'').trim()];if(!m)return;
-  if(i.dataset.ic!==m[1]){i.dataset.ic=m[1];i.style.setProperty('--ic','url("'+new URL(P+m[0]+'.webp',document.baseURI).href+'")');   /* ruta absoluta: dentro de una variable CSS se resolvería desde la hoja de estilos */
-    new MutationObserver(()=>estado(i)).observe(i,{childList:true,characterData:true,subtree:true});}
-  estado(i);
+  if(i.dataset.ic===m[1]){estado(i);return;}
+  if(i.dataset.icp===m[1])return;                       /* ya se está pidiendo (o falló: se queda el emoji, sin reintentar) */
+  i.dataset.icp=m[1];
+  /* El emoji sigue visible hasta que la imagen haya llegado; antes el botón quedaba vacío mientras bajaba (conexión lenta). */
+  const url=new URL(P+m[0]+'.webp',document.baseURI).href,im=new Image();   /* ruta absoluta: dentro de una variable CSS se resolvería desde la hoja de estilos */
+  im.onload=()=>{if(i.dataset.icp!==m[1])return;i.dataset.ic=m[1];i.style.setProperty('--ic','url("'+url+'")');
+    if(!i.__mo){i.__mo=1;new MutationObserver(()=>estado(i)).observe(i,{childList:true,characterData:true,subtree:true});}
+    estado(i);};
+  im.src=url;
 }
 function estado(i){if(i.dataset.ic==='sonido')i.dataset.mute=/🔇/.test(i.textContent)?'1':'0';}
 function todo(){document.querySelectorAll('#m26 .m26-d .m26-i').forEach(marcar);}

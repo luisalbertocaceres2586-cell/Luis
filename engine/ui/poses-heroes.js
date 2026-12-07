@@ -29,7 +29,8 @@
 
   const hero = id => S0.querySelector('.m26-hero[data-hero="' + id + '"]');
   const url = (id, n) => A + CARPETA[id] + '/' + CARPETA[id] + '_' + n + '.webp';
-  ['mario', 'peach'].forEach(id => ['aparicion', 'victoria', 'teletransporte'].forEach(n => { const i = new Image(); i.src = url(id, n); }));
+  const PRE = { mario: ['aparicion', 'victoria'], peach: ['aparicion', 'victoria', 'teletransporte'] };   // Sakura no tiene teletransporte
+  ['mario', 'peach'].forEach(id => PRE[id].forEach(n => { const i = new Image(); i.src = url(id, n); }));
 
   function capa(b) {
     let img = b.querySelector('.ph-pose');
