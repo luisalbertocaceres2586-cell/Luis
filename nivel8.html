@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
-<script src="engine/core/webp-mapa.js?v=f7ba8518"></script>
+<script src="engine/core/webp-mapa.js?v=09902803"></script>
 <script src="engine/core/webp.js?v=1"></script>
 <script src="engine/ui/portal-entrada.js?v=1"></script>
 <script src="engine/core/audio-maestro.js?v=1"></script>
@@ -143,27 +143,30 @@ const PID=(!PID_RAW||PID_RAW==='__proto__'||PID_RAW==='constructor'||PID_RAW==='
 const fmt=n=>Math.round(n).toLocaleString('es-CO');
 
 /* ======================== Imágenes (todas salen del repo) ======================== */
-const A='assets/',N7=A+'nivel7/',N8=A+'nivel8/burbujas/';
-const GEM=['azul_gota','corazon_magenta','verde_hexagono','dorada_estrella','roja','copo_blanca'].map(n=>N7+'gemas/gema_'+n+'.png');
-const COL=['#37c8ff','#ff4fd8','#4fe07a','#ffd23c','#ff6a3c','#f4f1ff'],NOMBRE=['cian','magenta','verde','dorada','roja','blanca'];
+const A='assets/',N7=A+'nivel7/',N8=A+'nivel8/burbujas/especiales/';
+const E8=A+'nivel8/',BUB=E8+'burbujas/',ELEM=['agua','cerezo','bambu','farolillo','fuego','shuriken'].map(n=>BUB+'elementales/burbuja_'+n+'.png');   // los 6 colores = 6 elementos
+const ZN=['bosque','mina','cielo','noche'],TECHO=ZN.map(z=>E8+'escenario/techo_'+z+'.png'),PARED=ZN.map(z=>E8+'escenario/pared_'+z+'.png');
+const COL=['#3aa8ff','#ff6fb5','#5fe05f','#ffa63a','#ff5a2a','#b06cff'],NOMBRE=['de agua','de cerezo','de bambú','de farolillo','de fuego','de shuriken'];
 const FX={
- bomba:N7+'especiales/bomba.png',arco:N7+'especiales/gema_arcoiris.png',frag:N7+'especiales/fragmentos_cristal.png',dest:N7+'especiales/destello_estrella.png',flor:N7+'especiales/flor_cerezo.png',
+ frag:N7+'especiales/fragmentos_cristal.png',dest:N7+'especiales/destello_estrella.png',flor:N7+'especiales/flor_cerezo.png',
  tajo:N7+'poderes/tajo_fuego_antarez.png',expl:N7+'poderes/explosion_zona.png',rafaga:N7+'poderes/rafaga_sakura.png',sello:N7+'poderes/sello_luz_sakura.png',
  orbS:N7+'poderes/orbe_sakura.png',orbA:N7+'poderes/orbe_antarez.png',comb:N7+'poderes/poder_combinado.png',carga:N7+'poderes/estallido_carga.png',
  combo:N7+'feedback/estrella_combo.png',fuegos:N7+'feedback/fuegos_artificiales.png',petalos:N7+'feedback/petalos.png',farol:N7+'feedback/farolillo.png',inval:N7+'feedback/movimiento_invalido.png',
  vRad:N7+'efectos_desaparicion/vanish_b_estallido_radial.png',vGemas:N7+'efectos_desaparicion/vanish_a_estallido_gemas.png',vCruz:N7+'efectos_desaparicion/vanish_b_destello_cruz.png',vAnillo:N7+'efectos_desaparicion/vanish_b_anillo_gemas.png',vEsp:N7+'efectos_desaparicion/vanish_b_espiral_azul_dorada.png',
  shu:N7+'objetos/obj_d_shuriken_azul_gema.png',kunai:N7+'objetos/obj_d_kunai_rojos.png',reloj:N7+'objetos/obj_b_reloj_arena.png',cofre:N7+'objetos/obj_d_cofre_monedas.png',campanas:N7+'objetos/obj_c_campanas_sakura.png',
- perg:N7+'obstaculos/pergamino_brillante.png',torii:N7+'obstaculos/puerta_templo.png',rocaG:N7+'obstaculos/roca_grande_agrietada.png',rocaM:N7+'obstaculos/roca_musgo.png',selloD:N7+'obstaculos/sello_agrietado.png',
+ perg:A+'nivel8/interactivos/pergamino_soga.png',torii:N7+'obstaculos/puerta_templo.png',rocaG:N7+'obstaculos/roca_grande_agrietada.png',rocaM:N7+'obstaculos/roca_musgo.png',selloD:N7+'obstaculos/sello_agrietado.png',
  cr1:N7+'obstaculos/cristal_1_intacto.png',cr2:N7+'obstaculos/cristal_2_fisurado.png',onda:N7+'obstaculos/onda_resonancia.png',nubeC:N7+'obstaculos/nube_cascada.png',
  estL:A+'ui/habilidades/estrella_llena.webp',estV:A+'ui/habilidades/estrella_vacia.webp',piedra:A+'nivel1/items_jefe/sello_piedra.png',sensei:N7+'objetos/obj_b_pergamino_sakura.png',
  mano:N7+'feedback/mano_tactil.png',capullo:N8+'burbuja_capullo.png',capulloF:N8+'burbuja_capullo_floreciendo.png',sombra:N8+'burbuja_sombra.png',humo:N8+'burbuja_humo_oni.png',linterna:N8+'burbuja_linterna.png',nudo:N8+'burbuja_nudo_soga.png',espejo:N8+'burbuja_espejo_bronce.png',kunaiE:N8+'burbuja_kunai_extra.png',
- nubeA:A+'nivel2/ambientes/nube_a.png',nubeB:A+'nivel2/ambientes/nube_b.png'
+ nubeA:A+'nivel8/interactivos/nube_blanca.png',nubeB:A+'nivel8/interactivos/nube_blanca.png',
+ bBomba:BUB+'elementales/burbuja_bomba.png',bArco:BUB+'elementales/burbuja_arcoiris.png',
+ efRev:A+'nivel8/efectos/efecto_revelado_sombra.png',efLuz:A+'nivel8/efectos/efecto_aro_linterna.png',efCerr:A+'nivel8/efectos/efecto_cerradura_rota.png',efReb:A+'nivel8/efectos/efecto_chispa_rebote.png',efRem:A+'nivel8/efectos/efecto_remolino_portal.png',efHumo:A+'nivel8/efectos/efecto_humo_oni.png',efGolpe:A+'nivel8/efectos/efecto_golpe_techo.png'
 };
 const RET_S=A+'nivel4/heroe/sakura/',RET_A=A+'nivel4/heroe/antarez/';
 const cache={};
 const IM=s=>cache[s]||(cache[s]=(()=>{const i=new Image();i.src=s;return i;})());
 const ok=i=>!!i&&i.complete&&(i.naturalWidth||0)>0;
-GEM.forEach(IM);Object.values(FX).forEach(IM);
+ELEM.forEach(IM);TECHO.forEach(IM);PARED.forEach(IM);Object.values(FX).forEach(IM);
 
 /* ======================== Progreso ======================== */
 const LS='ninja_n8_v1';
@@ -217,18 +220,14 @@ function encajar(img,cx,cy,max){const w=img.naturalWidth||img.width,h=img.natura
 function rr(c,x,y,w,h,r){r=Math.min(r,w/2,h/2);c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
 
 /* ======================== Burbujas ======================== */
-/** Una burbuja ninja: esfera de cristal de color con la gema del festival dentro. */
+/** Burbuja ninja: cada color es un elemento (agua, cerezo, bambú, farolillo, fuego, shuriken); la bomba y la arcoíris tienen su propia esfera. */
 function dibujarBurbuja(p,x,y,d,now,a){
  const R=d/2;c2.save();c2.translate(x,y);if(a!=null)c2.globalAlpha=cl(a,0,1);
- if(p.k==='g'&&p.e==='a'){const g=c2.createRadialGradient(0,0,R*.2,0,0,R*1.2);g.addColorStop(0,'rgba(255,255,255,.6)');g.addColorStop(1,'rgba(255,200,255,0)');c2.fillStyle=g;c2.beginPath();c2.arc(0,0,R*1.2,0,6.283);c2.fill();c2.save();c2.rotate(now/1800);if(ok(IM(FX.arco)))encajar(IM(FX.arco),0,0,d*1.02);c2.restore();}
+ if(p.k==='g'&&p.e==='a'){const im=IM(FX.bArco);c2.rotate(Math.sin(now/700)*.06);if(ok(im))encajar(im,0,0,d*1.08);}
+ else if(p.k==='g'&&p.e==='b'){const im=IM(FX.bBomba);c2.scale(1+.03*Math.sin(now/130),1+.03*Math.sin(now/130));if(ok(im))encajar(im,0,0,d*1.08);
+  c2.strokeStyle='#fff';c2.lineWidth=R*.09;c2.setLineDash([R*.2,R*.15]);c2.lineDashOffset=-now/60;c2.beginPath();c2.arc(0,0,R*1.04,0,6.283);c2.stroke();c2.setLineDash([]);}
  else if(p.k==='g'){
-  const col=COL[p.t]||'#fff';
-  if(p.e==='b'&&ok(IM(FX.bomba))){c2.save();c2.rotate(now/1100);c2.globalAlpha*=.85+.15*Math.sin(now/150);encajar(IM(FX.bomba),0,0,d*1.4);c2.restore();}
-  const g=c2.createRadialGradient(-R*.3,-R*.35,R*.08,0,0,R);g.addColorStop(0,col+'ee');g.addColorStop(.65,col+'77');g.addColorStop(1,col+'40');
-  c2.fillStyle=g;c2.beginPath();c2.arc(0,0,R*.97,0,6.283);c2.fill();c2.lineWidth=Math.max(1.5,R*.09);c2.strokeStyle='rgba(255,255,255,.8)';c2.stroke();
-  const im=IM(GEM[p.t]);if(ok(im))encajar(im,0,R*.02,d*.7);else{c2.fillStyle=col;c2.beginPath();c2.arc(0,0,R*.5,0,6.283);c2.fill();}
-  c2.fillStyle='rgba(255,255,255,.6)';c2.beginPath();c2.ellipse(-R*.4,-R*.5,R*.27,R*.13,-.6,0,6.283);c2.fill();
-  if(p.e==='b'){c2.strokeStyle='#fff';c2.lineWidth=R*.1;c2.setLineDash([R*.2,R*.15]);c2.lineDashOffset=-now/60;c2.beginPath();c2.arc(0,0,R*1.02,0,6.283);c2.stroke();c2.setLineDash([]);}
+  const im=IM(ELEM[p.t]);if(ok(im))encajar(im,0,0,d*1.06);else{c2.fillStyle=COL[p.t]||'#fff';c2.beginPath();c2.arc(0,0,R*.9,0,6.283);c2.fill();}
  }else if(p.k==='sombra'){
   c2.globalAlpha*=.9+.1*Math.sin(now/260);const im=IM(FX.sombra);if(ok(im))encajar(im,0,0,d*1.03);
  }else if(p.k==='esp'){
@@ -284,8 +283,8 @@ function barraPoder(k,now){
 function layout(){
  const dpr=Math.min(2,window.devicePixelRatio||1),W=window.innerWidth,H=window.innerHeight;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);LAY.w=W;LAY.h=H;LAY.dpr=dpr;
  const land=W/H>1.05,topH=Math.max(52,Math.min(64,H*.1))+6,metasH=land?0:50;LAY.land=land;
- const u=Math.floor(Math.min((W-(land?240:12))/9,(H-topH-metasH-6)/13.2));LAY.u=Math.max(16,u);
- LAY.bx=Math.round((W-9*LAY.u)/2);LAY.by=topH+metasH+4;
+ const u=Math.floor(Math.min((W-(land?240:14))/9.5,(H-topH-metasH-6)/13.95));LAY.u=Math.max(16,u);
+ LAY.bx=Math.round((W-9*LAY.u)/2);LAY.by=topH+metasH+4+Math.round(.75*LAY.u);
  LAY.lx=LAY.bx+4.5*LAY.u;LAY.ly=LAY.by+(LIM*HF+.5+1.2*HF)*LAY.u;
  const feet=LAY.by+12.1*LAY.u,alto=LAY.u*3,bw=LAY.u*2.5;
  LAY.hero.sakura={x:LAY.bx+1.35*LAY.u,y:feet,alto,bw,by:feet+LAY.u*.1};LAY.hero.antarez={x:LAY.bx+7.65*LAY.u,y:feet,alto,bw,by:feet+LAY.u*.1};
@@ -297,14 +296,21 @@ function layout(){
 }
 
 /* ======================== Dibujo ======================== */
+/** Paredes y techo de la zona: las paredes marcan dónde rebota el tiro y el techo es lo que baja. */
+function dibujarMarco(){
+ const u=LAY.u,bx=LAY.bx,by=LAY.by,z=NIV.zona,pw=IM(PARED[z]),tc=IM(TECHO[z]),ww=u*.46,largo=(LIM*HF+.55)*u;
+ if(ok(pw)){const ar=pw.naturalWidth/pw.naturalHeight,th0=ww/ar,n=Math.max(1,Math.round(largo/th0)),th=largo/n;
+  for(let i=0;i<n;i++){const y=by-u*.05+i*th;c2.drawImage(pw,bx-u*.26,y,ww,th);c2.drawImage(pw,bx+9*u-ww+u*.26,y,ww,th);}}
+ if(ok(tc)){const k=6,w=(9*u+u*.5)/k,h=w*tc.naturalHeight/tc.naturalWidth;for(let i=0;i<k;i++)c2.drawImage(tc,bx-u*.25+i*w,by-.75*u,w,h);}
+}
 function dibujarTablero(now){
  const u=LAY.u,bx=LAY.bx,by=LAY.by,pad=u*.14,hh=(LIM*HF+1.05)*u;
  c2.save();rr(c2,bx-pad,by-pad,9*u+pad*2,hh+pad*2,u*.3);c2.fillStyle='rgba(8,14,40,.58)';c2.fill();c2.lineWidth=Math.max(2,u*.07);
  const g=c2.createLinearGradient(bx,by,bx+9*u,by+hh);g.addColorStop(0,'#ffe27a');g.addColorStop(.5,'#ff8fc0');g.addColorStop(1,'#16c8e8');c2.strokeStyle=g;c2.stroke();
- // techo: dientes + marcador de fallos antes de que baje
- c2.fillStyle='rgba(255,226,122,.5)';for(let i=0;i<9;i++){c2.beginPath();c2.moveTo(bx+i*u+u*.12,by-pad);c2.lineTo(bx+(i+.5)*u,by-pad+u*.2);c2.lineTo(bx+(i+1)*u-u*.12,by-pad);c2.fill();}
+ dibujarMarco();
+ // marcador de fallos antes de que baje el techo (shuriken sobre la viga)
  const seguidos=E.fallosSeguidos,cada=E.cada;
- for(let i=0;i<cada;i++){const x=bx+9*u/2+(i-(cada-1)/2)*u*.34,y=by-pad-u*.02;c2.globalAlpha=1;if(ok(IM(FX.shu))){c2.globalAlpha=i<seguidos?1:.28;encajar(IM(FX.shu),x,y,u*.3);}}
+ for(let i=0;i<cada;i++){const x=bx+9*u/2+(i-(cada-1)/2)*u*.34,y=by-u*.4;c2.globalAlpha=1;if(ok(IM(FX.shu))){c2.globalAlpha=i<seguidos?1:.28;encajar(IM(FX.shu),x,y,u*.3);}}
  c2.globalAlpha=1;
  // línea de peligro
  c2.setLineDash([u*.3,u*.2]);c2.lineDashOffset=-now/40;c2.lineWidth=u*.07;c2.strokeStyle='rgba(255,90,90,.75)';c2.beginPath();c2.moveTo(bx,by+(LIM*HF)*u+u*.0);c2.lineTo(bx+9*u,by+(LIM*HF)*u);c2.stroke();c2.setLineDash([]);
@@ -398,12 +404,12 @@ async function paso(p){
    const seg=[];let tot=0;for(let i=1;i<pts.length;i++){const l=Math.hypot(pts[i].x-pts[i-1].x,pts[i].y-pts[i-1].y);seg.push(l);tot+=l;}
    vuelo={b:p.b,x:pts[0].x,y:pts[0].y};SON.tira();let ult=0;
    await tween(Math.max(.12,tot/(u*34)),k=>{let d=k*tot,i=0;while(i<seg.length-1&&d>seg[i]){d-=seg[i];i++;}const a=pts[i],b=pts[i+1],f=seg[i]?cl(d/seg[i],0,1):1;vuelo.x=a.x+(b.x-a.x)*f;vuelo.y=a.y+(b.y-a.y)*f;
-    if(i!==ult){ult=i;SON.reb();chispas(a.x,a.y,['#fff','#bff'],5,u*2,u*.06);}parts.push({x:vuelo.x,y:vuelo.y,vx:0,vy:0,g:0,l:0,m:.25,col:COL[p.b.t]||'#fff',s:u*.1,tipo:'c',rot:0});},EA.lin);
+    if(i!==ult){ult=i;SON.reb();chispas(a.x,a.y,['#fff','#bff'],5,u*2,u*.06);const izq=a.x<LAY.bx+u*1.2,der=a.x>LAY.bx+u*7.8;if(izq||der)fx(IM(FX.efReb),a.x+(izq?u*.45:-u*.45),a.y,u*1.5,.35,{add:true,rot:izq?0:Math.PI,sc0:.5,sc1:1.1});}parts.push({x:vuelo.x,y:vuelo.y,vx:0,vy:0,g:0,l:0,m:.25,col:COL[p.b.t]||'#fff',s:u*.1,tipo:'c',rot:0});},EA.lin);
    vuelo=null;asegurarFila(p.r);V.rows[p.r][p.c]=Object.assign({},p.b);SON.pega();
    const pt={x:PX(p.r,p.c),y:PY(p.r)};chispas(pt.x,pt.y,['#fff',COL[p.b.t]||'#fff'],6,u*2.4,u*.07);
    vis.cur=null;vis.esc=0;break;}
   case 'pop':{
-   SON.pop(p.casc);if(p.celdas.some(o=>o.b.e==='b')){SON.boom();sacudida=Math.max(sacudida,.7);}
+   SON.pop(p.casc);if(p.celdas.some(o=>o.b.e==='b')){SON.boom();sacudida=Math.max(sacudida,.7);const bo=p.celdas.find(o=>o.b.e==='b');fx(IM(FX.efHumo),PX(bo.r,bo.c),PY(bo.r),u*4.2,.8,{sc0:.4,sc1:1.1});}
    let sx=0,sy=0,n=0;
    p.celdas.forEach((o,i)=>{const x=PX(o.r,o.c),y=PY(o.r);sx+=x;sy+=y;n++;if(V.rows[o.r])V.rows[o.r][o.c]=null;
     pops.push({b:o.b,x,y,l:-(i*.012),m:.34});chispas(x,y,[o.b.t>=0?COL[o.b.t]:'#fff','#fff'],6,u*3,u*.07,'e');if(i<14)fx(IM(FX.frag),x,y,u*1.3,.5,{sc0:.35,sc1:1.15,d:i*.012});
@@ -418,7 +424,7 @@ async function paso(p){
    hudRapido();await espera(.3);break;}
   case 'piedra':{
    for(const o of p.celdas){const x=PX(o.r,o.c),y=PY(o.r),c=V.rows[o.r]&&V.rows[o.r][o.c];
-    if(o.hp<=0){if(V.rows[o.r])V.rows[o.r][o.c]=null;chispas(x,y,['#9a8b7a','#6b5d50','#d9c9b5'],14,u*3.5,u*.1);flotante(x,y,'¡Sello roto!','#ffd9a0');fx(IM(FX.onda),x,y,u*3,.7,{add:true,sc0:.3,sc1:1.1,vr:1.5});sacudida=Math.max(sacudida,.4);}
+    if(o.hp<=0){if(V.rows[o.r])V.rows[o.r][o.c]=null;chispas(x,y,['#9a8b7a','#6b5d50','#d9c9b5'],14,u*3.5,u*.1);flotante(x,y,'¡Sello roto!','#ffd9a0');fx(IM(FX.efCerr),x,y,u*2.6,.7,{sc0:.4,sc1:1.1});sacudida=Math.max(sacudida,.4);}
     else if(c){c.hp=o.hp;fx(IM(FX.onda),x,y,u*1.8,.5,{add:true,sc0:.3,sc1:1.05});chispas(x,y,['#9a8b7a','#d9c9b5'],8,u*2.5,u*.07);}}
    hudRapido();await espera(.12);break;}
   case 'cae':{
@@ -428,22 +434,22 @@ async function paso(p){
    for(const o of p.celdas){const x=PX(o.r,o.c),y=PY(o.r);if(V.rows[o.r])V.rows[o.r][o.c]=null;SON.bien();chispas(x,y,['#ffe27a','#fff','#ffb347'],18,u*4,u*.1,'e');fx(IM(FX.torii),x,y,u*1.7,.9,{sc0:.4,sc1:1.1});fx(IM(FX.dest),x,y,u*1.6,.7,{add:true,sc0:.3,sc1:1.2,vr:2});flotante(x,y-u*.5,'¡Pergamino! +400','#ffe27a',u*.45);caen.push({b:o.b,x,y,vx:0,vy:-u*5,rot:0,vr:2});}
    await espera(.5);hudRapido();break;}
   case 'baja':{
-   toast('¡El techo baja!',1100);SON.boom();sacudida=Math.max(sacudida,.5);V.par=p.par;V.rows.unshift(p.fila.map(b=>Object.assign({},b)));V.oy=-HF*u;
+   toast('¡El techo baja!',1100);SON.boom();fx(IM(FX.efGolpe),LAY.bx+4.5*u,LAY.by+u*.3,u*6,.7,{sc0:.5,sc1:1.1});sacudida=Math.max(sacudida,.5);V.par=p.par;V.rows.unshift(p.fila.map(b=>Object.assign({},b)));V.oy=-HF*u;
    await tween(.3,k=>{V.oy=-HF*u*(1-k);},EA.out);V.oy=0;break;}
  case 'esp':{
    for(const o of p.celdas){const x=PX(o.r,o.c),y=PY(o.r);if(V.rows[o.r])V.rows[o.r][o.c]=null;pops.push({b:{k:'esp',s:o.s,edad:0},x,y,l:0,m:.4});
     const col={capullo:['#ff8fc0','#fff'],linterna:['#ffd34a','#ff9a3c'],humo:['#8a6a6a','#ff5a3c'],kunai:['#6fd6ff','#fff'],nudo:['#e8c98a','#fff']}[o.s]||['#fff'];chispas(x,y,col,12,u*3,u*.09,'e');fx(IM(FX.vCruz),x,y,u*1.6,.5,{add:true,sc0:.3,sc1:1.1});
     if(o.s==='capullo'){flotante(x,y-u*.4,'¡Arcoíris!','#ffb3d6',u*.5);fx(IM(FX.flor),x,y,u*1.4,1,{sc0:.3,sc1:1,vy:-u*.5});SON.esp();}
     else if(o.s==='kunai'){flotante(x,y-u*.4,'+1 tiro','#7dffb1',u*.5);SON.bien();}
-    else if(o.s==='linterna'){flotante(x,y-u*.4,'¡Luz!','#ffe27a',u*.5);fx(IM(FX.onda),x,y,u*4.4,.7,{add:true,sc0:.3,sc1:1.1});SON.esp();}
+    else if(o.s==='linterna'){flotante(x,y-u*.4,'¡Luz!','#ffe27a',u*.5);fx(IM(FX.efLuz),x,y,u*4.8,.8,{add:true,sc0:.3,sc1:1.1});SON.esp();}
     else if(o.s==='nudo'){flotante(x,y-u*.4,'¡Soga suelta!','#ffe0a8',u*.46);sacudida=Math.max(sacudida,.4);SON.boom();}
-    else SON.pop(1);}
+    else{fx(IM(FX.efHumo),x,y,u*2.8,.7,{sc0:.4,sc1:1.1});SON.pop(1);}}
    hudRapido();await espera(.3);break;}
   case 'revela':{
-   for(const o of p.celdas){const x=PX(o.r,o.c),y=PY(o.r);if(V.rows[o.r]&&V.rows[o.r][o.c])V.rows[o.r][o.c]={k:'g',t:o.t,e:null};fx(IM(FX.dest),x,y,u*1.6,.6,{add:true,sc0:.3,sc1:1.2});chispas(x,y,['#c9a6ff','#fff',COL[o.t]],8,u*2.4,u*.07);}
+   for(const o of p.celdas){const x=PX(o.r,o.c),y=PY(o.r);if(V.rows[o.r]&&V.rows[o.r][o.c])V.rows[o.r][o.c]={k:'g',t:o.t,e:null};fx(IM(FX.efRev),x,y,u*2.6,.7,{sc0:.4,sc1:1.1});fx(IM(FX.dest),x,y,u*1.6,.6,{add:true,sc0:.3,sc1:1.2});chispas(x,y,['#c9a6ff','#fff',COL[o.t]],8,u*2.4,u*.07);}
    SON.esp();flotante(PX(p.celdas[0].r,p.celdas[0].c),PY(p.celdas[0].r)-u*.5,'¡Revelada!','#d9c2ff',u*.45);await espera(.3);break;}
   case 'florece':{
-   for(const o of p.celdas){const x=PX(o.r,o.c),y=PY(o.r);if(V.rows[o.r])V.rows[o.r][o.c]=Object.assign({},o.b);fx(IM(FX.flor),x,y,u*2,.9,{sc0:.3,sc1:1.1});chispas(x,y,['#ff8fc0','#ffd0e6','#ffe27a'],14,u*3,u*.09);
+   for(const o of p.celdas){const x=PX(o.r,o.c),y=PY(o.r);if(V.rows[o.r])V.rows[o.r][o.c]=Object.assign({},o.b);fx(IM(FX.efRem),x,y,u*2.8,.8,{add:true,sc0:.3,sc1:1.1,vr:2});fx(IM(FX.flor),x,y,u*2,.9,{sc0:.3,sc1:1.1});chispas(x,y,['#ff8fc0','#ffd0e6','#ffe27a'],14,u*3,u*.09);
     for(const q of o.sem){if(V.rows[q.r])V.rows[q.r][q.c]=Object.assign({},q.b);fx(IM(FX.dest),PX(q.r,q.c),PY(q.r),u*1.3,.5,{add:true,sc0:.3,sc1:1.1});}}
    SON.esp();toast('¡Un capullo floreció y sembró burbujas!',1500);await espera(.4);break;}
   case 'poder':{await efectoPoder(p);break;}
@@ -486,7 +492,7 @@ cv.addEventListener('pointerdown',e=>{
  if(Math.hypot(p.x-sw.x,p.y-sw.y)<LAY.u*.85){cambiarBurbuja();return;}
  const k=celdaHero(p);
  if(k){if(E.estado!=='jugando')return;if(L.poderListo(E,k)){armado=armado===k?null:k;aim=null;if(armado)toast(HERO[k].nombre+': '+HERO[k].ayuda,2200);}
-  else{toast(HERO[k].nombre+' se carga con burbujas '+(k==='sakura'?'cian, magenta y verdes':'doradas, rojas y blancas'),2300);sonar(k,'celebra');}return;}
+  else{toast(HERO[k].nombre+' se carga con burbujas '+(k==='sakura'?'de agua, cerezo y bambú':'de farolillo, fuego y shuriken'),2300);sonar(k,'celebra');}return;}
  if(armado){const kk=armado,c=celdaDe(p.x,p.y);armado=null;accion(()=>L.usarPoder(E,kk,c.r,c.c));return;}
  aim=p.y>LAY.by+LAY.u*8.6?{sling:{x:p.x,y:p.y},ang:null}:{ang:angDe(p)};
 });
@@ -496,10 +502,10 @@ cv.addEventListener('pointerup',soltar);cv.addEventListener('pointercancel',()=>
 window.addEventListener('keydown',e=>{if(e.key==='Escape'&&jugando){e.preventDefault();abrirPausa();}});
 
 /* ======================== HUD ======================== */
-function iconoMeta(o){if(o.k==='gema')return GEM[o.t];if(o.k==='perg')return FX.perg;if(o.k==='piedras')return NIV.zona===1?FX.cr1:FX.rocaM;return o.k==='puntos'?FX.shu:FX.estL;}
+function iconoMeta(o){if(o.k==='gema')return ELEM[o.t];if(o.k==='perg')return FX.perg;if(o.k==='piedras')return NIV.zona===1?FX.cr1:FX.rocaM;return o.k==='puntos'?FX.shu:FX.estL;}
 function etiquetaMeta(p,i){
  if(p.k==='puntos')return{t:'Puntos',c:'Puntos',s:fmt(p.actual)+' / '+fmt(p.meta)};
- if(p.k==='gema'){const rev=revelado[i]||p.hecho;return{t:p.mult[0]+' × '+p.mult[1]+' '+NOMBRE[p.t]+'s',c:p.mult[0]+'×'+p.mult[1]+' '+NOMBRE[p.t]+'s',s:fmt(p.actual)+' / '+(rev?p.meta:'?')+(rev?'':' · ¡toca!')};}
+ if(p.k==='gema'){const rev=revelado[i]||p.hecho;return{t:p.mult[0]+' × '+p.mult[1]+' '+NOMBRE[p.t],c:p.mult[0]+'×'+p.mult[1]+' '+NOMBRE[p.t],s:fmt(p.actual)+' / '+(rev?p.meta:'?')+(rev?'':' · ¡toca!')};}
  if(p.k==='perg')return{t:'Baja los pergaminos',c:'Pergaminos',s:p.actual+' / '+p.meta};
  if(p.k==='piedras')return{t:'Rompe los sellos',c:'Sellos',s:p.actual+' / '+p.meta};
  return{t:'Limpia el tablero',c:'Limpia todo',s:p.hecho?'¡Listo!':'Quedan burbujas'};
@@ -537,8 +543,8 @@ function abrirSabio(){
 function preguntarMeta(i){
  if(busy||!E||E.estado!=='jugando')return;const pr=L.progreso(E)[i];if(!pr||pr.k!=='gema'||revelado[i])return;
  pausa=true;const a=pr.mult[0],b=pr.mult[1],ans=a*b,op=new Set([ans]);[ans+a,ans-b,ans+b,ans-a,ans+10,ans-10,ans+1].forEach(x=>{if(op.size<4&&x>0&&x!==ans)op.add(x);});
- mostrarPregunta({a,b,ans,opts:Array.from(op).sort(()=>Math.random()-.5)},'🎯 ¿Cuántas burbujas son?','La meta dice <b>'+a+' × '+b+'</b> burbujas '+NOMBRE[pr.t]+'s. ¡Calcula cuántas hay que reventar!',(bien,v)=>{
-  revelado[i]=true;v.querySelector('#qfb').innerHTML=bien?'¡Exacto! Hay que reventar <b>'+ans+'</b> burbujas '+NOMBRE[pr.t]+'s 🔓':'Son <b>'+a+' × '+b+' = '+ans+'</b><br><small>Tabla del '+a+': '+secuencia(a,Math.min(10,Math.max(b,5)))+'</small>';
+ mostrarPregunta({a,b,ans,opts:Array.from(op).sort(()=>Math.random()-.5)},'🎯 ¿Cuántas burbujas son?','La meta dice <b>'+a+' × '+b+'</b> burbujas '+NOMBRE[pr.t]+'. ¡Calcula cuántas hay que reventar!',(bien,v)=>{
+  revelado[i]=true;v.querySelector('#qfb').innerHTML=bien?'¡Exacto! Hay que reventar <b>'+ans+'</b> burbujas '+NOMBRE[pr.t]+' 🔓':'Son <b>'+a+' × '+b+' = '+ans+'</b><br><small>Tabla del '+a+': '+secuencia(a,Math.min(10,Math.max(b,5)))+'</small>';
   if(!bien&&!E.fallos.some(f=>f[0]===a&&f[1]===b))E.fallos.push([a,b]);
   v.querySelector('#qbtn').innerHTML='<button class="btn" type="button" id="qok">Seguir</button>';v.querySelector('#qok').onclick=()=>{cerrarModal();pausa=false;hud();};
  });
@@ -573,7 +579,7 @@ $('bSon').onclick=()=>{ctx();try{if(window.NJAudio&&NJAudio.alternar)NJAudio.alt
 
 /* ======================== Inicio y fin de cada subnivel ======================== */
 function textoMeta(o){
- if(o.k==='puntos')return'Llega a <b>'+fmt(o.n)+'</b> puntos';if(o.k==='gema')return'Revienta <b>'+o.mult[0]+' × '+o.mult[1]+'</b> burbujas '+NOMBRE[o.t]+'s';
+ if(o.k==='puntos')return'Llega a <b>'+fmt(o.n)+'</b> puntos';if(o.k==='gema')return'Revienta <b>'+o.mult[0]+' × '+o.mult[1]+'</b> burbujas '+NOMBRE[o.t];
  if(o.k==='perg')return'Haz caer los <b>pergaminos</b>';if(o.k==='piedras')return'Rompe los <b>sellos de piedra</b>';return'<b>Limpia</b> el tablero';
 }
 const PIEZAS={c:['capullo','Capullo','Florece al 4.º tiro y siembra burbujas. Si lo rompes antes: ¡arcoíris!'],l:['linterna','Linterna','Al romperla ilumina las burbujas sombra cercanas'],h:['humo','Humo del Oni','Se disuelve al reventar una vecina'],k:['kunaiE','Kunai extra','Rómpelo con un combo al lado: +1 tiro'],n:['nudo','Nudo de soga','Ancla: al romperlo cae lo que cuelga de él'],m:['espejo','Espejo de bronce','Tu tiro rebota en él'],O:['sombra','Burbuja sombra','Color oculto: se revela al reventar una vecina']};

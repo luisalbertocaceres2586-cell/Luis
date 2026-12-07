@@ -388,6 +388,7 @@
     const XS = [0, 1.5, .5, -1.1, .2, 1.6, -.5, -1.5], X = n => XS[mod(n, N)];
     const ORBE = N1 + 'items_jefe/orbe_energia.png', NUB = [N2 + 'ambientes/nube_a.png', N2 + 'ambientes/nube_b.png'], FLOTA = m.flota;
     const imgs = [ORBE, FLOTA].concat(NUB, ISL.map(i => IS + i.f + '.webp'), H.run, H.jump).filter(Boolean);
+    function bola(c, x, y, d, i) { const im = IM(GEMS[i]); if (ok(im)) { const sc = d / Math.max(iw(im), ih(im)); c.drawImage(im, x - iw(im) * sc / 2, y - ih(im) * sc / 2, iw(im) * sc, ih(im) * sc); } }
     function dibujar(c, W, Hh, t, op) {
       const Ws = Math.min(W, Hh * 1.1), sinHud = !!(op && op.sinHud), cc = t / SEG, n0 = Math.floor(cc), ph = cc - n0, hy = .27 * Hh, yb = .74 * Hh, K = Ws * .3;
       const hop = clamp((ph - .4) / .45, 0, 1), cam = suave(clamp((ph - .3) / .7, 0, 1));
@@ -426,6 +427,7 @@
   function crearGemas(m, heroeId) {
     const H = HEROES[heroeId] || HEROES.sakura, GEM = [N4 + 'objetos/gema_cian.png', N4 + 'objetos/gema_magenta.png', A + 'ui/poderes/life.png', N4 + 'objetos/gema_dorada.png'];
     const FONDO = m.flota, N = 5, T = 4.2, imgs = GEM.concat([FONDO]).concat(H.special).filter(Boolean);
+    function bola(c, x, y, d, i) { const im = IM(GEMS[i]); if (ok(im)) { const sc = d / Math.max(iw(im), ih(im)); c.drawImage(im, x - iw(im) * sc / 2, y - ih(im) * sc / 2, iw(im) * sc, ih(im) * sc); } }
     function dibujar(c, W, Hh, t, op) {
       const Ws = Math.min(W, Hh * 1.1), sinHud = !!(op && op.sinHud), k = Math.floor(t / T), ph = (t - k * T) / T;
       let g = c.createLinearGradient(0, 0, 0, Hh); g.addColorStop(0, m.cielo[0]); g.addColorStop(1, m.cielo[1]); c.fillStyle = g; c.fillRect(0, 0, W, Hh);
@@ -457,9 +459,10 @@
   /** Mundo 8 · Burbujas Ninja: un racimo de burbujas con gemas, un tiro que rebota, un combo que revienta y las colgantes que caen. */
   function crearBurbujas(m, heroeId) {
     const H = HEROES[heroeId] || HEROES.sakura, N7 = A + 'nivel7/', FONDO = m.flota;
-    const GEMS = ['azul_gota', 'corazon_magenta', 'verde_hexagono', 'dorada_estrella'].map(n => N7 + 'gemas/gema_' + n + '.png'), COLS = ['#37c8ff', '#ff4fd8', '#4fe07a', '#ffd23c'];
+    const GEMS = ['agua', 'cerezo', 'bambu', 'farolillo'].map(n => A + 'nivel8/burbujas/elementales/burbuja_' + n + '.png'), COLS = ['#37c8ff', '#ff4fd8', '#4fe07a', '#ffd23c'];
     const T = 4.4, imgs = GEMS.concat([FONDO]).concat(H.special).filter(Boolean);
     const ROWS = [[0, 1, 1, 2, 0, 3, 2], [1, 0, 1, 2, 3, 0], [2, 1, 0, 0, 3, 2, 1], [3, 2, 1, 2, 0, 1], [0, 3, 2, 1, 1]];
+    function bola(c, x, y, d, i) { const im = IM(GEMS[i]); if (ok(im)) { const sc = d / Math.max(iw(im), ih(im)); c.drawImage(im, x - iw(im) * sc / 2, y - ih(im) * sc / 2, iw(im) * sc, ih(im) * sc); } }
     function dibujar(c, W, Hh, t, op) {
       const Ws = Math.min(W, Hh * 1.1), sinHud = !!(op && op.sinHud), k = Math.floor(t / T), ph = (t - k * T) / T;
       let g = c.createLinearGradient(0, 0, 0, Hh); g.addColorStop(0, m.cielo[0]); g.addColorStop(1, m.cielo[1]); c.fillStyle = g; c.fillRect(0, 0, W, Hh);
@@ -474,15 +477,13 @@
         if (cuelga && cae > 0) { y += cae * cae * Hh * .5; al = 1 - clamp((cae - .4) / .6, 0, 1); }
         if (al <= 0) return;
         c.save(); c.globalAlpha = al; c.translate(x, y); c.scale(esc, esc);
-        const R = d * .48, gr = c.createRadialGradient(-R * .3, -R * .35, R * .1, 0, 0, R); gr.addColorStop(0, COLS[cc] + 'ee'); gr.addColorStop(1, COLS[cc] + '55');
-        c.fillStyle = gr; c.beginPath(); c.arc(0, 0, R, 0, 6.283); c.fill(); c.strokeStyle = 'rgba(255,255,255,.8)'; c.lineWidth = 2; c.stroke();
-        const im = IM(GEMS[cc]); if (ok(im)) { const sc = d * .66 / Math.max(iw(im), ih(im)); c.drawImage(im, -iw(im) * sc / 2, -ih(im) * sc / 2, iw(im) * sc, ih(im) * sc); }
+        const im = IM(GEMS[cc]); if (ok(im)) { const sc = d * 1.04 / Math.max(iw(im), ih(im)); c.drawImage(im, -iw(im) * sc / 2, -ih(im) * sc / 2, iw(im) * sc, ih(im) * sc); }
         c.restore();
       }));
       // el tiro: sale del lanzador, rebota en la pared derecha y pega en el racimo
       if (ph < .3) { const u = vuelo, px = u < .5 ? sx + (W * .46 + d * 2.6 - sx) * (u / .5) : (W * .46 + d * 2.6) + (tx - (W * .46 + d * 2.6)) * ((u - .5) / .5), py = sy + (ty - sy) * u;
-        c.fillStyle = COLS[1]; c.beginPath(); c.arc(px, py, d * .45, 0, 6.283); c.fill(); c.strokeStyle = '#fff'; c.lineWidth = 2; c.stroke(); }
-      else { c.save(); c.globalAlpha = .9; c.fillStyle = COLS[1]; c.beginPath(); c.arc(sx, sy, d * .45, 0, 6.283); c.fill(); c.strokeStyle = '#fff'; c.lineWidth = 2; c.stroke(); c.restore(); }
+        bola(c, px, py, d * .98, 1); }
+      else { bola(c, sx, sy, d * .98, 1); }
       if (pop > 0 && pop < 1) chispas(c, tx, ty, pop, 16, d * 1.6, '#ffe27a', k + 9);
       lado(c, H.special, t * 8, W * .14, Hh * .88, Hh * .34);
       if (!sinHud) pastilla(c, '¡Apunta, rebota y revienta burbujas!', W / 2, .1 * Hh, Ws * .86, .06 * Hh, m.acento, .034 * Hh);

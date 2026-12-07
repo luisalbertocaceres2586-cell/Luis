@@ -9,8 +9,8 @@ Si fallas `cada` tiros seguidos, **el techo baja** una fila (los shuriken sobre 
 La burbuja de al lado ("cambiar") se toca para intercambiarla con la actual.
 
 ## Mejoras propias
-- Burbuja de cristal con la gema del Festival dentro (`assets/nivel7/gemas`), bomba (grupos de 6+ regalan una) y arcoíris (premio del Pergamino).
-- Sakura (cian/magenta/verde) y Antarez (dorada/roja/blanca) se cargan al reventar su color: Sakura lanza una lluvia de kunai sobre **una fila**, Antarez un tajo de fuego de **radio 2**.
+- Los 6 colores son 6 elementos con su propia esfera (agua, cerezo, bambú, farolillo, fuego, shuriken), más la bomba (grupos de 6+ regalan una) y la arcoíris (premio del Pergamino y del capullo).
+- Sakura (agua, cerezo, bambú) y Antarez (farolillo, fuego, shuriken) se cargan al reventar su color: Sakura lanza una lluvia de kunai sobre **una fila**, Antarez un tajo de fuego de **radio 2**.
 - Pergamino del Sensei: pregunta de multiplicar cada 12 burbujas; acierto = +3 tiros y burbuja arcoíris; fallo sin castigo y se repasa al final.
 - Metas con operación ("3 × 4 burbujas cian"): tocar la meta pregunta cuántas son.
 - Obstáculos: sellos de piedra (1 o 2 golpes, se rompen con combos al lado; cristales en la Mina) y pergaminos (hay que soltarlos del techo).
@@ -45,3 +45,8 @@ Copiar un objeto de `LISTA` en `niveles.js` (mapa, tipos, movs, cada, metas, est
 ## Arte
 `assets/nivel8/LEEME.md` y `assets/CATALOGO.md` (secciones «Nivel 8 · burbujas especiales» e «Ítems comunes»). `assets/items-comunes/` tiene 8 íconos sueltos reutilizables en cualquier nivel.
 Faltan las hojas 2-5 (obstáculos/jefe, efectos, escenario por zona, interfaz): cuando lleguen se recortan igual que la Hoja 1.
+
+## Escenario y efectos por zona
+Cada zona dibuja su techo (6 módulos a lo ancho, con el contador de fallos de shuriken encima) y sus paredes (apiladas): bosque (cerezo y bambú), mina (viga con cristales y roca), cielo (nubes y piedra azul) y noche (farolillos y pilares rojos).
+Efectos: revelado de sombra, aro de la linterna, cerradura rota (al romper un sello), chispa de rebote en las paredes, remolino al florecer un capullo, humo del Oni (humo y bomba) y golpe del techo cuando baja.
+Biblioteca completa y reutilizable: `assets/nivel8/LEEME.md` y `assets/nivel8/galeria.html`.
