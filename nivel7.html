@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
-<script src="engine/core/webp-mapa.js?v=cefb4378"></script>
+<script src="engine/core/webp-mapa.js?v=71370292"></script>
 <script src="engine/core/webp.js?v=1"></script>
 <script src="engine/ui/portal-entrada.js?v=1"></script>
 <script src="engine/core/audio-maestro.js?v=1"></script>
@@ -42,7 +42,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 .meta .t small{font-weight:600;font-size:.72em;color:#c3cbe0;white-space:nowrap}
 .meta .bar{position:absolute;left:0;bottom:0;height:3px;background:linear-gradient(90deg,#16c8e8,#7dffb1);width:0;transition:width .35s}
 .meta.hecho{border-color:#7dffb1;background:#0d3d2ae0}
-.meta.hecho::after{content:"";position:absolute;right:3px;top:2px;width:22px;height:22px;background:url('assets/nivel7/ui/hud/check_verde.png') center/contain no-repeat;animation:stPop .5s cubic-bezier(.2,1.7,.4,1) both}
+.meta.hecho::after{content:"";position:absolute;right:3px;top:2px;width:22px;height:22px;background:url('assets/nivel7/ui/hud/check_verde.webp') center/contain no-repeat;animation:stPop .5s cubic-bezier(.2,1.7,.4,1) both}
 .meta.pregunta{border-color:var(--gold);cursor:pointer;animation:pulso 1.6s infinite}
 @keyframes pulso{50%{box-shadow:0 0 0 4px #ffc24744}}
 
@@ -153,7 +153,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 #tubo .st{position:absolute;top:-10px;width:28px;height:28px;transform:translateX(-50%);filter:grayscale(1) opacity(.65);transition:filter .3s,transform .3s}
 #tubo .st.on{filter:drop-shadow(0 0 6px #ffd76a);transform:translateX(-50%) scale(1.3)}
 @media (prefers-reduced-motion:reduce){.far.sig img,.far.nuevo img{animation:none}}
-#cartelMeta{position:fixed;z-index:7;left:50%;top:15%;width:min(82vw,350px);margin-left:calc(min(82vw,350px)/-2);aspect-ratio:507/299;background:url('assets/nivel7/ui/carteles/cartel_meta_corona.png') center/100% 100% no-repeat;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:19% 13% 11%;box-sizing:border-box;color:#6b2a10;font-weight:900;line-height:1.1;pointer-events:none;filter:drop-shadow(0 6px 10px #0009)}
+#cartelMeta{position:fixed;z-index:7;left:50%;top:15%;width:min(82vw,350px);margin-left:calc(min(82vw,350px)/-2);aspect-ratio:507/299;background:url('assets/nivel7/ui/carteles/cartel_meta_corona.webp') center/100% 100% no-repeat;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:19% 13% 11%;box-sizing:border-box;color:#6b2a10;font-weight:900;line-height:1.1;pointer-events:none;filter:drop-shadow(0 6px 10px #0009)}
 #cartelMeta.on{display:flex;animation:cartelIn 2s both}
 #cartelMeta b{font-size:clamp(15px,4.6vw,22px);letter-spacing:.02em}
 #cartelMeta small{font-size:clamp(11px,3.2vw,14px);font-weight:800;color:#8a4a22;margin-top:2px}
@@ -167,12 +167,12 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 <div id="top" class="oculto">
  <button class="bt" id="bMenu" type="button" aria-label="Pausa"><img alt="" src="assets/nivel7/ui/botones/boton_pausa.png"></button>
  <div id="tit"><small id="titZ">MUNDO 7</small><span id="titN">Festival de Gemas Ninja</span></div>
- <div class="stat" id="stMov"><small><img id="stMovIc" alt="" src="assets/nivel7/ui/hud/cronometro_cerezo.png">Movs</small><b id="mv">0</b></div>
+ <div class="stat" id="stMov"><small><img id="stMovIc" alt="" src="assets/nivel7/ui/hud/cronometro_cerezo.webp">Movs</small><b id="mv">0</b></div>
  <div class="stat"><small>Puntos</small><b id="pt">0</b></div>
  <button class="bt" id="bPista" type="button" aria-label="Pista">💡</button>
  <button class="bt" id="bSon" type="button" aria-label="Sonido">🔊</button>
 </div>
-<div id="tubo" class="oculto"><div class="tv"><img alt="" src="assets/nivel7/marcos/tubo_vacio.png"></div><div class="tl" id="tuboL"><img alt="" src="assets/nivel7/marcos/tubo_lleno.png"></div><img class="st" id="tst0" alt="" src="assets/ui/habilidades/estrella_llena.webp"><img class="st" id="tst1" alt="" src="assets/ui/habilidades/estrella_llena.webp"><img class="st" id="tst2" alt="" src="assets/ui/habilidades/estrella_llena.webp"></div>
+<div id="tubo" class="oculto"><div class="tv"><img alt="" src="assets/nivel7/marcos/tubo_vacio.webp"></div><div class="tl" id="tuboL"><img alt="" src="assets/nivel7/marcos/tubo_lleno.png"></div><img class="st" id="tst0" alt="" src="assets/ui/habilidades/estrella_llena.webp"><img class="st" id="tst1" alt="" src="assets/ui/habilidades/estrella_llena.webp"><img class="st" id="tst2" alt="" src="assets/ui/habilidades/estrella_llena.webp"></div>
 <div id="metas" class="oculto"></div>
 <button id="sabio" class="oculto" type="button"><img src="assets/nivel7/objetos/obj_b_pergamino_sakura.png" alt=""><span class="t"><span id="sabioT">Pergamino del Sensei</span><small id="sabioS">Rompe gemas para cargarlo</small></span><i class="rell" id="sabioR"></i></button>
 <div id="toast" role="status" aria-live="polite"></div>
