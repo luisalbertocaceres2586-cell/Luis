@@ -38,6 +38,7 @@ canvas{display:block;width:100%;height:100%}
 :focus-visible{outline:3px solid #16c8e8;outline-offset:3px}
 #dn{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 55%,#0000 38%,#ff2d4acc 100%);opacity:0;transition:opacity .35s}
 #pausa{position:fixed;inset:0;z-index:20;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:20px;background:#0a0618e0}
+#dif{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;color:#c3cbe0;font-size:14px}#dif button,#as{font:700 14px "Trebuchet MS",sans-serif;padding:8px 14px;border-radius:10px;border:2px solid #ffffff44;background:#ffffff14;color:#fff;cursor:pointer}#dif button.on{border-color:var(--gold);background:#ffd27a33;color:var(--gold)}
 #pausa h2{margin:0;font-size:clamp(28px,7vw,48px);color:var(--gold)}#pausa p{margin:0;color:#c3cbe0;font-size:15px}
 #sal2{color:#fff4e6;background:#ffffff1c;border:1px solid #ffffff44;border-radius:999px;padding:9px 18px;font:inherit;cursor:pointer}
 #boss{position:fixed;top:calc(96px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:min(60vw,320px);height:12px;border-radius:8px;background:#0008;border:1px solid #fff5;opacity:0;transition:opacity .3s;pointer-events:none;overflow:hidden}#boss i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#ff5a8a,#b07aff);transition:width .2s}
@@ -48,7 +49,7 @@ canvas{display:block;width:100%;height:100%}
 </style></head><body>
 <div id="vig"></div><div id="dn"></div>
 <div id="hud"><div class="l"><span id="hp">❤❤❤</span><span>📜 <b id="c">0</b>/<span id="t">0</span></span><span>🔮 <b id="o">0</b>/3</span><span>🎁 <b id="cf">0</b>/<span id="cft">0</span></span></div><div><button id="pz" type="button" aria-label="Pausa">⏸</button><button id="ex" type="button">Salir</button></div></div>
-<div id="pausa" role="dialog" aria-label="Pausa"><h2>Pausa</h2><p>Esc o P para continuar</p><button id="seguir" type="button">▶ Continuar</button><button id="sal2" type="button">Salir del nivel</button></div>
+<div id="pausa" role="dialog" aria-label="Pausa"><h2>Pausa</h2><p>Esc o P para continuar</p><button id="seguir" type="button">▶ Continuar</button><button id="as" type="button"></button><button id="sal2" type="button">Salir del nivel</button></div>
 <canvas id="mini" width="264" height="264"></canvas><div id="boss"><i></i></div><div id="toast"></div>
 <div id="reto"></div>
 <div id="tinte"></div>
@@ -57,6 +58,7 @@ canvas{display:block;width:100%;height:100%}
 <div id="ini"><div class="mundo">Mundo 6</div><h1 id="tit">Senda en Diorama 3D</h1>
 <p id="msg">Ahora el mundo tiene <b>profundidad real</b>: Sakura puede correr y saltar hacia el fondo, de isla flotante en isla flotante. En cada isla hay un <b>reto</b> (pergaminos, sellos, pinchos, acertijos, memoria, ninjas, una carrera contra el reloj): al resolverlo aparece el puente a la siguiente. Junta los 3 orbes y cruza el portal.<br><br>
 <kbd>←</kbd><kbd>→</kbd> izquierda/derecha · <kbd>↑</kbd><kbd>↓</kbd> hacia el fondo / hacia ti · <kbd>Espacio</kbd> saltar · <kbd>Espacio</kbd> otra vez en el aire = <b>doble salto</b>. En el móvil: palanca y botón ▲.<br><b>¿Tu teclado no deja pulsar ← + ↑ + Espacio a la vez?</b> Es una limitación de muchos teclados. Salta con <kbd>Shift</kbd> (siempre funciona), con <kbd>K</kbd> o <kbd>J</kbd> usando WASD, con un <b>clic del ratón</b> o con un mando.<br>Lanza <b>kunai</b> con <kbd>F</kbd>, clic derecho o el botón 🗡: al final te espera el <b>Oni Guardián</b>. Un <b>zorro</b> te acompaña y da pistas, y cada reto superado deja un <b>cofre</b>.<br>Fíjate en la <b>sombra</b> bajo Sakura: te muestra dónde vas a aterrizar. <b>Pausa</b>: Esc o P · <b>Empezar</b>: Enter.</p>
+<div id="dif"><span>Dificultad:</span><button id="d-facil" data-d="facil" type="button">Fácil</button><button id="d-normal" data-d="normal" type="button" class="on">Normal</button><button id="d-dificil" data-d="dificil" type="button">Difícil</button></div>
 <button id="go" type="button" disabled>Cargando…</button></div>
 <script src="engine/vendor/three.min.js"></script>
 <script src="engine/entorno-reactivo.js?v=1"></script>
@@ -318,15 +320,25 @@ const RT=$('reto');
 
 /* ===== Estado ===== */
 const p={x:0,y:0,z:2,vx:0,vz:0,vy:0,gr:false,dir:1,sq:0,coy:0,buf:0,jc:0,on:null},k={l:0,r:0,u:0,d:0,j:0},st={x:0,y:0};
-let yawT=Math.PI/4,yaw=Math.PI/4,safe={x:0,y:0,z:2,q:null},cp={x:0,y:0,z:2},hearts=3,inv=0,score=0,orbs=0,run=false,over=false,t=0,cx=0,cy=0,cz=2,tt=0;
-const hud=()=>{$('hp').textContent='❤'.repeat(hearts)+'♡'.repeat(3-hearts);$('c').textContent=score;$('o').textContent=orbs;$('cf').textContent=cofres;};
+let yawT=Math.PI/4,yaw=Math.PI/4,safe={x:0,y:0,z:2,q:null},cp={x:0,y:0,z:2},MAXH=3,hearts=3,inv=0,score=0,orbs=0,run=false,over=false,t=0,cx=0,cy=0,cz=2,tt=0;
+const hud=()=>{$('hp').textContent='❤'.repeat(hearts)+'♡'.repeat(Math.max(0,MAXH-hearts));$('c').textContent=score;$('o').textContent=orbs;$('cf').textContent=cofres;};
+/* Dificultad (rescatada del PR #106): corazones y vida del jefe */
+const DIFS={facil:{h:5,bh:6},normal:{h:3,bh:8},dificil:{h:2,bh:11}};let difK='normal';try{difK=localStorage.getItem('n6_dif')||'normal';}catch(_){}if(!DIFS[difK])difK='normal';
+const setDif=k=>{difK=k;try{localStorage.setItem('n6_dif',k);}catch(_){}for(const n in DIFS){const b=$('d-'+n);if(b)b.classList.toggle('on',n===k);}const d=DIFS[k];MAXH=d.h;hearts=MAXH;if(typeof boss!=='undefined'){boss.maxhp=d.bh;boss.hp=d.bh;}hud();};
+for(const n in DIFS){const b=$('d-'+n);if(b)b.onclick=()=>setDif(n);}setDif(difK);
+/* Ayuda de bordes (rescatada del PR #106): al caminar sobre una isla, la palanca no te deja salir del borde sin querer. Saltar sigue igual. Apagada por defecto. Tecla H o boton en la pausa */
+let edgeOK=false;try{edgeOK=localStorage.getItem('n6_ayuda')==='1';}catch(_){}
+const lblAyuda=()=>{$('as').textContent='🛟 Ayuda de bordes: '+(edgeOK?'sí':'no');};
+const setAyuda=v=>{edgeOK=v;lblAyuda();try{localStorage.setItem('n6_ayuda',v?'1':'0');}catch(_){}};
+$('as').onclick=()=>setAyuda(!edgeOK);lblAyuda();addEventListener('keydown',e=>{if(e.code==='KeyH'&&!e.repeat)setAyuda(!edgeOK);});
+const supAt=(x,z)=>PL.some(u=>{const e=ex(u);return x>e.x0-.3&&x<e.x1+.3&&z>e.z0-.3&&z<e.z1+.3&&Math.abs(u.top-p.y)<.35;});
 const toast=s=>{const e=$('toast');e.textContent=s;e.style.opacity=1;clearTimeout(tt);tt=setTimeout(()=>e.style.opacity=0,2200);};
 const ex=u=>({x0:u.x-u.w/2,x1:u.x+u.w/2,z0:u.z-u.d/2,z1:u.z+u.d/2,b:u.top-u.th});
 const rot=d=>{yawT+=d*Math.PI/4;};
 function respawn(c){c=c||cp;let x=c.x,z=c.z;if(c.q&&c.q.mv){x=c.q.x;z=c.q.z;}p.x=x;p.y=c.y+.4;p.z=z;p.vx=p.vz=p.vy=0;}
 function flash(){const d=$('dn');d.style.opacity=.9;setTimeout(()=>{d.style.opacity=0;},180);}
 function hurt(){if(inv>0||(window.__n6&&window.__n6.god))return;hearts--;inv=1.6;sfx('danio');flash();p.vy=11;p.jc=0;p.gr=false;p.vx*=-1;p.vz*=-1;
- if(hearts<=0){hearts=3;toast('¡Sin corazones! Vuelves al último banderín');respawn();}hud();}
+ if(hearts<=0){hearts=MAXH;toast('¡Sin corazones! Vuelves al último banderín');respawn();}hud();}
 function die(){sfx('error');toast('¡Casi! Vuelves a la última isla segura');respawn(safe);inv=.8;hud();}
 
 /* ===== Entrada ===== */
@@ -406,7 +418,7 @@ function extras(dt){
   if(Math.hypot(f.x-p.x,f.z-p.z)<.9&&Math.abs(f.y-(p.y+1.1))<1.4){f.on=0;f.m.visible=false;burst(f.x,f.y,f.z,10,0xff9a4a,4,3);hurt();}
   else if(f.life<=0){f.on=0;f.m.visible=false;}}
  for(const c of CF)if(c.on&&!c.open&&Math.hypot(c.x-p.x,c.z-p.z)<2&&Math.abs(p.y-c.host.top)<2.5){c.open=true;c.m.material.map=TX.cofreO;c.m.scale.set(.96,1.26,1);c.m.position.y+=.285;cofres++;sfx('acierto');
-  if(hearts<3){hearts++;toast('🎁 ¡Cofre abierto! +1 corazón');}else toast('🎁 ¡Cofre abierto!');burst(c.x,c.m.position.y,c.z,30,0xffd84a,8,6);FOX.cel=2;hud();}
+  if(hearts<MAXH){hearts++;toast('🎁 ¡Cofre abierto! +1 corazón');}else toast('🎁 ¡Cofre abierto!');burst(c.x,c.m.position.y,c.z,30,0xffd84a,8,6);FOX.cel=2;hud();}
  hintT+=dt;{const cur=p.on&&p.on.ch&&!p.on.done?p.on:null;if(cur){if(hintT>40){hintT=-25;FOX.al=3;toast('🦊 '+(PISTA[cur.ch.t]||'¡Tú puedes!'));}}else hintT=Math.min(hintT,0);}
 }
 /* minimapa: islas (según su reto), puentes, Sakura y el guardián */
@@ -440,6 +452,7 @@ function step(dt){
  /* ayuda de aterrizaje: si caes cerca de una isla, la física te acerca suavemente a ella */
  if(!p.gr&&p.vy<3){let bu=null,bd=0,bnx=0,bnz=0;for(const u of PL){if(u.top>p.y+.2||p.y-u.top>5)continue;const e=ex(u),nx=cl(p.x,e.x0,e.x1),nz=cl(p.z,e.z0,e.z1),d=Math.hypot(p.x-nx,p.z-nz);if(d<1.6&&(!bu||u.top>bu.top)){bu=u;bd=d;bnx=nx;bnz=nz;}}
   if(bu&&bd>.05){const mv=Math.min(bd,6*dt)/bd;p.x+=(bnx-p.x)*mv;p.z+=(bnz-p.z)*mv;}}
+ if(edgeOK&&p.gr&&inv<1.2&&!(p.buf>0)){const lx=p.vx*.1,lz=p.vz*.1;if(!supAt(p.x+lx,p.z+lz)){if(supAt(p.x+lx,p.z))p.vz=0;else if(supAt(p.x,p.z+lz))p.vx=0;else{p.vx=0;p.vz=0;}}}
  moveAxis('x',p.vx*dt);moveAxis('z',p.vz*dt);
  const oy=p.y,vyIn=p.vy;p.y+=p.vy*dt;const was=p.gr;p.gr=false;let b=null;
  if(p.vy<=0)for(const u of PL){const e=ex(u);if(p.x>e.x0-EDGE&&p.x<e.x1+EDGE&&p.z>e.z0-EDGE&&p.z<e.z1+EDGE&&oy>=u.top-.15&&p.y<=u.top&&(!b||u.top>b.top))b=u;}
