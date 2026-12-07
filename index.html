@@ -47,7 +47,19 @@
 #bootSplash{position:fixed;inset:0;z-index:2099;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(18px,4vh,34px);padding-bottom:4vh;
  background:radial-gradient(ellipse at 50% 40%,#16204a 0%,#0a1030 48%,#050817 100%);transition:opacity .5s}
 #bootSplash.off{opacity:0;pointer-events:none}
-#bootSplash img{width:min(66vw,540px);max-height:34vh;object-fit:contain;filter:drop-shadow(0 0 28px rgba(255,150,30,.5)) drop-shadow(0 8px 14px rgba(0,0,0,.65))}
+/* Marca compartida por la portada y la pantalla de carga de la intro (mismo tamaño y posición: el relevo no se nota).
+   La marca escrita aparece al instante; el logo ilustrado (300 KB) entra con un fundido cuando llega. */
+.nj-lw{--w:min(60vw,500px,63vh);position:relative;flex:none;width:var(--w);aspect-ratio:1475/680}
+@media(max-height:480px){.nj-lw{--w:min(48vw,380px,65vh)}}
+.nj-lw>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .6s ease;filter:drop-shadow(0 0 28px rgba(255,150,30,.5)) drop-shadow(0 8px 14px rgba(0,0,0,.65))}
+.nj-lw.ok>img{opacity:1}
+.nj-wm{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.28em;font-size:calc(var(--w)*.2);transition:opacity .6s ease;pointer-events:none}
+.nj-lw.ok>.nj-wm{opacity:0}
+.nj-wm b{font:400 1em/1 "NJ Display","Lilita One",system-ui,sans-serif;letter-spacing:.03em;white-space:nowrap;background:linear-gradient(180deg,#fff7d1 0%,#ffcb45 46%,#ff8a1e 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+ filter:drop-shadow(0 .045em 0 #4b1d86) drop-shadow(0 0 .3em rgba(255,150,30,.5))}
+.nj-wm b em{font-style:normal;margin-left:.06em;background:linear-gradient(180deg,#eaf6ff 0%,#52b6ff 55%,#7d4dff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nj-wm small{font:800 .2em/1 Inter,system-ui,sans-serif;letter-spacing:.3em;text-indent:.3em;color:#ffe3a6;opacity:.82;text-transform:uppercase;white-space:nowrap}
+.nj-pc{display:block;height:36px;margin-top:-4px}
 #bootSplash i{position:relative;display:block;width:min(56vw,360px);height:4px;border-radius:9px;background:rgba(160,190,255,.16);overflow:hidden}
 #bootSplash i:after{content:"";position:absolute;top:0;bottom:0;width:36%;border-radius:9px;background:linear-gradient(90deg,#8b5cf6,#3fa7ff,#ffd36b);animation:bootRun 1.2s ease-in-out infinite}
 @keyframes bootRun{0%{left:-40%}100%{left:104%}}
@@ -432,7 +444,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:var
 <link rel="stylesheet" href="engine/ui/menu-compacto.css?v=1">
 </head>
 <body>
-<div id="bootSplash"><img src="assets/logo-ninja-x/logo_completo.webp" alt=""><i></i></div>
+<div id="bootSplash" aria-hidden="true"><div class="nj-lw"><div class="nj-wm"><b>NINJA<em>×</em></b><small>Guardianes de las Tablas</small></div><img src="assets/logo-ninja-x/logo_completo.webp" alt="" onload="this.parentNode.classList.add('ok')"></div><i></i><span class="nj-pc"></span></div>
 <canvas id="c"></canvas>
 <!-- ADMIN LOCK — subtle bottom-right corner -->
 <div id="adminLock" onclick="_handleGodIconClick()" title="" style="
@@ -949,7 +961,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:var
 <script src="engine/ui/preview-mundos.js?v=7"></script>
 <script src="engine/ui/mundos-registro.js?v=5"></script>
 <script src="portada3d.js?v=6"></script>
-<script src="engine/ui/intro-2026.js?v=an10"></script>
+<script src="engine/ui/intro-2026.js?v=an12"></script>
 <script src="engine/ui/carga-2026.js?v=1"></script>
 <script src="engine/ui/interaccion-2026.js?v=1"></script>
 <script src="engine/ui/coreografia-2026.js?v=1"></script>
