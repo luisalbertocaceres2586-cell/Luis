@@ -5,8 +5,8 @@ Uso: python3 tools/generar_iconos_inline.py   (volver a correr si cambias un ico
 import base64, io, os
 from PIL import Image
 P = 'assets/intro-2026/'
-MAP = {'estrella': 'interfaz/icono_estrella', 'escudo': 'interfaz/icono_escudo', 'rayo': 'interfaz/icono_rayo',
-       'sonido': 'iconos/icono_sonido', 'corazon': 'interfaz/icono_corazon', 'sakura': 'interfaz/icono_sakura',
+MAP = {'trofeo': 'interfaz/icono_trofeo', 'medalla': 'interfaz/icono_medalla', 'rayo': 'interfaz/icono_rayo',
+       'sonido': 'iconos/icono_sonido', 'corazon': 'interfaz/icono_corazon', 'pergamino': 'interfaz/icono_pergamino',
        'jugador': 'iconos/icono_jugador', 'fuego': 'interfaz/icono_fuego'}
 out = {}
 for k, r in MAP.items():
