@@ -1,6 +1,6 @@
 {
  "_nota": "Generado por tools/generar_precache.js (lo hace solo GitHub al publicar). No editar a mano.",
- "v": "de02206cf1",
+ "v": "ceb9b4b106",
  "mb": 84.2,
  "codigo": [
   "engine/combate/jefe-cinematica.js",
@@ -1248,6 +1248,7 @@
   "assets/intro-2026/kage/kage_ready.webp",
   "assets/intro-2026/kage/kage_teletransporte.webp",
   "assets/intro-2026/sakura/sakura_aparicion.webp",
+  "assets/intro-2026/sakura/sakura_meditacion.webp",
   "assets/intro-2026/sakura/sakura_ready.webp",
   "assets/intro-2026/transiciones/anillo_aparicion.webp",
   "assets/intro-2026/transiciones/cortina_energia.webp",
