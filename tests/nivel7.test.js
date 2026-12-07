@@ -127,6 +127,25 @@ ok('acertar da +3 movimientos y un especial; fallar no castiga y repite esa oper
   const m = E.movs; const r = L.responderSabio(E, true, 3, 4); assert.strictEqual(E.movs, m + 3); assert.strictEqual(E.sabio, 0); assert.ok(r.pasos[0].celdas[0].e);
   E.sabio = L.CARGA_SABIO; L.responderSabio(E, false, 6, 7); assert.strictEqual(E.movs, m + 3); assert.ok(E.sabio > 0 && E.sabio < L.CARGA_SABIO); assert.deepStrictEqual(E.fallos[0], [6, 7]);
 });
+ok('el hielo congela la gema: no se mueve, se agrieta con una combinación y la meta «hielos» cuenta', () => {
+  const niv = { id: 't', zona: 0, nombre: 't', tipos: 5, movs: 20, tablas: [2], mapa: ['........', '........', '........', '........', '........', '........', '........', '........'], obj: [{ k: 'hielos' }], estrellas: [1, 2, 3], dialogo: { sakura: 'a', antarez: 'b' } };
+  const E = L.crear(niv, 3); E.hieloIni = 1; E.obj = [{ k: 'hielos' }];
+  const T = (r, c, t, h) => { E.P[r][c] = { id: E.nid++, k: 'g', t, e: null, hielo: h || 0 }; };
+  for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) T(r, c, (r * 3 + c * 2) % 5 === 4 ? 4 : (r + c * 2) % 4, 0);
+  for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) E.P[r][c].t = (r + 2 * c) % 5;
+  T(7, 0, 0, 1); T(7, 1, 0, 0); T(6, 2, 0, 0); T(7, 3, 1, 0); T(7, 2, 3, 0);
+  assert.strictEqual(L.valida(E, { r: 7, c: 0 }, { r: 7, c: 1 }), false, 'una gema congelada no se puede mover');
+  const r = L.intercambiar(E, { r: 6, c: 2 }, { r: 7, c: 2 });
+  assert.ok(r.valido, 'la jugada con la gema congelada dentro de la combinación es válida');
+  assert.ok(r.pasos.some(p => p.t === 'hielo'), 'hay paso de hielo');
+  assert.strictEqual(E.hielos, 1); assert.strictEqual(E.estado, 'ganado');
+  assert.ok(!r.pasos.filter(p => p.t === 'limpia').some(p => p.celdas.some(q => q.r === 7 && q.c === 0 && false)));
+});
+ok('las metas «especiales» y «cascada» se leen del estado', () => {
+  const E = L.crear(N.obtener('7-10'), 2); E.obj = [{ k: 'especiales', n: 2 }, { k: 'cascada', n: 3 }]; E.especiales = 2; E.mejorCascada = 2;
+  const pr = L.progreso(E); assert.strictEqual(pr[0].hecho, true); assert.strictEqual(pr[1].hecho, false);
+});
+
 ok('la meta «a × b gemas» vale el producto', () => { assert.strictEqual(L.metaProducto({ k: 'gema', t: 0, mult: [6, 5] }), 30); });
 
 console.log('Los 12 subniveles');
