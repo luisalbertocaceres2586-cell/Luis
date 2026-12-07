@@ -388,7 +388,6 @@
     const XS = [0, 1.5, .5, -1.1, .2, 1.6, -.5, -1.5], X = n => XS[mod(n, N)];
     const ORBE = N1 + 'items_jefe/orbe_energia.png', NUB = [N2 + 'ambientes/nube_a.png', N2 + 'ambientes/nube_b.png'], FLOTA = m.flota;
     const imgs = [ORBE, FLOTA].concat(NUB, ISL.map(i => IS + i.f + '.webp'), H.run, H.jump).filter(Boolean);
-    function bola(c, x, y, d, i) { const im = IM(GEMS[i]); if (ok(im)) { const sc = d / Math.max(iw(im), ih(im)); c.drawImage(im, x - iw(im) * sc / 2, y - ih(im) * sc / 2, iw(im) * sc, ih(im) * sc); } }
     function dibujar(c, W, Hh, t, op) {
       const Ws = Math.min(W, Hh * 1.1), sinHud = !!(op && op.sinHud), cc = t / SEG, n0 = Math.floor(cc), ph = cc - n0, hy = .27 * Hh, yb = .74 * Hh, K = Ws * .3;
       const hop = clamp((ph - .4) / .45, 0, 1), cam = suave(clamp((ph - .3) / .7, 0, 1));
@@ -427,7 +426,7 @@
   function crearGemas(m, heroeId) {
     const H = HEROES[heroeId] || HEROES.sakura, GEM = [N4 + 'objetos/gema_cian.png', N4 + 'objetos/gema_magenta.png', A + 'ui/poderes/life.png', N4 + 'objetos/gema_dorada.png'];
     const FONDO = m.flota, N = 5, T = 4.2, imgs = GEM.concat([FONDO]).concat(H.special).filter(Boolean);
-    function bola(c, x, y, d, i) { const im = IM(GEMS[i]); if (ok(im)) { const sc = d / Math.max(iw(im), ih(im)); c.drawImage(im, x - iw(im) * sc / 2, y - ih(im) * sc / 2, iw(im) * sc, ih(im) * sc); } }
+    function bola(c, x, y, d, i) { const im = IM(GEM[i]); if (ok(im)) { const sc = d / Math.max(iw(im), ih(im)); c.drawImage(im, x - iw(im) * sc / 2, y - ih(im) * sc / 2, iw(im) * sc, ih(im) * sc); } }
     function dibujar(c, W, Hh, t, op) {
       const Ws = Math.min(W, Hh * 1.1), sinHud = !!(op && op.sinHud), k = Math.floor(t / T), ph = (t - k * T) / T;
       let g = c.createLinearGradient(0, 0, 0, Hh); g.addColorStop(0, m.cielo[0]); g.addColorStop(1, m.cielo[1]); c.fillStyle = g; c.fillRect(0, 0, W, Hh);
