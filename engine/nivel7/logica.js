@@ -45,7 +45,7 @@
     const E = {
       w, h, tipos: nivel.tipos, movs: nivel.movs, movsIni: nivel.movs, puntos: 0, nid: 1, sem: (semilla == null ? 12345 : semilla) | 0,
       muro: [], P: [], losa: [], obj: nivel.obj.map(o => Object.assign({}, o)), estrellas: nivel.estrellas || [0, 0, 0], tablas: nivel.tablas || [2, 3],
-      cuenta: [0, 0, 0, 0, 0, 0], piedras: 0, colect: 0, losasIni: 0, piedrasIni: 0, pergIni: 0,
+      cuenta: [0, 0, 0, 0, 0, 0], piedras: 0, hielos: 0, hieloIni: 0, especiales: 0, colect: 0, losasIni: 0, piedrasIni: 0, pergIni: 0,
       cargas: { sakura: 0, antarez: 0 }, sabio: 0, fallos: [], mejorCascada: 0, estado: 'jugando', jugadas: 0, preguntas: { ok: 0, mal: 0 }
     };
     for (let r = 0; r < h; r++) {
@@ -64,7 +64,22 @@
     }
     llenarInicial(E);
     for (let i = 0; i < 40 && !hayJugada(E); i++) llenarInicial(E);
+    ponerHielo(E, nivel);
     return E;
+  }
+
+  /** Congela las gemas de las casillas 'i' (1 capa) e 'I' (2 capas). La gema congelada no se puede mover, pero sí cuenta en las combinaciones. */
+  function ponerHielo(E, nivel) {
+    for (let r = 0; r < E.h; r++) for (let c = 0; c < E.w; c++) {
+      const ch = nivel.mapa[r][c], p = E.P[r][c];
+      if ((ch === 'i' || ch === 'I') && esGema(p)) { p.hielo = ch === 'I' ? 2 : 1; E.hieloIni++; }
+    }
+    // el hielo no debe dejar el tablero sin jugadas: si pasa, se prueba otra semilla de relleno
+    for (let i = 0; i < 40 && !hayJugada(E); i++) {
+      for (let r = 0; r < E.h; r++) for (let c = 0; c < E.w; c++) { const p = E.P[r][c]; if (esGema(p) && !p.hielo) p.t = entero(E, E.tipos); }
+      // quitar tríos accidentales
+      for (let r = 0; r < E.h; r++) for (let c = 0; c < E.w; c++) { const p = E.P[r][c]; if (esGema(p) && !p.hielo) { let n = 0; while (n++ < 12 && buscarGrupos(E).some(g => g.celdas.some(q => q.r === r && q.c === c))) p.t = (p.t + 1) % E.tipos; } }
+    }
   }
 
   function llenarInicial(E) {
@@ -164,7 +179,7 @@
       if (!p) continue;
       if (p.k === 'g') {
         limpia[k] = q;
-        if (p.e) { activados++; efecto(E, q.r, q.c, p).forEach(z => cola.push(z)); }
+        if (p.e && !(p.hielo > 0)) { activados++; efecto(E, q.r, q.c, p).forEach(z => cola.push(z)); }
       } else if (p.k === 'stone') golpes[k] = q;
     }
     return { limpia, golpes, activados };
@@ -214,7 +229,7 @@
   function aplicarLimpieza(E, grupos, forzado, cascada, opciones) {
     opciones = opciones || {};
     const ini = []; const nuevos = [];
-    grupos.forEach(g => { g.celdas.forEach(q => ini.push(q)); if (g.crea) nuevos.push(g.crea); });
+    grupos.forEach(g => { g.celdas.forEach(q => ini.push(q)); if (g.crea) { const pv = E.P[g.crea.pos.r][g.crea.pos.c]; if (!(pv && pv.hielo > 0)) nuevos.push(g.crea); } });
     (forzado || []).forEach(q => ini.push(q));
     const nuevosPos = {}; nuevos.forEach(n => { nuevosPos[K(n.pos.r, n.pos.c)] = n; });
     // las casillas donde nacerá un especial no se limpian (salvo que una cadena las alcance)
@@ -222,9 +237,14 @@
     const ex = expandir(E, sinPivote);
     const celdas = [], crea = [];
     let ptsEsp = 0;
-    const adyacentes = {};
+    const adyacentes = {}, hielosRotos = [];
     Object.keys(ex.limpia).forEach(k => {
       const q = ex.limpia[k], p = E.P[q.r][q.c];
+      if (p.hielo > 0) {                                  // congelada: se agrieta pero se queda
+        p.hielo--; hielosRotos.push({ r: q.r, c: q.c, id: p.id, hp: p.hielo, t: p.t });
+        if (p.hielo <= 0) { E.hielos++; ptsEsp += 120; }
+        return;
+      }
       celdas.push({ r: q.r, c: q.c, id: p.id, t: p.t, e: p.e });
       if (p.t >= 0) {
         E.cuenta[p.t]++;
@@ -239,7 +259,7 @@
     Object.keys(nuevosPos).forEach(k => {
       const n = nuevosPos[k];
       const p = E.P[n.pos.r][n.pos.c];
-      if (p && esGema(p)) { p.e = n.e; if (n.e === 'a') p.t = -1; crea.push({ r: n.pos.r, c: n.pos.c, id: p.id, e: n.e, t: p.t }); ptsEsp += n.e === 'a' ? 200 : 100; }
+      if (p && esGema(p)) { p.e = n.e; E.especiales++; if (n.e === 'a') p.t = -1; crea.push({ r: n.pos.r, c: n.pos.c, id: p.id, e: n.e, t: p.t }); ptsEsp += n.e === 'a' ? 200 : 100; }
     });
     // sellos de piedra: golpe directo (efectos) o gema limpia al lado
     const piedras = [];
@@ -256,6 +276,7 @@
     if (cascada > E.mejorCascada) E.mejorCascada = cascada;
     /** @type {any[]} */
     const pasos = [{ t: 'limpia', celdas, crea, puntos, cascada, activados: ex.activados }];
+    if (hielosRotos.length) pasos.push({ t: 'hielo', celdas: hielosRotos });
     if (piedras.length) pasos.push({ t: 'piedra', celdas: piedras });
     if (losas.length) pasos.push({ t: 'losa', celdas: losas });
     return pasos;
@@ -291,7 +312,7 @@
   function intercambiable(E, a, b) {
     if (!dentro(E, a.r, a.c) || !dentro(E, b.r, b.c)) return false;
     if (Math.abs(a.r - b.r) + Math.abs(a.c - b.c) !== 1) return false;
-    return esMovible(E.P[a.r][a.c]) && esMovible(E.P[b.r][b.c]);
+    return esMovible(E.P[a.r][a.c]) && esMovible(E.P[b.r][b.c]) && !(E.P[a.r][a.c].hielo > 0) && !(E.P[b.r][b.c].hielo > 0);
   }
   function trocar(E, a, b) { const t = E.P[a.r][a.c]; E.P[a.r][a.c] = E.P[b.r][b.c]; E.P[b.r][b.c] = t; }
   const combinaEspeciales = (p, q) => esGema(p) && esGema(q) && (p.e === 'a' || q.e === 'a' || (p.e && q.e));
@@ -424,7 +445,7 @@
     if (ok) {
       E.preguntas.ok++; E.sabio = 0; E.movs += 3;
       E.cargas.sakura = Math.min(CARGA_PODER, E.cargas.sakura + 25); E.cargas.antarez = Math.min(CARGA_PODER, E.cargas.antarez + 25);
-      const libres = []; for (let r = 0; r < E.h; r++) for (let c = 0; c < E.w; c++) { const p = E.P[r][c]; if (esGema(p) && !p.e) libres.push({ r, c }); }
+      const libres = []; for (let r = 0; r < E.h; r++) for (let c = 0; c < E.w; c++) { const p = E.P[r][c]; if (esGema(p) && !p.e && !(p.hielo > 0)) libres.push({ r, c }); }
       if (libres.length) {
         const q = libres[entero(E, libres.length)], p = E.P[q.r][q.c]; p.e = entero(E, 2) ? 'h' : 'v';
         pasos.push({ t: 'crea', celdas: [{ r: q.r, c: q.c, id: p.id, e: p.e, t: p.t }] });
@@ -447,6 +468,9 @@
       else if (o.k === 'losas') { let rest = 0; for (let r = 0; r < E.h; r++) for (let c = 0; c < E.w; c++) if (E.losa[r][c] > 0) rest++; actual = E.losasIni - rest; meta = E.losasIni; }
       else if (o.k === 'perg') { actual = E.colect; meta = o.n || E.pergIni; }
       else if (o.k === 'piedras') { actual = E.piedras; meta = o.n || E.piedrasIni; }
+      else if (o.k === 'hielos') { actual = E.hielos; meta = o.n || E.hieloIni; }
+      else if (o.k === 'especiales') { actual = E.especiales; meta = o.n; }
+      else if (o.k === 'cascada') { actual = E.mejorCascada; meta = o.n; }
       return { k: o.k, t: o.t, mult: o.mult || null, actual: Math.min(actual, meta), meta, hecho: actual >= meta };
     });
   }
@@ -474,7 +498,7 @@
       const r = intercambiar(C, j[0], j[1]); if (!r.valido) return;
       const pr = progreso(C), pr0 = progreso(E);
       let v = (C.puntos - E.puntos) / 100;
-      pr.forEach((p, i) => { if (p.k !== 'puntos') v += (p.actual - pr0[i].actual) * 12; });
+      pr.forEach((p, i) => { if (p.k !== 'puntos') v += (p.actual - pr0[i].actual) * (p.k === 'cascada' ? 40 : 12); });
       if (C.estado === 'ganado') v += 1e4;
       v += azar(E) * 0.5;
       if (v > valor) { valor = v; mejor = j; }

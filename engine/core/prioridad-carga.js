@@ -9,8 +9,11 @@ if(!d||!d.set||/[?&]carga=0/.test(location.search))return;
 var URG=/assets\/(intro-2026|logo-ninja-x|intro-premium)\/|f6bc290b80|ui\/select\/(sakura|antarez)_3|floating_islands_sakura|villain\/portrait|explosion_magia_a|fx_grieta_cielo_magia|sakura_run_01|antarez_run_01|\.svg|^data:|^blob:/;
 var cola=[],activo=true,timer=0,PO='fetchPriority' in P,DEMORA=1500;   /* al terminar la intro el menú pide sus imágenes primero; el resto espera 1,5 s */
 function soltar(el){var v=el.__ps;if(v===undefined)return;el.__ps=undefined;try{d.set.call(el,v);}catch(e){}}
-function tanda(){timer=0;var n=0;while(cola.length&&n++<4)soltar(cola.shift());if(cola.length)timer=setTimeout(tanda,60);}
-function liberar(todo){activo=false;if(todo){while(cola.length)soltar(cola.shift());}else if(!timer&&cola.length)timer=setTimeout(tanda,DEMORA);}
+var LOTE=4;
+function tanda(){timer=0;var n=0;while(cola.length&&n++<LOTE)soltar(cola.shift());if(cola.length)timer=setTimeout(tanda,LOTE>4?40:60);}
+/* todo=true (el jugador tocó la pantalla): antes se soltaban TODAS de golpe (~800 peticiones + decodificación = juego congelado).
+   Ahora se aceleran las tandas (12 cada 40 ms) y el juego sigue respondiendo. Sin toque, la primera tanda espera DEMORA para que el menú vaya primero. */
+function liberar(todo){activo=false;if(todo){LOTE=12;if(timer){clearTimeout(timer);timer=0;}}if(!timer&&cola.length)timer=setTimeout(tanda,todo?0:DEMORA);}
 Object.defineProperty(P,'src',{configurable:true,enumerable:d.enumerable,
  get:function(){if(this.__ps!==undefined){try{return new URL(this.__ps,location.href).href;}catch(e){return this.__ps;}}return d.get.call(this);},
  set:function(v){var s=String(v),u=this.__urg||URG.test(s);

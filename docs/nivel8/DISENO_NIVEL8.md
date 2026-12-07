@@ -22,3 +22,26 @@ Copiar un objeto de `LISTA` en `niveles.js` (mapa, tipos, movs, cada, metas, est
 
 ## Imágenes usadas (todas del repo)
 `nivel7/gemas`, `nivel7/especiales` (bomba, arcoíris, fragmentos, flor), `nivel7/poderes`, `nivel7/efectos_desaparicion`, `nivel7/feedback`, `nivel7/obstaculos` (rocas, cristales, pergamino, torii, onda), `nivel7/objetos` (shuriken del lanzador, kunai, reloj, cofre, campanas), héroes `characters/*` y retratos `nivel4/heroe/*`, fondos de las zonas del Mundo 7.
+
+## Piezas especiales (Hoja 1 · `assets/nivel8/burbujas/`)
+| Mapa | Pieza | Qué hace |
+|---|---|---|
+| `c` | Capullo | Florece al 4.º tiro (a los 3 avisa) y siembra hasta 2 burbujas. Si lo rompes antes con un combo a su lado, la próxima burbuja es arcoíris. |
+| `O` o `A`-`F` | Burbuja sombra | Su color está oculto y no se junta con nadie hasta que revienta una vecina o la ilumina una linterna. `A`-`F` fija el color 0-5. |
+| `l` | Linterna | Al romperse ilumina las sombras a menos de 2,3 casillas. |
+| `h` | Humo del Oni | Estorba; se disuelve al reventar una vecina. |
+| `k` | Kunai extra | Al romperse (o caer) da +1 tiro. |
+| `n` | Nudo de soga | Es un ancla: lo que cuelga de él no cae. Al romperlo cae todo, pergaminos incluidos. |
+| `m` | Espejo de bronce | El tiro rebota en él (si lo mandaría hacia abajo, se pega). Nunca desaparece con combos; solo cae si queda sin sostén. |
+
+«Romperse» = una pieza especial se rompe cuando revienta una burbuja pegada a ella, o por poder/bomba. Los pergaminos **no** se rompen: solo se recogen al caer.
+
+## Móvil
+- **Tirachinas:** si empiezas a arrastrar en la parte baja, tiras hacia atrás y la burbuja sale hacia el lado contrario (el dedo no tapa el tablero). Si arrastras sobre el tablero, apunta directo al dedo como antes.
+- Botón «cambiar» grande (aro dorado) a la derecha del lanzador.
+- Tutorial de 3 pasos solo en 8-1 (con «Omitir»; se recuerda en `localStorage` con la clave `ninja_n8_tuto`).
+- Cada subnivel muestra al inicio una leyenda con las piezas nuevas que trae.
+
+## Arte
+`assets/nivel8/LEEME.md` y `assets/CATALOGO.md` (secciones «Nivel 8 · burbujas especiales» e «Ítems comunes»). `assets/items-comunes/` tiene 8 íconos sueltos reutilizables en cualquier nivel.
+Faltan las hojas 2-5 (obstáculos/jefe, efectos, escenario por zona, interfaz): cuando lleguen se recortan igual que la Hoja 1.

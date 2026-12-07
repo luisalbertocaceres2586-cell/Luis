@@ -4098,5 +4098,315 @@
   ],
   "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
   "usado_en": "engine/nivel2/surf.js"
+ },
+ {
+  "ruta": "assets/nivel8/burbujas/burbuja_capullo.png",
+  "grupo": "Nivel 8 · burbujas especiales",
+  "nombre": "Burbuja Capullo",
+  "descripcion": "Esfera de cristal rosa con un capullo de flor de cerezo cerrado y pétalos flotando.",
+  "uso": "Mundo 8: capullo que florece a los 4 tiros; si lo revientas antes regala una arcoíris.",
+  "etiquetas": [
+   "burbuja",
+   "capullo",
+   "cerezo",
+   "rosa",
+   "mundo8"
+  ],
+  "tamano_px": [
+   256,
+   253
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "nivel8.html"
+ },
+ {
+  "ruta": "assets/nivel8/burbujas/burbuja_capullo_floreciendo.png",
+  "grupo": "Nivel 8 · burbujas especiales",
+  "nombre": "Capullo floreciendo",
+  "descripcion": "Esfera de cristal ámbar con la flor de cerezo ya abierta, centro dorado brillante y pétalos al aire.",
+  "uso": "Mundo 8: aviso de que el capullo está a punto de florecer (siembra burbujas).",
+  "etiquetas": [
+   "burbuja",
+   "flor",
+   "cerezo",
+   "aviso",
+   "mundo8"
+  ],
+  "tamano_px": [
+   256,
+   253
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "nivel8.html"
+ },
+ {
+  "ruta": "assets/nivel8/burbujas/burbuja_sombra.png",
+  "grupo": "Nivel 8 · burbujas especiales",
+  "nombre": "Burbuja Sombra",
+  "descripcion": "Esfera morada oscura con humo violeta en remolino y una gema negra en el centro (color oculto).",
+  "uso": "Mundo 8: burbuja cuyo color está oculto hasta que revienta una vecina o la ilumina una linterna.",
+  "etiquetas": [
+   "burbuja",
+   "sombra",
+   "misterio",
+   "morado",
+   "mundo8"
+  ],
+  "tamano_px": [
+   256,
+   253
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "nivel8.html"
+ },
+ {
+  "ruta": "assets/nivel8/burbujas/burbuja_humo_oni.png",
+  "grupo": "Nivel 8 · burbujas especiales",
+  "nombre": "Burbuja Humo del Oni",
+  "descripcion": "Esfera gris carbón con humo y llamas rojas dentro y dos cuernos de oni asomando arriba.",
+  "uso": "Mundo 8: obstáculo sin color que se disuelve al reventar una vecina; parte del jefe Oni.",
+  "etiquetas": [
+   "burbuja",
+   "oni",
+   "humo",
+   "peligro",
+   "mundo8"
+  ],
+  "tamano_px": [
+   256,
+   253
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "nivel8.html"
+ },
+ {
+  "ruta": "assets/nivel8/burbujas/burbuja_linterna.png",
+  "grupo": "Nivel 8 · burbujas especiales",
+  "nombre": "Burbuja Linterna",
+  "descripcion": "Esfera naranja con un farolillo de papel rojo con flores de cerezo encendido dentro.",
+  "uso": "Mundo 8: al reventar a su lado ilumina y revela las burbujas sombra cercanas.",
+  "etiquetas": [
+   "burbuja",
+   "linterna",
+   "farolillo",
+   "luz",
+   "mundo8"
+  ],
+  "tamano_px": [
+   256,
+   254
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "nivel8.html"
+ },
+ {
+  "ruta": "assets/nivel8/burbujas/burbuja_nudo_soga.png",
+  "grupo": "Nivel 8 · burbujas especiales",
+  "nombre": "Burbuja Nudo de Soga",
+  "descripcion": "Esfera verde con un nudo grueso de soga de cáñamo y pétalos al viento.",
+  "uso": "Mundo 8: ancla que sostiene lo que cuelga de ella; al soltarla cae lo que sujetaba (pergaminos).",
+  "etiquetas": [
+   "burbuja",
+   "soga",
+   "nudo",
+   "pergamino",
+   "mundo8"
+  ],
+  "tamano_px": [
+   256,
+   254
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "nivel8.html"
+ },
+ {
+  "ruta": "assets/nivel8/burbujas/burbuja_espejo_bronce.png",
+  "grupo": "Nivel 8 · burbujas especiales",
+  "nombre": "Burbuja Espejo de Bronce",
+  "descripcion": "Disco de bronce pulido con remaches y ondas grabadas; no es de cristal.",
+  "uso": "Mundo 8: rebotador; el tiro rebota en él en lugar de pegarse.",
+  "etiquetas": [
+   "espejo",
+   "bronce",
+   "rebote",
+   "metal",
+   "mundo8"
+  ],
+  "tamano_px": [
+   256,
+   254
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "nivel8.html"
+ },
+ {
+  "ruta": "assets/nivel8/burbujas/burbuja_kunai_extra.png",
+  "grupo": "Nivel 8 · burbujas especiales",
+  "nombre": "Burbuja Kunai Extra",
+  "descripcion": "Esfera azul con dos kunai dorados cruzados y un remolino de energía.",
+  "uso": "Mundo 8: al reventar a su lado regala +1 tiro.",
+  "etiquetas": [
+   "burbuja",
+   "kunai",
+   "bonus",
+   "tiro extra",
+   "mundo8"
+  ],
+  "tamano_px": [
+   256,
+   254
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "nivel8.html"
+ },
+ {
+  "ruta": "assets/items-comunes/burbuja_cristal_azul.png",
+  "grupo": "Ítems comunes · coleccionables y poderes",
+  "nombre": "Burbuja de cristal azul",
+  "descripcion": "Esfera de cristal azul brillante con reflejos.",
+  "uso": "Burbuja genérica azul para cualquier juego de burbujas, vidas o energía.",
+  "etiquetas": [
+   "burbuja",
+   "azul",
+   "cristal"
+  ],
+  "tamano_px": [
+   256,
+   246
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "— (listos para cualquier nivel)"
+ },
+ {
+  "ruta": "assets/items-comunes/gema_verde_diamante.png",
+  "grupo": "Ítems comunes · coleccionables y poderes",
+  "nombre": "Gema verde (diamante)",
+  "descripcion": "Esmeralda tallada en forma de diamante con destello.",
+  "uso": "Coleccionable, gema de puntos, recompensa.",
+  "etiquetas": [
+   "gema",
+   "verde",
+   "diamante",
+   "coleccionable"
+  ],
+  "tamano_px": [
+   256,
+   256
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "— (listos para cualquier nivel)"
+ },
+ {
+  "ruta": "assets/items-comunes/estrella_dorada.png",
+  "grupo": "Ítems comunes · coleccionables y poderes",
+  "nombre": "Estrella dorada",
+  "descripcion": "Estrella gruesa dorada con borde anaranjado.",
+  "uso": "Estrellas de nivel, puntos, recompensas, logros.",
+  "etiquetas": [
+   "estrella",
+   "dorado",
+   "recompensa"
+  ],
+  "tamano_px": [
+   256,
+   245
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "— (listos para cualquier nivel)"
+ },
+ {
+  "ruta": "assets/items-comunes/cubo_amatista.png",
+  "grupo": "Ítems comunes · coleccionables y poderes",
+  "nombre": "Cubo de amatista",
+  "descripcion": "Gema hexagonal morada en forma de cubo con destello.",
+  "uso": "Coleccionable raro, gema especial.",
+  "etiquetas": [
+   "gema",
+   "morado",
+   "cubo",
+   "coleccionable"
+  ],
+  "tamano_px": [
+   216,
+   256
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "— (listos para cualquier nivel)"
+ },
+ {
+  "ruta": "assets/items-comunes/corazon_rojo.png",
+  "grupo": "Ítems comunes · coleccionables y poderes",
+  "nombre": "Corazón rojo",
+  "descripcion": "Corazón rojo brillante con reflejos.",
+  "uso": "Vidas, salud, recuperar corazones.",
+  "etiquetas": [
+   "corazón",
+   "vida",
+   "rojo",
+   "salud"
+  ],
+  "tamano_px": [
+   256,
+   217
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "— (listos para cualquier nivel)"
+ },
+ {
+  "ruta": "assets/items-comunes/rayo_dorado.png",
+  "grupo": "Ítems comunes · coleccionables y poderes",
+  "nombre": "Rayo dorado",
+  "descripcion": "Rayo amarillo con borde naranja.",
+  "uso": "Poder de velocidad o energía, turbo, relámpago.",
+  "etiquetas": [
+   "rayo",
+   "energía",
+   "poder",
+   "dorado"
+  ],
+  "tamano_px": [
+   202,
+   256
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "— (listos para cualquier nivel)"
+ },
+ {
+  "ruta": "assets/items-comunes/pocion_azul.png",
+  "grupo": "Ítems comunes · coleccionables y poderes",
+  "nombre": "Poción azul",
+  "descripcion": "Frasco redondo de vidrio con líquido azul, burbujas y corcho.",
+  "uso": "Poción de maná, pista, ayuda temporal.",
+  "etiquetas": [
+   "poción",
+   "azul",
+   "maná",
+   "objeto"
+  ],
+  "tamano_px": [
+   189,
+   256
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "— (listos para cualquier nivel)"
+ },
+ {
+  "ruta": "assets/items-comunes/iman_rojo.png",
+  "grupo": "Ítems comunes · coleccionables y poderes",
+  "nombre": "Imán rojo",
+  "descripcion": "Imán en forma de herradura rojo con puntas plateadas.",
+  "uso": "Poder para atraer monedas o gemas.",
+  "etiquetas": [
+   "imán",
+   "rojo",
+   "poder",
+   "objeto"
+  ],
+  "tamano_px": [
+   250,
+   256
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "— (listos para cualquier nivel)"
  }
 ]
