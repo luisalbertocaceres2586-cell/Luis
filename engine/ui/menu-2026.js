@@ -9,7 +9,7 @@ const S0=document.getElementById('S0');if(!S0||document.getElementById('m26'))re
 const REDUCED=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 const EVE=window.SAKURA_EVE_MANIFEST||window.SAKURA_MANIFEST;
 const mk=(tag,cls,par,html)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;if(par)par.appendChild(e);return e;};
-const frames=(base,list)=>(list||[]).map(f=>{const i=new Image();i.decoding='async';i.src=base+f.file;return{img:i,ax:f.ax,ay:f.ay};});
+const frames=(base,list)=>(list||[]).map(f=>{const i=new Image();i.decoding='async';if(window.PrioridadCarga&&PrioridadCarga.urgente)PrioridadCarga.urgente(i);i.src=base+f.file;return{img:i,ax:f.ax,ay:f.ay};});
 const nomOf=a=>a.reduce((m,f)=>Math.max(m,f.ay||0),1);
 const ebase=(EVE&&EVE.base)||'assets/characters/sakura/';
 const KM=window.ANTAREZ_MANIFEST,kbase=(KM&&KM.base)||'assets/characters/antarez/',KA=n=>((KM&&KM.animations&&KM.animations[n]&&KM.animations[n].frames)||[]),slow=(l,k)=>[].concat(...l.map(f=>Array(k).fill(f)));
