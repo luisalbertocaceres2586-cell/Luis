@@ -10,7 +10,7 @@
   // segundos que tarda, de media, un estudiante en cada cosa (para estimar la duración)
   const COSTO = { llano: 6, patrulla: 16, puente: 8, barranco: 12, estacas: 9, escalera: 12, taikos: 16, moviles: 18, fragil: 12, carreta: 26, palanca: 20, emboscada: 32, roca: 24, kunaiR: 15, sierras: 16, viento: 14, ruptura: 12, chimenea: 12,
     patrullaB: 24, patrullaC: 26, llave: 20, bestias: 24, pasillo: 18, estalactitas: 14, hongos: 14, telaranas: 14, arana: 16, fuegos: 18, estacion: 42, espejos: 120, balancin: 110, tambores: 140, laberinto: 80, jefe: 60, final: 50, placas: 70, pilares: 55, puenteCadena: 80, porton: 10,
-    puenteBambu: 70, estanque: 110, espejosRayo: 100, balanzaDojo: 80, linternas: 70, sigilo: 50 };
+    puenteBambu: 70, estanque: 110, espejosRayo: 100, balanzaDojo: 80, linternas: 70, sigilo: 50, losasZ: 120, secuencias: 90, trasvase: 100, candado: 100 };
 
   function generar(params, maestria) {
     const rng = Ruta.crearRng(params.semilla, 'nivel1');
@@ -159,6 +159,38 @@
         N.muros.push({ x: x + 1300, y: G - 520, w: 36, h: 520, tipo: 'reja', id, abierta: false, zona });
         arco(x + 760, x + 1200, G - 40, 4);
         x += w; especial('balanzaDojo', x0, x);
+      },
+      losasZ() {  // sala de losas con números: Sakura camina en las 8 direcciones (eje Z) y pisa solo las de la regla, en orden; 3 etapas
+        const w = 1700, id = 'rz' + N.elem.length, x0 = x, pl_ = Rl.planLosas(rng.derivar('lz' + N.elem.length), tablaPara(N.est.length)); suelo(x, x + w); decorar(x, x + 320);
+        elem({ t: 'pista', x: x + 60, msg: 'Un camino de losas: pulsa E (o 💬) y camina por la sala. Solo se pisan los números de la regla, en orden' });
+        elem({ t: 'reto', tipo: 'losasz', id, x: x + 560, mitad: 260, x0, x1: x + w, resuelto: false, etapa: 0, etapas: pl_.etapas.length, plan: pl_ });
+        N.muros.push({ x: x + 1300, y: G - 520, w: 36, h: 520, tipo: 'reja', id, abierta: false, zona });
+        arco(x + 760, x + 1200, G - 40, 4);
+        x += w; especial('losasZ', x0, x);
+      },
+      secuencias() {  // tres pergaminos con un hueco: patrón de dibujos, suma constante y una regla más difícil
+        const w = 1700, id = 'rq' + N.elem.length, x0 = x, pl_ = Rl.planSecuencias(rng.derivar('sq' + N.elem.length)); suelo(x, x + w); decorar(x, x + 320);
+        elem({ t: 'pista', x: x + 60, msg: 'El taller de sellos: pulsa E (o 💬) frente al pedestal y completa las secuencias' });
+        elem({ t: 'reto', tipo: 'secuencias', id, x: x + 560, mitad: 240, x0, x1: x + w, resuelto: false, etapa: 0, etapas: pl_.length, plan: pl_ });
+        N.muros.push({ x: x + 1300, y: G - 520, w: 36, h: 520, tipo: 'reja', id, abierta: false, zona });
+        arco(x + 760, x + 1200, G - 40, 4);
+        x += w; especial('secuencias', x0, x);
+      },
+      trasvase() {  // dos frascos sin marcas: medir litros exactos (3 etapas con variantes sorteadas)
+        const w = 1700, id = 'rt' + N.elem.length, x0 = x; suelo(x, x + w); decorar(x, x + 320);
+        elem({ t: 'pista', x: x + 60, msg: 'El pozo de los frascos: pulsa E (o 💬) y mide los litros exactos llenando, vaciando y vertiendo' });
+        elem({ t: 'reto', tipo: 'trasvase', id, x: x + 560, mitad: 240, x0, x1: x + w, resuelto: false, etapa: 0, etapas: Rl.TRASVASE_TIERS.length, vs: Rl.variantes(rng.derivar('tv' + N.elem.length), Rl.TRASVASE_TIERS) });
+        N.muros.push({ x: x + 1300, y: G - 520, w: 36, h: 520, tipo: 'reja', id, abierta: false, zona });
+        arco(x + 760, x + 1200, G - 40, 4);
+        x += w; especial('trasvase', x0, x);
+      },
+      candado() {  // el sensei da pistas y hay que deducir el código (3, 3 y 4 cifras; solo un código cumple todas)
+        const w = 1700, id = 'rc' + N.elem.length, x0 = x, pl_ = Rl.planCandado(rng.derivar('cd' + N.elem.length)); suelo(x, x + w); decorar(x, x + 320);
+        elem({ t: 'pista', x: x + 60, msg: 'El candado del sensei: pulsa E (o 💬), lee las pistas y deduce el código' });
+        elem({ t: 'reto', tipo: 'candado', id, x: x + 560, mitad: 240, x0, x1: x + w, resuelto: false, etapa: 0, etapas: pl_.etapas.length, plan: pl_ });
+        N.muros.push({ x: x + 1300, y: G - 520, w: 36, h: 520, tipo: 'reja', id, abierta: false, zona });
+        arco(x + 760, x + 1200, G - 40, 4);
+        x += w; especial('candado', x0, x);
       },
       linternas() {  // cuatro linternas se encienden en un orden; hay que repetirlo con tajos (3, 4 y 5 luces); al terminar se abre la reja
         const w = 1900, id = 'rl' + N.elem.length, x0 = x, pl_ = Rl.planLinternas(rng.derivar('ln' + N.elem.length)); suelo(x, x + w); decorar(x, x + 300);
@@ -310,8 +342,8 @@
       cueva: ['pasillo', 'pasillo', 'bestias', 'llave', 'ruptura', 'estalactitas', 'telaranas', 'fuegos', 'hongos', 'arana', 'emboscada', 'carreta', 'palanca', 'kunaiR', 'sierras', 'moviles', 'fragil', 'taikos']
     };
 
-    if (params.retos) {   // Nivel 1: los 6 retos nuevos de ingenio (3 en el bosque, 2 en la cueva y 1 en el templo)
-      MUST.bosque.push('puenteBambu', 'estanque', 'sigilo'); MUST.cueva.push('linternas', 'espejosRayo'); MUST.templo.push('balanzaDojo');
+    if (params.retos) {   // Nivel 1: los 10 retos de ingenio (4 en el bosque, 3 en la cueva y 3 en el templo)
+      MUST.bosque.push('puenteBambu', 'estanque', 'sigilo', 'losasZ'); MUST.cueva.push('linternas', 'espejosRayo', 'trasvase'); MUST.templo.push('balanzaDojo', 'secuencias', 'candado');
     }
 
     // ---------------- ESTACIONES ----------------
@@ -540,13 +572,17 @@
     });
     if (N.params && N.params.retos) {   // retos de ingenio v2: los seis deben estar y cada uno con sus datos
       const tipos = N.elem.filter(e => e.t === 'reto').map(e => e.tipo).sort().join(',');
-      if (tipos !== 'balanza,espejos,estanque,linternas,puente,sigilo') f.push('retos de ingenio: ' + tipos);
+      if (tipos !== 'balanza,candado,espejos,estanque,linternas,losasz,puente,secuencias,sigilo,trasvase') f.push('retos de ingenio: ' + tipos);
       N.elem.filter(e => e.t === 'reto').forEach(e => {
         if (e.tipo !== 'puente' && !N.muros.some(m => m.tipo === 'reja' && m.id === e.id)) f.push('reto sin reja ' + e.tipo);
         if (e.tipo === 'puente' && (!(e.piezas && e.piezas.length >= 5) || !Rl.solucionPuente({ u: e.u, piezas: e.piezas }) || !N.plat.some(p => p.tipo === 'puenteSeg' && p.id === e.id))) f.push('puente sin solución');
         if (e.tipo === 'balanza' && !Rl.balanzaSolucion(e.plan)) f.push('balanza sin solución');
         if ((e.tipo === 'estanque' || e.tipo === 'espejos') && !(e.vs && e.vs.length === e.etapas && e.etapas === 3)) f.push('tableros sin sortear ' + e.tipo);
         if (e.tipo === 'linternas' && !(e.xs.length === 4 && e.seq.length >= 5)) f.push('linternas mal');
+        if (e.tipo === 'losasz' && !(e.plan.etapas.length === 3 && e.plan.etapas.every(Boolean) && e.plan.etapas.every(Rl.losasValida))) f.push('losas sin camino');
+        if (e.tipo === 'secuencias' && !(e.plan.length === 3 && e.plan.every(q => q.opciones.length === 4 && q.opciones[q.correcta] !== undefined))) f.push('secuencias mal');
+        if (e.tipo === 'trasvase' && !(e.vs && e.vs.length === e.etapas && e.etapas === 3)) f.push('trasvase sin sortear');
+        if (e.tipo === 'candado' && !(e.plan.etapas.length === 3 && e.plan.etapas.every(q => q && Rl.candadoSoluciones(q).length === 1))) f.push('candado sin código único');
         if (e.tipo === 'sigilo' && !(e.esc.length === 3 && Rl.sigiloFactible({ escondites: e.esc.map(q => q - e.a0), espalda: e.espalda, aviso: e.aviso }, 200))) f.push('sigilo imposible');
       });
     }

@@ -219,7 +219,224 @@
     botones(s) { return [{ t: '↩ Quitar última', f: () => { if (!s.fin) { s.der.pop(); refrescarBotones(); } }, sec: 1, off: !s.der.length }, { t: '⟲ Vaciar plato', f: () => { if (!s.fin) { s.der = []; refrescarBotones(); } }, sec: 1, off: !s.der.length }, { t: '💡 Pista', f: () => this.pista(s), sec: 1 }]; }
   };
 
-  const DEFS = { puente: PUENTE, estanque: ESTANQUE, espejos: ESPEJOS, balanza: BALANZA };
+  // =====================================================================================================
+  // CAMINO DE LAS LOSAS (eje Z): Sakura camina en 8 direcciones por una sala de losas con números y pisa solo las de la regla, en orden
+  // =====================================================================================================
+  const LOSASZ = {
+    titulo: '🧭 CAMINO DE LAS LOSAS',
+    ayuda: 'Camina con las flechas o WASD (o toca el suelo). Pisa SOLO las losas de la regla, en orden. Si pisas una equivocada vuelves a la última buena.',
+    init(s, r) {
+      s.etapa = r.etapa || 0; s.total = r.plan.etapas.length; s.et = r.plan.etapas[s.etapa]; s.prog = 0; const et = s.et;
+      const TW = Math.min(124, Math.floor((CW - 50) / et.w)), TH = Math.min(Math.round(TW * .62), Math.floor((CH - 128) / et.h)); s.TW = TW; s.TH = TH; s.ox = Math.round((CW - et.w * TW) / 2); s.oy = 116;
+      s.px = (et.inicio % et.w) + .5; s.py = Math.floor(et.inicio / et.w) + .5; s.sec = 0; s.cur = et.inicio; s.hechas = []; s.obj = null; s.marcha = 0; s.flash = null; s.aturdida = 0; s.parp = 0; s.sp = Math.max(46, Math.min(112, TH * 1.8));
+    },
+    celdaDe(s, px, py) { const fx = px - Math.floor(px), fy = py - Math.floor(py); if (Math.abs(fx - .5) > .38 || Math.abs(fy - .5) > .38) return -1; return Math.floor(py) * s.et.w + Math.floor(px); },
+    paso(s, dt, t) {
+      if (s.fin) return; const et = s.et, tk = P.teclas || {}; s.aturdida = Math.max(0, s.aturdida - dt);
+      let dx = (tk.ArrowRight || tk.KeyD ? 1 : 0) - (tk.ArrowLeft || tk.KeyA ? 1 : 0), dy = (tk.ArrowDown || tk.KeyS ? 1 : 0) - (tk.ArrowUp || tk.KeyW ? 1 : 0), mov = false;
+      if (s.aturdida > 0) { dx = 0; dy = 0; s.obj = null; }
+      else if (dx || dy) { s.obj = null; } else if (s.obj) { const ex = s.obj.x - s.px, ey = s.obj.y - s.py, d = Math.hypot(ex, ey); if (d < .06) s.obj = null; else { dx = ex / d; dy = ey / d; } }
+      if (dx || dy) { const m = Math.hypot(dx, dy), v = 2.5 * dt; dx /= m; dy /= m; s.px = clamp(s.px + dx * v, .22, et.w - .22); s.py = clamp(s.py + dy * v, .22, et.h - .22); mov = true; s.marcha += v; s.sec = ((Math.round(Math.atan2(dx, -dy) / (Math.PI / 4)) % 8) + 8) % 8; }
+      s.mueve = mov; const cur = this.celdaDe(s, s.px, s.py);
+      if (cur >= 0 && cur !== s.cur) {
+        s.cur = cur; const RLg = RL(), r = RLg.losasPisar(et, s.prog, cur);
+        if (r.res === 'ok') {
+          s.prog = r.prog; s.hechas.push(cur); sfx(s.prog >= et.n ? 'acierto' : 'paso'); decir('¡Bien! ' + et.celdas[cur] + (s.prog < et.n ? ' · ahora, ¿cuál sigue?' : ' · ¡completaste el camino!'));
+          if (s.prog >= et.n) { s.fin = performance.now(); const ult = s.etapa + 1 >= s.total; s.accion = () => { s.r.etapa = s.etapa + 1; if (ult) api.resolver(s.r); else P._siguiente(); }; if (!ult) s.noCierra = true; }
+          refrescarBotones();
+        } else if (r.res === 'mal') {
+          contarError(s); sfx('error'); s.flash = { i: cur, hasta: t + .9 }; s.aturdida = .55; s.obj = null; const ref = RLg.losasRefugio(et, s.prog); s.px = (ref % et.w) + .5; s.py = Math.floor(ref / et.w) + .5; s.cur = ref;
+          decir('¡' + et.celdas[cur] + ' no es! Vuelves a la última losa buena. Piensa: ¿qué número sigue?');
+        }
+      }
+    },
+    pos(s, gx, gy) { return [s.ox + gx * s.TW, s.oy + gy * s.TH]; },
+    sprite(s, t) {   // sectores de 45° (0 espalda · 1 3/4 esp. der · 2 lado der · 3 3/4 frente der · 4 frente · 5 3/4 frente izq · 6 lado izq · 7 3/4 esp. izq)
+      const V = ['vista_espalda', 'vista_tres_cuartos_der_espalda', 'vista_lado_der', 'vista_tres_cuartos_der_frente', 'vista_frente', 'vista_tres_cuartos_izq_frente', 'vista_lado_izq', 'vista_tres_cuartos_izq_espalda'], sec = s.sec;
+      if (!s.mueve) return { n: V[sec], flip: false };
+      const k = Math.floor(s.marcha * 5);
+      if (sec === 2 || sec === 6) return { n: 'run_lado_0' + (1 + k % 8), flip: sec === 6 };
+      if (sec === 0) return { n: 'espalda_correr_' + (k % 2 ? 'b' : 'a'), flip: false };
+      if (sec === 4) return { n: 'frente_correr_' + (k % 2 ? 'b' : 'a'), flip: false };
+      return { n: V[sec], flip: false, bote: Math.abs(Math.sin(s.marcha * 9)) * 4 };
+    },
+    pintar(g, s, t) {
+      fondo(g); const et = s.et, TW = s.TW, TH = s.TH, RLg = RL(), sig = et.camino[s.prog];
+      texto(g, 'Etapa ' + (s.etapa + 1) + '/' + s.total + ' · Losas ' + s.prog + '/' + et.n, CW / 2, 18, 17, '#ffe27a');
+      texto(g, et.texto, CW / 2, 44, 15, '#c9b8ff');
+      const vals = s.hechas.map(i => et.celdas[i]); texto(g, vals.length ? vals.join('  →  ') + '  →  ?' : 'Tu camino: ?', CW / 2, 70, 19, '#7dff9a');
+      // suelo de la sala (un marco oscuro, y debajo las losas)
+      g.fillStyle = 'rgba(8,4,28,.55)'; g.fillRect(s.ox - 8, s.oy - 8, et.w * TW + 16, et.h * TH + 16);
+      for (let y = 0; y < et.h; y++) for (let x = 0; x < et.w; x++) {
+        const i = y * et.w + x, px = s.ox + x * TW, py = s.oy + y * TH, hecha = s.hechas.indexOf(i) >= 0, ini = i === et.inicio, fl = s.flash && s.flash.i === i && t < s.flash.hasta;
+        if (!dibImg(g, 'losa', px + 3, py + 2, TW - 6, TH - 4)) losaCelda(g, px, py, Math.min(TW, TH * 1.6), '#7d8795');
+        g.save(); if (hecha || ini) { g.fillStyle = hecha ? 'rgba(80,255,130,.38)' : 'rgba(255,210,60,.28)'; g.fillRect(px + 3, py + 2, TW - 6, TH - 4); } if (fl) { g.fillStyle = 'rgba(255,60,50,' + (.55 * (s.flash.hasta - t) / .9 + .15) + ')'; g.fillRect(px + 3, py + 2, TW - 6, TH - 4); } g.restore();
+        if (ini) texto(g, '⛩ INICIO', px + TW / 2, py + TH / 2, Math.round(TH * .32), '#ffe27a');
+        else texto(g, String(et.celdas[i]), px + TW / 2, py + TH / 2 + 1, Math.round(TH * (hecha ? .5 : .56)), hecha ? '#d8ffe0' : fl ? '#ffd0c8' : '#ffffff');
+      }
+      if (s.pista && t < s.pista.hasta && sig !== undefined) { const px = s.ox + (sig % et.w) * TW, py = s.oy + Math.floor(sig / et.w) * TH; g.save(); g.strokeStyle = 'rgba(255,226,122,' + (.6 + .4 * Math.sin(t * 10)) + ')'; g.lineWidth = 4; g.shadowColor = '#ffe27a'; g.shadowBlur = 14; g.strokeRect(px + 4, py + 3, TW - 8, TH - 6); g.restore(); }
+      if (s.obj) { const [ox, oy] = this.pos(s, s.obj.x, s.obj.y); g.save(); g.strokeStyle = 'rgba(255,255,255,.55)'; g.lineWidth = 2; g.beginPath(); g.ellipse(ox, oy, 11, 5, 0, 0, 7); g.stroke(); g.restore(); }
+      // Sakura (sprites de assets/characters/sakura_persp, los mismos que usa el Nivel 6)
+      const [sx, sy] = this.pos(s, s.px, s.py); g.save(); g.fillStyle = 'rgba(0,0,0,.35)'; g.beginPath(); g.ellipse(sx, sy, s.sp * .17, s.sp * .06, 0, 0, 7); g.fill(); g.restore();
+      const sp = this.sprite(s, t), m = img('sk_' + sp.n);
+      if (m && m.ax !== undefined) { const k = s.sp / 492, w = m.width * k, h = m.height * k, bote = sp.bote || 0; g.save(); g.translate(sx, sy - bote); if (s.aturdida > 0 && Math.floor(t * 14) % 2) g.globalAlpha = .45; if (sp.flip) g.scale(-1, 1); g.drawImage(m, -m.ax * k, -m.ay * k, w, h); g.restore(); }
+      else { g.save(); g.font = Math.round(s.sp * .7) + 'px serif'; g.textAlign = 'center'; g.textBaseline = 'bottom'; g.fillText('🥷', sx, sy + 4); g.restore(); }
+    },
+    clic(s, x, y) { if (s.fin) return; const et = s.et; s.obj = { x: clamp((x - s.ox) / s.TW, .25, et.w - .25), y: clamp((y - s.oy) / s.TH, .25, et.h - .25) }; },
+    mover(s, dx, dy) { if (s.fin) return; s.obj = { x: clamp(s.px + dx * .95, .25, s.et.w - .25), y: clamp(s.py + dy * .95, .25, s.et.h - .25) }; },
+    pista(s) {
+      if (s.fin) return; contarPista(s); const et = s.et, sig = et.camino[s.prog]; s.pista = { hasta: ahora() + 3.5 };
+      decir('Pista: ' + (s.prog ? 'mira los números que ya pisaste (' + s.hechas.map(i => et.celdas[i]).join(', ') + ') y busca el que sigue. La losa que brilla es la buena.' : 'el primer número de la regla es ' + RL().losasValor(et.regla, 0) + '. La losa que brilla es la buena.'));
+    },
+    tecla(s, code) { if (code === 'KeyH') this.pista(s); },
+    botones(s) { return [{ t: '◀', f: () => this.mover(s, -1, 0), pad: 1 }, { t: '▲', f: () => this.mover(s, 0, -1), pad: 1 }, { t: '▼', f: () => this.mover(s, 0, 1), pad: 1 }, { t: '▶', f: () => this.mover(s, 1, 0), pad: 1 }, { t: '💡 Pista', f: () => this.pista(s), sec: 1 }]; }
+  };
+
+  // =====================================================================================================
+  // TALLER DE SELLOS: completa tres secuencias (dibujos, suma constante y una regla más difícil)
+  // =====================================================================================================
+  const SECUENCIAS = {
+    titulo: '📜 TALLER DE SELLOS',
+    ayuda: 'Cada pergamino tiene un hueco. Descubre la regla y toca la opción que lo completa (o pulsa 1, 2, 3 o 4).',
+    init(s, r) { s.etapa = r.etapa || 0; s.total = r.plan.length; s.q = r.plan[s.etapa]; s.mal = []; s.ok = false; s.caj = []; s.pistaN = 0; },
+    pintar(g, s, t) {
+      fondo(g); const q = s.q, n = q.items.length, cel = Math.min(78, Math.floor((CW - 60) / n)), x0 = Math.round((CW - n * cel) / 2), y0 = 92;
+      texto(g, 'Pergamino ' + (s.etapa + 1) + '/' + s.total, CW / 2, 18, 17, '#ffe27a'); texto(g, q.titulo, CW / 2, 46, 20, '#ffffff');
+      g.save(); g.fillStyle = 'rgba(232,214,168,.92)'; g.strokeStyle = '#8a5a2b'; g.lineWidth = 4; g.beginPath(); if (g.roundRect) g.roundRect(x0 - 14, y0 - 12, n * cel + 28, cel + 24, 14); else g.rect(x0 - 14, y0 - 12, n * cel + 28, cel + 24); g.fill(); g.stroke(); g.restore();
+      q.items.forEach((v, i) => {
+        const x = x0 + i * cel, hueco = i === q.hueco, lleno = hueco && s.ok;
+        if (hueco && !s.ok) { g.save(); g.setLineDash([6, 5]); g.strokeStyle = 'rgba(138,90,43,' + (.6 + .4 * Math.sin(t * 5)) + ')'; g.lineWidth = 3; g.strokeRect(x + 4, y0 + 2, cel - 8, cel - 8); g.restore(); texto(g, '?', x + cel / 2, y0 + cel / 2 - 2, Math.round(cel * .6), '#8a5a2b'); return; }
+        const val = lleno ? q.respuesta : v; this.ficha(g, q, val, x, y0, cel, lleno, t);
+      });
+      const no = q.opciones.length, ow = 120, gap = 22, ox = Math.round((CW - (no * ow + (no - 1) * gap)) / 2), oy = 218; s.caj = [];
+      texto(g, s.ok ? '¡Sello completo!' : '¿Cuál completa el pergamino?', CW / 2, 196, 17, s.ok ? '#7dff9a' : '#c9b8ff');
+      q.opciones.forEach((v, i) => {
+        const x = ox + i * (ow + gap), mal = s.mal.indexOf(i) >= 0, ok = s.ok && i === q.correcta, pis = s.pista && s.pista.i === i && t < s.pista.hasta;
+        g.save(); g.fillStyle = ok ? 'rgba(80,255,130,.3)' : mal ? 'rgba(255,70,60,.28)' : 'rgba(255,255,255,.09)'; g.strokeStyle = pis ? 'rgba(255,226,122,' + (.6 + .4 * Math.sin(t * 10)) + ')' : ok ? '#7dff9a' : mal ? '#ff7a6a' : 'rgba(255,201,60,.55)'; g.lineWidth = pis ? 5 : 3; g.beginPath(); if (g.roundRect) g.roundRect(x, oy, ow, 150, 14); else g.rect(x, oy, ow, 150); g.fill(); g.stroke(); g.restore();
+        this.ficha(g, q, v, x + (ow - 84) / 2, oy + 22, 84, false, t, mal ? .35 : 1); texto(g, String(i + 1), x + 14, oy + 16, 15, 'rgba(255,255,255,.6)');
+        s.caj.push({ x, y: oy, w: ow, h: 150, i });
+      });
+      if (s.ok) texto(g, q.explica, CW / 2, 400, 15, '#ffe27a');
+    },
+    ficha(g, q, v, x, y, cel, lleno, t, a) {
+      g.save(); if (a !== undefined) g.globalAlpha = a;
+      if (q.tipo === 'simbolos') { const bob = lleno ? Math.sin(t * 6) * 2 : 0; if (!dibImg(g, 'bur_' + v, x + 3, y + 3 + bob, cel - 6, cel - 6)) texto(g, String(v).slice(0, 3), x + cel / 2, y + cel / 2, 16, '#3a2410'); }
+      else { g.fillStyle = lleno ? 'rgba(80,255,130,.5)' : 'rgba(255,255,255,.55)'; g.strokeStyle = '#8a5a2b'; g.lineWidth = 2; g.beginPath(); if (g.roundRect) g.roundRect(x + 4, y + 4, cel - 8, cel - 8, 10); else g.rect(x + 4, y + 4, cel - 8, cel - 8); g.fill(); g.stroke(); texto(g, String(v), x + cel / 2, y + cel / 2 + 1, String(v).length > 2 ? Math.round(cel * .36) : Math.round(cel * .46), '#3a2410'); }
+      g.restore();
+    },
+    elegir(s, i) {
+      if (s.fin || s.ok || s.mal.indexOf(i) >= 0 || i < 0 || i >= s.q.opciones.length) return;
+      if (RL().secResuelve(s.q, i)) {
+        s.ok = true; s.fin = performance.now(); const ult = s.etapa + 1 >= s.total; sfx('acierto'); decir('¡Correcto! ' + s.q.explica);
+        s.accion = () => { s.r.etapa = s.etapa + 1; if (ult) api.resolver(s.r); else P._siguiente(); }; if (!ult) s.noCierra = true; s.fin += 1400;   // un respiro más largo para leer la regla
+      } else { s.mal.push(i); contarError(s); sfx('error'); decir('Ese no encaja. Mira cómo cambia cada paso y prueba otra.'); }
+      refrescarBotones();
+    },
+    clic(s, x, y) { const h = s.caj.find(q => x >= q.x && x <= q.x + q.w && y >= q.y && y <= q.y + q.h); if (h) this.elegir(s, h.i); },
+    pista(s) {
+      if (s.fin) return; contarPista(s); s.pistaN++; const q = s.q;
+      if (s.pistaN === 1) decir(q.tipo === 'simbolos' ? 'Pista: los dibujos se repiten en grupos. ¿Cuántos dibujos tiene cada grupo?' : 'Pista: mira cuánto cambia de un número al siguiente (la diferencia o cuántas veces crece).');
+      else { s.pista = { i: q.correcta, hasta: ahora() + 3.5 }; decir('Pista: ' + q.explica + ' La opción que brilla completa el sello.'); }
+    },
+    tecla(s, code) { const m = { Digit1: 0, Digit2: 1, Digit3: 2, Digit4: 3, Numpad1: 0, Numpad2: 1, Numpad3: 2, Numpad4: 3 }[code]; if (m !== undefined) this.elegir(s, m); },
+    botones(s) { return [{ t: '💡 Pista', f: () => this.pista(s), sec: 1 }]; }
+  };
+
+  // =====================================================================================================
+  // POZO DE LOS FRASCOS: medir litros exactos con dos frascos sin marcas
+  // =====================================================================================================
+  const TV_ETIQ = { llenarA: '🪣 Llenar A', llenarB: '🪣 Llenar B', vaciarA: '💧 Vaciar A', vaciarB: '💧 Vaciar B', AaB: 'A ➜ B', BaA: 'B ➜ A' };
+  const TRASVASE = {
+    titulo: '🏺 POZO DE LOS FRASCOS',
+    ayuda: 'Los frascos no tienen marcas. Llena, vacía o vierte de uno al otro (se detiene cuando uno se llena o el otro se vacía) hasta dejar EXACTAMENTE la meta en un frasco.',
+    init(s, r) { const RLg = RL(); s.etapa = r.etapa || 0; s.total = r.etapas || RLg.TRASVASE_TIERS.length; const q = RLg.tableroTrasvase(s.etapa, (r.vs || [])[s.etapa]); s.st = RLg.tvNuevo(q.a, q.b, q.m); s.da = 0; s.db = 0; s.min = RLg.tvPasosMin(q.a, q.b, q.m); s.hl = null; },
+    pintar(g, s, t) {
+      fondo(g); const st = s.st; s.da += (st.x - s.da) * .18; s.db += (st.y - s.db) * .18; const esc = Math.min(30, 250 / st.b);
+      texto(g, 'Etapa ' + (s.etapa + 1) + '/' + s.total + ' · Pasos ' + st.pasos, CW / 2, 18, 17, '#ffe27a');
+      texto(g, 'META: ' + st.m + ' litros en un frasco', CW / 2, 52, 24, '#7dff9a'); dibImg(g, 'frasco_luz', CW / 2 + 160, 30, 40);
+      [[st.a, s.da, 'A', 190], [st.b, s.db, 'B', 470]].forEach(([cap, niv, nom, cx]) => {
+        const alto = cap * esc, w = 92, y1 = 366, y0 = y1 - alto, meta = (nom === 'A' ? st.x : st.y) === st.m;
+        g.save(); g.fillStyle = 'rgba(160,210,255,.12)'; g.strokeStyle = meta ? '#7dff9a' : '#bfe3ff'; g.lineWidth = meta ? 5 : 3; if (meta) { g.shadowColor = '#7dff9a'; g.shadowBlur = 18; }
+        g.beginPath(); if (g.roundRect) g.roundRect(cx - w / 2, y0, w, alto, 12); else g.rect(cx - w / 2, y0, w, alto); g.fill(); g.stroke(); g.restore();
+        const nh = niv * esc; if (nh > .5) { g.save(); g.beginPath(); if (g.roundRect) g.roundRect(cx - w / 2 + 3, y0 + 2, w - 6, alto - 4, 10); else g.rect(cx - w / 2 + 3, y0 + 2, w - 6, alto - 4); g.clip(); const gr = g.createLinearGradient(0, y1 - nh, 0, y1); gr.addColorStop(0, '#6fd0ff'); gr.addColorStop(1, '#2a7fd6'); g.fillStyle = gr; const ola = Math.sin(t * 3 + cx) * 1.6; g.fillRect(cx - w / 2, y1 - nh + ola, w, nh + 4); g.fillStyle = 'rgba(255,255,255,.35)'; g.fillRect(cx - w / 2, y1 - nh + ola, w, 3); g.restore(); }
+        g.save(); g.strokeStyle = 'rgba(255,255,255,.35)'; g.lineWidth = 1.5; g.font = '12px Inter,sans-serif'; g.fillStyle = 'rgba(255,255,255,.5)'; g.textAlign = 'left'; for (let i = 1; i < cap; i++) { const yy = y1 - i * esc; g.beginPath(); g.moveTo(cx + w / 2 - 12, yy); g.lineTo(cx + w / 2, yy); g.stroke(); } g.restore();
+        texto(g, 'Frasco ' + nom + ' · cap. ' + cap, cx, y1 + 22, 16, '#c9b8ff'); texto(g, (nom === 'A' ? st.x : st.y) + ' L', cx, y0 - 16, 22, meta ? '#7dff9a' : '#ffffff');
+      });
+      texto(g, 'Se puede lograr en ' + s.min + ' pasos. ¿Y tú?', CW / 2, 414, 14, 'rgba(201,184,255,.8)');
+    },
+    hacer(s, acc) {
+      if (s.fin) return; const RLg = RL(); s.hl = null;
+      if (!RLg.tvAccion(s.st, acc)) { sfx('error'); decir('Eso no cambia nada: elige otra acción'); return; }
+      sfx('paso'); decir('Frasco A: ' + s.st.x + ' L · Frasco B: ' + s.st.y + ' L');
+      if (RLg.tvResuelto(s.st)) { s.fin = performance.now(); const ult = s.etapa + 1 >= s.total; sfx('acierto'); decir('¡Exacto! ' + s.st.m + ' litros en ' + s.st.pasos + ' pasos' + (s.st.pasos <= s.min ? ' (¡el mínimo!)' : '')); s.accion = () => { s.r.etapa = s.etapa + 1; if (ult) api.resolver(s.r); else P._siguiente(); }; if (!ult) s.noCierra = true; }
+      refrescarBotones();
+    },
+    reiniciar(s) { if (s.fin) return; contarError(s); s.st = RL().tvNuevo(s.st.a, s.st.b, s.st.m); s.hl = null; decir('Frascos vaciados: empieza de nuevo'); refrescarBotones(); },
+    pista(s) {
+      if (s.fin) return; contarPista(s); const c = RL().tvCamino(s.st); if (!c || !c.acc) { decir('Pista: desde aquí no hay salida corta. Prueba Reiniciar'); sfx('error'); return; }
+      s.hl = c.acc; decir('Pista: ' + TV_ETIQ[c.acc].replace(/^\S+ /, '') + ' (faltan ' + c.pasos + ' pasos como mínimo). El botón con ⭐ es el que sigue.'); refrescarBotones();
+    },
+    tecla(s, code) { const m = { Digit1: 'llenarA', Digit2: 'llenarB', Digit3: 'vaciarA', Digit4: 'vaciarB', Digit5: 'AaB', Digit6: 'BaA' }[code]; if (m) this.hacer(s, m); else if (code === 'KeyR') this.reiniciar(s); },
+    clic() { },
+    botones(s) { const L = RL().TV_ACCIONES.map(a => ({ t: (s.hl === a ? '⭐ ' : '') + TV_ETIQ[a], f: () => this.hacer(s, a), hl: s.hl === a })); return L.concat([{ t: '⟲ Reiniciar', f: () => this.reiniciar(s), sec: 1 }, { t: '💡 Pista', f: () => this.pista(s), sec: 1 }]); }
+  };
+
+  // =====================================================================================================
+  // CANDADO DEL SENSEI: deduce el código con las pistas (cada pista es verdadera; solo un código cumple todas)
+  // =====================================================================================================
+  const CANDADO = {
+    titulo: '🔐 CANDADO DEL SENSEI',
+    ayuda: 'Gira las ruedas (flechas ▲▼ o toca) hasta que el código cumpla TODAS las pistas del sensei. ◀ ▶ cambian de rueda. Pulsa ABRIR para probar.',
+    init(s, r) { s.etapa = r.etapa || 0; s.total = r.plan.etapas.length; s.p = r.plan.etapas[s.etapa]; s.v = new Array(s.p.d).fill(s.p.min); s.sel = 0; s.caj = []; s.pistaN = 0; s.rojas = []; },
+    cumple(s) { const RLg = RL(); return s.p.pistas.map(q => RLg.candadoCumple(q, s.v)); },
+    pintar(g, s, t) {
+      fondo(g); const p = s.p, cum = this.cumple(s); s.caj = [];
+      texto(g, 'Candado ' + (s.etapa + 1) + '/' + s.total + ' · ' + p.d + ' cifras del ' + p.min + ' al ' + p.max + (p.distintas ? ' (sin repetir)' : ' (pueden repetirse)'), CW / 2, 18, 16, '#ffe27a');
+      dibImg(g, 'maestro_sensei', 18, 44, 92); texto(g, '«Estas pistas', 64, 176, 14, '#c9b8ff'); texto(g, 'no mienten.»', 64, 194, 14, '#c9b8ff');
+      p.pistas.forEach((q, i) => {
+        const y = 62 + i * 36, ok = cum[i], hl = s.rojas.indexOf(i) >= 0; g.save(); g.fillStyle = hl ? 'rgba(255,90,70,.28)' : ok ? 'rgba(80,255,130,.14)' : 'rgba(255,255,255,.07)'; g.strokeStyle = hl ? '#ff7a6a' : ok ? 'rgba(125,255,154,.55)' : 'rgba(255,201,60,.4)'; g.lineWidth = 2; g.beginPath(); if (g.roundRect) g.roundRect(130, y - 15, CW - 150, 30, 8); else g.rect(130, y - 15, CW - 150, 30); g.fill(); g.stroke(); g.restore();
+        texto(g, (i + 1) + '.', 148, y, 15, '#ffe27a'); texto(g, q.txt, 164, y, 14, '#ffffff', 'left'); texto(g, ok ? '✔' : '·', CW - 36, y, 16, ok ? '#7dff9a' : 'rgba(255,255,255,.35)');
+      });
+      const dw = 74, gap = 18, n = p.d, x0 = Math.round((CW - (n * dw + (n - 1) * gap)) / 2), y0 = 282;
+      dibImg(g, 'caja_piedra', x0 - 96, y0 - 6, 70); dibImg(g, 'llave_dorada', x0 + n * (dw + gap) + 6, y0 - 12, 52);
+      for (let i = 0; i < n; i++) {
+        const x = x0 + i * (dw + gap), sel = i === s.sel, ok = this.vistoBien(s, i);
+        g.save(); g.fillStyle = 'rgba(10,6,34,.85)'; g.strokeStyle = sel ? '#ffe27a' : 'rgba(255,201,60,.45)'; g.lineWidth = sel ? 4 : 2; g.beginPath(); if (g.roundRect) g.roundRect(x, y0, dw, 100, 12); else g.rect(x, y0, dw, 100); g.fill(); g.stroke(); g.restore();
+        texto(g, '▲', x + dw / 2, y0 + 16, 20, sel ? '#ffe27a' : '#c9b8ff'); texto(g, String(s.v[i]), x + dw / 2, y0 + 52, 44, ok ? '#7dff9a' : '#ffffff'); texto(g, '▼', x + dw / 2, y0 + 88, 20, sel ? '#ffe27a' : '#c9b8ff');
+        s.caj.push({ x, y: y0, w: dw, h: 50, i, d: 1 }, { x, y: y0 + 50, w: dw, h: 50, i, d: -1 });
+      }
+      if (s.fin) { g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = 'rgba(125,255,154,' + (.12 + .08 * Math.sin(t * 6)) + ')'; g.fillRect(0, 0, CW, CH); g.restore(); texto(g, '¡CLIC! El candado se abre', CW / 2, 250, 24, '#7dff9a'); }
+    },
+    vistoBien(s, i) { return !!s.abre && s.abre[i]; },
+    girar(s, i, d) { if (s.fin) return; const p = s.p, n = p.max - p.min + 1; s.v[i] = ((s.v[i] - p.min + d + n) % n) + p.min; s.sel = i; s.abre = null; s.rojas = []; sfx('paso'); refrescarBotones(); },
+    probar(s) {
+      if (s.fin) return; const p = s.p, rep = p.distintas && new Set(s.v).size !== s.v.length;
+      if (rep) { contarError(s); sfx('error'); decir('En este candado las cifras NO se repiten'); return; }
+      const cum = this.cumple(s), mal = []; cum.forEach((c, i) => { if (!c) mal.push(i); });
+      if (!mal.length) {
+        s.fin = performance.now(); const ult = s.etapa + 1 >= s.total; s.abre = s.v.map(() => true); sfx('acierto'); decir('¡Abierto! El código era ' + s.v.join('') + ' y cumple todas las pistas');
+        s.accion = () => { s.r.etapa = s.etapa + 1; if (ult) api.resolver(s.r); else P._siguiente(); }; if (!ult) s.noCierra = true;
+      } else { contarError(s); sfx('error'); s.rojas = mal.slice(0, 2); decir('No abre: no cumple la pista ' + (mal[0] + 1) + (mal.length > 1 ? ' (y otras ' + (mal.length - 1) + ')' : '') + '. Léela despacio y ajusta.'); }
+      refrescarBotones();
+    },
+    pista(s) {
+      if (s.fin) return; contarPista(s); s.pistaN++; const cum = this.cumple(s), k = cum.indexOf(false);
+      if (s.pistaN === 1 || k < 0) { if (k >= 0) { s.rojas = [k]; decir('Pista: empieza por la pista ' + (k + 1) + ': «' + s.p.pistas[k].txt + '»'); } else decir('Pista: ya cumples todas las pistas, pulsa ABRIR'); }
+      else { const i = s.v.findIndex((v, j) => v !== s.p.codigo[j]); if (i >= 0) { s.sel = i; decir('Pista: la ' + ORDN[i] + ' rueda va en ' + s.p.codigo[i]); } }
+    },
+    clic(s, x, y) { const h = s.caj.find(q => x >= q.x && x <= q.x + q.w && y >= q.y && y <= q.y + q.h); if (h) this.girar(s, h.i, h.d); },
+    tecla(s, code) {
+      if (code === 'ArrowLeft' || code === 'KeyA') s.sel = (s.sel + s.v.length - 1) % s.v.length; else if (code === 'ArrowRight' || code === 'KeyD') s.sel = (s.sel + 1) % s.v.length;
+      else if (code === 'ArrowUp' || code === 'KeyW') this.girar(s, s.sel, 1); else if (code === 'ArrowDown' || code === 'KeyS') this.girar(s, s.sel, -1);
+      else if (code === 'Enter' || code === 'Space') this.probar(s);
+      else if (/^(Digit|Numpad)\d$/.test(code)) { const d = +code.slice(-1); if (d >= s.p.min && d <= s.p.max) { s.v[s.sel] = d; s.abre = null; s.rojas = []; sfx('paso'); s.sel = Math.min(s.v.length - 1, s.sel + 1); refrescarBotones(); } }
+    },
+    botones(s) { return [{ t: '🔓 ¡ABRIR!', f: () => this.probar(s) }, { t: '💡 Pista', f: () => this.pista(s), sec: 1 }]; }
+  };
+  const ORDN = ['primera', 'segunda', 'tercera', 'cuarta'];
+
+
+  const DEFS = { puente: PUENTE, estanque: ESTANQUE, espejos: ESPEJOS, balanza: BALANZA, losasz: LOSASZ, secuencias: SECUENCIAS, trasvase: TRASVASE, candado: CANDADO };
 
   // ---------- ventana ----------
   const CSS = '#n1RetoPanel{z-index:6}#n1RetoPanel .rtCaja{width:min(800px,97vw)}#n1RetoPanel canvas{display:block;margin:8px auto;width:100%;height:auto;max-height:58vh;object-fit:contain;border:2px solid rgba(255,201,60,.45);border-radius:12px;touch-action:none;cursor:pointer;background:#1c1747}' +
@@ -228,10 +445,10 @@
   function decir(t) { if (st) st.msg = t; if (msgEl) msgEl.textContent = t; }
   function refrescarBotones() {
     if (!btnsEl || !def || !st) return; btnsEl.innerHTML = ''; const lista = def.botones(st).concat([{ t: '✖ Salir', f: () => P.cerrar(), sec: 1 }]); let pad = null;
-    lista.forEach(b => { const e = document.createElement('button'); e.type = 'button'; e.className = 'n1Btn' + (b.sec ? ' sec' : ''); e.textContent = b.t; if (b.off) e.disabled = true; e.addEventListener('click', ev => { ev.preventDefault(); b.f(); }); if (b.pad) { if (!pad) { pad = document.createElement('div'); pad.className = 'rtPad'; btnsEl.appendChild(pad); } pad.appendChild(e); } else btnsEl.appendChild(e); });
+    lista.forEach(b => { const e = document.createElement('button'); e.type = 'button'; e.className = 'n1Btn' + (b.sec ? ' sec' : ''); e.textContent = b.t; if (b.off) e.disabled = true; if (b.hl) e.style.outline = '3px solid #ffe27a'; e.addEventListener('click', ev => { ev.preventDefault(); b.f(); }); if (b.pad) { if (!pad) { pad = document.createElement('div'); pad.className = 'rtPad'; btnsEl.appendChild(pad); } pad.appendChild(e); } else btnsEl.appendChild(e); });
   }
   function bucle() {
-    if (!st) return; const t = performance.now() / 1000; try { def.pintar(c, st, t); } catch (e) { console.warn('[retos] dibujo', e); }
+    if (!st) return; const t = performance.now() / 1000, dt = Math.min(.05, t - (st.tPrev || t)); st.tPrev = t; if (def.paso) { try { def.paso(st, dt, t); } catch (e) { console.warn('[retos] paso', e); } } if (!st) return; try { def.pintar(c, st, t); } catch (e) { console.warn('[retos] dibujo', e); }
     if (st.fin && performance.now() - st.fin > 1200) avanzar();
     raf = requestAnimationFrame(bucle);
   }
@@ -250,14 +467,16 @@
     tituloEl = el.querySelector('h2'); msgEl = el.querySelector('.rtMsg'); btnsEl = el.querySelector('.rtBtns'); cv = el.querySelector('canvas'); c = cv.getContext('2d'); el.setAttribute('aria-label', tipo.titulo);
     cv.addEventListener('pointerdown', ev => { ev.preventDefault(); if (!st) return; const rc = cv.getBoundingClientRect(); def.clic(st, (ev.clientX - rc.left) * CW / rc.width, (ev.clientY - rc.top) * CH / rc.height); });
     el.addEventListener('pointerdown', ev => ev.stopPropagation());
-    montar(r); raf = requestAnimationFrame(bucle);
+    P.teclas = {}; if (window.addEventListener) window.addEventListener('keyup', alSoltar, true); montar(r); raf = requestAnimationFrame(bucle);
   };
   P.cerrar = function () {
-    if (!st) return; cancelAnimationFrame(raf); raf = 0; const s = api && api.S(); if (s) s.eligiendo = prevEleg; if (el) el.remove(); el = null; st = null; def = null; cv = null; c = null;
+    if (!st) return; if (window.removeEventListener) window.removeEventListener('keyup', alSoltar, true); P.teclas = {}; cancelAnimationFrame(raf); raf = 0; const s = api && api.S(); if (s) s.eligiendo = prevEleg; if (el) el.remove(); el = null; st = null; def = null; cv = null; c = null;
     if (api) Object.keys(api.core.keys).forEach(k => { api.core.keys[k] = 0; });
   };
+  P.teclas = {};
+  const alSoltar = e => { delete P.teclas[e.code]; };
   P.tecla = function (e) {
-    if (!st || !def) return; if (e.code === 'Escape' || e.code === 'KeyQ') { P.cerrar(); return; } def.tecla(st, e.code);
+    if (!st || !def) return; if (e.code === 'Escape' || e.code === 'KeyQ') { P.cerrar(); return; } P.teclas[e.code] = 1; def.tecla(st, e.code);
   };
   P._defs = DEFS; P._ventana = () => ({ st, def, avanzar });   // para pruebas
 })();

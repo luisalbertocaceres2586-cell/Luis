@@ -1,6 +1,6 @@
-# Retos de ingenio del Nivel 1 (v2)
+# Retos de ingenio del Nivel 1 (v3)
 
-Seis retos de pensar que salen **solo en el Nivel 1** (`params.retos`, lo activa `motor.js` cuando no es Nivel 2). Cada uno abre una reja o cruza un abismo y da 5 pergaminos. Al resolver los seis hay un corazón extra y el título «Maestro del ingenio».
+Diez retos de pensar que salen **solo en el Nivel 1** (`params.retos`, lo activa `motor.js` cuando no es Nivel 2): 4 en el bosque, 3 en la cueva y 3 en el templo. Cada uno abre una reja o cruza un abismo y da 5 pergaminos. Al resolver los diez hay un corazón extra y el título «Maestro del ingenio».
 
 | Reto | Zona | Cómo se juega | Dónde vive |
 |---|---|---|---|
@@ -10,12 +10,16 @@ Seis retos de pensar que salen **solo en el Nivel 1** (`params.retos`, lo activa
 | Linternas | cueva | en el mundo: repetir con tajo/shuriken el orden de luces (3, 4, 5) | `pasoLinternas` |
 | Santuario de espejos | cueva | ventana: girar espejos hasta encender todos los cristales, 3 etapas | panel `espejos` |
 | Balanza del dojo | templo | ventana: `tabla × k` a la izquierda, pesas de 1, 2, 5, 10 a la derecha | panel `balanza` |
+| **Camino de las losas** | bosque | ventana en 3 etapas: **Sakura camina en 8 direcciones (eje Z)** por una sala de losas numeradas y pisa SOLO las de la regla, en orden (tabla, serie que suma de a d, cuadrados o triangulares). Pisar mal la devuelve a la última losa buena. Teclado, toque en el suelo o botones ◀▲▼▶ | panel `losasz` |
+| **Taller de sellos** | templo | ventana, 3 pergaminos con un hueco y 4 opciones: patrón de dibujos (burbujas del Nivel 8), serie que suma siempre lo mismo y una regla más difícil (×, diferencias crecientes, cuadrados, sube-y-baja) | panel `secuencias` |
+| **Pozo de los frascos** | cueva | ventana, 3 etapas: dos frascos sin marcas, llenar/vaciar/verter hasta medir los litros exactos. Cada etapa pide más pasos (comprobado con búsqueda en anchura) | panel `trasvase` |
+| **Candado del sensei** | templo | ventana, 3 candados (3, 3 y 4 cifras): pistas verdaderas del sensei, solo un código las cumple todas. Si falla, dice qué pista no se cumple | panel `candado` |
 
 ## Archivos
 - `engine/nivel1/retos-logica.js`: lógica pura (tableros, planes sorteados, solucionadores y pistas). Sin DOM. La usan el generador y las pruebas.
 - `engine/nivel1/retos-ingenio.js`: simulación y dibujo en el mundo (`window.N1ret`), enganchado desde `elementos.js`.
 - `engine/nivel1/retos-paneles.js`: las ventanas (`window.N1retPan`). Mientras están abiertas el juego queda en pausa (`s.eligiendo`) y `motor.js` les pasa las teclas.
-- `engine/nivel1/gen-nivel.js`: módulos `puenteBambu`, `estanque`, `espejosRayo`, `balanzaDojo`, `linternas`, `sigilo` y su validación.
+- `engine/nivel1/gen-nivel.js`: módulos `puenteBambu`, `estanque`, `espejosRayo`, `balanzaDojo`, `linternas`, `sigilo`, `losasZ`, `secuencias`, `trasvase`, `candado` y su validación.
 - `assets/nivel1/retos/`: 40 sprites (5 hojas de 8) recortados con fondo transparente.
 - `tests/retos.test.js`: comprueba que **todo tiene solución** (tableros, puente, balanza, pistas) y simula el mundo y las ventanas.
 
@@ -26,3 +30,14 @@ Seis retos de pensar que salen **solo en el Nivel 1** (`params.retos`, lo activa
 
 ## Pistas 💡
 Cada ventana tiene un botón de pista que calcula la solución desde el estado ACTUAL: el estanque marca el siguiente movimiento y avisa si ya no hay salida; los espejos marcan cuál girar; la balanza y el puente marcan la pesa o caña que sirve y avisan cuando hay que quitar.
+
+## Arte reutilizado de otros niveles (v3)
+- **Sakura en 8 direcciones**: los 20 cuadros de `assets/characters/sakura_persp/` (los del Nivel 6: lado ×8, espalda ×2, frente ×2 y las 4 diagonales 3/4). `retos-ingenio.js` carga el manifest solo si hace falta y deja cada cuadro como `sk_<nombre>` con sus anclas (pies). Sectores de 45° como en el Nivel 6: 0 espalda · 1 3/4 espalda der. · 2 lado der. · 3 3/4 frente der. · 4 frente · 5 3/4 frente izq. · 6 lado izq. · 7 3/4 espalda izq.
+- **Burbujas elementales del Nivel 8** (`assets/nivel8/burbujas/elementales/`) como símbolos de las secuencias.
+- Del propio Nivel 1: `pedestal`, `caja_piedra`, `frasco_luz`, `llave_dorada`, `maestro_sensei`, `cartel_flecha`, `losa`.
+
+## Cómo se agrega una regla nueva
+- Losas: añade el tipo en `losasValor`, `losasTexto` y los señuelos de `planLosasEtapa` (`retos-logica.js`). `losasValida` comprueba camino pegado y valores sin repetir.
+- Secuencias: añade el tipo en `secValores`, `secExplica` y el sorteo del pergamino 3 en `planSecuencias`.
+- Frascos: añade `[capacidadA, capacidadB, meta]` a `TRASVASE_TIERS`; debe pedir más pasos que cualquier tablero de la etapa anterior (la prueba lo verifica).
+- Candado: añade un tipo de pista en `candadoCumple` y `candadoTexto`; el generador añade pistas hasta que el código sea único.
