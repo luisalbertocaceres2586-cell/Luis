@@ -1,6 +1,6 @@
-/* Retos de ingenio del Nivel 1 (v2): puente de bambú, estanque de piedras, santuario de espejos, balanza del dojo, linternas y sombras del guardián.
+/* Retos de ingenio del Nivel 1 (v2): puente de bambú, estanque de piedras, santuario de espejos, balanza del dojo, sendero de múltiplos, jardín de lotos, linternas y sombras del guardián.
  * Los DATOS los genera gen-nivel.js (elementos 'reto' + muros 'reja' y el tramo 'puenteSeg'); la lógica pura está en retos-logica.js;
- * las ventanas de pensar (puente, estanque, espejos, balanza) están en retos-paneles.js. Este archivo simula lo que pasa EN el mundo
+ * las ventanas de pensar (puente, estanque, espejos, balanza, sendero, lotos) están en retos-paneles.js. Este archivo simula lo que pasa EN el mundo
  * (linternas que se golpean, guardián que mira, puente que se arma, rejas que se abren) y lo dibuja con las hojas de assets/nivel1/retos/.
  * Se engancha a elementos.js con N1ret.paso / alReaparecer / interactuar / dibujar / luces, igual que N1puz. */
 (function () {
@@ -28,7 +28,7 @@
   const ease = k => 1 - Math.pow(1 - clamp(k, 0, 1), 3);
   const sfx = (n, a) => { try { if (window.N1sfx && window.N1sfx[n]) window.N1sfx[n](a); } catch (e) { /* un sonido que falla no rompe el juego */ } };
   const TITULO = { puente: '¡PUENTE LISTO! El bambú aguanta', estanque: '¡ESTANQUES RELLENOS! Se abre la reja', espejos: '¡LA LUZ LLEGÓ A TODOS LOS CRISTALES! Se abre la reja',
-    balanza: '¡BALANZA EN EQUILIBRIO! Se abre la reja', linternas: '¡LAS LINTERNAS TE OBEDECEN! Se abre la reja', sigilo: '¡PASASTE SIN QUE TE VIERAN! Se abre la reja' };
+    balanza: '¡BALANZA EN EQUILIBRIO! Se abre la reja', sendero: '¡CAMINO DESPEJADO! Se abre la reja', lotos: '¡EL JARDÍN FLORECIÓ! Se abre la reja', linternas: '¡LAS LINTERNAS TE OBEDECEN! Se abre la reja', sigilo: '¡PASASTE SIN QUE TE VIERAN! Se abre la reja' };
 
   // ---------- utilidades ----------
   // OJO: el cronómetro de cada reto es r.tm. Nunca usar r.t: es el TIPO del elemento ('reto') y pisarlo lo saca del nivel.
@@ -52,13 +52,13 @@
     recompensa(r, x);
     const todos = retos(); if (todos.length && todos.every(q => q.resuelto) && !S().maestroIngenio) maestro(x === undefined ? r.x : x);
   }
-  /** Los 6 retos resueltos: título y un corazón extra (+1 ♥ máx.), una sola vez por partida. */
+  /** Todos los retos resueltos: título y un corazón extra (+1 ♥ máx.), una sola vez por partida. */
   function maestro(x) {
-    const s = S(); s.maestroIngenio = true; s.aviso = { t: 5, s: '🧩 ¡MAESTRO DEL INGENIO! Resolviste los 6 retos' }; core.chispas(x, G - 160, 40, '#ffd23c'); core.texto(x, G - 230, '¡MAESTRO DEL INGENIO!', '#ffe27a');
+    const s = S(); s.maestroIngenio = true; s.aviso = { t: 5, s: '🧩 ¡MAESTRO DEL INGENIO! Resolviste los ' + retos().length + ' retos' }; core.chispas(x, G - 160, 40, '#ffd23c'); core.texto(x, G - 230, '¡MAESTRO DEL INGENIO!', '#ffe27a');
     s.items.push({ x: x + 150, y: G - 90, tipo: 'corazon', tomado: false });
   }
   P.resolver = resolver;
-  const consola = ['puente', 'estanque', 'espejos', 'balanza'];
+  const consola = ['puente', 'estanque', 'espejos', 'balanza', 'sendero', 'lotos'];
   const cercano = () => { const h = S().h; return retos().find(r => consola.indexOf(r.tipo) >= 0 && !r.resuelto && !(r.tipo === 'puente' && r.armando) && Math.abs(r.x - h.x) < 200); };
 
   // ---------- simulación ----------
@@ -211,6 +211,25 @@
       const on = r.resuelto; dib('emisor', x - 90, G + 8, 130); dib(on ? 'cristal_on' : 'cristal_off', x + 130, G + 8, 104);
       if (on) { c.save(); c.globalCompositeOperation = 'lighter'; const g = c.createLinearGradient(x - 40, 0, x + 120, 0); g.addColorStop(0, 'rgba(255,230,128,.9)'); g.addColorStop(1, 'rgba(255,230,128,.25)'); c.fillStyle = g; c.fillRect(x - 40, G - 84, 160, 10 + 3 * Math.sin(t * 8)); c.restore(); }
       if (s.retoCerca === r) etiquetaE(x + 20, G - 220, 'GUIAR LUZ', s);
+    } else if (r.tipo === 'sendero') {
+      const on = r.resuelto, m0 = ((r.plan && r.plan.etapas[0]) || {}).m || 2;   // tres losas con los primeros múltiplos de la tabla; el cristal se enciende al resolver
+      [0, 1, 2].forEach(i => { c.save(); c.translate(x - 150 + i * 84, G + 4); c.scale(1, .62); dib('losa', 0, 0, 84); c.restore(); });
+      c.save(); c.font = 'bold 22px Lilita One,Inter,sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineWidth = 4; c.strokeStyle = 'rgba(10,4,30,.9)'; c.lineJoin = 'round';
+      [0, 1, 2].forEach(i => { const tt = String(m0 * (i + 1)); c.strokeText(tt, x - 150 + i * 84, G - 17); c.fillStyle = on ? '#bfffd6' : '#fff6c2'; c.fillText(tt, x - 150 + i * 84, G - 17); }); c.restore();
+      if (on) { c.save(); c.globalCompositeOperation = 'lighter'; const lg = c.createRadialGradient(x + 130, G - 50, 4, x + 130, G - 50, 90); lg.addColorStop(0, 'rgba(255,230,140,.55)'); lg.addColorStop(1, 'rgba(255,200,60,0)'); c.fillStyle = lg; c.fillRect(x + 30, G - 150, 200, 200); c.restore(); }
+      dib(on ? 'cristal_on' : 'cristal_off', x + 130, G + 8, 96); dib('farol_piedra', x - 230, G + 6, 66);
+      if (!r.resuelto && r.etapa > 0) { c.save(); c.fillStyle = '#ffe27a'; c.font = 'bold 18px Lilita One,Inter,sans-serif'; c.textAlign = 'center'; c.shadowColor = '#000'; c.shadowBlur = 5; c.fillText(r.etapa + '/' + r.etapas, x, G - 150); c.restore(); }
+      if (s.retoCerca === r) etiquetaE(x, G - 200, 'PISAR LOSAS', s);
+    } else if (r.tipo === 'lotos') {
+      const on = r.resuelto, tr = t - (r.t0 || 0);
+      [-135, 135].forEach((d, i) => {
+        const px = x + d; c.save(); c.translate(px, G + 4); c.scale(1, .62); dib('estanque_vacio', 0, 0, 150); c.restore();
+        if (on) { c.save(); c.globalCompositeOperation = 'lighter'; const lg = c.createRadialGradient(px, G - 20, 4, px, G - 20, 100); lg.addColorStop(0, 'rgba(255,190,225,.5)'); lg.addColorStop(1, 'rgba(255,150,200,0)'); c.fillStyle = lg; c.fillRect(px - 100, G - 120, 200, 200); c.restore(); dib('loto', px, G - 4, 84, { a: Math.min(1, tr / 1.2) }); }
+        else { c.save(); c.fillStyle = '#2d8b4a'; c.strokeStyle = '#17562c'; c.lineWidth = 2; c.beginPath(); c.ellipse(px, G - 8, 34, 14, 0, 0, 7); c.fill(); c.stroke(); const gr = c.createLinearGradient(0, G - 50, 0, G - 8); gr.addColorStop(0, '#ffd2e6'); gr.addColorStop(.6, '#e86fa8'); gr.addColorStop(1, '#7fbf6a'); c.fillStyle = gr; c.strokeStyle = '#8a2c5c'; c.beginPath(); c.moveTo(px, G - 52); c.quadraticCurveTo(px + 15, G - 32, px + 7, G - 10); c.lineTo(px - 7, G - 10); c.quadraticCurveTo(px - 15, G - 32, px, G - 52); c.closePath(); c.fill(); c.stroke(); c.restore(); }
+      });
+      dib('pilar_runas', x, G + 6, 96);
+      if (!r.resuelto && r.etapa > 0) { c.save(); c.fillStyle = '#ffe27a'; c.font = 'bold 18px Lilita One,Inter,sans-serif'; c.textAlign = 'center'; c.shadowColor = '#000'; c.shadowBlur = 5; c.fillText(r.etapa + '/' + r.etapas, x, G - 150); c.restore(); }
+      if (s.retoCerca === r) etiquetaE(x, G - 200, 'FLORECER LOTOS', s);
     } else if (r.tipo === 'balanza') {
       const pivY = G - 148, tr = t - (r.t0 || 0), ang = r.resuelto ? Math.sin(tr * 3) * .035 * Math.max(0, 1 - tr / 2) : -.17, L = 96;
       dib('bal_soporte', x, G + 8, 134); c.save(); c.translate(x, pivY); c.rotate(ang);
@@ -274,9 +293,10 @@
   // luz propia: las linternas encendidas alumbran la cueva y las apagadas se ven un poco
   P.luces = function (L) {
     const s = S(); if (!s) return;
+    retos().forEach(r => { if (r.tipo === 'lotos' && Math.abs(r.x - s.h.x) < 1100) [-135, 135].forEach(d => L.push({ x: r.x + d, y: G - 60, r: r.resuelto ? 230 : 70 })); });   // los lotos florecidos alumbran la cueva
     retos().forEach(r => { if (r.tipo !== 'linternas' || Math.abs(r.x - s.h.x) > 1100) return; r.xs.forEach((x, i) => { const on = r.enc && r.enc[i] > 0 || r.resuelto; L.push({ x, y: G - 190, r: on ? 210 : 95 }); }); });
   };
-  // contador "Retos n/6": aparece al acercarte al primero y se queda; se pone dorado al completarlos todos
+  // contador "Retos n/N": aparece al acercarte al primero y se queda; se pone dorado al completarlos todos
   P.hud = function (c, caja) {
     const s = S(); if (!s) return; const rs = retos(); if (!rs.length) return;
     // semáforo del sigilo siempre a la vista: el guardián puede quedar fuera de pantalla al inicio del tramo

@@ -10,7 +10,7 @@
   // segundos que tarda, de media, un estudiante en cada cosa (para estimar la duración)
   const COSTO = { llano: 6, patrulla: 16, puente: 8, barranco: 12, estacas: 9, escalera: 12, taikos: 16, moviles: 18, fragil: 12, carreta: 26, palanca: 20, emboscada: 32, roca: 24, kunaiR: 15, sierras: 16, viento: 14, ruptura: 12, chimenea: 12,
     patrullaB: 24, patrullaC: 26, llave: 20, bestias: 24, pasillo: 18, estalactitas: 14, hongos: 14, telaranas: 14, arana: 16, fuegos: 18, estacion: 42, espejos: 120, balancin: 110, tambores: 140, laberinto: 80, jefe: 60, final: 50, placas: 70, pilares: 55, puenteCadena: 80, porton: 10,
-    puenteBambu: 70, estanque: 110, espejosRayo: 100, balanzaDojo: 80, linternas: 70, sigilo: 50 };
+    puenteBambu: 70, estanque: 110, espejosRayo: 100, balanzaDojo: 80, linternas: 70, sigilo: 50, senderoLosas: 90, lotosLuz: 100 };
 
   function generar(params, maestria) {
     const rng = Ruta.crearRng(params.semilla, 'nivel1');
@@ -159,6 +159,22 @@
         N.muros.push({ x: x + 1300, y: G - 520, w: 36, h: 520, tipo: 'reja', id, abierta: false, zona });
         arco(x + 760, x + 1200, G - 40, 4);
         x += w; especial('balanzaDojo', x0, x);
+      },
+      senderoLosas() {  // patio de losas con números: se pisan solo los múltiplos de la regla (3 patios, cada uno con otra tabla); al terminar se abre la reja
+        const w = 1700, id = 'rm' + N.elem.length, x0 = x, pl_ = Rl.planSendero(rng.derivar('sl' + N.elem.length), tablaPara(N.est.length)); suelo(x, x + w); decorar(x, x + 320);
+        elem({ t: 'pista', x: x + 60, msg: 'Un sendero de losas: pulsa E (o 💬) y cruza pisando solo los múltiplos del número que indica la regla' });
+        elem({ t: 'reto', tipo: 'sendero', id, x: x + 560, mitad: 240, x0, x1: x + w, resuelto: false, etapa: 0, etapas: Rl.SENDERO_TIERS.length, plan: pl_ });
+        N.muros.push({ x: x + 1300, y: G - 520, w: 36, h: 520, tipo: 'reja', id, abierta: false, zona });
+        arco(x + 760, x + 1200, G - 40, 4);
+        x += w; especial('senderoLosas', x0, x);
+      },
+      lotosLuz() {  // jardín de lotos dormidos: tocar uno cambia a él y a sus 4 vecinos; hay que hacer florecer todos (3 jardines); al terminar se abre la reja
+        const w = 1700, id = 'rj' + N.elem.length, x0 = x, pl_ = Rl.planLotos(rng.derivar('lt' + N.elem.length)); suelo(x, x + w); decorar(x, x + 320);
+        elem({ t: 'pista', x: x + 60, msg: 'Un jardín de lotos dormidos: pulsa E (o 💬) y toca una flor: despierta ella y sus vecinas' });
+        elem({ t: 'reto', tipo: 'lotos', id, x: x + 560, mitad: 240, x0, x1: x + w, resuelto: false, etapa: 0, etapas: Rl.LOTOS_TIERS.length, plan: pl_ });
+        N.muros.push({ x: x + 1300, y: G - 520, w: 36, h: 520, tipo: 'reja', id, abierta: false, zona });
+        arco(x + 760, x + 1200, G - 40, 4);
+        x += w; especial('lotosLuz', x0, x);
       },
       linternas() {  // cuatro linternas se encienden en un orden; hay que repetirlo con tajos (3, 4 y 5 luces); al terminar se abre la reja
         const w = 1900, id = 'rl' + N.elem.length, x0 = x, pl_ = Rl.planLinternas(rng.derivar('ln' + N.elem.length)); suelo(x, x + w); decorar(x, x + 300);
@@ -310,8 +326,8 @@
       cueva: ['pasillo', 'pasillo', 'bestias', 'llave', 'ruptura', 'estalactitas', 'telaranas', 'fuegos', 'hongos', 'arana', 'emboscada', 'carreta', 'palanca', 'kunaiR', 'sierras', 'moviles', 'fragil', 'taikos']
     };
 
-    if (params.retos) {   // Nivel 1: los 6 retos nuevos de ingenio (3 en el bosque, 2 en la cueva y 1 en el templo)
-      MUST.bosque.push('puenteBambu', 'estanque', 'sigilo'); MUST.cueva.push('linternas', 'espejosRayo'); MUST.templo.push('balanzaDojo');
+    if (params.retos) {   // Nivel 1: los 8 retos de ingenio (3 en el bosque, 3 en la cueva y 2 en el templo)
+      MUST.bosque.push('puenteBambu', 'estanque', 'sigilo'); MUST.cueva.push('linternas', 'espejosRayo', 'lotosLuz'); MUST.templo.push('balanzaDojo', 'senderoLosas');
     }
 
     // ---------------- ESTACIONES ----------------
@@ -538,14 +554,16 @@
       if (e.mecanica === 'tambores' && !(e.tam && e.objetos.length === e.tam.n && e.tam.n >= 3 && e.tam.n <= 6 && e.objetos.some(o => o.k === e.tam.n - 1 && o.valor === e.tam.t * e.tam.n) && e.objetos.some((o, i) => o.k !== i))) f.push('tambores mal');
       if (e.mecanica === 'balancin' && !(e.bal && e.bal.b * e.bal.t === e.bal.N && e.bal.b >= 2 && e.bal.b <= 8)) f.push('balancin mal');
     });
-    if (N.params && N.params.retos) {   // retos de ingenio v2: los seis deben estar y cada uno con sus datos
+    if (N.params && N.params.retos) {   // retos de ingenio v2: los ocho deben estar y cada uno con sus datos
       const tipos = N.elem.filter(e => e.t === 'reto').map(e => e.tipo).sort().join(',');
-      if (tipos !== 'balanza,espejos,estanque,linternas,puente,sigilo') f.push('retos de ingenio: ' + tipos);
+      if (tipos !== 'balanza,espejos,estanque,linternas,lotos,puente,sendero,sigilo') f.push('retos de ingenio: ' + tipos);
       N.elem.filter(e => e.t === 'reto').forEach(e => {
         if (e.tipo !== 'puente' && !N.muros.some(m => m.tipo === 'reja' && m.id === e.id)) f.push('reto sin reja ' + e.tipo);
         if (e.tipo === 'puente' && (!(e.piezas && e.piezas.length >= 5) || !Rl.solucionPuente({ u: e.u, piezas: e.piezas }) || !N.plat.some(p => p.tipo === 'puenteSeg' && p.id === e.id))) f.push('puente sin solución');
         if (e.tipo === 'balanza' && !Rl.balanzaSolucion(e.plan)) f.push('balanza sin solución');
         if ((e.tipo === 'estanque' || e.tipo === 'espejos') && !(e.vs && e.vs.length === e.etapas && e.etapas === 3)) f.push('tableros sin sortear ' + e.tipo);
+        if (e.tipo === 'sendero' && !(e.plan && e.plan.etapas.length === Rl.SENDERO_TIERS.length && e.plan.etapas.every((q, i) => { const c = Rl.senderoCamino(Rl.senderoNuevo(q)); return c && c.pasos >= Rl.SENDERO_TIERS[i].min; }))) f.push('sendero sin camino');
+        if (e.tipo === 'lotos' && !(e.plan && e.plan.etapas.length === Rl.LOTOS_TIERS.length && e.plan.etapas.every(q => { const st = Rl.lotosNuevo(q), sol = Rl.lotosSolucion(q.w, q.h, st.on); return !Rl.lotosResuelto(st) && sol && sol.length >= 2; }))) f.push('lotos sin solución');
         if (e.tipo === 'linternas' && !(e.xs.length === 4 && e.seq.length >= 5)) f.push('linternas mal');
         if (e.tipo === 'sigilo' && !(e.esc.length === 3 && Rl.sigiloFactible({ escondites: e.esc.map(q => q - e.a0), espalda: e.espalda, aviso: e.aviso }, 200))) f.push('sigilo imposible');
       });
