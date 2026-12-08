@@ -77,6 +77,14 @@ try {
     guardarDesc(e.ruta, { nombre: e.nombre, descripcion: e.descripcion, uso: e.uso, etiquetas: e.etiquetas || [], grupo: e.grupo });
 } catch (e) { /* sin catálogo previo */ }
 
+// descripciones escritas a mano tras mirar cada imagen (assets/descripciones.json: ruta sin extensión → {nombre, descripcion, etiquetas, uso?, clave_codigo?})
+let DESC_MANO = {};
+try { DESC_MANO = JSON.parse(fs.readFileSync(A('assets/descripciones.json'), 'utf8')); } catch (e) { /* aún no existe */ }
+for (const k in DESC_MANO) if (k.charAt(0) !== '_') {
+  const d = DESC_MANO[k];
+  guardarDesc(k, { nombre: d.nombre, descripcion: d.descripcion, uso: d.uso, etiquetas: (d.etiquetas || []).concat(d.clave_codigo ? [d.clave_codigo] : []), clave: d.clave_codigo });
+}
+
 // tablas markdown:  | `ruta` (×N) | **Nombre.** descripción | uso | tamaño |
 function leerTablas(mdRel) {
   let txt; try { txt = fs.readFileSync(A(mdRel), 'utf8'); } catch (e) { return; }
@@ -264,6 +272,7 @@ function entrada(k, exts, extraSerie) {
     nombre: d.nombre || humano(k),
     descripcion: d.descripcion || undefined,
     uso: d.uso || undefined,
+    clave_codigo: d.clave || undefined,
     etiquetas: etiquetasDe(k, [...(d.etiquetas || []), d.grupo || '', d.nombre || '']),
   };
   if (!e.descripcion) {
