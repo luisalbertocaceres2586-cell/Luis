@@ -1,4 +1,4 @@
-/* Ventanas de pensar de los retos de ingenio del Nivel 1 (v2): armar el puente, mover rocas, girar espejos y equilibrar la balanza.
+/* Ventanas de pensar de los retos de ingenio del Nivel 1 (v2): armar el puente, mover rocas, girar espejos, equilibrar la balanza, cruzar el sendero de múltiplos y despertar el jardín de lotos.
  * Se abren con E (o el botón 💬) frente al reto. Mientras están abiertas el juego queda en pausa (s.eligiendo) y las teclas pasan por tecla()
  * (motor.js las enruta aquí). Funcionan con teclado, ratón y toque. La lógica de cada tablero está en retos-logica.js (probada en Node).
  *   N1retPan.abrir(reto, { S, core, imgs, resolver, armar }) · cerrar() · activo() · tecla(evento) */
@@ -105,9 +105,11 @@
     for (let i = 0; i < n; i++) { const a = Math.random() * 6.283, v = 70 + Math.random() * 200; fx.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 130, r: Math.random() * 6, vr: (Math.random() - .5) * 9, t: 0, vida: .8 + Math.random() * .7, ico: gem[i % gem.length], tam: 15 + Math.random() * 11 }); }
     if (fx.length > 160) fx.splice(0, fx.length - 160);
   }
+  function polvo(x, y) { for (let i = 0; i < 12; i++) { const a = Math.random() * 6.283, v = 25 + Math.random() * 60; fx.push({ polvo: 1, x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 20, t: 0, vida: .55 + Math.random() * .3, tam: 5 + Math.random() * 7 }); } }
   function pintarFx(g, dt) {
     for (let i = fx.length - 1; i >= 0; i--) {
       const p = fx[i]; p.t += dt; if (p.t > p.vida) { fx.splice(i, 1); continue; } const k = 1 - p.t / p.vida;
+      if (p.polvo) { g.save(); g.globalAlpha = k * .55; g.fillStyle = '#cfc6d8'; g.beginPath(); g.arc(p.x + p.vx * p.t, p.y + p.vy * p.t, p.tam * (1.2 - k * .6), 0, 7); g.fill(); g.restore(); continue; }
       if (p.flash) { const m = img('destello'); if (m) { const w = p.tam * (.5 + 1.1 * (1 - k)); g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = Math.min(1, k * 1.5); g.translate(p.x, p.y); g.rotate((1 - k) * .8); g.drawImage(m, -w / 2, -w * m.height / m.width / 2, w, w * m.height / m.width); g.restore(); } continue; }
       p.vy += 430 * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.r += p.vr * dt; const m = img(p.ico);
       g.save(); g.globalAlpha = Math.min(1, k * 1.7); g.translate(p.x, p.y); g.rotate(p.r); if (m) { const w = p.tam; g.drawImage(m, -w / 2, -w * m.height / m.width / 2, w, w * m.height / m.width); } else { g.fillStyle = '#ffe27a'; g.fillRect(-3, -3, 6, 6); } g.restore();
@@ -343,7 +345,137 @@
     botones(s) { return [{ t: '↩ Quitar última', f: () => { if (!s.fin) { s.der.pop(); refrescarBotones(); } }, sec: 1, off: !s.der.length }, { t: '⟲ Vaciar plato', f: () => { if (!s.fin) { s.der = []; refrescarBotones(); } }, sec: 1, off: !s.der.length }, { t: '💡 Pista', f: () => this.pista(s), sec: 1 }]; }
   };
 
-  const DEFS = { puente: PUENTE, estanque: ESTANQUE, espejos: ESPEJOS, balanza: BALANZA };
+  // =====================================================================================================
+  // SENDERO DE MÚLTIPLOS: cruza el patio de losas pisando solo los múltiplos del número de la regla (las tablas de multiplicar)
+  // =====================================================================================================
+  const grieta = (g, px, py, T, q) => {   // losa rota: tinte rojo y grietas
+    g.save(); g.fillStyle = 'rgba(150,20,30,.42)'; g.fillRect(px + 3, py + 3, T - 6, T - 6); g.strokeStyle = '#1a0d1c'; g.lineWidth = 2.5; g.lineCap = 'round'; g.lineJoin = 'round'; const a = ((q * 37) % 7) / 7 - .5;
+    g.beginPath(); g.moveTo(px + T * (.5 + a * .2), py + T * .08); g.lineTo(px + T * .42, py + T * .32); g.lineTo(px + T * .58, py + T * .5); g.lineTo(px + T * .44, py + T * .7); g.lineTo(px + T * .52, py + T * .92);
+    g.moveTo(px + T * .58, py + T * .5); g.lineTo(px + T * .86, py + T * .58); g.moveTo(px + T * .44, py + T * .7); g.lineTo(px + T * .14, py + T * .62); g.stroke(); g.restore();
+  };
+  const SENDERO = {
+    titulo: '🧱 SENDERO DE MÚLTIPLOS',
+    ayuda: 'Llega al cristal pisando SOLO las losas con múltiplos de {m}. Una losa equivocada se rompe y vuelves al inicio. Flechas o toca una losa vecina.',
+    init(s, r) { const RLg = RL(), pl = r.plan; s.etapa = r.etapa || 0; s.total = r.etapas || pl.etapas.length; s.sd = RLg.senderoNuevo(pl.etapas[s.etapa]); s.mov = null; },
+    medidas(s) { const k = s.sd, t = Math.min(96, Math.floor((CW - 70) / k.w), Math.floor((CH - 96) / k.h)); return { t, ox: Math.round((CW - k.w * t) / 2) + 8, oy: 52 + Math.round((CH - 52 - 16 - k.h * t) / 2) }; },
+    pintar(g, s, t) {
+      fondo(g); const k = s.sd, M = this.medidas(s), T = M.t, ms = performance.now(), cel = (x, y) => [M.ox + x * T, M.oy + y * T];
+      for (let y = 0; y < k.h; y++) for (let x = 0; x < k.w; x++) {
+        const q = y * k.w + x, [px, py] = cel(x, y), rota = k.rotas.has(q), meta = x === k.meta.x && y === k.meta.y, v = k.n[q];
+        if (!dibImg(g, 'losa', px + 1, py + 1, T - 2, T - 2)) losaCelda(g, px, py, T, '#7b8493');
+        if (k.visto.has(q) && !rota) { g.fillStyle = 'rgba(110,255,170,.20)'; g.fillRect(px + 4, py + 4, T - 8, T - 8); }
+        if (rota) grieta(g, px, py, T, q);
+        if (!meta) { g.save(); g.globalAlpha = rota ? .4 : 1; texto(g, String(v), px + T / 2, py + T / 2 + 2, Math.round(T * (String(v).length > 2 ? .34 : .44)), k.visto.has(q) && !rota ? '#d6ffe4' : '#fff6c2'); g.restore(); }
+      }
+      // al inicio, un farol de piedra; en la meta, el cristal que se enciende al llegar
+      const [ix, iy] = cel(k.ini.x, k.ini.y), fl = img('farol_piedra'); if (fl) { const w = T * .62, h = fl.height * w / fl.width; g.drawImage(fl, ix - w - 6, iy + T - h + 2, w, h); }
+      const [mx, my] = cel(k.meta.x, k.meta.y), on = senderoMeta(s), cr = img(on ? 'cristal_on' : 'cristal_off');
+      if (cr) { const w = T * .84, h = cr.height * w / cr.width; if (on) { g.save(); g.globalCompositeOperation = 'lighter'; const lg = g.createRadialGradient(mx + T / 2, my + T * .45, 4, mx + T / 2, my + T * .45, T * .95); lg.addColorStop(0, 'rgba(255,230,140,.55)'); lg.addColorStop(1, 'rgba(255,200,60,0)'); g.fillStyle = lg; g.fillRect(mx - T / 2, my - T / 2, T * 2, T * 2); g.restore(); } sombra(g, mx + T / 2, my + T * .9, T * .3, T * .09); g.drawImage(cr, mx + (T - w) / 2, my + T * .94 - h, w, h); }
+      let hx = k.x, hy = k.y, salto = 0;
+      if (s.mov) { const kk = clamp((ms - s.mov.t0) / s.mov.dur, 0, 1), e = 1 - Math.pow(1 - kk, 3); hx = s.mov.x0 + (k.x - s.mov.x0) * e; hy = s.mov.y0 + (k.y - s.mov.y0) * e; if (s.mov.arco) salto = Math.sin(kk * Math.PI) * T * .7; if (kk >= 1) s.mov = null; }
+      ficha(g, M.ox + hx * T, M.oy + hy * T - salto, T, t, !!s.fin);
+      if (s.pista && t < s.pista.hasta) {
+        const [px, py] = cel(k.x, k.y), d = s.pista.d, off = Math.sin(t * 9) * 5, m = img('b_der'), ax = px + T / 2 + d[0] * (T * .92 + off), ay = py + T / 2 + d[1] * (T * .92 + off);
+        if (m) { const w = T * .6, h = w * m.height / m.width; g.save(); g.translate(ax, ay); g.rotate(Math.atan2(d[1], d[0])); g.shadowColor = '#ffe27a'; g.shadowBlur = 16; g.drawImage(m, -w / 2, -h / 2, w, h); g.restore(); }
+        else texto(g, d[0] > 0 ? '▶' : d[0] < 0 ? '◀' : d[1] > 0 ? '▼' : '▲', ax, ay, Math.round(T * .6), '#ffe27a');
+      }
+      pildoras(g, [{ ico: 'insignia', l: 'ETAPA', v: (s.etapa + 1) + '/' + s.total }, { ico: 'gema_dorada', l: 'MÚLTIPLOS DE', v: String(k.m) }, { l: 'PASOS', v: String(k.pasos) }], 24);
+    },
+    mover(s, dx, dy) {
+      if (s.fin) return; const RLg = RL(), k = s.sd, de = { x: k.x, y: k.y }, res = RLg.senderoMover(k, dx, dy);
+      if (!res.ok) { if (res.rota) { decir('Esa losa ya se rompió. Busca otro camino'); sfx('error'); } return; } const M = this.medidas(s);
+      if (res.roto) {
+        contarError(s); const v = k.n[res.k]; s.mov = { x0: res.x, y0: res.y, t0: performance.now(), dur: 520, arco: 1 }; polvo(M.ox + (res.x + .5) * M.t, M.oy + (res.y + .5) * M.t);
+        decir('¡Crack! ' + v + ' ÷ ' + k.m + ' = ' + Math.floor(v / k.m) + ' y sobran ' + (v % k.m) + ': no es múltiplo de ' + k.m + '. Vuelves al inicio'); sfx('error'); refrescarBotones(); return;
+      }
+      s.mov = { x0: de.x, y0: de.y, t0: performance.now(), dur: 140 }; const v = k.n[k.y * k.w + k.x]; sfx(res.meta ? 'acierto' : 'paso');
+      if (!res.meta) decir('✔ ' + v + ' = ' + k.m + ' × ' + (v / k.m));
+      else {
+        s.fin = performance.now(); const ult = s.etapa + 1 >= s.total; chispas(M.ox + (k.x + .5) * M.t, M.oy + (k.y + .4) * M.t, 18, { flash: 1, tam: M.t * 2.2 });
+        decir(ult ? '¡El cristal se encendió! Cruzaste el sendero' : '¡Etapa superada! Viene otro patio con otra tabla');
+        s.accion = () => { s.r.etapa = s.etapa + 1; if (ult) api.resolver(s.r); else { P._siguiente(); } }; if (!ult) s.noCierra = true;
+      }
+      refrescarBotones();
+    },
+    pista(s) {
+      if (s.fin) return; contarPista(s); const c = RL().senderoCamino(s.sd);
+      if (!c) { decir('Pista: desde aquí no hay camino de múltiplos. Pulsa Reiniciar'); sfx('error'); return; } if (!c.dir) return;
+      s.pista = { d: c.dir, hasta: ahora() + 3 }; decir('Pista: ve hacia ' + (c.dir[0] > 0 ? 'la derecha' : c.dir[0] < 0 ? 'la izquierda' : c.dir[1] > 0 ? 'abajo' : 'arriba') + ' (faltan ' + c.pasos + ' pasos por múltiplos de ' + s.sd.m + ')');
+    },
+    reiniciar(s) { if (s.fin) return; const k = s.sd; s.mov = { x0: k.x, y0: k.y, t0: performance.now(), dur: 420, arco: 1 }; k.x = k.ini.x; k.y = k.ini.y; decir('De vuelta al inicio. Las losas rotas siguen marcadas'); sfx('paso'); refrescarBotones(); },
+    clic(s, x, y) {
+      const M = this.medidas(s), cx0 = Math.floor((x - M.ox) / M.t), cy0 = Math.floor((y - M.oy) / M.t); if (cx0 < 0 || cy0 < 0 || cx0 >= s.sd.w || cy0 >= s.sd.h) return;
+      const dx = cx0 - s.sd.x, dy = cy0 - s.sd.y; if (!dx && !dy) return; if (Math.abs(dx) >= Math.abs(dy)) this.mover(s, Math.sign(dx), 0); else this.mover(s, 0, Math.sign(dy));
+    },
+    tecla(s, code) {
+      if (code === 'ArrowLeft' || code === 'KeyA') this.mover(s, -1, 0); else if (code === 'ArrowRight' || code === 'KeyD') this.mover(s, 1, 0);
+      else if (code === 'ArrowUp' || code === 'KeyW') this.mover(s, 0, -1); else if (code === 'ArrowDown' || code === 'KeyS') this.mover(s, 0, 1); else if (code === 'KeyR') this.reiniciar(s);
+    },
+    botones(s) { return [{ t: '◀', f: () => this.mover(s, -1, 0), pad: 1 }, { t: '▲', f: () => this.mover(s, 0, -1), pad: 1 }, { t: '▼', f: () => this.mover(s, 0, 1), pad: 1 }, { t: '▶', f: () => this.mover(s, 1, 0), pad: 1 }, { t: '⟲ Al inicio', f: () => this.reiniciar(s), sec: 1 }, { t: '💡 Pista', f: () => this.pista(s), sec: 1 }]; }
+  };
+  const senderoMeta = s => !!s.fin || (s.sd.x === s.sd.meta.x && s.sd.y === s.sd.meta.y);
+
+  // =====================================================================================================
+  // JARDÍN DE LOTOS: tocar un loto cambia a él y a sus 4 vecinos; hay que hacer florecer todos
+  // =====================================================================================================
+  const back = k => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(k - 1, 3) + c1 * Math.pow(k - 1, 2); };
+  function brote(g, cx, cy, T, e, t) {   // loto dormido: hoja de nenúfar y un capullo cerrado
+    g.save(); g.translate(cx, cy + T * .06); g.scale(.55 + .45 * e, .55 + .45 * e);
+    g.fillStyle = '#2d8b4a'; g.strokeStyle = '#17562c'; g.lineWidth = 2; g.beginPath(); g.ellipse(0, T * .1, T * .34, T * .17, 0, 0, 7); g.fill(); g.stroke();
+    g.fillStyle = '#1d6b38'; g.beginPath(); g.moveTo(0, T * .1); g.lineTo(T * .3, T * .02); g.lineTo(T * .3, T * .13); g.closePath(); g.fill();
+    const gr = g.createLinearGradient(0, -T * .3, 0, T * .08); gr.addColorStop(0, '#ffd2e6'); gr.addColorStop(.55, '#e86fa8'); gr.addColorStop(1, '#7fbf6a');
+    g.fillStyle = gr; g.strokeStyle = '#8a2c5c'; g.lineWidth = 2; g.beginPath(); g.moveTo(0, -T * .32); g.quadraticCurveTo(T * .2, -T * .12, T * .09, T * .08); g.lineTo(-T * .09, T * .08); g.quadraticCurveTo(-T * .2, -T * .12, 0, -T * .32); g.closePath(); g.fill(); g.stroke();
+    g.restore();
+    g.save(); g.globalAlpha = .55 + .35 * Math.sin(t * 2 + cx); g.fillStyle = '#bfe6ff'; g.font = 'bold ' + Math.round(T * .2) + 'px Lilita One,Inter,sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('z', cx + T * .3, cy - T * .3 - (t * 6 % 5)); g.restore();
+  }
+  const LOTOS = {
+    titulo: '🪷 JARDÍN DE LOTOS',
+    ayuda: 'Haz florecer TODOS los lotos. Al tocar uno cambian él y sus 4 vecinos: los dormidos despiertan y los despiertos se duermen. Toca un estanque.',
+    init(s, r) { const RLg = RL(), pl = r.plan; s.etapa = r.etapa || 0; s.total = r.etapas || pl.etapas.length; s.ini = pl.etapas[s.etapa]; s.lt = RLg.lotosNuevo(s.ini); s.par = s.ini.par; s.hist = []; s.ts = []; s.cur = Math.floor(s.lt.w * s.lt.h / 2); },
+    medidas(s) { const k = s.lt, t = Math.min(96, Math.floor((CW - 70) / k.w), Math.floor((CH - 96) / k.h)); return { t, ox: Math.round((CW - k.w * t) / 2), oy: 52 + Math.round((CH - 52 - 16 - k.h * t) / 2) }; },
+    pintar(g, s, t) {
+      fondo(g); const L = s.lt, M = this.medidas(s), T = M.t, ms = performance.now(), n = L.w * L.h, af = s.fin ? [] : RL().lotosAfecta(L.w, L.h, s.cur);
+      for (let q = 0; q < n; q++) {
+        const x = q % L.w, y = Math.floor(q / L.w), px = M.ox + x * T, py = M.oy + y * T, cx = px + T / 2, cy = py + T * .52, on = L.on[q], kk = s.ts[q] ? clamp((ms - s.ts[q]) / 450, 0, 1) : 1, e = kk < 1 ? back(kk) : 1;
+        if (!dibImg(g, 'estanque_vacio', px + 1, py + 1, T - 2, T - 2)) { g.fillStyle = '#2a6cb0'; g.fillRect(px + 2, py + 2, T - 4, T - 4); }
+        if (on) {
+          g.save(); g.globalCompositeOperation = 'lighter'; const lg = g.createRadialGradient(cx, cy - T * .05, 3, cx, cy - T * .05, T * .75); lg.addColorStop(0, 'rgba(255,190,225,' + (.45 + .1 * Math.sin(t * 3 + q)) * Math.min(1, e) + ')'); lg.addColorStop(1, 'rgba(255,150,200,0)'); g.fillStyle = lg; g.fillRect(px - T * .3, py - T * .3, T * 1.6, T * 1.6); g.restore();
+          const m = img('loto'); if (m) { const w = T * .98 * Math.max(.05, e), h = m.height * w / m.width; g.drawImage(m, cx - w / 2, cy - h / 2 - T * .03 + Math.sin(t * 2 + q) * 1.2, w, h); } else { g.fillStyle = '#ff8fc0'; g.beginPath(); g.arc(cx, cy, T * .28, 0, 7); g.fill(); }
+        } else { g.fillStyle = 'rgba(6,10,44,.34)'; g.fillRect(px + 3, py + 3, T - 6, T - 6); brote(g, cx, cy, T, e, t); }
+      }
+      if (!s.fin) {   // la vista previa de a quién cambia el toque (cursor dorado y vecinas en celeste)
+        g.save(); af.forEach(q => { const x = q % L.w, y = Math.floor(q / L.w), px = M.ox + x * T, py = M.oy + y * T, c = q === s.cur; g.lineWidth = c ? 4 : 2.5; g.strokeStyle = c ? '#ffd45a' : 'rgba(125,255,234,.8)'; if (!c) g.setLineDash([6, 5]); rr(g, px + 3, py + 3, T - 6, T - 6, 10); g.stroke(); g.setLineDash([]); }); g.restore();
+      }
+      if (s.pista && t < s.pista.hasta) { const x = s.pista.k % L.w, y = Math.floor(s.pista.k / L.w), cx = M.ox + (x + .5) * T, cy = M.oy + (y + .5) * T, m = img('destello'), w = T * (1.1 + .25 * Math.sin(t * 9)); if (m) { g.save(); g.globalCompositeOperation = 'lighter'; g.translate(cx, cy); g.rotate(t * .8); g.drawImage(m, -w / 2, -w * m.height / m.width / 2, w, w * m.height / m.width); g.restore(); } g.save(); g.lineWidth = 4; g.strokeStyle = '#ffe27a'; g.globalAlpha = .6 + .4 * Math.sin(t * 9); rr(g, M.ox + x * T + 1, M.oy + y * T + 1, T - 2, T - 2, 12); g.stroke(); g.restore(); }
+      pildoras(g, [{ ico: 'insignia', l: 'ETAPA', v: (s.etapa + 1) + '/' + s.total }, { ico: 'loto', l: 'FLORES', v: L.on.filter(v => v).length + '/' + n }, { l: 'TOQUES', v: L.toques + ' (mejor ' + s.par + ')' }], 24);
+    },
+    tocar(s, k) {
+      if (s.fin) return; const RLg = RL(), L = s.lt, M = this.medidas(s), antes = L.on.slice(); s.hist.push(k); RLg.lotosTocar(L, k); s.cur = k; const ms = performance.now();
+      RLg.lotosAfecta(L.w, L.h, k).forEach(q => { s.ts[q] = ms; if (L.on[q] && !antes[q]) chispas(M.ox + (q % L.w + .5) * M.t, M.oy + (Math.floor(q / L.w) + .4) * M.t, 3, {}); });
+      sfx('paso');
+      if (RLg.lotosResuelto(L)) {
+        s.fin = ms; const ult = s.etapa + 1 >= s.total; chispas(CW / 2, CH * .5, 14, { flash: 1, tam: 200 }); sfx('acierto');
+        decir(ult ? '¡Todo el jardín floreció!' : '¡Etapa superada! Viene un jardín más grande'); s.accion = () => { s.r.etapa = s.etapa + 1; if (ult) api.resolver(s.r); else { P._siguiente(); } }; if (!ult) s.noCierra = true;
+      } else decir(L.on.filter(v => v).length + ' de ' + (L.w * L.h) + ' lotos florecidos');
+      refrescarBotones();
+    },
+    mover(s, dx, dy) { if (s.fin) return; const L = s.lt, x = clamp(s.cur % L.w + dx, 0, L.w - 1), y = clamp(Math.floor(s.cur / L.w) + dy, 0, L.h - 1); s.cur = y * L.w + x; },
+    pista(s) {
+      if (s.fin) return; contarPista(s); const L = s.lt, sol = RL().lotosSolucion(L.w, L.h, L.on); if (!sol) { decir('Pista: este jardín ya no se puede resolver. Pulsa Reiniciar'); sfx('error'); return; } if (!sol.length) return;
+      const k = sol[0]; s.pista = { k, hasta: ahora() + 3 }; decir('Pista: toca el loto de la fila ' + (Math.floor(k / L.w) + 1) + ', columna ' + (k % L.w + 1) + ' (faltan ' + sol.length + ' toques como mínimo)');
+    },
+    deshacer(s) { if (s.fin || !s.hist.length) return; const L = s.lt, k = s.hist.pop(), ms = performance.now(); RL().lotosTocar(L, k); L.toques -= 2; RL().lotosAfecta(L.w, L.h, k).forEach(q => { s.ts[q] = ms; }); s.cur = k; sfx('paso'); refrescarBotones(); },
+    reiniciar(s) { if (s.fin) return; contarError(s); s.lt = RL().lotosNuevo(s.ini); s.hist = []; s.ts = []; decir('Jardín reiniciado'); refrescarBotones(); },
+    clic(s, x, y) { const M = this.medidas(s), cx0 = Math.floor((x - M.ox) / M.t), cy0 = Math.floor((y - M.oy) / M.t); if (cx0 < 0 || cy0 < 0 || cx0 >= s.lt.w || cy0 >= s.lt.h) return; this.tocar(s, cy0 * s.lt.w + cx0); },
+    tecla(s, code) {
+      if (code === 'ArrowLeft' || code === 'KeyA') this.mover(s, -1, 0); else if (code === 'ArrowRight' || code === 'KeyD') this.mover(s, 1, 0);
+      else if (code === 'ArrowUp' || code === 'KeyW') this.mover(s, 0, -1); else if (code === 'ArrowDown' || code === 'KeyS') this.mover(s, 0, 1);
+      else if (code === 'Space' || code === 'Enter') this.tocar(s, s.cur); else if (code === 'KeyZ' || code === 'Backspace') this.deshacer(s); else if (code === 'KeyR') this.reiniciar(s);
+    },
+    botones(s) { return [{ t: '◀', f: () => this.mover(s, -1, 0), pad: 1 }, { t: '▲', f: () => this.mover(s, 0, -1), pad: 1 }, { t: '▼', f: () => this.mover(s, 0, 1), pad: 1 }, { t: '▶', f: () => this.mover(s, 1, 0), pad: 1 }, { t: '✔ Florecer', f: () => this.tocar(s, s.cur) }, { t: '↩ Deshacer', f: () => this.deshacer(s), sec: 1, off: !s.hist.length }, { t: '⟲ Reiniciar', f: () => this.reiniciar(s), sec: 1 }, { t: '💡 Pista', f: () => this.pista(s), sec: 1 }]; }
+  };
+
+  const DEFS = { puente: PUENTE, estanque: ESTANQUE, espejos: ESPEJOS, balanza: BALANZA, sendero: SENDERO, lotos: LOTOS };
 
   // ---------- ventana ----------
   const GEMA = XM.gema_cian;
@@ -392,10 +524,10 @@
   }
   function avanzar() { if (!st || !st.fin) return; const a = st.accion, nc = st.noCierra; st.fin = 0; st.accion = null; st.noCierra = false; if (!nc) P.cerrar(); if (a) a(); }   // con etapa siguiente la ventana sigue abierta
   P._siguiente = function () { if (!st) return; const r = st.r; montar(r); decir('Etapa ' + ((r.etapa || 0) + 1) + ' de ' + (r.etapas || 1) + ': ¡un poco más difícil!'); };
-  const ICO_RETO = { puente: 'bambu_b', estanque: 'roca_musgo', espejos: 'espejo_a', balanza: 'pesa_5' };
+  const ICO_RETO = { puente: 'bambu_b', estanque: 'roca_musgo', espejos: 'espejo_a', balanza: 'pesa_5', sendero: 'losa', lotos: 'loto' };
   function montar(r) {
     def = DEFS[r.tipo]; st = /** @type {any} */ ({ r, msg: '' }); def.init(st, r);
-    tituloEl.textContent = def.titulo.replace(/^[^A-Za-zÀ-ú0-9]+/, ''); const ic = el && el.querySelector('.rtIcoReto img'); if (ic) ic.src = 'assets/nivel1/retos/' + (ICO_RETO[r.tipo] || 'roca') + '.png'; const ayuda = def.ayuda.replace(/\{u\}/g, st.u).replace('{k}', st.plan ? st.plan.k : '').replace('{tabla}', st.plan ? st.plan.tabla : ''); decir(ayuda); refrescarBotones();
+    tituloEl.textContent = def.titulo.replace(/^[^A-Za-zÀ-ú0-9]+/, ''); const ic = el && el.querySelector('.rtIcoReto img'); if (ic) ic.src = 'assets/nivel1/retos/' + (ICO_RETO[r.tipo] || 'roca') + '.png'; const ayuda = def.ayuda.replace(/\{u\}/g, st.u).replace('{k}', st.plan ? st.plan.k : '').replace('{tabla}', st.plan ? st.plan.tabla : '').replace(/\{m\}/g, st.sd ? st.sd.m : ''); decir(ayuda); refrescarBotones();
   }
   P.activo = () => !!st;
   P.abrir = function (r, a) {

@@ -21,7 +21,7 @@ const res=await page.evaluate(async (seeds)=>{
         if(sp.tipo==='llave'){ N.items.filter(i=>i.tipo==='llave'&&i.x>sp.x0&&i.x<sp.x1).forEach(i=>{i.tomado=true;N.muros.forEach(m=>{if(m.id===i.id)m.abierta=true;});}); }
         if(sp.tipo==='palanca'){ N.elem.filter(t=>t.t==='palanca'&&t.x>sp.x0&&t.x<sp.x1).forEach(t=>{t.on=true;N.muros.forEach(m=>{if(m.id===t.id)m.abierta=true;});}); }
         // retos de ingenio nuevos: el robot los da por resueltos con el mismo código del juego (abre la reja o arma el puente) y sigue
-        if(['puenteBambu','estanque','espejosRayo','balanzaDojo','linternas','sigilo'].includes(sp.tipo)){ N.elem.filter(t=>t.t==='reto'&&t.x0>=sp.x0-1&&t.x1<=sp.x1+1).forEach(r=>{ if(!r.resuelto)retosHechos++; window.N1ret.resolver(r); const pl=N.plat.find(q=>q.tipo==="puenteSeg"&&q.id===r.id); if(pl)pl.w=pl.len; }); }
+        if(['puenteBambu','estanque','espejosRayo','balanzaDojo','senderoLosas','lotosLuz','linternas','sigilo'].includes(sp.tipo)){ N.elem.filter(t=>t.t==='reto'&&t.x0>=sp.x0-1&&t.x1<=sp.x1+1).forEach(r=>{ if(!r.resuelto)retosHechos++; window.N1ret.resolver(r); const pl=N.plat.find(q=>q.tipo==="puenteSeg"&&q.id===r.id); if(pl)pl.w=pl.len; }); }
         h.x=sp.x1+25; h.y=G-60; h.vy=0; }}
       // --- emboscada: se derrotan las oleadas ---
       const emb=N.elem.find(t=>t.t==='emb'&&t.estado===1); if(emb){ embVisto=true; if(pasos%40===0){ const v=S.enemigos.find(q=>q.emb===emb&&q.vivo); if(v) v.vivo=false; } }
