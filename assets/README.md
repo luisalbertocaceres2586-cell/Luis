@@ -26,6 +26,8 @@ assets/
 │   ├── levels/nivel1/         arte exclusivo del nivel 1 (montañas lejanas y nubes) + nubes.js
 │   ├── props/{nature,structures,water,bridges,lights,crystals,objects,islands,decor}/   decorados
 │   └── sky/{sun_moon,clouds,clouds_warm,storm,wind,vortex,fx}/   cielo y efectos
+├── nivel8/              Arte del Mundo 8 «Burbujas Ninja» (50 imágenes): burbujas/{elementales,especiales}, escenario (techos y paredes), efectos, interactivos, _hojas (originales) · abre galeria.html para buscar
+├── items-comunes/       8 íconos sueltos reutilizables (burbuja, gema, estrella, cubo, corazón, rayo, poción, imán)
 ├── nivel2/              Arte del Nivel 2 «Surf de Dunas»: obstaculos, enemigos, jefes, companero, vehiculos, poderes, objetos, tablas, compuertas, extras (+ manifest.js, galeria.html)
 ├── _originales/hud/     archivos de arte tal como se recibieron (hojas y GIF) para volver a recortar
 └── _previews/           hojas de contacto (JPG) para ver todo de un vistazo

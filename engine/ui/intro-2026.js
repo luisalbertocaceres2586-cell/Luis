@@ -48,12 +48,15 @@ html.ipActive #tutorialModal{display:none!important}
 .n26bars i:first-child{top:0}.n26bars i:last-child{bottom:0}#n26.cin .n26bars i{height:9vh}
 #n26ld{position:absolute;left:0;right:0;top:0;bottom:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(18px,4vh,34px);transition:opacity .6s,transform .8s;padding-bottom:4vh}
 #n26ld.gone{opacity:0;transform:translateY(-12px) scale(.98);pointer-events:none}
-.n26logo{width:min(60vw,500px);max-height:29vh;object-fit:contain;filter:drop-shadow(0 0 28px rgba(255,150,30,.5)) drop-shadow(0 8px 14px rgba(0,0,0,.65));animation:n26float 5s ease-in-out infinite}
+#n26 .nj-lw{animation:n26float 5s ease-in-out infinite}
 @keyframes n26float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
 .n26bar{position:relative;width:min(56vw,360px);height:4px;border-radius:9px;background:rgba(160,190,255,.16);overflow:visible}
 .n26fill{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:9px;background:linear-gradient(90deg,#8b5cf6,#3fa7ff 55%,#ffd36b);box-shadow:0 0 14px rgba(80,170,255,.7)}
 .n26run{position:absolute;bottom:3px;left:0;width:92px;height:92px;margin-left:-46px;pointer-events:none;filter:drop-shadow(0 0 10px rgba(110,200,255,.55))}
-.n26pct{font:700 11px/1 Inter,system-ui,sans-serif;letter-spacing:.22em;color:rgba(200,220,255,.62);font-variant-numeric:tabular-nums;margin-top:-4px}
+.n26st{display:flex;flex-direction:column;align-items:center;gap:9px;margin-top:-4px;height:36px}
+.n26pct{font:700 11px/1 Inter,system-ui,sans-serif;letter-spacing:.22em;color:rgba(200,220,255,.62);font-variant-numeric:tabular-nums}
+.n26msg{font:600 12px/16px Inter,system-ui,sans-serif;letter-spacing:.07em;color:rgba(225,235,255,.58);text-align:center;white-space:nowrap}
+@keyframes n26msgin{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
 #n26tap{position:absolute;left:50%;bottom:max(8vh,calc(env(safe-area-inset-bottom) + 30px));transform:translateX(-50%);z-index:5;opacity:0;pointer-events:none;transition:opacity .6s;
  padding:13px 26px;border-radius:99px;border:1px solid rgba(255,214,120,.5);background:rgba(8,12,30,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
  font:800 12px/1 Inter,system-ui,sans-serif;letter-spacing:.24em;color:#ffe9b0;white-space:nowrap;cursor:pointer}
@@ -67,8 +70,8 @@ html.ipActive #tutorialModal{display:none!important}
 #n26skip{position:absolute;top:max(14px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));z-index:6;opacity:0;pointer-events:none;transition:opacity .5s;
  background:rgba(8,12,30,.5);border:1px solid rgba(200,220,255,.3);color:#dbe8ff;font:700 11px/1 Inter,system-ui,sans-serif;letter-spacing:.16em;padding:10px 15px;border-radius:99px;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 #n26skip.on{opacity:.85;pointer-events:auto}#n26skip:hover{opacity:1;background:rgba(80,140,255,.2)}
-@media(max-height:480px){.n26logo{max-height:30vh;width:min(48vw,380px)}.n26run{width:70px;height:70px;margin-left:-35px}#n26ld{gap:14px}}
-@media(prefers-reduced-motion:reduce){.n26logo,#n26tap.on{animation:none}}
+@media(max-height:480px){.n26run{width:70px;height:70px;margin-left:-35px}#n26ld{gap:14px}}
+@media(prefers-reduced-motion:reduce){#n26 .nj-lw,#n26tap.on{animation:none}}
 `;}
 
 /* ---------- audio sintetizado (sin archivos; solo suena tras un toque) ---------- */
@@ -273,6 +276,8 @@ function drawLoadBG(){const el=(performance.now()-loadStart)/1000;
   drawParticles(1,.4);vignette(1);}
 
 /* ---------- carga real ---------- */
+const MSG=[[0,'Afilando los kunai…'],[18,'Desplegando los pergaminos de tablas…'],[45,'Despertando a Sakura y Antarez…'],[75,'Encendiendo los faroles…'],[97,'¡Listo para entrenar!']];let msgI=0;
+function setMsg(pct){let k=0;for(let i=0;i<MSG.length;i++)if(pct>=MSG[i][0])k=i;if(k===msgI)return;msgI=k;const m=document.getElementById('n26msg');if(!m)return;m.textContent=String(MSG[k][1]);if(!REDUCED){m.style.animation='none';void m.offsetWidth;m.style.animation='n26msgin .35s ease both';}}
 const MINC=1.1; /* segundos mínimos de pantalla de carga (para que se vea el recorrido por los mundos) */
 function runLoader(){const items=[];
   /* Solo se espera lo imprescindible para el primer cuadro (fondo, logo y la escena 3D), con tope de 3,5 s por imagen.
@@ -309,7 +314,7 @@ function loop(ts){
     const el=(performance.now()-loadStart)/1000;
     if(phase==='load'){
       shown+=(Math.min(real,el/(MINC))-shown)*Math.min(1,dt*4);const pct=Math.min(100,Math.round(shown*100));
-      document.getElementById('n26pct').textContent=pct+'%';document.getElementById('n26fill').style.width=pct+'%';
+      document.getElementById('n26pct').textContent=pct+'%';setMsg(pct);document.getElementById('n26fill').style.width=pct+'%';
       const run=document.getElementById('n26run');run.style.left=pct+'%';run.style.display=MON?'none':'';const rx=run.getContext('2d');rx.clearRect(0,0,184,184);
       const f=fr(SK,el,16);if(f&&ok(f.img)){const s=150/NSK;rx.drawImage(f.img,92-f.ax*s,170-f.ay*s,f.img.naturalWidth*s,f.img.naturalHeight*s);}
       if(shown>.995&&el>=(MINC)){phase='ready';try{if(window.PrioridadCarga)PrioridadCarga.liberar(false);}catch(e){}try{if(p3&&p3.pose)p3.pose('victoria');}catch(e){}tapT0=performance.now();
@@ -327,14 +332,15 @@ function loop(ts){
 
 function build(opts){
   if(root)root.remove();
-  dead=false;phase='load';story=opts.story;flash=shake=0;bolt=null;shown=0;real=0;DIG.length=MOT.length=PET.length=SHARD.length=RING.length=0;
+  dead=false;phase='load';msgI=0;story=opts.story;flash=shake=0;bolt=null;shown=0;real=0;DIG.length=MOT.length=PET.length=SHARD.length=RING.length=0;
   document.documentElement.classList.add('ipActive');
   root=mk('div','n26',document.body);p3=null;try{if(window["Portada3D"])p3=window["Portada3D"].montar(root,{z:0,petalos:false,activo:()=>!dead&&phase!=='story'});}catch(e){p3=null;}cv=mk('canvas','n26cv',root);cx=cv.getContext('2d');
   const bars=mk('div',null,root,'n26bars');mk('i',null,bars);mk('i',null,bars);
   mk('div','n26cap',root);
-  const ld=mk('div','n26ld',root);const lg=mk('img',null,ld,'n26logo');lg.src='assets/logo-ninja-x/logo_completo.webp';lg.alt='NINJA X: Guardianes de las Tablas';lg.draggable=false;
+  const ld=mk('div','n26ld',root);const lw=mk('div',null,ld,'nj-lw');lw.innerHTML='<div class="nj-wm"><b>NINJA<em>×</em></b><small>Guardianes de las Tablas</small></div>';
+  const lg=mk('img',null,lw);lg.src='assets/logo-ninja-x/logo_completo.webp';lg.alt='NINJA X: Guardianes de las Tablas';lg.draggable=false;{const okL=()=>lw.classList.add('ok');if(lg.complete&&lg.naturalWidth)okL();else lg.addEventListener('load',okL,{once:true});}
   const bar=mk('div',null,ld,'n26bar');mk('i','n26fill',bar,'n26fill');const rc=mk('canvas','n26run',bar,'n26run');rc.width=rc.height=184;
-  mk('div','n26pct',ld,'n26pct').textContent='0%';
+  const st=mk('div',null,ld,'n26st');mk('div','n26pct',st,'n26pct').textContent='0%';mk('div','n26msg',st,'n26msg').textContent=MSG[0][1];
   const tp=mk('button','n26tap',root);tp.type='button';tp.textContent='TOCA PARA COMENZAR';tp.addEventListener('click',e=>{e.stopPropagation();if(phase==='ready')startStory(true);});
   const sk=mk('button','n26skip',root);sk.type='button';sk.textContent='SALTAR ›';sk.addEventListener('click',e=>{e.stopPropagation();if(phase==='story')startOut();});
   resize();addEventListener('resize',resize);addEventListener('keydown',onKey,true);root.addEventListener('pointerdown',onPointer);

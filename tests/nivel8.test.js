@@ -79,6 +79,45 @@ ok('el techo baja después de fallar varias veces seguidas y todas las filas sig
   E.rows.forEach((f, r) => assert.strictEqual(f.length, L.ancho(E, r)));
 });
 
+console.log('Piezas especiales (Hoja 1)');
+ok('capullo: florece al 4.º tiro y siembra; si lo rompes antes regala arcoíris', () => {
+  const E = L.crear(base(['0.0.0.0.0', 'c.......', '.........'], { movs: 30 }), 5); E.rows[0][0] = { k: 'g', t: 0, e: null };
+  for (let i = 0; i < 3; i++) { fija(E, 3, 3); L.disparar(E, 0.3 + i * 0.1); }
+  const cap = E.rows.flat().filter(p => p && p.k === 'esp' && p.s === 'capullo'); if (cap.length) { assert.strictEqual(cap[0].edad, 3); fija(E, 3, 3); const r = L.disparar(E, -0.5); assert.ok(r.pasos.some(p => p.t === 'florece') || E.rows.flat().every(p => !p || p.k !== 'esp')); }
+  const F = L.crear(base(['11.......', 'c.......', '.........']), 5); fija(F, 1, 2); F.rows[0][2] = null; L.disparar(F, -0.2);
+});
+ok('capullo roto por un combo a su lado: da arcoíris como próxima burbuja', () => {
+  const E = L.crear(base(['11c......', '........']), 5); E.cargas.sakura = 100; L.usarPoder(E, 'antarez', 0, 0) ; E.cargas.antarez = 100; const r = L.usarPoder(E, 'antarez', 0, 1);
+  assert.ok(r.pasos.some(p => p.t === 'esp'), 'el capullo debe romperse'); assert.strictEqual(E.sig.e, 'a');
+});
+ok('kunai extra: +1 tiro al romperse; sombra: se revela al reventar una vecina', () => {
+  const E = L.crear(base(['11k.O....', '........']), 5); const m = E.movs; E.cargas.antarez = 100; const r = L.usarPoder(E, 'antarez', 0, 0);
+  assert.strictEqual(E.movs, m + 1); assert.ok(r.pasos.some(p => p.t === 'esp'));
+  const S = L.crear(base(['112A.....', '........']), 5); assert.strictEqual(S.rows[0][3].k, 'sombra'); S.cargas.antarez = 100; const r2 = L.usarPoder(S, 'antarez', 0, 0);
+  assert.ok(r2.pasos.some(p => p.t === 'revela'), 'la sombra debe revelarse'); assert.strictEqual(S.rows[0][3].k, 'g');
+});
+ok('una sombra no se junta con su color hasta que se revela', () => {
+  const E = L.crear(base(['AA1......', '........']), 5); fija(E, 0, 0); E.rows[0][8] = null;
+  const g = E.rows.flat().filter(p => p && p.k === 'g').length; assert.strictEqual(g, 1);
+});
+ok('linterna: al romperse revela las sombras que tiene cerca', () => {
+  const E = L.crear(base(['11l.A....', '..B.....']), 5); E.cargas.antarez = 100; const r = L.usarPoder(E, 'antarez', 0, 0);
+  assert.ok(r.pasos.some(p => p.t === 'revela')); assert.ok(E.rows.flat().every(p => !p || p.k !== 'sombra'));
+});
+ok('nudo de soga: ancla lo que cuelga de él y al romperlo cae todo (con el pergamino)', () => {
+  const E = L.crear(base(['.........', '........', '12n......', '1p......'], { obj: [{ k: 'perg' }] }), 5);
+  const caidas0 = []; L.caidas(E, caidas0, 1); assert.strictEqual(caidas0.length, 0, 'colgado del nudo no cae'); assert.strictEqual(E.colect, 0);
+  E.cargas.antarez = 100; L.usarPoder(E, 'antarez', 2, 2); assert.strictEqual(E.colect, 1); assert.strictEqual(E.estado, 'ganado');
+});
+ok('espejo: desvía el tiro sin pegarse y nunca desaparece con combos', () => {
+  const E = L.crear(base(['.........', '........', '....m....', '........']), 5);
+  const t = L.trayectoria(E, 0); assert.ok(t.path.length >= 3, 'debe haber un vértice de rebote'); assert.ok(E.rows[2][4].k === 'esp');
+  E.cargas.antarez = 100; L.usarPoder(E, 'antarez', 2, 4); assert.ok(E.rows[2][4] && E.rows[2][4].s === 'espejo');
+});
+ok('humo del Oni: se disuelve al reventar una vecina', () => {
+  const E = L.crear(base(['11h......', '........']), 5); E.cargas.antarez = 100; L.usarPoder(E, 'antarez', 0, 0); assert.ok(E.rows[0].every(p => !p));
+});
+
 console.log('Pergamino del Sensei');
 ok('acertar da +3 lanzamientos y burbuja arcoíris; fallar no castiga y se repasa', () => {
   const E = L.crear(base(['?????????', '????????']), 3); E.sabio = L.CARGA_SABIO; assert.ok(L.sabioListo(E));

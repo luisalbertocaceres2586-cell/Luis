@@ -4098,5 +4098,1107 @@
   ],
   "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
   "usado_en": "engine/nivel2/surf.js"
+ },
+ {
+  "ruta": "assets/items-comunes/burbuja_cristal_azul.png",
+  "grupo": "Ítems comunes · coleccionables y poderes",
+  "nombre": "Burbuja de cristal azul",
+  "descripcion": "Esfera de cristal azul brillante con reflejos.",
+  "uso": "Burbuja genérica azul para cualquier juego de burbujas, vidas o energía.",
+  "etiquetas": [
+   "burbuja",
+   "azul",
+   "cristal"
+  ],
+  "tamano_px": [
+   256,
+   246
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "— (listos para cualquier nivel)"
+ },
+ {
+  "ruta": "assets/items-comunes/gema_verde_diamante.png",
+  "grupo": "Ítems comunes · coleccionables y poderes",
+  "nombre": "Gema verde (diamante)",
+  "descripcion": "Esmeralda tallada en forma de diamante con destello.",
+  "uso": "Coleccionable, gema de puntos, recompensa.",
+  "etiquetas": [
+   "gema",
+   "verde",
+   "diamante",
+   "coleccionable"
+  ],
+  "tamano_px": [
+   256,
+   256
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "— (listos para cualquier nivel)"
+ },
+ {
+  "ruta": "assets/items-comunes/estrella_dorada.png",
+  "grupo": "Ítems comunes · coleccionables y poderes",
+  "nombre": "Estrella dorada",
+  "descripcion": "Estrella gruesa dorada con borde anaranjado.",
+  "uso": "Estrellas de nivel, puntos, recompensas, logros.",
+  "etiquetas": [
+   "estrella",
+   "dorado",
+   "recompensa"
+  ],
+  "tamano_px": [
+   256,
+   245
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "— (listos para cualquier nivel)"
+ },
+ {
+  "ruta": "assets/items-comunes/cubo_amatista.png",
+  "grupo": "Ítems comunes · coleccionables y poderes",
+  "nombre": "Cubo de amatista",
+  "descripcion": "Gema hexagonal morada en forma de cubo con destello.",
+  "uso": "Coleccionable raro, gema especial.",
+  "etiquetas": [
+   "gema",
+   "morado",
+   "cubo",
+   "coleccionable"
+  ],
+  "tamano_px": [
+   216,
+   256
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "— (listos para cualquier nivel)"
+ },
+ {
+  "ruta": "assets/items-comunes/corazon_rojo.png",
+  "grupo": "Ítems comunes · coleccionables y poderes",
+  "nombre": "Corazón rojo",
+  "descripcion": "Corazón rojo brillante con reflejos.",
+  "uso": "Vidas, salud, recuperar corazones.",
+  "etiquetas": [
+   "corazón",
+   "vida",
+   "rojo",
+   "salud"
+  ],
+  "tamano_px": [
+   256,
+   217
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "— (listos para cualquier nivel)"
+ },
+ {
+  "ruta": "assets/items-comunes/rayo_dorado.png",
+  "grupo": "Ítems comunes · coleccionables y poderes",
+  "nombre": "Rayo dorado",
+  "descripcion": "Rayo amarillo con borde naranja.",
+  "uso": "Poder de velocidad o energía, turbo, relámpago.",
+  "etiquetas": [
+   "rayo",
+   "energía",
+   "poder",
+   "dorado"
+  ],
+  "tamano_px": [
+   202,
+   256
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "— (listos para cualquier nivel)"
+ },
+ {
+  "ruta": "assets/items-comunes/pocion_azul.png",
+  "grupo": "Ítems comunes · coleccionables y poderes",
+  "nombre": "Poción azul",
+  "descripcion": "Frasco redondo de vidrio con líquido azul, burbujas y corcho.",
+  "uso": "Poción de maná, pista, ayuda temporal.",
+  "etiquetas": [
+   "poción",
+   "azul",
+   "maná",
+   "objeto"
+  ],
+  "tamano_px": [
+   189,
+   256
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "— (listos para cualquier nivel)"
+ },
+ {
+  "ruta": "assets/items-comunes/iman_rojo.png",
+  "grupo": "Ítems comunes · coleccionables y poderes",
+  "nombre": "Imán rojo",
+  "descripcion": "Imán en forma de herradura rojo con puntas plateadas.",
+  "uso": "Poder para atraer monedas o gemas.",
+  "etiquetas": [
+   "imán",
+   "rojo",
+   "poder",
+   "objeto"
+  ],
+  "tamano_px": [
+   250,
+   256
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "— (listos para cualquier nivel)"
+ },
+ {
+  "ruta": "assets/nivel8/burbujas/elementales/burbuja_agua.png",
+  "grupo": "Nivel 8 · burbujas elementales",
+  "nombre": "Burbuja de agua",
+  "descripcion": "Esfera de cristal azul con una ola de agua con espuma y gotas.",
+  "uso": "Color 0 del Mundo 8 (equipo de Sakura). Sirve como burbuja, ícono de agua o poder de agua.",
+  "etiquetas": [
+   "burbuja",
+   "agua",
+   "ola",
+   "azul",
+   "elemento"
+  ],
+  "tamano_px": [
+   256,
+   235
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "nivel8.html"
+ },
+ {
+  "ruta": "assets/nivel8/burbujas/elementales/burbuja_cerezo.png",
+  "grupo": "Nivel 8 · burbujas elementales",
+  "nombre": "Burbuja de cerezo",
+  "descripcion": "Esfera rosa-violeta con una flor de cerezo abierta y pétalos flotando.",
+  "uso": "Color 1 del Mundo 8 (equipo de Sakura). Ícono de sakura / primavera.",
+  "etiquetas": [
+   "burbuja",
+   "cerezo",
+   "sakura",
+   "rosa",
+   "elemento"
+  ],
+  "tamano_px": [
+   256,
+   245
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "nivel8.html"
+ },
+ {
+  "ruta": "assets/nivel8/burbujas/elementales/burbuja_bambu.png",
+  "grupo": "Nivel 8 · burbujas elementales",
+  "nombre": "Burbuja de bambú",
+  "descripcion": "Esfera de cristal verde con tallos de bambú y hojas.",
+  "uso": "Color 2 del Mundo 8 (equipo de Sakura). Ícono de naturaleza / bosque.",
+  "etiquetas": [
+   "burbuja",
+   "bambú",
+   "verde",
+   "bosque",
+   "elemento"
+  ],
+  "tamano_px": [
+   256,
+   236
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "nivel8.html"
+ },
+ {
+  "ruta": "assets/nivel8/burbujas/elementales/burbuja_farolillo.png",
+  "grupo": "Nivel 8 · burbujas elementales",
+  "nombre": "Burbuja de farolillo",
+  "descripcion": "Esfera ámbar con un farolillo de papel rojo con flor de cerezo y pétalos.",
+  "uso": "Color 3 del Mundo 8 (equipo de Antarez). Ícono de festival / luz.",
+  "etiquetas": [
+   "burbuja",
+   "farolillo",
+   "festival",
+   "naranja",
+   "elemento"
+  ],
+  "tamano_px": [
+   256,
+   246
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "nivel8.html"
+ },
+ {
+  "ruta": "assets/nivel8/burbujas/elementales/burbuja_shuriken.png",
+  "grupo": "Nivel 8 · burbujas elementales",
+  "nombre": "Burbuja de shuriken",
+  "descripcion": "Esfera violeta con un shuriken de acero en un remolino morado.",
+  "uso": "Color 5 del Mundo 8 (equipo de Antarez). Ícono ninja.",
+  "etiquetas": [
+   "burbuja",
+   "shuriken",
+   "ninja",
+   "morado",
+   "elemento"
+  ],
+  "tamano_px": [
+   256,
+   242
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "nivel8.html"
+ },
+ {
+  "ruta": "assets/nivel8/burbujas/elementales/burbuja_fuego.png",
+  "grupo": "Nivel 8 · burbujas elementales",
+  "nombre": "Burbuja de fuego",
+  "descripcion": "Esfera roja con una gran llama amarilla y naranja.",
+  "uso": "Color 4 del Mundo 8 (equipo de Antarez). Ícono de fuego / poder de fuego.",
+  "etiquetas": [
+   "burbuja",
+   "fuego",
+   "llama",
+   "rojo",
+   "elemento"
+  ],
+  "tamano_px": [
+   256,
+   235
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "nivel8.html"
+ },
+ {
+  "ruta": "assets/nivel8/burbujas/elementales/burbuja_bomba.png",
+  "grupo": "Nivel 8 · burbujas elementales",
+  "nombre": "Burbuja bomba",
+  "descripcion": "Esfera oscura violeta con una bomba negra de mecha encendida, chispa y humo.",
+  "uso": "Burbuja bomba del Mundo 8: revienta ella y las 6 vecinas. Sirve como ícono de bomba.",
+  "etiquetas": [
+   "burbuja",
+   "bomba",
+   "explosión",
+   "especial"
+  ],
+  "tamano_px": [
+   256,
+   233
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "nivel8.html"
+ },
+ {
+  "ruta": "assets/nivel8/burbujas/elementales/burbuja_arcoiris.png",
+  "grupo": "Nivel 8 · burbujas elementales",
+  "nombre": "Burbuja arcoíris",
+  "descripcion": "Esfera brillante con un arcoíris, nubes y destellos.",
+  "uso": "Burbuja comodín del Mundo 8 (premio del Pergamino y del capullo). Ícono de comodín / premio.",
+  "etiquetas": [
+   "burbuja",
+   "arcoíris",
+   "comodín",
+   "especial"
+  ],
+  "tamano_px": [
+   256,
+   247
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "nivel8.html"
+ },
+ {
+  "ruta": "assets/nivel8/burbujas/especiales/burbuja_capullo.png",
+  "grupo": "Nivel 8 · burbujas especiales",
+  "nombre": "Burbuja Capullo",
+  "descripcion": "Esfera de cristal rosa con un capullo de flor de cerezo cerrado y pétalos flotando.",
+  "uso": "Mundo 8: capullo que florece a los 4 tiros; si lo revientas antes regala una arcoíris.",
+  "etiquetas": [
+   "burbuja",
+   "capullo",
+   "cerezo",
+   "rosa"
+  ],
+  "tamano_px": [
+   256,
+   253
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "nivel8.html"
+ },
+ {
+  "ruta": "assets/nivel8/burbujas/especiales/burbuja_capullo_floreciendo.png",
+  "grupo": "Nivel 8 · burbujas especiales",
+  "nombre": "Capullo floreciendo",
+  "descripcion": "Esfera de cristal ámbar con la flor de cerezo ya abierta, centro dorado y pétalos al aire.",
+  "uso": "Mundo 8: aviso de que el capullo está a punto de florecer.",
+  "etiquetas": [
+   "burbuja",
+   "flor",
+   "cerezo",
+   "aviso"
+  ],
+  "tamano_px": [
+   256,
+   253
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "nivel8.html"
+ },
+ {
+  "ruta": "assets/nivel8/burbujas/especiales/burbuja_sombra.png",
+  "grupo": "Nivel 8 · burbujas especiales",
+  "nombre": "Burbuja Sombra",
+  "descripcion": "Esfera morada oscura con humo violeta en remolino y una gema negra en el centro.",
+  "uso": "Mundo 8: color oculto hasta que revienta una vecina o la ilumina una linterna.",
+  "etiquetas": [
+   "burbuja",
+   "sombra",
+   "misterio",
+   "morado"
+  ],
+  "tamano_px": [
+   256,
+   253
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "nivel8.html"
+ },
+ {
+  "ruta": "assets/nivel8/burbujas/especiales/burbuja_humo_oni.png",
+  "grupo": "Nivel 8 · burbujas especiales",
+  "nombre": "Burbuja Humo del Oni",
+  "descripcion": "Esfera gris carbón con humo y llamas rojas dentro y dos cuernos de oni arriba.",
+  "uso": "Mundo 8: obstáculo sin color; se disuelve al reventar una vecina. Parte del jefe Oni.",
+  "etiquetas": [
+   "burbuja",
+   "oni",
+   "humo",
+   "peligro"
+  ],
+  "tamano_px": [
+   256,
+   253
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "nivel8.html"
+ },
+ {
+  "ruta": "assets/nivel8/burbujas/especiales/burbuja_linterna.png",
+  "grupo": "Nivel 8 · burbujas especiales",
+  "nombre": "Burbuja Linterna",
+  "descripcion": "Esfera naranja con un farolillo de papel rojo con flores de cerezo encendido.",
+  "uso": "Mundo 8: al romperla ilumina las burbujas sombra cercanas.",
+  "etiquetas": [
+   "burbuja",
+   "linterna",
+   "farolillo",
+   "luz"
+  ],
+  "tamano_px": [
+   256,
+   254
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "nivel8.html"
+ },
+ {
+  "ruta": "assets/nivel8/burbujas/especiales/burbuja_nudo_soga.png",
+  "grupo": "Nivel 8 · burbujas especiales",
+  "nombre": "Burbuja Nudo de Soga",
+  "descripcion": "Esfera verde con un nudo grueso de soga de cáñamo y pétalos al viento.",
+  "uso": "Mundo 8: ancla; al romperla cae lo que cuelga de ella.",
+  "etiquetas": [
+   "burbuja",
+   "soga",
+   "nudo",
+   "ancla"
+  ],
+  "tamano_px": [
+   256,
+   254
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "nivel8.html"
+ },
+ {
+  "ruta": "assets/nivel8/burbujas/especiales/burbuja_espejo_bronce.png",
+  "grupo": "Nivel 8 · burbujas especiales",
+  "nombre": "Burbuja Espejo de Bronce",
+  "descripcion": "Disco de bronce pulido con remaches y ondas grabadas; no es de cristal.",
+  "uso": "Mundo 8: rebotador, el tiro rebota en él.",
+  "etiquetas": [
+   "espejo",
+   "bronce",
+   "rebote",
+   "metal"
+  ],
+  "tamano_px": [
+   256,
+   254
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "nivel8.html"
+ },
+ {
+  "ruta": "assets/nivel8/burbujas/especiales/burbuja_kunai_extra.png",
+  "grupo": "Nivel 8 · burbujas especiales",
+  "nombre": "Burbuja Kunai Extra",
+  "descripcion": "Esfera azul con dos kunai dorados cruzados y un remolino de energía.",
+  "uso": "Mundo 8: al romperla regala +1 tiro.",
+  "etiquetas": [
+   "burbuja",
+   "kunai",
+   "bonus",
+   "tiro extra"
+  ],
+  "tamano_px": [
+   256,
+   254
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "nivel8.html"
+ },
+ {
+  "ruta": "assets/nivel8/escenario/techo_bosque.png",
+  "grupo": "Nivel 8 · escenario por zona",
+  "nombre": "Techo del Bosque",
+  "descripcion": "Tronco de cerezo con corteza, flores rosas y dos cuerdas trenzadas colgando.",
+  "uso": "Techo de la zona 1 (se repite 6 veces en el ancho). Sirve de viga o dintel en cualquier nivel de bosque.",
+  "etiquetas": [
+   "techo",
+   "bosque",
+   "cerezo",
+   "viga"
+  ],
+  "tamano_px": [
+   300,
+   198
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "nivel8.html"
+ },
+ {
+  "ruta": "assets/nivel8/escenario/techo_mina.png",
+  "grupo": "Nivel 8 · escenario por zona",
+  "nombre": "Techo de la Mina",
+  "descripcion": "Viga de madera con refuerzos de hierro, cristales azules y morados y un farol colgando.",
+  "uso": "Techo de la zona 2.",
+  "etiquetas": [
+   "techo",
+   "mina",
+   "cristal",
+   "viga"
+  ],
+  "tamano_px": [
+   300,
+   205
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "nivel8.html"
+ },
+ {
+  "ruta": "assets/nivel8/escenario/techo_cielo.png",
+  "grupo": "Nivel 8 · escenario por zona",
+  "nombre": "Techo del Cielo",
+  "descripcion": "Banco de nubes blancas sobre piedra azul con cuerdas y bolas doradas.",
+  "uso": "Techo de la zona 3.",
+  "etiquetas": [
+   "techo",
+   "cielo",
+   "nube",
+   "viga"
+  ],
+  "tamano_px": [
+   300,
+   192
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "nivel8.html"
+ },
+ {
+  "ruta": "assets/nivel8/escenario/techo_noche.png",
+  "grupo": "Nivel 8 · escenario por zona",
+  "nombre": "Techo de la Noche",
+  "descripcion": "Barra negra lacada con detalles dorados, farolillos rojos, borlas y luces.",
+  "uso": "Techo de la zona 4.",
+  "etiquetas": [
+   "techo",
+   "noche",
+   "farolillo",
+   "festival"
+  ],
+  "tamano_px": [
+   300,
+   189
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "nivel8.html"
+ },
+ {
+  "ruta": "assets/nivel8/escenario/pared_bosque.png",
+  "grupo": "Nivel 8 · escenario por zona",
+  "nombre": "Pared del Bosque",
+  "descripcion": "Columna de bambú verde con anillos dorados y hojas.",
+  "uso": "Pared de la zona 1 (se apila en vertical).",
+  "etiquetas": [
+   "pared",
+   "bambú",
+   "bosque"
+  ],
+  "tamano_px": [
+   143,
+   300
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "nivel8.html"
+ },
+ {
+  "ruta": "assets/nivel8/escenario/pared_mina.png",
+  "grupo": "Nivel 8 · escenario por zona",
+  "nombre": "Pared de la Mina",
+  "descripcion": "Roca oscura con cristales azules y morados y vigas de madera con remaches.",
+  "uso": "Pared de la zona 2.",
+  "etiquetas": [
+   "pared",
+   "mina",
+   "cristal",
+   "roca"
+  ],
+  "tamano_px": [
+   118,
+   300
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "nivel8.html"
+ },
+ {
+  "ruta": "assets/nivel8/escenario/pared_cielo.png",
+  "grupo": "Nivel 8 · escenario por zona",
+  "nombre": "Pared del Cielo",
+  "descripcion": "Piedra azul con nubes blancas y vetas doradas de viento.",
+  "uso": "Pared de la zona 3.",
+  "etiquetas": [
+   "pared",
+   "cielo",
+   "nube"
+  ],
+  "tamano_px": [
+   124,
+   300
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "nivel8.html"
+ },
+ {
+  "ruta": "assets/nivel8/escenario/pared_noche.png",
+  "grupo": "Nivel 8 · escenario por zona",
+  "nombre": "Pared de la Noche",
+  "descripcion": "Pilar rojo lacado con flores de cerezo, soga dorada y un farol, base y capitel negros.",
+  "uso": "Pared de la zona 4.",
+  "etiquetas": [
+   "pared",
+   "noche",
+   "pilar",
+   "torii"
+  ],
+  "tamano_px": [
+   120,
+   300
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "nivel8.html"
+ },
+ {
+  "ruta": "assets/nivel8/efectos/efecto_revelado_sombra.png",
+  "grupo": "Nivel 8 · efectos",
+  "nombre": "Revelado de sombra",
+  "descripcion": "Nube de humo púrpura con pétalos rosas y destellos de colores.",
+  "uso": "Revelar algo oculto, desaparición de humo mágico.",
+  "etiquetas": [
+   "efecto",
+   "humo",
+   "revelar",
+   "morado"
+  ],
+  "tamano_px": [
+   375,
+   384
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "nivel8.html"
+ },
+ {
+  "ruta": "assets/nivel8/efectos/efecto_aro_linterna.png",
+  "grupo": "Nivel 8 · efectos",
+  "nombre": "Aro de luz",
+  "descripcion": "Anillo dorado luminoso con rayos y chispas.",
+  "uso": "Encender una luz, activar un objeto, onda de energía.",
+  "etiquetas": [
+   "efecto",
+   "luz",
+   "aro",
+   "dorado"
+  ],
+  "tamano_px": [
+   384,
+   377
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "nivel8.html"
+ },
+ {
+  "ruta": "assets/nivel8/efectos/efecto_cerradura_rota.png",
+  "grupo": "Nivel 8 · efectos",
+  "nombre": "Cerradura rota",
+  "descripcion": "Cerradura dorada que se rompe con grietas de energía y esquirlas.",
+  "uso": "Abrir candado o sello, romper una barrera.",
+  "etiquetas": [
+   "efecto",
+   "cerradura",
+   "sello",
+   "romper"
+  ],
+  "tamano_px": [
+   358,
+   384
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "nivel8.html"
+ },
+ {
+  "ruta": "assets/nivel8/efectos/efecto_estela_tiro.png",
+  "grupo": "Nivel 8 · efectos",
+  "nombre": "Estela de tiro",
+  "descripcion": "Cola de cometa azul con estrellas ninja (shuriken).",
+  "uso": "Rastro de un proyectil o ataque rápido.",
+  "etiquetas": [
+   "efecto",
+   "estela",
+   "shuriken",
+   "velocidad"
+  ],
+  "tamano_px": [
+   250,
+   384
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "sin usar todavía (listo para cualquier nivel)"
+ },
+ {
+  "ruta": "assets/nivel8/efectos/efecto_chispa_rebote.png",
+  "grupo": "Nivel 8 · efectos",
+  "nombre": "Chispa de rebote",
+  "descripcion": "Abanico de chispas y cristales con el lado plano a la izquierda.",
+  "uso": "Impacto contra una pared (rotar 180° para la pared derecha).",
+  "etiquetas": [
+   "efecto",
+   "rebote",
+   "impacto",
+   "chispas"
+  ],
+  "tamano_px": [
+   329,
+   384
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "nivel8.html"
+ },
+ {
+  "ruta": "assets/nivel8/efectos/efecto_remolino_portal.png",
+  "grupo": "Nivel 8 · efectos",
+  "nombre": "Remolino de portal",
+  "descripcion": "Espiral turquesa y dorada con pétalos.",
+  "uso": "Portales, teletransporte, florecer, transformación.",
+  "etiquetas": [
+   "efecto",
+   "portal",
+   "remolino",
+   "pétalos"
+  ],
+  "tamano_px": [
+   382,
+   384
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "nivel8.html"
+ },
+ {
+  "ruta": "assets/nivel8/efectos/efecto_humo_oni.png",
+  "grupo": "Nivel 8 · efectos",
+  "nombre": "Humo del Oni",
+  "descripcion": "Nube negra rojiza con llamas, cuernos y ojos amarillos brillantes.",
+  "uso": "Explosión de humo o aparición de un enemigo.",
+  "etiquetas": [
+   "efecto",
+   "humo",
+   "oni",
+   "enemigo"
+  ],
+  "tamano_px": [
+   359,
+   384
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "nivel8.html"
+ },
+ {
+  "ruta": "assets/nivel8/efectos/efecto_golpe_techo.png",
+  "grupo": "Nivel 8 · efectos",
+  "nombre": "Golpe del techo",
+  "descripcion": "Explosión con rocas, polvo y destellos dorados.",
+  "uso": "Impacto fuerte, derrumbe, golpe contra el suelo o el techo.",
+  "etiquetas": [
+   "efecto",
+   "impacto",
+   "rocas",
+   "explosión"
+  ],
+  "tamano_px": [
+   345,
+   384
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "nivel8.html"
+ },
+ {
+  "ruta": "assets/nivel8/efectos/alternativa/efecto_revelado_sombra.png",
+  "grupo": "Nivel 8 · efectos (versión alternativa)",
+  "nombre": "Revelado de sombra (alt.)",
+  "descripcion": "Nube de humo púrpura con pétalos rosas y destellos de colores.",
+  "uso": "Revelar algo oculto, desaparición de humo mágico.",
+  "etiquetas": [
+   "efecto",
+   "humo",
+   "revelar",
+   "morado"
+  ],
+  "tamano_px": [
+   359,
+   384
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "sin usar todavía (listo para cualquier nivel)"
+ },
+ {
+  "ruta": "assets/nivel8/efectos/alternativa/efecto_aro_linterna.png",
+  "grupo": "Nivel 8 · efectos (versión alternativa)",
+  "nombre": "Aro de luz (alt.)",
+  "descripcion": "Anillo dorado luminoso con rayos y chispas.",
+  "uso": "Encender una luz, activar un objeto, onda de energía.",
+  "etiquetas": [
+   "efecto",
+   "luz",
+   "aro",
+   "dorado"
+  ],
+  "tamano_px": [
+   339,
+   384
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "sin usar todavía (listo para cualquier nivel)"
+ },
+ {
+  "ruta": "assets/nivel8/efectos/alternativa/efecto_cerradura_rota.png",
+  "grupo": "Nivel 8 · efectos (versión alternativa)",
+  "nombre": "Cerradura rota (alt.)",
+  "descripcion": "Cerradura dorada que se rompe con grietas de energía y esquirlas.",
+  "uso": "Abrir candado o sello, romper una barrera.",
+  "etiquetas": [
+   "efecto",
+   "cerradura",
+   "sello",
+   "romper"
+  ],
+  "tamano_px": [
+   375,
+   384
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "sin usar todavía (listo para cualquier nivel)"
+ },
+ {
+  "ruta": "assets/nivel8/efectos/alternativa/efecto_estela_tiro.png",
+  "grupo": "Nivel 8 · efectos (versión alternativa)",
+  "nombre": "Estela de tiro (alt.)",
+  "descripcion": "Cola de cometa azul con estrellas ninja (shuriken).",
+  "uso": "Rastro de un proyectil o ataque rápido.",
+  "etiquetas": [
+   "efecto",
+   "estela",
+   "shuriken",
+   "velocidad"
+  ],
+  "tamano_px": [
+   329,
+   384
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "sin usar todavía (listo para cualquier nivel)"
+ },
+ {
+  "ruta": "assets/nivel8/efectos/alternativa/efecto_chispa_rebote.png",
+  "grupo": "Nivel 8 · efectos (versión alternativa)",
+  "nombre": "Chispa de rebote (alt.)",
+  "descripcion": "Abanico de chispas y cristales con el lado plano a la izquierda.",
+  "uso": "Impacto contra una pared (rotar 180° para la pared derecha).",
+  "etiquetas": [
+   "efecto",
+   "rebote",
+   "impacto",
+   "chispas"
+  ],
+  "tamano_px": [
+   322,
+   384
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "sin usar todavía (listo para cualquier nivel)"
+ },
+ {
+  "ruta": "assets/nivel8/efectos/alternativa/efecto_remolino_portal.png",
+  "grupo": "Nivel 8 · efectos (versión alternativa)",
+  "nombre": "Remolino de portal (alt.)",
+  "descripcion": "Espiral turquesa y dorada con pétalos.",
+  "uso": "Portales, teletransporte, florecer, transformación.",
+  "etiquetas": [
+   "efecto",
+   "portal",
+   "remolino",
+   "pétalos"
+  ],
+  "tamano_px": [
+   340,
+   384
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "sin usar todavía (listo para cualquier nivel)"
+ },
+ {
+  "ruta": "assets/nivel8/efectos/alternativa/efecto_humo_oni.png",
+  "grupo": "Nivel 8 · efectos (versión alternativa)",
+  "nombre": "Humo del Oni (alt.)",
+  "descripcion": "Nube negra rojiza con llamas, cuernos y ojos amarillos brillantes.",
+  "uso": "Explosión de humo o aparición de un enemigo.",
+  "etiquetas": [
+   "efecto",
+   "humo",
+   "oni",
+   "enemigo"
+  ],
+  "tamano_px": [
+   377,
+   384
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "sin usar todavía (listo para cualquier nivel)"
+ },
+ {
+  "ruta": "assets/nivel8/efectos/alternativa/efecto_golpe_techo.png",
+  "grupo": "Nivel 8 · efectos (versión alternativa)",
+  "nombre": "Golpe del techo (alt.)",
+  "descripcion": "Explosión con rocas, polvo y destellos dorados.",
+  "uso": "Impacto fuerte, derrumbe, golpe contra el suelo o el techo.",
+  "etiquetas": [
+   "efecto",
+   "impacto",
+   "rocas",
+   "explosión"
+  ],
+  "tamano_px": [
+   374,
+   384
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "sin usar todavía (listo para cualquier nivel)"
+ },
+ {
+  "ruta": "assets/nivel8/interactivos/toldo_morado_cerezo.png",
+  "grupo": "Nivel 8 · objetos interactivos",
+  "nombre": "Toldo morado de cerezo",
+  "descripcion": "Toldo o almohadón de tela morada con flores de cerezo, varas doradas y borlas rojas.",
+  "uso": "Rebotador, trampolín, refugio o plataforma de tela.",
+  "etiquetas": [
+   "toldo",
+   "tela",
+   "rebote",
+   "cerezo"
+  ],
+  "tamano_px": [
+   256,
+   226
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "sin usar todavía (listo para cualquier nivel)"
+ },
+ {
+  "ruta": "assets/nivel8/interactivos/aro_viento_azul.png",
+  "grupo": "Nivel 8 · objetos interactivos",
+  "nombre": "Aro de viento",
+  "descripcion": "Anillo de viento azul con nubes y hojas verdes girando.",
+  "uso": "Portal de entrada o salida, corriente de aire.",
+  "etiquetas": [
+   "aro",
+   "viento",
+   "portal",
+   "azul"
+  ],
+  "tamano_px": [
+   210,
+   256
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "sin usar todavía (listo para cualquier nivel)"
+ },
+ {
+  "ruta": "assets/nivel8/interactivos/orbe_cristal_azul.png",
+  "grupo": "Nivel 8 · objetos interactivos",
+  "nombre": "Orbe de cristal",
+  "descripcion": "Esfera de cristal azul facetada con soportes dorados a los lados.",
+  "uso": "Objeto mágico, coleccionable raro, generador de energía.",
+  "etiquetas": [
+   "orbe",
+   "cristal",
+   "mágico",
+   "azul"
+  ],
+  "tamano_px": [
+   256,
+   228
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "sin usar todavía (listo para cualquier nivel)"
+ },
+ {
+  "ruta": "assets/nivel8/interactivos/pergamino_soga.png",
+  "grupo": "Nivel 8 · objetos interactivos",
+  "nombre": "Pergamino colgante",
+  "descripcion": "Pergamino con flor de cerezo y sellos rojos colgando de una soga con nudo y borla.",
+  "uso": "Pergamino que hay que soltar; objetivo o coleccionable.",
+  "etiquetas": [
+   "pergamino",
+   "soga",
+   "colgante",
+   "objetivo"
+  ],
+  "tamano_px": [
+   188,
+   256
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "nivel8.html"
+ },
+ {
+  "ruta": "assets/nivel8/interactivos/humo_morado.png",
+  "grupo": "Nivel 8 · objetos interactivos",
+  "nombre": "Humo morado",
+  "descripcion": "Nube de humo morado denso en remolino.",
+  "uso": "Obstáculo de humo, efecto de misterio.",
+  "etiquetas": [
+   "humo",
+   "morado",
+   "obstáculo"
+  ],
+  "tamano_px": [
+   209,
+   256
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "sin usar todavía (listo para cualquier nivel)"
+ },
+ {
+  "ruta": "assets/nivel8/interactivos/nube_blanca.png",
+  "grupo": "Nivel 8 · objetos interactivos",
+  "nombre": "Nube blanca",
+  "descripcion": "Nube blanca esponjosa con espirales y burbujas.",
+  "uso": "Decoración de cielo, plataforma de nube, ambiente.",
+  "etiquetas": [
+   "nube",
+   "cielo",
+   "ambiente"
+  ],
+  "tamano_px": [
+   252,
+   256
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "nivel8.html"
+ },
+ {
+  "ruta": "assets/nivel8/interactivos/aro_shuriken.png",
+  "grupo": "Nivel 8 · objetos interactivos",
+  "nombre": "Aro de shuriken",
+  "descripcion": "Aro de cuerda con cuatro puntas de shuriken y borlas rojas.",
+  "uso": "Obstáculo giratorio, arma, marco de peligro.",
+  "etiquetas": [
+   "aro",
+   "shuriken",
+   "peligro",
+   "arma"
+  ],
+  "tamano_px": [
+   256,
+   250
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "sin usar todavía (listo para cualquier nivel)"
+ },
+ {
+  "ruta": "assets/nivel8/interactivos/shuriken_cuerda_agua.png",
+  "grupo": "Nivel 8 · objetos interactivos",
+  "nombre": "Shuriken con cuerda y agua",
+  "descripcion": "Shuriken morado atado a una cuerda trenzada, envuelto en una ola de agua.",
+  "uso": "Gancho, látigo ninja o poder de agua.",
+  "etiquetas": [
+   "shuriken",
+   "cuerda",
+   "agua",
+   "gancho"
+  ],
+  "tamano_px": [
+   244,
+   256
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "sin usar todavía (listo para cualquier nivel)"
+ },
+ {
+  "ruta": "assets/nivel8/interactivos/corte_petalos_morado.png",
+  "grupo": "Nivel 8 · objetos interactivos",
+  "nombre": "Tajo de pétalos",
+  "descripcion": "Tajo morado con pétalos de cerezo.",
+  "uso": "Efecto de ataque cortante.",
+  "etiquetas": [
+   "tajo",
+   "pétalos",
+   "ataque",
+   "morado"
+  ],
+  "tamano_px": [
+   256,
+   250
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "sin usar todavía (listo para cualquier nivel)"
+ },
+ {
+  "ruta": "assets/nivel8/interactivos/tornado_agua.png",
+  "grupo": "Nivel 8 · objetos interactivos",
+  "nombre": "Tornado de agua",
+  "descripcion": "Torbellino de agua azul con burbujas y espuma.",
+  "uso": "Poder de agua, obstáculo o evento de clima.",
+  "etiquetas": [
+   "tornado",
+   "agua",
+   "poder",
+   "azul"
+  ],
+  "tamano_px": [
+   211,
+   256
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "sin usar todavía (listo para cualquier nivel)"
  }
 ]
