@@ -1,7 +1,7 @@
 {
  "_nota": "Generado por tools/generar_precache.js (lo hace solo GitHub al publicar). No editar a mano.",
- "v": "640b6c2572",
- "mb": 85.1,
+ "v": "fc7a2a3425",
+ "mb": 85.2,
  "codigo": [
   "engine/combate/jefe-cinematica.js",
   "engine/combate/racha.js",
