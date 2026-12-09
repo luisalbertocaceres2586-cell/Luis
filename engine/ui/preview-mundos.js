@@ -4,7 +4,7 @@
  * Todo se calcula como función del tiempo `t` (sin estado acumulado), así que el bucle siempre es limpio.
  *
  *   PreviewMundos.montar(escena, tarjeta, mundo, heroe, { pausa: () => bool }) → { visible(bool), destruir() } | null
- *   El mundo debe traer  demo: { tipo: 'carril' | 'lateral' | 'vuelo' | 'sala' | 'diorama' | 'gemas' | 'burbujas' }  (ver mundos-registro.js).
+ *   El mundo debe traer  demo: { tipo: 'carril' | 'lateral' | 'vuelo' | 'sala' | 'diorama' | 'gemas' | 'burbujas' | 'honda' }  (ver mundos-registro.js).
  * Cuando la primera imagen ya está lista, la tarjeta recibe la clase .demo-on (el CSS oculta entonces la escena estática). */
 (/** @param {any} root @param {(...deps: any[]) => any} factory */ function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory(root);
@@ -540,7 +540,43 @@
   // ============================================================================================
   //  Montaje en la tarjeta: un solo bucle compartido, solo anima lo que se ve, ~30 cuadros por segundo
   // ============================================================================================
-  const TIPOS = { carril: crearCarril, lateral: crearLateral, vuelo: crearVuelo, sala: crearSala, diorama: crearDiorama, gemas: crearGemas, burbujas: crearBurbujas };
+  /** Mundo 9 · Lluvia de Shurikens: la honda lanza una estrella ninja, la torre se desmorona y el pergamino correcto cae. */
+  function crearHonda(m, heroeId) {
+    const H = HEROES[heroeId] || HEROES.sakura, N7 = A + 'nivel7/', CAJA = A + 'environment/props/objects/crate_c.png', PERG = A + 'nivel1/items_jefe/pergamino.png', SHU = N7 + 'objetos/obj_a_shuriken_azul.png', ROCA = N7 + 'obstaculos/roca_musgo.png', FONDO = m.flota;
+    const T = 4.6, imgs = [CAJA, PERG, SHU, ROCA, FONDO].concat(H.special).filter(Boolean);
+    function dibujar(c, W, Hh, t, op) {
+      const Ws = Math.min(W, Hh * 1.1), sinHud = !!(op && op.sinHud), k = Math.floor(t / T), ph = (t - k * T) / T;
+      let g = c.createLinearGradient(0, 0, 0, Hh); g.addColorStop(0, m.cielo[0]); g.addColorStop(1, m.cielo[1]); c.fillStyle = g; c.fillRect(0, 0, W, Hh);
+      const fl = IM(FONDO); if (ok(fl)) { const hh = Hh * .42, ww = hh * iw(fl) / ih(fl); c.globalAlpha = .55; for (let x = -mod(t * 5, ww); x < W; x += ww) c.drawImage(fl, x, Hh * .3, ww, hh); c.globalAlpha = 1; }
+      const gy = Hh * .84; g = c.createLinearGradient(0, gy, 0, Hh); g.addColorStop(0, m.fases[0].suelo[0]); g.addColorStop(1, m.fases[0].suelo[1]); c.fillStyle = g; c.fillRect(0, gy, W, Hh - gy);
+      const b = Math.min(Ws * .15, Hh * .15), tx = W / 2 + Ws * .2, vuelo = clamp(ph / .32, 0, 1), caida = clamp((ph - .32) / .5, 0, 1);
+      const sx = W / 2 - Ws * .3, sy = gy - b * 1.7;
+      // honda
+      c.strokeStyle = '#6b3d1c'; c.lineWidth = b * .16; c.lineCap = 'round'; c.beginPath(); c.moveTo(sx, gy); c.lineTo(sx, sy + b * .5); c.lineTo(sx - b * .28, sy - b * .2); c.moveTo(sx, sy + b * .5); c.lineTo(sx + b * .3, sy - b * .15); c.stroke();
+      // torre de 3 cajas + pergamino + roca delante
+      const cajas = [[0, 0, 0], [0, 1, 1], [0, 2, 2]];
+      cajas.forEach(([dx, fila, i]) => {
+        const im = IM(CAJA); let x = tx + dx, y = gy - b * (fila + .5), rot = 0, al = 1;
+        if (caida > 0) { const u = caida * (1 + i * .15); x += u * b * (1.2 + i * .4); y += u * u * b * (.4 + fila * .2) * (fila ? 1 : 0); rot = u * (.6 + i * .5); al = 1 - clamp((caida - .6) / .4, 0, 1) * .6; }
+        c.save(); c.globalAlpha = al; c.translate(x, y); c.rotate(rot); if (ok(im)) c.drawImage(im, -b / 2, -b / 2, b, b); else { c.fillStyle = '#8a5a2b'; c.fillRect(-b / 2, -b / 2, b, b); } c.restore();
+      });
+      { const im = IM(PERG), pw = b * 1.5; let x = tx, y = gy - b * 3.55, rot = 0; if (caida > 0) { x += caida * b * 1.3; y += caida * caida * (gy - y - b * .4); rot = caida * 1.1; }
+        c.save(); c.translate(x, y); c.rotate(rot); if (ok(im)) c.drawImage(im, -pw / 2, -pw / 2, pw, pw * ih(im) / iw(im)); c.fillStyle = '#4a2400'; c.font = '900 ' + Math.round(b * .5) + 'px Trebuchet MS,Verdana,sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('42', 0, b * .04); c.restore(); }
+      { const im = IM(ROCA), rw = b * 1.05; if (ok(im)) c.drawImage(im, tx - b * 2.2, gy - rw * ih(im) / iw(im) * .92, rw, rw * ih(im) / iw(im)); }
+      // la estrella: sale de la honda en parábola y pega en la torre
+      const ex = tx - b * .45, ey = gy - b * 2.2;
+      if (ph < .32) { const u = vuelo, px = sx + (ex - sx) * u, py = sy + (ey - sy) * u - Math.sin(u * Math.PI) * Hh * .22, im = IM(SHU), r = b * .5;
+        for (let q = 1; q <= 4; q++) { const uu = Math.max(0, u - q * .045); const qx = sx + (ex - sx) * uu, qy = sy + (ey - sy) * uu - Math.sin(uu * Math.PI) * Hh * .22; c.globalAlpha = .5 / q; c.fillStyle = '#7fd4ff'; c.beginPath(); c.arc(qx, qy, r * .35, 0, 6.283); c.fill(); } c.globalAlpha = 1;
+        c.save(); c.translate(px, py); c.rotate(t * 14); if (ok(im)) c.drawImage(im, -r, -r, r * 2, r * 2); c.restore(); }
+      else { const im = IM(SHU), r = b * .5; c.save(); c.globalAlpha = ph > .8 ? 0 : .95; c.translate(sx, sy); if (ok(im)) c.drawImage(im, -r, -r, r * 2, r * 2); c.restore(); }
+      if (ph >= .32 && ph < .58) chispas(c, ex, ey, (ph - .32) / .26 * .75, 18, 1, '#ffe27a', k + 4);
+      lado(c, H.special, t * 8, W * .14, Hh * .88, Hh * .34);
+      if (!sinHud) pastilla(c, '¡Lanza y derriba el pergamino correcto!', W / 2, .1 * Hh, Ws * .9, .06 * Hh, m.acento, .034 * Hh);
+    }
+    return { dur: T * 3, imgs, dibujar, listo: () => ok(IM(CAJA)) && ok(IM(SHU)) && ok(IM(H.special[0])) };
+  }
+
+  const TIPOS = { carril: crearCarril, lateral: crearLateral, vuelo: crearVuelo, sala: crearSala, diorama: crearDiorama, gemas: crearGemas, burbujas: crearBurbujas, honda: crearHonda };
   const vivos = []; let raf = 0, ult = 0;
   function bucle(ts) {
     raf = root.requestAnimationFrame(bucle);
@@ -570,5 +606,5 @@
     return vivos.map(v => ({ mundo: v.tarjeta.getAttribute('data-id') || v.tarjeta.className, visible: v.vis, pausada: !!(v.pausa && v.pausa()), enMarcha: v.on, tamano: v.cv.clientWidth + 'x' + v.cv.clientHeight,
       imagenListo: (function () { try { return v.demo.listo(); } catch (e) { return String(e); } })(), error: v.error || null, segundos: Math.round(v.t * 10) / 10 }));
   }
-  return { diagnostico, montar, crearMontaje, precargar, crearCarril, crearLateral, crearVuelo, crearSala, crearDiorama, crearGemas, crearBurbujas, _cache: cache, _hash: hash };
+  return { diagnostico, montar, crearMontaje, precargar, crearCarril, crearLateral, crearVuelo, crearSala, crearDiorama, crearGemas, crearBurbujas, crearHonda, _cache: cache, _hash: hash };
 });

@@ -259,6 +259,33 @@
       url: p => 'nivel8.html?' + qs(p)
     },
     {
+      id: 'shurikens',
+      nombre: 'Lluvia de Shurikens',
+      nivel: 'MUNDO 9',
+      lema: 'Estira la honda y lanza estrellas ninja: derriba la torre cuyo pergamino tiene la respuesta correcta. Hielo, dinamita, cuerdas y viento. 8 subniveles.',
+      tablas: 'Tablas 2–9 (pergaminos con la respuesta)',
+      duracion: '25–40 min',
+      dificultad: 3,
+      acento: '#ffb23c', acento2: '#e0452d',
+      cielo: ['#2b1a4a', '#ff9f5a'],
+      fases: [{ nombre: 'Torres del Dojo', far: EN + 'backgrounds/themes/montanas_lava.png', suelo: ['#7a3a1c', '#2a0e0a'] }],
+      flota: EN + 'backgrounds/themes/montanas_lava.png',
+      props: [
+        { img: N1 + 'decorado/farol_templo.png', x: 10, h: 44, capa: 'cerca' },
+        { img: EN + 'props/objects/crate_c.png', x: 72, h: 30, capa: 'medio' }
+      ],
+      extra: { img: 'assets/nivel7/objetos/obj_b_shuriken_dorado.png', lado: 'der', h: 30, y: 0 },
+      heroe: 'corre',
+      demo: { tipo: 'honda' },
+      particulas: 'brasas',
+      progreso: p => {
+        const n = (p && p.nivel9) || {};
+        const est = n.completado ? 'completado' : (numero(n.completados) > 0 || numero(n.intentos) > 0 ? 'en_curso' : 'nuevo');
+        return { estado: est, estrellas: Math.min(3, Math.floor(numero(n.estrellas) / 8)), veces: numero(n.completados) };
+      },
+      url: p => 'nivel9.html?' + qs(p)
+    },
+    {
       id: 'clasico',
       nombre: 'Torneo Clásico',
       epico: 'El Gran Torneo',
