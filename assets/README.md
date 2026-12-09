@@ -1,5 +1,7 @@
 # Biblioteca de arte — Ninja Multiplicación
 
+> 🔎 **Buscador de TODAS las imágenes (con metadatos): abre [`banco.html`](banco.html)** · índice para el código: `banco-arte.json` + `engine/core/banco-arte.js` · resumen: [`BANCO.md`](BANCO.md) · guía: `docs/BANCO_DE_ARTE.md`. Se regenera con `npm run banco`.
+
 > **Índice maestro con la descripción, tamaño, uso y etiquetas de CADA imagen: [`CATALOGO.md`](CATALOGO.md) (para personas) y `catalogo.json` (para programas).**
 > `environment/catalog.json` es el detalle técnico de los sprites de entornos (anclas y alturas de superficie).
 
