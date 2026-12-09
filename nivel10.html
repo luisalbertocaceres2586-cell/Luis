@@ -10,13 +10,13 @@
 <style>
 :root{--gold:#ffc247;--lime:#8cf04a;--ink:#fff8e8;--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box}html,body{margin:0;height:100%;background:#07140e;color:var(--ink);font-family:"Trebuchet MS",system-ui,sans-serif;overflow:hidden;touch-action:none;user-select:none;-webkit-tap-highlight-color:transparent}
-button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}canvas{position:fixed;inset:0;display:block}.oculto{display:none!important}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}canvas{position:fixed;inset:0;width:100%;height:100%;display:block}.oculto{display:none!important}
 #top{position:fixed;top:calc(6px + var(--st));left:8px;right:8px;display:flex;gap:8px;align-items:center;z-index:5;pointer-events:none}#top>*{pointer-events:auto}
 .bt{width:42px;height:42px;border-radius:50%;border:1px solid #fff5;background:#0d2a1ccc;font-size:19px}
 .stat{background:#0d2a1ccc;border:1px solid #fff4;border-radius:14px;padding:3px 12px;text-align:center;line-height:1.1}.stat small{display:block;font-size:10px;letter-spacing:.12em;color:#cfe;text-transform:uppercase}.stat b{font-size:clamp(17px,4vw,23px);color:var(--gold)}
 #tit{flex:1;text-align:center;font-weight:800;font-size:clamp(12px,3vw,17px);pointer-events:none}
 #preg{position:fixed;top:calc(56px + var(--st));left:50%;transform:translateX(-50%);z-index:4;text-align:center;padding:4px 24px 6px;border-radius:18px;background:url(assets/nivel7/ui/carteles/pergamino_crema_rojo.png) center/100% 100% no-repeat;border:0;padding:12px 44px;min-width:210px;color:#4a2400;pointer-events:none;filter:drop-shadow(0 5px 6px #000a)}
-#preg small{display:block;font-size:11px;letter-spacing:.14em;color:#7a4a1a;font-weight:800;text-transform:uppercase}#preg b{font-size:clamp(26px,6vw,44px);font-weight:900}#preg b i{font-style:normal;color:#b02a1a}
+#preg small{display:block;white-space:nowrap;font-size:11px;letter-spacing:.1em;color:#4a2400;font-weight:900;text-transform:uppercase}#preg b{font-size:clamp(26px,6vw,44px);font-weight:900}#preg b i{font-style:normal;color:#b02a1a}
 #preg.bump{animation:bump .45s}@keyframes bump{40%{transform:translateX(-50%) scale(1.15)}}
 #poderes{position:fixed;left:8px;bottom:calc(8px + var(--sb));z-index:4;display:flex;gap:6px;pointer-events:none}#poderes span{background:#0d2a1ce6;border:2px solid var(--gold);border-radius:12px;padding:4px 10px;font-weight:800;font-size:14px}
 #combo{position:fixed;right:12px;bottom:calc(8px + var(--sb));z-index:4;font-weight:900;font-size:clamp(20px,5vw,34px);color:var(--gold);text-shadow:0 3px 0 #000a;pointer-events:none}
