@@ -70,6 +70,7 @@ total = sum(len(g[3]) for g in GRUPOS)
 L = ['# Sakura · índice de sprites (perspectivas)\n',
  'Catálogo para encontrar rápido cualquier cuadro de Sakura y reutilizarlo en otros niveles. **Ver todo de un vistazo: [`hoja_contacto.webp`](hoja_contacto.webp)** (o abrir `preview.html`).\n',
  '- **%d cuadros**, PNG con fondo transparente (originales) y `.webp` (los que carga el juego). Mismo nombre, distinta extensión.' % total,
+ '- **Medidas:** `w`, `h`, `ax`, `ay` están en px de referencia (alto 492). Las 5 animaciones nuevas (`res: 0.7`) tienen los archivos reducidos al 70 % para ahorrar memoria: se dibujan del mismo tamaño y la imagen se estira sola.',
  '- **Ancla:** `ax` = centro de los pies y `ay` = suelas, en píxeles del dibujo. Sirven para que los pies queden siempre sobre el suelo aunque cada cuadro tenga distinto tamaño. En los ciclos de carrera los 8 cuadros comparten el mismo punto de anclaje (el cuerpo no tiembla).',
  '- **Escala:** `refH = 492` px es el alto de Sakura de pie. En el Nivel 6, 3.0 unidades de mundo ÷ 492 px = `KH`. Todos los ciclos de carrera ya están a la misma escala entre sí.',
  '- **Datos:** `manifest.js` define `window.SAKURA_PERSP_MANIFEST` con `base`, `animations`, `views` y `order`.',
