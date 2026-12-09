@@ -17,7 +17,7 @@
   /** Solo se usa en el navegador (en Node las funciones que lo necesitan no se llaman). */
   const doc = /** @type {Document} */ (typeof document !== 'undefined' ? document : null);
   const VISTO_KEY = 'ninja_mundos_visto_v1';
-  const CSS_HREF = 'engine/ui/selector-mundos.css?v=8';
+  const CSS_HREF = 'engine/ui/selector-mundos.css?v=10';
 
   const pad = (n, w) => String(n).padStart(w || 2, '0');
   const rango = (pre, a, b, suf, w) => { const r = []; for (let i = a; i <= b; i++) r.push(pre + pad(i, w) + suf); return r; };
@@ -362,8 +362,11 @@
     const setH = m.heroe === 'vuela' ? { lista: hero.alfombra, fps: 3 } : { lista: hero.idle, fps: hero.idleFps || 6 };
     const heroe = lazy(setH.lista[0], 'mw-pc-heroe' + (m.heroe === 'vuela' ? ' vuela' : '')); esc.appendChild(heroe);
     esc.appendChild(el('div', 'mw-vig'));
+    esc.appendChild(el('div', 'mw-pc-glare'));
+    if (!bloq && m.demo) esc.appendChild(el('div', 'mw-pc-live', '<i></i>VISTA PREVIA'));
     card.appendChild(esc);
 
+    if (m.epico) card.appendChild(el('div', 'mw-pc-epico', '<span></span>')).firstChild.textContent = m.epico;
     card.appendChild(el('div', 'mw-pc-num', m.nivel));
     const tags = { nuevo: '✨ NUEVO', en_curso: '▶ EN CURSO' };
     if (tags[p.estado] && !bloq) card.appendChild(el('div', 'mw-pc-tag', tags[p.estado] + (ctx.ultimo === m.id ? ' · 🕘' : '')));
@@ -376,7 +379,8 @@
     }
 
     const info = el('div', 'mw-pc-info');
-    info.appendChild(el('h2', '', m.nombre));
+    info.appendChild(el('h2', '', '')).textContent = m.epico || m.nombre;
+    if (m.epico) info.appendChild(el('div', 'mw-pc-nom', '')).textContent = m.nombre;
     if (p.candado) info.appendChild(el('div', 'mw-pc-req', 'Termina <b>' + p.requiereNombre + '</b> para desbloquear'));
     else info.appendChild(el('p', '', bloq ? 'Próximamente: ' + m.lema : m.lema));
     if (!bloq) {
@@ -391,7 +395,7 @@
     const go = el('button', 'mw-pc-go', bloq ? (p.candado ? '🔒 BLOQUEADO' : '🔒 PRÓXIMAMENTE') : p.estado === 'completado' ? '↻ REPETIR' : p.estado === 'en_curso' ? '▶ CONTINUAR' : '▶ JUGAR');
     go.type = 'button'; go.tabIndex = -1; info.appendChild(go);
     card.appendChild(info);
-    return { m, p, card, esc, heroe, go, sprites: [{ el: heroe, lista: setH.lista, fps: setH.fps, t: 0 }], anims: [], vis: true, part: null };
+    return { m, p, bloq, card, esc, heroe, go, demo: null, sprites: [{ el: heroe, lista: setH.lista, fps: setH.fps, t: 0 }], anims: [], vis: true, part: null };
   }
 
   function montarPro(rootEl, items, ctx, perfil, opts, pid, bg, sig) {
@@ -429,7 +433,17 @@
       [i - 1, i, i + 1].forEach(k => { const t = tarjetas[k]; if (!t || t.cargada) return; t.cargada = true;
         t.card.querySelectorAll('img[data-src]').forEach(im => { im.src = im.dataset.src; im.removeAttribute('data-src'); }); });
     }
+    // Vista previa en vivo: una mini-partida real (PreviewMundos) en el mundo centrado y precargada en sus vecinos. Solo el centrado se anima; el resto queda en pausa.
+    function demos(i) {
+      const PM = root.PreviewMundos; if (!PM) return;
+      tarjetas.forEach((t, k) => {
+        const cerca = Math.abs(k - i) <= 1 && !t.bloq && !reducido();
+        if (cerca && !t.demo) { try { t.demo = PM.montar(t.esc, t.card, t.m, ctx.heroe, { pausa: () => reducido() }); } catch (e) { t.demo = null; } }
+        if (t.demo) { t.demo.visible(k === i); if (!cerca) { t.demo.destruir(); t.demo = null; } }
+      });
+    }
     function activar(i) {
+      demos(i);
       tarjetas.forEach((t, k) => {
         const on = k === i; t.card.classList.toggle('act', on); t.card.tabIndex = on ? 0 : -1; t.card.setAttribute('aria-selected', on ? 'true' : 'false');
         if (on && t.m.particulas && !t.part && !reducido()) { t.part = particulas(t.m.particulas, 1000 + k * 77); t.esc.insertBefore(t.part, t.esc.querySelector('.mw-vig')); }
@@ -439,7 +453,7 @@
     function fijar(i) {
       const antes = cur; cur = i; activar(i); cargarCerca(i); R.fondo(i);
       nodos.forEach((n, k) => { n.classList.toggle('on', k === i); if (k === i) n.setAttribute('aria-current', 'true'); else n.removeAttribute('aria-current'); });
-      const it = items[i]; cuenta.innerHTML = 'Mundo <b>' + (i + 1) + '</b> de <b>' + total + '</b> · <span></span>'; cuenta.querySelector('span').textContent = it.mundo.nombre;
+      const it = items[i]; cuenta.innerHTML = 'Mundo <b>' + (i + 1) + '</b> de <b>' + total + '</b> · <span></span>'; cuenta.querySelector('span').textContent = it.mundo.epico || it.mundo.nombre;
       bIzq.classList.toggle('off', i <= 0); bDer.classList.toggle('off', i >= total - 1);
       if (antes >= 0 && R.sonar) SND.mover();
       const t = tarjetas[i];
@@ -449,7 +463,8 @@
       tick = 0; const c = track.getBoundingClientRect(), cx = c.left + c.width / 2; let mejor = 0, md = 1e9;
       tarjetas.forEach((t, i) => {
         const b = t.card.getBoundingClientRect(), ad = Math.abs((b.left + b.width / 2 - cx) / (b.width + gap()));
-        t.card.style.setProperty('--s', (1 - Math.min(1, ad) * .2).toFixed(3)); t.card.style.setProperty('--o', (1 - Math.min(1, ad) * .55).toFixed(2));
+        const sg = (b.left + b.width / 2 - cx) / (b.width + gap());
+        t.card.style.setProperty('--s', (1 - Math.min(1, ad) * .2).toFixed(3)); t.card.style.setProperty('--o', (ad <= 1 ? 1 - ad * .55 : Math.max(0, .45 - (ad - 1) * .45)).toFixed(2)); t.card.style.setProperty('--r', Math.max(-1, Math.min(1, sg)).toFixed(3));
         if (ad < md) { md = ad; mejor = i; }
       });
       if (mejor !== cur) fijar(mejor);
@@ -463,6 +478,14 @@
 
     // rueda del mouse (vertical) = pasar de mundo; arrastre con mouse; toque ya desliza solo (scroll-snap)
     track.addEventListener('wheel', e => { if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return; e.preventDefault(); const n = Date.now(); if (n - ultimoGiro < 260) return; ultimoGiro = n; ir(cur + (e.deltaY > 0 ? 1 : -1), true); }, { passive: false });
+    // inclinación 3D de la tarjeta centrada según el mouse + brillo que la sigue (solo con puntero fino)
+    track.addEventListener('pointermove', e => {
+      if (e.pointerType !== 'mouse' || reducido() || dr) return; const c = tarjetas[cur] && tarjetas[cur].card; if (!c) return;
+      const r = c.getBoundingClientRect(), nx = ((e.clientX - r.left) / r.width - .5) * 2, ny = ((e.clientY - r.top) / r.height - .5) * 2;
+      c.style.setProperty('--tx', Math.max(-1, Math.min(1, nx)).toFixed(2)); c.style.setProperty('--ty', Math.max(-1, Math.min(1, ny)).toFixed(2));
+      c.style.setProperty('--gx', ((nx + 1) * 50).toFixed(0) + '%'); c.style.setProperty('--gy', ((ny + 1) * 50).toFixed(0) + '%');
+    });
+    track.addEventListener('pointerleave', () => { tarjetas.forEach(t => { t.card.style.removeProperty('--tx'); t.card.style.removeProperty('--ty'); }); });
     let dr = null, arrastro = false;
     track.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.button !== 0) return; dr = { x: e.clientX, sl: track.scrollLeft, mov: false }; });
     rootEl.addEventListener('pointermove', e => { if (!dr) return; const dx = e.clientX - dr.x; if (!dr.mov && Math.abs(dx) > 6) { dr.mov = true; track.classList.add('arr'); } if (dr.mov) track.scrollLeft = dr.sl - dx; });
@@ -490,7 +513,7 @@
     // el mundo centrado respira: su héroe mueve el reposo (solo él, unas 8 veces por segundo)
     (HEROES[ctx.heroe] || HEROES.sakura).idle.forEach(u => { const im = new Image(); im.src = u; });
     R.timers.push(root.setInterval(() => {
-      if (doc.hidden || reducido() || !tarjetas[cur] || R.lanzando) return;
+      if (doc.hidden || reducido() || !tarjetas[cur] || R.lanzando || tarjetas[cur].card.classList.contains('demo-on')) return;
       tarjetas[cur].sprites.forEach(s => { if (!s.el.src || s.lista.length < 2) return; s.t += .125 * s.fps; const f = s.lista[Math.floor(s.t) % s.lista.length]; if (s.last !== f) { s.last = f; s.el.src = f; } });
     }, 125));
 
