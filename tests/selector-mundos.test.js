@@ -42,7 +42,7 @@ ok('el Torneo Clásico se ve SIEMPRE (también con un perfil nuevo): "nuevo" sin
   assert.ok(Sel.estado(null).some(x => x.mundo.id === 'clasico'), 'y sin perfil no falla');
 });
 ok('todos los mundos jugables tienen mini-partida viva con un tipo de demo que existe (Sakura se ve jugando en cada tarjeta)', () => {
-  const Prev = require('../engine/ui/preview-mundos.js'); const tipos = ['carril', 'lateral', 'vuelo', 'sala', 'diorama', 'gemas', 'burbujas'];
+  const Prev = require('../engine/ui/preview-mundos.js'); const tipos = ['carril', 'lateral', 'vuelo', 'sala', 'diorama', 'gemas', 'burbujas', 'honda'];
   Reg.lista.filter(m => !m.bloqueado).forEach(m => { assert.ok(m.demo && tipos.indexOf(m.demo.tipo) >= 0, m.id + ' necesita demo: { tipo: ... }'); assert.strictEqual(typeof Prev['crear' + m.demo.tipo[0].toUpperCase() + m.demo.tipo.slice(1)], 'function', m.id); });
 });
 ok('la rejilla de dos filas existe en los estilos (columnas y filas adaptativas, 2 columnas en vertical)', () => {
@@ -50,11 +50,11 @@ ok('la rejilla de dos filas existe en los estilos (columnas y filas adaptativas,
   ['.mw-rejilla .mw-track', '--cols', '--rows', '--cw', 'container-type:size', 'orientation:portrait'].forEach(k => assert.ok(css.includes(k), 'falta ' + k));
 });
 ok('el Mundo 5 (Diorama Giratorio) está registrado entre el 4 y el 6, abre nivel5-3d.html y no cuenta para el progreso', () => {
-  const nivel = Reg.lista.map(m => m.nivel); assert.deepStrictEqual(nivel, ['MUNDO 1', 'MUNDO 2', 'MUNDO 3', 'MUNDO 4', 'MUNDO 5', 'MUNDO 6', 'MUNDO 7', 'MUNDO 8', 'CLÁSICO'], 'numeración seguida y el clásico al final');
+  const nivel = Reg.lista.map(m => m.nivel); assert.deepStrictEqual(nivel, ['MUNDO 1', 'MUNDO 2', 'MUNDO 3', 'MUNDO 4', 'MUNDO 5', 'MUNDO 6', 'MUNDO 7', 'MUNDO 8', 'MUNDO 9', 'CLÁSICO'], 'numeración seguida y el clásico al final');
   const m = Reg.obtener('giratorio'); assert.ok(m && !m.bloqueado && m.fueraDeProgreso && /^nivel5-3d\.html\?/.test(m.url({ id: 'a', avatar: 'sakura' })));
   const e = Sel.estado(base()).find(x => x.mundo.id === 'giratorio'); assert.ok(e, 'aparece para un jugador nuevo'); assert.strictEqual(e.prog.estado, 'nuevo');
   assert.notStrictEqual(Sel.siguiente(base()), 'giratorio', 'no se sugiere como siguiente');
-  const ids = Sel.estado(base()).map(x => x.mundo.id); assert.deepStrictEqual(ids, ['senda', 'viaje', 'farolillos', 'negativo', 'giratorio', 'diorama', 'gemas', 'burbujas', 'clasico']);
+  const ids = Sel.estado(base()).map(x => x.mundo.id); assert.deepStrictEqual(ids, ['senda', 'viaje', 'farolillos', 'negativo', 'giratorio', 'diorama', 'gemas', 'burbujas', 'shurikens', 'clasico']);
 });
 
 console.log('Racha diaria');
@@ -78,7 +78,7 @@ ok('la tabla más débil es la del 7; sin datos no hay recomendación', () => {
 });
 ok('resumen para compartir menciona nombre, racha y la tabla a reforzar', () => {
   const t = Sel.textoResumen(base({ maestria: mae, racha: { ultimo: hoy(), dias: 3, mejor: 5 }, nivel1: { completados: 1 } }));
-  assert.ok(t.includes('Ana') && t.includes('Racha: 3 días') && t.includes('tabla del 7') && t.includes('1 de 7'));
+  assert.ok(t.includes('Ana') && t.includes('Racha: 3 días') && t.includes('tabla del 7') && t.includes('1 de 8'));
 });
 
 console.log('Perfiles.registrarHechos');
