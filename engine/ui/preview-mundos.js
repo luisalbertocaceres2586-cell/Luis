@@ -569,7 +569,7 @@
         for (let q = 1; q <= 4; q++) { const uu = Math.max(0, u - q * .045); const qx = sx + (ex - sx) * uu, qy = sy + (ey - sy) * uu - Math.sin(uu * Math.PI) * Hh * .22; c.globalAlpha = .5 / q; c.fillStyle = '#7fd4ff'; c.beginPath(); c.arc(qx, qy, r * .35, 0, 6.283); c.fill(); } c.globalAlpha = 1;
         c.save(); c.translate(px, py); c.rotate(t * 14); if (ok(im)) c.drawImage(im, -r, -r, r * 2, r * 2); c.restore(); }
       else { const im = IM(SHU), r = b * .5; c.save(); c.globalAlpha = ph > .8 ? 0 : .95; c.translate(sx, sy); if (ok(im)) c.drawImage(im, -r, -r, r * 2, r * 2); c.restore(); }
-      if (ph >= .32 && ph < .5) chispas(c, ex, ey, (ph - .32) / .18, 18, b * 1.6, '#ffe27a', k + 4);
+      if (ph >= .32 && ph < .58) chispas(c, ex, ey, (ph - .32) / .26 * .75, 18, 1, '#ffe27a', k + 4);
       lado(c, H.special, t * 8, W * .14, Hh * .88, Hh * .34);
       if (!sinHud) pastilla(c, '¡Lanza y derriba el pergamino correcto!', W / 2, .1 * Hh, Ws * .9, .06 * Hh, m.acento, .034 * Hh);
     }
