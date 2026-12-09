@@ -104,11 +104,22 @@ function initKatanas(h,M,d){
   };
   if(document.body)mount();else document.addEventListener('DOMContentLoaded',mount);
 }
-heroes.forEach(h=>{
+/* CARGA SOLO DEL HÉROE ELEGIDO. Antes se creaban las imágenes de los DOS héroes al abrir la página (Sakura 100 cuadros + Antarez 116
+   ≈ 100 MB de memoria ya decodificada) aunque el jugador solo usa uno. Ahora cada héroe se instala la primera vez que hace falta:
+   · el que está elegido (GS.char: 'peach' = Antarez, el resto = Sakura) se instala al abrir y cada 0,4 s se revisa si cambió la elección;
+   · mientras sus imágenes llegan, se dibuja el arte anterior (el mismo respaldo que ya existía). ?heroes=todos vuelve a cargar los dos. */
+const instalados={};
+const quien=()=>(typeof GS!=='undefined'&&GS&&GS.char==='peach')?'black':'pink';
+function asegurar(kind){
+  if(instalados[kind])return;
+  const h=heroes.find(x=>x.kind===kind);if(!h)return;
+  instalados[kind]=1;
   if(h.off.test(location.search))return;
   const M=window[h.man]||(h.fallback&&window[h.fallback]),X=NJX[h.kind];if(!M||!X)return;
   if(M.animations)installSakura(h,M,X);else installLegacy(h,M,X);
-});
+}
+if(/[?&]heroes=todos/.test(location.search))heroes.forEach(h=>asegurar(h.kind));
+else{asegurar(quien());setInterval(()=>asegurar(quien()),400);}
 function drawFr(d,fr,bx,by,effH,name,onGround){
   const S=(effH*1.30)/d.X.refH*d.Kg(name)*(fr.s||1),w=fr.img.naturalWidth*S,h=fr.img.naturalHeight*S;
   const groundOffset=onGround?d.groundOffset:0;
@@ -261,6 +272,7 @@ function sakuraState(d,onGround,now,dx){
   return [(fl&&now<d.combatUntil)?variant(d,'idle'):'idle'];
 }
 window._drawNinjaX=function(kind,bx,by,onGround,dxRun){
+  if(!instalados[kind])asegurar(kind);
   const d=act[kind];
   if(d&&d.on){
     // Antarez: X lanza dos kunais a la vez (lógica de Kage) pero no activaba animación: se dispara aquí al detectar el disparo.
@@ -286,7 +298,7 @@ window._drawNinjaX=function(kind,bx,by,onGround,dxRun){
 const _upd=window.update;
 if(typeof _upd==='function'){
   window.update=function(){
-    const d=(typeof GS!=='undefined'&&GS.char==='peach')?act.black:act.pink;
+    const d=act[quien()];
     if(d&&d.on&&d.M&&d.M.fluid&&typeof P!=='undefined'&&P&&P.alive&&GS.running&&!GS.dying&&!(typeof AQ!=='undefined'&&AQ)){
       try{fluidPre(d);}catch(e){}
     }
@@ -295,10 +307,11 @@ if(typeof _upd==='function'){
 }
 /* Kunais de Antarez: sprites reales (kunai_10 doble / kunai_15 con estela) en vez del círculo/ícono genérico */
 (function(){
-  const d=act.black,_old=window._drawBulletSpr;
+  const _old=window._drawBulletSpr;
   if(typeof _old!=='function')return;
   const imgs={};
   window._drawBulletSpr=function(bs,b,bsx){
+    const d=act.black;                       // se instala cuando se elige a Antarez: se consulta en cada dibujo
     const M=d&&d.on&&d.M&&d.M.projectiles;
     if(M&&bs==='kunai'&&b.char==='peach'){
       if(b._ks===undefined)b._ks=(b.vx*P.facing>0)?'twin':'single';
@@ -324,5 +337,5 @@ function usoDe(d,nombre){
 }
 window.SAKURA_USO=()=>usoDe(act.pink,'Sakura');
 window.ANTAREZ_USO=()=>usoDe(act.black,'Antarez');
-window.__HERO_PRO_TEST={act,sakuraState,selectFrame,airState,fluidPre,wallSide,usoDe};
+window.__HERO_PRO_TEST={act,asegurar,instalados,quien,sakuraState,selectFrame,airState,fluidPre,wallSide,usoDe};
 })();

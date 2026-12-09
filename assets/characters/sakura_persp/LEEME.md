@@ -1,6 +1,6 @@
 # Sakura · perspectivas (6 hojas)
 
-> 🔎 **Para buscar un cuadro rápido: [`INDICE.md`](INDICE.md)** (catálogo con descripción, tamaño y ancla de los 48 cuadros, y receta para caminar en 8 direcciones) y la imagen [`hoja_contacto.webp`](hoja_contacto.webp) con todo a la vista. El Nivel 6 ya usa estos sprites en todas las direcciones.
+> 🔎 **Para buscar un cuadro rápido: [`INDICE.md`](INDICE.md)** (catálogo con descripción, tamaño y ancla de los 48 cuadros, y receta para caminar en 8 direcciones) y la imagen [`hoja_contacto.webp`](hoja_contacto.webp) con todo a la vista. El Nivel 6 ya camina en las 8 direcciones con estos sprites.
 
 Hojas generadas con ChatGPT a partir de la referencia de Sakura; recortadas a PNG con fondo transparente.
 Se quitaron a mano los parches blancos del falso "tablero" de transparencia que quedaron en la capa y la falda de la hoja de carrera.
@@ -22,6 +22,21 @@ Se quitaron a mano los parches blancos del falso "tablero" de transparencia que 
 
 - `espalda_inclina_a/b`: comprobar hacia qué lado se inclina cada una antes de usarlas en el cambio de carril (si hace falta, se voltea el dibujo).
 - Diseño distinto al de Sakura Eve del juego actual (aquí: traje negro, sin katana en la espalda). Si se mezclan en un mismo nivel se nota.
+
+## Hojas nuevas: correr en todas las direcciones y salto hacia la cámara (88 cuadros en total)
+Cinco hojas más (4×2 cuadros, hechas con ChatGPT). Los originales están en [`_originales/`](_originales/) y se recortan con `python3 tools/procesar_sakura_direcciones.py` (limpia el ruido del alfa, separa los 8 cuadros, escala todos igual y deja el ancla de los pies fija).
+
+| Hoja original | Cuadros | Animación en el manifest |
+|---|---|---|
+| `hoja_correr_espalda.png` | `run_espalda_01..08` | `correr_espalda` |
+| `hoja_correr_frente.png` | `run_frente_01..08` | `correr_frente` |
+| `hoja_correr_diag_espalda_der.png` | `run_diag_espalda_der_01..08` | `correr_diag_espalda_der` |
+| `hoja_correr_diag_frente_der.png` | `run_diag_frente_der_01..08` | `correr_diag_frente_der` |
+| `hoja_salto_frente.png` | `salto_frente_01..08` | `salto_frente` (1-3 subida, 4-6 caída, 7-8 aterrizaje) |
+
+- Las diagonales **izquierdas** no tienen hoja: se usan las derechas volteadas (`scale.x = -1`).
+- La hoja de salto salió como una secuencia de frente / 3/4 (no las 4 direcciones pedidas); sirve para saltar hacia la cámara.
+- Cuadro por cuadro con descripción, tamaño y ancla: [`INDICE.md`](INDICE.md).
 
 ## Cómo se usa en el juego
 Abre cualquier página del juego con **`?persp=1`** (por ejemplo `nivel1.html?persp=1`, `nivel3.html?persp=1` o `index.html?persp=1`). Queda guardado en ese navegador; con **`?persp=0`** vuelve la Sakura anterior. Sin el parámetro no cambia nada.

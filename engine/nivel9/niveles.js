@@ -50,13 +50,13 @@
       dialogo: { sakura: 'Jala la liga hacia atrás y suelta. ¡Derriba la torre cuyo pergamino tenga la respuesta!', antarez: 'Si tiras la que no es, solo pierdes una estrellita. ¡Sin prisa!' },
       rondas: [
         { tiros: ['azul', 'azul', 'azul', 'azul'], piezas: cat(T(980, 'caja', 'P0'), T(1170, 'caja', 'caja', 'P1'), T(1360, 'caja', 'caja', 'caja', 'P2')) },
-        { tiros: ['azul', 'azul', 'azul', 'azul', 'azul'], piezas: cat([['poste', 960], ['poste', 1080], ['tabla', 1020], ['P0', 1020]], [['poste', 1230], ['poste', 1350], ['tabla', 1290], ['caja', 1290], ['P1', 1290]], T(1480, 'barril', 'caja', 'caja', 'P2')) }
+        { tiros: ['azul', 'azul', 'azul', 'azul', 'azul'], piezas: cat(T(1000, 'barril', 'P0'), T(1210, 'caja', 'tablaC', 'P1'), T(1420, 'caja', 'barril', 'caja', 'P2')) }
       ] },
     { id: '9-2', zona: 0, nombre: 'Torres de Bambú', tablas: [2, 3, 5], estrellas: [11000, 17000],
       dialogo: { sakura: 'El shuriken dorado se parte en tres si tocas la pantalla en el aire.', antarez: 'Úsalo para alcanzar dos torres a la vez… ¡pero que no sean las equivocadas!' },
       rondas: [
-        { tiros: ['azul', 'dorado', 'azul', 'dorado'], piezas: cat([['poste', 940], ['poste', 1060], ['tabla', 1000], ['P0', 1000]], [['poste', 1200], ['poste', 1320], ['tabla', 1260], ['caja2', 1260], ['P1', 1260]], T(1470, 'caja', 'caja', 'caja', 'caja', 'P2')) },
-        { tiros: ['azul', 'dorado', 'dorado', 'azul'], piezas: cat([['posteL', 930], ['posteL', 1050], ['tabla', 990], ['P0', 990]], [['poste', 1180], ['poste', 1300], ['tabla', 1240], ['poste', 1180], ['poste', 1300], ['tabla', 1240], ['P1', 1240]], T(1450, 'barril', 'barril', 'caja', 'caja', 'P2')) }
+        { tiros: ['azul', 'dorado', 'azul', 'dorado'], piezas: cat([['poste', 940], ['poste', 1060], ['tabla', 1000], ['P0', 1000]], [['poste', 1200], ['poste', 1320], ['tabla', 1260], ['caja2', 1260], ['P1', 1260]], T(1430, 'caja', 'caja', 'caja', 'P2')) },
+        { tiros: ['azul', 'dorado', 'dorado', 'azul'], piezas: cat([['posteL', 930], ['posteL', 1050], ['tabla', 990], ['P0', 990]], [['poste', 1190], ['poste', 1310], ['tabla', 1250], ['caja2', 1250], ['P1', 1250]], T(1440, 'barril', 'barril', 'caja', 'P2')) }
       ] },
     // ===================================== Zona 2 · Mina de Cristal =====================================
     { id: '9-3', zona: 1, nombre: 'Cristales Frágiles', tablas: [3, 4], estrellas: [11000, 17000],
