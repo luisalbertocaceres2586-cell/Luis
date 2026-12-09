@@ -12054,5 +12054,3789 @@
    "sakura",
    "personaje"
   ]
+ },
+ "assets/nivel9/lanzadores/kusari/kusari_poste_ancla": {
+  "nombre": "Kusari: poste ancla",
+  "descripcion": "Poste de bambu con anillo de hierro arriba, cuerda roja y morada enrollada, talisman de papel con flor de sakura y borla morada sobre base de piedra con hierba.",
+  "etiquetas": [
+   "anillo",
+   "bambu",
+   "kusari",
+   "lanzador",
+   "mundo9",
+   "ninja",
+   "nivel9",
+   "poste",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/lanzadores/kusari/kusari_cadena_reposo": {
+  "nombre": "Kusari: cadena en reposo",
+  "descripcion": "Cadena de acero oscuro en forma de U con argolla vacia y borla morada y dorada en el otro extremo.",
+  "etiquetas": [
+   "cadena",
+   "kusari",
+   "lanzador",
+   "mundo9",
+   "nivel9",
+   "reposo",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/lanzadores/kusari/kusari_cadena_giro": {
+  "nombre": "Kusari: cadena en giro",
+  "descripcion": "Cadena extendida en arco con estela de movimiento blanca y borla morada; pose de giro antes del lanzamiento.",
+  "etiquetas": [
+   "cadena",
+   "giro",
+   "kusari",
+   "lanzador",
+   "movimiento",
+   "mundo9",
+   "nivel9",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/proyectiles/shurikens/shuriken_acero_a": {
+  "nombre": "Shuriken de acero",
+  "descripcion": "Shuriken de cuatro puntas de acero pulido con detalles dorados y aro dorado central.",
+  "etiquetas": [
+   "acero",
+   "mundo9",
+   "nivel9",
+   "proyectil",
+   "shuriken",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/proyectiles/shurikens/shuriken_viento_a": {
+  "nombre": "Shuriken de viento",
+  "descripcion": "Shuriken en espiral cian y blanco con aro dorado, remolinos de aire.",
+  "etiquetas": [
+   "aire",
+   "cian",
+   "mundo9",
+   "nivel9",
+   "proyectil",
+   "shuriken",
+   "shurikens",
+   "viento"
+  ]
+ },
+ "assets/nivel9/proyectiles/shurikens/shuriken_fuego_a": {
+  "nombre": "Shuriken de fuego",
+  "descripcion": "Shuriken rojo oscuro con runas naranjas incandescentes y llamas en las puntas.",
+  "etiquetas": [
+   "fuego",
+   "llamas",
+   "mundo9",
+   "nivel9",
+   "proyectil",
+   "shuriken",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/proyectiles/shurikens/shuriken_hielo_a": {
+  "nombre": "Shuriken de hielo",
+  "descripcion": "Shuriken de seis puntas de cristal azul translucido con escarcha.",
+  "etiquetas": [
+   "azul",
+   "cristal",
+   "hielo",
+   "mundo9",
+   "nivel9",
+   "proyectil",
+   "shuriken",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/proyectiles/shurikens/shuriken_trueno_a": {
+  "nombre": "Shuriken de trueno",
+  "descripcion": "Shuriken violeta oscuro con vetas y chispas electricas amarillas.",
+  "etiquetas": [
+   "electrico",
+   "mundo9",
+   "nivel9",
+   "proyectil",
+   "rayo",
+   "shuriken",
+   "shurikens",
+   "trueno"
+  ]
+ },
+ "assets/nivel9/bloques/bloque_madera": {
+  "nombre": "Bloque de madera",
+  "descripcion": "Cubo de tablones de cedro con clavos y cuerda atada; pieza de torre destruible.",
+  "etiquetas": [
+   "bloque",
+   "cubo",
+   "madera",
+   "mundo9",
+   "nivel9",
+   "shurikens",
+   "torre"
+  ]
+ },
+ "assets/nivel9/bloques/bloque_piedra": {
+  "nombre": "Bloque de piedra",
+  "descripcion": "Cubo de granito gris azulado con musgo y un sello dorado en espiral.",
+  "etiquetas": [
+   "bloque",
+   "cubo",
+   "mundo9",
+   "nivel9",
+   "piedra",
+   "shurikens",
+   "torre"
+  ]
+ },
+ "assets/nivel9/bloques/bloque_hielo": {
+  "nombre": "Bloque de hielo",
+  "descripcion": "Cubo de hielo azul translucido con escarcha y burbujas.",
+  "etiquetas": [
+   "bloque",
+   "cubo",
+   "hielo",
+   "mundo9",
+   "nivel9",
+   "shurikens",
+   "torre"
+  ]
+ },
+ "assets/nivel9/bloques/bloque_cristal": {
+  "nombre": "Bloque de cristal",
+  "descripcion": "Cubo facetado de cristal rosa y violeta translucido.",
+  "etiquetas": [
+   "bloque",
+   "cristal",
+   "cubo",
+   "gema",
+   "mundo9",
+   "nivel9",
+   "shurikens",
+   "torre"
+  ]
+ },
+ "assets/nivel9/bloques/bloque_hierro": {
+  "nombre": "Bloque de hierro reforzado",
+  "descripcion": "Cubo de placas de hierro oscuro con esquinas doradas remachadas; se ve muy resistente.",
+  "etiquetas": [
+   "bloque",
+   "hierro",
+   "metal",
+   "mundo9",
+   "nivel9",
+   "reforzado",
+   "shurikens",
+   "torre"
+  ]
+ },
+ "assets/nivel9/bloques/viga_bambu_inclinada": {
+  "nombre": "Viga de bambu",
+  "descripcion": "Tubo de bambu verde atado con cuerda roja en los extremos, dibujado en diagonal.",
+  "etiquetas": [
+   "bambu",
+   "madera",
+   "mundo9",
+   "nivel9",
+   "shurikens",
+   "torre",
+   "viga"
+  ]
+ },
+ "assets/nivel9/bloques/techo_pagoda": {
+  "nombre": "Techo de pagoda",
+  "descripcion": "Tejado de tejas moradas con aleros rojos curvados y remate dorado; corona de la torre.",
+  "etiquetas": [
+   "mundo9",
+   "nivel9",
+   "pagoda",
+   "shurikens",
+   "techo",
+   "tejado",
+   "torre"
+  ]
+ },
+ "assets/nivel9/bloques/pilar_rojo_dorado": {
+  "nombre": "Pilar rojo con dorado",
+  "descripcion": "Columna de laca roja con nubes doradas, base y capitel dorados.",
+  "etiquetas": [
+   "columna",
+   "dorado",
+   "mundo9",
+   "nivel9",
+   "pilar",
+   "rojo",
+   "shurikens",
+   "torre"
+  ]
+ },
+ "assets/nivel9/pergaminos/pergamino_abierto_vacio": {
+  "nombre": "Pergamino abierto vacio",
+  "descripcion": "Pergamino de papel crema colgado con cuerda morada y rodillos dorados; centro en blanco para escribir un numero.",
+  "etiquetas": [
+   "mundo9",
+   "nivel9",
+   "pergamino",
+   "respuesta",
+   "shurikens",
+   "ui",
+   "vacio"
+  ]
+ },
+ "assets/nivel9/pergaminos/pergamino_cerrado_sello": {
+  "nombre": "Pergamino cerrado con sello",
+  "descripcion": "Rollo atado con cordon rojo, borla dorada y lacre morado con flor de sakura.",
+  "etiquetas": [
+   "cerrado",
+   "mundo9",
+   "nivel9",
+   "pergamino",
+   "rollo",
+   "sello",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/pergaminos/pergamino_correcto": {
+  "nombre": "Pergamino correcto",
+  "descripcion": "Pergamino con marco dorado, flores de sakura y brillo verde: estado de acierto.",
+  "etiquetas": [
+   "acierto",
+   "correcto",
+   "dorado",
+   "mundo9",
+   "nivel9",
+   "pergamino",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/pergaminos/pergamino_incorrecto": {
+  "nombre": "Pergamino incorrecto",
+  "descripcion": "Pergamino rojo rasgado y manchado de tinta: estado de error.",
+  "etiquetas": [
+   "error",
+   "incorrecto",
+   "mundo9",
+   "nivel9",
+   "pergamino",
+   "rasgado",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/pergaminos/sello_acierto": {
+  "nombre": "Sello de acierto",
+  "descripcion": "Sello hanko de laca roja con flor de sakura dorada.",
+  "etiquetas": [
+   "acierto",
+   "hanko",
+   "mundo9",
+   "nivel9",
+   "sakura",
+   "sello",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/pergaminos/sello_error": {
+  "nombre": "Sello de error",
+  "descripcion": "Sello oscuro con una X roja de pincel y salpicaduras de tinta.",
+  "etiquetas": [
+   "equis",
+   "error",
+   "mundo9",
+   "nivel9",
+   "sello",
+   "shurikens",
+   "tinta"
+  ]
+ },
+ "assets/nivel9/pergaminos/tarima_torre": {
+  "nombre": "Tarima base de torre",
+  "descripcion": "Plataforma de madera con tatami morado y esquinas doradas.",
+  "etiquetas": [
+   "base",
+   "mundo9",
+   "nivel9",
+   "plataforma",
+   "shurikens",
+   "tarima",
+   "torre"
+  ]
+ },
+ "assets/nivel9/pergaminos/estandarte_nobori": {
+  "nombre": "Estandarte nobori",
+  "descripcion": "Bandera morada con borde dorado en mastil de bambu; tela en blanco.",
+  "etiquetas": [
+   "bandera",
+   "estandarte",
+   "mastil",
+   "mundo9",
+   "nivel9",
+   "nobori",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/destruccion/destruccion_madera_astillas": {
+  "nombre": "Destruccion: astillas de madera",
+  "descripcion": "Rafaga de astillas y tablones con clavos al romperse madera.",
+  "etiquetas": [
+   "astillas",
+   "destruccion",
+   "impacto",
+   "madera",
+   "mundo9",
+   "nivel9",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/destruccion/destruccion_piedra_escombros": {
+  "nombre": "Destruccion: escombros de piedra",
+  "descripcion": "Fragmentos de granito con nube de polvo.",
+  "etiquetas": [
+   "destruccion",
+   "escombros",
+   "mundo9",
+   "nivel9",
+   "piedra",
+   "polvo",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/destruccion/destruccion_hielo_fragmentos": {
+  "nombre": "Destruccion: fragmentos de hielo",
+  "descripcion": "Esquirlas de hielo azul con copos de nieve.",
+  "etiquetas": [
+   "destruccion",
+   "esquirlas",
+   "hielo",
+   "mundo9",
+   "nivel9",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/destruccion/destruccion_cristal_esquirlas": {
+  "nombre": "Destruccion: esquirlas de cristal",
+  "descripcion": "Fragmentos facetados rosa y violeta con destellos.",
+  "etiquetas": [
+   "cristal",
+   "destruccion",
+   "esquirlas",
+   "gema",
+   "mundo9",
+   "nivel9",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/efectos/impactos/explosion_fuego_a": {
+  "nombre": "Explosion de fuego",
+  "descripcion": "Bola de fuego con nucleo amarillo y llamas.",
+  "etiquetas": [
+   "bomba",
+   "explosion",
+   "fuego",
+   "impacto",
+   "mundo9",
+   "nivel9",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/efectos/impactos/remolino_viento_petalos": {
+  "nombre": "Remolino de viento con petalos",
+  "descripcion": "Espiral cian y blanca con petalos de sakura y hojas.",
+  "etiquetas": [
+   "mundo9",
+   "nivel9",
+   "petalos",
+   "poder",
+   "remolino",
+   "shurikens",
+   "viento"
+  ]
+ },
+ "assets/nivel9/efectos/impactos/descarga_trueno_anillo": {
+  "nombre": "Descarga de trueno en anillo",
+  "descripcion": "Anillo de rayos amarillos ramificados.",
+  "etiquetas": [
+   "anillo",
+   "mundo9",
+   "nivel9",
+   "poder",
+   "rayo",
+   "shurikens",
+   "trueno"
+  ]
+ },
+ "assets/nivel9/efectos/impactos/destello_impacto_dorado": {
+  "nombre": "Destello de impacto dorado",
+  "descripcion": "Estallido estrellado blanco y dorado de golpe generico.",
+  "etiquetas": [
+   "destello",
+   "estrella",
+   "golpe",
+   "impacto",
+   "mundo9",
+   "nivel9",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/lanzadores/canon/canon_kunai_alto_01": {
+  "nombre": "Canon ninja (tripode alto) cuadro 01",
+  "descripcion": "Animacion del canon ninja morado con flor dorada y talisman: carga, kunai asomando, disparo con aura azul y retroceso.",
+  "etiquetas": [
+   "animacion",
+   "canon",
+   "cañon",
+   "disparo",
+   "kunai",
+   "lanzador",
+   "mundo9",
+   "nivel9",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/lanzadores/canon/canon_kunai_alto_02": {
+  "nombre": "Canon ninja (tripode alto) cuadro 02",
+  "descripcion": "Animacion del canon ninja morado con flor dorada y talisman: carga, kunai asomando, disparo con aura azul y retroceso.",
+  "etiquetas": [
+   "animacion",
+   "canon",
+   "cañon",
+   "disparo",
+   "kunai",
+   "lanzador",
+   "mundo9",
+   "nivel9",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/lanzadores/canon/canon_kunai_alto_03": {
+  "nombre": "Canon ninja (tripode alto) cuadro 03",
+  "descripcion": "Animacion del canon ninja morado con flor dorada y talisman: carga, kunai asomando, disparo con aura azul y retroceso.",
+  "etiquetas": [
+   "animacion",
+   "canon",
+   "cañon",
+   "disparo",
+   "kunai",
+   "lanzador",
+   "mundo9",
+   "nivel9",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/lanzadores/canon/canon_kunai_alto_04": {
+  "nombre": "Canon ninja (tripode alto) cuadro 04",
+  "descripcion": "Animacion del canon ninja morado con flor dorada y talisman: carga, kunai asomando, disparo con aura azul y retroceso.",
+  "etiquetas": [
+   "animacion",
+   "canon",
+   "cañon",
+   "disparo",
+   "kunai",
+   "lanzador",
+   "mundo9",
+   "nivel9",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/lanzadores/canon/canon_kunai_alto_05": {
+  "nombre": "Canon ninja (tripode alto) cuadro 05",
+  "descripcion": "Animacion del canon ninja morado con flor dorada y talisman: carga, kunai asomando, disparo con aura azul y retroceso.",
+  "etiquetas": [
+   "animacion",
+   "canon",
+   "cañon",
+   "disparo",
+   "kunai",
+   "lanzador",
+   "mundo9",
+   "nivel9",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/lanzadores/canon/canon_kunai_alto_06": {
+  "nombre": "Canon ninja (tripode alto) cuadro 06",
+  "descripcion": "Animacion del canon ninja morado con flor dorada y talisman: carga, kunai asomando, disparo con aura azul y retroceso.",
+  "etiquetas": [
+   "animacion",
+   "canon",
+   "cañon",
+   "disparo",
+   "kunai",
+   "lanzador",
+   "mundo9",
+   "nivel9",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/lanzadores/canon/canon_kunai_alto_07": {
+  "nombre": "Canon ninja (tripode alto) cuadro 07",
+  "descripcion": "Animacion del canon ninja morado con flor dorada y talisman: carga, kunai asomando, disparo con aura azul y retroceso.",
+  "etiquetas": [
+   "animacion",
+   "canon",
+   "cañon",
+   "disparo",
+   "kunai",
+   "lanzador",
+   "mundo9",
+   "nivel9",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/lanzadores/canon/canon_kunai_alto_08": {
+  "nombre": "Canon ninja (tripode alto) cuadro 08",
+  "descripcion": "Animacion del canon ninja morado con flor dorada y talisman: carga, kunai asomando, disparo con aura azul y retroceso.",
+  "etiquetas": [
+   "animacion",
+   "canon",
+   "cañon",
+   "disparo",
+   "kunai",
+   "lanzador",
+   "mundo9",
+   "nivel9",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/lanzadores/canon/canon_kunai_alto_09": {
+  "nombre": "Canon ninja (tripode alto) cuadro 09",
+  "descripcion": "Animacion del canon ninja morado con flor dorada y talisman: carga, kunai asomando, disparo con aura azul y retroceso.",
+  "etiquetas": [
+   "animacion",
+   "canon",
+   "cañon",
+   "disparo",
+   "kunai",
+   "lanzador",
+   "mundo9",
+   "nivel9",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/lanzadores/canon/canon_kunai_alto_10": {
+  "nombre": "Canon ninja (tripode alto) cuadro 10",
+  "descripcion": "Animacion del canon ninja morado con flor dorada y talisman: carga, kunai asomando, disparo con aura azul y retroceso.",
+  "etiquetas": [
+   "animacion",
+   "canon",
+   "cañon",
+   "disparo",
+   "kunai",
+   "lanzador",
+   "mundo9",
+   "nivel9",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/lanzadores/canon/canon_kunai_alto_11": {
+  "nombre": "Canon ninja (tripode alto) cuadro 11",
+  "descripcion": "Animacion del canon ninja morado con flor dorada y talisman: carga, kunai asomando, disparo con aura azul y retroceso.",
+  "etiquetas": [
+   "animacion",
+   "canon",
+   "cañon",
+   "disparo",
+   "kunai",
+   "lanzador",
+   "mundo9",
+   "nivel9",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/lanzadores/canon/canon_kunai_alto_12": {
+  "nombre": "Canon ninja (tripode alto) cuadro 12",
+  "descripcion": "Animacion del canon ninja morado con flor dorada y talisman: carga, kunai asomando, disparo con aura azul y retroceso.",
+  "etiquetas": [
+   "animacion",
+   "canon",
+   "cañon",
+   "disparo",
+   "kunai",
+   "lanzador",
+   "mundo9",
+   "nivel9",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/lanzadores/canon/canon_kunai_inclinado_01": {
+  "nombre": "Canon ninja (inclinado) cuadro 01",
+  "descripcion": "Canon ninja apuntando hacia arriba: carga, destello de disparo y humo.",
+  "etiquetas": [
+   "animacion",
+   "canon",
+   "disparo",
+   "humo",
+   "inclinado",
+   "lanzador",
+   "mundo9",
+   "nivel9",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/lanzadores/canon/canon_kunai_inclinado_02": {
+  "nombre": "Canon ninja (inclinado) cuadro 02",
+  "descripcion": "Canon ninja apuntando hacia arriba: carga, destello de disparo y humo.",
+  "etiquetas": [
+   "animacion",
+   "canon",
+   "disparo",
+   "humo",
+   "inclinado",
+   "lanzador",
+   "mundo9",
+   "nivel9",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/lanzadores/canon/canon_kunai_inclinado_03": {
+  "nombre": "Canon ninja (inclinado) cuadro 03",
+  "descripcion": "Canon ninja apuntando hacia arriba: carga, destello de disparo y humo.",
+  "etiquetas": [
+   "animacion",
+   "canon",
+   "disparo",
+   "humo",
+   "inclinado",
+   "lanzador",
+   "mundo9",
+   "nivel9",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/lanzadores/canon/canon_kunai_inclinado_04": {
+  "nombre": "Canon ninja (inclinado) cuadro 04",
+  "descripcion": "Canon ninja apuntando hacia arriba: carga, destello de disparo y humo.",
+  "etiquetas": [
+   "animacion",
+   "canon",
+   "disparo",
+   "humo",
+   "inclinado",
+   "lanzador",
+   "mundo9",
+   "nivel9",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/lanzadores/canon/canon_kunai_inclinado_05": {
+  "nombre": "Canon ninja (inclinado) cuadro 05",
+  "descripcion": "Canon ninja apuntando hacia arriba: carga, destello de disparo y humo.",
+  "etiquetas": [
+   "animacion",
+   "canon",
+   "disparo",
+   "humo",
+   "inclinado",
+   "lanzador",
+   "mundo9",
+   "nivel9",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/lanzadores/canon/canon_kunai_inclinado_06": {
+  "nombre": "Canon ninja (inclinado) cuadro 06",
+  "descripcion": "Canon ninja apuntando hacia arriba: carga, destello de disparo y humo.",
+  "etiquetas": [
+   "animacion",
+   "canon",
+   "disparo",
+   "humo",
+   "inclinado",
+   "lanzador",
+   "mundo9",
+   "nivel9",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/lanzadores/canon/canon_kunai_inclinado_07": {
+  "nombre": "Canon ninja (inclinado) cuadro 07",
+  "descripcion": "Canon ninja apuntando hacia arriba: carga, destello de disparo y humo.",
+  "etiquetas": [
+   "animacion",
+   "canon",
+   "disparo",
+   "humo",
+   "inclinado",
+   "lanzador",
+   "mundo9",
+   "nivel9",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/lanzadores/canon/canon_kunai_inclinado_08": {
+  "nombre": "Canon ninja (inclinado) cuadro 08",
+  "descripcion": "Canon ninja apuntando hacia arriba: carga, destello de disparo y humo.",
+  "etiquetas": [
+   "animacion",
+   "canon",
+   "disparo",
+   "humo",
+   "inclinado",
+   "lanzador",
+   "mundo9",
+   "nivel9",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/lanzadores/canon/canon_kunai_inclinado_09": {
+  "nombre": "Canon ninja (inclinado) cuadro 09",
+  "descripcion": "Canon ninja apuntando hacia arriba: carga, destello de disparo y humo.",
+  "etiquetas": [
+   "animacion",
+   "canon",
+   "disparo",
+   "humo",
+   "inclinado",
+   "lanzador",
+   "mundo9",
+   "nivel9",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/proyectiles/kunai/kunai_rojo_01": {
+  "nombre": "Kunai (variante) 01",
+  "descripcion": "Kunai de acero oscuro con empuñadura de cuerda roja y anillo; variantes de angulo y gancho.",
+  "etiquetas": [
+   "acero",
+   "cuerda",
+   "kunai",
+   "mundo9",
+   "nivel9",
+   "proyectil",
+   "roja",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/proyectiles/kunai/kunai_rojo_02": {
+  "nombre": "Kunai (variante) 02",
+  "descripcion": "Kunai de acero oscuro con empuñadura de cuerda roja y anillo; variantes de angulo y gancho.",
+  "etiquetas": [
+   "acero",
+   "cuerda",
+   "kunai",
+   "mundo9",
+   "nivel9",
+   "proyectil",
+   "roja",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/proyectiles/kunai/kunai_rojo_03": {
+  "nombre": "Kunai (variante) 03",
+  "descripcion": "Kunai de acero oscuro con empuñadura de cuerda roja y anillo; variantes de angulo y gancho.",
+  "etiquetas": [
+   "acero",
+   "cuerda",
+   "kunai",
+   "mundo9",
+   "nivel9",
+   "proyectil",
+   "roja",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/proyectiles/kunai/kunai_rojo_04": {
+  "nombre": "Kunai (variante) 04",
+  "descripcion": "Kunai de acero oscuro con empuñadura de cuerda roja y anillo; variantes de angulo y gancho.",
+  "etiquetas": [
+   "acero",
+   "cuerda",
+   "kunai",
+   "mundo9",
+   "nivel9",
+   "proyectil",
+   "roja",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/proyectiles/kunai/kunai_rojo_05": {
+  "nombre": "Kunai (variante) 05",
+  "descripcion": "Kunai de acero oscuro con empuñadura de cuerda roja y anillo; variantes de angulo y gancho.",
+  "etiquetas": [
+   "acero",
+   "cuerda",
+   "kunai",
+   "mundo9",
+   "nivel9",
+   "proyectil",
+   "roja",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/proyectiles/kunai/kunai_rojo_06": {
+  "nombre": "Kunai (variante) 06",
+  "descripcion": "Kunai de acero oscuro con empuñadura de cuerda roja y anillo; variantes de angulo y gancho.",
+  "etiquetas": [
+   "acero",
+   "cuerda",
+   "kunai",
+   "mundo9",
+   "nivel9",
+   "proyectil",
+   "roja",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/efectos/estelas/chispa_azul_a": {
+  "nombre": "Chispa azul de disparo",
+  "descripcion": "Destello azul tipo pluma.",
+  "etiquetas": [
+   "azul",
+   "chispa",
+   "disparo",
+   "efecto",
+   "mundo9",
+   "nivel9",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/efectos/estelas/estela_luna_azul_01": {
+  "nombre": "Estela luna azul 01",
+  "descripcion": "Estela curva azul brillante en forma de luna creciente.",
+  "etiquetas": [
+   "azul",
+   "curva",
+   "efecto",
+   "estela",
+   "mundo9",
+   "nivel9",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/efectos/estelas/estela_luna_azul_02": {
+  "nombre": "Estela luna azul 02",
+  "descripcion": "Estela curva azul brillante en forma de luna creciente.",
+  "etiquetas": [
+   "azul",
+   "curva",
+   "efecto",
+   "estela",
+   "mundo9",
+   "nivel9",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/efectos/estelas/estela_luna_azul_03": {
+  "nombre": "Estela luna azul 03",
+  "descripcion": "Estela curva azul brillante en forma de luna creciente.",
+  "etiquetas": [
+   "azul",
+   "curva",
+   "efecto",
+   "estela",
+   "mundo9",
+   "nivel9",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/efectos/impactos/chispa_azul_b": {
+  "nombre": "Chispa azul de impacto",
+  "descripcion": "Chispas azules con haz diagonal.",
+  "etiquetas": [
+   "azul",
+   "chispa",
+   "efecto",
+   "impacto",
+   "mundo9",
+   "nivel9",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/efectos/impactos/chispa_azul_c": {
+  "nombre": "Chispa azul punta",
+  "descripcion": "Chispa azul alargada.",
+  "etiquetas": [
+   "azul",
+   "chispa",
+   "efecto",
+   "mundo9",
+   "nivel9",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/efectos/impactos/estallido_azul_blanco": {
+  "nombre": "Estallido azul y blanco",
+  "descripcion": "Estallido de luz blanca con puntas azules.",
+  "etiquetas": [
+   "azul",
+   "blanco",
+   "estallido",
+   "impacto",
+   "mundo9",
+   "nivel9",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/lanzadores/kusari/kusari_poste_morado_a": {
+  "nombre": "Kusari: poste morado A",
+  "descripcion": "Poste morado oscuro con anillo de hierro, cuerda roja y borla.",
+  "etiquetas": [
+   "kusari",
+   "morado",
+   "mundo9",
+   "nivel9",
+   "poste",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/lanzadores/kusari/kusari_poste_morado_b": {
+  "nombre": "Kusari: poste morado B",
+  "descripcion": "Variante del poste morado, ligeramente inclinado.",
+  "etiquetas": [
+   "kusari",
+   "morado",
+   "mundo9",
+   "nivel9",
+   "poste",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/lanzadores/kusari/kusari_giro_01": {
+  "nombre": "Kusari: animacion de giro y lanzamiento cuadro 01",
+  "descripcion": "Cuadros de la animacion del kusari: la cadena con kunai gira alrededor del poste con estelas violeta y se lanza.",
+  "etiquetas": [
+   "animacion",
+   "cadena",
+   "giro",
+   "kusari",
+   "lanzamiento",
+   "mundo9",
+   "nivel9",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/lanzadores/kusari/kusari_giro_02": {
+  "nombre": "Kusari: animacion de giro y lanzamiento cuadro 02",
+  "descripcion": "Cuadros de la animacion del kusari: la cadena con kunai gira alrededor del poste con estelas violeta y se lanza.",
+  "etiquetas": [
+   "animacion",
+   "cadena",
+   "giro",
+   "kusari",
+   "lanzamiento",
+   "mundo9",
+   "nivel9",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/lanzadores/kusari/kusari_giro_03": {
+  "nombre": "Kusari: animacion de giro y lanzamiento cuadro 03",
+  "descripcion": "Cuadros de la animacion del kusari: la cadena con kunai gira alrededor del poste con estelas violeta y se lanza.",
+  "etiquetas": [
+   "animacion",
+   "cadena",
+   "giro",
+   "kusari",
+   "lanzamiento",
+   "mundo9",
+   "nivel9",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/lanzadores/kusari/kusari_giro_04": {
+  "nombre": "Kusari: animacion de giro y lanzamiento cuadro 04",
+  "descripcion": "Cuadros de la animacion del kusari: la cadena con kunai gira alrededor del poste con estelas violeta y se lanza.",
+  "etiquetas": [
+   "animacion",
+   "cadena",
+   "giro",
+   "kusari",
+   "lanzamiento",
+   "mundo9",
+   "nivel9",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/lanzadores/kusari/kusari_giro_05": {
+  "nombre": "Kusari: animacion de giro y lanzamiento cuadro 05",
+  "descripcion": "Cuadros de la animacion del kusari: la cadena con kunai gira alrededor del poste con estelas violeta y se lanza.",
+  "etiquetas": [
+   "animacion",
+   "cadena",
+   "giro",
+   "kusari",
+   "lanzamiento",
+   "mundo9",
+   "nivel9",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/lanzadores/kusari/kusari_giro_06": {
+  "nombre": "Kusari: animacion de giro y lanzamiento cuadro 06",
+  "descripcion": "Cuadros de la animacion del kusari: la cadena con kunai gira alrededor del poste con estelas violeta y se lanza.",
+  "etiquetas": [
+   "animacion",
+   "cadena",
+   "giro",
+   "kusari",
+   "lanzamiento",
+   "mundo9",
+   "nivel9",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/lanzadores/kusari/kusari_giro_07": {
+  "nombre": "Kusari: animacion de giro y lanzamiento cuadro 07",
+  "descripcion": "Cuadros de la animacion del kusari: la cadena con kunai gira alrededor del poste con estelas violeta y se lanza.",
+  "etiquetas": [
+   "animacion",
+   "cadena",
+   "giro",
+   "kusari",
+   "lanzamiento",
+   "mundo9",
+   "nivel9",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/lanzadores/kusari/kusari_giro_08": {
+  "nombre": "Kusari: animacion de giro y lanzamiento cuadro 08",
+  "descripcion": "Cuadros de la animacion del kusari: la cadena con kunai gira alrededor del poste con estelas violeta y se lanza.",
+  "etiquetas": [
+   "animacion",
+   "cadena",
+   "giro",
+   "kusari",
+   "lanzamiento",
+   "mundo9",
+   "nivel9",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/lanzadores/kusari/kusari_giro_09": {
+  "nombre": "Kusari: animacion de giro y lanzamiento cuadro 09",
+  "descripcion": "Cuadros de la animacion del kusari: la cadena con kunai gira alrededor del poste con estelas violeta y se lanza.",
+  "etiquetas": [
+   "animacion",
+   "cadena",
+   "giro",
+   "kusari",
+   "lanzamiento",
+   "mundo9",
+   "nivel9",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/lanzadores/kusari/kusari_giro_10": {
+  "nombre": "Kusari: animacion de giro y lanzamiento cuadro 10",
+  "descripcion": "Cuadros de la animacion del kusari: la cadena con kunai gira alrededor del poste con estelas violeta y se lanza.",
+  "etiquetas": [
+   "animacion",
+   "cadena",
+   "giro",
+   "kusari",
+   "lanzamiento",
+   "mundo9",
+   "nivel9",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/lanzadores/kusari/kusari_giro_11": {
+  "nombre": "Kusari: animacion de giro y lanzamiento cuadro 11",
+  "descripcion": "Cuadros de la animacion del kusari: la cadena con kunai gira alrededor del poste con estelas violeta y se lanza.",
+  "etiquetas": [
+   "animacion",
+   "cadena",
+   "giro",
+   "kusari",
+   "lanzamiento",
+   "mundo9",
+   "nivel9",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/lanzadores/kusari/kusari_giro_12": {
+  "nombre": "Kusari: animacion de giro y lanzamiento cuadro 12",
+  "descripcion": "Cuadros de la animacion del kusari: la cadena con kunai gira alrededor del poste con estelas violeta y se lanza.",
+  "etiquetas": [
+   "animacion",
+   "cadena",
+   "giro",
+   "kusari",
+   "lanzamiento",
+   "mundo9",
+   "nivel9",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/lanzadores/kusari/kusari_giro_13": {
+  "nombre": "Kusari: animacion de giro y lanzamiento cuadro 13",
+  "descripcion": "Cuadros de la animacion del kusari: la cadena con kunai gira alrededor del poste con estelas violeta y se lanza.",
+  "etiquetas": [
+   "animacion",
+   "cadena",
+   "giro",
+   "kusari",
+   "lanzamiento",
+   "mundo9",
+   "nivel9",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/lanzadores/kusari/kusari_giro_14": {
+  "nombre": "Kusari: animacion de giro y lanzamiento cuadro 14",
+  "descripcion": "Cuadros de la animacion del kusari: la cadena con kunai gira alrededor del poste con estelas violeta y se lanza.",
+  "etiquetas": [
+   "animacion",
+   "cadena",
+   "giro",
+   "kusari",
+   "lanzamiento",
+   "mundo9",
+   "nivel9",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/lanzadores/kusari/kusari_giro_15": {
+  "nombre": "Kusari: animacion de giro y lanzamiento cuadro 15",
+  "descripcion": "Cuadros de la animacion del kusari: la cadena con kunai gira alrededor del poste con estelas violeta y se lanza.",
+  "etiquetas": [
+   "animacion",
+   "cadena",
+   "giro",
+   "kusari",
+   "lanzamiento",
+   "mundo9",
+   "nivel9",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/lanzadores/kusari/kusari_giro_16": {
+  "nombre": "Kusari: animacion de giro y lanzamiento cuadro 16",
+  "descripcion": "Cuadros de la animacion del kusari: la cadena con kunai gira alrededor del poste con estelas violeta y se lanza.",
+  "etiquetas": [
+   "animacion",
+   "cadena",
+   "giro",
+   "kusari",
+   "lanzamiento",
+   "mundo9",
+   "nivel9",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/lanzadores/kusari/kusari_giro_17": {
+  "nombre": "Kusari: animacion de giro y lanzamiento cuadro 17",
+  "descripcion": "Cuadros de la animacion del kusari: la cadena con kunai gira alrededor del poste con estelas violeta y se lanza.",
+  "etiquetas": [
+   "animacion",
+   "cadena",
+   "giro",
+   "kusari",
+   "lanzamiento",
+   "mundo9",
+   "nivel9",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/lanzadores/kusari/kusari_giro_18": {
+  "nombre": "Kusari: animacion de giro y lanzamiento cuadro 18",
+  "descripcion": "Cuadros de la animacion del kusari: la cadena con kunai gira alrededor del poste con estelas violeta y se lanza.",
+  "etiquetas": [
+   "animacion",
+   "cadena",
+   "giro",
+   "kusari",
+   "lanzamiento",
+   "mundo9",
+   "nivel9",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/efectos/estelas/kunai_estela_violeta_a": {
+  "nombre": "Kunai con estela violeta A",
+  "descripcion": "Kunai en vuelo con estela violeta alargada.",
+  "etiquetas": [
+   "estela",
+   "kunai",
+   "mundo9",
+   "nivel9",
+   "shurikens",
+   "violeta",
+   "vuelo"
+  ]
+ },
+ "assets/nivel9/efectos/estelas/kunai_estela_violeta_b": {
+  "nombre": "Kunai con estela violeta B",
+  "descripcion": "Kunai en vuelo con estela violeta y rosa.",
+  "etiquetas": [
+   "estela",
+   "kunai",
+   "mundo9",
+   "nivel9",
+   "shurikens",
+   "violeta",
+   "vuelo"
+  ]
+ },
+ "assets/nivel9/efectos/impactos/kunai_impacto_explosion": {
+  "nombre": "Kunai: impacto explosivo",
+  "descripcion": "Kunai clavandose con explosion amarilla y esquirlas.",
+  "etiquetas": [
+   "explosion",
+   "impacto",
+   "kunai",
+   "mundo9",
+   "nivel9",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/efectos/estelas/kunai_estela_azul": {
+  "nombre": "Kunai con estela azul",
+  "descripcion": "Kunai en vuelo con estela azul y blanca.",
+  "etiquetas": [
+   "azul",
+   "estela",
+   "kunai",
+   "mundo9",
+   "nivel9",
+   "shurikens",
+   "vuelo"
+  ]
+ },
+ "assets/nivel9/efectos/estelas/kunai_estela_rosa": {
+  "nombre": "Kunai con estela rosa",
+  "descripcion": "Kunai en vuelo con estela rosa.",
+  "etiquetas": [
+   "estela",
+   "kunai",
+   "mundo9",
+   "nivel9",
+   "rosa",
+   "shurikens",
+   "vuelo"
+  ]
+ },
+ "assets/nivel9/efectos/estelas/kunai_estela_azul_b": {
+  "nombre": "Kunai con estela azul B",
+  "descripcion": "Kunai en vuelo con estela azul claro.",
+  "etiquetas": [
+   "azul",
+   "estela",
+   "kunai",
+   "mundo9",
+   "nivel9",
+   "shurikens",
+   "vuelo"
+  ]
+ },
+ "assets/nivel9/efectos/estelas/kunai_estela_remolino_violeta": {
+  "nombre": "Kunai con remolino violeta",
+  "descripcion": "Kunai rodeado de remolino violeta.",
+  "etiquetas": [
+   "kunai",
+   "mundo9",
+   "nivel9",
+   "remolino",
+   "shurikens",
+   "violeta"
+  ]
+ },
+ "assets/nivel9/efectos/humo/polvo_humo_a": {
+  "nombre": "Polvo y humo A",
+  "descripcion": "Nube de polvo beige en varias bolas.",
+  "etiquetas": [
+   "humo",
+   "mundo9",
+   "nivel9",
+   "nube",
+   "polvo",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/efectos/humo/polvo_humo_b": {
+  "nombre": "Polvo y humo B",
+  "descripcion": "Nube de polvo beige grande en anillo.",
+  "etiquetas": [
+   "humo",
+   "mundo9",
+   "nivel9",
+   "nube",
+   "polvo",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/efectos/humo/polvo_humo_c": {
+  "nombre": "Polvo y humo C",
+  "descripcion": "Pocas bolas pequeñas de polvo.",
+  "etiquetas": [
+   "humo",
+   "mundo9",
+   "nivel9",
+   "polvo",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/efectos/impactos/impacto_violeta_chispa": {
+  "nombre": "Impacto violeta pequeño",
+  "descripcion": "Estallido violeta con esquirlas pequeñas.",
+  "etiquetas": [
+   "chispa",
+   "impacto",
+   "mundo9",
+   "nivel9",
+   "shurikens",
+   "violeta"
+  ]
+ },
+ "assets/nivel9/efectos/impactos/impacto_violeta_grande": {
+  "nombre": "Impacto violeta grande",
+  "descripcion": "Estallido violeta y rosa con cristales.",
+  "etiquetas": [
+   "estallido",
+   "impacto",
+   "mundo9",
+   "nivel9",
+   "shurikens",
+   "violeta"
+  ]
+ },
+ "assets/nivel9/lanzadores/canon/canon_sakura_vista_01": {
+  "nombre": "Canon sakura vista 01",
+  "descripcion": "Canon de madera con panel morado de flor de sakura y shuriken en el costado; vistas rotadas y disparos (azul, dorado).",
+  "etiquetas": [
+   "canon",
+   "disparo",
+   "lanzador",
+   "mundo9",
+   "nivel9",
+   "sakura",
+   "shurikens",
+   "vistas"
+  ]
+ },
+ "assets/nivel9/lanzadores/canon/canon_sakura_vista_02": {
+  "nombre": "Canon sakura vista 02",
+  "descripcion": "Canon de madera con panel morado de flor de sakura y shuriken en el costado; vistas rotadas y disparos (azul, dorado).",
+  "etiquetas": [
+   "canon",
+   "disparo",
+   "lanzador",
+   "mundo9",
+   "nivel9",
+   "sakura",
+   "shurikens",
+   "vistas"
+  ]
+ },
+ "assets/nivel9/lanzadores/canon/canon_sakura_vista_03": {
+  "nombre": "Canon sakura vista 03",
+  "descripcion": "Canon de madera con panel morado de flor de sakura y shuriken en el costado; vistas rotadas y disparos (azul, dorado).",
+  "etiquetas": [
+   "canon",
+   "disparo",
+   "lanzador",
+   "mundo9",
+   "nivel9",
+   "sakura",
+   "shurikens",
+   "vistas"
+  ]
+ },
+ "assets/nivel9/lanzadores/canon/canon_sakura_vista_04": {
+  "nombre": "Canon sakura vista 04",
+  "descripcion": "Canon de madera con panel morado de flor de sakura y shuriken en el costado; vistas rotadas y disparos (azul, dorado).",
+  "etiquetas": [
+   "canon",
+   "disparo",
+   "lanzador",
+   "mundo9",
+   "nivel9",
+   "sakura",
+   "shurikens",
+   "vistas"
+  ]
+ },
+ "assets/nivel9/lanzadores/canon/canon_sakura_vista_05": {
+  "nombre": "Canon sakura vista 05",
+  "descripcion": "Canon de madera con panel morado de flor de sakura y shuriken en el costado; vistas rotadas y disparos (azul, dorado).",
+  "etiquetas": [
+   "canon",
+   "disparo",
+   "lanzador",
+   "mundo9",
+   "nivel9",
+   "sakura",
+   "shurikens",
+   "vistas"
+  ]
+ },
+ "assets/nivel9/lanzadores/canon/canon_sakura_vista_06": {
+  "nombre": "Canon sakura vista 06",
+  "descripcion": "Canon de madera con panel morado de flor de sakura y shuriken en el costado; vistas rotadas y disparos (azul, dorado).",
+  "etiquetas": [
+   "canon",
+   "disparo",
+   "lanzador",
+   "mundo9",
+   "nivel9",
+   "sakura",
+   "shurikens",
+   "vistas"
+  ]
+ },
+ "assets/nivel9/lanzadores/canon/canon_sakura_vista_07": {
+  "nombre": "Canon sakura vista 07",
+  "descripcion": "Canon de madera con panel morado de flor de sakura y shuriken en el costado; vistas rotadas y disparos (azul, dorado).",
+  "etiquetas": [
+   "canon",
+   "disparo",
+   "lanzador",
+   "mundo9",
+   "nivel9",
+   "sakura",
+   "shurikens",
+   "vistas"
+  ]
+ },
+ "assets/nivel9/lanzadores/canon/canon_sakura_vista_08": {
+  "nombre": "Canon sakura vista 08",
+  "descripcion": "Canon de madera con panel morado de flor de sakura y shuriken en el costado; vistas rotadas y disparos (azul, dorado).",
+  "etiquetas": [
+   "canon",
+   "disparo",
+   "lanzador",
+   "mundo9",
+   "nivel9",
+   "sakura",
+   "shurikens",
+   "vistas"
+  ]
+ },
+ "assets/nivel9/proyectiles/shurikens/shuriken_acero_b": {
+  "nombre": "Shuriken de acero B",
+  "descripcion": "Shuriken de acero con detalles dorados.",
+  "etiquetas": [
+   "acero",
+   "mundo9",
+   "nivel9",
+   "shuriken",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/proyectiles/shurikens/shuriken_viento_b": {
+  "nombre": "Shuriken de viento B",
+  "descripcion": "Shuriken de viento cian en espiral.",
+  "etiquetas": [
+   "mundo9",
+   "nivel9",
+   "shuriken",
+   "shurikens",
+   "viento"
+  ]
+ },
+ "assets/nivel9/proyectiles/shurikens/shuriken_fuego_b": {
+  "nombre": "Shuriken de fuego B",
+  "descripcion": "Shuriken de fuego con llamas.",
+  "etiquetas": [
+   "fuego",
+   "mundo9",
+   "nivel9",
+   "shuriken",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/proyectiles/shurikens/shuriken_hielo_b": {
+  "nombre": "Shuriken de hielo B",
+  "descripcion": "Shuriken de cristal de hielo de cinco puntas.",
+  "etiquetas": [
+   "hielo",
+   "mundo9",
+   "nivel9",
+   "shuriken",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/proyectiles/shurikens/shuriken_trueno_b": {
+  "nombre": "Shuriken de trueno B",
+  "descripcion": "Shuriken violeta con rayos amarillos.",
+  "etiquetas": [
+   "mundo9",
+   "nivel9",
+   "shuriken",
+   "shurikens",
+   "trueno"
+  ]
+ },
+ "assets/nivel9/efectos/estelas/estela_azul_grande": {
+  "nombre": "Estela azul grande",
+  "descripcion": "Gran estela curva azul.",
+  "etiquetas": [
+   "azul",
+   "curva",
+   "estela",
+   "mundo9",
+   "nivel9",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/efectos/estelas/estela_violeta_fina": {
+  "nombre": "Estela violeta fina",
+  "descripcion": "Estela curva violeta fina.",
+  "etiquetas": [
+   "estela",
+   "mundo9",
+   "nivel9",
+   "shurikens",
+   "violeta"
+  ]
+ },
+ "assets/nivel9/efectos/impactos/petalo_sakura_rosa": {
+  "nombre": "Petalo de sakura",
+  "descripcion": "Flor de sakura rosa pequeña.",
+  "etiquetas": [
+   "flor",
+   "mundo9",
+   "nivel9",
+   "petalo",
+   "sakura",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/efectos/estelas/estela_azul_b": {
+  "nombre": "Estela azul B",
+  "descripcion": "Estela azul con punta blanca.",
+  "etiquetas": [
+   "azul",
+   "estela",
+   "mundo9",
+   "nivel9",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/efectos/estelas/estela_dorada_a": {
+  "nombre": "Estela dorada A",
+  "descripcion": "Estela curva dorada.",
+  "etiquetas": [
+   "dorada",
+   "estela",
+   "mundo9",
+   "nivel9",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/mira/mira_esquina_a": {
+  "nombre": "Mira: esquina superior izquierda",
+  "descripcion": "Esquina de marco de enfoque morada.",
+  "etiquetas": [
+   "esquina",
+   "marco",
+   "mira",
+   "mundo9",
+   "nivel9",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/mira/mira_esquina_b": {
+  "nombre": "Mira: esquina superior derecha",
+  "descripcion": "Esquina de marco de enfoque morada.",
+  "etiquetas": [
+   "esquina",
+   "marco",
+   "mira",
+   "mundo9",
+   "nivel9",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/mira/mira_aro_morado": {
+  "nombre": "Mira: aro morado",
+  "descripcion": "Aro morado con cuatro puntas doradas.",
+  "etiquetas": [
+   "aro",
+   "mira",
+   "morado",
+   "mundo9",
+   "nivel9",
+   "reticula",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/mira/mira_centro_estrella_a": {
+  "nombre": "Mira: centro estrella A",
+  "descripcion": "Estrella de cuatro puntas naranja.",
+  "etiquetas": [
+   "centro",
+   "estrella",
+   "mira",
+   "mundo9",
+   "nivel9",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/mira/mira_aro_morado_brillo": {
+  "nombre": "Mira: aro morado con brillo",
+  "descripcion": "Aro morado con halo interior blanco.",
+  "etiquetas": [
+   "aro",
+   "brillo",
+   "mira",
+   "morado",
+   "mundo9",
+   "nivel9",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/mira/mira_aro_ambar_segmentado": {
+  "nombre": "Mira: aro ambar segmentado",
+  "descripcion": "Aro ambar partido en cuatro arcos.",
+  "etiquetas": [
+   "ambar",
+   "aro",
+   "mira",
+   "mundo9",
+   "nivel9",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/mira/mira_centro_estrella_b": {
+  "nombre": "Mira: centro estrella B",
+  "descripcion": "Estrella naranja de cuatro puntas.",
+  "etiquetas": [
+   "centro",
+   "estrella",
+   "mira",
+   "mundo9",
+   "nivel9",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/mira/mira_aro_fucsia": {
+  "nombre": "Mira: aro fucsia",
+  "descripcion": "Aro neon fucsia con estrella central.",
+  "etiquetas": [
+   "aro",
+   "fucsia",
+   "mira",
+   "mundo9",
+   "neon",
+   "nivel9",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/mira/mira_aro_cian": {
+  "nombre": "Mira: aro cian",
+  "descripcion": "Aro neon cian con estrella central.",
+  "etiquetas": [
+   "aro",
+   "cian",
+   "mira",
+   "mundo9",
+   "neon",
+   "nivel9",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/mira/mira_centro_estrella_c": {
+  "nombre": "Mira: centro estrella C",
+  "descripcion": "Estrella pequeña naranja.",
+  "etiquetas": [
+   "centro",
+   "estrella",
+   "mira",
+   "mundo9",
+   "nivel9",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/mira/mira_esquina_c": {
+  "nombre": "Mira: esquina inferior izquierda",
+  "descripcion": "Esquina de marco de enfoque morada.",
+  "etiquetas": [
+   "esquina",
+   "marco",
+   "mira",
+   "mundo9",
+   "nivel9",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/mira/mira_esquina_d": {
+  "nombre": "Mira: esquina inferior derecha",
+  "descripcion": "Esquina de marco de enfoque morada.",
+  "etiquetas": [
+   "esquina",
+   "marco",
+   "mira",
+   "mundo9",
+   "nivel9",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/mira/mira_aro_rojo": {
+  "nombre": "Mira: aro rojo",
+  "descripcion": "Aro rojo neon (objetivo peligroso).",
+  "etiquetas": [
+   "aro",
+   "mira",
+   "mundo9",
+   "nivel9",
+   "peligro",
+   "rojo",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/mira/mira_centro_estrella_d": {
+  "nombre": "Mira: centro estrella D",
+  "descripcion": "Estrella pequeña naranja.",
+  "etiquetas": [
+   "centro",
+   "estrella",
+   "mira",
+   "mundo9",
+   "nivel9",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/mira/mira_aro_cian_cuadros": {
+  "nombre": "Mira: aro cian con cuadros",
+  "descripcion": "Aro cian con cuatro marcadores cuadrados.",
+  "etiquetas": [
+   "aro",
+   "cian",
+   "mira",
+   "mundo9",
+   "nivel9",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/mira/mira_aro_ambar": {
+  "nombre": "Mira: aro ambar",
+  "descripcion": "Aro ambar neon con estrella central.",
+  "etiquetas": [
+   "ambar",
+   "aro",
+   "mira",
+   "mundo9",
+   "nivel9",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/mira/mira_aro_sakura": {
+  "nombre": "Mira: aro sakura",
+  "descripcion": "Aro rosa con petalos alrededor.",
+  "etiquetas": [
+   "aro",
+   "mira",
+   "mundo9",
+   "nivel9",
+   "rosa",
+   "sakura",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/mira/mira_aro_viento": {
+  "nombre": "Mira: aro de viento",
+  "descripcion": "Remolino cian alrededor de una estrella.",
+  "etiquetas": [
+   "aro",
+   "cian",
+   "mira",
+   "mundo9",
+   "nivel9",
+   "shurikens",
+   "viento"
+  ]
+ },
+ "assets/nivel9/mira/mira_cruz_shuriken": {
+  "nombre": "Mira: cruz de shuriken",
+  "descripcion": "Cuatro flechas moradas y doradas formando una cruz.",
+  "etiquetas": [
+   "cruz",
+   "mira",
+   "mundo9",
+   "nivel9",
+   "shuriken",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/mira/mira_flechas_direccion": {
+  "nombre": "Mira: flechas de direccion",
+  "descripcion": "Tres flechas de colores alrededor de una estrella.",
+  "etiquetas": [
+   "direccion",
+   "flechas",
+   "mira",
+   "mundo9",
+   "nivel9",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/mira/barra_potencia_arcos": {
+  "nombre": "Barra de potencia en arcos",
+  "descripcion": "Cuatro arcos de colores (morado, ambar, rosa, cian) para indicar nivel de potencia.",
+  "etiquetas": [
+   "arcos",
+   "barra",
+   "indicador",
+   "mundo9",
+   "nivel9",
+   "potencia",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/mira/mira_abanico_angulo": {
+  "nombre": "Mira: abanico de angulo",
+  "descripcion": "Abanico azul translucido con shuriken en el vertice.",
+  "etiquetas": [
+   "abanico",
+   "angulo",
+   "mira",
+   "mundo9",
+   "nivel9",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/mira/trayectoria_puntos_azul_a": {
+  "nombre": "Trayectoria punteada azul A",
+  "descripcion": "Arco de puntos azules con shuriken en ambos extremos.",
+  "etiquetas": [
+   "azul",
+   "mundo9",
+   "nivel9",
+   "puntos",
+   "shurikens",
+   "trayectoria"
+  ]
+ },
+ "assets/nivel9/mira/trayectoria_puntos_azul_b": {
+  "nombre": "Trayectoria punteada azul B",
+  "descripcion": "Arco de puntos azules con shuriken en ambos extremos.",
+  "etiquetas": [
+   "azul",
+   "mundo9",
+   "nivel9",
+   "puntos",
+   "shurikens",
+   "trayectoria"
+  ]
+ },
+ "assets/nivel9/mira/mira_centro_estrella_e": {
+  "nombre": "Mira: centro estrella lila",
+  "descripcion": "Estrella lila de cuatro puntas.",
+  "etiquetas": [
+   "centro",
+   "estrella",
+   "mira",
+   "mundo9",
+   "nivel9",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/mira/mira_flecha_cian": {
+  "nombre": "Mira: flecha cian",
+  "descripcion": "Flecha pequeña cian.",
+  "etiquetas": [
+   "flecha",
+   "mira",
+   "mundo9",
+   "nivel9",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/mira/mira_flecha_naranja": {
+  "nombre": "Mira: flecha naranja",
+  "descripcion": "Flecha pequeña naranja.",
+  "etiquetas": [
+   "flecha",
+   "mira",
+   "mundo9",
+   "nivel9",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/efectos/estelas/estelas_arco_azul_rosa": {
+  "nombre": "Estelas en arco azul y rosa",
+  "descripcion": "Dos estelas curvas azul y rosa.",
+  "etiquetas": [
+   "arco",
+   "azul",
+   "estela",
+   "mundo9",
+   "nivel9",
+   "rosa",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/efectos/estelas/estela_dorada_trayectoria": {
+  "nombre": "Estela dorada de trayectoria",
+  "descripcion": "Estela dorada con shuriken y destellos.",
+  "etiquetas": [
+   "dorada",
+   "estela",
+   "mundo9",
+   "nivel9",
+   "shurikens",
+   "trayectoria"
+  ]
+ },
+ "assets/nivel9/efectos/estelas/estelas_trayectoria_mixtas": {
+  "nombre": "Estelas de trayectoria mixtas",
+  "descripcion": "Trayectorias punteadas rosa y azul con shuriken.",
+  "etiquetas": [
+   "estela",
+   "mundo9",
+   "nivel9",
+   "punteada",
+   "shurikens",
+   "trayectoria"
+  ]
+ },
+ "assets/nivel9/efectos/impactos/petalo_rosa_pequeno": {
+  "nombre": "Petalo rosa pequeño",
+  "descripcion": "Petalo de sakura pequeño.",
+  "etiquetas": [
+   "mundo9",
+   "nivel9",
+   "petalo",
+   "sakura",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/efectos/anillos/anillo_suelo_cian": {
+  "nombre": "Anillo de suelo cian",
+  "descripcion": "Anillo de energia cian en el suelo.",
+  "etiquetas": [
+   "anillo",
+   "cian",
+   "energia",
+   "mundo9",
+   "nivel9",
+   "shurikens",
+   "suelo"
+  ]
+ },
+ "assets/nivel9/efectos/anillos/anillo_suelo_violeta": {
+  "nombre": "Anillo de suelo violeta",
+  "descripcion": "Anillo de energia violeta.",
+  "etiquetas": [
+   "anillo",
+   "mundo9",
+   "nivel9",
+   "shurikens",
+   "suelo",
+   "violeta"
+  ]
+ },
+ "assets/nivel9/efectos/anillos/anillo_suelo_dorado_corona": {
+  "nombre": "Anillo dorado con corona",
+  "descripcion": "Anillo dorado con picos de luz.",
+  "etiquetas": [
+   "anillo",
+   "corona",
+   "dorado",
+   "mundo9",
+   "nivel9",
+   "shurikens",
+   "suelo"
+  ]
+ },
+ "assets/nivel9/efectos/anillos/anillo_suelo_sakura": {
+  "nombre": "Anillo de suelo sakura",
+  "descripcion": "Anillo rosa con petalos.",
+  "etiquetas": [
+   "anillo",
+   "mundo9",
+   "nivel9",
+   "rosa",
+   "sakura",
+   "shurikens",
+   "suelo"
+  ]
+ },
+ "assets/nivel9/efectos/anillos/anillo_suelo_viento": {
+  "nombre": "Anillo de viento",
+  "descripcion": "Remolino azul plano en el suelo.",
+  "etiquetas": [
+   "anillo",
+   "azul",
+   "mundo9",
+   "nivel9",
+   "remolino",
+   "shurikens",
+   "viento"
+  ]
+ },
+ "assets/nivel9/efectos/anillos/anillo_suelo_ambar_runico": {
+  "nombre": "Anillo ambar runico",
+  "descripcion": "Anillo ambar con cuatro puntas.",
+  "etiquetas": [
+   "ambar",
+   "anillo",
+   "mundo9",
+   "nivel9",
+   "runico",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/efectos/impactos/impacto_suelo_cian_a": {
+  "nombre": "Impacto de suelo cian A",
+  "descripcion": "Estallido de cristales cian al caer.",
+  "etiquetas": [
+   "cian",
+   "impacto",
+   "mundo9",
+   "nivel9",
+   "shurikens",
+   "suelo"
+  ]
+ },
+ "assets/nivel9/efectos/impactos/impacto_suelo_violeta": {
+  "nombre": "Impacto de suelo violeta",
+  "descripcion": "Estallido violeta al caer.",
+  "etiquetas": [
+   "impacto",
+   "mundo9",
+   "nivel9",
+   "shurikens",
+   "suelo",
+   "violeta"
+  ]
+ },
+ "assets/nivel9/efectos/impactos/impacto_suelo_dorado": {
+  "nombre": "Impacto de suelo dorado",
+  "descripcion": "Estallido dorado al caer.",
+  "etiquetas": [
+   "dorado",
+   "impacto",
+   "mundo9",
+   "nivel9",
+   "shurikens",
+   "suelo"
+  ]
+ },
+ "assets/nivel9/efectos/impactos/impacto_suelo_sakura": {
+  "nombre": "Impacto de suelo sakura",
+  "descripcion": "Estallido rosa con petalos.",
+  "etiquetas": [
+   "impacto",
+   "mundo9",
+   "nivel9",
+   "sakura",
+   "shurikens",
+   "suelo"
+  ]
+ },
+ "assets/nivel9/efectos/impactos/impacto_suelo_cian_b": {
+  "nombre": "Impacto de suelo cian B",
+  "descripcion": "Estallido cian con cristales.",
+  "etiquetas": [
+   "cian",
+   "impacto",
+   "mundo9",
+   "nivel9",
+   "shurikens",
+   "suelo"
+  ]
+ },
+ "assets/nivel9/efectos/impactos/impacto_violeta_oscuro": {
+  "nombre": "Impacto violeta oscuro",
+  "descripcion": "Estallido violeta oscuro con borde.",
+  "etiquetas": [
+   "impacto",
+   "mundo9",
+   "nivel9",
+   "oscuro",
+   "shurikens",
+   "violeta"
+  ]
+ },
+ "assets/nivel9/lanzadores/canon/canon_morado_vista_01": {
+  "nombre": "Canon morado vista 01",
+  "descripcion": "Canon ninja morado con panel de sakura y shuriken lateral, 8 vistas de giro para apuntar.",
+  "etiquetas": [
+   "apuntar",
+   "canon",
+   "giro",
+   "lanzador",
+   "mundo9",
+   "nivel9",
+   "shurikens",
+   "vistas"
+  ]
+ },
+ "assets/nivel9/lanzadores/canon/canon_morado_vista_02": {
+  "nombre": "Canon morado vista 02",
+  "descripcion": "Canon ninja morado con panel de sakura y shuriken lateral, 8 vistas de giro para apuntar.",
+  "etiquetas": [
+   "apuntar",
+   "canon",
+   "giro",
+   "lanzador",
+   "mundo9",
+   "nivel9",
+   "shurikens",
+   "vistas"
+  ]
+ },
+ "assets/nivel9/lanzadores/canon/canon_morado_vista_03": {
+  "nombre": "Canon morado vista 03",
+  "descripcion": "Canon ninja morado con panel de sakura y shuriken lateral, 8 vistas de giro para apuntar.",
+  "etiquetas": [
+   "apuntar",
+   "canon",
+   "giro",
+   "lanzador",
+   "mundo9",
+   "nivel9",
+   "shurikens",
+   "vistas"
+  ]
+ },
+ "assets/nivel9/lanzadores/canon/canon_morado_vista_04": {
+  "nombre": "Canon morado vista 04",
+  "descripcion": "Canon ninja morado con panel de sakura y shuriken lateral, 8 vistas de giro para apuntar.",
+  "etiquetas": [
+   "apuntar",
+   "canon",
+   "giro",
+   "lanzador",
+   "mundo9",
+   "nivel9",
+   "shurikens",
+   "vistas"
+  ]
+ },
+ "assets/nivel9/lanzadores/canon/canon_morado_vista_05": {
+  "nombre": "Canon morado vista 05",
+  "descripcion": "Canon ninja morado con panel de sakura y shuriken lateral, 8 vistas de giro para apuntar.",
+  "etiquetas": [
+   "apuntar",
+   "canon",
+   "giro",
+   "lanzador",
+   "mundo9",
+   "nivel9",
+   "shurikens",
+   "vistas"
+  ]
+ },
+ "assets/nivel9/lanzadores/canon/canon_morado_vista_06": {
+  "nombre": "Canon morado vista 06",
+  "descripcion": "Canon ninja morado con panel de sakura y shuriken lateral, 8 vistas de giro para apuntar.",
+  "etiquetas": [
+   "apuntar",
+   "canon",
+   "giro",
+   "lanzador",
+   "mundo9",
+   "nivel9",
+   "shurikens",
+   "vistas"
+  ]
+ },
+ "assets/nivel9/lanzadores/canon/canon_morado_vista_07": {
+  "nombre": "Canon morado vista 07",
+  "descripcion": "Canon ninja morado con panel de sakura y shuriken lateral, 8 vistas de giro para apuntar.",
+  "etiquetas": [
+   "apuntar",
+   "canon",
+   "giro",
+   "lanzador",
+   "mundo9",
+   "nivel9",
+   "shurikens",
+   "vistas"
+  ]
+ },
+ "assets/nivel9/lanzadores/canon/canon_morado_vista_08": {
+  "nombre": "Canon morado vista 08",
+  "descripcion": "Canon ninja morado con panel de sakura y shuriken lateral, 8 vistas de giro para apuntar.",
+  "etiquetas": [
+   "apuntar",
+   "canon",
+   "giro",
+   "lanzador",
+   "mundo9",
+   "nivel9",
+   "shurikens",
+   "vistas"
+  ]
+ },
+ "assets/nivel9/lanzadores/canon/canon_morado_disparo_01": {
+  "nombre": "Canon morado disparo cuadro 01",
+  "descripcion": "Canon morado disparando un shuriken con aro azul y humo.",
+  "etiquetas": [
+   "animacion",
+   "canon",
+   "disparo",
+   "humo",
+   "lanzador",
+   "mundo9",
+   "nivel9",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/lanzadores/canon/canon_morado_disparo_02": {
+  "nombre": "Canon morado disparo cuadro 02",
+  "descripcion": "Canon morado disparando un shuriken con aro azul y humo.",
+  "etiquetas": [
+   "animacion",
+   "canon",
+   "disparo",
+   "humo",
+   "lanzador",
+   "mundo9",
+   "nivel9",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/lanzadores/canon/canon_morado_disparo_03": {
+  "nombre": "Canon morado disparo cuadro 03",
+  "descripcion": "Canon morado disparando un shuriken con aro azul y humo.",
+  "etiquetas": [
+   "animacion",
+   "canon",
+   "disparo",
+   "humo",
+   "lanzador",
+   "mundo9",
+   "nivel9",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/lanzadores/canon/canon_morado_disparo_04": {
+  "nombre": "Canon morado disparo cuadro 04",
+  "descripcion": "Canon morado disparando un shuriken con aro azul y humo.",
+  "etiquetas": [
+   "animacion",
+   "canon",
+   "disparo",
+   "humo",
+   "lanzador",
+   "mundo9",
+   "nivel9",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/lanzadores/canon/canon_morado_disparo_05": {
+  "nombre": "Canon morado disparo cuadro 05",
+  "descripcion": "Canon morado disparando un shuriken con aro azul y humo.",
+  "etiquetas": [
+   "animacion",
+   "canon",
+   "disparo",
+   "humo",
+   "lanzador",
+   "mundo9",
+   "nivel9",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/lanzadores/canon/canon_morado_disparo_06": {
+  "nombre": "Canon morado disparo cuadro 06",
+  "descripcion": "Canon morado disparando un shuriken con aro azul y humo.",
+  "etiquetas": [
+   "animacion",
+   "canon",
+   "disparo",
+   "humo",
+   "lanzador",
+   "mundo9",
+   "nivel9",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/proyectiles/shurikens/shuriken_acero_c": {
+  "nombre": "Shuriken de acero C",
+  "descripcion": "Shuriken plateado grande de cuatro puntas.",
+  "etiquetas": [
+   "acero",
+   "mundo9",
+   "nivel9",
+   "shuriken",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/proyectiles/shurikens_aura/shuriken_hielo_aura": {
+  "nombre": "Shuriken azul con aura",
+  "descripcion": "Shuriken azul con aura de energia fria.",
+  "etiquetas": [
+   "aura",
+   "hielo",
+   "mundo9",
+   "nivel9",
+   "proyectil",
+   "shuriken",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/proyectiles/shurikens_aura/shuriken_fuego_aura": {
+  "nombre": "Shuriken de fuego con aura",
+  "descripcion": "Shuriken con llamas envolventes.",
+  "etiquetas": [
+   "aura",
+   "fuego",
+   "mundo9",
+   "nivel9",
+   "proyectil",
+   "shuriken",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/proyectiles/shurikens_aura/shuriken_sombra_aura": {
+  "nombre": "Shuriken de sombra con aura",
+  "descripcion": "Shuriken morado con aura oscura.",
+  "etiquetas": [
+   "aura",
+   "mundo9",
+   "nivel9",
+   "proyectil",
+   "shuriken",
+   "shurikens",
+   "sombra"
+  ]
+ },
+ "assets/nivel9/proyectiles/shurikens_aura/shuriken_viento_aura": {
+  "nombre": "Shuriken de viento con aura",
+  "descripcion": "Remolino cian con aro dorado.",
+  "etiquetas": [
+   "aura",
+   "mundo9",
+   "nivel9",
+   "proyectil",
+   "shuriken",
+   "shurikens",
+   "viento"
+  ]
+ },
+ "assets/nivel9/proyectiles/shurikens_aura/shuriken_cristal_aura": {
+  "nombre": "Shuriken de cristal con aura",
+  "descripcion": "Shuriken de cristal azul de 6 puntas con destellos.",
+  "etiquetas": [
+   "aura",
+   "cristal",
+   "mundo9",
+   "nivel9",
+   "proyectil",
+   "shuriken",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/proyectiles/shurikens_aura/shuriken_trueno_aura": {
+  "nombre": "Shuriken de trueno con aura",
+  "descripcion": "Shuriken morado con rayos dorados.",
+  "etiquetas": [
+   "aura",
+   "mundo9",
+   "nivel9",
+   "proyectil",
+   "shuriken",
+   "shurikens",
+   "trueno"
+  ]
+ },
+ "assets/nivel9/proyectiles/shurikens_aura/shuriken_sakura_aura": {
+  "nombre": "Shuriken de sakura con aura",
+  "descripcion": "Shuriken rosa con petalos.",
+  "etiquetas": [
+   "aura",
+   "mundo9",
+   "nivel9",
+   "proyectil",
+   "sakura",
+   "shuriken",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/efectos/estelas/estela_curva_azul_a": {
+  "nombre": "Estela curva azul A",
+  "descripcion": "Estela curva azul brillante.",
+  "etiquetas": [
+   "a",
+   "azul",
+   "curva",
+   "efecto",
+   "estela",
+   "mundo9",
+   "nivel9",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/efectos/estelas/estela_curva_azul_b": {
+  "nombre": "Estela curva azul B",
+  "descripcion": "Estela curva azul.",
+  "etiquetas": [
+   "azul",
+   "b",
+   "curva",
+   "efecto",
+   "estela",
+   "mundo9",
+   "nivel9",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/efectos/estelas/estela_curva_violeta": {
+  "nombre": "Estela curva violeta",
+  "descripcion": "Estela curva violeta.",
+  "etiquetas": [
+   "curva",
+   "efecto",
+   "estela",
+   "mundo9",
+   "nivel9",
+   "shurikens",
+   "violeta"
+  ]
+ },
+ "assets/nivel9/efectos/estelas/estela_curva_dorada": {
+  "nombre": "Estela curva dorada",
+  "descripcion": "Estela curva dorada.",
+  "etiquetas": [
+   "curva",
+   "dorada",
+   "efecto",
+   "estela",
+   "mundo9",
+   "nivel9",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/efectos/estelas/estela_curva_sakura": {
+  "nombre": "Estela curva sakura",
+  "descripcion": "Estela rosa con petalos.",
+  "etiquetas": [
+   "curva",
+   "efecto",
+   "estela",
+   "mundo9",
+   "nivel9",
+   "sakura",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/efectos/estelas/estela_remolino_azul_a": {
+  "nombre": "Estela remolino azul A",
+  "descripcion": "Estela en remolino azul y blanca.",
+  "etiquetas": [
+   "a",
+   "azul",
+   "curva",
+   "efecto",
+   "estela",
+   "mundo9",
+   "nivel9",
+   "remolino",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/efectos/estelas/estela_remolino_azul_b": {
+  "nombre": "Estela remolino azul B",
+  "descripcion": "Estela en remolino azul.",
+  "etiquetas": [
+   "azul",
+   "b",
+   "curva",
+   "efecto",
+   "estela",
+   "mundo9",
+   "nivel9",
+   "remolino",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/efectos/impactos/impacto_hielo": {
+  "nombre": "Impacto de hielo",
+  "descripcion": "Estallido de cristales de hielo azul.",
+  "etiquetas": [
+   "efecto",
+   "hielo",
+   "impacto",
+   "mundo9",
+   "nivel9",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/efectos/impactos/impacto_fuego": {
+  "nombre": "Impacto de fuego",
+  "descripcion": "Explosion de fuego naranja.",
+  "etiquetas": [
+   "efecto",
+   "fuego",
+   "impacto",
+   "mundo9",
+   "nivel9",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/efectos/impactos/impacto_sombra": {
+  "nombre": "Impacto de sombra",
+  "descripcion": "Estallido violeta con puntas.",
+  "etiquetas": [
+   "efecto",
+   "impacto",
+   "mundo9",
+   "nivel9",
+   "shurikens",
+   "sombra"
+  ]
+ },
+ "assets/nivel9/efectos/impactos/impacto_dorado": {
+  "nombre": "Impacto dorado",
+  "descripcion": "Estrella dorada de impacto.",
+  "etiquetas": [
+   "dorado",
+   "efecto",
+   "impacto",
+   "mundo9",
+   "nivel9",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/efectos/impactos/impacto_sakura": {
+  "nombre": "Impacto de sakura",
+  "descripcion": "Flor rosa de petalos al impactar.",
+  "etiquetas": [
+   "efecto",
+   "impacto",
+   "mundo9",
+   "nivel9",
+   "sakura",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/efectos/impactos/impacto_cristal_azul": {
+  "nombre": "Impacto de cristal azul",
+  "descripcion": "Esquirlas de cristal azul.",
+  "etiquetas": [
+   "azul",
+   "cristal",
+   "efecto",
+   "impacto",
+   "mundo9",
+   "nivel9",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/efectos/impactos/impacto_violeta_chispa_b": {
+  "nombre": "Impacto violeta chispa",
+  "descripcion": "Chispa violeta y dorada.",
+  "etiquetas": [
+   "b",
+   "chispa",
+   "efecto",
+   "impacto",
+   "mundo9",
+   "nivel9",
+   "shurikens",
+   "violeta"
+  ]
+ },
+ "assets/nivel9/proyectiles/shurikens_aura/shuriken_acero_vortice": {
+  "nombre": "Shuriken de acero con vortice",
+  "descripcion": "Shuriken plateado con vortice azul y dorado.",
+  "etiquetas": [
+   "acero",
+   "aura",
+   "mundo9",
+   "nivel9",
+   "shuriken",
+   "shurikens",
+   "vortice"
+  ]
+ },
+ "assets/nivel9/mira/mira_aro_dorado_ligero": {
+  "nombre": "Mira: aro dorado ligero",
+  "descripcion": "Aro dorado fino con puntas.",
+  "etiquetas": [
+   "aro",
+   "dorado",
+   "ligero",
+   "mira",
+   "mundo9",
+   "nivel9",
+   "reticula",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/mira/mira_aro_cian_ligero": {
+  "nombre": "Mira: aro cian ligero",
+  "descripcion": "Aro cian fino.",
+  "etiquetas": [
+   "aro",
+   "cian",
+   "ligero",
+   "mira",
+   "mundo9",
+   "nivel9",
+   "reticula",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/mira/mira_aro_rosa_ligero": {
+  "nombre": "Mira: aro rosa ligero",
+  "descripcion": "Aro rosa fino.",
+  "etiquetas": [
+   "aro",
+   "ligero",
+   "mira",
+   "mundo9",
+   "nivel9",
+   "reticula",
+   "rosa",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/mira/mira_aro_morado_ligero": {
+  "nombre": "Mira: aro morado ligero",
+  "descripcion": "Aro morado fino.",
+  "etiquetas": [
+   "aro",
+   "ligero",
+   "mira",
+   "morado",
+   "mundo9",
+   "nivel9",
+   "reticula",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/mira/mira_centro_estrella_f": {
+  "nombre": "Mira: centro estrella F",
+  "descripcion": "Estrella pequeña morada.",
+  "etiquetas": [
+   "centro",
+   "estrella",
+   "f",
+   "mira",
+   "mundo9",
+   "nivel9",
+   "reticula",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/mira/mira_aro_ambar_ligero": {
+  "nombre": "Mira: aro ambar ligero",
+  "descripcion": "Aro ambar fino.",
+  "etiquetas": [
+   "ambar",
+   "aro",
+   "ligero",
+   "mira",
+   "mundo9",
+   "nivel9",
+   "reticula",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/mira/mira_aro_morado_ligero_b": {
+  "nombre": "Mira: aro morado ligero B",
+  "descripcion": "Aro morado fino.",
+  "etiquetas": [
+   "aro",
+   "b",
+   "ligero",
+   "mira",
+   "morado",
+   "mundo9",
+   "nivel9",
+   "reticula",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/mira/mira_ficha_orbe_morado": {
+  "nombre": "Mira: ficha orbe morado",
+  "descripcion": "Pequeño sello morado con centro dorado.",
+  "etiquetas": [
+   "ficha",
+   "mira",
+   "morado",
+   "mundo9",
+   "nivel9",
+   "orbe",
+   "reticula",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/mira/trayectoria_puntos_cian_corta": {
+  "nombre": "Trayectoria cian corta",
+  "descripcion": "Arco corto de puntos cian.",
+  "etiquetas": [
+   "cian",
+   "corta",
+   "mundo9",
+   "nivel9",
+   "puntos",
+   "shurikens",
+   "trayectoria"
+  ]
+ },
+ "assets/nivel9/mira/trayectoria_rosa_shuriken": {
+  "nombre": "Trayectoria rosa con shuriken",
+  "descripcion": "Arco rosa que termina en shuriken.",
+  "etiquetas": [
+   "mundo9",
+   "nivel9",
+   "puntos",
+   "rosa",
+   "shuriken",
+   "shurikens",
+   "trayectoria"
+  ]
+ },
+ "assets/nivel9/mira/trayectoria_puntos_cian_larga": {
+  "nombre": "Trayectoria cian larga",
+  "descripcion": "Arco largo de puntos cian con shuriken.",
+  "etiquetas": [
+   "cian",
+   "larga",
+   "mundo9",
+   "nivel9",
+   "puntos",
+   "shurikens",
+   "trayectoria"
+  ]
+ },
+ "assets/nivel9/mira/trayectoria_rosa_puntos": {
+  "nombre": "Trayectoria rosa punteada",
+  "descripcion": "Arco punteado rosa con shuriken.",
+  "etiquetas": [
+   "mundo9",
+   "nivel9",
+   "puntos",
+   "rosa",
+   "shurikens",
+   "trayectoria"
+  ]
+ },
+ "assets/nivel9/mira/trayectoria_dorada_puntos": {
+  "nombre": "Trayectoria dorada punteada",
+  "descripcion": "Arco punteado dorado.",
+  "etiquetas": [
+   "dorada",
+   "mundo9",
+   "nivel9",
+   "puntos",
+   "shurikens",
+   "trayectoria"
+  ]
+ },
+ "assets/nivel9/interfaz/tutorial/flecha_dorada_grande": {
+  "nombre": "Flecha dorada grande",
+  "descripcion": "Flecha dorada diagonal para indicar direccion.",
+  "etiquetas": [
+   "dorada",
+   "flecha",
+   "grande",
+   "interfaz",
+   "mundo9",
+   "nivel9",
+   "shurikens",
+   "tutorial"
+  ]
+ },
+ "assets/nivel9/interfaz/tutorial/boton_direccion_arriba": {
+  "nombre": "Boton direccion arriba",
+  "descripcion": "Boton hexagonal oscuro con flecha dorada hacia arriba.",
+  "etiquetas": [
+   "arriba",
+   "boton",
+   "direccion",
+   "interfaz",
+   "mundo9",
+   "nivel9",
+   "shurikens",
+   "tutorial"
+  ]
+ },
+ "assets/nivel9/interfaz/tutorial/mano_toque_tutorial": {
+  "nombre": "Mano de toque",
+  "descripcion": "Mano blanca tocando con circulo azul; indicador de tutorial.",
+  "etiquetas": [
+   "interfaz",
+   "mano",
+   "mundo9",
+   "nivel9",
+   "shurikens",
+   "toque",
+   "tutorial"
+  ]
+ },
+ "assets/nivel9/interfaz/tutorial/boton_direccion_izquierda": {
+  "nombre": "Boton direccion izquierda",
+  "descripcion": "Boton hexagonal con flecha izquierda.",
+  "etiquetas": [
+   "boton",
+   "direccion",
+   "interfaz",
+   "izquierda",
+   "mundo9",
+   "nivel9",
+   "shurikens",
+   "tutorial"
+  ]
+ },
+ "assets/nivel9/interfaz/tutorial/boton_direccion_derecha": {
+  "nombre": "Boton direccion derecha",
+  "descripcion": "Boton hexagonal con flecha derecha.",
+  "etiquetas": [
+   "boton",
+   "derecha",
+   "direccion",
+   "interfaz",
+   "mundo9",
+   "nivel9",
+   "shurikens",
+   "tutorial"
+  ]
+ },
+ "assets/nivel9/interfaz/tutorial/boton_direccion_abajo": {
+  "nombre": "Boton direccion abajo",
+  "descripcion": "Boton hexagonal con flecha abajo.",
+  "etiquetas": [
+   "abajo",
+   "boton",
+   "direccion",
+   "interfaz",
+   "mundo9",
+   "nivel9",
+   "shurikens",
+   "tutorial"
+  ]
+ },
+ "assets/nivel9/interfaz/tutorial/gema_morada_pequena_a": {
+  "nombre": "Gema morada pequeña A",
+  "descripcion": "Rombo morado oscuro.",
+  "etiquetas": [
+   "a",
+   "gema",
+   "interfaz",
+   "morada",
+   "mundo9",
+   "nivel9",
+   "pequena",
+   "shurikens",
+   "tutorial"
+  ]
+ },
+ "assets/nivel9/interfaz/tutorial/gema_morada_pequena_b": {
+  "nombre": "Gema morada pequeña B",
+  "descripcion": "Prisma morado.",
+  "etiquetas": [
+   "b",
+   "gema",
+   "interfaz",
+   "morada",
+   "mundo9",
+   "nivel9",
+   "pequena",
+   "shurikens",
+   "tutorial"
+  ]
+ },
+ "assets/nivel9/interfaz/tutorial/gema_morada_pequena_c": {
+  "nombre": "Gema morada pequeña C",
+  "descripcion": "Rombo morado oscuro.",
+  "etiquetas": [
+   "c",
+   "gema",
+   "interfaz",
+   "morada",
+   "mundo9",
+   "nivel9",
+   "pequena",
+   "shurikens",
+   "tutorial"
+  ]
+ },
+ "assets/nivel9/interfaz/tutorial/gema_morada_pequena_d": {
+  "nombre": "Gema morada pequeña D",
+  "descripcion": "Rombo morado.",
+  "etiquetas": [
+   "d",
+   "gema",
+   "interfaz",
+   "morada",
+   "mundo9",
+   "nivel9",
+   "pequena",
+   "shurikens",
+   "tutorial"
+  ]
+ },
+ "assets/nivel9/interfaz/tutorial/esquina_azul_a": {
+  "nombre": "Esquina azul A",
+  "descripcion": "Esquina neon azul.",
+  "etiquetas": [
+   "a",
+   "azul",
+   "esquina",
+   "interfaz",
+   "mundo9",
+   "nivel9",
+   "shurikens",
+   "tutorial"
+  ]
+ },
+ "assets/nivel9/interfaz/tutorial/esquina_azul_b": {
+  "nombre": "Esquina azul B",
+  "descripcion": "Borde neon azul.",
+  "etiquetas": [
+   "azul",
+   "b",
+   "esquina",
+   "interfaz",
+   "mundo9",
+   "nivel9",
+   "shurikens",
+   "tutorial"
+  ]
+ },
+ "assets/nivel9/interfaz/tutorial/flecha_morada_a": {
+  "nombre": "Flecha morada A",
+  "descripcion": "Flecha morada.",
+  "etiquetas": [
+   "a",
+   "flecha",
+   "interfaz",
+   "morada",
+   "mundo9",
+   "nivel9",
+   "shurikens",
+   "tutorial"
+  ]
+ },
+ "assets/nivel9/interfaz/tutorial/flecha_gris": {
+  "nombre": "Flecha gris",
+  "descripcion": "Flecha pequeña gris.",
+  "etiquetas": [
+   "flecha",
+   "gris",
+   "interfaz",
+   "mundo9",
+   "nivel9",
+   "shurikens",
+   "tutorial"
+  ]
+ },
+ "assets/nivel9/interfaz/tutorial/flecha_cian_b": {
+  "nombre": "Flecha cian B",
+  "descripcion": "Flecha cian.",
+  "etiquetas": [
+   "b",
+   "cian",
+   "flecha",
+   "interfaz",
+   "mundo9",
+   "nivel9",
+   "shurikens",
+   "tutorial"
+  ]
+ },
+ "assets/nivel9/interfaz/tutorial/shuriken_mini_gris": {
+  "nombre": "Shuriken mini gris",
+  "descripcion": "Shuriken pequeño gris.",
+  "etiquetas": [
+   "gris",
+   "interfaz",
+   "mini",
+   "mundo9",
+   "nivel9",
+   "shuriken",
+   "shurikens",
+   "tutorial"
+  ]
+ },
+ "assets/nivel9/interfaz/iconos/cartel_perfect": {
+  "nombre": "Cartel Perfect",
+  "descripcion": "Cartel dorado y morado con corona y shuriken que dice Perfect (en ingles).",
+  "etiquetas": [
+   "cartel",
+   "icono",
+   "interfaz",
+   "mundo9",
+   "nivel9",
+   "perfect",
+   "recompensa",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/interfaz/iconos/corona_dorada": {
+  "nombre": "Corona dorada",
+  "descripcion": "Corona dorada de recompensa.",
+  "etiquetas": [
+   "corona",
+   "dorada",
+   "icono",
+   "interfaz",
+   "mundo9",
+   "nivel9",
+   "recompensa",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/interfaz/iconos/corona_pequena": {
+  "nombre": "Corona pequeña",
+  "descripcion": "Corona dorada pequeña.",
+  "etiquetas": [
+   "corona",
+   "icono",
+   "interfaz",
+   "mundo9",
+   "nivel9",
+   "pequena",
+   "recompensa",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/interfaz/iconos/flor_sakura": {
+  "nombre": "Flor de sakura",
+  "descripcion": "Flor de sakura rosa.",
+  "etiquetas": [
+   "flor",
+   "icono",
+   "interfaz",
+   "mundo9",
+   "nivel9",
+   "recompensa",
+   "sakura",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/interfaz/iconos/pergamino_dorado_icono": {
+  "nombre": "Pergamino dorado icono",
+  "descripcion": "Pergamino dorado enrollado.",
+  "etiquetas": [
+   "dorado",
+   "icono",
+   "interfaz",
+   "mundo9",
+   "nivel9",
+   "pergamino",
+   "recompensa",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/interfaz/iconos/cofre_morado": {
+  "nombre": "Cofre morado",
+  "descripcion": "Cofre morado con cerradura dorada.",
+  "etiquetas": [
+   "cofre",
+   "icono",
+   "interfaz",
+   "morado",
+   "mundo9",
+   "nivel9",
+   "recompensa",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/interfaz/iconos/moneda_sakura": {
+  "nombre": "Moneda de sakura",
+  "descripcion": "Moneda dorada con flor de sakura.",
+  "etiquetas": [
+   "icono",
+   "interfaz",
+   "moneda",
+   "mundo9",
+   "nivel9",
+   "recompensa",
+   "sakura",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/interfaz/iconos/gema_rosa": {
+  "nombre": "Gema rosa",
+  "descripcion": "Cristal rosa de recompensa.",
+  "etiquetas": [
+   "gema",
+   "icono",
+   "interfaz",
+   "mundo9",
+   "nivel9",
+   "recompensa",
+   "rosa",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/interfaz/iconos/signo_exclamacion": {
+  "nombre": "Signo de exclamacion",
+  "descripcion": "Exclamacion roja de alerta.",
+  "etiquetas": [
+   "exclamacion",
+   "icono",
+   "interfaz",
+   "mundo9",
+   "nivel9",
+   "recompensa",
+   "shurikens",
+   "signo"
+  ]
+ },
+ "assets/nivel9/interfaz/iconos/iconos_ayuda_ok_error": {
+  "nombre": "Iconos ayuda, acierto y error",
+  "descripcion": "Tres botones: interrogacion morada, check verde, X roja.",
+  "etiquetas": [
+   "ayuda",
+   "error",
+   "icono",
+   "iconos",
+   "interfaz",
+   "mundo9",
+   "nivel9",
+   "ok",
+   "recompensa",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/interfaz/iconos/boton_pausa": {
+  "nombre": "Boton pausa",
+  "descripcion": "Boton circular morado con dos barras doradas.",
+  "etiquetas": [
+   "boton",
+   "icono",
+   "interfaz",
+   "mundo9",
+   "nivel9",
+   "pausa",
+   "recompensa",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/interfaz/iconos/reloj_arena": {
+  "nombre": "Reloj de arena",
+  "descripcion": "Reloj de arena dorado.",
+  "etiquetas": [
+   "arena",
+   "icono",
+   "interfaz",
+   "mundo9",
+   "nivel9",
+   "recompensa",
+   "reloj",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/interfaz/iconos/pocion_azul": {
+  "nombre": "Pocion azul",
+  "descripcion": "Frasco con pocion azul.",
+  "etiquetas": [
+   "azul",
+   "icono",
+   "interfaz",
+   "mundo9",
+   "nivel9",
+   "pocion",
+   "recompensa",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/proyectiles/shurikens_aura/shuriken_sombra_b": {
+  "nombre": "Shuriken oscuro B",
+  "descripcion": "Shuriken gris oscuro.",
+  "etiquetas": [
+   "b",
+   "mundo9",
+   "nivel9",
+   "shuriken",
+   "shurikens",
+   "sombra"
+  ]
+ },
+ "assets/nivel9/proyectiles/shurikens_aura/shuriken_hielo_c": {
+  "nombre": "Shuriken hielo C",
+  "descripcion": "Shuriken azul brillante.",
+  "etiquetas": [
+   "c",
+   "hielo",
+   "mundo9",
+   "nivel9",
+   "shuriken",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/proyectiles/shurikens_aura/shuriken_fuego_c": {
+  "nombre": "Shuriken fuego C",
+  "descripcion": "Shuriken de fuego.",
+  "etiquetas": [
+   "c",
+   "fuego",
+   "mundo9",
+   "nivel9",
+   "shuriken",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/proyectiles/shurikens_aura/shuriken_hielo_aura_b": {
+  "nombre": "Shuriken azul aura B",
+  "descripcion": "Shuriken azul con aura violeta.",
+  "etiquetas": [
+   "aura",
+   "b",
+   "hielo",
+   "mundo9",
+   "nivel9",
+   "shuriken",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/proyectiles/shurikens_aura/shuriken_gris_c": {
+  "nombre": "Shuriken gris C",
+  "descripcion": "Shuriken gris con aro dorado.",
+  "etiquetas": [
+   "c",
+   "gris",
+   "mundo9",
+   "nivel9",
+   "shuriken",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/proyectiles/shurikens_aura/shuriken_cristal_c": {
+  "nombre": "Shuriken cristal C",
+  "descripcion": "Shuriken de cristal azul.",
+  "etiquetas": [
+   "c",
+   "cristal",
+   "mundo9",
+   "nivel9",
+   "shuriken",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/proyectiles/shurikens_aura/shuriken_violeta_c": {
+  "nombre": "Shuriken violeta C",
+  "descripcion": "Shuriken violeta con aura.",
+  "etiquetas": [
+   "c",
+   "mundo9",
+   "nivel9",
+   "shuriken",
+   "shurikens",
+   "violeta"
+  ]
+ },
+ "assets/nivel9/proyectiles/shurikens_aura/shuriken_fuego_d": {
+  "nombre": "Shuriken fuego D",
+  "descripcion": "Shuriken rojo y dorado.",
+  "etiquetas": [
+   "d",
+   "fuego",
+   "mundo9",
+   "nivel9",
+   "shuriken",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/efectos/estelas/estela_azul_c": {
+  "nombre": "Estela azul C",
+  "descripcion": "Estela azul rapida.",
+  "etiquetas": [
+   "azul",
+   "c",
+   "efecto",
+   "estela",
+   "mundo9",
+   "nivel9",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/efectos/estelas/estela_rosa_a": {
+  "nombre": "Estela rosa A",
+  "descripcion": "Estela rosa.",
+  "etiquetas": [
+   "a",
+   "efecto",
+   "estela",
+   "mundo9",
+   "nivel9",
+   "rosa",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/efectos/estelas/estela_azul_d": {
+  "nombre": "Estela azul D",
+  "descripcion": "Estela azul vertical.",
+  "etiquetas": [
+   "azul",
+   "d",
+   "efecto",
+   "estela",
+   "mundo9",
+   "nivel9",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/efectos/estelas/estela_rosa_fina": {
+  "nombre": "Estela rosa fina",
+  "descripcion": "Estela rosa delgada.",
+  "etiquetas": [
+   "efecto",
+   "estela",
+   "fina",
+   "mundo9",
+   "nivel9",
+   "rosa",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/efectos/estelas/estela_rosa_corta": {
+  "nombre": "Estela rosa corta",
+  "descripcion": "Estela rosa corta.",
+  "etiquetas": [
+   "corta",
+   "efecto",
+   "estela",
+   "mundo9",
+   "nivel9",
+   "rosa",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/efectos/estelas/estela_violeta_c": {
+  "nombre": "Estela violeta C",
+  "descripcion": "Estela violeta.",
+  "etiquetas": [
+   "c",
+   "efecto",
+   "estela",
+   "mundo9",
+   "nivel9",
+   "shurikens",
+   "violeta"
+  ]
+ },
+ "assets/nivel9/efectos/impactos/portal_morado": {
+  "nombre": "Portal morado",
+  "descripcion": "Portal ovalado violeta.",
+  "etiquetas": [
+   "efecto",
+   "morado",
+   "mundo9",
+   "nivel9",
+   "portal",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/efectos/impactos/remolino_viento_icono": {
+  "nombre": "Remolino de viento icono",
+  "descripcion": "Remolino azul.",
+  "etiquetas": [
+   "efecto",
+   "icono",
+   "mundo9",
+   "nivel9",
+   "remolino",
+   "shurikens",
+   "viento"
+  ]
+ },
+ "assets/nivel9/efectos/impactos/fuego_giro_icono": {
+  "nombre": "Fuego en giro",
+  "descripcion": "Fuego anaranjado en giro.",
+  "etiquetas": [
+   "efecto",
+   "fuego",
+   "giro",
+   "icono",
+   "mundo9",
+   "nivel9",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/efectos/impactos/remolino_azul_icono": {
+  "nombre": "Remolino azul icono",
+  "descripcion": "Remolino azul brillante.",
+  "etiquetas": [
+   "azul",
+   "efecto",
+   "icono",
+   "mundo9",
+   "nivel9",
+   "remolino",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/efectos/impactos/destello_rosa_pequeno": {
+  "nombre": "Destello rosa pequeño",
+  "descripcion": "Chispa rosa.",
+  "etiquetas": [
+   "destello",
+   "efecto",
+   "mundo9",
+   "nivel9",
+   "pequeno",
+   "rosa",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/efectos/cielo/nube_celeste_a": {
+  "nombre": "Nube celeste A",
+  "descripcion": "Nube celeste alargada.",
+  "etiquetas": [
+   "a",
+   "celeste",
+   "cielo",
+   "mundo9",
+   "nivel9",
+   "nube",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/efectos/cielo/nube_gris_a": {
+  "nombre": "Nube gris A",
+  "descripcion": "Nube blanca grisacea.",
+  "etiquetas": [
+   "a",
+   "cielo",
+   "gris",
+   "mundo9",
+   "nivel9",
+   "nube",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/efectos/cielo/nube_rosa": {
+  "nombre": "Nube rosa",
+  "descripcion": "Nube rosada.",
+  "etiquetas": [
+   "cielo",
+   "mundo9",
+   "nivel9",
+   "nube",
+   "rosa",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/bloques/caja_madera_clasica": {
+  "nombre": "Caja de madera clasica",
+  "descripcion": "Caja de madera con refuerzos.",
+  "etiquetas": [
+   "bloque",
+   "caja",
+   "clasica",
+   "madera",
+   "mundo9",
+   "nivel9",
+   "shurikens",
+   "torre"
+  ]
+ },
+ "assets/nivel9/bloques/caja_madera_sakura": {
+  "nombre": "Caja de madera con sakura",
+  "descripcion": "Caja de madera con flor de sakura.",
+  "etiquetas": [
+   "bloque",
+   "caja",
+   "madera",
+   "mundo9",
+   "nivel9",
+   "sakura",
+   "shurikens",
+   "torre"
+  ]
+ },
+ "assets/nivel9/bloques/cubo_piedra_b": {
+  "nombre": "Cubo de piedra B",
+  "descripcion": "Cubo de piedra gris.",
+  "etiquetas": [
+   "b",
+   "bloque",
+   "cubo",
+   "mundo9",
+   "nivel9",
+   "piedra",
+   "shurikens",
+   "torre"
+  ]
+ },
+ "assets/nivel9/bloques/cubo_hielo_b": {
+  "nombre": "Cubo de hielo B",
+  "descripcion": "Cubo de hielo azul.",
+  "etiquetas": [
+   "b",
+   "bloque",
+   "cubo",
+   "hielo",
+   "mundo9",
+   "nivel9",
+   "shurikens",
+   "torre"
+  ]
+ },
+ "assets/nivel9/bloques/cubo_cristal_rosa": {
+  "nombre": "Cubo de cristal rosa",
+  "descripcion": "Cubo de cristal rosa.",
+  "etiquetas": [
+   "bloque",
+   "cristal",
+   "cubo",
+   "mundo9",
+   "nivel9",
+   "rosa",
+   "shurikens",
+   "torre"
+  ]
+ },
+ "assets/nivel9/bloques/caja_hierro_b": {
+  "nombre": "Caja de hierro B",
+  "descripcion": "Caja de hierro con cruz.",
+  "etiquetas": [
+   "b",
+   "bloque",
+   "caja",
+   "hierro",
+   "mundo9",
+   "nivel9",
+   "shurikens",
+   "torre"
+  ]
+ },
+ "assets/nivel9/decorado/portico_madera_soga": {
+  "nombre": "Portico de madera con soga",
+  "descripcion": "Estructura de madera con soga roja.",
+  "etiquetas": [
+   "decorado",
+   "escenario",
+   "madera",
+   "mundo9",
+   "nivel9",
+   "portico",
+   "shurikens",
+   "soga"
+  ]
+ },
+ "assets/nivel9/decorado/torii_rojo_negro": {
+  "nombre": "Torii rojo y negro",
+  "descripcion": "Portal torii con flor de sakura.",
+  "etiquetas": [
+   "decorado",
+   "escenario",
+   "mundo9",
+   "negro",
+   "nivel9",
+   "rojo",
+   "shurikens",
+   "torii"
+  ]
+ },
+ "assets/nivel9/decorado/estandarte_sakura_mastil": {
+  "nombre": "Estandarte de sakura",
+  "descripcion": "Mastil con bandera morada y sakura.",
+  "etiquetas": [
+   "decorado",
+   "escenario",
+   "estandarte",
+   "mastil",
+   "mundo9",
+   "nivel9",
+   "sakura",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/decorado/cerezo_con_farol": {
+  "nombre": "Cerezo con farol",
+  "descripcion": "Cerezo rosa y farol de piedra.",
+  "etiquetas": [
+   "cerezo",
+   "con",
+   "decorado",
+   "escenario",
+   "farol",
+   "mundo9",
+   "nivel9",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/decorado/banco_madera_rocas": {
+  "nombre": "Banco de madera con rocas",
+  "descripcion": "Banco con rocas y musgo.",
+  "etiquetas": [
+   "banco",
+   "decorado",
+   "escenario",
+   "madera",
+   "mundo9",
+   "nivel9",
+   "rocas",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/decorado/plataforma_bambu_morada": {
+  "nombre": "Plataforma de bambu morada",
+  "descripcion": "Plataforma de madera con bambu.",
+  "etiquetas": [
+   "bambu",
+   "decorado",
+   "escenario",
+   "morada",
+   "mundo9",
+   "nivel9",
+   "plataforma",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/decorado/bambu_grupo": {
+  "nombre": "Grupo de bambu",
+  "descripcion": "Tres cañas de bambu.",
+  "etiquetas": [
+   "bambu",
+   "decorado",
+   "escenario",
+   "grupo",
+   "mundo9",
+   "nivel9",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/decorado/tabla_roca_musgo": {
+  "nombre": "Tabla sobre roca con musgo",
+  "descripcion": "Tabla de madera sobre roca.",
+  "etiquetas": [
+   "decorado",
+   "escenario",
+   "mundo9",
+   "musgo",
+   "nivel9",
+   "roca",
+   "shurikens",
+   "tabla"
+  ]
+ },
+ "assets/nivel9/decorado/rocas_con_hierba": {
+  "nombre": "Rocas con hierba",
+  "descripcion": "Rocas con hierba verde.",
+  "etiquetas": [
+   "con",
+   "decorado",
+   "escenario",
+   "hierba",
+   "mundo9",
+   "nivel9",
+   "rocas",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/efectos/petalos/petalo_sakura_a": {
+  "nombre": "Petalo de sakura A",
+  "descripcion": "Petalo rosa.",
+  "etiquetas": [
+   "a",
+   "mundo9",
+   "nivel9",
+   "petalo",
+   "sakura",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/efectos/petalos/petalo_sakura_b": {
+  "nombre": "Petalo de sakura B",
+  "descripcion": "Petalo rosa chico.",
+  "etiquetas": [
+   "b",
+   "mundo9",
+   "nivel9",
+   "petalo",
+   "sakura",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/efectos/petalos/petalo_sakura_c": {
+  "nombre": "Petalo de sakura C",
+  "descripcion": "Petalo rosa.",
+  "etiquetas": [
+   "c",
+   "mundo9",
+   "nivel9",
+   "petalo",
+   "sakura",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/efectos/petalos/petalo_sakura_d": {
+  "nombre": "Petalo de sakura D",
+  "descripcion": "Petalo rosa.",
+  "etiquetas": [
+   "d",
+   "mundo9",
+   "nivel9",
+   "petalo",
+   "sakura",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/efectos/petalos/petalo_sakura_e": {
+  "nombre": "Petalo de sakura E",
+  "descripcion": "Petalo rosa.",
+  "etiquetas": [
+   "e",
+   "mundo9",
+   "nivel9",
+   "petalo",
+   "sakura",
+   "shurikens"
+  ]
+ },
+ "assets/nivel9/pergaminos/pergamino_horizontal_vacio": {
+  "nombre": "Pergamino horizontal vacio (placa del juego)",
+  "descripcion": "Pergamino apaisado con rodillos a los lados y centro en blanco; pieza «placa» de las torres del Mundo 9 (el juego escribe el numero encima).",
+  "etiquetas": [
+   "horizontal",
+   "mundo9",
+   "nivel9",
+   "pergamino",
+   "placa",
+   "respuesta"
+  ]
+ },
+ "assets/nivel9/pergaminos/pergamino_horizontal_correcto": {
+  "nombre": "Pergamino horizontal correcto",
+  "descripcion": "Version dorada con flores de sakura y brillo verde del pergamino apaisado.",
+  "etiquetas": [
+   "correcto",
+   "horizontal",
+   "mundo9",
+   "nivel9",
+   "pergamino"
+  ]
+ },
+ "assets/nivel9/pergaminos/pergamino_horizontal_incorrecto": {
+  "nombre": "Pergamino horizontal incorrecto",
+  "descripcion": "Version roja rasgada y manchada del pergamino apaisado.",
+  "etiquetas": [
+   "horizontal",
+   "incorrecto",
+   "mundo9",
+   "nivel9",
+   "pergamino"
+  ]
+ },
+ "assets/nivel9/bloques/bloque_cristal_fisurado": {
+  "nombre": "Bloque de cristal fisurado",
+  "descripcion": "Bloque de cristal con dos grietas: segunda etapa antes de romperse.",
+  "etiquetas": [
+   "bloque",
+   "cristal",
+   "fisurado",
+   "grieta",
+   "mundo9",
+   "nivel9"
+  ]
+ },
+ "assets/nivel9/bloques/bloque_cristal_por_romperse": {
+  "nombre": "Bloque de cristal por romperse",
+  "descripcion": "Bloque de cristal con muchas grietas: ultima etapa antes de romperse.",
+  "etiquetas": [
+   "bloque",
+   "cristal",
+   "grietas",
+   "mundo9",
+   "nivel9",
+   "romperse"
+  ]
+ },
+ "assets/nivel9/bloques/viga_bambu_horizontal": {
+  "nombre": "Viga de bambu horizontal",
+  "descripcion": "Viga de bambu verde con cuerda roja, enderezada en horizontal para usarla como tabla o poste.",
+  "etiquetas": [
+   "bambu",
+   "horizontal",
+   "mundo9",
+   "nivel9",
+   "poste",
+   "tabla",
+   "viga"
+  ]
  }
 }

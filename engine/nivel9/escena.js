@@ -65,7 +65,7 @@
           const cam = this.cameras.main; cam.setBounds(0, 0, F.WW, VH); cam.setBackgroundColor(ZONA.cielo ? ZONA.cielo[0] : '#101030');
           this.capaFondo(); this.capaSuelo(); this.honda();
           this.gx = this.add.graphics().setDepth(30);               // cuerdas y puntería
-          this.gl = this.add.graphics().setDepth(12);               // liga
+          this.gl = this.add.graphics().setDepth(12);               // cadena kusari
           this.input.on('pointerdown', this.abajo, this); this.input.on('pointermove', this.mueve, this); this.input.on('pointerup', this.arriba, this); this.input.on('pointerupoutside', this.arriba, this);
           this.mundoHecho = false; ctl.escena = this; ctl.listo = true; cb.listo && cb.listo();
           pend.splice(0).forEach(([m, a]) => this[m](a));
@@ -99,13 +99,11 @@
             for (let x = -40; x < F.WW + 200; x += 170) { const n = this.add.image(x, GY + 10, x % 340 ? 'nubeA' : 'nubeB').setOrigin(0.5, 0.6).setDepth(-9).setAlpha(0.95); n.setScale(170 / n.width); }
           }
         }
-        honda() {
-          const x = F.SX, y = F.SY;
-          this.hondaTras = this.add.graphics().setDepth(-5); this.hondaFrente = this.add.graphics().setDepth(14);
-          const d = (g, dx) => { g.lineStyle(16, 0x6b3d1c, 1); g.beginPath(); g.moveTo(x, F.GY); g.lineTo(x, y + 52); g.strokePath(); g.lineStyle(13, 0x7a4723, 1); g.beginPath(); g.moveTo(x, y + 52); g.lineTo(x + dx, y - 22); g.strokePath(); g.lineStyle(4, 0xb8763a, 0.9); g.beginPath(); g.moveTo(x - 4, F.GY); g.lineTo(x - 4, y + 52); g.strokePath(); };
-          d(this.hondaTras, -22); this.hondaFrente.lineStyle(13, 0x9a5c2b, 1); this.hondaFrente.beginPath(); this.hondaFrente.moveTo(x, y + 52); this.hondaFrente.lineTo(x + 24, y - 18); this.hondaFrente.strokePath();
-          this.hondaFrente.fillStyle(0xd4a15a, 1); this.hondaFrente.fillCircle(x + 24, y - 18, 7); this.hondaTras.fillStyle(0xd4a15a, 1); this.hondaTras.fillCircle(x - 22, y - 22, 7);
-          this.bolsa = { x, y };
+        honda() {   // Lanzador KUSARI: poste de bambú con anillo de hierro; la cadena (dibujarLiga) va del anillo al shuriken que jalas
+          const rx = F.SX + 8, ry = F.SY - 58, H = (F.GY - 8 - ry) / 0.89;   // el anillo (11 % desde arriba) queda justo sobre el shuriken en reposo
+          this.poste = this.add.image(rx - (0.53 - 0.5) * H * 0.474, F.GY - 8, 'poste').setOrigin(0.5, 1).setDepth(-5); this.poste.setScale(H / this.poste.height);
+          this.poste.x = rx - (0.53 - 0.5) * this.poste.displayWidth;
+          this.anillo = { x: rx, y: ry }; this.bolsa = { x: F.SX, y: F.SY };
         }
 
         // ------------------------------------------------------------------------------ ronda
@@ -197,7 +195,9 @@
             if (s) { s.img && s.img.destroy(); s.txt && s.txt.destroy(); this.sp.splice(this.sp.indexOf(s), 1); }
             const col = { madera: [0x8a5a2b, 0xb8803c, 0x5a3a1a], piedra: [0x8a8a96, 0x6b6b78, 0xaaa8b4], hielo: [0xbfeaff, 0x7fd4ff, 0xffffff], cristal: [0x7fb4ff, 0xb07fff, 0xdff0ff], tnt: [0xffa347, 0xff6a3a, 0x5a3a1a], guardia: [0x2a2a38, 0xe03030, 0x5a5a6a] }[e.mat] || [0xcccccc];
             this.astillas(e.x, e.y, e.mat === 'piedra' ? 12 : 16, col, 420);
-            if (e.mat === 'hielo' || e.mat === 'cristal') { for (let i = 0; i < 5; i++) this.p('fragmentos', e.x + rnd(-20, 20), e.y + rnd(-14, 14), { w: rnd(28, 52), vx: rnd(-240, 240), vy: rnd(-320, -60), g: 800, m: rnd(0.6, 1.1), vr: rnd(-6, 6), d: 21 }); this.chispas(e.x, e.y, 8, 0xdff6ff, 300, 10); }
+            const burst = { madera: 'astillasImg', piedra: 'escombrosImg', hielo: 'fragmentos', cristal: 'fragCristal' }[e.mat];   // arte de assets/nivel9/destruccion
+            if (burst) this.p(burst, e.x, e.y, { w: e.mat === 'madera' ? 130 : 120, m: 0.55, s1: 1.35, a0: 1, d: 21 });
+            if (e.mat === 'hielo' || e.mat === 'cristal') this.chispas(e.x, e.y, 8, 0xdff6ff, 300, 10);
             if (e.mat === 'guardia') { this.p('combo', e.x, e.y - 20, { w: 90, add: true, m: 0.5, s1: 1.7, vy: -60, d: 23 }); }
             this.textoFlot(e.x, e.y - 30, '+' + e.pts, '#ffe27a'); sfx('rompe', e.mat);
           } else if (e.t === 'grieta') {
@@ -209,8 +209,8 @@
             this.chispas(e.x, e.y, 24, 0xffa347, 520, 14); this.shake = Math.max(this.shake, 0.012); sfx('boom');
           } else if (e.t === 'tap') {
             const T = F.TIROS[e.tipo].tap;
-            if (T === 'viento') this.p('rafaga', e.x, e.y, { w: 150, add: true, m: 0.5, s1: 2.2, d: 24 });
-            else if (T === 'fuego') this.p('tajo', e.x, e.y, { w: 200, add: true, m: 0.45, s1: 1.4, d: 24 });
+            if (T === 'viento') this.p('rafaga', e.x, e.y, { w: 150, add: false, m: 0.6, s1: 1.9, vr: 4, d: 24 });
+            else if (T === 'fuego') this.p('tajo', e.x, e.y, { w: 200, add: false, m: 0.45, s1: 1.4, d: 24 });
             else this.p('estallido', e.x, e.y, { w: 110, add: true, m: 0.35, s1: 1.7, d: 24 });
             this.chispas(e.x, e.y, 12, 0xffffff, 300, 10); sfx('tap', T);
           } else if (e.t === 'cuerda') {
@@ -218,10 +218,10 @@
             this.chispas(e.x, e.y, 10, 0xffe9a0, 260, 10); sfx('corta');
           } else if (e.t === 'cae') {
             const s = this.sp.find(q => q.P.slot === e.slot);
-            if (e.correcta) { this.ganada = true; this.ganadaT = 0; this.lento = 0.35; this.shake = 0.008; if (s) { s.img.setTint(0xb8ffcc); this.p('combo', e.x, e.y, { w: 180, add: true, m: 0.8, s1: 1.6, d: 26 }); }
+            if (e.correcta) { this.ganada = true; this.ganadaT = 0; this.lento = 0.35; this.shake = 0.008; if (s) { s.img.setTexture('placaOk'); this.p('combo', e.x, e.y, { w: 180, add: true, m: 0.8, s1: 1.6, d: 26 }); }
               for (let i = 0; i < 5; i++) this.p('fuegos', rnd(this.cameras.main.scrollX + 300, this.cameras.main.scrollX + 1000), rnd(120, 330), { w: rnd(220, 340), add: true, m: 1.1, s1: 1.3, a0: 0.95, d: 27 });
               this.chispas(e.x, e.y, 30, 0xffe27a, 600, 14); sfx('acierta'); }
-            else { this.tropiezos++; if (s) { s.img.setTint(0xff9a9a); this.textoFlot(e.x, e.y - 40, '✗ ' + s.P.valor, '#ff7a7a', 42); } sfx('tropiezo'); }
+            else { this.tropiezos++; if (s) { s.img.setTexture('placaX'); this.textoFlot(e.x, e.y - 40, '✗ ' + s.P.valor, '#ff7a7a', 42); } sfx('tropiezo'); }
           } else if (e.t === 'finProy') { /* el tiro terminó */ }
         }
         textoFlot(x, y, txt, col, size) {
@@ -283,15 +283,24 @@
         dibujarLiga() {
           const g = this.gl; g.clear(); if (!this.M) return;
           const bx = this.bolsa.x, by = this.bolsa.y, listo = this.estadoJ === 'listo';
-          g.lineStyle(7, 0x3b1d12, 1);
-          g.beginPath(); g.moveTo(F.SX - 22, F.SY - 22); g.lineTo(bx, by); g.strokePath();
-          g.beginPath(); g.moveTo(F.SX + 24, F.SY - 18); g.lineTo(bx, by); g.strokePath();
+          const R = this.anillo, ddx = bx - R.x, ddy = by - R.y, L = Math.hypot(ddx, ddy), nn = Math.max(3, Math.round(L / 15)), holgura = Math.max(0, 30 - L * 0.22), ux = ddx / (L || 1), uy = ddy / (L || 1);
+          for (let k = 0; k < nn; k++) {   // eslabones: segmentos oscuros con brillo, con curva (holgura) cuando la cadena no está tensa
+            const t0 = k / nn, t1 = (k + 0.62) / nn, sg = t => Math.sin(t * Math.PI) * holgura;
+            const x0 = R.x + ddx * t0, y0 = R.y + ddy * t0 + sg(t0), x1 = R.x + ddx * t1, y1 = R.y + ddy * t1 + sg(t1), par = k % 2 === 0;
+            g.lineStyle(par ? 11 : 8, 0x1c1c28, 1); g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.strokePath();
+            g.lineStyle(par ? 6 : 3.5, par ? 0x9aa0b8 : 0x6a6f88, 1); g.beginPath(); g.moveTo(x0 - uy * 0.5, y0 + ux * 0.5); g.lineTo(x1 - uy * 0.5, y1 + ux * 0.5); g.strokePath();
+          }
           if (this.sprBolsa) { this.sprBolsa.setPosition(bx, by); this.sprBolsa.setRotation(this.sprBolsa.rotation + 0.04 * (this.apunta ? 0.2 : 1)); }
-          // puntería: puntos de la trayectoria prevista
+          // puntería: estrellas (assets/nivel9/mira) sobre la trayectoria prevista
+          this.mira = this.mira || [];
+          let usados = 0;
           if (this.apunta && listo) {
             const dx = F.SX - bx, dy = F.SY - by, v = F.velocidad(dx, dy);
-            if (v.u > 0.1) { const pts = F.prediccion(this.tipoActual, v.vx, v.vy, this.ayuda ? 150 : 34, { x: bx, y: by }); pts.forEach((p, i) => { if (i % 3 !== 0) return; const a = this.ayuda ? 0.95 - i / 190 : 0.9 - i / 45; if (a <= 0.05) return; g.fillStyle(0xffffff, a); g.fillCircle(p.x, p.y, Math.max(2.5, 6 - i / 22)); g.lineStyle(1.5, 0x2a2a50, a * 0.6); g.strokeCircle(p.x, p.y, Math.max(2.5, 6 - i / 22)); }); }
+            if (v.u > 0.1) { const pts = F.prediccion(this.tipoActual, v.vx, v.vy, this.ayuda ? 150 : 34, { x: bx, y: by }); pts.forEach((p, i) => { if (i % 3 !== 0) return; const a = this.ayuda ? 0.95 - i / 190 : 0.9 - i / 45; if (a <= 0.05) return;
+              let o = this.mira[usados]; if (!o) { o = this.add.image(0, 0, 'miraPunto').setDepth(31); this.mira.push(o); }
+              o.setVisible(true).setPosition(p.x, p.y).setAlpha(a).setRotation(i * 0.15); o.setDisplaySize(Math.max(9, 24 - i / 8), Math.max(9, 24 - i / 8)); usados++; }); }
           }
+          for (let k = usados; k < this.mira.length; k++) this.mira[k].setVisible(false);
         }
         dibujarFx(dt) {
           const s = dt / 1000;
