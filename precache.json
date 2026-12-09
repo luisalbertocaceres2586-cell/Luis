@@ -1,7 +1,7 @@
 {
  "_nota": "Generado por tools/generar_precache.js (lo hace solo GitHub al publicar). No editar a mano.",
- "v": "f5e820642b",
- "mb": 90.6,
+ "v": "062d56168d",
+ "mb": 90.7,
  "codigo": [
   "engine/combate/jefe-cinematica.js",
   "engine/combate/racha.js",
@@ -109,6 +109,8 @@
   "engine/ui/interaccion-2026.css",
   "engine/ui/interaccion-2026.js",
   "engine/ui/intro-2026.js",
+  "engine/ui/jugar-2026.css",
+  "engine/ui/jugar-2026.js",
   "engine/ui/logo-ninjax.css",
   "engine/ui/logo-ninjax.js",
   "engine/ui/logros-2026.css",
@@ -1277,6 +1279,7 @@
   "assets/intro-2026/iconos/icono_sonido.webp",
   "assets/intro-2026/identidad/divisor.webp",
   "assets/intro-2026/identidad/insignia_sakura.webp",
+  "assets/intro-2026/identidad/placa_dorada.webp",
   "assets/intro-2026/interfaz/barra_progreso.webp",
   "assets/intro-2026/interfaz/boton_config.webp",
   "assets/intro-2026/interfaz/boton_principal.webp",
