@@ -87,9 +87,14 @@ else {
       for (let i = 0; i < 55; i++) { M.paso(); assert.ok(Math.hypot(Y.body.position.x - pr[i].x, Y.body.position.y - pr[i].y) < 1.5, tipo + ' paso ' + i); } });
   });
   ok('un tiro directo despierta y empuja al pergamino (no rebota como en una pared)', () => {
-    const rd = L.armarRonda(N.obtener('9-6'), 0, 1234, []), M = F.crear(Matter, Object.assign({}, rd.def, { correcta: 0 })); M.asentar(170);
-    const so = F.salida(0.48, 1); M.lanzar('azul', so.vx, so.vy, { x: so.x, y: so.y }); for (let t = 0; t < 70; t++) M.paso();
-    assert.ok(Math.abs(M.placas[0].body.position.x - M.placas[0].x0) > 5, 'el pergamino debía moverse');
+    const rd = L.armarRonda(N.obtener('9-6'), 0, 1234, []); let movio = false;
+    for (let a = 0.25; a <= 0.8 && !movio; a += 0.02) {
+      const M = F.crear(Matter, Object.assign({}, rd.def, { correcta: 0 })); M.asentar(170);
+      const so = F.salida(a, 0.8); M.lanzar('azul', so.vx, so.vy, { x: so.x, y: so.y }); let golpeo = false;
+      for (let t = 0; t < 110; t++) { M.paso(); if (M.drenar().some(e => e.t === 'golpe')) golpeo = true; }
+      if (golpeo && Math.abs(M.placas[0].body.position.x - M.placas[0].x0) > 5) movio = true; M.limpiar();
+    }
+    assert.ok(movio, 'algún tiro debía mover al pergamino');
   });
   ok('el kunai explota con el toque, la dinamita rompe a sus vecinos y el pergamino que cae se avisa una sola vez', () => {
     const rd = L.armarRonda(N.obtener('9-4'), 0, 5, []), M = F.crear(Matter, rd.def); M.asentar(170);

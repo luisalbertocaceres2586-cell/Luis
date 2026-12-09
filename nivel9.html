@@ -13,7 +13,7 @@
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:#0a0618;color:var(--ink);font-family:"Trebuchet MS",system-ui,sans-serif;overflow:hidden;overscroll-behavior:none;touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none}
 button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
-#juego{position:fixed;inset:0;background:#0a0618}
+#juego{position:fixed;inset:0;background:#0a0618;display:flex;align-items:center;justify-content:center;overflow:hidden}
 #juego canvas{display:block;touch-action:none}
 .oculto{display:none!important}
 #top{position:fixed;top:calc(6px + var(--st));left:max(8px,var(--sl));right:max(8px,var(--sr));display:flex;align-items:center;gap:8px;z-index:5;pointer-events:none}
@@ -92,21 +92,27 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 .filas div{display:flex;justify-content:space-between;background:#ffffff12;border-radius:10px;padding:3px 12px}
 .filas b{color:var(--gold)}
 .repaso{margin:8px 0;padding:8px 10px;border-radius:12px;background:#ff78001f;border:1px solid #ffaa3c88;font-size:14px}
-#girar{position:fixed;inset:0;z-index:25;display:none;place-items:center;text-align:center;background:#10061cf5;padding:24px;font-weight:800;font-size:20px;color:var(--gold)}
-#girar span{display:block;font-size:64px;animation:gira 2s infinite}
-@keyframes gira{50%{transform:rotate(-90deg)}}
-@media (orientation:portrait){body.jugando #girar{display:grid}}
+#raiz{position:fixed;inset:0}
+/* Teléfono en vertical (o con la rotación bloqueada): el juego se gira por software a horizontal. .inv = girar hacia el otro lado */
+@media (orientation:portrait){
+ body.jugando #raiz{inset:auto;left:0;top:0;width:100vh;height:100vw;width:100dvh;height:100dvw;transform-origin:0 0;transform:translateX(100vw) rotate(90deg);transform:translateX(100dvw) rotate(90deg)}
+ body.jugando.inv #raiz{transform:translateY(100vh) rotate(-90deg);transform:translateY(100dvh) rotate(-90deg)}
+}
+#bGirar{display:none}
+@media (orientation:portrait){body.jugando #bGirar{display:grid}}
 #carga{position:fixed;inset:0;z-index:30;display:grid;place-items:center;background:#0a0618;font-weight:800;color:var(--gold);font-size:20px}
 :focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important}}
 @media (max-width:440px){#tit small{display:none}.stat{min-width:52px;padding:3px 8px}}
 </style></head><body>
+<div id="raiz">
 <div id="juego"></div>
 <div id="top" class="oculto">
  <button class="bt" id="bMenu" type="button" aria-label="Pausa">☰</button>
  <div id="tit"><small id="titZ">MUNDO 9</small><span id="titN">Lluvia de Shurikens</span></div>
  <div class="stat" id="vidas"><small>Vidas</small><b id="vd">❤❤❤</b></div>
  <div class="stat"><small>Puntos</small><b id="pt">0</b></div>
+ <button class="bt" id="bGirar" type="button" aria-label="Girar pantalla" title="Girar pantalla">🔄</button>
  <button class="bt" id="bAyuda" type="button" aria-label="Ayuda de puntería">💡</button>
  <button class="bt" id="bSon" type="button" aria-label="Sonido">🔊</button>
 </div>
@@ -116,14 +122,14 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="mapa" class="oculto"></div>
 <div id="modal"></div>
-<div id="girar"><div><span>📱</span>Gira el celular en horizontal para lanzar los shurikens</div></div>
 <div id="carga">Afilando los shuriken…</div>
+</div>
 
 <script src="engine/nivel1/perfiles.js?v=8"></script>
-<script src="engine/nivel9/fisica.js?v=1"></script>
-<script src="engine/nivel9/niveles.js?v=1"></script>
-<script src="engine/nivel9/logica.js?v=1"></script>
-<script src="engine/nivel9/escena.js?v=1"></script>
+<script src="engine/nivel9/fisica.js?v=2"></script>
+<script src="engine/nivel9/niveles.js?v=2"></script>
+<script src="engine/nivel9/logica.js?v=2"></script>
+<script src="engine/nivel9/escena.js?v=2"></script>
 <script>
 (function(){
 'use strict';
@@ -142,7 +148,7 @@ function guardarProg(f){let hecho=false;
  try{if(PID&&window.Perfiles){Perfiles.actualizar(PID,p=>{p.nivel9=p.nivel9||{};p.nivel9.niveles=p.nivel9.niveles||{};f(p.nivel9);});hecho=true;}}catch(e){}
  if(!hecho){try{const n=leerProg();f(n);localStorage.setItem(LS,JSON.stringify(n));}catch(e){}}}
 function recalcular(n){let est=0,comp=0;NV.LISTA.forEach(l=>{const r=n.niveles[l.id];if(r&&r.e>0){comp++;est+=r.e;}});n.completados=comp;n.estrellas=est;n.completado=comp>=NV.LISTA.length;}
-function volver(){try{sessionStorage.setItem('ninja_abrir_mundos','1');}catch(e){}location.href='index.html?mundos=1';}
+function volver(){try{soltarHorizontal();}catch(e){}try{sessionStorage.setItem('ninja_abrir_mundos','1');}catch(e){}location.href='index.html?mundos=1';}
 
 /* ======================== Sonido ======================== */
 let AC=null;
@@ -194,6 +200,27 @@ function pintarPregunta(){
  const e=$('preg');e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump');
 }
 
+
+/* ======================== Horizontal: bloquear orientación o girar por software ======================== */
+const LSR='ninja_n9_inv';
+let inv=false;try{inv=localStorage.getItem(LSR)==='1';}catch(e){}
+const vertical=()=>window.innerHeight>window.innerWidth;
+function aplicarRot(){
+ const b=document.body;b.classList.toggle('inv',inv);
+ setTimeout(()=>{try{window.dispatchEvent(new Event('resize'));if(ctl&&ctl.ajustar)ctl.ajustar();}catch(e){}},60);
+}
+function girarSentido(){inv=!inv;try{localStorage.setItem(LSR,inv?'1':'0');}catch(e){}aplicarRot();toast('🔄 Pantalla girada',900);}
+async function intentarHorizontal(){
+ // Android/Chrome: pantalla completa + bloqueo en horizontal (necesita un toque del jugador). iPhone no lo permite: ahí se gira por software.
+ try{const el=document.documentElement;if(!document.fullscreenElement&&el.requestFullscreen)await el.requestFullscreen({navigationUI:'hide'});}catch(e){}
+ try{if(screen.orientation&&screen.orientation.lock)await screen.orientation.lock('landscape');}catch(e){}
+ aplicarRot();
+}
+function soltarHorizontal(){try{if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock();}catch(e){}try{if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen();}catch(e){}}
+window.addEventListener('resize',aplicarRotSuave);window.addEventListener('orientationchange',aplicarRotSuave);
+function aplicarRotSuave(){try{if(ctl&&ctl.ajustar)ctl.ajustar();}catch(e){}}
+$('bGirar').onclick=girarSentido;
+
 /* ======================== Escena ======================== */
 function asegurarEscena(zi,cb){
  if(ctl&&ctlZona===zi){cb();return;}
@@ -202,7 +229,7 @@ function asegurarEscena(zi,cb){
  ctl=ES.crear({contenedor:'juego',zona:NV.ZONAS[zi],cb:{
   listo:()=>{ctl.ayuda(ayuda);cb();},
   tiro:info=>{pintarCola(info);if(info.lanzado!=null)tutoPaso('lanzado');else tutoPaso('listo');},
-  evento:onEvento,sfx:(n,d)=>{if(SON[n])SON[n](d);},
+  evento:onEvento,rotacion:()=>(vertical()&&document.body.classList.contains('jugando'))?(inv?-1:1):0,sfx:(n,d)=>{if(SON[n])SON[n](d);},
   fin:finRonda,
   error:e=>{toast('No se pudo cargar el motor del juego. Revisa tu conexión.',4000);console.warn(e);}
  }});
@@ -259,6 +286,7 @@ function intro(id){
 }
 function empezar(id,reinicio){
  NIV=NV.obtener(id);if(!NIV)return;
+ intentarHorizontal();
  P=L.crearPartida(NIV,(Date.now()^(Math.random()*1e9))|0);puntosRonda=0;pausada=false;jugando=true;
  $('mapa').classList.add('oculto');['top','preg','cola'].forEach(i=>$(i).classList.remove('oculto'));document.body.classList.add('jugando');
  $('titZ').textContent=NV.ZONAS[NIV.zona].nombre.toUpperCase();$('titN').textContent=NIV.id+' · '+NIV.nombre;
@@ -302,9 +330,9 @@ function terminar(){
 /* ======================== Pausa y botones ======================== */
 $('bMenu').onclick=()=>{
  if(!jugando)return;pausada=true;if(ctl)ctl.pausa(true);
- const v=modal('<div class="tarj"><h2>⏸ Pausa</h2><p class="sub">'+NIV.id+' · '+NIV.nombre+'</p><div><button class="btn" id="pC" type="button">▶ Seguir</button><button class="btn rosa" id="pR" type="button">↻ Reiniciar</button><button class="btn gris" id="pM" type="button">Mapa</button></div></div>');
+ const v=modal('<div class="tarj"><h2>⏸ Pausa</h2><p class="sub">'+NIV.id+' · '+NIV.nombre+'</p><div><button class="btn" id="pC" type="button">▶ Seguir</button><button class="btn rosa" id="pR" type="button">↻ Reiniciar</button><button class="btn gris" id="pG" type="button">🔄 Girar pantalla</button><button class="btn gris" id="pM" type="button">Mapa</button></div></div>');
  v.querySelector('#pC').onclick=()=>{cerrarModal();pausada=false;if(ctl)ctl.pausa(false);};
- v.querySelector('#pR').onclick=()=>{cerrarModal();empezar(NIV.id,true);};
+ v.querySelector('#pG').onclick=()=>{girarSentido();};v.querySelector('#pR').onclick=()=>{cerrarModal();empezar(NIV.id,true);};
  v.querySelector('#pM').onclick=()=>{cerrarModal();irMapa();};
 };
 $('bAyuda').onclick=()=>{ayuda=!ayuda;try{localStorage.setItem(LSA,ayuda?'1':'0');}catch(e){}if(ctl)ctl.ayuda(ayuda);hud();toast(ayuda?'💡 Trayectoria larga activada':'💡 Trayectoria corta',1100);};
