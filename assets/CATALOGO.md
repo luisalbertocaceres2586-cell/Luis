@@ -371,18 +371,86 @@ Islas `isla_101` a `isla_115` (hoja 1) e `isla_201` a `isla_215` (hoja 2). Cada 
 | `ui/select/sakura_3.png` | Ilustración de cuerpo completo en pose de combate: select/sakura_1-3.png y select/kage_1-3.png. | Pantalla de elegir personaje (se elige con ?sel=1|2|3). · Usado en: Juego (selección de personaje) | 398×560 | sakura, kage, ilustración, selección |  |
 | `ui/intro/villain.png` | Ilustración del villano para la introducción (acto 2). | Introducción del juego. · Usado en: Juego (intro) | — | villano, intro, ilustración |  |
 
+
+## Nivel 8 · burbujas elementales
+
+| Archivo | Qué es | Para qué sirve | Tamaño | Etiquetas | Nota |
+|---|---|---|---|---|---|
+| `nivel8/burbujas/elementales/burbuja_agua.png` | **Burbuja de agua.** Esfera de cristal azul con una ola de agua con espuma y gotas. | Color 0 del Mundo 8 (equipo de Sakura). Sirve como burbuja, ícono de agua o poder de agua. · Usado en: nivel8.html | 256×235 | burbuja, agua, ola, azul, elemento |  |
+| `nivel8/burbujas/elementales/burbuja_cerezo.png` | **Burbuja de cerezo.** Esfera rosa-violeta con una flor de cerezo abierta y pétalos flotando. | Color 1 del Mundo 8 (equipo de Sakura). Ícono de sakura / primavera. · Usado en: nivel8.html | 256×245 | burbuja, cerezo, sakura, rosa, elemento |  |
+| `nivel8/burbujas/elementales/burbuja_bambu.png` | **Burbuja de bambú.** Esfera de cristal verde con tallos de bambú y hojas. | Color 2 del Mundo 8 (equipo de Sakura). Ícono de naturaleza / bosque. · Usado en: nivel8.html | 256×236 | burbuja, bambú, verde, bosque, elemento |  |
+| `nivel8/burbujas/elementales/burbuja_farolillo.png` | **Burbuja de farolillo.** Esfera ámbar con un farolillo de papel rojo con flor de cerezo y pétalos. | Color 3 del Mundo 8 (equipo de Antarez). Ícono de festival / luz. · Usado en: nivel8.html | 256×246 | burbuja, farolillo, festival, naranja, elemento |  |
+| `nivel8/burbujas/elementales/burbuja_shuriken.png` | **Burbuja de shuriken.** Esfera violeta con un shuriken de acero en un remolino morado. | Color 5 del Mundo 8 (equipo de Antarez). Ícono ninja. · Usado en: nivel8.html | 256×242 | burbuja, shuriken, ninja, morado, elemento |  |
+| `nivel8/burbujas/elementales/burbuja_fuego.png` | **Burbuja de fuego.** Esfera roja con una gran llama amarilla y naranja. | Color 4 del Mundo 8 (equipo de Antarez). Ícono de fuego / poder de fuego. · Usado en: nivel8.html | 256×235 | burbuja, fuego, llama, rojo, elemento |  |
+| `nivel8/burbujas/elementales/burbuja_bomba.png` | **Burbuja bomba.** Esfera oscura violeta con una bomba negra de mecha encendida, chispa y humo. | Burbuja bomba del Mundo 8: revienta ella y las 6 vecinas. Sirve como ícono de bomba. · Usado en: nivel8.html | 256×233 | burbuja, bomba, explosión, especial |  |
+| `nivel8/burbujas/elementales/burbuja_arcoiris.png` | **Burbuja arcoíris.** Esfera brillante con un arcoíris, nubes y destellos. | Burbuja comodín del Mundo 8 (premio del Pergamino y del capullo). Ícono de comodín / premio. · Usado en: nivel8.html | 256×247 | burbuja, arcoíris, comodín, especial |  |
+
 ## Nivel 8 · burbujas especiales
 
 | Archivo | Qué es | Para qué sirve | Tamaño | Etiquetas | Nota |
 |---|---|---|---|---|---|
-| `nivel8/burbujas/burbuja_capullo.png` | Esfera de cristal rosa con un capullo de flor de cerezo cerrado y pétalos flotando. | Mundo 8: capullo que florece a los 4 tiros; si lo revientas antes regala una arcoíris. · Usado en: nivel8.html | 256×253 | burbuja, capullo, cerezo, rosa, mundo8 |  |
-| `nivel8/burbujas/burbuja_capullo_floreciendo.png` | Esfera de cristal ámbar con la flor de cerezo ya abierta, centro dorado brillante y pétalos al aire. | Mundo 8: aviso de que el capullo está a punto de florecer (siembra burbujas). · Usado en: nivel8.html | 256×253 | burbuja, flor, cerezo, aviso, mundo8 |  |
-| `nivel8/burbujas/burbuja_sombra.png` | Esfera morada oscura con humo violeta en remolino y una gema negra en el centro (color oculto). | Mundo 8: burbuja cuyo color está oculto hasta que revienta una vecina o la ilumina una linterna. · Usado en: nivel8.html | 256×253 | burbuja, sombra, misterio, morado, mundo8 |  |
-| `nivel8/burbujas/burbuja_humo_oni.png` | Esfera gris carbón con humo y llamas rojas dentro y dos cuernos de oni asomando arriba. | Mundo 8: obstáculo sin color que se disuelve al reventar una vecina; parte del jefe Oni. · Usado en: nivel8.html | 256×253 | burbuja, oni, humo, peligro, mundo8 |  |
-| `nivel8/burbujas/burbuja_linterna.png` | Esfera naranja con un farolillo de papel rojo con flores de cerezo encendido dentro. | Mundo 8: al reventar a su lado ilumina y revela las burbujas sombra cercanas. · Usado en: nivel8.html | 256×254 | burbuja, linterna, farolillo, luz, mundo8 |  |
-| `nivel8/burbujas/burbuja_nudo_soga.png` | Esfera verde con un nudo grueso de soga de cáñamo y pétalos al viento. | Mundo 8: ancla que sostiene lo que cuelga de ella; al soltarla cae lo que sujetaba (pergaminos). · Usado en: nivel8.html | 256×254 | burbuja, soga, nudo, pergamino, mundo8 |  |
-| `nivel8/burbujas/burbuja_espejo_bronce.png` | Disco de bronce pulido con remaches y ondas grabadas; no es de cristal. | Mundo 8: rebotador; el tiro rebota en él en lugar de pegarse. · Usado en: nivel8.html | 256×254 | espejo, bronce, rebote, metal, mundo8 |  |
-| `nivel8/burbujas/burbuja_kunai_extra.png` | Esfera azul con dos kunai dorados cruzados y un remolino de energía. | Mundo 8: al reventar a su lado regala +1 tiro. · Usado en: nivel8.html | 256×254 | burbuja, kunai, bonus, tiro extra, mundo8 |  |
+| `nivel8/burbujas/especiales/burbuja_capullo.png` | **Burbuja Capullo.** Esfera de cristal rosa con un capullo de flor de cerezo cerrado y pétalos flotando. | Mundo 8: capullo que florece a los 4 tiros; si lo revientas antes regala una arcoíris. · Usado en: nivel8.html | 256×253 | burbuja, capullo, cerezo, rosa |  |
+| `nivel8/burbujas/especiales/burbuja_capullo_floreciendo.png` | **Capullo floreciendo.** Esfera de cristal ámbar con la flor de cerezo ya abierta, centro dorado y pétalos al aire. | Mundo 8: aviso de que el capullo está a punto de florecer. · Usado en: nivel8.html | 256×253 | burbuja, flor, cerezo, aviso |  |
+| `nivel8/burbujas/especiales/burbuja_sombra.png` | **Burbuja Sombra.** Esfera morada oscura con humo violeta en remolino y una gema negra en el centro. | Mundo 8: color oculto hasta que revienta una vecina o la ilumina una linterna. · Usado en: nivel8.html | 256×253 | burbuja, sombra, misterio, morado |  |
+| `nivel8/burbujas/especiales/burbuja_humo_oni.png` | **Burbuja Humo del Oni.** Esfera gris carbón con humo y llamas rojas dentro y dos cuernos de oni arriba. | Mundo 8: obstáculo sin color; se disuelve al reventar una vecina. Parte del jefe Oni. · Usado en: nivel8.html | 256×253 | burbuja, oni, humo, peligro |  |
+| `nivel8/burbujas/especiales/burbuja_linterna.png` | **Burbuja Linterna.** Esfera naranja con un farolillo de papel rojo con flores de cerezo encendido. | Mundo 8: al romperla ilumina las burbujas sombra cercanas. · Usado en: nivel8.html | 256×254 | burbuja, linterna, farolillo, luz |  |
+| `nivel8/burbujas/especiales/burbuja_nudo_soga.png` | **Burbuja Nudo de Soga.** Esfera verde con un nudo grueso de soga de cáñamo y pétalos al viento. | Mundo 8: ancla; al romperla cae lo que cuelga de ella. · Usado en: nivel8.html | 256×254 | burbuja, soga, nudo, ancla |  |
+| `nivel8/burbujas/especiales/burbuja_espejo_bronce.png` | **Burbuja Espejo de Bronce.** Disco de bronce pulido con remaches y ondas grabadas; no es de cristal. | Mundo 8: rebotador, el tiro rebota en él. · Usado en: nivel8.html | 256×254 | espejo, bronce, rebote, metal |  |
+| `nivel8/burbujas/especiales/burbuja_kunai_extra.png` | **Burbuja Kunai Extra.** Esfera azul con dos kunai dorados cruzados y un remolino de energía. | Mundo 8: al romperla regala +1 tiro. · Usado en: nivel8.html | 256×254 | burbuja, kunai, bonus, tiro extra |  |
+
+## Nivel 8 · escenario por zona
+
+| Archivo | Qué es | Para qué sirve | Tamaño | Etiquetas | Nota |
+|---|---|---|---|---|---|
+| `nivel8/escenario/techo_bosque.png` | **Techo del Bosque.** Tronco de cerezo con corteza, flores rosas y dos cuerdas trenzadas colgando. | Techo de la zona 1 (se repite 6 veces en el ancho). Sirve de viga o dintel en cualquier nivel de bosque. · Usado en: nivel8.html | 300×198 | techo, bosque, cerezo, viga |  |
+| `nivel8/escenario/techo_mina.png` | **Techo de la Mina.** Viga de madera con refuerzos de hierro, cristales azules y morados y un farol colgando. | Techo de la zona 2. · Usado en: nivel8.html | 300×205 | techo, mina, cristal, viga |  |
+| `nivel8/escenario/techo_cielo.png` | **Techo del Cielo.** Banco de nubes blancas sobre piedra azul con cuerdas y bolas doradas. | Techo de la zona 3. · Usado en: nivel8.html | 300×192 | techo, cielo, nube, viga |  |
+| `nivel8/escenario/techo_noche.png` | **Techo de la Noche.** Barra negra lacada con detalles dorados, farolillos rojos, borlas y luces. | Techo de la zona 4. · Usado en: nivel8.html | 300×189 | techo, noche, farolillo, festival |  |
+| `nivel8/escenario/pared_bosque.png` | **Pared del Bosque.** Columna de bambú verde con anillos dorados y hojas. | Pared de la zona 1 (se apila en vertical). · Usado en: nivel8.html | 143×300 | pared, bambú, bosque |  |
+| `nivel8/escenario/pared_mina.png` | **Pared de la Mina.** Roca oscura con cristales azules y morados y vigas de madera con remaches. | Pared de la zona 2. · Usado en: nivel8.html | 118×300 | pared, mina, cristal, roca |  |
+| `nivel8/escenario/pared_cielo.png` | **Pared del Cielo.** Piedra azul con nubes blancas y vetas doradas de viento. | Pared de la zona 3. · Usado en: nivel8.html | 124×300 | pared, cielo, nube |  |
+| `nivel8/escenario/pared_noche.png` | **Pared de la Noche.** Pilar rojo lacado con flores de cerezo, soga dorada y un farol, base y capitel negros. | Pared de la zona 4. · Usado en: nivel8.html | 120×300 | pared, noche, pilar, torii |  |
+
+## Nivel 8 · efectos
+
+| Archivo | Qué es | Para qué sirve | Tamaño | Etiquetas | Nota |
+|---|---|---|---|---|---|
+| `nivel8/efectos/efecto_revelado_sombra.png` | **Revelado de sombra.** Nube de humo púrpura con pétalos rosas y destellos de colores. | Revelar algo oculto, desaparición de humo mágico. · Usado en: nivel8.html | 375×384 | efecto, humo, revelar, morado |  |
+| `nivel8/efectos/efecto_aro_linterna.png` | **Aro de luz.** Anillo dorado luminoso con rayos y chispas. | Encender una luz, activar un objeto, onda de energía. · Usado en: nivel8.html | 384×377 | efecto, luz, aro, dorado |  |
+| `nivel8/efectos/efecto_cerradura_rota.png` | **Cerradura rota.** Cerradura dorada que se rompe con grietas de energía y esquirlas. | Abrir candado o sello, romper una barrera. · Usado en: nivel8.html | 358×384 | efecto, cerradura, sello, romper |  |
+| `nivel8/efectos/efecto_estela_tiro.png` | **Estela de tiro.** Cola de cometa azul con estrellas ninja (shuriken). | Rastro de un proyectil o ataque rápido. · Usado en: sin usar todavía (listo para cualquier nivel) | 250×384 | efecto, estela, shuriken, velocidad |  |
+| `nivel8/efectos/efecto_chispa_rebote.png` | **Chispa de rebote.** Abanico de chispas y cristales con el lado plano a la izquierda. | Impacto contra una pared (rotar 180° para la pared derecha). · Usado en: nivel8.html | 329×384 | efecto, rebote, impacto, chispas |  |
+| `nivel8/efectos/efecto_remolino_portal.png` | **Remolino de portal.** Espiral turquesa y dorada con pétalos. | Portales, teletransporte, florecer, transformación. · Usado en: nivel8.html | 382×384 | efecto, portal, remolino, pétalos |  |
+| `nivel8/efectos/efecto_humo_oni.png` | **Humo del Oni.** Nube negra rojiza con llamas, cuernos y ojos amarillos brillantes. | Explosión de humo o aparición de un enemigo. · Usado en: nivel8.html | 359×384 | efecto, humo, oni, enemigo |  |
+| `nivel8/efectos/efecto_golpe_techo.png` | **Golpe del techo.** Explosión con rocas, polvo y destellos dorados. | Impacto fuerte, derrumbe, golpe contra el suelo o el techo. · Usado en: nivel8.html | 345×384 | efecto, impacto, rocas, explosión |  |
+
+## Nivel 8 · efectos (versión alternativa)
+
+| Archivo | Qué es | Para qué sirve | Tamaño | Etiquetas | Nota |
+|---|---|---|---|---|---|
+| `nivel8/efectos/alternativa/efecto_revelado_sombra.png` | **Revelado de sombra (alt.).** Nube de humo púrpura con pétalos rosas y destellos de colores. | Revelar algo oculto, desaparición de humo mágico. · Usado en: sin usar todavía (listo para cualquier nivel) | 359×384 | efecto, humo, revelar, morado |  |
+| `nivel8/efectos/alternativa/efecto_aro_linterna.png` | **Aro de luz (alt.).** Anillo dorado luminoso con rayos y chispas. | Encender una luz, activar un objeto, onda de energía. · Usado en: sin usar todavía (listo para cualquier nivel) | 339×384 | efecto, luz, aro, dorado |  |
+| `nivel8/efectos/alternativa/efecto_cerradura_rota.png` | **Cerradura rota (alt.).** Cerradura dorada que se rompe con grietas de energía y esquirlas. | Abrir candado o sello, romper una barrera. · Usado en: sin usar todavía (listo para cualquier nivel) | 375×384 | efecto, cerradura, sello, romper |  |
+| `nivel8/efectos/alternativa/efecto_estela_tiro.png` | **Estela de tiro (alt.).** Cola de cometa azul con estrellas ninja (shuriken). | Rastro de un proyectil o ataque rápido. · Usado en: sin usar todavía (listo para cualquier nivel) | 329×384 | efecto, estela, shuriken, velocidad |  |
+| `nivel8/efectos/alternativa/efecto_chispa_rebote.png` | **Chispa de rebote (alt.).** Abanico de chispas y cristales con el lado plano a la izquierda. | Impacto contra una pared (rotar 180° para la pared derecha). · Usado en: sin usar todavía (listo para cualquier nivel) | 322×384 | efecto, rebote, impacto, chispas |  |
+| `nivel8/efectos/alternativa/efecto_remolino_portal.png` | **Remolino de portal (alt.).** Espiral turquesa y dorada con pétalos. | Portales, teletransporte, florecer, transformación. · Usado en: sin usar todavía (listo para cualquier nivel) | 340×384 | efecto, portal, remolino, pétalos |  |
+| `nivel8/efectos/alternativa/efecto_humo_oni.png` | **Humo del Oni (alt.).** Nube negra rojiza con llamas, cuernos y ojos amarillos brillantes. | Explosión de humo o aparición de un enemigo. · Usado en: sin usar todavía (listo para cualquier nivel) | 377×384 | efecto, humo, oni, enemigo |  |
+| `nivel8/efectos/alternativa/efecto_golpe_techo.png` | **Golpe del techo (alt.).** Explosión con rocas, polvo y destellos dorados. | Impacto fuerte, derrumbe, golpe contra el suelo o el techo. · Usado en: sin usar todavía (listo para cualquier nivel) | 374×384 | efecto, impacto, rocas, explosión |  |
+
+## Nivel 8 · objetos interactivos
+
+| Archivo | Qué es | Para qué sirve | Tamaño | Etiquetas | Nota |
+|---|---|---|---|---|---|
+| `nivel8/interactivos/toldo_morado_cerezo.png` | **Toldo morado de cerezo.** Toldo o almohadón de tela morada con flores de cerezo, varas doradas y borlas rojas. | Rebotador, trampolín, refugio o plataforma de tela. · Usado en: sin usar todavía (listo para cualquier nivel) | 256×226 | toldo, tela, rebote, cerezo |  |
+| `nivel8/interactivos/aro_viento_azul.png` | **Aro de viento.** Anillo de viento azul con nubes y hojas verdes girando. | Mundo 8: portal (el tiro entra por un aro y sale por su pareja). · Usado en: nivel8.html | 210×256 | aro, viento, portal, azul |  |
+| `nivel8/interactivos/orbe_cristal_azul.png` | **Orbe de cristal.** Esfera de cristal azul facetada con soportes dorados a los lados. | Objeto mágico, coleccionable raro, generador de energía. · Usado en: sin usar todavía (listo para cualquier nivel) | 256×228 | orbe, cristal, mágico, azul |  |
+| `nivel8/interactivos/pergamino_soga.png` | **Pergamino colgante.** Pergamino con flor de cerezo y sellos rojos colgando de una soga con nudo y borla. | Pergamino que hay que soltar; objetivo o coleccionable. · Usado en: nivel8.html | 188×256 | pergamino, soga, colgante, objetivo |  |
+| `nivel8/interactivos/humo_morado.png` | **Humo morado.** Nube de humo morado denso en remolino. | Obstáculo de humo, efecto de misterio. · Usado en: sin usar todavía (listo para cualquier nivel) | 209×256 | humo, morado, obstáculo |  |
+| `nivel8/interactivos/nube_blanca.png` | **Nube blanca.** Nube blanca esponjosa con espirales y burbujas. | Decoración de cielo, plataforma de nube, ambiente. · Usado en: nivel8.html | 252×256 | nube, cielo, ambiente |  |
+| `nivel8/interactivos/aro_shuriken.png` | **Aro de shuriken.** Aro de cuerda con cuatro puntas de shuriken y borlas rojas. | Obstáculo giratorio, arma, marco de peligro. · Usado en: sin usar todavía (listo para cualquier nivel) | 256×250 | aro, shuriken, peligro, arma |  |
+| `nivel8/interactivos/shuriken_cuerda_agua.png` | **Shuriken con cuerda y agua.** Shuriken morado atado a una cuerda trenzada, envuelto en una ola de agua. | Gancho, látigo ninja o poder de agua. · Usado en: sin usar todavía (listo para cualquier nivel) | 244×256 | shuriken, cuerda, agua, gancho |  |
+| `nivel8/interactivos/corte_petalos_morado.png` | **Tajo de pétalos.** Tajo morado con pétalos de cerezo. | Efecto de ataque cortante. · Usado en: sin usar todavía (listo para cualquier nivel) | 256×250 | tajo, pétalos, ataque, morado |  |
+| `nivel8/interactivos/tornado_agua.png` | **Tornado de agua.** Torbellino de agua azul con burbujas y espuma. | Poder de agua, obstáculo o evento de clima. · Usado en: sin usar todavía (listo para cualquier nivel) | 211×256 | tornado, agua, poder, azul |  |
 
 ## Ítems comunes · coleccionables y poderes
 

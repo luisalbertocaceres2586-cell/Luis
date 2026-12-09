@@ -11,3 +11,6 @@ declare global {
 declare global {
   var PosesHeroes: { pose(id: 'mario' | 'peach', nombre: string, ms?: number, conBoom?: boolean): void; quitar(id: 'mario' | 'peach'): void; entrada(): void; fx(id: 'mario' | 'peach', ruta: string): void };
 }
+declare global {
+  var HeroeResultado: { ganar(contenedor: Element): void; perder(contenedor: Element): void; festejar(contenedor: Element): void; quitar(contenedor: Element): void };
+}

@@ -62,6 +62,7 @@ declare global {
   interface DemoMundo { tipo: 'lateral' | 'vuelo' | 'carril' | 'sala' | 'diorama' | 'gemas' | 'burbujas'; ruta?: [string, string]; [opcion: string]: unknown }
 
   interface Mundo {
+    /** Título creativo que se ve grande sobre la tarjeta del selector. */ epico?: string;
     id: string;
     nombre: string;
     nivel: string;

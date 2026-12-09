@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
-<script src="engine/core/webp-mapa.js?v=f7ba8518"></script>
+<script src="engine/core/webp-mapa.js?v=5413bfdb"></script>
 <script src="engine/core/webp.js?v=1"></script>
 <script src="engine/ui/portal-entrada.js?v=1"></script>
 <script src="engine/core/audio-maestro.js?v=1"></script>
 <script src="assets/characters/sakura_assets/sakura/manifest.js"></script>
+<script src="assets/characters/sakura_persp/manifest.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#0a0618">
 <link rel="manifest" href="manifest.json">
@@ -15,7 +16,19 @@ html,body{margin:0;height:100%;background:#0a0618;color:#fff4e6;font-family:"Tre
 canvas{display:block;width:100%;height:100%}
 #vig{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 55%,#0000 55%,#0a051acc 100%)}
 #hud{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:max(14px,env(safe-area-inset-left));right:max(14px,env(safe-area-inset-right));display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none;font-weight:700;text-shadow:0 2px 8px #000a;gap:8px;flex-wrap:wrap}
-#hud b{color:var(--gold);font-size:1.2rem}#hud .l span{margin-right:14px;white-space:nowrap}
+#hud b{color:var(--gold);font-size:1.5rem}#hud .l{display:flex;gap:8px;flex-wrap:wrap;align-items:center}#hud .l>span{white-space:nowrap;font-size:1.25rem;background:#120a26cc;border:2px solid #ffffff3a;border-radius:999px;padding:4px 14px;backdrop-filter:blur(6px)}
+#hud #hp{color:#ff6a8a;letter-spacing:2px}#hud .chip.pop{animation:pop .45s}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.28);border-color:var(--gold)}100%{transform:scale(1)}}
+#ruta{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(8px + env(safe-area-inset-bottom,0px));width:min(44vw,380px);pointer-events:none;text-align:center;text-shadow:0 2px 6px #000b}
+#ruta .rr{display:flex;align-items:center;padding:7px 10px;border-radius:999px;background:#120a26cc;border:1px solid #ffffff3a}
+#ruta .rd{flex:0 0 auto;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:800 11px "Trebuchet MS",sans-serif;font-style:normal;color:#c3cbe0;background:#2a2150;border:2px solid #ffffff44}
+#ruta .rd.done{background:var(--gold);color:#4a2a00;border-color:#fff2c4;animation:pop .6s}
+#ruta .rd.cur{border-color:var(--pink);box-shadow:0 0 0 3px #ff8fc066,0 0 12px #ff8fc0;transform:scale(1.25);color:#fff}
+#ruta .rd.cur.done{color:#4a2a00}
+#ruta .rl{flex:1 1 0;height:4px;margin:0 2px;border-radius:2px;background:#ffffff2a}#ruta .rl.on{background:linear-gradient(90deg,var(--gold),#8fe8ff)}
+@media (max-width:700px),(max-height:480px){#ruta .rd{width:18px;height:18px;font-size:10px}#ruta .rr{padding:5px 8px}}
+#ruta #rn{margin-top:3px;font-size:12px;font-weight:700;color:#fff4e6}
+@media (prefers-reduced-motion:reduce){#ruta .rd.done,#hud .chip.pop,#ruta .rd.cur{animation:none}}
 #hud button{pointer-events:auto;color:#fff4e6;background:#ffffff1c;border:1px solid #ffffff44;border-radius:999px;padding:8px 14px;font:inherit;cursor:pointer;backdrop-filter:blur(6px);margin-left:6px}
 #tinte{position:fixed;inset:0;pointer-events:none;z-index:1;background-color:transparent;transition:background-color 1.4s;box-shadow:inset 0 0 160px rgba(0,0,0,.32)}
 #snd{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:5;width:38px;height:38px;border-radius:50%;border:2px solid var(--gold);background:#120a26cc;color:#fff;font-size:18px;opacity:.8}
@@ -48,13 +61,14 @@ canvas{display:block;width:100%;height:100%}
 @media (prefers-reduced-motion:reduce){#dn{display:none}}
 </style></head><body>
 <div id="vig"></div><div id="dn"></div>
-<div id="hud"><div class="l"><span id="hp">❤❤❤</span><span>📜 <b id="c">0</b>/<span id="t">0</span></span><span>🔮 <b id="o">0</b>/3</span><span>🎁 <b id="cf">0</b>/<span id="cft">0</span></span></div><div><button id="pz" type="button" aria-label="Pausa">⏸</button><button id="ex" type="button">Salir</button></div></div>
+<div id="hud"><div class="l"><span id="hp">❤❤❤</span><span class="chip">📜 <b id="c">0</b>/<span id="t">0</span></span><span class="chip">🔮 <b id="o">0</b>/3</span><span class="chip">🎁 <b id="cf">0</b>/<span id="cft">0</span></span></div><div><button id="pz" type="button" aria-label="Pausa">⏸</button><button id="ex" type="button">Salir</button></div></div>
 <div id="pausa" role="dialog" aria-label="Pausa"><h2>Pausa</h2><p>Esc o P para continuar</p><button id="seguir" type="button">▶ Continuar</button><button id="as" type="button"></button><button id="sal2" type="button">Salir del nivel</button></div>
 <canvas id="mini" width="264" height="264"></canvas><div id="boss"><i></i></div><div id="toast"></div>
 <div id="reto"></div>
 <div id="tinte"></div>
 
 <div id="tc"><div id="stick"><div id="knob"></div></div><div class="r"><button id="ba" aria-label="Lanzar kunai">🗡</button><button id="bj" aria-label="Saltar">▲</button></div></div>
+<div id="ruta" aria-label="Progreso por las islas"><div class="rr" id="rr"></div><div id="rn"></div></div>
 <div id="ini"><div class="mundo">Mundo 6</div><h1 id="tit">Senda en Diorama 3D</h1>
 <p id="msg">Ahora el mundo tiene <b>profundidad real</b>: Sakura puede correr y saltar hacia el fondo, de isla flotante en isla flotante. En cada isla hay un <b>reto</b> (pergaminos, sellos, pinchos, acertijos, memoria, ninjas, una carrera contra el reloj): al resolverlo aparece el puente a la siguiente. Junta los 3 orbes y cruza el portal.<br><br>
 <kbd>←</kbd><kbd>→</kbd> izquierda/derecha · <kbd>↑</kbd><kbd>↓</kbd> hacia el fondo / hacia ti · <kbd>Espacio</kbd> saltar · <kbd>Espacio</kbd> otra vez en el aire = <b>doble salto</b>. En el móvil: palanca y botón ▲.<br><b>¿Tu teclado no deja pulsar ← + ↑ + Espacio a la vez?</b> Es una limitación de muchos teclados. Salta con <kbd>Shift</kbd> (siempre funciona), con <kbd>K</kbd> o <kbd>J</kbd> usando WASD, con un <b>clic del ratón</b> o con un mando.<br>Lanza <b>kunai</b> con <kbd>F</kbd>, clic derecho o el botón 🗡: al final te espera el <b>Oni Guardián</b>. Un <b>zorro</b> te acompaña y da pistas, y cada reto superado deja un <b>cofre</b>.<br>Fíjate en la <b>sombra</b> bajo Sakura: te muestra dónde vas a aterrizar. <b>Pausa</b>: Esc o P · <b>Empezar</b>: Enter.</p>
@@ -89,9 +103,21 @@ const mgr=new T.LoadingManager(),L=new T.TextureLoader(mgr),TX={},HT={};
 const ld=p=>{const t=L.load(A+p);t.encoding=T.sRGBEncoding;t.anisotropy=4;return t;};
 for(const k in F)TX[k]=ld(F[k]);
 /* Héroe: Sakura NUEVA (assets/characters/sakura_assets/sakura, la misma del Nivel 1). Cada cuadro trae su ancla (pies) y tamaño. */
-const KH=NUEVA?3.0/500:2.3/230;
+/* Sakura en todas las direcciones (assets/characters/sakura_persp): lado ×8 cuadros, espalda ×2, frente ×2 y 4 diagonales (3/4). ?persp=0 vuelve a la Sakura anterior */
+const PM=window.SAKURA_PERSP_MANIFEST,PERSP=NUEVA&&!!PM&&!!PM.views&&q.get('persp')!=='0';
+const KH=PERSP?3.0/492:NUEVA?3.0/500:2.3/230;
 function cuadros(nombres){const r=[];for(const nm of nombres){const a=MS.animations[nm];if(!a)continue;for(const f of a.frames){const tx=L.load(MS.base+f.file);tx.encoding=T.sRGBEncoding;tx.anisotropy=4;r.push({tex:tx,w:f.w,h:f.h,ax:f.ax,ay:f.ay});}}return r;}
-if(NUEVA){HT.idle=cuadros(['idle']);HT.run=cuadros(['run']);HT.rise=cuadros(['jump_rise']);HT.fall=cuadros(['jump_fall']);HT.land=cuadros(['land']);HT.hurt=cuadros(['hurt']);}
+let DIR=null;
+if(PERSP){const IX={},CA={};for(const v in PM.views)IX[PM.views[v].file.replace('.png','')]=PM.views[v];
+ for(const a in PM.animations)for(const fr of PM.animations[a].frames)IX[fr.file.replace('.png','')]=fr;
+ const G=n=>{if(CA[n])return CA[n];const d=IX[n];if(!d)throw new Error('Sakura persp: falta '+n);const tx=L.load(PM.base+d.file.replace('.png','.webp'));tx.encoding=T.sRGBEncoding;tx.anisotropy=4;return CA[n]={tex:tx,w:d.w,h:d.h,ax:d.ax,ay:d.ay};};
+ HT.idle=[G('accion_idle')];HT.run=[1,2,3,4,5,6,7,8].map(i=>G('run_lado_0'+i));
+ HT.rise=[G('salto_03_subida'),G('salto_04_recogida'),G('salto_05_cima')];HT.fall=[G('salto_06_inicio_caida'),G('salto_07_caida'),G('salto_07_caida')];
+ HT.land=[G('salto_07_caida'),G('salto_08_aterriza')];HT.hurt=[G('accion_golpe')];
+ /* sectores de 45°: 0 espalda · 1 3/4 espalda der. · 2 lado der. · 3 3/4 frente der. · 4 frente · 5 3/4 frente izq. · 6 lado izq. · 7 3/4 espalda izq. */
+ DIR={esp:[G('espalda_correr_a'),G('espalda_correr_b')],fre:[G('frente_correr_a'),G('frente_correr_b')],salto:G('espalda_salto'),
+  vw:[G('vista_espalda'),G('vista_tres_cuartos_der_espalda'),null,G('vista_tres_cuartos_der_frente'),G('vista_frente'),G('vista_tres_cuartos_izq_frente'),null,G('vista_tres_cuartos_izq_espalda')]};}
+else if(NUEVA){HT.idle=cuadros(['idle']);HT.run=cuadros(['run']);HT.rise=cuadros(['jump_rise']);HT.fall=cuadros(['jump_fall']);HT.land=cuadros(['land']);HT.hurt=cuadros(['hurt']);}
 else{const K={idle:6,run:15};for(const s in K){HT[s]=[];for(let i=0;i<K[s];i++)HT[s].push({tex:ld('characters/kage/'+s+'_'+String(i).padStart(2,'0')+'.png')});}
  HT.rise=[HT.run[3],HT.run[3]];HT.fall=[HT.run[5],HT.run[5],HT.run[5]];HT.land=[HT.idle[0]];HT.hurt=[HT.idle[0]];}
 mgr.onError=u=>console.warn('No cargó',u);
@@ -291,7 +317,7 @@ for(const u of PL){const c=u.ch;if(!c)continue;
  if(c.t=='placas'||c.t=='reloj')c.pos.forEach(([dx,dz])=>{const q=placa(u,dx,dz,{sym:'★',col:c.t=='reloj'?0x55ccff:0xffd45a});q.dec=!!c.dur;});
  if(c.t=='acertijo')c.op.forEach(([tx,dx,dz,ok])=>placa(u,dx,dz,{lab:tx,ok:ok}));
  if(c.t=='simon'){placa(u,0,0,{sym:'▶',col:0xffffff,r:1.3});[[0,-4.5],[4.5,0],[0,4.5],[-4.5,0]].forEach(([dx,dz],j)=>{const q=placa(u,dx,dz,{col:COL[j],j,r:1.3});q.dec=1;});}}
-function solve(u){if(u.ok)return;u.ok=1;u.done=1;FOX.cel=2.4;{const cf=CFM.get(u);if(cf){cf.on=true;cf.m.visible=true;burst(cf.x,u.top+1,cf.z,14,0xffd84a,5,6);setTimeout(()=>toast('🎁 ¡Apareció un cofre en la isla!'),2300);}}burst(u.x,u.top+1,u.z,70,0xffd45a,6,7);SND.ok();SND.puente();const b=u.bridge;if(b){b.rs=.0001;b.top=b.top0-5;burst(b.x,b.top0+.5,b.z,26,0x8fe8ff,6,.8);}
+function solve(u){if(u.ok)return;u.ok=1;u.done=1;FOX.cel=2.4;{const cf=CFM.get(u);if(cf){cf.on=true;cf.m.visible=true;burst(cf.x,u.top+1,cf.z,14,0xffd84a,5,6);setTimeout(()=>toast('🎁 ¡Apareció un cofre en la isla!'),2300);}}burst(u.x,u.top+1,u.z,70,0xffd45a,6,7);SND.ok();SND.puente();const b=u.bridge;if(b&&u.next&&!PANR&&!(u.ch&&u.ch.t=='reloj')){pan={t:0,d:3.2,x:(b.x+u.next.x)/2,z:(b.z+u.next.z)/2,y:u.next.top};slowT=SLOWD;}if(b){b.rs=.0001;b.top=b.top0-5;burst(b.x,b.top0+.5,b.z,26,0x8fe8ff,6,.8);}
  if(u.orbIt){u.orbIt.on=1;u.orbIt.m.visible=true;u.orbIt.g.visible=true;}
  if(u.ch.tm)u.tmr=u.ch.tm;toast(u.orbIt?'¡Reto superado! Apareció un orbe y el puente de luz':'¡Reto superado! Se forma el puente de luz');}
 const hit=(u,q)=>p.on===u&&p.y<u.top+1.2&&Math.hypot(p.x-q.x,p.z-q.z)<q.r*.85;
@@ -321,7 +347,15 @@ const RT=$('reto');
 /* ===== Estado ===== */
 const p={x:0,y:0,z:2,vx:0,vz:0,vy:0,gr:false,dir:1,sq:0,coy:0,buf:0,jc:0,on:null},k={l:0,r:0,u:0,d:0,j:0},st={x:0,y:0};
 let yawT=Math.PI/4,yaw=Math.PI/4,safe={x:0,y:0,z:2,q:null},cp={x:0,y:0,z:2},MAXH=3,hearts=3,inv=0,score=0,orbs=0,run=false,over=false,t=0,cx=0,cy=0,cz=2,tt=0;
-const hud=()=>{$('hp').textContent='❤'.repeat(hearts)+'♡'.repeat(Math.max(0,MAXH-hearts));$('c').textContent=score;$('o').textContent=orbs;$('cf').textContent=cofres;};
+const hud=()=>{$('hp').textContent='❤'.repeat(hearts)+'♡'.repeat(Math.max(0,MAXH-hearts));$('c').textContent=score;$('o').textContent=orbs;$('cf').textContent=cofres;for(const [id,v] of [['c',score],['o',orbs],['cf',cofres]]){const e=$(id);if(e._v!==v){if(e._v!=null){const c=e.parentNode;if(c&&c.classList){c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop');}}e._v=v;}}};
+/* barra de ruta: un punto por isla; se enciende al superar su reto, la isla actual brilla y el tramo se llena cuando se abre el puente */
+const ISLS=PL.filter(u=>!u.br&&!u.rock);let curI=0,rSig='';
+$('rr').innerHTML=ISLS.map((u,i)=>'<i class="rd">'+(i+1)+'</i>').join('<s class="rl"></s>');
+const RK=[...($('rr').children||[])],RD=RK.filter(e=>e.tagName=='I'),RL=RK.filter(e=>e.tagName=='S');
+function rutaUp(host){if(host&&!host.br&&!host.rock){const i=ISLS.indexOf(host);if(i>=0)curI=i;}
+ const sg=curI+'|'+ISLS.map(u=>(u.done?1:0)+''+(u.ok?1:0)).join('');if(sg===rSig)return;rSig=sg;
+ RD.forEach((d,i)=>{d.classList.toggle('done',!!ISLS[i].done);d.classList.toggle('cur',i===curI);});RL.forEach((l,i)=>l.classList.toggle('on',!!ISLS[i].ok));
+ $('rn').textContent='Isla '+(curI+1)+' de '+ISLS.length+' · '+(NOMS[curI]||'');}
 /* Dificultad (rescatada del PR #106): corazones y vida del jefe */
 const DIFS={facil:{h:5,bh:6},normal:{h:3,bh:8},dificil:{h:2,bh:11}};let difK='normal';try{difK=localStorage.getItem('n6_dif')||'normal';}catch(_){}if(!DIFS[difK])difK='normal';
 const setDif=k=>{difK=k;try{localStorage.setItem('n6_dif',k);}catch(_){}for(const n in DIFS){const b=$('d-'+n);if(b)b.classList.toggle('on',n===k);}const d=DIFS[k];MAXH=d.h;hearts=MAXH;if(typeof boss!=='undefined'){boss.maxhp=d.bh;boss.hp=d.bh;}hud();};
@@ -335,7 +369,7 @@ const supAt=(x,z)=>PL.some(u=>{const e=ex(u);return x>e.x0-.3&&x<e.x1+.3&&z>e.z0
 const toast=s=>{const e=$('toast');e.textContent=s;e.style.opacity=1;clearTimeout(tt);tt=setTimeout(()=>e.style.opacity=0,2200);};
 const ex=u=>({x0:u.x-u.w/2,x1:u.x+u.w/2,z0:u.z-u.d/2,z1:u.z+u.d/2,b:u.top-u.th});
 const rot=d=>{yawT+=d*Math.PI/4;};
-function respawn(c){c=c||cp;let x=c.x,z=c.z;if(c.q&&c.q.mv){x=c.q.x;z=c.q.z;}p.x=x;p.y=c.y+.4;p.z=z;p.vx=p.vz=p.vy=0;}
+function respawn(c){pan=null;slowT=0;c=c||cp;let x=c.x,z=c.z;if(c.q&&c.q.mv){x=c.q.x;z=c.q.z;}p.x=x;p.y=c.y+.4;p.z=z;p.vx=p.vz=p.vy=0;}
 function flash(){const d=$('dn');d.style.opacity=.9;setTimeout(()=>{d.style.opacity=0;},180);}
 function hurt(){if(inv>0||(window.__n6&&window.__n6.god))return;hearts--;inv=1.6;sfx('danio');flash();p.vy=11;p.jc=0;p.gr=false;p.vx*=-1;p.vz*=-1;
  if(hearts<=0){hearts=MAXH;toast('¡Sin corazones! Vuelves al último banderín');respawn();}hud();}
@@ -479,30 +513,43 @@ function step(dt){
 }
 
 const CAMD=30,CAMH=CAMD*Math.cos(Math.PI/6),CAMV=CAMD*Math.sin(Math.PI/6);   /* distancia 30 · elevación 30° */
-let last=performance.now(),phase=0;
+let last=performance.now(),phase=0,fsec=2;
+let pan=null,slowT=0;const SLOWD=1.4,PANR=matchMedia('(prefers-reduced-motion:reduce)').matches,sm=(a,b,x)=>{x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x);};
 let acc=0;const FD=1/60,V1=new T.Vector3(),V2=new T.Vector3();
-function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000);last=now;acc+=dt;let ns=0;while(acc>=FD&&ns<6){if(!paused)t+=FD;if(run&&!paused)step(FD);acc-=FD;ns++;}if(ns>=6)acc=0;
+function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000);last=now;acc+=dt;let ns=0;let ts=1;if(slowT>0){slowT-=dt;const el=SLOWD-slowT;ts=slowT>0?(el<.6?.3:.3+.7*sm(0,1,(el-.6)/.8)):1;}
+ while(acc>=FD&&ns<6){const fs=FD*ts;if(!paused)t+=fs;if(run&&!paused)step(fs);acc-=FD;ns++;}if(ns>=6)acc=0;
  /* cámara de diorama: fija a 45° y elevada 30° (la perspectiva 2:1 en que están pintadas las islas y los puentes), mirando un poco hacia el fondo */
  const sy=Math.sin(yaw),cyw=Math.cos(yaw);
- cx+=(p.x-cx)*Math.min(1,5*dt);cy+=(p.y+2.5-cy)*Math.min(1,3.5*dt);cz+=(p.z-cz)*Math.min(1,5*dt);
- cam.position.set(cx+sy*CAMH,cy+CAMV,cz+cyw*CAMH);cam.lookAt(cx-sy*3,cy+1.5,cz-cyw*3);cam.updateMatrixWorld();
+ let pw=0;if(pan){pan.t+=dt;if(pan.t>=pan.d)pan=null;else pw=sm(0,.8,pan.t)*(1-sm(2.1,3.2,pan.t));}
+ const gx=pan?p.x+(pan.x-p.x)*.5*pw:p.x,gz=pan?p.z+(pan.z-p.z)*.5*pw:p.z,gy_=pan?p.y+(pan.y-p.y)*.5*pw:p.y,zf=1-.08*pw;
+ cx+=(gx-cx)*Math.min(1,5*dt);cy+=(gy_+2.5-cy)*Math.min(1,3.5*dt);cz+=(gz-cz)*Math.min(1,5*dt);
+ cam.position.set(cx+sy*CAMH*zf,cy+CAMV*zf,cz+cyw*CAMH*zf);cam.lookAt(cx-sy*3,cy+1.5,cz-cyw*3);cam.updateMatrixWorld();
  const rv=V1.setFromMatrixColumn(cam.matrixWorld,0),uv=V2.setFromMatrixColumn(cam.matrixWorld,1);
  for(const m of [pA,pB,pC]){m.position.set(cx,cy*.35+m.geometry.parameters.height*.38,cz);}
  pB.position.y-=8;pC.position.y-=16;
  for(const m of BB)m.quaternion.copy(cam.quaternion);hero.quaternion.copy(cam.quaternion);
  /* héroe */
- const spd=Math.hypot(p.vx,p.vz);let set='idle',fr=Math.floor(t*8)%HT.idle.length;
+ const spd=Math.hypot(p.vx,p.vz);let set='idle',fr=Math.floor(t*8)%HT.idle.length,FO=null,fl=p.dir,bob=0,sway=0;
  if(!p.gr){if(p.vy>2){set='rise';fr=Math.floor((JV-p.vy)/5);}else{set='fall';fr=p.vy>-5?0:p.vy>-16?1:2;}}
  else if(p.landT>0){set='land';fr=p.landT>.07?0:1;}
  else if(spd>1){set='run';phase+=spd*dt*1.5;fr=Math.floor(phase)%HT.run.length;}
- fr=Math.max(0,Math.min(HT[set].length-1,fr));const F=HT[set][fr],tx=F.tex;hero.material.map=tx;p.sq*=Math.pow(.001,dt);
+ fr=Math.max(0,Math.min(HT[set].length-1,fr));
+ if(PERSP){/* hacia dónde camina en PANTALLA: arriba = se aleja (espalda), abajo = viene hacia ti (frente) */
+  if(spd>1){const c_=Math.cos(yaw),s_=Math.sin(yaw),a_=Math.atan2(p.vx*c_-p.vz*s_,-(p.vx*s_+p.vz*c_));let d_=a_-fsec*Math.PI/4;d_=Math.atan2(Math.sin(d_),Math.cos(d_));if(Math.abs(d_)>Math.PI/8+.12)fsec=(Math.round(a_/(Math.PI/4))+8)%8;}
+  const lado=fsec==2||fsec==6,sg=fsec==6?-1:1,w_=Math.abs(Math.sin(phase*Math.PI/4));
+  if(set=='run'){if(lado)fl=sg;else if(fsec==0){FO=DIR.esp[Math.floor(phase*.5)%2];bob=.05*w_;}else if(fsec==4){FO=DIR.fre[Math.floor(phase*.5)%2];bob=.05*w_;}
+   else{FO=DIR.vw[fsec];bob=.11*w_;sway=Math.sin(phase*Math.PI/4)*.07;}}
+  else if(set=='idle'){if(lado)fl=sg;else FO=DIR.vw[fsec];}
+  else if((set=='rise'||set=='fall')&&spd>1&&(fsec==0||fsec==1||fsec==7))FO=DIR.salto;}
+ const F=FO||HT[set][fr],tx=F.tex;hero.material.map=tx;p.sq*=Math.pow(.001,dt);
  const iw=tx.image?tx.image.width:1,ih=tx.image?tx.image.height:1,fw=F.w||iw,fh=F.h||ih,fax=F.ax==null?fw/2:F.ax,fay=F.ay==null?fh:F.ay,
-  hh=fh*KH*(1-p.sq),ww=fw*KH*(1+p.sq*.5),offx=p.dir*(fw/2-fax)*KH,offy=(fay-fh/2)*KH*(1-p.sq);
- hero.scale.set(ww*p.dir,hh,1);hero.position.set(p.x+rv.x*offx+uv.x*offy,p.y+rv.y*offx+uv.y*offy,p.z+rv.z*offx+uv.z*offy);
+  hh=fh*KH*(1-p.sq),ww=fw*KH*(1+p.sq*.5),offx=fl*(fw/2-fax)*KH,offy=(fay-fh/2)*KH*(1-p.sq);
+ hero.scale.set(ww*fl,hh,1);hero.position.set(p.x+rv.x*offx+uv.x*offy,p.y+rv.y*offx+uv.y*offy+bob,p.z+rv.z*offx+uv.z*offy);if(sway)hero.rotateZ(sway);
  hero.material.opacity=inv>0?(Math.floor(t*16)%2?.35:1):1;
  /* isla que hay debajo del héroe: sombra de aterrizaje y orden de dibujo */
  let host=p.on,gy=-999;
  if(!host){for(const u of PL){const e=ex(u);if(p.x>e.x0-.2&&p.x<e.x1+.2&&p.z>e.z0-.2&&p.z<e.z1+.2&&u.top<=p.y+.3&&u.top>gy){gy=u.top;host=u;}}}else gy=host.top;
+ rutaUp(host);
  {const hc=host&&host.ch;RT.style.display=hc?'block':'none';if(hc){const tx=(host.ok&&!host.tmr?'✔ Reto superado · cruza el puente':TX2[hc.t](host))+'  ·  Retos '+PL.filter(u=>u.done).length+'/'+NRET;if(RT._t!==tx){RT.textContent=tx;RT._t=tx;}}
   const th=host&&!host.br?host.art.split('_')[0]:'';if(th&&th!==TINT._t){TINT._t=th;TINT.style.backgroundColor=TINTES[th]||'transparent';}}
  hero.renderOrder=host?O(host.x,host.z)+5+(ord(p.x,p.z)-ord(host.x,host.z))*.3+.1:O(p.x,p.z)+5;
@@ -537,9 +584,11 @@ function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/
    fox.material.map=ft;fox.quaternion.copy(cam.quaternion);fox.scale.set(fw*f.dir,fh,1);fox.position.set(f.x+uv.x*fh/2,f.y+uv.y*fh/2,f.z+uv.z*fh/2);fox.renderOrder=hero.renderOrder-.15;}
   if(run&&!paused&&++mmN%6===0)drawMini();
  R.render(S,cam);}
-window.__n6={p,PL:PL.filter(u=>!u.rock),ROCAS:PL.filter(u=>u.rock),EN,boss,KN,FB,CF,FOX,attack,get cofres(){return cofres;},k,st,step:dt=>{t+=dt;step(dt);},go:()=>{run=true;},get orbs(){return orbs;},get hearts(){return hearts;},god:false};
+window.__n6={solve,p,PL:PL.filter(u=>!u.rock),ROCAS:PL.filter(u=>u.rock),EN,boss,KN,FB,CF,FOX,attack,get cofres(){return cofres;},k,st,step:dt=>{t+=dt;step(dt);},go:()=>{run=true;},get orbs(){return orbs;},get hearts(){return hearts;},god:false};
 hud();requestAnimationFrame(loop);
 }
 if(q.get('auto')||q.get('perfil'))(function w(){if(!go.disabled)go.click();else setTimeout(w,100);})();
 })();
-</script></body></html>
+</script><script src="engine/ui/resultados-heroes.js?v=3"></script>
+<script src="engine/ui/resultados-niveles.js?v=1"></script>
+</body></html>

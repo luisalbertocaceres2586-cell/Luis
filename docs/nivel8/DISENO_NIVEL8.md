@@ -9,8 +9,8 @@ Si fallas `cada` tiros seguidos, **el techo baja** una fila (los shuriken sobre 
 La burbuja de al lado ("cambiar") se toca para intercambiarla con la actual.
 
 ## Mejoras propias
-- Burbuja de cristal con la gema del Festival dentro (`assets/nivel7/gemas`), bomba (grupos de 6+ regalan una) y arcoíris (premio del Pergamino).
-- Sakura (cian/magenta/verde) y Antarez (dorada/roja/blanca) se cargan al reventar su color: Sakura lanza una lluvia de kunai sobre **una fila**, Antarez un tajo de fuego de **radio 2**.
+- Los 6 colores son 6 elementos con su propia esfera (agua, cerezo, bambú, farolillo, fuego, shuriken), más la bomba (grupos de 6+ regalan una) y la arcoíris (premio del Pergamino y del capullo).
+- Sakura (agua, cerezo, bambú) y Antarez (farolillo, fuego, shuriken) se cargan al reventar su color: Sakura lanza una lluvia de kunai sobre **una fila**, Antarez un tajo de fuego de **radio 2**.
 - Pergamino del Sensei: pregunta de multiplicar cada 12 burbujas; acierto = +3 tiros y burbuja arcoíris; fallo sin castigo y se repasa al final.
 - Metas con operación ("3 × 4 burbujas cian"): tocar la meta pregunta cuántas son.
 - Obstáculos: sellos de piedra (1 o 2 golpes, se rompen con combos al lado; cristales en la Mina) y pergaminos (hay que soltarlos del techo).
@@ -45,3 +45,16 @@ Copiar un objeto de `LISTA` en `niveles.js` (mapa, tipos, movs, cada, metas, est
 ## Arte
 `assets/nivel8/LEEME.md` y `assets/CATALOGO.md` (secciones «Nivel 8 · burbujas especiales» e «Ítems comunes»). `assets/items-comunes/` tiene 8 íconos sueltos reutilizables en cualquier nivel.
 Faltan las hojas 2-5 (obstáculos/jefe, efectos, escenario por zona, interfaz): cuando lleguen se recortan igual que la Hoja 1.
+
+## Escenario y efectos por zona
+Cada zona dibuja su techo (6 módulos a lo ancho, con el contador de fallos de shuriken encima) y sus paredes (apiladas): bosque (cerezo y bambú), mina (viga con cristales y roca), cielo (nubes y piedra azul) y noche (farolillos y pilares rojos).
+Efectos: revelado de sombra, aro de la linterna, cerradura rota (al romper un sello), chispa de rebote en las paredes, remolino al florecer un capullo, humo del Oni (humo y bomba) y golpe del techo cuando baja.
+Biblioteca completa y reutilizable: `assets/nivel8/LEEME.md` y `assets/nivel8/galeria.html`.
+
+## Portales, sellos numerados y misiones (diseño)
+**Aros de viento (`e`, `f`)**: siempre en parejas del mismo carácter (`f` pinta un resplandor dorado en vez de cian). El tiro que toca un aro sale por su pareja con la misma dirección (el recorrido muestra un salto). Los aros flotan: no se rompen, no sostienen nada y nunca caen. En 8-5 a 8-8 el aro lleva a una cavidad cerrada que no se alcanza de otra forma (junto al nudo de soga o a farolillos encerrados).
+
+**Sellos numerados (`6`, `8`, `9`, `T`=10)**: se muestran como a × b (2×3, 2×4, 3×3, 2×5) y solo se rompen con un combo de EXACTAMENTE ese número de burbujas pegado a ellos. Si el combo es de otro tamaño avisan «Pide N y hiciste M». Al apuntar, un número sobre la mira dice de cuántas sería el combo (en verde si encaja con un sello vecino). Un poder (Sakura o Antarez) siempre los rompe, para que nunca se atasque el juego. Diseño: cada sello necesita un grupo vecino de n-1 burbujas del mismo color con una casilla libre al lado (lo comprueba `tests/nivel8.test.js`).
+
+**Misiones secundarias**: cada subnivel tiene 2. 1 estrella por ganar + 1 por cada misión cumplida. Tipos: `techo` (que no baje), `tiros` (tiros sobrantes), `cascada` (caída de N), `combo` (grupo de N), `poder` (usar los dos) y `cofre`. Se ven como dos estrellas bajo el lanzador (tocarlas abre la lista) y se avisan al cumplirse.
+**Cofre (`q`)**: queda en una isla; se recoge cuando cae con lo que lo sostiene (+1 tiro y puntos). Nunca en la fila 0.

@@ -17,7 +17,7 @@
   /** Solo se usa en el navegador (en Node las funciones que lo necesitan no se llaman). */
   const doc = /** @type {Document} */ (typeof document !== 'undefined' ? document : null);
   const VISTO_KEY = 'ninja_mundos_visto_v1';
-  const CSS_HREF = 'engine/ui/selector-mundos.css?v=7';
+  const CSS_HREF = 'engine/ui/selector-mundos.css?v=10';
 
   const pad = (n, w) => String(n).padStart(w || 2, '0');
   const rango = (pre, a, b, suf, w) => { const r = []; for (let i = a; i <= b; i++) r.push(pre + pad(i, w) + suf); return r; };
@@ -330,10 +330,214 @@
   }
 
   // ---------- abrir / cerrar ----------
+  // ---------- Selector en carrusel (por defecto) ----------
+  // Un mundo grande y centrado; los vecinos asoman a los lados y se cambia deslizando (o con flechas / ← →).
+  // Abajo, un mapa con TODOS los mundos numerados y su estado, para saber cuántos hay y saltar a cualquiera.
+  // Ligero: nada se precarga de golpe; las imágenes se piden solo para el mundo centrado y sus vecinos, y solo el centrado se anima.
+  // ?mundos=rejilla vuelve a la vista anterior (2 filas de tarjetas animadas).
+  const PRO = () => !/[?&]mundos=rejilla/.test(String((root.location && root.location.search) || ''));
+
+  function crearTarjetaPro(it, i, ctx) {
+    const m = it.mundo, p = it.prog, hero = HEROES[ctx.heroe] || HEROES.sakura, bloq = !!m.bloqueado || p.estado === 'bloqueado';
+    const card = el('article', 'mw-pc');
+    card.tabIndex = -1; card.setAttribute('role', 'option'); card.dataset.id = m.id; card.dataset.estado = bloq ? 'bloqueado' : p.estado;
+    card.style.setProperty('--acc', m.acento); card.style.setProperty('--acc2', m.acento2);
+    if (ctx.sig === m.id) card.dataset.sig = '1';
+    card.setAttribute('aria-label', m.nombre + (p.estado === 'completado' ? ' (terminado)' : p.estado === 'bloqueado' ? (p.candado ? ' (bloqueado: termina ' + p.requiereNombre + ')' : ' (próximamente)') : ''));
+    const lazy = (src, cls) => { const im = el('img', cls || ''); im.alt = ''; im.draggable = false; im.decoding = 'async'; im.dataset.src = src; return im; };
+
+    const esc = el('div', 'mw-pc-esc'); esc.style.setProperty('--c1', m.cielo[0]); esc.style.setProperty('--c2', m.cielo[1]);
+    const f = m.fases[0];
+    esc.style.setProperty('--s1', f.suelo[0]); esc.style.setProperty('--s2', f.suelo[1]);
+    const far = el('div', 'mw-pc-far' + (f.completo ? ' completo' : '')); far.appendChild(lazy(f.far)); esc.appendChild(far);
+    if (m.flota) esc.appendChild(lazy(m.flota, 'mw-pc-flota'));
+    if (!f.completo) esc.appendChild(el('div', 'mw-pc-suelo'));
+    (f.props || m.props || []).slice(0, 5).forEach(pr => {
+      const im = lazy(pr.img, 'mw-pc-prop' + (pr.capa === 'cerca' ? ' cerca' : '')); im.style.left = pr.x + '%'; im.style.height = Math.round((pr.h || 40) * .8) + '%'; esc.appendChild(im);
+    });
+    if (m.extra) {
+      const ex = m.extra, fr = ex.frames || [ex.img];
+      const ee = lazy(fr[0], 'mw-pc-extra ' + (ex.lado || 'der')); ee.style.setProperty('--h', ex.h || 30); esc.appendChild(ee);
+    }
+    const setH = m.heroe === 'vuela' ? { lista: hero.alfombra, fps: 3 } : { lista: hero.idle, fps: hero.idleFps || 6 };
+    const heroe = lazy(setH.lista[0], 'mw-pc-heroe' + (m.heroe === 'vuela' ? ' vuela' : '')); esc.appendChild(heroe);
+    esc.appendChild(el('div', 'mw-vig'));
+    esc.appendChild(el('div', 'mw-pc-glare'));
+    if (!bloq && m.demo) esc.appendChild(el('div', 'mw-pc-live', '<i></i>VISTA PREVIA'));
+    card.appendChild(esc);
+
+    if (m.epico) card.appendChild(el('div', 'mw-pc-epico', '<span></span>')).firstChild.textContent = m.epico;
+    card.appendChild(el('div', 'mw-pc-num', m.nivel));
+    const tags = { nuevo: '✨ NUEVO', en_curso: '▶ EN CURSO' };
+    if (tags[p.estado] && !bloq) card.appendChild(el('div', 'mw-pc-tag', tags[p.estado] + (ctx.ultimo === m.id ? ' · 🕘' : '')));
+    if (ctx.sig === m.id && p.estado !== 'completado') card.appendChild(el('div', 'mw-pc-sig', '★ RECOMENDADO'));
+    if (bloq) card.appendChild(el('div', 'mw-pc-lock', '🔒'));
+    if (p.estado === 'completado' && !bloq) {
+      const s = el('div', 'mw-pc-sello', '<b>✔</b><small>TERMINADO</small>');
+      if (!ctx.visto[m.id]) s.classList.add('nuevo');
+      card.appendChild(s);
+    }
+
+    const info = el('div', 'mw-pc-info');
+    info.appendChild(el('h2', '', '')).textContent = m.epico || m.nombre;
+    if (m.epico) info.appendChild(el('div', 'mw-pc-nom', '')).textContent = m.nombre;
+    if (p.candado) info.appendChild(el('div', 'mw-pc-req', 'Termina <b>' + p.requiereNombre + '</b> para desbloquear'));
+    else info.appendChild(el('p', '', bloq ? 'Próximamente: ' + m.lema : m.lema));
+    if (!bloq) {
+      const ch = el('div', 'mw-pc-chips');
+      ch.appendChild(el('span', '', '✖ ' + m.tablas)); ch.appendChild(el('span', '', '⏱ ' + m.duracion));
+      if (p.mejor > 0) ch.appendChild(el('span', '', '🏆 ' + p.mejor));
+      if (m.id === 'senda' && ctx.debil) ch.appendChild(el('span', 'ref', '🎯 Refuerza el ×' + ctx.debil.t));
+      ch.appendChild(el('span', 'dif', '★'.repeat(m.dificultad) + '<u>' + '★'.repeat(Math.max(0, 3 - m.dificultad)) + '</u>'));
+      info.appendChild(ch);
+    }
+    if (p.estado === 'completado' && m.id !== 'senda') info.appendChild(el('div', 'mw-pc-est', '★'.repeat(p.estrellas || 0) + '<u>' + '★'.repeat(Math.max(0, 3 - (p.estrellas || 0))) + '</u>'));
+    const go = el('button', 'mw-pc-go', bloq ? (p.candado ? '🔒 BLOQUEADO' : '🔒 PRÓXIMAMENTE') : p.estado === 'completado' ? '↻ REPETIR' : p.estado === 'en_curso' ? '▶ CONTINUAR' : '▶ JUGAR');
+    go.type = 'button'; go.tabIndex = -1; info.appendChild(go);
+    card.appendChild(info);
+    return { m, p, bloq, card, esc, heroe, go, demo: null, sprites: [{ el: heroe, lista: setH.lista, fps: setH.fps, t: 0 }], anims: [], vis: true, part: null };
+  }
+
+  function montarPro(rootEl, items, ctx, perfil, opts, pid, bg, sig) {
+    rootEl.classList.add('mw-pro');
+    const total = items.length, tarjetas = items.map((it, i) => crearTarjetaPro(it, i, ctx));
+    const stage = el('div', 'mw-pro-stage'), track = el('div', 'mw-pro-track');
+    track.setAttribute('role', 'listbox'); track.setAttribute('aria-label', 'Mundos');
+    tarjetas.forEach(t => track.appendChild(t.card)); stage.appendChild(track);
+    const flecha = dir => { const b = el('button', 'mw-pro-fl ' + (dir < 0 ? 'izq' : 'der'), dir < 0 ? '‹' : '›'); b.type = 'button'; b.setAttribute('aria-label', dir < 0 ? 'Mundo anterior' : 'Mundo siguiente'); b.onclick = e => { e.stopPropagation(); ir(cur + dir, true); }; stage.appendChild(b); return b; };
+    const bIzq = flecha(-1), bDer = flecha(1);
+    rootEl.appendChild(stage);
+
+    const mapa = el('nav', 'mw-pro-mapa'); mapa.setAttribute('aria-label', 'Todos los mundos');
+    const cuenta = el('div', 'mw-pro-cuenta'); mapa.appendChild(cuenta);
+    const fila = el('div', 'mw-pro-nodos'), ESTADO = { completado: 'terminado', en_curso: 'en curso', bloqueado: 'bloqueado', nuevo: 'nuevo' };
+    const nodos = items.map((it, i) => {
+      const w = el('div', 'mw-pro-nw'), b = el('button', 'mw-pro-nodo', '<b>' + (i + 1) + '</b>'); b.type = 'button'; b.dataset.estado = (it.mundo.bloqueado || it.prog.estado === 'bloqueado') ? 'bloqueado' : it.prog.estado;
+      b.style.setProperty('--acc', it.mundo.acento); b.setAttribute('aria-label', 'Mundo ' + (i + 1) + ': ' + it.mundo.nombre + ' (' + (ESTADO[it.prog.estado] || 'nuevo') + ')');
+      b.title = it.mundo.nombre; if (it.mundo.id === sig) b.dataset.sig = '1';
+      b.onclick = e => { e.stopPropagation(); ir(i, true); };
+      w.appendChild(b); fila.appendChild(w); return b;
+    });
+    mapa.appendChild(fila); rootEl.appendChild(mapa);
+    rootEl.appendChild(el('footer', 'mw-pie', 'Desliza para cambiar de mundo · <kbd>←</kbd> <kbd>→</kbd> · <kbd>Enter</kbd> para jugar'));
+    rootEl.appendChild(el('div', 'mw-iris', '<small>PREPÁRATE</small><h2></h2><div class="mw-carga"><i></i></div>'));
+    ['keydown', 'keyup', 'keypress'].forEach(ev => rootEl.addEventListener(ev, e => e.stopPropagation()));
+    doc.body.appendChild(rootEl);
+
+    R = { sonar: false, pro: true, root: rootEl, track, tarjetas, perfil, opts, bg, ctx, timers: /** @type {number[]} */ ([]), io: null, raf: 0, lanzando: false, onKey: /** @type {((e: KeyboardEvent) => void) | null} */ (null),
+      fondo(idx) { Array.prototype.forEach.call(bg.children, (b, k) => { if (Math.abs(k - idx) <= 1 && !b.style.backgroundImage && b.dataset.bg) b.style.backgroundImage = b.dataset.bg; b.classList.toggle('on', k === idx); }); } };
+
+    let cur = -1, tick = 0, ultimoGiro = 0;
+    const gap = () => parseFloat(root.getComputedStyle(track).columnGap) || 20;
+    function cargarCerca(i) {
+      [i - 1, i, i + 1].forEach(k => { const t = tarjetas[k]; if (!t || t.cargada) return; t.cargada = true;
+        t.card.querySelectorAll('img[data-src]').forEach(im => { im.src = im.dataset.src; im.removeAttribute('data-src'); }); });
+    }
+    // Vista previa en vivo: una mini-partida real (PreviewMundos) en el mundo centrado y precargada en sus vecinos. Solo el centrado se anima; el resto queda en pausa.
+    function demos(i) {
+      const PM = root.PreviewMundos; if (!PM) return;
+      tarjetas.forEach((t, k) => {
+        const cerca = Math.abs(k - i) <= 1 && !t.bloq && !reducido();
+        if (cerca && !t.demo) { try { t.demo = PM.montar(t.esc, t.card, t.m, ctx.heroe, { pausa: () => reducido() }); } catch (e) { t.demo = null; } }
+        if (t.demo) { t.demo.visible(k === i); if (!cerca) { t.demo.destruir(); t.demo = null; } }
+      });
+    }
+    function activar(i) {
+      demos(i);
+      tarjetas.forEach((t, k) => {
+        const on = k === i; t.card.classList.toggle('act', on); t.card.tabIndex = on ? 0 : -1; t.card.setAttribute('aria-selected', on ? 'true' : 'false');
+        if (on && t.m.particulas && !t.part && !reducido()) { t.part = particulas(t.m.particulas, 1000 + k * 77); t.esc.insertBefore(t.part, t.esc.querySelector('.mw-vig')); }
+        if (!on && t.part) { t.part.remove(); t.part = null; }
+      });
+    }
+    function fijar(i) {
+      const antes = cur; cur = i; activar(i); cargarCerca(i); R.fondo(i);
+      nodos.forEach((n, k) => { n.classList.toggle('on', k === i); if (k === i) n.setAttribute('aria-current', 'true'); else n.removeAttribute('aria-current'); });
+      const it = items[i]; cuenta.innerHTML = 'Mundo <b>' + (i + 1) + '</b> de <b>' + total + '</b> · <span></span>'; cuenta.querySelector('span').textContent = it.mundo.epico || it.mundo.nombre;
+      bIzq.classList.toggle('off', i <= 0); bDer.classList.toggle('off', i >= total - 1);
+      if (antes >= 0 && R.sonar) SND.mover();
+      const t = tarjetas[i];
+      if (t.card.querySelector('.mw-pc-sello.nuevo') && !t.sellado) { t.sellado = true; setTimeout(() => { if (R && R.root === rootEl) { SND.sello(); chispas(t.card); } }, 450); }
+    }
+    function medir() {
+      tick = 0; const c = track.getBoundingClientRect(), cx = c.left + c.width / 2; let mejor = 0, md = 1e9;
+      tarjetas.forEach((t, i) => {
+        const b = t.card.getBoundingClientRect(), ad = Math.abs((b.left + b.width / 2 - cx) / (b.width + gap()));
+        const sg = (b.left + b.width / 2 - cx) / (b.width + gap());
+        t.card.style.setProperty('--s', (1 - Math.min(1, ad) * .2).toFixed(3)); t.card.style.setProperty('--o', (ad <= 1 ? 1 - ad * .55 : Math.max(0, .45 - (ad - 1) * .45)).toFixed(2)); t.card.style.setProperty('--r', Math.max(-1, Math.min(1, sg)).toFixed(3));
+        if (ad < md) { md = ad; mejor = i; }
+      });
+      if (mejor !== cur) fijar(mejor);
+    }
+    function ir(i, suave) {
+      i = Math.max(0, Math.min(total - 1, i)); const t = tarjetas[i]; cargarCerca(i);
+      t.card.scrollIntoView({ behavior: suave && !reducido() ? 'smooth' : 'auto', inline: 'center', block: 'nearest' });
+    }
+    track.addEventListener('scroll', () => { if (!tick) tick = root.requestAnimationFrame(medir); }, { passive: true });
+    root.addEventListener('resize', () => medir());
+
+    // rueda del mouse (vertical) = pasar de mundo; arrastre con mouse; toque ya desliza solo (scroll-snap)
+    track.addEventListener('wheel', e => { if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return; e.preventDefault(); const n = Date.now(); if (n - ultimoGiro < 260) return; ultimoGiro = n; ir(cur + (e.deltaY > 0 ? 1 : -1), true); }, { passive: false });
+    // inclinación 3D de la tarjeta centrada según el mouse + brillo que la sigue (solo con puntero fino)
+    track.addEventListener('pointermove', e => {
+      if (e.pointerType !== 'mouse' || reducido() || dr) return; const c = tarjetas[cur] && tarjetas[cur].card; if (!c) return;
+      const r = c.getBoundingClientRect(), nx = ((e.clientX - r.left) / r.width - .5) * 2, ny = ((e.clientY - r.top) / r.height - .5) * 2;
+      c.style.setProperty('--tx', Math.max(-1, Math.min(1, nx)).toFixed(2)); c.style.setProperty('--ty', Math.max(-1, Math.min(1, ny)).toFixed(2));
+      c.style.setProperty('--gx', ((nx + 1) * 50).toFixed(0) + '%'); c.style.setProperty('--gy', ((ny + 1) * 50).toFixed(0) + '%');
+    });
+    track.addEventListener('pointerleave', () => { tarjetas.forEach(t => { t.card.style.removeProperty('--tx'); t.card.style.removeProperty('--ty'); }); });
+    let dr = null, arrastro = false;
+    track.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.button !== 0) return; dr = { x: e.clientX, sl: track.scrollLeft, mov: false }; });
+    rootEl.addEventListener('pointermove', e => { if (!dr) return; const dx = e.clientX - dr.x; if (!dr.mov && Math.abs(dx) > 6) { dr.mov = true; track.classList.add('arr'); } if (dr.mov) track.scrollLeft = dr.sl - dx; });
+    rootEl.addEventListener('pointerup', () => { if (dr && dr.mov) { arrastro = true; setTimeout(() => { arrastro = false; }, 60); track.classList.remove('arr'); setTimeout(() => ir(cur, true), 0); } dr = null; });
+    track.addEventListener('click', e => { if (arrastro) { e.stopPropagation(); e.preventDefault(); } }, true);
+
+    tarjetas.forEach((t, i) => {
+      t.card.addEventListener('click', () => { if (i === cur) elegir(t); else ir(i, true); });
+      t.go.addEventListener('click', e => { e.stopPropagation(); if (i === cur) elegir(t); });
+    });
+
+    const onKey = e => {
+      if (!R || R.root !== rootEl) return;
+      if (R.panel) { if (e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); cerrarPanel(); return; } if (e.key !== 'Tab') { e.stopImmediatePropagation(); if (e.key === 'Enter' || e.key === ' ') return; e.preventDefault(); } return; }
+      e.stopImmediatePropagation(); if (R.lanzando) { e.preventDefault(); return; }
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); ir(cur + 1, true); }
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); ir(cur - 1, true); }
+      else if (e.key === 'Home') { e.preventDefault(); ir(0, true); } else if (e.key === 'End') { e.preventDefault(); ir(total - 1, true); }
+      else if (e.key === 'Enter' || e.key === ' ') { if (doc.activeElement && doc.activeElement.closest && doc.activeElement.closest('.mw-top')) return; e.preventDefault(); elegir(tarjetas[cur]); }
+      else if (/^[1-9]$/.test(e.key) && tarjetas[+e.key - 1]) { e.preventDefault(); ir(+e.key - 1, true); }
+      else if (e.key === 'Escape' && opts.cerrable) { e.preventDefault(); cerrar(); }
+    };
+    root.addEventListener('keydown', onKey, true); R.onKey = onKey;
+
+    // el mundo centrado respira: su héroe mueve el reposo (solo él, unas 8 veces por segundo)
+    (HEROES[ctx.heroe] || HEROES.sakura).idle.forEach(u => { const im = new Image(); im.src = u; });
+    R.timers.push(root.setInterval(() => {
+      if (doc.hidden || reducido() || !tarjetas[cur] || R.lanzando || tarjetas[cur].card.classList.contains('demo-on')) return;
+      tarjetas[cur].sprites.forEach(s => { if (!s.el.src || s.lista.length < 2) return; s.t += .125 * s.fps; const f = s.lista[Math.floor(s.t) % s.lista.length]; if (s.last !== f) { s.last = f; s.el.src = f; } });
+    }, 125));
+
+    const first = Math.max(0, tarjetas.findIndex(t => t.m.id === sig));
+    cargarCerca(first); fijar(first); R.fondo(first);
+    root.requestAnimationFrame(() => { ir(first, false); root.requestAnimationFrame(medir); });
+    setTimeout(() => { if (R) R.sonar = true; }, 900);
+    if (root.NJ_PRECARGA && sig) root.NJ_PRECARGA.mundo(sig);   // baja en segundo plano el arte del próximo nivel
+
+    const guiaKey = 'mw_guia_v2_' + pid; let vista = false; try { vista = root.localStorage.getItem(guiaKey) === '1'; } catch (e) { /* ignorar */ }
+    if (!vista && perfil && !reducido()) {
+      const g = el('div', 'mw-pro-guia', '👆 Desliza para ver los mundos · toca <b>JUGAR</b>'); rootEl.insertBefore(g, rootEl.querySelector('.mw-pro-mapa'));
+      const quitar = () => { g.classList.add('fuera'); setTimeout(() => g.remove(), 400); try { root.localStorage.setItem(guiaKey, '1'); } catch (e) { /* ignorar */ } };
+      R.timers.push(root.setTimeout(quitar, 9000)); track.addEventListener('pointerdown', quitar, { once: true }); rootEl.addEventListener('keydown', quitar, { once: true });
+    }
+    const vistos = {}; items.forEach(it => { if (it.prog.estado === 'completado') vistos[it.mundo.id] = true; });
+    if (perfil) guardarVisto(pid, vistos);
+    return R;
+  }
+
   function abrir(opts) {
     if (!doc) return; opts = opts || {};
     cerrar(true); asegurarCss();
-    if (!precargado && !opts._pre) {
+    if (!PRO() && !precargado && !opts._pre) {
       quitarCarga();
       const heroeP = (opts.perfil && opts.perfil.avatar === 'kage') ? 'kage' : (opts.heroe === 'kage' ? 'kage' : 'sakura');
       const l = el('div', 'mw-root mw-ini', '<div class="mw-ini-c"><div class="mw-ini-s">✦</div><b>Preparando mundos…</b><div class="mw-bar"><i></i></div></div>');
@@ -353,7 +557,7 @@
     const ctx = { debil: tablaDebil(perfil), heroe: heroeId, sig, visto, ultimo: perfil && perfil.mundos && perfil.mundos.ultimo };
 
     const rootEl = el('div', 'mw-root'); rootEl.setAttribute('role', 'dialog'); rootEl.setAttribute('aria-label', 'Elige tu mundo');
-    const bg = el('div', 'mw-bg'); items.forEach((it, i) => { const b = el('i'); b.style.backgroundImage = 'url("' + it.mundo.fases[0].far + '")'; bg.appendChild(b); });
+    const bg = el('div', 'mw-bg'); items.forEach((it, i) => { const b = el('i'); const u = 'url("' + it.mundo.fases[0].far + '")'; if (PRO()) b.dataset.bg = u; else b.style.backgroundImage = u; bg.appendChild(b); });
     rootEl.appendChild(bg);
 
     const jugables = items.filter(x => !x.mundo.bloqueado && !x.mundo.fueraDeProgreso), hechos = jugables.filter(x => x.prog.estado === 'completado').length;
@@ -403,6 +607,7 @@
     }
     if (opts.cerrable) { const x = el('button', 'mw-x', '✕'); x.type = 'button'; x.setAttribute('aria-label', 'Cerrar'); x.onclick = () => cerrar(); top.appendChild(x); }
     rootEl.appendChild(top);
+    if (PRO()) { root.requestAnimationFrame(() => { const bi = pr.querySelector('.mw-bar i'); if (bi) bi.style.width = (jugables.length ? Math.round(hechos / jugables.length * 100) : 0) + '%'; }); return montarPro(rootEl, items, ctx, perfil, opts, pid, bg, sig); }
 
     const track = el('div', 'mw-track'); track.setAttribute('role', 'listbox');
     rootEl.classList.add('mw-rejilla'); track.style.setProperty('--cols', String(Math.max(1, Math.ceil(items.length / 2)))); track.style.setProperty('--rows', '2');   // vista en 2 filas; en vertical el CSS pasa a 2 columnas
@@ -583,7 +788,7 @@
     t.card.classList.add('mw-elegida'); R.root.classList.add('mw-lanza');
     const perfil = R.perfil, opts = R.opts;
     try { if (perfil && root.Perfiles) root.Perfiles.actualizar(perfil.id, q => { q.mundos = q.mundos || {}; q.mundos.ultimo = t.m.id; }); } catch (e) {}
-    const espera = reducido() ? 80 : 1750;
+    const espera = reducido() ? 80 : (R.pro ? 800 : 1750);
     setTimeout(() => {
       mostrarCarga(t.m.nombre, t.m.acento2);      // primero la pantalla de carga, luego se quita el selector: nunca se ve la elección de personaje
       cerrar(true);

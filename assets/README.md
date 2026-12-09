@@ -1,5 +1,7 @@
 # Biblioteca de arte — Ninja Multiplicación
 
+> 🔎 **Buscador de TODAS las imágenes (con metadatos): abre [`banco.html`](banco.html)** · índice para el código: `banco-arte.json` + `engine/core/banco-arte.js` · resumen: [`BANCO.md`](BANCO.md) · guía: `docs/BANCO_DE_ARTE.md`. Se regenera con `npm run banco`.
+
 > **Índice maestro con la descripción, tamaño, uso y etiquetas de CADA imagen: [`CATALOGO.md`](CATALOGO.md) (para personas) y `catalogo.json` (para programas).**
 > `environment/catalog.json` es el detalle técnico de los sprites de entornos (anclas y alturas de superficie).
 
@@ -26,7 +28,7 @@ assets/
 │   ├── levels/nivel1/         arte exclusivo del nivel 1 (montañas lejanas y nubes) + nubes.js
 │   ├── props/{nature,structures,water,bridges,lights,crystals,objects,islands,decor}/   decorados
 │   └── sky/{sun_moon,clouds,clouds_warm,storm,wind,vortex,fx}/   cielo y efectos
-├── nivel8/              Arte del Mundo 8 «Burbujas Ninja»: burbujas/ (8 burbujas especiales) y _hojas/ (hojas originales) (+ LEEME.md)
+├── nivel8/              Arte del Mundo 8 «Burbujas Ninja» (50 imágenes): burbujas/{elementales,especiales}, escenario (techos y paredes), efectos, interactivos, _hojas (originales) · abre galeria.html para buscar
 ├── items-comunes/       8 íconos sueltos reutilizables (burbuja, gema, estrella, cubo, corazón, rayo, poción, imán)
 ├── nivel2/              Arte del Nivel 2 «Surf de Dunas»: obstaculos, enemigos, jefes, companero, vehiculos, poderes, objetos, tablas, compuertas, extras (+ manifest.js, galeria.html)
 ├── _originales/hud/     archivos de arte tal como se recibieron (hojas y GIF) para volver a recortar

@@ -2,9 +2,11 @@
    · Nivel completado (S3): salta (pose salto) y aterriza celebrando (victoria) con su aura de color y un estallido.
    · Fin de la sesión (SWIN): los dos ninjas hacen su movimiento (giro / ataque), luego celebran junto a un anillo de poder.
    · Game over (S4): Sakura queda cabizbaja (idle, apagada); Antarez se desvanece en sombras con humo oscuro.
-   Solo añade una capa detrás del panel (z-index -1); no toca los botones ni la lógica. Respeta prefers-reduced-motion. Se oculta en pantallas angostas. */
+   Solo añade una capa detrás del panel (z-index -1); no toca los botones ni la lógica. Respeta prefers-reduced-motion. En pantallas pequeñas se hace más chico y se pega a la esquina. */
 (function () {
   'use strict';
+  // Entorno sin navegador completo (pruebas con DOM de mentira): no hace nada.
+  if (typeof document === 'undefined' || typeof window === 'undefined' || !document.head || typeof document.head.appendChild !== 'function') return;
   const A = 'assets/intro-2026/';
   const CARP = { mario: 'sakura', peach: 'kage' };
   const calm = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -31,7 +33,7 @@
     '@keyframes rhBaja{50%{translate:-50% 2.5%}}' +
     '@keyframes rhFiesta{50%{translate:-50% -3%}}' +
     '@keyframes rhSube{0%{translate:-50% 8%;opacity:.15}50%{opacity:.85}100%{translate:-50% -14%;opacity:0}}' +
-    '@media (max-width:760px),(max-height:430px){.rh{display:none}}' +
+    '@media (max-width:760px),(max-height:430px){.rh{height:min(40vh,250px);opacity:.92}.rh.izq{left:-3%}.rh.der{right:-3%}}' +
     '@media (prefers-reduced-motion:reduce){.rh *,.rh{animation:none!important}}';
   document.head.appendChild(s);
 
@@ -45,7 +47,13 @@
   function quitar(pant) { pant.querySelectorAll('.rh').forEach(e => { clearTimeout(e.__t1); clearTimeout(e.__t2); e.remove(); }); }
   const poner = (d, id, n) => { const p = d.querySelector('.p'); p.src = pose(id, n); };
   const boom = d => { const f = d.querySelector('.f'); f.classList.remove('go'); void f.offsetWidth; f.classList.add('go'); };
-  const heroe = () => { let c = 'mario'; try { c = (typeof _char !== 'undefined' && _char) || document.getElementById('S0').dataset.sel || 'mario'; } catch (e) { } return c === 'peach' ? 'peach' : 'mario'; };
+  const heroe = () => {
+    let c = 'mario';
+    try { c = (typeof _char !== 'undefined' && _char) || ''; } catch (e) { }
+    if (!c) { try { const pf = window.Perfiles && window.Perfiles.activo(); if (pf) c = pf.avatar === 'kage' ? 'peach' : 'mario'; } catch (e) { } }
+    if (!c) { try { c = document.getElementById('S0').dataset.sel; } catch (e) { } }
+    return c === 'peach' ? 'peach' : 'mario';
+  };
 
   function nivelCompleto(pant) {
     const id = heroe(), d = nuevo(pant, id, 'izq', calm ? '' : 'salta');
@@ -86,6 +94,8 @@
       was = now;
     }).observe(el, { attributes: true, attributeFilter: ['class'] });
   });
+  /* para otras pantallas (niveles 2, 5, 6…): window.HeroeResultado.ganar(contenedor) / perder / festejar / quitar */
+  window.HeroeResultado = { ganar: nivelCompleto, perder: derrota, festejar: sesionCompleta, quitar };
   const TIENE = { mario: ['salto', 'victoria', 'idle', 'giro'], peach: ['salto', 'victoria', 'sombra', 'idle', 'ataque'] };   // solo las poses que existen
   ['mario', 'peach'].forEach(id => TIENE[id].forEach(n => { setTimeout(() => { const i = new Image(); i.src = pose(id, n); }, 4000); }));
 })();
