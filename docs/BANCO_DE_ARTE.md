@@ -48,5 +48,5 @@ const img = BancoArte.imagen(BancoArte.urls(oni)[0]);                         //
 
 ## Agregar imágenes nuevas
 1. Guarda el PNG en la carpeta de su nivel y categoría (`assets/nivelN/<categoria>/nombre_variante.png`, minúsculas, sin tildes; animaciones `nombre_1.png … nombre_8.png`). Arte para varios niveles: `assets/items-comunes/`, `assets/effects/`, `assets/environment/…`.
-2. Descríbela (opcional, mejora la búsqueda) en `assets/catalogo.json` o en una tabla del `LEEME.md` de su carpeta: `| \`archivo.png\` | **Nombre.** descripción | uso | tamaño |`.
+2. Descríbela (mejora la búsqueda) en `assets/descripciones.json` (clave = ruta sin extensión: `{"nombre", "descripcion", "etiquetas"}`), en `assets/catalogo.json` o en una tabla del `LEEME.md` de su carpeta. Hoy **todas** las imágenes tienen descripción escrita mirándolas; las nuevas sin describir salen con una automática a partir del nombre.
 3. `npm run webp` (crea el `.webp` si ahorra) → `npm run banco` → `npm run precache`.
