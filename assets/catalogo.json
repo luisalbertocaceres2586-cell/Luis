@@ -5037,7 +5037,7 @@
   "grupo": "Nivel 8 · objetos interactivos",
   "nombre": "Aro de viento",
   "descripcion": "Anillo de viento azul con nubes y hojas verdes girando.",
-  "uso": "Portal de entrada o salida, corriente de aire.",
+  "uso": "Mundo 8: portal. El tiro entra por un aro y sale por su pareja (por parejas del mismo carácter en el mapa). Portal de entrada o salida, corriente de aire.",
   "etiquetas": [
    "aro",
    "viento",
@@ -5049,7 +5049,7 @@
    256
   ],
   "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
-  "usado_en": "sin usar todavía (listo para cualquier nivel)"
+  "usado_en": "nivel8.html"
  },
  {
   "ruta": "assets/nivel8/interactivos/orbe_cristal_azul.png",

@@ -118,6 +118,53 @@ ok('humo del Oni: se disuelve al reventar una vecina', () => {
   const E = L.crear(base(['11h......', '........']), 5); E.cargas.antarez = 100; L.usarPoder(E, 'antarez', 0, 0); assert.ok(E.rows[0].every(p => !p));
 });
 
+console.log('Aros de viento, sellos numerados, cofres y misiones');
+const apuntar = (E, r, c) => { for (let a = -1.35; a <= 1.35; a += 0.002) { const t = L.trayectoria(E, a); if (t.r === r && t.c === c) return a; } return null; };
+ok('aros de viento: el tiro entra por uno y sale por su pareja, y el aro nunca cae ni se rompe', () => {
+  const E = L.crear(base(['.........', '........', 'e........', '........', '....e....']), 5);
+  const t = L.trayectoria(E, 0); const salto = t.path.find(p => p.salto);
+  assert.ok(salto, 'debe haber un salto de portal'); assert.deepStrictEqual(salto.hasta, [2, 0]); assert.strictEqual(t.r, 0);
+  E.cargas.antarez = 100; L.usarPoder(E, 'antarez', 4, 4); assert.ok(E.rows[4][4] && E.rows[4][4].s === 'aro', 'el poder no rompe el aro');
+  const pasos = []; L.caidas(E, pasos, 1); assert.ok(E.rows[2][0] && E.rows[4][4], 'los aros no caen aunque floten');
+});
+ok('aros de viento: un aro sin pareja se comporta como pared (el tiro no se pierde)', () => {
+  const E = L.crear(base(['.........', '........', '.........', '........', '....e....']), 5);
+  const t = L.trayectoria(E, 0); assert.ok(!t.path.some(p => p.salto)); assert.ok(t.r >= 0 && t.c >= 0);
+});
+ok('sello numerado: se rompe solo con un combo del tamaño exacto a su lado', () => {
+  const mapa = ['..0......', '.0......', '..0......', '..6.....', '..11.....', '.111....'];
+  const E = L.crear(base(mapa), 5); fija(E, 1, 2); assert.strictEqual(E.piedrasIni, 1);
+  const a = apuntar(E, 5, 4); assert.notStrictEqual(a, null, 'debe poder apuntarse a (5,4)'); assert.strictEqual(L.tamGrupo(E, a), 6);
+  const r = L.disparar(E, a); assert.ok(r.pasos.some(p => p.t === 'piedra' && p.celdas.some(o => o.hp <= 0)), 'el sello debe romperse'); assert.strictEqual(E.piedras, 1);
+});
+ok('sello numerado: con otro tamaño no se rompe y avisa cuánto se pedía', () => {
+  const mapa = ['..0......', '.0......', '..0......', '..8.....', '..11.....', '.111....'];
+  const E = L.crear(base(mapa), 5); fija(E, 1, 2); const a = apuntar(E, 5, 4); assert.strictEqual(L.tamGrupo(E, a), 6);
+  const r = L.disparar(E, a); const no = r.pasos.find(p => p.t === 'sellonNo'); assert.ok(no, 'debe avisar'); assert.strictEqual(no.celdas[0].pedido, 8); assert.strictEqual(no.celdas[0].hecho, 6);
+  assert.ok(E.rows[3][2] && E.rows[3][2].k === 'sellon');
+});
+ok('sello numerado: un poder lo rompe aunque el número no encaje (así nunca se atasca el juego)', () => {
+  const E = L.crear(base(['..0......', '.0......', '..0......', '..9.....']), 5); E.cargas.antarez = 100; L.usarPoder(E, 'antarez', 3, 2); assert.ok(!(E.rows[3] && E.rows[3][2])); assert.strictEqual(E.piedras, 1);
+});
+ok('cofre: se recoge al caer, regala un tiro y puntos, y no se rompe con poderes', () => {
+  const E = L.crear(base(['..0......', '.0......', '..0......', '..q.....'], { obj: [{ k: 'puntos', n: 9e9 }] }), 5);
+  assert.strictEqual(E.cofresIni, 1); const m = E.movs; E.cargas.antarez = 100; const r = L.usarPoder(E, 'antarez', 2, 2);
+  assert.ok(r.pasos.some(p => p.t === 'cofre'), 'el cofre cae y se recoge'); assert.strictEqual(E.cofres, 1); assert.strictEqual(E.movs, m + 1);
+  const F = L.crear(base(['..0......', '.0......', '..0......', '..q.....']), 5); F.cargas.sakura = 100; L.usarPoder(F, 'sakura', 3, 2); assert.strictEqual(F.cofres, 0, 'el poder no rompe el cofre');
+});
+ok('misiones: cada una cumplida suma una estrella (1 por ganar + hasta 2)', () => {
+  const nv = base(['..0......', '.0......', '..0......', '..p.....'], { obj: [{ k: 'perg' }], misiones: [{ k: 'techo' }, { k: 'poder' }] });
+  const E = L.crear(nv, 5); E.cargas.sakura = 100; E.cargas.antarez = 100; L.usarPoder(E, 'antarez', 2, 2);
+  assert.strictEqual(E.estado, 'ganado'); let pm = L.progresoMisiones(E); assert.strictEqual(pm[0].hecho, true); assert.strictEqual(pm[1].hecho, false); assert.strictEqual(L.estrellas(E), 2);
+  const F = L.crear(nv, 5); F.techoBajo = 1; F.poderes.sakura = F.poderes.antarez = true; F.estado = 'ganado'; assert.strictEqual(L.estrellas(F), 2);
+  const G = L.crear(nv, 5); G.estado = 'ganado'; G.poderes.sakura = G.poderes.antarez = true; assert.strictEqual(L.estrellas(G), 3);
+});
+ok('misiones: cascada, combo, tiros y cofre se miden con lo que pasó en la partida', () => {
+  const nv = base(['0........'], { misiones: [{ k: 'cascada', n: 4 }, { k: 'combo', n: 5 }, { k: 'tiros', n: 3 }, { k: 'cofre' }] }); const E = L.crear(nv, 5);
+  E.mejorCaida = 4; E.mejorGrupo = 4; E.estado = 'ganado'; const m = L.progresoMisiones(E);
+  assert.deepStrictEqual(m.map(x => x.hecho), [true, false, true, false]);
+});
+
 console.log('Pergamino del Sensei');
 ok('acertar da +3 lanzamientos y burbuja arcoíris; fallar no castiga y se repasa', () => {
   const E = L.crear(base(['?????????', '????????']), 3); E.sabio = L.CARGA_SABIO; assert.ok(L.sabioListo(E));
@@ -141,9 +188,22 @@ N.LISTA.forEach(niv => ok(niv.id + ' · ' + niv.nombre + ' se gana', () => {
   let gano = 0; for (let s = 1; s <= 8 && !gano; s++) { const E = jugar(niv, s * 97 + 3); if (E.estado === 'ganado') gano = L.estrellas(E) || 1; }
   assert.ok(gano, niv.id + ' no se pudo ganar en 8 partidas automáticas');
 }));
-ok('hay 4 zonas, 8 subniveles y cada uno apunta a una zona existente con sus 3 umbrales de estrellas', () => {
+ok('diseño: cada sello numerado tiene al lado un grupo de n-1 del mismo color con una casilla libre (se puede romper)', () => {
+  N.LISTA.forEach(l => { const E = L.crear(l, 7); let hubo = 0;
+    E.rows.forEach((f, r) => f.forEach((p, c) => { if (!p || p.k !== 'sellon') return; hubo++; let ok2 = false;
+      L.vecinos(E, r, c).forEach(([a, b]) => { const q = E.rows[a][b]; if (!q || q.k !== 'g' || ok2) return; const vis = new Set([a * 100 + b]), pila = [[a, b]]; let libre = false;
+        while (pila.length) { const [x, y] = pila.pop(); L.vecinos(E, x, y).forEach(([i, j]) => { const z = E.rows[i][j]; if (z && z.k === 'g' && z.t === q.t && !vis.has(i * 100 + j)) { vis.add(i * 100 + j); pila.push([i, j]); } }); const o = L.impar(E, x); const bajo = [[x + 1, y + (o ? 0 : -1)], [x + 1, y + (o ? 1 : 0)]]; bajo.forEach(([i, j]) => { if (j >= 0 && j < L.ancho(E, i) && !(E.rows[i] && E.rows[i][j])) libre = true; }); }
+        if (vis.size === p.n - 1 && libre) ok2 = true; });
+      assert.ok(ok2, l.id + ': el sello ' + p.n + ' en (' + r + ',' + c + ') no tiene un grupo vecino de ' + (p.n - 1)); }));
+    if (l.mapa.join('').match(/[689T]/)) assert.ok(hubo > 0, l.id); });
+});
+ok('diseño: los aros van por parejas (exactamente 2 por letra) y los cofres/pergaminos nunca están en el techo', () => {
+  N.LISTA.forEach(l => { const cuenta = {}; l.mapa.join('').split('').forEach(ch => { if (ch === 'e' || ch === 'f') cuenta[ch] = (cuenta[ch] || 0) + 1; });
+    Object.keys(cuenta).forEach(k => assert.strictEqual(cuenta[k], 2, l.id + ': aro ' + k)); assert.ok(!/[pq]/.test(l.mapa[0]), l.id + ': nada de p/q en la fila 0'); });
+});
+ok('hay 4 zonas, 8 subniveles y cada uno apunta a una zona existente con 2 misiones secundarias', () => {
   assert.strictEqual(N.ZONAS.length, 4); assert.strictEqual(N.LISTA.length, 8);
-  N.LISTA.forEach(l => { assert.ok(N.ZONAS[l.zona], l.id); assert.strictEqual(l.estrellas.length, 3); assert.ok(l.dialogo.sakura && l.dialogo.antarez); });
+  N.LISTA.forEach(l => { assert.ok(N.ZONAS[l.zona], l.id); assert.strictEqual(l.misiones.length, 2, l.id + ' debe tener 2 misiones'); assert.ok(l.dialogo.sakura && l.dialogo.antarez); });
   assert.strictEqual(N.siguiente('8-8'), null); assert.strictEqual(N.siguiente('8-1').id, '8-2');
 });
 console.log('\n' + n + ' pruebas OK');
