@@ -1,4 +1,5 @@
-/* Retos de ingenio del Nivel 1 (v2): puente de bambú, estanque de piedras, santuario de espejos, balanza del dojo, sendero de múltiplos, jardín de lotos, linternas y sombras del guardián.
+/* Retos de ingenio del Nivel 1 (v3): puente de bambú, estanque de piedras, santuario de espejos, balanza del dojo, linternas, sombras del guardián, sendero de múltiplos, jardín de lotos
+ * y los 4 nuevos: camino de las losas (Sakura camina en Z), taller de sellos (secuencias), pozo de los frascos y candado del sensei.
  * Los DATOS los genera gen-nivel.js (elementos 'reto' + muros 'reja' y el tramo 'puenteSeg'); la lógica pura está en retos-logica.js;
  * las ventanas de pensar (puente, estanque, espejos, balanza, sendero, lotos) están en retos-paneles.js. Este archivo simula lo que pasa EN el mundo
  * (linternas que se golpean, guardián que mira, puente que se arma, rejas que se abren) y lo dibuja con las hojas de assets/nivel1/retos/.
@@ -19,8 +20,27 @@
     'roca', 'roca_musgo', 'estanque_vacio', 'estanque_lleno', 'losa', 'loto', 'pilar_runas', 'farol_piedra',
     'espejo_a', 'espejo_b', 'cristal_off', 'cristal_on', 'emisor', 'rayo_h', 'pilar_bloq', 'base_giro',
     'bal_brazo', 'bal_plato_i', 'bal_plato_d', 'pesa_1', 'pesa_2', 'pesa_5', 'pesa_10', 'bal_soporte'];
-  const im = {}; let cargando = false;
-  function cargar() { if (cargando) return; cargando = true; NOM.forEach(n => { const i = new Image(); i.onload = () => { im[n] = i; }; i.onerror = () => console.warn('[retos] falta', n); i.src = A + n + '.png'; }); }
+  // arte reutilizado de otros niveles: burbujas elementales del Nivel 8, objetos del Nivel 1 y los cuadros de Sakura en perspectiva (los del Nivel 6)
+  const SIMB = ['fuego', 'agua', 'bambu', 'shuriken', 'cerezo', 'bomba', 'arcoiris', 'farolillo'];
+  const EXTRA = { pedestal_off: 'assets/nivel1/puzzles/pedestal_off.png', pedestal_on: 'assets/nivel1/puzzles/pedestal_on.png', caja_piedra: 'assets/nivel1/puzzles/caja_piedra.png',
+    frasco_luz: 'assets/nivel1/objetos_extra/frasco_luz.png', llave_dorada: 'assets/nivel1/objetos_extra/llave_dorada.png', maestro_sensei: 'assets/nivel1/objetos_extra/maestro_sensei.png', cartel_flecha: 'assets/nivel1/decorado_extra/cartel_flecha.png', losa_runas: 'assets/nivel1/terreno_extra/losa_runas.png' };
+  SIMB.forEach(n => { EXTRA['bur_' + n] = 'assets/nivel8/burbujas/elementales/burbuja_' + n + '.png'; });
+  const SAKURA_Z = ['vista_frente', 'vista_espalda', 'vista_lado_der', 'vista_lado_izq', 'vista_tres_cuartos_der_frente', 'vista_tres_cuartos_izq_frente', 'vista_tres_cuartos_der_espalda', 'vista_tres_cuartos_izq_espalda',
+    'espalda_correr_a', 'espalda_correr_b', 'frente_correr_a', 'frente_correr_b', 'run_lado_01', 'run_lado_02', 'run_lado_03', 'run_lado_04', 'run_lado_05', 'run_lado_06', 'run_lado_07', 'run_lado_08'];
+  const im = {}; let cargando = false, cargandoSakura = false;
+  function cargarSakuraZ() {   // los 20 cuadros de Sakura en 8 direcciones; sus anclas (pies) salen del manifest de assets/characters/sakura_persp
+    if (cargandoSakura) return; const PM = window.SAKURA_PERSP_MANIFEST;
+    if (!PM) { if (typeof document === 'undefined') return; cargandoSakura = true; const sc = document.createElement('script'); sc.src = 'assets/characters/sakura_persp/manifest.js'; sc.onload = () => { cargandoSakura = false; if (window.SAKURA_PERSP_MANIFEST) cargarSakuraZ(); }; sc.onerror = () => console.warn('[retos] falta el manifest de Sakura'); document.head.appendChild(sc); return; }
+    cargandoSakura = true; const ix = {}; Object.keys(PM.views).forEach(v => { ix[PM.views[v].file.replace('.png', '')] = PM.views[v]; });
+    Object.keys(PM.animations).forEach(a => PM.animations[a].frames.forEach(f => { ix[f.file.replace('.png', '')] = f; }));
+    SAKURA_Z.forEach(n => { const d = ix[n]; if (!d) return; const i = /** @type {any} */ (new Image()); i.onload = () => { i.ax = d.ax * i.width / d.w; i.ay = d.ay * i.height / d.h; im['sk_' + n] = i; }; i.onerror = () => console.warn('[retos] falta Sakura', n); i.src = PM.base + n + '.webp'; });
+  }
+  function cargar() {
+    if (cargando) return; cargando = true;
+    NOM.forEach(n => { const i = new Image(); i.onload = () => { im[n] = i; }; i.onerror = () => console.warn('[retos] falta', n); i.src = A + n + '.png'; });
+    Object.keys(EXTRA).forEach(n => { const i = new Image(); i.onload = () => { im[n] = i; }; i.onerror = () => console.warn('[retos] falta', n); i.src = EXTRA[n]; });
+    cargarSakuraZ();
+  }
   P.imagenes = im; P.cargar = cargar;
   cargar();   // precarga inmediata: así todo está listo cuando el jugador llega al reto
 
@@ -28,7 +48,7 @@
   const ease = k => 1 - Math.pow(1 - clamp(k, 0, 1), 3);
   const sfx = (n, a) => { try { if (window.N1sfx && window.N1sfx[n]) window.N1sfx[n](a); } catch (e) { /* un sonido que falla no rompe el juego */ } };
   const TITULO = { puente: '¡PUENTE LISTO! El bambú aguanta', estanque: '¡ESTANQUES RELLENOS! Se abre la reja', espejos: '¡LA LUZ LLEGÓ A TODOS LOS CRISTALES! Se abre la reja',
-    balanza: '¡BALANZA EN EQUILIBRIO! Se abre la reja', sendero: '¡CAMINO DESPEJADO! Se abre la reja', lotos: '¡EL JARDÍN FLORECIÓ! Se abre la reja', linternas: '¡LAS LINTERNAS TE OBEDECEN! Se abre la reja', sigilo: '¡PASASTE SIN QUE TE VIERAN! Se abre la reja' };
+    balanza: '¡BALANZA EN EQUILIBRIO! Se abre la reja', losasz: '¡CAMINO COMPLETO! Se abre la reja', secuencias: '¡SELLOS COMPLETOS! Se abre la reja', trasvase: '¡MEDIDA EXACTA! Se abre la reja', candado: '¡CANDADO ABIERTO! Se abre la reja', sendero: '¡CAMINO DESPEJADO! Se abre la reja', lotos: '¡EL JARDÍN FLORECIÓ! Se abre la reja', linternas: '¡LAS LINTERNAS TE OBEDECEN! Se abre la reja', sigilo: '¡PASASTE SIN QUE TE VIERAN! Se abre la reja' };
 
   // ---------- utilidades ----------
   // OJO: el cronómetro de cada reto es r.tm. Nunca usar r.t: es el TIPO del elemento ('reto') y pisarlo lo saca del nivel.
@@ -58,7 +78,7 @@
     s.items.push({ x: x + 150, y: G - 90, tipo: 'corazon', tomado: false });
   }
   P.resolver = resolver;
-  const consola = ['puente', 'estanque', 'espejos', 'balanza', 'sendero', 'lotos'];
+  const consola = ['puente', 'estanque', 'espejos', 'balanza', 'losasz', 'secuencias', 'trasvase', 'candado', 'sendero', 'lotos'];
   const cercano = () => { const h = S().h; return retos().find(r => consola.indexOf(r.tipo) >= 0 && !r.resuelto && !(r.tipo === 'puente' && r.armando) && Math.abs(r.x - h.x) < 200); };
 
   // ---------- simulación ----------
@@ -237,6 +257,25 @@
       const cs = Math.cos(ang), sn = Math.sin(ang);
       dib('bal_plato_i', x - L * cs, pivY - L * sn + 98, 62); dib('bal_plato_d', x + L * cs, pivY + L * sn + 98, 62);
       if (s.retoCerca === r) etiquetaE(x, G - 250, 'BALANZA', s);
+    } else if (r.tipo === 'losasz') {   // tres losas en el suelo con los primeros números de la regla y un cartel
+      const v = r.plan.etapas[0].valores, ok = r.resuelto;
+      for (let i = 0; i < 3; i++) { const lx = x - 120 + i * 120, ly = G + 8 - (i === 1 ? 6 : 0); c.save(); c.translate(lx, ly); c.scale(1, .62); if (ok) c.filter = 'hue-rotate(60deg) brightness(1.1)'; dib('losa', 0, 0, 108); c.restore();
+        c.save(); c.font = 'bold 26px Lilita One,Inter,sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.shadowColor = '#000'; c.shadowBlur = 5; c.fillStyle = ok ? '#bfffd0' : '#fff'; c.fillText(String(v[i]), lx, ly - 36); c.restore(); }
+      dib('cartel_flecha', x + 150, G + 6, 90);
+      if (s.retoCerca === r) etiquetaE(x, G - 170, 'CAMINAR POR LAS LOSAS', s);
+    } else if (r.tipo === 'secuencias') {   // pedestal con tres burbujas del Nivel 8 que flotan
+      dib(r.resuelto ? 'pedestal_on' : 'pedestal_off', x, G + 8, 120);
+      const it = r.plan[0].items; for (let i = 0; i < 3; i++) { const bx = x - 84 + i * 84, by = G - 150 + Math.sin(t * 2 + i * 1.3) * 8; dib('bur_' + it[i], bx, by, 70, { a: r.resuelto ? 1 : .92 }); }
+      if (s.retoCerca === r) etiquetaE(x, G - 270, 'ARMAR LOS SELLOS', s);
+    } else if (r.tipo === 'trasvase') {   // estanque y dos frascos
+      c.save(); c.translate(x - 20, G + 4); c.scale(1, .62); dib(r.resuelto ? 'estanque_lleno' : 'estanque_vacio', 0, 0, 170); c.restore();
+      dib('frasco_luz', x + 120, G + 6 + Math.sin(t * 2) * 2, 70); dib('frasco_luz', x + 175, G + 6 + Math.sin(t * 2 + 1) * 2, 52);
+      if (s.retoCerca === r) etiquetaE(x, G - 190, 'MEDIR LITROS', s);
+    } else if (r.tipo === 'candado') {   // cofre de piedra con la llave dorada y el sensei
+      dib('caja_piedra', x, G + 6, 130); const ky = G - 150 + Math.sin(t * 2.4) * 7;
+      if (r.resuelto) { c.save(); c.globalCompositeOperation = 'lighter'; c.fillStyle = 'rgba(255,226,122,.35)'; c.beginPath(); c.arc(x, ky + 30, 60, 0, 7); c.fill(); c.restore(); }
+      dib('llave_dorada', x, ky + 60, 62, { rot: Math.sin(t * 1.5) * .12 }); dib('maestro_sensei', x + 170, G + 6, 110);
+      if (s.retoCerca === r) etiquetaE(x, G - 250, 'ABRIR EL CANDADO', s);
     }
   }
   function dibujarLinternas(r, s) {
@@ -296,7 +335,7 @@
     retos().forEach(r => { if (r.tipo === 'lotos' && Math.abs(r.x - s.h.x) < 1100) [-135, 135].forEach(d => L.push({ x: r.x + d, y: G - 60, r: r.resuelto ? 230 : 70 })); });   // los lotos florecidos alumbran la cueva
     retos().forEach(r => { if (r.tipo !== 'linternas' || Math.abs(r.x - s.h.x) > 1100) return; r.xs.forEach((x, i) => { const on = r.enc && r.enc[i] > 0 || r.resuelto; L.push({ x, y: G - 190, r: on ? 210 : 95 }); }); });
   };
-  // contador "Retos n/N": aparece al acercarte al primero y se queda; se pone dorado al completarlos todos
+  // contador "Retos n/total": aparece al acercarte al primero y se queda; se pone dorado al completarlos todos
   P.hud = function (c, caja) {
     const s = S(); if (!s) return; const rs = retos(); if (!rs.length) return;
     // semáforo del sigilo siempre a la vista: el guardián puede quedar fuera de pantalla al inicio del tramo
