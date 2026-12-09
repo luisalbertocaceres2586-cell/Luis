@@ -1,0 +1,4080 @@
+{
+ "_leeme": "Descripciones escritas mirando cada imagen. Clave = ruta sin extensión (vale para .png y .webp). Las lee tools/generar_banco_arte.js (npm run banco). clave_codigo = nombre con que el código la usa.",
+ "assets/embebidas/01abc11723": {
+  "nombre": "Lobo rojo corriendo",
+  "descripcion": "Lobo oscuro con brillo rojo corriendo.",
+  "etiquetas": [
+   "lobo",
+   "perro",
+   "enemigo",
+   "correr"
+  ],
+  "clave_codigo": "_BN_dog_walk"
+ },
+ "assets/embebidas/0243eed429": {
+  "nombre": "Tubo de lava",
+  "descripcion": "Columna oscura con lava saliendo por arriba y abajo.",
+  "etiquetas": [
+   "tubo",
+   "columna",
+   "lava",
+   "obstaculo"
+  ],
+  "clave_codigo": "_BL_lvPipe"
+ },
+ "assets/embebidas/027715569e": {
+  "nombre": "Portal 6 (agua) cerrado",
+  "descripcion": "Remolino de agua en calma con corales.",
+  "etiquetas": [
+   "portal",
+   "agua",
+   "mar",
+   "cerrado",
+   "mundo"
+  ],
+  "clave_codigo": "portal_06_cerrado"
+ },
+ "assets/embebidas/02ffa1f23c": {
+  "nombre": "Cuervo sombra muriendo (1)",
+  "descripcion": "Cuervo morado oscuro cayendo.",
+  "etiquetas": [
+   "cuervo",
+   "enemigo",
+   "volador",
+   "muerte"
+  ],
+  "clave_codigo": "_BN_crow_die1"
+ },
+ "assets/embebidas/03addc3d40": {
+  "nombre": "Ninja negro corriendo (7/11)",
+  "descripcion": "Cuadro 7 de 11 de la carrera del ninja negro chibi de banda roja y espada dorada.",
+  "etiquetas": [
+   "ninja",
+   "negro",
+   "correr",
+   "cuadro"
+  ],
+  "clave_codigo": "_B_blackRun6"
+ },
+ "assets/embebidas/04387bc434": {
+  "nombre": "Hongo rojo de tubo",
+  "descripcion": "Criatura roja redonda con ojos grandes.",
+  "etiquetas": [
+   "enemigo",
+   "rojo"
+  ],
+  "clave_codigo": "en_tubeGoomba"
+ },
+ "assets/embebidas/04a951b907": {
+  "nombre": "Humo morado",
+  "descripcion": "Nube de humo morado oscuro.",
+  "etiquetas": [
+   "humo",
+   "efecto",
+   "morado"
+  ],
+  "clave_codigo": "fx_smoke2"
+ },
+ "assets/embebidas/05f2294d68": {
+  "nombre": "Lobo rojo muriendo (2)",
+  "descripcion": "Lobo oscuro desapareciendo en brillo rojo.",
+  "etiquetas": [
+   "lobo",
+   "perro",
+   "enemigo",
+   "muerte"
+  ],
+  "clave_codigo": "_BN_dog_die2"
+ },
+ "assets/embebidas/064ccc4b93": {
+  "nombre": "Samurái azul caminando",
+  "descripcion": "Samurái espectral azul con armadura caminando.",
+  "etiquetas": [
+   "samurai",
+   "enemigo",
+   "caminar",
+   "azul"
+  ],
+  "clave_codigo": "_BN2_samurai_walk"
+ },
+ "assets/embebidas/06cdfdde6c": {
+  "nombre": "Kage — salto 2/5",
+  "descripcion": "Cuadro 2 de 5: Kage saltando con bufanda roja al viento.",
+  "etiquetas": [
+   "kage",
+   "salto",
+   "heroe",
+   "cuadro",
+   "chibi"
+  ],
+  "clave_codigo": "black_jump_1"
+ },
+ "assets/embebidas/077a95eee2": {
+  "nombre": "Bola de nieve",
+  "descripcion": "Bola de nieve con cara enojada.",
+  "etiquetas": [
+   "enemigo",
+   "nieve",
+   "hielo"
+  ],
+  "clave_codigo": "en_snowball"
+ },
+ "assets/embebidas/07d8155c20": {
+  "nombre": "Jefe 5: vórtice morado herido",
+  "descripcion": "Vórtice con resplandor rojo y morado (herido).",
+  "etiquetas": [
+   "jefe",
+   "vortice",
+   "herido"
+  ],
+  "clave_codigo": "boss_5_herido"
+ },
+ "assets/embebidas/07e3df1225": {
+  "nombre": "Kage — ataque 3/5",
+  "descripcion": "Cuadro 3 de 5: Kage (ninja negro de ojos rojos) atacando con remolino de energía roja.",
+  "etiquetas": [
+   "kage",
+   "ataque",
+   "heroe",
+   "cuadro",
+   "chibi"
+  ],
+  "clave_codigo": "black_atk_2"
+ },
+ "assets/embebidas/08a9daffca": {
+  "nombre": "Kage — carrera 3/11",
+  "descripcion": "Cuadro 3 de 11: Kage corriendo con estela roja.",
+  "etiquetas": [
+   "kage",
+   "correr",
+   "heroe",
+   "cuadro",
+   "chibi"
+  ],
+  "clave_codigo": "black_run_2"
+ },
+ "assets/embebidas/08b7b2ad36": {
+  "nombre": "Pétalo de cerezo 4",
+  "descripcion": "Pétalo rosado de cerezo.",
+  "etiquetas": [
+   "petalo",
+   "sakura",
+   "rosado",
+   "particula"
+  ],
+  "clave_codigo": "_BP_petal4"
+ },
+ "assets/embebidas/0942abc020": {
+  "nombre": "Orbe de energía morado (mediano)",
+  "descripcion": "Esfera de energía magenta mediana.",
+  "etiquetas": [
+   "energia",
+   "orbe",
+   "morado",
+   "efecto"
+  ],
+  "clave_codigo": "energy_1"
+ },
+ "assets/embebidas/09ebb1f645": {
+  "nombre": "Kage — salto 1/5",
+  "descripcion": "Cuadro 1 de 5: Kage saltando con bufanda roja al viento.",
+  "etiquetas": [
+   "kage",
+   "salto",
+   "heroe",
+   "cuadro",
+   "chibi"
+  ],
+  "clave_codigo": "black_jump_0"
+ },
+ "assets/embebidas/0a277d8d31": {
+  "nombre": "Aura azul y roja",
+  "descripcion": "Anillo de energía en llamas azul y roja (aura circular de poder).",
+  "etiquetas": [
+   "aura",
+   "anillo",
+   "azul",
+   "rojo",
+   "efecto"
+  ],
+  "clave_codigo": "_BIN_aura_bluered"
+ },
+ "assets/embebidas/0b38b0ae4b": {
+  "nombre": "Babosa verde arrastrándose",
+  "descripcion": "Babosa verde moviéndose.",
+  "etiquetas": [
+   "babosa",
+   "enemigo",
+   "caminar",
+   "verde"
+  ],
+  "clave_codigo": "_BN2_babosa_walk"
+ },
+ "assets/embebidas/0bfa73493e": {
+  "nombre": "Jefe 6: demonio de magma herido",
+  "descripcion": "Demonio de magma con más fuego (herido).",
+  "etiquetas": [
+   "jefe",
+   "demonio",
+   "magma",
+   "herido"
+  ],
+  "clave_codigo": "boss_6_herido"
+ },
+ "assets/embebidas/0d51c91ed4": {
+  "nombre": "Plataforma de coral",
+  "descripcion": "Plataforma con corales y cristales de colores.",
+  "etiquetas": [
+   "plataforma",
+   "coral",
+   "mar"
+  ],
+  "clave_codigo": "plat_coral"
+ },
+ "assets/embebidas/0d914d2ee3": {
+  "nombre": "Ninja rosa corriendo (6/12)",
+  "descripcion": "Cuadro 6 de 12 de la carrera de la ninja rosa chibi de coleta.",
+  "etiquetas": [
+   "ninja",
+   "rosa",
+   "correr",
+   "cuadro"
+  ],
+  "clave_codigo": "_B_pinkRun5"
+ },
+ "assets/embebidas/0e6e3fa33d": {
+  "nombre": "Tajo azul",
+  "descripcion": "Estela de corte de espada azul brillante.",
+  "etiquetas": [
+   "tajo",
+   "corte",
+   "espada",
+   "efecto",
+   "azul"
+  ],
+  "clave_codigo": "_BIN_slash_fx"
+ },
+ "assets/embebidas/0e89a918ef": {
+  "nombre": "Poder: estrella",
+  "descripcion": "Insignia con estrella dorada brillante.",
+  "etiquetas": [
+   "poder",
+   "icono",
+   "estrella",
+   "insignia"
+  ],
+  "clave_codigo": "_BPW_star"
+ },
+ "assets/embebidas/0eec398255": {
+  "nombre": "Poder: fantasma",
+  "descripcion": "Insignia morada con espectro encapuchado.",
+  "etiquetas": [
+   "poder",
+   "icono",
+   "fantasma",
+   "insignia"
+  ],
+  "clave_codigo": "_BPW_ghost"
+ },
+ "assets/embebidas/0ef5dea568": {
+  "nombre": "Araña oscura muriendo (2)",
+  "descripcion": "Restos verdes de la araña al desaparecer, cuadro 2.",
+  "etiquetas": [
+   "arana",
+   "enemigo",
+   "muerte"
+  ],
+  "clave_codigo": "_BN2_arana_die2"
+ },
+ "assets/embebidas/10a884407f": {
+  "nombre": "Plataforma de obsidiana",
+  "descripcion": "Plataforma de piedra negra morada.",
+  "etiquetas": [
+   "plataforma",
+   "obsidiana"
+  ],
+  "clave_codigo": "plat_obsidian"
+ },
+ "assets/embebidas/122e258cda": {
+  "nombre": "Ninja negro corriendo (8/11)",
+  "descripcion": "Cuadro 8 de 11 de la carrera del ninja negro chibi de banda roja y espada dorada.",
+  "etiquetas": [
+   "ninja",
+   "negro",
+   "correr",
+   "cuadro"
+  ],
+  "clave_codigo": "_B_blackRun7"
+ },
+ "assets/embebidas/130a8032e1": {
+  "nombre": "Cristal de hielo",
+  "descripcion": "Grupo de cristales de hielo azul.",
+  "etiquetas": [
+   "cristal",
+   "hielo",
+   "decorado"
+  ],
+  "clave_codigo": "icecrystal"
+ },
+ "assets/embebidas/134562ec01": {
+  "nombre": "Jefe 2: gólem de hielo",
+  "descripcion": "Gólem de cristales de hielo azul.",
+  "etiquetas": [
+   "jefe",
+   "golem",
+   "hielo",
+   "cristal"
+  ],
+  "clave_codigo": "boss_2_normal"
+ },
+ "assets/embebidas/13ee138cc5": {
+  "nombre": "Polvo y hojas al viento",
+  "descripcion": "Ráfaga de polvo con hojitas verdes.",
+  "etiquetas": [
+   "polvo",
+   "viento",
+   "hojas",
+   "efecto"
+  ],
+  "clave_codigo": "_BP_dusteffect2"
+ },
+ "assets/embebidas/143d5974e8": {
+  "nombre": "Plataforma de hielo",
+  "descripcion": "Plataforma de hielo azul.",
+  "etiquetas": [
+   "plataforma",
+   "hielo"
+  ],
+  "clave_codigo": "plat_ice"
+ },
+ "assets/embebidas/14cc8978d9": {
+  "nombre": "Plomero de gorra roja (reposo)",
+  "descripcion": "Personaje de gorra y camisa roja con overol azul, de pie. Se parece a Mario de Nintendo: personaje con derechos de autor, conviene reemplazarlo antes de publicar.",
+  "etiquetas": [
+   "personaje",
+   "antiguo",
+   "reemplazar"
+  ],
+  "clave_codigo": "src"
+ },
+ "assets/embebidas/157b8fcffd": {
+  "nombre": "Kunai mediano",
+  "descripcion": "Kunai negro con cinta roja.",
+  "etiquetas": [
+   "kunai",
+   "arma",
+   "proyectil"
+  ],
+  "clave_codigo": "kunai_1"
+ },
+ "assets/embebidas/15ed642278": {
+  "nombre": "Cuervo sombra volando",
+  "descripcion": "Cuervo morado oscuro con alas abiertas.",
+  "etiquetas": [
+   "cuervo",
+   "enemigo",
+   "volador"
+  ],
+  "clave_codigo": "_BN_crow_walk"
+ },
+ "assets/embebidas/1653b74b65": {
+  "nombre": "Poder: distorsión del tiempo",
+  "descripcion": "Insignia con reloj dorado y flecha giratoria.",
+  "etiquetas": [
+   "poder",
+   "icono",
+   "tiempo",
+   "reloj",
+   "insignia"
+  ],
+  "clave_codigo": "_BPW_timewarp"
+ },
+ "assets/embebidas/1661b34f08": {
+  "nombre": "Plataforma de hueso",
+  "descripcion": "Plataforma de piedra azul con un hueso encima.",
+  "etiquetas": [
+   "plataforma",
+   "hueso"
+  ],
+  "clave_codigo": "plat_bone"
+ },
+ "assets/embebidas/16fa78f0df": {
+  "nombre": "Jabalí rosado",
+  "descripcion": "Jabalí rojo-rosado redondo con colmillos; enemigo que embiste.",
+  "etiquetas": [
+   "jabali",
+   "enemigo",
+   "rosado"
+  ],
+  "clave_codigo": "_BE_boar"
+ },
+ "assets/embebidas/170ba507b6": {
+  "nombre": "Plataforma de madera",
+  "descripcion": "Troncos de madera con musgo.",
+  "etiquetas": [
+   "plataforma",
+   "madera"
+  ],
+  "clave_codigo": "plat_wood"
+ },
+ "assets/embebidas/178f2d1012": {
+  "nombre": "Kage — salto 5/5",
+  "descripcion": "Cuadro 5 de 5: Kage saltando con bufanda roja al viento.",
+  "etiquetas": [
+   "kage",
+   "salto",
+   "heroe",
+   "cuadro",
+   "chibi"
+  ],
+  "clave_codigo": "black_jump_4"
+ },
+ "assets/embebidas/17b53a96ff": {
+  "nombre": "Aguja de lava",
+  "descripcion": "Roca puntiaguda volcánica con lava.",
+  "etiquetas": [
+   "lava",
+   "roca",
+   "decorado"
+  ],
+  "clave_codigo": "lavaspire"
+ },
+ "assets/embebidas/18d2b50141": {
+  "nombre": "Oni rojo herido",
+  "descripcion": "Demonio oni rojo recibiendo daño.",
+  "etiquetas": [
+   "oni",
+   "demonio",
+   "enemigo",
+   "herido",
+   "rojo"
+  ],
+  "clave_codigo": "_BN2_oni_dmg"
+ },
+ "assets/embebidas/19e21cad93": {
+  "nombre": "Jefe 6: demonio de magma",
+  "descripcion": "Demonio de magma con cuernos y corona.",
+  "etiquetas": [
+   "jefe",
+   "demonio",
+   "magma",
+   "fuego"
+  ],
+  "clave_codigo": "boss_6_normal"
+ },
+ "assets/embebidas/1a3f0d40ec": {
+  "nombre": "Ninja negro corriendo (4/11)",
+  "descripcion": "Cuadro 4 de 11 de la carrera del ninja negro chibi de banda roja y espada dorada.",
+  "etiquetas": [
+   "ninja",
+   "negro",
+   "correr",
+   "cuadro"
+  ],
+  "clave_codigo": "_B_blackRun3"
+ },
+ "assets/embebidas/1a77b5e20e": {
+  "nombre": "Sakura — carrera 10/11",
+  "descripcion": "Cuadro 10 de 11: Sakura corriendo.",
+  "etiquetas": [
+   "sakura",
+   "correr",
+   "heroe",
+   "cuadro",
+   "chibi"
+  ],
+  "clave_codigo": "pink_run_9"
+ },
+ "assets/embebidas/1c72f3ff6b": {
+  "nombre": "Poder: espejo",
+  "descripcion": "Insignia azul con espejo de mano dorado.",
+  "etiquetas": [
+   "poder",
+   "icono",
+   "espejo",
+   "insignia"
+  ],
+  "clave_codigo": "_BPW_mirror"
+ },
+ "assets/embebidas/1c92e446e0": {
+  "nombre": "Hongo enojado",
+  "descripcion": "Hongo de sombrero rojo con puntos blancos y cara enojada; enemigo caminante.",
+  "etiquetas": [
+   "hongo",
+   "enemigo",
+   "rojo"
+  ],
+  "clave_codigo": "_BE_mushroom"
+ },
+ "assets/embebidas/1d63724291": {
+  "nombre": "Kage — salto 3/5",
+  "descripcion": "Cuadro 3 de 5: Kage saltando con bufanda roja al viento.",
+  "etiquetas": [
+   "kage",
+   "salto",
+   "heroe",
+   "cuadro",
+   "chibi"
+  ],
+  "clave_codigo": "black_jump_2"
+ },
+ "assets/embebidas/1deca1ab10": {
+  "nombre": "Kage en pose",
+  "descripcion": "Ninja Kage de traje negro y bufanda morada en pose de combate con energía azul.",
+  "etiquetas": [
+   "kage",
+   "heroe",
+   "pose",
+   "ninja"
+  ],
+  "clave_codigo": "_BIN_kage_pose"
+ },
+ "assets/embebidas/1eb1a9709b": {
+  "nombre": "Jefe 7: castillo oscuro",
+  "descripcion": "Fortaleza viviente de piedra morada con corona.",
+  "etiquetas": [
+   "jefe",
+   "castillo",
+   "fortaleza",
+   "morado"
+  ],
+  "clave_codigo": "boss_7_normal"
+ },
+ "assets/embebidas/1ef529ed13": {
+  "nombre": "Polvo oscuro (ninja negro)",
+  "descripcion": "Nube de partículas oscuras y rojas al desvanecerse.",
+  "etiquetas": [
+   "polvo",
+   "humo",
+   "efecto",
+   "ninja"
+  ],
+  "clave_codigo": "_B_blackDust"
+ },
+ "assets/embebidas/1f4879c356": {
+  "nombre": "Luciérnagas",
+  "descripcion": "Puntos de luz amarilla dispersos (luciérnagas).",
+  "etiquetas": [
+   "luciernagas",
+   "luz",
+   "ambiente",
+   "efecto"
+  ],
+  "clave_codigo": "_BP_fireflies2"
+ },
+ "assets/embebidas/2000a9a47a": {
+  "nombre": "Caracol rojo",
+  "descripcion": "Caracol de concha roja con ojos saltones; enemigo lento.",
+  "etiquetas": [
+   "caracol",
+   "enemigo",
+   "rojo"
+  ],
+  "clave_codigo": "_BE_snail"
+ },
+ "assets/embebidas/209108044d": {
+  "nombre": "Pagoda en la niebla",
+  "descripcion": "Silueta azul de pagoda sobre colinas brumosas.",
+  "etiquetas": [
+   "pagoda",
+   "fondo",
+   "noche",
+   "japon"
+  ],
+  "clave_codigo": "_BP_pagoda"
+ },
+ "assets/embebidas/20fd18b265": {
+  "nombre": "Babosa verde muriendo (1)",
+  "descripcion": "Babosa verde aplastándose.",
+  "etiquetas": [
+   "babosa",
+   "enemigo",
+   "muerte",
+   "verde"
+  ],
+  "clave_codigo": "_BN2_babosa_die1"
+ },
+ "assets/embebidas/220d3e24b1": {
+  "nombre": "Jefe 3: ent del bosque herido",
+  "descripcion": "Árbol guardián con boca abierta y brillo verde (herido).",
+  "etiquetas": [
+   "jefe",
+   "arbol",
+   "bosque",
+   "herido"
+  ],
+  "clave_codigo": "boss_3_herido"
+ },
+ "assets/embebidas/22592421c9": {
+  "nombre": "Araña oscura herida",
+  "descripcion": "Araña roja y negra recibiendo daño.",
+  "etiquetas": [
+   "arana",
+   "enemigo",
+   "herido"
+  ],
+  "clave_codigo": "_BN2_arana_dmg"
+ },
+ "assets/embebidas/22ebe5c397": {
+  "nombre": "Asteroide",
+  "descripcion": "Roca espacial azul-gris pequeña.",
+  "etiquetas": [
+   "asteroide",
+   "roca",
+   "espacio"
+  ],
+  "clave_codigo": "asteroid"
+ },
+ "assets/embebidas/23e19b8b72": {
+  "nombre": "Sakura — reposo 2/4",
+  "descripcion": "Cuadro 2 de 4: Sakura de pie en reposo.",
+  "etiquetas": [
+   "sakura",
+   "reposo",
+   "heroe",
+   "cuadro",
+   "chibi"
+  ],
+  "clave_codigo": "pink_idle_1"
+ },
+ "assets/embebidas/23f0269aa8": {
+  "nombre": "Arbusto alto",
+  "descripcion": "Arbusto verde alto.",
+  "etiquetas": [
+   "arbusto",
+   "decorado",
+   "verde"
+  ],
+  "clave_codigo": "bush1"
+ },
+ "assets/embebidas/24d55c3c43": {
+  "nombre": "Llamita",
+  "descripcion": "Llama naranja con ojos.",
+  "etiquetas": [
+   "enemigo",
+   "fuego",
+   "llama"
+  ],
+  "clave_codigo": "en_fireling"
+ },
+ "assets/embebidas/2560a5008c": {
+  "nombre": "Suelo de arena",
+  "descripcion": "Bloque de arena.",
+  "etiquetas": [
+   "suelo",
+   "arena",
+   "desierto",
+   "tile"
+  ],
+  "clave_codigo": "floor_sand"
+ },
+ "assets/embebidas/26034d030b": {
+  "nombre": "Portal 8 (galaxia) abierto",
+  "descripcion": "Arco de piedra con galaxia brillante.",
+  "etiquetas": [
+   "portal",
+   "galaxia",
+   "espacio",
+   "abierto",
+   "mundo"
+  ],
+  "clave_codigo": "portal_08_abierto"
+ },
+ "assets/embebidas/265d13e16f": {
+  "nombre": "Poder: flotar",
+  "descripcion": "Insignia azul con una nube.",
+  "etiquetas": [
+   "poder",
+   "icono",
+   "flotar",
+   "nube",
+   "insignia"
+  ],
+  "clave_codigo": "_BPW_float"
+ },
+ "assets/embebidas/266541fb68": {
+  "nombre": "Samurái azul muriendo (1)",
+  "descripcion": "Samurái espectral azul deshaciéndose.",
+  "etiquetas": [
+   "samurai",
+   "enemigo",
+   "muerte",
+   "azul"
+  ],
+  "clave_codigo": "_BN2_samurai_die1"
+ },
+ "assets/embebidas/267b379abf": {
+  "nombre": "Tubo verde",
+  "descripcion": "Tubo verde clásico de plataformas.",
+  "etiquetas": [
+   "tubo",
+   "verde",
+   "obstaculo",
+   "tile"
+  ],
+  "clave_codigo": "_BT_pipeTile"
+ },
+ "assets/embebidas/26ae8af9de": {
+  "nombre": "Ninja rosa corriendo (5/12)",
+  "descripcion": "Cuadro 5 de 12 de la carrera de la ninja rosa chibi de coleta.",
+  "etiquetas": [
+   "ninja",
+   "rosa",
+   "correr",
+   "cuadro"
+  ],
+  "clave_codigo": "_B_pinkRun4"
+ },
+ "assets/embebidas/270780bd81": {
+  "nombre": "Ninja negro corriendo (9/11)",
+  "descripcion": "Cuadro 9 de 11 de la carrera del ninja negro chibi de banda roja y espada dorada.",
+  "etiquetas": [
+   "ninja",
+   "negro",
+   "correr",
+   "cuadro"
+  ],
+  "clave_codigo": "_B_blackRun8"
+ },
+ "assets/embebidas/278e40de43": {
+  "nombre": "Esqueleto",
+  "descripcion": "Esqueleto caminante.",
+  "etiquetas": [
+   "enemigo",
+   "esqueleto"
+  ],
+  "clave_codigo": "en_skeleton"
+ },
+ "assets/embebidas/27abd2d2f0": {
+  "nombre": "Cuervo sombra muriendo (2)",
+  "descripcion": "Plumas oscuras del cuervo al desaparecer.",
+  "etiquetas": [
+   "cuervo",
+   "enemigo",
+   "muerte"
+  ],
+  "clave_codigo": "_BN_crow_die2"
+ },
+ "assets/embebidas/27c710a609": {
+  "nombre": "Suelo de piedra",
+  "descripcion": "Bloque de piedra gris con musgo.",
+  "etiquetas": [
+   "suelo",
+   "piedra",
+   "tile"
+  ],
+  "clave_codigo": "floor_stone"
+ },
+ "assets/embebidas/28ef2bf019": {
+  "nombre": "Impacto mágico (2/3)",
+  "descripcion": "Destello de impacto magenta.",
+  "etiquetas": [
+   "impacto",
+   "efecto",
+   "magenta",
+   "cuadro"
+  ],
+  "clave_codigo": "impact_1"
+ },
+ "assets/embebidas/296d954abc": {
+  "nombre": "Sakura — herido 4/4",
+  "descripcion": "Cuadro 4 de 4: Sakura recibiendo daño.",
+  "etiquetas": [
+   "sakura",
+   "herido",
+   "heroe",
+   "cuadro",
+   "chibi"
+  ],
+  "clave_codigo": "pink_hurt_3"
+ },
+ "assets/embebidas/2b7a8569c2": {
+  "nombre": "Poder: imán",
+  "descripcion": "Insignia azul con imán dorado y rojo.",
+  "etiquetas": [
+   "poder",
+   "icono",
+   "iman",
+   "insignia"
+  ],
+  "clave_codigo": "_BPW_magnet"
+ },
+ "assets/embebidas/2c1108f9d5": {
+  "nombre": "Bambú verde",
+  "descripcion": "Grupo de tallos de bambú verde sobre pasto.",
+  "etiquetas": [
+   "bambu",
+   "decorado",
+   "verde"
+  ],
+  "clave_codigo": "_BJ_njBamboo"
+ },
+ "assets/embebidas/2c1e0d0005": {
+  "nombre": "Ninja rosa: tajo (1)",
+  "descripcion": "Ninja rosa preparando el tajo.",
+  "etiquetas": [
+   "ninja",
+   "rosa",
+   "ataque",
+   "tajo"
+  ],
+  "clave_codigo": "_B_pinkSlash1"
+ },
+ "assets/embebidas/2c5dedcaf2": {
+  "nombre": "Suelo de hielo",
+  "descripcion": "Bloque de hielo azul claro.",
+  "etiquetas": [
+   "suelo",
+   "hielo",
+   "tile"
+  ],
+  "clave_codigo": "floor_ice"
+ },
+ "assets/embebidas/2c722231dc": {
+  "nombre": "Kage — carrera 1/11",
+  "descripcion": "Cuadro 1 de 11: Kage corriendo con estela roja.",
+  "etiquetas": [
+   "kage",
+   "correr",
+   "heroe",
+   "cuadro",
+   "chibi"
+  ],
+  "clave_codigo": "black_run_0"
+ },
+ "assets/embebidas/2ca33e9bd9": {
+  "nombre": "Arce rojo",
+  "descripcion": "Árbol de arce con hojas rojas.",
+  "etiquetas": [
+   "arce",
+   "arbol",
+   "rojo",
+   "decorado"
+  ],
+  "clave_codigo": "_BL_lvMapleTree"
+ },
+ "assets/embebidas/2d02fd74f9": {
+  "nombre": "Sakura — ataque 6/6",
+  "descripcion": "Cuadro 6 de 6: Sakura (ninja rosa) atacando con energía rosada.",
+  "etiquetas": [
+   "sakura",
+   "ataque",
+   "heroe",
+   "cuadro",
+   "chibi"
+  ],
+  "clave_codigo": "pink_atk_5"
+ },
+ "assets/embebidas/2e07d7f4c8": {
+  "nombre": "Poder: corona",
+  "descripcion": "Corona dorada con gema azul.",
+  "etiquetas": [
+   "poder",
+   "icono",
+   "corona",
+   "dorado",
+   "insignia"
+  ],
+  "clave_codigo": "_BPW_crown"
+ },
+ "assets/embebidas/2e4a725323": {
+  "nombre": "Nube azul 1",
+  "descripcion": "Nube azul-lavanda de estilo pixel.",
+  "etiquetas": [
+   "nube",
+   "cielo",
+   "azul"
+  ],
+  "clave_codigo": "_BP_cloud1"
+ },
+ "assets/embebidas/2ea5305ed8": {
+  "nombre": "Sakura — salto 5/5",
+  "descripcion": "Cuadro 5 de 5: Sakura saltando.",
+  "etiquetas": [
+   "sakura",
+   "salto",
+   "heroe",
+   "cuadro",
+   "chibi"
+  ],
+  "clave_codigo": "pink_jump_4"
+ },
+ "assets/embebidas/2fa9d9a331": {
+  "nombre": "Bloque de roca volcánica",
+  "descripcion": "Bloque de roca oscura con lava naranja arriba y grietas brillantes.",
+  "etiquetas": [
+   "suelo",
+   "lava",
+   "terreno",
+   "bloque"
+  ],
+  "clave_codigo": "_BL_lvGround"
+ },
+ "assets/embebidas/3096bb7f92": {
+  "nombre": "Sakura — reposo 4/4",
+  "descripcion": "Cuadro 4 de 4: Sakura de pie en reposo.",
+  "etiquetas": [
+   "sakura",
+   "reposo",
+   "heroe",
+   "cuadro",
+   "chibi"
+  ],
+  "clave_codigo": "pink_idle_3"
+ },
+ "assets/embebidas/30af4f4bf4": {
+  "nombre": "Plataforma de tormenta",
+  "descripcion": "Plataforma morada con un rayo.",
+  "etiquetas": [
+   "plataforma",
+   "tormenta",
+   "rayo"
+  ],
+  "clave_codigo": "plat_storm"
+ },
+ "assets/embebidas/310e2028b7": {
+  "nombre": "Ninja negro: tajo (2)",
+  "descripcion": "Ninja negro dando un tajo de fuego naranja.",
+  "etiquetas": [
+   "ninja",
+   "negro",
+   "ataque",
+   "tajo",
+   "fuego"
+  ],
+  "clave_codigo": "_B_blackSlash2"
+ },
+ "assets/embebidas/3456310558": {
+  "nombre": "Kage — herido 4/4",
+  "descripcion": "Cuadro 4 de 4: Kage recibiendo daño con destellos rojos.",
+  "etiquetas": [
+   "kage",
+   "herido",
+   "heroe",
+   "cuadro",
+   "chibi"
+  ],
+  "clave_codigo": "black_hurt_3"
+ },
+ "assets/embebidas/345d3fa0e6": {
+  "nombre": "Portal 2 (vórtice) abierto",
+  "descripcion": "Arco de piedra con vórtice morado.",
+  "etiquetas": [
+   "portal",
+   "abierto",
+   "vortice",
+   "mundo"
+  ],
+  "clave_codigo": "portal_02_abierto"
+ },
+ "assets/embebidas/364eda5118": {
+  "nombre": "Ninja rosa corriendo (9/12)",
+  "descripcion": "Cuadro 9 de 12 de la carrera de la ninja rosa chibi de coleta.",
+  "etiquetas": [
+   "ninja",
+   "rosa",
+   "correr",
+   "cuadro"
+  ],
+  "clave_codigo": "_B_pinkRun8"
+ },
+ "assets/embebidas/365e4c6956": {
+  "nombre": "Kage — herido 1/4",
+  "descripcion": "Cuadro 1 de 4: Kage recibiendo daño con destellos rojos.",
+  "etiquetas": [
+   "kage",
+   "herido",
+   "heroe",
+   "cuadro",
+   "chibi"
+  ],
+  "clave_codigo": "black_hurt_0"
+ },
+ "assets/embebidas/375a67788c": {
+  "nombre": "Humo blanco 2",
+  "descripcion": "Nube de humo blanco.",
+  "etiquetas": [
+   "humo",
+   "efecto"
+  ],
+  "clave_codigo": "fx_smoke3"
+ },
+ "assets/embebidas/37bf654bd0": {
+  "nombre": "Panel de día con números",
+  "descripcion": "Ilustración al atardecer de un castillo japonés con números dorados flotantes; fondo de panel de intro.",
+  "etiquetas": [
+   "panel",
+   "fondo",
+   "castillo",
+   "numeros",
+   "dia"
+  ],
+  "clave_codigo": "_BIN_lightpanel"
+ },
+ "assets/embebidas/38eb82818c": {
+  "nombre": "Nube azul 3",
+  "descripcion": "Nube azul alargada.",
+  "etiquetas": [
+   "nube",
+   "cielo",
+   "azul"
+  ],
+  "clave_codigo": "_BP_cloud3"
+ },
+ "assets/embebidas/3a3f7d3852": {
+  "nombre": "Suelo de castillo",
+  "descripcion": "Bloque de ladrillos grises.",
+  "etiquetas": [
+   "suelo",
+   "castillo",
+   "ladrillo",
+   "tile"
+  ],
+  "clave_codigo": "floor_castle"
+ },
+ "assets/embebidas/3b9b125dce": {
+  "nombre": "Destello verde",
+  "descripcion": "Destello en forma de estrella verde.",
+  "etiquetas": [
+   "destello",
+   "efecto",
+   "verde"
+  ],
+  "clave_codigo": "fx_greenstar"
+ },
+ "assets/embebidas/3bdb926911": {
+  "nombre": "Proyectil de jefe: fuego",
+  "descripcion": "Bola de fuego naranja.",
+  "etiquetas": [
+   "proyectil",
+   "jefe",
+   "fuego"
+  ],
+  "clave_codigo": "bossp_fire"
+ },
+ "assets/embebidas/3bde898c60": {
+  "nombre": "Suelo de metal",
+  "descripcion": "Placa de metal gris con franjas de advertencia.",
+  "etiquetas": [
+   "suelo",
+   "metal",
+   "tile"
+  ],
+  "clave_codigo": "floor_metal"
+ },
+ "assets/embebidas/3c144a5440": {
+  "nombre": "Arquero sombra herido",
+  "descripcion": "Arquero encapuchado morado recibiendo daño.",
+  "etiquetas": [
+   "arquero",
+   "enemigo",
+   "herido",
+   "morado"
+  ],
+  "clave_codigo": "_BN2_arquero_dmg"
+ },
+ "assets/embebidas/3c49d8e8b0": {
+  "nombre": "Ninja rosa corriendo (3/12)",
+  "descripcion": "Cuadro 3 de 12 de la carrera de la ninja rosa chibi de coleta.",
+  "etiquetas": [
+   "ninja",
+   "rosa",
+   "correr",
+   "cuadro"
+  ],
+  "clave_codigo": "_B_pinkRun2"
+ },
+ "assets/embebidas/3c902bac74": {
+  "nombre": "Farola",
+  "descripcion": "Farola delgada morada.",
+  "etiquetas": [
+   "farola",
+   "luz",
+   "decorado"
+  ],
+  "clave_codigo": "lamp"
+ },
+ "assets/embebidas/3ca27f8a70": {
+  "nombre": "Poder: velocidad",
+  "descripcion": "Insignia azul con ráfagas de viento.",
+  "etiquetas": [
+   "poder",
+   "icono",
+   "velocidad",
+   "viento",
+   "insignia"
+  ],
+  "clave_codigo": "_BPW_speed"
+ },
+ "assets/embebidas/3d1cb52a43": {
+  "nombre": "Medusa",
+  "descripcion": "Medusa morada con tentáculos.",
+  "etiquetas": [
+   "enemigo",
+   "medusa",
+   "agua"
+  ],
+  "clave_codigo": "en_jellyfish"
+ },
+ "assets/embebidas/3f59e7b68e": {
+  "nombre": "Explosión roja",
+  "descripcion": "Estallido rojo y amarillo.",
+  "etiquetas": [
+   "explosion",
+   "efecto",
+   "fuego"
+  ],
+  "clave_codigo": "fx_explosion2"
+ },
+ "assets/embebidas/3fff77a76b": {
+  "nombre": "Ninja rosa agachada",
+  "descripcion": "Ninja rosa chibi de coleta agachada.",
+  "etiquetas": [
+   "ninja",
+   "rosa",
+   "agachado"
+  ],
+  "clave_codigo": "_B_pinkCrouch"
+ },
+ "assets/embebidas/40a9d56099": {
+  "nombre": "Explosión naranja",
+  "descripcion": "Estallido de fuego naranja.",
+  "etiquetas": [
+   "explosion",
+   "efecto",
+   "fuego"
+  ],
+  "clave_codigo": "fx_explosion1"
+ },
+ "assets/embebidas/414d16ef60": {
+  "nombre": "Sakura — carrera 8/11",
+  "descripcion": "Cuadro 8 de 11: Sakura corriendo.",
+  "etiquetas": [
+   "sakura",
+   "correr",
+   "heroe",
+   "cuadro",
+   "chibi"
+  ],
+  "clave_codigo": "pink_run_7"
+ },
+ "assets/embebidas/4240cb7dd9": {
+  "nombre": "Babosa verde muriendo (2)",
+  "descripcion": "Charco verde de la babosa al desaparecer.",
+  "etiquetas": [
+   "babosa",
+   "enemigo",
+   "muerte",
+   "verde"
+  ],
+  "clave_codigo": "_BN2_babosa_die2"
+ },
+ "assets/embebidas/431c14f3ed": {
+  "nombre": "Plataforma de metal",
+  "descripcion": "Plataforma metálica con franjas de advertencia.",
+  "etiquetas": [
+   "plataforma",
+   "metal"
+  ],
+  "clave_codigo": "plat_metal"
+ },
+ "assets/embebidas/432dbeb9de": {
+  "nombre": "Poder: tormenta arcoíris",
+  "descripcion": "Insignia con tornado de colores del arcoíris.",
+  "etiquetas": [
+   "poder",
+   "icono",
+   "arcoiris",
+   "tornado",
+   "insignia"
+  ],
+  "clave_codigo": "_BPW_rainbowstorm"
+ },
+ "assets/embebidas/44cc52d70f": {
+  "nombre": "Portal 1 (bosque mágico) abierto",
+  "descripcion": "Puerta de piedra con remolino morado y mariposas.",
+  "etiquetas": [
+   "portal",
+   "puerta",
+   "abierto",
+   "mundo"
+  ],
+  "clave_codigo": "portal_01_abierto"
+ },
+ "assets/embebidas/45006dfd36": {
+  "nombre": "Ninja negro: tajo (3)",
+  "descripcion": "Ninja negro con arco de fuego grande sobre la cabeza.",
+  "etiquetas": [
+   "ninja",
+   "negro",
+   "ataque",
+   "tajo",
+   "fuego"
+  ],
+  "clave_codigo": "_B_blackSlash3"
+ },
+ "assets/embebidas/452f298bb9": {
+  "nombre": "Tortuga verde caminando",
+  "descripcion": "Tortuga verde de pie.",
+  "etiquetas": [
+   "enemigo",
+   "tortuga",
+   "verde"
+  ],
+  "clave_codigo": "en_koopa"
+ },
+ "assets/embebidas/45349a0e40": {
+  "nombre": "Oni rojo muriendo (1)",
+  "descripcion": "Demonio oni rojo fornido cayendo con brillo rojo.",
+  "etiquetas": [
+   "oni",
+   "demonio",
+   "enemigo",
+   "muerte",
+   "rojo"
+  ],
+  "clave_codigo": "_BN2_oni_die1"
+ },
+ "assets/embebidas/45fe4389ec": {
+  "nombre": "Arquero sombra muriendo (1)",
+  "descripcion": "Arquero encapuchado morado cayendo con magia violeta.",
+  "etiquetas": [
+   "arquero",
+   "enemigo",
+   "muerte",
+   "morado"
+  ],
+  "clave_codigo": "_BN2_arquero_die1"
+ },
+ "assets/embebidas/47910077c8": {
+  "nombre": "Plataforma de pasto",
+  "descripcion": "Plataforma corta de tierra con pasto.",
+  "etiquetas": [
+   "plataforma",
+   "pasto",
+   "tile"
+  ],
+  "clave_codigo": "_BT_platTile"
+ },
+ "assets/embebidas/47caf4a29e": {
+  "nombre": "Sakura — salto 4/5",
+  "descripcion": "Cuadro 4 de 5: Sakura saltando.",
+  "etiquetas": [
+   "sakura",
+   "salto",
+   "heroe",
+   "cuadro",
+   "chibi"
+  ],
+  "clave_codigo": "pink_jump_3"
+ },
+ "assets/embebidas/4888c71668": {
+  "nombre": "Pétalo de cerezo 6",
+  "descripcion": "Pétalo rosado de cerezo.",
+  "etiquetas": [
+   "petalo",
+   "sakura",
+   "rosado",
+   "particula"
+  ],
+  "clave_codigo": "_BP_petal6"
+ },
+ "assets/embebidas/49537eee88": {
+  "nombre": "Estatua de perro guardián",
+  "descripcion": "Estatua de perro negro sentado con pañuelo rojo.",
+  "etiquetas": [
+   "estatua",
+   "perro",
+   "decorado"
+  ],
+  "clave_codigo": "_BL_lvDogStatue"
+ },
+ "assets/embebidas/4974b0dc1d": {
+  "nombre": "Barra delgada azul",
+  "descripcion": "Barra horizontal fina con borde azul.",
+  "etiquetas": [
+   "barra",
+   "hud",
+   "azul"
+  ],
+  "clave_codigo": "src"
+ },
+ "assets/embebidas/4a334094c7": {
+  "nombre": "Sakura — carrera 1/11",
+  "descripcion": "Cuadro 1 de 11: Sakura corriendo.",
+  "etiquetas": [
+   "sakura",
+   "correr",
+   "heroe",
+   "cuadro",
+   "chibi"
+  ],
+  "clave_codigo": "pink_run_0"
+ },
+ "assets/embebidas/4acade8d63": {
+  "nombre": "Sakura — reposo 1/4",
+  "descripcion": "Cuadro 1 de 4: Sakura de pie en reposo.",
+  "etiquetas": [
+   "sakura",
+   "reposo",
+   "heroe",
+   "cuadro",
+   "chibi"
+  ],
+  "clave_codigo": "pink_idle_0"
+ },
+ "assets/embebidas/4c0c0e32bc": {
+  "nombre": "Jefe 3: ent del bosque",
+  "descripcion": "Árbol guardián de hojas verdes con ojos verdes.",
+  "etiquetas": [
+   "jefe",
+   "arbol",
+   "bosque",
+   "ent"
+  ],
+  "clave_codigo": "boss_3_normal"
+ },
+ "assets/embebidas/4c31ede24d": {
+  "nombre": "Kage — carrera 4/11",
+  "descripcion": "Cuadro 4 de 11: Kage corriendo con estela roja.",
+  "etiquetas": [
+   "kage",
+   "correr",
+   "heroe",
+   "cuadro",
+   "chibi"
+  ],
+  "clave_codigo": "black_run_3"
+ },
+ "assets/embebidas/4dcd7ba9a7": {
+  "nombre": "Ninja negro corriendo (3/11)",
+  "descripcion": "Cuadro 3 de 11 de la carrera del ninja negro chibi de banda roja y espada dorada.",
+  "etiquetas": [
+   "ninja",
+   "negro",
+   "correr",
+   "cuadro"
+  ],
+  "clave_codigo": "_B_blackRun2"
+ },
+ "assets/embebidas/4de225cf8b": {
+  "nombre": "Jefe 4: espíritu de agua herido",
+  "descripcion": "Espíritu de agua con cara enojada (herido).",
+  "etiquetas": [
+   "jefe",
+   "agua",
+   "espiritu",
+   "herido"
+  ],
+  "clave_codigo": "boss_4_herido"
+ },
+ "assets/embebidas/4e13482cf4": {
+  "nombre": "Suelo de oro",
+  "descripcion": "Bloque de roca dorada.",
+  "etiquetas": [
+   "suelo",
+   "oro",
+   "dorado",
+   "tile"
+  ],
+  "clave_codigo": "floor_gold"
+ },
+ "assets/embebidas/4e9717c889": {
+  "nombre": "Kage — ataque 1/5",
+  "descripcion": "Cuadro 1 de 5: Kage (ninja negro de ojos rojos) atacando con remolino de energía roja.",
+  "etiquetas": [
+   "kage",
+   "ataque",
+   "heroe",
+   "cuadro",
+   "chibi"
+  ],
+  "clave_codigo": "black_atk_0"
+ },
+ "assets/embebidas/4f23fb188a": {
+  "nombre": "Plataforma larga de pasto",
+  "descripcion": "Plataforma delgada de tierra con pasto verde.",
+  "etiquetas": [
+   "plataforma",
+   "pasto",
+   "larga"
+  ],
+  "clave_codigo": "_BJ_njPlatLong"
+ },
+ "assets/embebidas/4f94f04318": {
+  "nombre": "Sakura — herido 2/4",
+  "descripcion": "Cuadro 2 de 4: Sakura recibiendo daño.",
+  "etiquetas": [
+   "sakura",
+   "herido",
+   "heroe",
+   "cuadro",
+   "chibi"
+  ],
+  "clave_codigo": "pink_hurt_1"
+ },
+ "assets/embebidas/50722d6b0b": {
+  "nombre": "Ninja rosa: tajo (2)",
+  "descripcion": "Ninja rosa con arco de energía rosada.",
+  "etiquetas": [
+   "ninja",
+   "rosa",
+   "ataque",
+   "tajo"
+  ],
+  "clave_codigo": "_B_pinkSlash2"
+ },
+ "assets/embebidas/507b183aa6": {
+  "nombre": "Jefe 7: castillo oscuro herido",
+  "descripcion": "Fortaleza oscura con brillo rojo (herido).",
+  "etiquetas": [
+   "jefe",
+   "castillo",
+   "herido"
+  ],
+  "clave_codigo": "boss_7_herido"
+ },
+ "assets/embebidas/51670ab8b6": {
+  "nombre": "Sello rojo con visto",
+  "descripcion": "Sello circular rojo con shuriken y un visto blanco en el centro (correcto/aprobado).",
+  "etiquetas": [
+   "sello",
+   "visto",
+   "correcto",
+   "rojo",
+   "icono"
+  ],
+  "clave_codigo": "_BIN_stamp_check"
+ },
+ "assets/embebidas/5167c8dbb3": {
+  "nombre": "Lápida",
+  "descripcion": "Lápida de piedra con «RIP».",
+  "etiquetas": [
+   "lapida",
+   "cementerio",
+   "decorado"
+  ],
+  "clave_codigo": "tombstone"
+ },
+ "assets/embebidas/517f388700": {
+  "nombre": "Ninja rosa corriendo (4/12)",
+  "descripcion": "Cuadro 4 de 12 de la carrera de la ninja rosa chibi de coleta.",
+  "etiquetas": [
+   "ninja",
+   "rosa",
+   "correr",
+   "cuadro"
+  ],
+  "clave_codigo": "_B_pinkRun3"
+ },
+ "assets/embebidas/529201825e": {
+  "nombre": "Sakura — carrera 7/11",
+  "descripcion": "Cuadro 7 de 11: Sakura corriendo.",
+  "etiquetas": [
+   "sakura",
+   "correr",
+   "heroe",
+   "cuadro",
+   "chibi"
+  ],
+  "clave_codigo": "pink_run_6"
+ },
+ "assets/embebidas/534c0f8601": {
+  "nombre": "Shuriken pequeño (ninja negro)",
+  "descripcion": "Shuriken gris pequeño con estela roja.",
+  "etiquetas": [
+   "shuriken",
+   "proyectil",
+   "ninja"
+  ],
+  "clave_codigo": "_B_blackProj"
+ },
+ "assets/embebidas/54be6226fc": {
+  "nombre": "Ninja negro corriendo (5/11)",
+  "descripcion": "Cuadro 5 de 11 de la carrera del ninja negro chibi de banda roja y espada dorada.",
+  "etiquetas": [
+   "ninja",
+   "negro",
+   "correr",
+   "cuadro"
+  ],
+  "clave_codigo": "_B_blackRun4"
+ },
+ "assets/embebidas/55fbe23079": {
+  "nombre": "Corazón vacío",
+  "descripcion": "Corazón azul oscuro con borde plateado (vida perdida).",
+  "etiquetas": [
+   "corazon",
+   "vida",
+   "hud",
+   "vacio"
+  ],
+  "clave_codigo": "_HUD_HEART_EMPTY"
+ },
+ "assets/embebidas/5653865bcc": {
+  "nombre": "Nube azul 2",
+  "descripcion": "Nube azul alargada.",
+  "etiquetas": [
+   "nube",
+   "cielo",
+   "azul"
+  ],
+  "clave_codigo": "_BP_cloud2"
+ },
+ "assets/embebidas/56a7448bf8": {
+  "nombre": "Sakura en pose",
+  "descripcion": "Ninja Sakura de rosa y blanco con kunai, entre pétalos de cerezo.",
+  "etiquetas": [
+   "sakura",
+   "heroe",
+   "pose",
+   "ninja"
+  ],
+  "clave_codigo": "_BIN_sakura_pose"
+ },
+ "assets/embebidas/56c67bc3cf": {
+  "nombre": "Antorcha",
+  "descripcion": "Antorcha de pared encendida.",
+  "etiquetas": [
+   "antorcha",
+   "fuego",
+   "luz",
+   "decorado"
+  ],
+  "clave_codigo": "torch"
+ },
+ "assets/embebidas/571a248d45": {
+  "nombre": "Portal 5 (casa del árbol) cerrado",
+  "descripcion": "Casa en el árbol con puerta cerrada.",
+  "etiquetas": [
+   "portal",
+   "arbol",
+   "bosque",
+   "cerrado",
+   "mundo"
+  ],
+  "clave_codigo": "portal_05_cerrado"
+ },
+ "assets/embebidas/575c62a462": {
+  "nombre": "Jefe 1: gólem de lava",
+  "descripcion": "Gólem de roca volcánica con grietas naranjas.",
+  "etiquetas": [
+   "jefe",
+   "golem",
+   "lava",
+   "roca"
+  ],
+  "clave_codigo": "boss_1_normal"
+ },
+ "assets/embebidas/5764ecb1f6": {
+  "nombre": "Platillo volador",
+  "descripcion": "Ovni azul con cúpula.",
+  "etiquetas": [
+   "enemigo",
+   "ovni",
+   "espacio"
+  ],
+  "clave_codigo": "en_ufo"
+ },
+ "assets/embebidas/57e5edf8c5": {
+  "nombre": "Cometa azul",
+  "descripcion": "Cometa pequeño azul con estela.",
+  "etiquetas": [
+   "cometa",
+   "efecto",
+   "azul"
+  ],
+  "clave_codigo": "fx_comet_blue"
+ },
+ "assets/embebidas/583b91c225": {
+  "nombre": "Kunai grande",
+  "descripcion": "Kunai negro y rojo ornamentado.",
+  "etiquetas": [
+   "kunai",
+   "arma",
+   "proyectil"
+  ],
+  "clave_codigo": "kunai_2"
+ },
+ "assets/embebidas/593c57ae8d": {
+  "nombre": "Árbol seco",
+  "descripcion": "Árbol sin hojas de ramas marrones.",
+  "etiquetas": [
+   "arbol",
+   "seco",
+   "decorado"
+  ],
+  "clave_codigo": "deadtree"
+ },
+ "assets/embebidas/5a4fea77bb": {
+  "nombre": "Hongos morados",
+  "descripcion": "Grupo de hongos morados.",
+  "etiquetas": [
+   "hongos",
+   "decorado",
+   "morado"
+  ],
+  "clave_codigo": "mushrooms"
+ },
+ "assets/embebidas/5afe38663e": {
+  "nombre": "Plataforma neón",
+  "descripcion": "Plataforma oscura con luces neón moradas.",
+  "etiquetas": [
+   "plataforma",
+   "neon"
+  ],
+  "clave_codigo": "plat_neon"
+ },
+ "assets/embebidas/5b08c2a74f": {
+  "nombre": "Impacto mágico (1/3)",
+  "descripcion": "Destello de impacto magenta pequeño.",
+  "etiquetas": [
+   "impacto",
+   "efecto",
+   "magenta",
+   "cuadro"
+  ],
+  "clave_codigo": "impact_0"
+ },
+ "assets/embebidas/5c3fb529c2": {
+  "nombre": "Portal 7 (neón) abierto",
+  "descripcion": "Espejo neón con ciudad en su interior.",
+  "etiquetas": [
+   "portal",
+   "neon",
+   "ciudad",
+   "abierto",
+   "mundo"
+  ],
+  "clave_codigo": "portal_07_abierto"
+ },
+ "assets/embebidas/5c6c325d44": {
+  "nombre": "Fantasma",
+  "descripcion": "Fantasma blanco azulado.",
+  "etiquetas": [
+   "enemigo",
+   "fantasma"
+  ],
+  "clave_codigo": "en_ghost"
+ },
+ "assets/embebidas/5c6e84b776": {
+  "nombre": "Moneda girando (1/6)",
+  "descripcion": "Cuadro 1 de 6 de una moneda dorada con estrella girando.",
+  "etiquetas": [
+   "moneda",
+   "dorado",
+   "cuadro",
+   "item"
+  ],
+  "clave_codigo": "coin_0"
+ },
+ "assets/embebidas/5d2f0334f0": {
+  "nombre": "Estrella dorada",
+  "descripcion": "Estrella dorada brillante (calificación de resultados).",
+  "etiquetas": [
+   "estrella",
+   "resultado",
+   "dorado",
+   "hud"
+  ],
+  "clave_codigo": "_RES_STAR"
+ },
+ "assets/embebidas/5da6ec0b1c": {
+  "nombre": "Ninja rosa corriendo (7/12)",
+  "descripcion": "Cuadro 7 de 12 de la carrera de la ninja rosa chibi de coleta.",
+  "etiquetas": [
+   "ninja",
+   "rosa",
+   "correr",
+   "cuadro"
+  ],
+  "clave_codigo": "_B_pinkRun6"
+ },
+ "assets/embebidas/5dbc5c67c8": {
+  "nombre": "Babosa verde herida",
+  "descripcion": "Babosa verde con boca abierta recibiendo daño.",
+  "etiquetas": [
+   "babosa",
+   "enemigo",
+   "herido",
+   "verde"
+  ],
+  "clave_codigo": "_BN2_babosa_dmg"
+ },
+ "assets/embebidas/5e01c9f6d2": {
+  "nombre": "Jefe 2: gólem de hielo herido",
+  "descripcion": "Gólem de hielo con grietas rojas (herido).",
+  "etiquetas": [
+   "jefe",
+   "golem",
+   "hielo",
+   "herido"
+  ],
+  "clave_codigo": "boss_2_herido"
+ },
+ "assets/embebidas/60576b25f9": {
+  "nombre": "Cometa morado 2",
+  "descripcion": "Cometa morado con estela.",
+  "etiquetas": [
+   "cometa",
+   "efecto",
+   "morado"
+  ],
+  "clave_codigo": "fx_comet_purple2"
+ },
+ "assets/embebidas/60f3d0a44e": {
+  "nombre": "Suelo neón",
+  "descripcion": "Bloque oscuro con borde neón morado.",
+  "etiquetas": [
+   "suelo",
+   "neon",
+   "tile"
+  ],
+  "clave_codigo": "floor_neon"
+ },
+ "assets/embebidas/6320096981": {
+  "nombre": "Poder: clon",
+  "descripcion": "Insignia naranja con silueta de ninja duplicada.",
+  "etiquetas": [
+   "poder",
+   "icono",
+   "clon",
+   "ninja",
+   "insignia"
+  ],
+  "clave_codigo": "_BPW_clone"
+ },
+ "assets/embebidas/654038d81d": {
+  "nombre": "Rata sombra muriendo (1)",
+  "descripcion": "Rata oscura de brillo rojo cayendo.",
+  "etiquetas": [
+   "rata",
+   "enemigo",
+   "muerte"
+  ],
+  "clave_codigo": "_BN_rat_die1"
+ },
+ "assets/embebidas/67423bd03d": {
+  "nombre": "Logo «Ninja Multiplicación»",
+  "descripcion": "Título dorado pixelado «NINJA MULTIPLICACIÓN» con un ninja pequeño a la izquierda (logo antiguo del juego).",
+  "etiquetas": [
+   "logo",
+   "titulo",
+   "dorado",
+   "portada"
+  ],
+  "clave_codigo": null
+ },
+ "assets/embebidas/674d44fb5c": {
+  "nombre": "Portal 9 (volcán) abierto",
+  "descripcion": "Grieta de roca con lava brillante.",
+  "etiquetas": [
+   "portal",
+   "lava",
+   "volcan",
+   "abierto",
+   "mundo"
+  ],
+  "clave_codigo": "portal_09_abierto"
+ },
+ "assets/embebidas/68ddde20b5": {
+  "nombre": "Proyectil de jefe: hielo",
+  "descripcion": "Esquirla de cristal de hielo azul.",
+  "etiquetas": [
+   "proyectil",
+   "jefe",
+   "hielo"
+  ],
+  "clave_codigo": "bossp_ice"
+ },
+ "assets/embebidas/6aa283ef7d": {
+  "nombre": "Sakura — salto 1/5",
+  "descripcion": "Cuadro 1 de 5: Sakura saltando.",
+  "etiquetas": [
+   "sakura",
+   "salto",
+   "heroe",
+   "cuadro",
+   "chibi"
+  ],
+  "clave_codigo": "pink_jump_0"
+ },
+ "assets/embebidas/6c2b4e19d2": {
+  "nombre": "Ninja negro chibi",
+  "descripcion": "Ninja negro de banda roja con espada dorada.",
+  "etiquetas": [
+   "ninja",
+   "negro",
+   "heroe"
+  ],
+  "clave_codigo": "src"
+ },
+ "assets/embebidas/6c556bc858": {
+  "nombre": "Pino nevado",
+  "descripcion": "Pino con nieve.",
+  "etiquetas": [
+   "pino",
+   "arbol",
+   "nieve",
+   "decorado"
+  ],
+  "clave_codigo": "pine"
+ },
+ "assets/embebidas/6d06db7409": {
+  "nombre": "Sello rojo de lápiz y regla",
+  "descripcion": "Sello rojo cuadrado con un lápiz y una regla cruzados.",
+  "etiquetas": [
+   "sello",
+   "rojo",
+   "icono",
+   "escuela"
+  ],
+  "clave_codigo": "_BIN_stamp"
+ },
+ "assets/embebidas/6d4d246030": {
+  "nombre": "Luna llena",
+  "descripcion": "Luna llena grande y brillante.",
+  "etiquetas": [
+   "luna",
+   "cielo",
+   "noche"
+  ],
+  "clave_codigo": "_BP_moon"
+ },
+ "assets/embebidas/6ee832e723": {
+  "nombre": "Sakura — ataque 2/6",
+  "descripcion": "Cuadro 2 de 6: Sakura (ninja rosa) atacando con energía rosada.",
+  "etiquetas": [
+   "sakura",
+   "ataque",
+   "heroe",
+   "cuadro",
+   "chibi"
+  ],
+  "clave_codigo": "pink_atk_1"
+ },
+ "assets/embebidas/6fa363d763": {
+  "nombre": "Ninja rosa en reposo",
+  "descripcion": "Ninja rosa chibi de coleta y máscara rosada de pie.",
+  "etiquetas": [
+   "ninja",
+   "rosa",
+   "reposo"
+  ],
+  "clave_codigo": "_B_pinkIdle"
+ },
+ "assets/embebidas/701ee3d8a6": {
+  "nombre": "Portal 4 (pirámide) cerrado",
+  "descripcion": "Pirámide dorada con puerta de madera.",
+  "etiquetas": [
+   "portal",
+   "piramide",
+   "desierto",
+   "cerrado",
+   "mundo"
+  ],
+  "clave_codigo": "portal_04_cerrado"
+ },
+ "assets/embebidas/711d4cf0a5": {
+  "nombre": "Humo blanco 1",
+  "descripcion": "Nube de humo blanco.",
+  "etiquetas": [
+   "humo",
+   "efecto"
+  ],
+  "clave_codigo": "fx_smoke1"
+ },
+ "assets/embebidas/718acd57e2": {
+  "nombre": "Cometa naranja 2",
+  "descripcion": "Cometa de fuego naranja con estela.",
+  "etiquetas": [
+   "cometa",
+   "efecto",
+   "fuego"
+  ],
+  "clave_codigo": "fx_comet_orange2"
+ },
+ "assets/embebidas/735668ec4c": {
+  "nombre": "Suelo de coral",
+  "descripcion": "Bloque azul con corales.",
+  "etiquetas": [
+   "suelo",
+   "coral",
+   "mar",
+   "tile"
+  ],
+  "clave_codigo": "floor_coral"
+ },
+ "assets/embebidas/747e721bb7": {
+  "nombre": "Palmera",
+  "descripcion": "Palmera de playa.",
+  "etiquetas": [
+   "palmera",
+   "arbol",
+   "playa",
+   "decorado"
+  ],
+  "clave_codigo": "palm"
+ },
+ "assets/embebidas/75a78a9c0f": {
+  "nombre": "Shuriken con brillo",
+  "descripcion": "Shuriken de cuatro puntas con detalles rojos.",
+  "etiquetas": [
+   "shuriken",
+   "arma",
+   "proyectil"
+  ],
+  "clave_codigo": "shuriken_2"
+ },
+ "assets/embebidas/7727344f4c": {
+  "nombre": "Humo rosado",
+  "descripcion": "Nube de humo rosado (aparecer/desaparecer).",
+  "etiquetas": [
+   "humo",
+   "efecto",
+   "rosado"
+  ],
+  "clave_codigo": "_B_pinkPoof"
+ },
+ "assets/embebidas/777da6b665": {
+  "nombre": "Portal 10 (castillo) cerrado",
+  "descripcion": "Torre de castillo con puerta oscura.",
+  "etiquetas": [
+   "portal",
+   "castillo",
+   "cerrado",
+   "mundo"
+  ],
+  "clave_codigo": "portal_10_cerrado"
+ },
+ "assets/embebidas/77b95c315b": {
+  "nombre": "Portal 2 (vórtice) cerrado",
+  "descripcion": "Arco de piedra con espiral azul apagada.",
+  "etiquetas": [
+   "portal",
+   "cerrado",
+   "mundo"
+  ],
+  "clave_codigo": "portal_02_cerrado"
+ },
+ "assets/embebidas/77ef5e9b4f": {
+  "nombre": "Kage — reposo 3/3",
+  "descripcion": "Cuadro 3 de 3: Kage de pie en reposo con bufanda roja.",
+  "etiquetas": [
+   "kage",
+   "reposo",
+   "heroe",
+   "cuadro",
+   "chibi"
+  ],
+  "clave_codigo": "black_idle_2"
+ },
+ "assets/embebidas/78487d5a2c": {
+  "nombre": "Proyectil de jefe: luz",
+  "descripcion": "Esfera dorada con rayo.",
+  "etiquetas": [
+   "proyectil",
+   "jefe",
+   "luz",
+   "rayo"
+  ],
+  "clave_codigo": "bossp_light"
+ },
+ "assets/embebidas/78a5955c69": {
+  "nombre": "Ninja negro corriendo (10/11)",
+  "descripcion": "Cuadro 10 de 11 de la carrera del ninja negro chibi de banda roja y espada dorada.",
+  "etiquetas": [
+   "ninja",
+   "negro",
+   "correr",
+   "cuadro"
+  ],
+  "clave_codigo": "_B_blackRun9"
+ },
+ "assets/embebidas/7971b77a3e": {
+  "nombre": "Sakura — carrera 11/11",
+  "descripcion": "Cuadro 11 de 11: Sakura corriendo.",
+  "etiquetas": [
+   "sakura",
+   "correr",
+   "heroe",
+   "cuadro",
+   "chibi"
+  ],
+  "clave_codigo": "pink_run_10"
+ },
+ "assets/embebidas/79c8195f3b": {
+  "nombre": "Escarabajo de fuego",
+  "descripcion": "Escarabajo rojo con cuernos.",
+  "etiquetas": [
+   "enemigo",
+   "escarabajo",
+   "rojo"
+  ],
+  "clave_codigo": "en_buzzy"
+ },
+ "assets/embebidas/79d9d53152": {
+  "nombre": "Sakura — herido 1/4",
+  "descripcion": "Cuadro 1 de 4: Sakura recibiendo daño.",
+  "etiquetas": [
+   "sakura",
+   "herido",
+   "heroe",
+   "cuadro",
+   "chibi"
+  ],
+  "clave_codigo": "pink_hurt_0"
+ },
+ "assets/embebidas/79fe99c7c7": {
+  "nombre": "Nube azul 5",
+  "descripcion": "Nube azul pequeña.",
+  "etiquetas": [
+   "nube",
+   "cielo",
+   "azul"
+  ],
+  "clave_codigo": "_BP_cloud5"
+ },
+ "assets/embebidas/7a2b9a0a11": {
+  "nombre": "Shuriken pequeño",
+  "descripcion": "Shuriken metálico de cuatro puntas con centro rojo.",
+  "etiquetas": [
+   "shuriken",
+   "arma",
+   "proyectil"
+  ],
+  "clave_codigo": "shuriken_0"
+ },
+ "assets/embebidas/7a9b2de326": {
+  "nombre": "Kage — carrera 5/11",
+  "descripcion": "Cuadro 5 de 11: Kage corriendo con estela roja.",
+  "etiquetas": [
+   "kage",
+   "correr",
+   "heroe",
+   "cuadro",
+   "chibi"
+  ],
+  "clave_codigo": "black_run_4"
+ },
+ "assets/embebidas/7afab5cbe2": {
+  "nombre": "Kage derribado",
+  "descripcion": "Kage tendido en el suelo, último cuadro de herido.",
+  "etiquetas": [
+   "kage",
+   "herido",
+   "derribado"
+  ],
+  "clave_codigo": "black_hurt_4"
+ },
+ "assets/embebidas/7afbe30ae1": {
+  "nombre": "Ninja negro corriendo (6/11)",
+  "descripcion": "Cuadro 6 de 11 de la carrera del ninja negro chibi de banda roja y espada dorada.",
+  "etiquetas": [
+   "ninja",
+   "negro",
+   "correr",
+   "cuadro"
+  ],
+  "clave_codigo": "_B_blackRun5"
+ },
+ "assets/embebidas/7b51d44abb": {
+  "nombre": "Cometa naranja 1",
+  "descripcion": "Cometa de fuego naranja con estela.",
+  "etiquetas": [
+   "cometa",
+   "efecto",
+   "fuego"
+  ],
+  "clave_codigo": "fx_comet_orange1"
+ },
+ "assets/embebidas/7c11e8d4c0": {
+  "nombre": "Portal 6 (agua) abierto",
+  "descripcion": "Remolino de agua azul con corales.",
+  "etiquetas": [
+   "portal",
+   "agua",
+   "mar",
+   "abierto",
+   "mundo"
+  ],
+  "clave_codigo": "portal_06_abierto"
+ },
+ "assets/embebidas/7c2c63879c": {
+  "nombre": "Sakura — herido 3/4",
+  "descripcion": "Cuadro 3 de 4: Sakura recibiendo daño.",
+  "etiquetas": [
+   "sakura",
+   "herido",
+   "heroe",
+   "cuadro",
+   "chibi"
+  ],
+  "clave_codigo": "pink_hurt_2"
+ },
+ "assets/embebidas/7d14dc304b": {
+  "nombre": "Nube de tormenta 2",
+  "descripcion": "Nube azul con rayo.",
+  "etiquetas": [
+   "nube",
+   "tormenta",
+   "rayo",
+   "cielo"
+  ],
+  "clave_codigo": "storm2"
+ },
+ "assets/embebidas/7d1bef9635": {
+  "nombre": "Moneda girando (5/6)",
+  "descripcion": "Cuadro 5 de 6 de una moneda dorada con estrella girando.",
+  "etiquetas": [
+   "moneda",
+   "dorado",
+   "cuadro",
+   "item"
+  ],
+  "clave_codigo": "coin_4"
+ },
+ "assets/embebidas/7de2393461": {
+  "nombre": "Espíritu azul muriendo (1)",
+  "descripcion": "Llama azul del espíritu apagándose.",
+  "etiquetas": [
+   "espiritu",
+   "fantasma",
+   "enemigo",
+   "muerte",
+   "azul"
+  ],
+  "clave_codigo": "_BN_spirit_die1"
+ },
+ "assets/embebidas/7f023e2032": {
+  "nombre": "Letrero neón",
+  "descripcion": "Letrero con flecha neón azul hacia la izquierda.",
+  "etiquetas": [
+   "letrero",
+   "neon",
+   "flecha",
+   "decorado"
+  ],
+  "clave_codigo": "neonsign"
+ },
+ "assets/embebidas/815833927d": {
+  "nombre": "Sakura — ataque 4/6",
+  "descripcion": "Cuadro 4 de 6: Sakura (ninja rosa) atacando con energía rosada.",
+  "etiquetas": [
+   "sakura",
+   "ataque",
+   "heroe",
+   "cuadro",
+   "chibi"
+  ],
+  "clave_codigo": "pink_atk_3"
+ },
+ "assets/embebidas/82f2445ce8": {
+  "nombre": "Poder: rebote",
+  "descripcion": "Insignia naranja con bola de fuego rebotando en zigzag.",
+  "etiquetas": [
+   "poder",
+   "icono",
+   "rebote",
+   "insignia"
+  ],
+  "clave_codigo": "_BPW_bounce"
+ },
+ "assets/embebidas/836ce5a972": {
+  "nombre": "Kage — reposo 2/3",
+  "descripcion": "Cuadro 2 de 3: Kage de pie en reposo con bufanda roja.",
+  "etiquetas": [
+   "kage",
+   "reposo",
+   "heroe",
+   "cuadro",
+   "chibi"
+  ],
+  "clave_codigo": "black_idle_1"
+ },
+ "assets/embebidas/8401d59240": {
+  "nombre": "Sakura — salto 3/5",
+  "descripcion": "Cuadro 3 de 5: Sakura saltando.",
+  "etiquetas": [
+   "sakura",
+   "salto",
+   "heroe",
+   "cuadro",
+   "chibi"
+  ],
+  "clave_codigo": "pink_jump_2"
+ },
+ "assets/embebidas/845da583b0": {
+  "nombre": "Poder: gigante",
+  "descripcion": "Insignia azul con puño de piedra y rayos.",
+  "etiquetas": [
+   "poder",
+   "icono",
+   "gigante",
+   "puno",
+   "insignia"
+  ],
+  "clave_codigo": "_BPW_giant"
+ },
+ "assets/embebidas/8495603fc4": {
+  "nombre": "Planeta pequeño",
+  "descripcion": "Planeta azul con anillo.",
+  "etiquetas": [
+   "planeta",
+   "espacio",
+   "decorado"
+  ],
+  "clave_codigo": "planet"
+ },
+ "assets/embebidas/85710b443a": {
+  "nombre": "Portal 7 (neón) cerrado",
+  "descripcion": "Espejo neón apagado.",
+  "etiquetas": [
+   "portal",
+   "neon",
+   "cerrado",
+   "mundo"
+  ],
+  "clave_codigo": "portal_07_cerrado"
+ },
+ "assets/embebidas/86657afddb": {
+  "nombre": "Plataforma larga de lava",
+  "descripcion": "Plataforma de roca volcánica con lava encima.",
+  "etiquetas": [
+   "plataforma",
+   "lava",
+   "larga"
+  ],
+  "clave_codigo": "_BL_lvPlatLong"
+ },
+ "assets/embebidas/86c3af3a41": {
+  "nombre": "Poder: furia (berserker)",
+  "descripcion": "Insignia con máscara oni roja con cuernos.",
+  "etiquetas": [
+   "poder",
+   "icono",
+   "furia",
+   "oni",
+   "insignia"
+  ],
+  "clave_codigo": "_BPW_berserker"
+ },
+ "assets/embebidas/86e6400d1a": {
+  "nombre": "Araña oscura caminando",
+  "descripcion": "Tira de animación: araña roja y negra caminando.",
+  "etiquetas": [
+   "arana",
+   "enemigo",
+   "caminar",
+   "tira"
+  ],
+  "clave_codigo": "_BN2_arana_walk"
+ },
+ "assets/embebidas/88aa6bae66": {
+  "nombre": "Ninja enemigo muriendo (1)",
+  "descripcion": "Ninja enemigo oscuro de sombrero cayendo.",
+  "etiquetas": [
+   "ninja",
+   "enemigo",
+   "muerte"
+  ],
+  "clave_codigo": "_BN_ninja_die1"
+ },
+ "assets/embebidas/8907279e43": {
+  "nombre": "Shuriken mediano",
+  "descripcion": "Shuriken metálico de cuatro puntas.",
+  "etiquetas": [
+   "shuriken",
+   "arma",
+   "proyectil"
+  ],
+  "clave_codigo": "shuriken_1"
+ },
+ "assets/embebidas/899a1bacea": {
+  "nombre": "Kage — salto 4/5",
+  "descripcion": "Cuadro 4 de 5: Kage saltando con bufanda roja al viento.",
+  "etiquetas": [
+   "kage",
+   "salto",
+   "heroe",
+   "cuadro",
+   "chibi"
+  ],
+  "clave_codigo": "black_jump_3"
+ },
+ "assets/embebidas/8b709546b9": {
+  "nombre": "Kage — carrera 10/11",
+  "descripcion": "Cuadro 10 de 11: Kage corriendo con estela roja.",
+  "etiquetas": [
+   "kage",
+   "correr",
+   "heroe",
+   "cuadro",
+   "chibi"
+  ],
+  "clave_codigo": "black_run_9"
+ },
+ "assets/embebidas/8b7b5c85e1": {
+  "nombre": "Portal 11 (cielo)",
+  "descripcion": "Arco de nubes con luz dorada y estrella.",
+  "etiquetas": [
+   "portal",
+   "cielo",
+   "nubes",
+   "mundo"
+  ],
+  "clave_codigo": "portal_11_cielo"
+ },
+ "assets/embebidas/8be42f0558": {
+  "nombre": "Plataforma de oro",
+  "descripcion": "Plataforma de roca dorada.",
+  "etiquetas": [
+   "plataforma",
+   "oro"
+  ],
+  "clave_codigo": "plat_gold"
+ },
+ "assets/embebidas/8c10d3f5e6": {
+  "nombre": "Plataforma de piedra",
+  "descripcion": "Plataforma de piedra con musgo.",
+  "etiquetas": [
+   "plataforma",
+   "piedra"
+  ],
+  "clave_codigo": "plat_stone"
+ },
+ "assets/embebidas/8c47ea42f6": {
+  "nombre": "Portal 10 (castillo) abierto",
+  "descripcion": "Torre de castillo con puerta dorada iluminada.",
+  "etiquetas": [
+   "portal",
+   "castillo",
+   "abierto",
+   "mundo"
+  ],
+  "clave_codigo": "portal_10_abierto"
+ },
+ "assets/embebidas/8c820f774b": {
+  "nombre": "Ninja negro corriendo (1/11)",
+  "descripcion": "Cuadro 1 de 11 de la carrera del ninja negro chibi de banda roja y espada dorada.",
+  "etiquetas": [
+   "ninja",
+   "negro",
+   "correr",
+   "cuadro"
+  ],
+  "clave_codigo": "_B_blackRun0"
+ },
+ "assets/embebidas/8cc0ae425b": {
+  "nombre": "Cuervo sombra herido",
+  "descripcion": "Cuervo oscuro con brillo rojo recibiendo daño.",
+  "etiquetas": [
+   "cuervo",
+   "enemigo",
+   "herido"
+  ],
+  "clave_codigo": "_BN_crow_dmg"
+ },
+ "assets/embebidas/8daa699c18": {
+  "nombre": "Ninja enemigo herido",
+  "descripcion": "Ninja enemigo de sombrero cónico recibiendo un golpe rojo.",
+  "etiquetas": [
+   "ninja",
+   "enemigo",
+   "herido"
+  ],
+  "clave_codigo": "_BN_ninja_dmg"
+ },
+ "assets/embebidas/8db012ad5d": {
+  "nombre": "Kage — carrera 8/11",
+  "descripcion": "Cuadro 8 de 11: Kage corriendo con estela roja.",
+  "etiquetas": [
+   "kage",
+   "correr",
+   "heroe",
+   "cuadro",
+   "chibi"
+  ],
+  "clave_codigo": "black_run_7"
+ },
+ "assets/embebidas/8de9ecfd3f": {
+  "nombre": "Robot",
+  "descripcion": "Robot blanco con visor azul.",
+  "etiquetas": [
+   "enemigo",
+   "robot"
+  ],
+  "clave_codigo": "en_robot"
+ },
+ "assets/embebidas/90256824d2": {
+  "nombre": "Arquero sombra muriendo (2)",
+  "descripcion": "Destellos violetas del arquero al desaparecer.",
+  "etiquetas": [
+   "arquero",
+   "enemigo",
+   "muerte",
+   "morado"
+  ],
+  "clave_codigo": "_BN2_arquero_die2"
+ },
+ "assets/embebidas/913e8b17db": {
+  "nombre": "Suelo de lava",
+  "descripcion": "Bloque de roca con celdas de lava.",
+  "etiquetas": [
+   "suelo",
+   "lava",
+   "tile"
+  ],
+  "clave_codigo": "floor_lava"
+ },
+ "assets/embebidas/9269450c0d": {
+  "nombre": "Ninja negro: tajo (1)",
+  "descripcion": "Ninja negro preparando el tajo con la espada.",
+  "etiquetas": [
+   "ninja",
+   "negro",
+   "ataque",
+   "tajo"
+  ],
+  "clave_codigo": "_B_blackSlash1"
+ },
+ "assets/embebidas/94178bcbbc": {
+  "nombre": "Orbe de energía morado (pequeño)",
+  "descripcion": "Esfera de energía magenta pequeña.",
+  "etiquetas": [
+   "energia",
+   "orbe",
+   "morado",
+   "efecto"
+  ],
+  "clave_codigo": "energy_0"
+ },
+ "assets/embebidas/94db1b0e8f": {
+  "nombre": "Sakura corriendo",
+  "descripcion": "Ninja Sakura corriendo en traje rosado.",
+  "etiquetas": [
+   "sakura",
+   "heroe",
+   "correr",
+   "ninja"
+  ],
+  "clave_codigo": "_BIN_sakura_run"
+ },
+ "assets/embebidas/9568c4efc4": {
+  "nombre": "Destello de hielo",
+  "descripcion": "Chispas azules de hielo.",
+  "etiquetas": [
+   "destello",
+   "efecto",
+   "hielo"
+  ],
+  "clave_codigo": "fx_ice"
+ },
+ "assets/embebidas/97ed4d5029": {
+  "nombre": "Nube enojada",
+  "descripcion": "Nube morada con cara enojada.",
+  "etiquetas": [
+   "enemigo",
+   "nube",
+   "morado"
+  ],
+  "clave_codigo": "en_cloud_enemy"
+ },
+ "assets/embebidas/9b3bd40b3d": {
+  "nombre": "Poder: gravedad",
+  "descripcion": "Insignia azul con un planeta con anillo.",
+  "etiquetas": [
+   "poder",
+   "icono",
+   "gravedad",
+   "planeta",
+   "insignia"
+  ],
+  "clave_codigo": "_BPW_gravity"
+ },
+ "assets/embebidas/9b570ce5b3": {
+  "nombre": "Estrella",
+  "descripcion": "Estrella amarilla pequeña.",
+  "etiquetas": [
+   "estrella",
+   "efecto",
+   "item"
+  ],
+  "clave_codigo": "fx_star"
+ },
+ "assets/embebidas/9db606382b": {
+  "nombre": "Rayo vivo",
+  "descripcion": "Rayo amarillo con cara.",
+  "etiquetas": [
+   "enemigo",
+   "rayo",
+   "electricidad"
+  ],
+  "clave_codigo": "en_thunder_enemy"
+ },
+ "assets/embebidas/9dbafe5f01": {
+  "nombre": "Espíritu azul herido",
+  "descripcion": "Orbe de fuego azul encogido por el golpe.",
+  "etiquetas": [
+   "espiritu",
+   "enemigo",
+   "herido",
+   "azul"
+  ],
+  "clave_codigo": "_BN_spirit_dmg"
+ },
+ "assets/embebidas/9e868500a5": {
+  "nombre": "Cometa morado 1",
+  "descripcion": "Cometa morado con estela.",
+  "etiquetas": [
+   "cometa",
+   "efecto",
+   "morado"
+  ],
+  "clave_codigo": "fx_comet_purple1"
+ },
+ "assets/embebidas/9fe0ba94da": {
+  "nombre": "Kage — carrera 2/11",
+  "descripcion": "Cuadro 2 de 11: Kage corriendo con estela roja.",
+  "etiquetas": [
+   "kage",
+   "correr",
+   "heroe",
+   "cuadro",
+   "chibi"
+  ],
+  "clave_codigo": "black_run_1"
+ },
+ "assets/embebidas/a056d55692": {
+  "nombre": "Moneda girando (3/6)",
+  "descripcion": "Cuadro 3 de 6 de una moneda dorada con estrella girando.",
+  "etiquetas": [
+   "moneda",
+   "dorado",
+   "cuadro",
+   "item"
+  ],
+  "clave_codigo": "coin_2"
+ },
+ "assets/embebidas/a31181c78d": {
+  "nombre": "Poder: lanzador",
+  "descripcion": "Insignia naranja con pistola lanza-kunai.",
+  "etiquetas": [
+   "poder",
+   "icono",
+   "disparo",
+   "insignia"
+  ],
+  "clave_codigo": "_BPW_gun"
+ },
+ "assets/embebidas/a31a34016b": {
+  "nombre": "Torre",
+  "descripcion": "Torre de piedra pequeña.",
+  "etiquetas": [
+   "torre",
+   "castillo",
+   "decorado"
+  ],
+  "clave_codigo": "tower"
+ },
+ "assets/embebidas/a340b48ff1": {
+  "nombre": "Moneda girando (6/6)",
+  "descripcion": "Cuadro 6 de 6 de una moneda dorada con estrella girando.",
+  "etiquetas": [
+   "moneda",
+   "dorado",
+   "cuadro",
+   "item"
+  ],
+  "clave_codigo": "coin_5"
+ },
+ "assets/embebidas/a45bd20b0f": {
+  "nombre": "Poder: vida extra",
+  "descripcion": "Corazón rojo con cruz blanca y vendas.",
+  "etiquetas": [
+   "poder",
+   "icono",
+   "vida",
+   "corazon",
+   "insignia"
+  ],
+  "clave_codigo": "_BPW_life"
+ },
+ "assets/embebidas/a539652c15": {
+  "nombre": "Plataforma de lava",
+  "descripcion": "Plataforma de roca con lava.",
+  "etiquetas": [
+   "plataforma",
+   "lava"
+  ],
+  "clave_codigo": "plat_lava"
+ },
+ "assets/embebidas/a5f9b0da06": {
+  "nombre": "Portal 9 (volcán) cerrado",
+  "descripcion": "Roca volcánica con puerta de madera.",
+  "etiquetas": [
+   "portal",
+   "lava",
+   "cerrado",
+   "mundo"
+  ],
+  "clave_codigo": "portal_09_cerrado"
+ },
+ "assets/embebidas/a61fbeaa51": {
+  "nombre": "Moneda girando (2/6)",
+  "descripcion": "Cuadro 2 de 6 de una moneda dorada con estrella girando.",
+  "etiquetas": [
+   "moneda",
+   "dorado",
+   "cuadro",
+   "item"
+  ],
+  "clave_codigo": "coin_1"
+ },
+ "assets/embebidas/a8485d88f5": {
+  "nombre": "Poste con farol",
+  "descripcion": "Poste de madera con un farol japonés colgando.",
+  "etiquetas": [
+   "farol",
+   "poste",
+   "luz",
+   "decorado"
+  ],
+  "clave_codigo": "_BJ_njLanternPost"
+ },
+ "assets/embebidas/a9230c2397": {
+  "nombre": "Pétalo de cerezo 7",
+  "descripcion": "Pétalo rosado de cerezo.",
+  "etiquetas": [
+   "petalo",
+   "sakura",
+   "rosado",
+   "particula"
+  ],
+  "clave_codigo": "_BP_petal7"
+ },
+ "assets/embebidas/a95a2bf7ef": {
+  "nombre": "Ninja negro en reposo",
+  "descripcion": "Ninja negro chibi de pie con banda roja y espada dorada.",
+  "etiquetas": [
+   "ninja",
+   "negro",
+   "reposo"
+  ],
+  "clave_codigo": "_B_blackIdle"
+ },
+ "assets/embebidas/a9fd993b32": {
+  "nombre": "Suelo de pasto",
+  "descripcion": "Bloque de tierra con pasto verde.",
+  "etiquetas": [
+   "suelo",
+   "pasto",
+   "tierra",
+   "tile"
+  ],
+  "clave_codigo": "floor_grass"
+ },
+ "assets/embebidas/aa7579742d": {
+  "nombre": "Aura rosada de pétalos",
+  "descripcion": "Anillo de pétalos de cerezo rosados en remolino.",
+  "etiquetas": [
+   "aura",
+   "anillo",
+   "rosado",
+   "petalos",
+   "efecto"
+  ],
+  "clave_codigo": "_BIN_aura_pink"
+ },
+ "assets/embebidas/aa8ea64d19": {
+  "nombre": "Kage — carrera 6/11",
+  "descripcion": "Cuadro 6 de 11: Kage corriendo con estela roja.",
+  "etiquetas": [
+   "kage",
+   "correr",
+   "heroe",
+   "cuadro",
+   "chibi"
+  ],
+  "clave_codigo": "black_run_5"
+ },
+ "assets/embebidas/aaa14acf1c": {
+  "nombre": "Rata sombra caminando",
+  "descripcion": "Rata oscura de ojos rojos caminando.",
+  "etiquetas": [
+   "rata",
+   "enemigo",
+   "caminar"
+  ],
+  "clave_codigo": "_BN_rat_walk"
+ },
+ "assets/embebidas/aac4004f8f": {
+  "nombre": "Plataforma de piedra con pasto",
+  "descripcion": "Plataforma de piedra gris con pasto.",
+  "etiquetas": [
+   "plataforma",
+   "pasto",
+   "piedra"
+  ],
+  "clave_codigo": "plat_grass"
+ },
+ "assets/embebidas/ab2b9e57e6": {
+  "nombre": "Ninja rosa corriendo (8/12)",
+  "descripcion": "Cuadro 8 de 12 de la carrera de la ninja rosa chibi de coleta.",
+  "etiquetas": [
+   "ninja",
+   "rosa",
+   "correr",
+   "cuadro"
+  ],
+  "clave_codigo": "_B_pinkRun7"
+ },
+ "assets/embebidas/ab8b337fd0": {
+  "nombre": "Carta de Kage",
+  "descripcion": "Carta de personaje azul con Kage, el ninja negro de ojos rojos, y su nombre.",
+  "etiquetas": [
+   "carta",
+   "kage",
+   "seleccion",
+   "personaje"
+  ],
+  "clave_codigo": null
+ },
+ "assets/embebidas/abc9cb9a01": {
+  "nombre": "Pétalo de cerezo 3",
+  "descripcion": "Pétalo rosado de cerezo.",
+  "etiquetas": [
+   "petalo",
+   "sakura",
+   "rosado",
+   "particula"
+  ],
+  "clave_codigo": "_BP_petal3"
+ },
+ "assets/embebidas/abe821c0f3": {
+  "nombre": "Botón «¡A JUGAR!»",
+  "descripcion": "Botón rojo y dorado con el texto «¡A JUGAR!».",
+  "etiquetas": [
+   "boton",
+   "jugar",
+   "ui"
+  ],
+  "clave_codigo": "src"
+ },
+ "assets/embebidas/ac80e81a94": {
+  "nombre": "Barra de marco azul",
+  "descripcion": "Marco horizontal azul eléctrico con brillo cian y centro oscuro vacío; fondo de barra o casilla de texto.",
+  "etiquetas": [
+   "marco",
+   "barra",
+   "azul",
+   "ui"
+  ],
+  "clave_codigo": null
+ },
+ "assets/embebidas/ac8c39d09d": {
+  "nombre": "Sakura — salto 2/5",
+  "descripcion": "Cuadro 2 de 5: Sakura saltando.",
+  "etiquetas": [
+   "sakura",
+   "salto",
+   "heroe",
+   "cuadro",
+   "chibi"
+  ],
+  "clave_codigo": "pink_jump_1"
+ },
+ "assets/embebidas/ae59e332e9": {
+  "nombre": "Carta de Sakura",
+  "descripcion": "Carta de personaje rosada con Sakura y su nombre.",
+  "etiquetas": [
+   "carta",
+   "sakura",
+   "seleccion",
+   "personaje"
+  ],
+  "clave_codigo": null
+ },
+ "assets/embebidas/ae970ead50": {
+  "nombre": "Plataforma de arena",
+  "descripcion": "Plataforma de arena compacta.",
+  "etiquetas": [
+   "plataforma",
+   "arena",
+   "desierto"
+  ],
+  "clave_codigo": "plat_sand"
+ },
+ "assets/embebidas/aec583227c": {
+  "nombre": "Sakura — carrera 4/11",
+  "descripcion": "Cuadro 4 de 11: Sakura corriendo.",
+  "etiquetas": [
+   "sakura",
+   "correr",
+   "heroe",
+   "cuadro",
+   "chibi"
+  ],
+  "clave_codigo": "pink_run_3"
+ },
+ "assets/embebidas/afabf2570a": {
+  "nombre": "Oni rojo caminando",
+  "descripcion": "Demonio oni rojo con mazo caminando.",
+  "etiquetas": [
+   "oni",
+   "demonio",
+   "enemigo",
+   "caminar",
+   "rojo"
+  ],
+  "clave_codigo": "_BN2_oni_walk"
+ },
+ "assets/embebidas/b1588d0d36": {
+  "nombre": "Impacto mágico (3/3)",
+  "descripcion": "Destello de impacto magenta grande.",
+  "etiquetas": [
+   "impacto",
+   "efecto",
+   "magenta",
+   "cuadro"
+  ],
+  "clave_codigo": "impact_2"
+ },
+ "assets/embebidas/b27fbb0291": {
+  "nombre": "Tortuga verde",
+  "descripcion": "Tortuga de caparazón verde con cara enojada; enemigo caminante.",
+  "etiquetas": [
+   "tortuga",
+   "enemigo",
+   "verde"
+  ],
+  "clave_codigo": "_BE_turtle"
+ },
+ "assets/embebidas/b41893a0d8": {
+  "nombre": "Araña oscura muriendo (1)",
+  "descripcion": "Tira de animación: araña roja y negra derrumbándose, cuadro 1.",
+  "etiquetas": [
+   "arana",
+   "enemigo",
+   "muerte",
+   "tira"
+  ],
+  "clave_codigo": "_BN2_arana_die1"
+ },
+ "assets/embebidas/b4aefc1574": {
+  "nombre": "Jefe 5: vórtice morado",
+  "descripcion": "Masa oscura con un ojo-espiral morado.",
+  "etiquetas": [
+   "jefe",
+   "vortice",
+   "sombra",
+   "morado"
+  ],
+  "clave_codigo": "boss_5_normal"
+ },
+ "assets/embebidas/b51c235650": {
+  "nombre": "Sakura — carrera 6/11",
+  "descripcion": "Cuadro 6 de 11: Sakura corriendo.",
+  "etiquetas": [
+   "sakura",
+   "correr",
+   "heroe",
+   "cuadro",
+   "chibi"
+  ],
+  "clave_codigo": "pink_run_5"
+ },
+ "assets/embebidas/b5ff6f012e": {
+  "nombre": "Poder: tormenta de rayos",
+  "descripcion": "Insignia con rayo amarillo sobre fondo azul.",
+  "etiquetas": [
+   "poder",
+   "icono",
+   "rayo",
+   "tormenta",
+   "insignia"
+  ],
+  "clave_codigo": "_BPW_lightning_storm"
+ },
+ "assets/embebidas/b6e8ff7022": {
+  "nombre": "Helecho",
+  "descripcion": "Hoja de helecho verde.",
+  "etiquetas": [
+   "helecho",
+   "planta",
+   "decorado"
+  ],
+  "clave_codigo": "fern"
+ },
+ "assets/embebidas/b79090c8c7": {
+  "nombre": "Coral",
+  "descripcion": "Coral rosado sobre roca azul.",
+  "etiquetas": [
+   "coral",
+   "mar",
+   "decorado"
+  ],
+  "clave_codigo": "coral"
+ },
+ "assets/embebidas/b87cf8098e": {
+  "nombre": "Sakura chibi",
+  "descripcion": "Ninja rosa de coleta con flor en el pelo y máscara.",
+  "etiquetas": [
+   "sakura",
+   "ninja",
+   "heroe"
+  ],
+  "clave_codigo": "src"
+ },
+ "assets/embebidas/b8bd001739": {
+  "nombre": "Portal 3 (hielo) cerrado",
+  "descripcion": "Arco de hielo con copo de nieve, cerrado.",
+  "etiquetas": [
+   "portal",
+   "hielo",
+   "cerrado",
+   "mundo"
+  ],
+  "clave_codigo": "portal_03_cerrado"
+ },
+ "assets/embebidas/b93a1381b0": {
+  "nombre": "Baldosa de tierra con pasto",
+  "descripcion": "Bloque cuadrado de tierra con pasto (estilo plataformas clásico).",
+  "etiquetas": [
+   "suelo",
+   "baldosa",
+   "pasto",
+   "tile"
+  ],
+  "clave_codigo": "_BT_groundTile"
+ },
+ "assets/embebidas/bb074fdc3c": {
+  "nombre": "Ninja enemigo caminando",
+  "descripcion": "Ninja enemigo rojo oscuro de sombrero cónico caminando.",
+  "etiquetas": [
+   "ninja",
+   "enemigo",
+   "caminar"
+  ],
+  "clave_codigo": "_BN_ninja_walk"
+ },
+ "assets/embebidas/bb59f4e1fd": {
+  "nombre": "Ninja rosa: tajo (3)",
+  "descripcion": "Dos poses de la ninja rosa con estela de corte.",
+  "etiquetas": [
+   "ninja",
+   "rosa",
+   "ataque",
+   "tajo"
+  ],
+  "clave_codigo": "_B_pinkSlash3"
+ },
+ "assets/embebidas/bb67644dde": {
+  "nombre": "Proyectil de jefe: veneno",
+  "descripcion": "Gota verde de veneno.",
+  "etiquetas": [
+   "proyectil",
+   "jefe",
+   "veneno",
+   "verde"
+  ],
+  "clave_codigo": "bossp_poison"
+ },
+ "assets/embebidas/bb74fa6b0b": {
+  "nombre": "Poder: cohete",
+  "descripcion": "Insignia naranja con cohete despegando.",
+  "etiquetas": [
+   "poder",
+   "icono",
+   "cohete",
+   "insignia"
+  ],
+  "clave_codigo": "_BPW_rocket"
+ },
+ "assets/embebidas/bb819b3000": {
+  "nombre": "Poder: embestida",
+  "descripcion": "Insignia azul con estela veloz de agua.",
+  "etiquetas": [
+   "poder",
+   "icono",
+   "dash",
+   "velocidad",
+   "insignia"
+  ],
+  "clave_codigo": "_BPW_dash"
+ },
+ "assets/embebidas/bbfa16833c": {
+  "nombre": "Ninja rosa corriendo (10/12)",
+  "descripcion": "Cuadro 10 de 12 de la carrera de la ninja rosa chibi de coleta.",
+  "etiquetas": [
+   "ninja",
+   "rosa",
+   "correr",
+   "cuadro"
+  ],
+  "clave_codigo": "_B_pinkRun9"
+ },
+ "assets/embebidas/bcc73ba389": {
+  "nombre": "Nube de tormenta 1",
+  "descripcion": "Nube azul con rayo.",
+  "etiquetas": [
+   "nube",
+   "tormenta",
+   "rayo",
+   "cielo"
+  ],
+  "clave_codigo": "storm1"
+ },
+ "assets/embebidas/bd6d814e42": {
+  "nombre": "Kage — carrera 9/11",
+  "descripcion": "Cuadro 9 de 11: Kage corriendo con estela roja.",
+  "etiquetas": [
+   "kage",
+   "correr",
+   "heroe",
+   "cuadro",
+   "chibi"
+  ],
+  "clave_codigo": "black_run_8"
+ },
+ "assets/embebidas/be525a6522": {
+  "nombre": "Ninja rosa corriendo (11/12)",
+  "descripcion": "Cuadro 11 de 12 de la carrera de la ninja rosa chibi de coleta.",
+  "etiquetas": [
+   "ninja",
+   "rosa",
+   "correr",
+   "cuadro"
+  ],
+  "clave_codigo": "_B_pinkRun10"
+ },
+ "assets/embebidas/bf682ce245": {
+  "nombre": "Kage — herido 2/4",
+  "descripcion": "Cuadro 2 de 4: Kage recibiendo daño con destellos rojos.",
+  "etiquetas": [
+   "kage",
+   "herido",
+   "heroe",
+   "cuadro",
+   "chibi"
+  ],
+  "clave_codigo": "black_hurt_1"
+ },
+ "assets/embebidas/bffb73948d": {
+  "nombre": "Kage — ataque 2/5",
+  "descripcion": "Cuadro 2 de 5: Kage (ninja negro de ojos rojos) atacando con remolino de energía roja.",
+  "etiquetas": [
+   "kage",
+   "ataque",
+   "heroe",
+   "cuadro",
+   "chibi"
+  ],
+  "clave_codigo": "black_atk_1"
+ },
+ "assets/embebidas/c0754b9c82": {
+  "nombre": "Ninja rosa corriendo (2/12)",
+  "descripcion": "Cuadro 2 de 12 de la carrera de la ninja rosa chibi de coleta.",
+  "etiquetas": [
+   "ninja",
+   "rosa",
+   "correr",
+   "cuadro"
+  ],
+  "clave_codigo": "_B_pinkRun1"
+ },
+ "assets/embebidas/c0be5269e2": {
+  "nombre": "Poder: disparo doble",
+  "descripcion": "Insignia naranja con dos shuriken cruzados.",
+  "etiquetas": [
+   "poder",
+   "icono",
+   "disparo",
+   "shuriken",
+   "insignia"
+  ],
+  "clave_codigo": "_BPW_dualshot"
+ },
+ "assets/embebidas/c1395a206a": {
+  "nombre": "Portal de energía morado",
+  "descripcion": "Esfera grande de energía magenta.",
+  "etiquetas": [
+   "energia",
+   "portal",
+   "morado",
+   "efecto"
+  ],
+  "clave_codigo": "energy_2"
+ },
+ "assets/embebidas/c1d2677c98": {
+  "nombre": "Poste con farol (lava)",
+  "descripcion": "Poste de madera con farol, versión mundo de lava.",
+  "etiquetas": [
+   "farol",
+   "poste",
+   "lava",
+   "decorado"
+  ],
+  "clave_codigo": "_BL_lvLanternPost"
+ },
+ "assets/embebidas/c1f5fd7c1b": {
+  "nombre": "Ninja rosa corriendo (1/12)",
+  "descripcion": "Cuadro 1 de 12 de la carrera de la ninja rosa chibi de coleta.",
+  "etiquetas": [
+   "ninja",
+   "rosa",
+   "correr",
+   "cuadro"
+  ],
+  "clave_codigo": "_B_pinkRun0"
+ },
+ "assets/embebidas/c1fe7c23a6": {
+  "nombre": "Oni rojo muriendo (2)",
+  "descripcion": "Restos rojos del oni al desaparecer.",
+  "etiquetas": [
+   "oni",
+   "demonio",
+   "enemigo",
+   "muerte",
+   "rojo"
+  ],
+  "clave_codigo": "_BN2_oni_die2"
+ },
+ "assets/embebidas/c34c555466": {
+  "nombre": "Kage — ataque 5/5",
+  "descripcion": "Cuadro 5 de 5: Kage (ninja negro de ojos rojos) atacando con remolino de energía roja.",
+  "etiquetas": [
+   "kage",
+   "ataque",
+   "heroe",
+   "cuadro",
+   "chibi"
+  ],
+  "clave_codigo": "black_atk_4"
+ },
+ "assets/embebidas/c3df555058": {
+  "nombre": "Poder: congelar",
+  "descripcion": "Insignia con copo de nieve de cristal azul.",
+  "etiquetas": [
+   "poder",
+   "icono",
+   "hielo",
+   "congelar",
+   "insignia"
+  ],
+  "clave_codigo": "_BPW_freeze"
+ },
+ "assets/embebidas/c4b7658ef8": {
+  "nombre": "Plataforma de cristal",
+  "descripcion": "Plataforma de hielo-cristal azul.",
+  "etiquetas": [
+   "plataforma",
+   "cristal",
+   "hielo"
+  ],
+  "clave_codigo": "plat_crystal"
+ },
+ "assets/embebidas/c50a88c998": {
+  "nombre": "Poder: escudo",
+  "descripcion": "Insignia azul con escudo azul y dorado.",
+  "etiquetas": [
+   "poder",
+   "icono",
+   "escudo",
+   "insignia"
+  ],
+  "clave_codigo": "_BPW_shield"
+ },
+ "assets/embebidas/c597d75902": {
+  "nombre": "Suelo de obsidiana",
+  "descripcion": "Bloque de piedra oscura morada.",
+  "etiquetas": [
+   "suelo",
+   "obsidiana",
+   "bloque",
+   "tile"
+  ],
+  "clave_codigo": "floorL_obsidian"
+ },
+ "assets/embebidas/c6216f8740": {
+  "nombre": "Moneda girando (4/6)",
+  "descripcion": "Cuadro 4 de 6 de una moneda dorada con estrella girando.",
+  "etiquetas": [
+   "moneda",
+   "dorado",
+   "cuadro",
+   "item"
+  ],
+  "clave_codigo": "coin_3"
+ },
+ "assets/embebidas/c743b2b72e": {
+  "nombre": "Suelo de cristal",
+  "descripcion": "Bloque de cristal azul.",
+  "etiquetas": [
+   "suelo",
+   "cristal",
+   "hielo",
+   "tile"
+  ],
+  "clave_codigo": "floor_crystal"
+ },
+ "assets/embebidas/c84a56606e": {
+  "nombre": "Jefe 4: espíritu de agua",
+  "descripcion": "Masa de burbujas azules con cara y núcleo brillante.",
+  "etiquetas": [
+   "jefe",
+   "agua",
+   "espiritu",
+   "azul"
+  ],
+  "clave_codigo": "boss_4_normal"
+ },
+ "assets/embebidas/c891e37bcc": {
+  "nombre": "Poder: fantasma veloz",
+  "descripcion": "Insignia azul con figura encapuchada en remolino.",
+  "etiquetas": [
+   "poder",
+   "icono",
+   "fantasma",
+   "insignia"
+  ],
+  "clave_codigo": "_BPW_phantom"
+ },
+ "assets/embebidas/cac1de1fc6": {
+  "nombre": "Ninja negro agachado",
+  "descripcion": "Ninja negro chibi con banda roja agachado.",
+  "etiquetas": [
+   "ninja",
+   "negro",
+   "agachado"
+  ],
+  "clave_codigo": "_B_blackCrouch"
+ },
+ "assets/embebidas/cb8106ba3e": {
+  "nombre": "Nube azul 4",
+  "descripcion": "Nube azul mediana.",
+  "etiquetas": [
+   "nube",
+   "cielo",
+   "azul"
+  ],
+  "clave_codigo": "_BP_cloud4"
+ },
+ "assets/embebidas/cbfb28caf3": {
+  "nombre": "Burbuja",
+  "descripcion": "Burbuja azul brillante.",
+  "etiquetas": [
+   "burbuja",
+   "efecto",
+   "agua"
+  ],
+  "clave_codigo": "fx_bubble"
+ },
+ "assets/embebidas/cc76e35424": {
+  "nombre": "Lobo rojo muriendo (1)",
+  "descripcion": "Lobo oscuro de brillo rojo cayendo.",
+  "etiquetas": [
+   "lobo",
+   "perro",
+   "enemigo",
+   "muerte",
+   "rojo"
+  ],
+  "clave_codigo": "_BN_dog_die1"
+ },
+ "assets/embebidas/ccbb8fed05": {
+  "nombre": "Árbol quemado",
+  "descripcion": "Árbol seco carbonizado con brasas.",
+  "etiquetas": [
+   "arbol",
+   "quemado",
+   "decorado",
+   "lava"
+  ],
+  "clave_codigo": "burnttree"
+ },
+ "assets/embebidas/ccbe9cd4fc": {
+  "nombre": "Tubo de piedra verde",
+  "descripcion": "Tubo/columna de piedra oscura con musgo verde.",
+  "etiquetas": [
+   "tubo",
+   "columna",
+   "obstaculo"
+  ],
+  "clave_codigo": "_BJ_njPipe"
+ },
+ "assets/embebidas/cd72de211a": {
+  "nombre": "Plomero de gorra roja (caminar)",
+  "descripcion": "Mismo personaje de gorra roja caminando. Se parece a Mario de Nintendo: conviene reemplazarlo.",
+  "etiquetas": [
+   "personaje",
+   "antiguo",
+   "reemplazar"
+  ],
+  "clave_codigo": "src"
+ },
+ "assets/embebidas/ce34ee6722": {
+  "nombre": "Pétalo de cerezo 5",
+  "descripcion": "Pétalo rosado de cerezo.",
+  "etiquetas": [
+   "petalo",
+   "sakura",
+   "rosado",
+   "particula"
+  ],
+  "clave_codigo": "_BP_petal5"
+ },
+ "assets/embebidas/ce45521980": {
+  "nombre": "Ninja enemigo muriendo (2)",
+  "descripcion": "Restos con destello rojo del ninja enemigo al desaparecer.",
+  "etiquetas": [
+   "ninja",
+   "enemigo",
+   "muerte"
+  ],
+  "clave_codigo": "_BN_ninja_die2"
+ },
+ "assets/embebidas/cefd08ef9e": {
+  "nombre": "Sakura — carrera 5/11",
+  "descripcion": "Cuadro 5 de 11: Sakura corriendo.",
+  "etiquetas": [
+   "sakura",
+   "correr",
+   "heroe",
+   "cuadro",
+   "chibi"
+  ],
+  "clave_codigo": "pink_run_4"
+ },
+ "assets/embebidas/d0c8d534e5": {
+  "nombre": "Sakura — ataque 1/6",
+  "descripcion": "Cuadro 1 de 6: Sakura (ninja rosa) atacando con energía rosada.",
+  "etiquetas": [
+   "sakura",
+   "ataque",
+   "heroe",
+   "cuadro",
+   "chibi"
+  ],
+  "clave_codigo": "pink_atk_0"
+ },
+ "assets/embebidas/d1081fc9b5": {
+  "nombre": "Kage — ataque 4/5",
+  "descripcion": "Cuadro 4 de 5: Kage (ninja negro de ojos rojos) atacando con remolino de energía roja.",
+  "etiquetas": [
+   "kage",
+   "ataque",
+   "heroe",
+   "cuadro",
+   "chibi"
+  ],
+  "clave_codigo": "black_atk_3"
+ },
+ "assets/embebidas/d39ba11305": {
+  "nombre": "Rata sombra muriendo (2)",
+  "descripcion": "Restos de la rata al desaparecer.",
+  "etiquetas": [
+   "rata",
+   "enemigo",
+   "muerte"
+  ],
+  "clave_codigo": "_BN_rat_die2"
+ },
+ "assets/embebidas/d4a14e1955": {
+  "nombre": "Sakura — ataque 5/6",
+  "descripcion": "Cuadro 5 de 6: Sakura (ninja rosa) atacando con energía rosada.",
+  "etiquetas": [
+   "sakura",
+   "ataque",
+   "heroe",
+   "cuadro",
+   "chibi"
+  ],
+  "clave_codigo": "pink_atk_4"
+ },
+ "assets/embebidas/d4a77d0458": {
+  "nombre": "Kage — reposo 1/3",
+  "descripcion": "Cuadro 1 de 3: Kage de pie en reposo con bufanda roja.",
+  "etiquetas": [
+   "kage",
+   "reposo",
+   "heroe",
+   "cuadro",
+   "chibi"
+  ],
+  "clave_codigo": "black_idle_0"
+ },
+ "assets/embebidas/d511b221a3": {
+  "nombre": "Poder: súper salto triple",
+  "descripcion": "Insignia verde con bota y tres flechas hacia arriba.",
+  "etiquetas": [
+   "poder",
+   "icono",
+   "salto",
+   "bota",
+   "insignia"
+  ],
+  "clave_codigo": "_BPW_superjump3x"
+ },
+ "assets/embebidas/d66a7dd4f2": {
+  "nombre": "Kunai pequeño",
+  "descripcion": "Kunai negro con cinta roja.",
+  "etiquetas": [
+   "kunai",
+   "arma",
+   "proyectil"
+  ],
+  "clave_codigo": "kunai_0"
+ },
+ "assets/embebidas/d7fcac3342": {
+  "nombre": "Pétalo de cerezo 1",
+  "descripcion": "Pétalo rosado de cerezo.",
+  "etiquetas": [
+   "petalo",
+   "sakura",
+   "rosado",
+   "particula"
+  ],
+  "clave_codigo": "_BP_petal1"
+ },
+ "assets/embebidas/d830a5f8cf": {
+  "nombre": "Ninja negro derribado (1)",
+  "descripcion": "Ninja negro de banda roja tendido en el suelo.",
+  "etiquetas": [
+   "ninja",
+   "negro",
+   "derribado",
+   "muerte"
+  ],
+  "clave_codigo": "_B_blackCollapse1"
+ },
+ "assets/embebidas/d8874b5346": {
+  "nombre": "Portal 8 (galaxia) cerrado",
+  "descripcion": "Arco con galaxia tenue.",
+  "etiquetas": [
+   "portal",
+   "galaxia",
+   "cerrado",
+   "mundo"
+  ],
+  "clave_codigo": "portal_08_cerrado"
+ },
+ "assets/embebidas/daf17530a3": {
+  "nombre": "Poder: meteorito",
+  "descripcion": "Insignia con meteorito en llamas.",
+  "etiquetas": [
+   "poder",
+   "icono",
+   "meteorito",
+   "fuego",
+   "insignia"
+  ],
+  "clave_codigo": "_BPW_meteor"
+ },
+ "assets/embebidas/db536e0389": {
+  "nombre": "Poder: súper salto",
+  "descripcion": "Insignia cian con bota y flechas hacia arriba.",
+  "etiquetas": [
+   "poder",
+   "icono",
+   "salto",
+   "bota",
+   "insignia"
+  ],
+  "clave_codigo": "_BPW_superjump"
+ },
+ "assets/embebidas/dcffc451bb": {
+  "nombre": "Sakura — reposo 3/4",
+  "descripcion": "Cuadro 3 de 4: Sakura de pie en reposo.",
+  "etiquetas": [
+   "sakura",
+   "reposo",
+   "heroe",
+   "cuadro",
+   "chibi"
+  ],
+  "clave_codigo": "pink_idle_2"
+ },
+ "assets/embebidas/dd9ac637fb": {
+  "nombre": "Kage — carrera 7/11",
+  "descripcion": "Cuadro 7 de 11: Kage corriendo con estela roja.",
+  "etiquetas": [
+   "kage",
+   "correr",
+   "heroe",
+   "cuadro",
+   "chibi"
+  ],
+  "clave_codigo": "black_run_6"
+ },
+ "assets/embebidas/de04917bad": {
+  "nombre": "Corazón lleno",
+  "descripcion": "Corazón rojo brillante con borde plateado (vida).",
+  "etiquetas": [
+   "corazon",
+   "vida",
+   "hud",
+   "lleno"
+  ],
+  "clave_codigo": "_HUD_HEART_FULL"
+ },
+ "assets/embebidas/df27032085": {
+  "nombre": "Sakura — carrera 3/11",
+  "descripcion": "Cuadro 3 de 11: Sakura corriendo.",
+  "etiquetas": [
+   "sakura",
+   "correr",
+   "heroe",
+   "cuadro",
+   "chibi"
+  ],
+  "clave_codigo": "pink_run_2"
+ },
+ "assets/embebidas/df73f4e41d": {
+  "nombre": "Trampa de pinchos",
+  "descripcion": "Fila de pinchos metálicos sobre base de piedra.",
+  "etiquetas": [
+   "pinchos",
+   "trampa",
+   "obstaculo"
+  ],
+  "clave_codigo": "_BL_lvSpikeTrap"
+ },
+ "assets/embebidas/e12367f1cb": {
+  "nombre": "Arquero sombra caminando",
+  "descripcion": "Arquero encapuchado morado caminando con orbe violeta.",
+  "etiquetas": [
+   "arquero",
+   "enemigo",
+   "caminar",
+   "morado"
+  ],
+  "clave_codigo": "_BN2_arquero_walk"
+ },
+ "assets/embebidas/e14bdb55b4": {
+  "nombre": "Ninja rosa corriendo (12/12)",
+  "descripcion": "Cuadro 12 de 12 de la carrera de la ninja rosa chibi de coleta.",
+  "etiquetas": [
+   "ninja",
+   "rosa",
+   "correr",
+   "cuadro"
+  ],
+  "clave_codigo": "_B_pinkRun11"
+ },
+ "assets/embebidas/e21c99b9ff": {
+  "nombre": "Barra de vida azul (marco)",
+  "descripcion": "Marco horizontal delgado azul con remaches, para barra de vida.",
+  "etiquetas": [
+   "barra",
+   "vida",
+   "hud",
+   "marco"
+  ],
+  "clave_codigo": "_HUD_BAR_B64"
+ },
+ "assets/embebidas/e27d82a640": {
+  "nombre": "Mata de pasto",
+  "descripcion": "Franja de pasto verde oscuro.",
+  "etiquetas": [
+   "pasto",
+   "decorado",
+   "verde"
+  ],
+  "clave_codigo": "_BP_grass"
+ },
+ "assets/embebidas/e31f463995": {
+  "nombre": "Bambú (lava)",
+  "descripcion": "Tallos de bambú verde, versión del mundo de lava.",
+  "etiquetas": [
+   "bambu",
+   "decorado",
+   "lava"
+  ],
+  "clave_codigo": "_BL_lvBamboo"
+ },
+ "assets/embebidas/e3eafc42ce": {
+  "nombre": "Jefe 1: gólem de lava herido",
+  "descripcion": "Gólem de lava con grietas más brillantes y rojas (herido).",
+  "etiquetas": [
+   "jefe",
+   "golem",
+   "lava",
+   "herido"
+  ],
+  "clave_codigo": "boss_1_herido"
+ },
+ "assets/embebidas/e3f20ede35": {
+  "nombre": "Espíritu azul muriendo (2)",
+  "descripcion": "Chispas azules del espíritu al desaparecer.",
+  "etiquetas": [
+   "espiritu",
+   "enemigo",
+   "muerte",
+   "azul"
+  ],
+  "clave_codigo": "_BN_spirit_die2"
+ },
+ "assets/embebidas/e407d1e4a9": {
+  "nombre": "Murciélago morado",
+  "descripcion": "Murciélago morado tierno con alas abiertas y colmillos; enemigo volador.",
+  "etiquetas": [
+   "murcielago",
+   "enemigo",
+   "volador",
+   "morado"
+  ],
+  "clave_codigo": "_BE_bat"
+ },
+ "assets/embebidas/e4a7f4a209": {
+  "nombre": "Kunai rosado",
+  "descripcion": "Kunai rosado brillante.",
+  "etiquetas": [
+   "kunai",
+   "proyectil",
+   "rosado"
+  ],
+  "clave_codigo": "_B_pinkProj"
+ },
+ "assets/embebidas/e52470b48d": {
+  "nombre": "Torii con faroles",
+  "descripcion": "Portal torii rojo con dos faroles colgando.",
+  "etiquetas": [
+   "torii",
+   "portal",
+   "faroles",
+   "decorado"
+  ],
+  "clave_codigo": "_BL_lvTorii"
+ },
+ "assets/embebidas/e63205ea51": {
+  "nombre": "Kage corriendo",
+  "descripcion": "Ninja Kage de negro corriendo con bufanda morada al viento.",
+  "etiquetas": [
+   "kage",
+   "heroe",
+   "correr",
+   "ninja"
+  ],
+  "clave_codigo": "_BIN_kage_run"
+ },
+ "assets/embebidas/e71d430047": {
+  "nombre": "Panel oscuro con números",
+  "descripcion": "Ilustración nocturna roja de un castillo japonés con números flotantes; fondo de panel de intro.",
+  "etiquetas": [
+   "panel",
+   "fondo",
+   "castillo",
+   "numeros",
+   "noche"
+  ],
+  "clave_codigo": "_BIN_darkpanel"
+ },
+ "assets/embebidas/e7c0425266": {
+  "nombre": "Cactus",
+  "descripcion": "Cactus verde pequeño.",
+  "etiquetas": [
+   "cactus",
+   "desierto",
+   "decorado"
+  ],
+  "clave_codigo": "cactus"
+ },
+ "assets/embebidas/e865ea389c": {
+  "nombre": "Estallido rosado (ninja rosa)",
+  "descripcion": "Destello rosado que sale del suelo.",
+  "etiquetas": [
+   "estallido",
+   "efecto",
+   "rosado",
+   "ninja"
+  ],
+  "clave_codigo": "_B_pinkBurst"
+ },
+ "assets/embebidas/e94b7ad2e7": {
+  "nombre": "Ninja negro corriendo (2/11)",
+  "descripcion": "Cuadro 2 de 11 de la carrera del ninja negro chibi de banda roja y espada dorada.",
+  "etiquetas": [
+   "ninja",
+   "negro",
+   "correr",
+   "cuadro"
+  ],
+  "clave_codigo": "_B_blackRun1"
+ },
+ "assets/embebidas/e967e8da4d": {
+  "nombre": "Ninja negro derribado (2)",
+  "descripcion": "Ninja negro tendido con ojos rojos.",
+  "etiquetas": [
+   "ninja",
+   "negro",
+   "derribado",
+   "muerte"
+  ],
+  "clave_codigo": "_B_blackCollapse2"
+ },
+ "assets/embebidas/ea2563e626": {
+  "nombre": "Abeja enojada",
+  "descripcion": "Abeja amarilla y negra con ceño fruncido y alas; enemigo volador.",
+  "etiquetas": [
+   "abeja",
+   "enemigo",
+   "volador",
+   "amarillo"
+  ],
+  "clave_codigo": "_BE_bee"
+ },
+ "assets/embebidas/eaf16ed7bc": {
+  "nombre": "Samurái azul herido",
+  "descripcion": "Samurái espectral azul recibiendo un tajo.",
+  "etiquetas": [
+   "samurai",
+   "enemigo",
+   "herido",
+   "azul"
+  ],
+  "clave_codigo": "_BN2_samurai_dmg"
+ },
+ "assets/embebidas/ebbeb28359": {
+  "nombre": "Pétalo de cerezo 2",
+  "descripcion": "Pétalo rosado de cerezo.",
+  "etiquetas": [
+   "petalo",
+   "sakura",
+   "rosado",
+   "particula"
+  ],
+  "clave_codigo": "_BP_petal2"
+ },
+ "assets/embebidas/ecb13390e9": {
+  "nombre": "Proyectil de jefe: oscuridad",
+  "descripcion": "Esfera negra con remolino morado.",
+  "etiquetas": [
+   "proyectil",
+   "jefe",
+   "oscuridad",
+   "morado"
+  ],
+  "clave_codigo": "bossp_dark"
+ },
+ "assets/embebidas/ecdd11ca66": {
+  "nombre": "Ninja negro corriendo (11/11)",
+  "descripcion": "Cuadro 11 de 11 de la carrera del ninja negro chibi de banda roja y espada dorada.",
+  "etiquetas": [
+   "ninja",
+   "negro",
+   "correr",
+   "cuadro"
+  ],
+  "clave_codigo": "_B_blackRun10"
+ },
+ "assets/embebidas/edfbb5d7b1": {
+  "nombre": "Pez piraña",
+  "descripcion": "Pez azul con dientes.",
+  "etiquetas": [
+   "enemigo",
+   "pez",
+   "agua"
+  ],
+  "clave_codigo": "en_fish"
+ },
+ "assets/embebidas/ee4cc57cb2": {
+  "nombre": "Poder: aura de fuego",
+  "descripcion": "Insignia redonda con una gran llama naranja.",
+  "etiquetas": [
+   "poder",
+   "icono",
+   "aura",
+   "fuego",
+   "insignia"
+  ],
+  "clave_codigo": "_BPW_aura"
+ },
+ "assets/embebidas/f0c064a7f3": {
+  "nombre": "Bloque de tierra con pasto",
+  "descripcion": "Bloque de roca oscura con pasto verde arriba; suelo.",
+  "etiquetas": [
+   "suelo",
+   "terreno",
+   "pasto",
+   "bloque"
+  ],
+  "clave_codigo": "_BJ_njGround"
+ },
+ "assets/embebidas/f10c81d6be": {
+  "nombre": "Suelo de madera",
+  "descripcion": "Bloque de madera con musgo.",
+  "etiquetas": [
+   "suelo",
+   "madera",
+   "tile"
+  ],
+  "clave_codigo": "floor_wood"
+ },
+ "assets/embebidas/f1b2e8b8a0": {
+  "nombre": "Rata sombra herida",
+  "descripcion": "Rata oscura parada recibiendo daño.",
+  "etiquetas": [
+   "rata",
+   "enemigo",
+   "herido"
+  ],
+  "clave_codigo": "_BN_rat_dmg"
+ },
+ "assets/embebidas/f436456419": {
+  "nombre": "Ninja negro cayendo",
+  "descripcion": "Ninja negro chibi de banda roja cayendo con polvo.",
+  "etiquetas": [
+   "ninja",
+   "negro",
+   "caida"
+  ],
+  "clave_codigo": "_B_blackFalling"
+ },
+ "assets/embebidas/f44df0edaa": {
+  "nombre": "Kage — carrera 11/11",
+  "descripcion": "Cuadro 11 de 11: Kage corriendo con estela roja.",
+  "etiquetas": [
+   "kage",
+   "correr",
+   "heroe",
+   "cuadro",
+   "chibi"
+  ],
+  "clave_codigo": "black_run_10"
+ },
+ "assets/embebidas/f46b110d9b": {
+  "nombre": "Plataforma de castillo",
+  "descripcion": "Muralla morada con almenas y estandartes.",
+  "etiquetas": [
+   "plataforma",
+   "castillo"
+  ],
+  "clave_codigo": "plat_castle"
+ },
+ "assets/embebidas/f568d0e20c": {
+  "nombre": "Sakura — ataque 3/6",
+  "descripcion": "Cuadro 3 de 6: Sakura (ninja rosa) atacando con energía rosada.",
+  "etiquetas": [
+   "sakura",
+   "ataque",
+   "heroe",
+   "cuadro",
+   "chibi"
+  ],
+  "clave_codigo": "pink_atk_2"
+ },
+ "assets/embebidas/f6bc290b80": {
+  "nombre": "Fondo nocturno de ciudad",
+  "descripcion": "Paisaje nocturno azul con ciudad lejana y cielo estrellado.",
+  "etiquetas": [
+   "fondo",
+   "noche",
+   "ciudad",
+   "cielo"
+  ],
+  "clave_codigo": "bg"
+ },
+ "assets/embebidas/f6d5c60b0c": {
+  "nombre": "Portal 3 (hielo) abierto",
+  "descripcion": "Arco de cristales de hielo con luz azul.",
+  "etiquetas": [
+   "portal",
+   "hielo",
+   "abierto",
+   "mundo"
+  ],
+  "clave_codigo": "portal_03_abierto"
+ },
+ "assets/embebidas/f73230dbcb": {
+  "nombre": "Espíritu calavera azul",
+  "descripcion": "Fuego fatuo azul con calavera flotando.",
+  "etiquetas": [
+   "espiritu",
+   "calavera",
+   "fantasma",
+   "enemigo",
+   "azul"
+  ],
+  "clave_codigo": "_BN_spirit_walk"
+ },
+ "assets/embebidas/f76b913d28": {
+  "nombre": "Arbusto bajo",
+  "descripcion": "Arbusto verde redondeado.",
+  "etiquetas": [
+   "arbusto",
+   "decorado",
+   "verde"
+  ],
+  "clave_codigo": "bush2"
+ },
+ "assets/embebidas/f835123797": {
+  "nombre": "Portal 4 (pirámide) abierto",
+  "descripcion": "Pirámide dorada con ojo y puerta iluminada.",
+  "etiquetas": [
+   "portal",
+   "piramide",
+   "desierto",
+   "abierto",
+   "mundo"
+  ],
+  "clave_codigo": "portal_04_abierto"
+ },
+ "assets/embebidas/f89f9f24e5": {
+  "nombre": "Estallido rojo (ninja negro)",
+  "descripcion": "Columna de energía roja que sale del suelo.",
+  "etiquetas": [
+   "estallido",
+   "efecto",
+   "rojo",
+   "ninja"
+  ],
+  "clave_codigo": "_B_blackBurst"
+ },
+ "assets/embebidas/f9714be766": {
+  "nombre": "Sakura — carrera 9/11",
+  "descripcion": "Cuadro 9 de 11: Sakura corriendo.",
+  "etiquetas": [
+   "sakura",
+   "correr",
+   "heroe",
+   "cuadro",
+   "chibi"
+  ],
+  "clave_codigo": "pink_run_8"
+ },
+ "assets/embebidas/f9851418d1": {
+  "nombre": "Sakura — carrera 2/11",
+  "descripcion": "Cuadro 2 de 11: Sakura corriendo.",
+  "etiquetas": [
+   "sakura",
+   "correr",
+   "heroe",
+   "cuadro",
+   "chibi"
+  ],
+  "clave_codigo": "pink_run_1"
+ },
+ "assets/embebidas/f9ea4eaacf": {
+  "nombre": "Torii rojo",
+  "descripcion": "Portal japonés torii rojo y negro.",
+  "etiquetas": [
+   "torii",
+   "portal",
+   "japon",
+   "decorado"
+  ],
+  "clave_codigo": "_BJ_njTorii"
+ },
+ "assets/embebidas/fa0403f69b": {
+  "nombre": "Ninja negro herido",
+  "descripcion": "Ninja negro chibi recibiendo un golpe con destello rojo.",
+  "etiquetas": [
+   "ninja",
+   "negro",
+   "herido"
+  ],
+  "clave_codigo": "_B_blackHurt"
+ },
+ "assets/embebidas/fa0cd505af": {
+  "nombre": "Nube azul 6",
+  "descripcion": "Nube azul delgada.",
+  "etiquetas": [
+   "nube",
+   "cielo",
+   "azul"
+  ],
+  "clave_codigo": "_BP_cloud6"
+ },
+ "assets/embebidas/fb405f0b9e": {
+  "nombre": "Samurái azul muriendo (2)",
+  "descripcion": "Destellos azules del samurái al desaparecer.",
+  "etiquetas": [
+   "samurai",
+   "enemigo",
+   "muerte",
+   "azul"
+  ],
+  "clave_codigo": "_BN2_samurai_die2"
+ },
+ "assets/embebidas/fc6d7dd829": {
+  "nombre": "Portal 5 (casa del árbol) abierto",
+  "descripcion": "Casa en el árbol con puerta verde brillante.",
+  "etiquetas": [
+   "portal",
+   "arbol",
+   "bosque",
+   "abierto",
+   "mundo"
+  ],
+  "clave_codigo": "portal_05_abierto"
+ },
+ "assets/embebidas/fce7e9b070": {
+  "nombre": "Lobo rojo herido",
+  "descripcion": "Lobo oscuro recibiendo un tajo rojo.",
+  "etiquetas": [
+   "lobo",
+   "perro",
+   "enemigo",
+   "herido"
+  ],
+  "clave_codigo": "_BN_dog_dmg"
+ },
+ "assets/embebidas/fe2055b6bf": {
+  "nombre": "Cristal rosado",
+  "descripcion": "Grupo de cristales rosados.",
+  "etiquetas": [
+   "cristal",
+   "rosado",
+   "decorado"
+  ],
+  "clave_codigo": "pinkcrystal"
+ },
+ "assets/embebidas/fe5c3e0c92": {
+  "nombre": "Portal 1 (bosque mágico) cerrado",
+  "descripcion": "Puerta de piedra con hiedra, cerrada.",
+  "etiquetas": [
+   "portal",
+   "puerta",
+   "cerrado",
+   "mundo"
+  ],
+  "clave_codigo": "portal_01_cerrado"
+ },
+ "assets/embebidas/feb5a40596": {
+  "nombre": "Kage — herido 3/4",
+  "descripcion": "Cuadro 3 de 4: Kage recibiendo daño con destellos rojos.",
+  "etiquetas": [
+   "kage",
+   "herido",
+   "heroe",
+   "cuadro",
+   "chibi"
+  ],
+  "clave_codigo": "black_hurt_2"
+ },
+ "assets/embebidas/fee270bc18": {
+  "nombre": "Cerezo rosado",
+  "descripcion": "Árbol de cerezo con flores rosadas y tronco morado.",
+  "etiquetas": [
+   "cerezo",
+   "arbol",
+   "sakura",
+   "decorado"
+  ],
+  "clave_codigo": "_BJ_njCherryTree"
+ },
+ "assets/embebidas/ff96de8326": {
+  "nombre": "Poder: detener el tiempo",
+  "descripcion": "Insignia con reloj de arena de hielo.",
+  "etiquetas": [
+   "poder",
+   "icono",
+   "tiempo",
+   "reloj",
+   "hielo",
+   "insignia"
+  ],
+  "clave_codigo": "_BPW_timefreeze"
+ }
+}

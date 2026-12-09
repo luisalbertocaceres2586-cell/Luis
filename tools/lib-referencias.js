@@ -21,7 +21,7 @@ const IGNORAR_DIR = new Set(['node_modules', '.git', '.github', 'docs', 'tests',
 const NO_CODIGO = new Set(['sw.js', 'version.json', 'precache.json', 'package.json', 'package-lock.json',
   'tsconfig.json', 'tsconfig.basico.json']);
 // el banco de arte (tools/generar_banco_arte.js) lista todas las imágenes; leerlo haría creer que todas se usan
-const NO_ESCANEAR = new Set(['banco-arte.json', 'banco-arte-fuentes.json']);
+const NO_ESCANEAR = new Set(['banco-arte.json', 'banco-arte-fuentes.json', 'descripciones.json']);
 const MAX_ARCHIVO = 8 * 1024 * 1024; // mismo tope que sw.js
 
 function recorrer(dir, cb, raiz = dir) {

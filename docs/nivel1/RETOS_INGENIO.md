@@ -1,6 +1,6 @@
-# Retos de ingenio del Nivel 1 (v3)
+# Retos de ingenio del Nivel 1 (v4)
 
-Diez retos de pensar que salen **solo en el Nivel 1** (`params.retos`, lo activa `motor.js` cuando no es Nivel 2): 4 en el bosque, 3 en la cueva y 3 en el templo. Cada uno abre una reja o cruza un abismo y da 5 pergaminos. Al resolver los diez hay un corazón extra y el título «Maestro del ingenio».
+Doce retos de pensar que salen **solo en el Nivel 1** (`params.retos`, lo activa `motor.js` cuando no es Nivel 2): 4 en el bosque, 4 en la cueva y 4 en el templo. Cada uno abre una reja o cruza un abismo y da 5 pergaminos. Al resolver los diez hay un corazón extra y el título «Maestro del ingenio».
 
 | Reto | Zona | Cómo se juega | Dónde vive |
 |---|---|---|---|
@@ -14,12 +14,14 @@ Diez retos de pensar que salen **solo en el Nivel 1** (`params.retos`, lo activa
 | **Taller de sellos** | templo | ventana, 3 pergaminos con un hueco y 4 opciones: patrón de dibujos (burbujas del Nivel 8), serie que suma siempre lo mismo y una regla más difícil (×, diferencias crecientes, cuadrados, sube-y-baja) | panel `secuencias` |
 | **Pozo de los frascos** | cueva | ventana, 3 etapas: dos frascos sin marcas, llenar/vaciar/verter hasta medir los litros exactos. Cada etapa pide más pasos (comprobado con búsqueda en anchura) | panel `trasvase` |
 | **Candado del sensei** | templo | ventana, 3 candados (3, 3 y 4 cifras): pistas verdaderas del sensei, solo un código las cumple todas. Si falla, dice qué pista no se cumple | panel `candado` |
+| **Sendero de múltiplos** | templo | ventana en 3 etapas: un patio de losas con números y una regla («múltiplos de 4»). Hay que llegar al cristal pisando SOLO los múltiplos; una losa equivocada se rompe, explica la división (33 ÷ 4 = 8 y sobra 1) y manda al inicio. Cada etapa usa otra tabla y siempre hay camino garantizado (con callejones sin salida) | panel `sendero` |
+| **Jardín de lotos** | cueva | ventana en 3 etapas (3×3, 4×4 y 5×4): tocar un loto cambia a él y a sus 4 vecinos; hay que hacer florecer todos. Se desordena desde el tablero resuelto, así que siempre tiene solución; la pista da los toques mínimos (álgebra sobre {0,1}). Los lotos florecidos alumbran la cueva | panel `lotos` |
 
 ## Archivos
 - `engine/nivel1/retos-logica.js`: lógica pura (tableros, planes sorteados, solucionadores y pistas). Sin DOM. La usan el generador y las pruebas.
 - `engine/nivel1/retos-ingenio.js`: simulación y dibujo en el mundo (`window.N1ret`), enganchado desde `elementos.js`.
 - `engine/nivel1/retos-paneles.js`: las ventanas (`window.N1retPan`). Mientras están abiertas el juego queda en pausa (`s.eligiendo`) y `motor.js` les pasa las teclas.
-- `engine/nivel1/gen-nivel.js`: módulos `puenteBambu`, `estanque`, `espejosRayo`, `balanzaDojo`, `linternas`, `sigilo`, `losasZ`, `secuencias`, `trasvase`, `candado` y su validación.
+- `engine/nivel1/gen-nivel.js`: módulos `puenteBambu`, `estanque`, `espejosRayo`, `balanzaDojo`, `linternas`, `sigilo`, `losasZ`, `secuencias`, `trasvase`, `candado`, `senderoLosas`, `lotosLuz` y su validación.
 - `assets/nivel1/retos/`: 40 sprites (5 hojas de 8) recortados con fondo transparente.
 - `tests/retos.test.js`: comprueba que **todo tiene solución** (tableros, puente, balanza, pistas) y simula el mundo y las ventanas.
 
@@ -40,4 +42,6 @@ Cada ventana tiene un botón de pista que calcula la solución desde el estado A
 - Losas: añade el tipo en `losasValor`, `losasTexto` y los señuelos de `planLosasEtapa` (`retos-logica.js`). `losasValida` comprueba camino pegado y valores sin repetir.
 - Secuencias: añade el tipo en `secValores`, `secExplica` y el sorteo del pergamino 3 en `planSecuencias`.
 - Frascos: añade `[capacidadA, capacidadB, meta]` a `TRASVASE_TIERS`; debe pedir más pasos que cualquier tablero de la etapa anterior (la prueba lo verifica).
+- Sendero: ajusta `SENDERO_TIERS` (tamaño de la sala y largo mínimo del camino más corto). `planSenderoEtapa` garantiza camino de múltiplos y que no todo sea múltiplo; `senderoCamino` (BFS) da la pista.
+- Lotos: ajusta `LOTOS_TIERS` (tamaño y toques con que se desordena). `lotosSolucion` calcula los toques mínimos; la prueba comprueba 300 semillas × 3 tableros.
 - Candado: añade un tipo de pista en `candadoCumple` y `candadoTexto`; el generador añade pistas hasta que el código sea único.
