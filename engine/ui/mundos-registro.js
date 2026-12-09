@@ -38,6 +38,7 @@
     {
       id: 'senda',
       nombre: 'La Senda del Aprendiz',
+      epico: 'Sombras del Bambú',
       nivel: 'MUNDO 1',
       lema: 'Bosque de bambú, cuevas y dojos. Tú eliges el camino.',
       tablas: 'Entrenamiento mixto',
@@ -68,6 +69,7 @@
     {
       id: 'viaje',
       nombre: 'Viaje por 4 Mundos',
+      epico: 'Cuatro Cielos, Una Alfombra',
       nivel: 'MUNDO 2',
       lema: 'Vuela entre dunas, cristales, nubes y un templo. ¡Cruza la puerta correcta!',
       tablas: 'Tablas del 4, 5 y 6',
@@ -99,6 +101,7 @@
     {
       id: 'farolillos',
       nombre: 'Carrera de los Farolillos',
+      epico: 'Noche de Mil Farolillos',
       nivel: 'MUNDO 3',
       lema: 'Corre de noche, junta monedas, vuela en tabla de nube y elige con calma la respuesta.',
       tablas: 'Tablas del 7, 8 y 9',
@@ -127,6 +130,7 @@
     {
       id: 'negativo',
       nombre: 'El Mundo Negativo',
+      epico: 'El Mundo al Revés',
       nivel: 'MUNDO 4',
       lema: 'Gira la sala, cambia la gravedad y devuélvele el color al mundo.',
       tablas: 'Repaso de todas las tablas',
@@ -153,6 +157,7 @@
     {
       id: 'giratorio',
       nombre: 'El Diorama Giratorio',
+      epico: 'El Portal de los Tres Orbes',
       nivel: 'MUNDO 5',
       lema: 'Junta los 3 orbes y cruza el portal. Gira el diorama para alcanzar plataformas lejanas.',
       tablas: 'Plataformas y giros', duracion: '5–10 min', dificultad: 2,
@@ -170,6 +175,7 @@
     {
       id: 'diorama',
       nombre: 'Senda en Diorama 3D',
+      epico: 'Islas en el Cielo',
       nivel: 'MUNDO 6',
       lema: 'Un diorama 3D de verdad: corre y salta también hacia el fondo, de isla flotante en isla flotante.',
       tablas: 'Entrenamiento mixto',
@@ -199,6 +205,7 @@
     {
       id: 'gemas',
       nombre: 'Festival de Gemas Ninja',
+      epico: 'El Festival de las Gemas',
       nivel: 'MUNDO 7',
       lema: 'Cambia, combina y rompe sellos: junta gemas, resuelve pergaminos y carga el poder de Sakura y Antarez. 12 subniveles.',
       tablas: 'Tablas 2–9 (pergaminos y metas)',
@@ -226,6 +233,7 @@
     {
       id: 'burbujas',
       nombre: 'Burbujas Ninja',
+      epico: 'Tormenta de Burbujas',
       nivel: 'MUNDO 8',
       lema: 'Apunta, rebota y revienta burbujas con gemas. Suelta pergaminos, rompe sellos y lanza los poderes de Sakura y Antarez. 8 subniveles.',
       tablas: 'Tablas 2–9 (pergaminos y metas)',
@@ -253,6 +261,7 @@
     {
       id: 'clasico',
       nombre: 'Torneo Clásico',
+      epico: 'El Gran Torneo',
       nivel: 'CLÁSICO',
       lema: 'Tu partida original por fases y niveles de tablas.',
       tablas: 'Todas las tablas', duracion: 'Libre', dificultad: 1,

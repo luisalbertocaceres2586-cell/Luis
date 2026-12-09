@@ -379,7 +379,7 @@
 .mw-pro-track::-webkit-scrollbar{display:none}
 .mw-pro-track.arr{cursor:grabbing;scroll-snap-type:none}
 .mw-pc{flex:0 0 var(--cw);height:min(100%,480px);scroll-snap-align:center;scroll-snap-stop:always;position:relative;display:flex;flex-direction:column;overflow:hidden;border-radius:22px;background:#120a30;
-  border:2px solid #ffffff2e;box-shadow:0 16px 36px #0009;transform:scale(var(--s,.8));opacity:var(--o,.45);transition:border-color .3s,box-shadow .3s;will-change:transform,opacity;text-align:left}
+  border:2px solid #ffffff2e;box-shadow:0 16px 36px #0009;transform:perspective(1100px) rotateY(calc(var(--r,0)*-14deg + var(--tx,0)*6deg)) rotateX(calc(var(--ty,0)*-4deg)) scale(var(--s,.8));opacity:var(--o,.45);transition:border-color .3s,box-shadow .3s;will-change:transform,opacity;text-align:left}
 .mw-pc.act{border-color:var(--acc);box-shadow:0 0 0 3px #0006,0 0 26px 2px var(--acc),0 22px 50px #000b}
 .mw-pc-esc{position:relative;flex:1;min-height:0;overflow:hidden;background:linear-gradient(var(--c1),var(--c2));--gy:30%}
 .mw-pc-far{position:absolute;left:0;right:0;top:0;bottom:var(--gy)}.mw-pc-far.completo{bottom:0}
@@ -398,7 +398,7 @@
 .mw-pc-lock{position:absolute;left:50%;top:32%;translate:-50% -50%;font-size:clamp(40px,10vh,76px);filter:drop-shadow(0 4px 10px #000)}
 .mw-pc-num{position:absolute;top:10px;left:12px;padding:3px 12px;border-radius:99px;background:#000b;border:1px solid var(--acc);font-weight:800;font-size:12px;letter-spacing:.08em}
 .mw-pc-tag{position:absolute;top:10px;right:12px;padding:3px 11px;border-radius:99px;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#1b0f33;font-weight:800;font-size:12px}
-.mw-pc-sig{position:absolute;top:42px;left:12px;padding:3px 10px;border-radius:8px;background:#ffd76a;color:#3a2400;font-weight:800;font-size:11px;animation:mwPcPulso 1.8s ease-in-out infinite}
+.mw-pc-sig{position:absolute;top:40px;right:12px;padding:3px 10px;border-radius:8px;background:#ffd76a;color:#3a2400;font-weight:800;font-size:11px;animation:mwPcPulso 1.8s ease-in-out infinite}
 .mw-pc-sello{position:absolute;top:8px;right:10px;width:62px;height:62px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;rotate:-12deg;
   background:radial-gradient(circle,#fff6c4,#ffcf4a);color:#7a4a00;border:3px double #b7791f;box-shadow:0 4px 12px #0008}
 .mw-pc-sello b{font-size:24px;line-height:1}.mw-pc-sello small{font-size:8px;font-weight:800;letter-spacing:.05em}
@@ -450,3 +450,31 @@
 
 @media (hover:none){.mw-pro .mw-pie{display:none}}
 .mw-pc[data-estado="bloqueado"] .mw-pc-lock{display:block}
+
+/* ----- vista previa en vivo, título creativo y detalles 3D ----- */
+.mw-pc .mw-demo{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .5s;pointer-events:none}
+.mw-pc.demo-on .mw-demo{opacity:1;filter:saturate(1.12) contrast(1.04)}
+.mw-pc.demo-on .mw-pc-far,.mw-pc.demo-on .mw-pc-suelo,.mw-pc.demo-on .mw-pc-prop,.mw-pc.demo-on .mw-pc-heroe,.mw-pc.demo-on .mw-pc-extra,.mw-pc.demo-on .mw-pc-flota,.mw-pc.demo-on .mw-part{visibility:hidden}
+.mw-pc-epico{position:absolute;left:0;right:0;top:36px;z-index:3;padding:0 16px;text-align:center;pointer-events:none;font-family:var(--nj-font-brand,"Lilita One",sans-serif);font-size:clamp(19px,5.2vh,36px);line-height:.98;color:#fff;
+  text-shadow:0 2px 0 var(--acc2),0 4px 0 #0008,0 0 22px #000b;-webkit-text-stroke:1px #0006;transition:opacity .3s,transform .3s}
+.mw-pc:not(.act) .mw-pc-epico{opacity:.55;transform:scale(.92)}
+.mw-pc.act .mw-pc-epico{animation:mwPcTituloFuera .7s 2.8s ease-in forwards}
+.mw-pc.act .mw-pc-epico span{display:inline-block;animation:mwPcTitulo .75s cubic-bezier(.2,1.5,.4,1) both}
+.mw-pc-live{position:absolute;left:12px;bottom:10px;z-index:3;display:none;align-items:center;gap:6px;padding:3px 10px;border-radius:99px;background:#000b;font-size:10px;font-weight:800;letter-spacing:.08em;color:#fff;pointer-events:none}
+.mw-pc.demo-on .mw-pc-live{display:flex}
+.mw-pc-live i{width:8px;height:8px;border-radius:50%;background:#ff4d5e;box-shadow:0 0 8px #ff4d5e;animation:mwPcPulso 1.2s ease-in-out infinite}
+.mw-pc-glare{position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(circle at var(--gx,50%) var(--gy,0%),#ffffff3d,transparent 48%);mix-blend-mode:screen;opacity:0;transition:opacity .3s}
+@media (hover:hover){.mw-pc.act:hover .mw-pc-glare{opacity:1}}
+.mw-pc.act::after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;background:linear-gradient(105deg,transparent 42%,#ffffff22 50%,transparent 58%);translate:-130% 0;animation:mwPcBrillo 6s 1.2s ease-in-out infinite}
+.mw-pc.act .mw-pc-go{animation:mwPcPulso 2.4s 1s ease-in-out infinite}
+.mw-pro.mw-lanza .mw-pc.mw-elegida{transform:perspective(1100px) scale(1.07)}
+@keyframes mwPcTitulo{from{opacity:0;transform:translateY(-14px) scale(1.5) rotateX(50deg)}to{opacity:1;transform:none}}
+@keyframes mwPcBrillo{0%,60%{translate:-130% 0}100%{translate:130% 0}}
+@media (max-height:540px){.mw-pc-epico{top:30px;font-size:clamp(15px,5vh,24px)}}
+@media (prefers-reduced-motion:reduce){.mw-pc.act::after{animation:none;display:none}.mw-pc{transform:scale(var(--s,.8))}}
+
+.mw-pc-nom{font-size:clamp(10px,1.7vh,12px);font-weight:800;letter-spacing:.06em;color:var(--acc);text-transform:uppercase;margin-top:-2px}
+.mw-pc-info{gap:4px;padding:10px 16px 12px}
+.mw-pc-info p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mw-pc-esc{min-height:48%}
+@keyframes mwPcTituloFuera{to{opacity:0;transform:translateY(-8px)}}
