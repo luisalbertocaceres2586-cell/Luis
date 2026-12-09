@@ -62,4 +62,11 @@ ok('los sonidos usan capas, ruido y eco, y la música ambiente arranca por zona 
   tecla('m'); cuadros(120); assert.ok(audio.osc > o2, 'al reactivar el sonido vuelve la música');
   for (let s = 1; s <= 11; s++) { const t = empieza(s); cuadros(40); assert.ok(t.estado()); }
 });
+ok('ambiente de cada zona (nieve, luciérnagas, lluvia, brasas), marco dorado y franja de estrellas se dibujan sin errores', () => {
+  for (const sala of [1, 4, 7, 10]) { const J = empieza(sala); textos.length = 0; cuadros(20); assert.ok(J.estado(), 'sala ' + sala); }
+  const J = empieza(1); textos.length = 0; cuadros(5); assert.ok(dice('ESTRELLAS'), 'franja de estrellas'); assert.ok(dice('Errores 0 · Pistas 0'), 'conteo de errores y pistas');
+});
+ok('al ganar la sala cae confeti y todo sigue dibujándose bien', () => {
+  const J = empieza(1), pl = L.plan(J.estado(), 400000); pl.sol.forEach(a => { J.accion(a); cuadros(40); }); cuadros(150); assert.ok(J.visual().ganaT, 'sala ganada'); cuadros(40);
+});
 console.log(n + ' pruebas de HUD y game feel OK');

@@ -926,6 +926,7 @@
       // preguntas: cada una con su NÚMERO y su COLOR (los mismos de sus losas en el tablero)
       const y0 = E.fases ? 214 : 184, nr = E.retos.length, paso = Math.min(60, Math.floor((350 - y0) / Math.max(1, nr))), rec = recomendado();
       E.retos.forEach((r, k) => tarjeta(g, r, k, y0 + k * paso, paso - 6, now, rec));
+      if (y0 + nr * paso <= 304) estrellasHUD(g, 310);   // si sobra sitio: las estrellas que llevas en esta sala
       g.fillStyle = 'rgba(255,255,255,.04)'; rr(g, PX - 2, 346, PW + 0, 168, 14); g.fill();
       BTN.forEach(b => boton(g, b, now));
       texto(g, tactil() ? 'Gira la sala y camina para llegar al portal' : '← → caminar · Q/E girar · Z deshacer · R reiniciar · H pista · ? ayuda', PX + PW / 2, 512, 10.5, '#8e8cb8');
@@ -1071,6 +1072,60 @@
       if (neg > 0) { g.fillStyle = 'rgba(4,5,12,' + neg.toFixed(3) + ')'; g.fillRect(0, 0, W, H); }
     }
 
+    // ───────────────────────── ambiente por zona y adornos ─────────────────────────
+    const mod = (v, m) => ((v % m) + m) % m;
+    /** Partículas del ambiente de cada zona, dibujadas en PANTALLA: caen hacia «abajo», que es el suelo de ese momento, así que siguen la gravedad al girar la sala. */
+    function ambienteZona(g, now) {
+      const z = Math.max(0, zonaVis.cur);
+      if (z === 0) {   // Valle helado: nieve
+        for (let i = 0; i < 52; i++) { const sz = 1.1 + hash(i, 1) * 2.4, vy = 14 + sz * 9, x = RX + mod(hash(i, 2) * RS + Math.sin(now * .5 + i * 1.7) * 14, RS), y = RY + mod(hash(i, 3) * RS + now * vy, RS);
+          g.fillStyle = 'rgba(235,245,255,' + (.45 + .3 * Math.sin(now * 1.3 + i)).toFixed(2) + ')'; g.beginPath(); g.arc(x, y, sz, 0, 6.283); g.fill(); }
+      } else if (z === 1) {   // Noche de tinta: luciérnagas que vagan y laten
+        g.save(); g.globalCompositeOperation = 'lighter';
+        for (let i = 0; i < 26; i++) { const x = RX + mod(hash(i, 2) * RS + Math.sin(now * .3 + i * 2) * 40, RS), y = RY + mod(hash(i, 3) * RS + Math.cos(now * .25 + i * 3) * 30, RS), a = Math.pow(.5 + .5 * Math.sin(now * 1.6 + i * 2.3), 2);
+          if (a < .03) continue; const gr = g.createRadialGradient(x, y, 0, x, y, 11); gr.addColorStop(0, 'rgba(210,255,150,' + (.85 * a).toFixed(3) + ')'); gr.addColorStop(1, 'rgba(210,255,150,0)'); g.fillStyle = gr; g.fillRect(x - 11, y - 11, 22, 22); }
+        g.restore();
+      } else if (z === 2) {   // Cumbres de tormenta: lluvia en diagonal y un relámpago lento cada ~11 s
+        g.strokeStyle = 'rgba(200,215,240,.32)'; g.lineWidth = 1; g.beginPath();
+        for (let i = 0; i < 70; i++) { const vy = 520 + hash(i, 4) * 220, x = RX + mod(hash(i, 2) * RS - now * 60, RS), y = RY + mod(hash(i, 3) * RS + now * vy, RS); g.moveTo(x, y); g.lineTo(x - 2.2, y + 11); }
+        g.stroke();
+        const ph = mod(now, 11); if (ph < .5) { g.fillStyle = 'rgba(225,235,255,' + (.2 * (1 - ph / .5)).toFixed(3) + ')'; g.fillRect(RX, RY, RS, RS); }   // fundido suave: sin parpadeos bruscos
+      } else {   // Corazón del Guardián: brasas que suben
+        g.save(); g.globalCompositeOperation = 'lighter';
+        for (let i = 0; i < 42; i++) { const sz = 1 + hash(i, 1) * 2.2, vy = -(22 + sz * 14), x = RX + mod(hash(i, 2) * RS + Math.sin(now * 1.2 + i) * 12, RS), y = RY + mod(hash(i, 3) * RS + now * vy, RS);
+          g.fillStyle = 'rgba(255,' + Math.round(140 + hash(i, 5) * 80) + ',60,' + (.35 + .35 * Math.sin(now * 7 + i)).toFixed(2) + ')'; g.beginPath(); g.arc(x, y, sz, 0, 6.283); g.fill(); }
+        g.restore();
+      }
+    }
+    /** Marco dorado de la ventana del tablero (igual al del panel), con remaches y un halo del color de la zona. */
+    function marcoSala(g) {
+      const x = RX - 6, y = RY - 6, w = RS + 12, h = RS + 12, bo = g.createLinearGradient(0, y, 0, y + h); bo.addColorStop(0, '#f2d27a'); bo.addColorStop(.5, '#a9812f'); bo.addColorStop(1, '#f2d27a');
+      g.save(); g.strokeStyle = bo; g.lineWidth = 3.5; rr(g, x, y, w, h, 18); g.stroke();
+      g.globalAlpha = .35; g.strokeStyle = zonaAct().col; g.lineWidth = 1.5; rr(g, x - 3, y - 3, w + 6, h + 6, 21); g.stroke(); g.globalAlpha = 1;
+      [[x + 11, y + 11], [x + w - 11, y + 11], [x + 11, y + h - 11], [x + w - 11, y + h - 11]].forEach(pt => { g.fillStyle = '#e8c566'; g.beginPath(); g.arc(pt[0], pt[1], 3.2, 0, 6.283); g.fill(); g.fillStyle = 'rgba(255,255,255,.7)'; g.beginPath(); g.arc(pt[0] - 1, pt[1] - 1, 1.1, 0, 6.283); g.fill(); });
+      g.restore();
+    }
+    /** Confeti de colores al restaurar una sala: cae durante ~4 s por encima del tablero. */
+    function confeti(g, now) {
+      if (!V.ganaT || REDUCIR) return; const e = now - V.ganaT; if (e < 0 || e > 4.5) return;
+      const pal = [COL[0], COL[1], COL[2], '#ffffff', '#ffe27a'];
+      for (let i = 0; i < 110; i++) {
+        const t = e - hash(i, 11) * 1.2; if (t < 0) continue;
+        const x = RX + hash(i, 12) * RS + Math.sin(t * (2 + hash(i, 14) * 3) + i) * 26 + (hash(i, 15) - .5) * 40 * t, y = RY - 20 + t * (90 + hash(i, 13) * 120); if (y > RY + RS + 10) continue;
+        g.save(); g.translate(x, y); g.rotate(t * (3 + hash(i, 16) * 6) + i); g.scale(1, Math.cos(t * 7 + i)); g.globalAlpha = clamp((4.5 - e) / 1.2, 0, 1); g.fillStyle = pal[i % 5]; g.fillRect(-4, -2.5, 8, 5); g.restore();
+      }
+    }
+    function estrella(g, x, y, r, on) {
+      g.beginPath(); for (let k = 0; k < 10; k++) { const a = -Math.PI / 2 + k * Math.PI / 5, rad = k % 2 ? r * .45 : r; g.lineTo(x + Math.cos(a) * rad, y + Math.sin(a) * rad); } g.closePath();
+      g.fillStyle = on ? '#ffd84a' : 'rgba(255,255,255,.14)'; g.fill(); g.lineWidth = 1.5; g.strokeStyle = on ? 'rgba(120,70,0,.8)' : 'rgba(255,255,255,.2)'; g.stroke();
+    }
+    /** Franja del panel: las estrellas que llevas ahora en esta sala (bajan con errores y pistas) y el conteo. */
+    function estrellasHUD(g, y) {
+      const est = estrellasSala(); g.fillStyle = 'rgba(255,255,255,.05)'; rr(g, PX, y, PW - 4, 32, 10); g.fill();
+      rotulo(g, 'ESTRELLAS', PX + 10, y + 16, '#9fb0ff'); for (let i = 0; i < 3; i++) estrella(g, PX + 116 + i * 26, y + 16, 10, i < est);
+      texto(g, 'Errores ' + V.erroresSala + ' · Pistas ' + V.pistasSala, PX + PW - 12, y + 17, 12, '#c9c6e6', null, 'right');
+    }
+
     function dibuja(now) {
       const g = ctx; g.setTransform(q, 0, 0, q, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
       pasoTrans(now);
@@ -1086,13 +1141,14 @@
       g.globalAlpha = 1;
       if (V.seg && V.seg.tipo === 'giro') { const esp = IMG(RUTA.e_espiral); if (listo(esp)) { const k = clamp(V.seg.t / V.seg.dur, 0, 1), cw = V.seg.hasta > V.seg.desde, sz = RS * .9; g.translate(RX + RS / 2, RY + RS / 2); g.rotate(V.ang * Math.PI / 180 * .35); if (!cw) g.scale(-1, 1); g.globalAlpha = Math.sin(Math.PI * k) * .85; g.drawImage(esp, -sz / 2, -sz * esp.naturalHeight / esp.naturalWidth / 2, sz, sz * esp.naturalHeight / esp.naturalWidth); g.globalAlpha = 1; } }
       g.restore();
+      if (!REDUCIR) { g.save(); rr(g, RX, RY, RS, RS, 14); g.clip(); ambienteZona(g, now); g.restore(); }
       // marco de la ventana y viñeta
       g.save(); rr(g, RX, RY, RS, RS, 14); g.clip(); const vg = g.createRadialGradient(RX + RS / 2, RY + RS / 2, RS * .32, RX + RS / 2, RY + RS / 2, RS * .75); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,12,.6)'); g.fillStyle = vg; g.fillRect(RX, RY, RS, RS);
       if (V.faseT && now - V.faseT < 1.3) { const kf = (now - V.faseT) / 1.3; g.fillStyle = 'rgba(190,120,255,' + (.55 * (1 - kf)).toFixed(3) + ')'; g.fillRect(RX, RY, RS, RS); g.globalAlpha = Math.sin(Math.PI * clamp(kf * 1.1, 0, 1)); texto(g, '¡EL GUARDIÁN REORDENA LA SALA!', RX + RS / 2, RY + RS / 2, 26, '#fff', 'rgba(40,0,80,.9)'); g.globalAlpha = 1; }
       if (V.ganaT) { const k = clamp((now - V.ganaT) / 1.2, 0, 1); g.fillStyle = 'rgba(255,255,255,' + (.5 * (1 - k)) + ')'; g.fillRect(RX, RY, RS, RS); } g.restore();
-      const col = bits(E.rest) ? COL[[1, 2, 3].filter(n => E.rest & (1 << (n - 1)))[0] - 1] : 'rgba(255,255,255,.35)'; g.strokeStyle = col; g.lineWidth = 3; g.shadowColor = col; g.shadowBlur = 14; rr(g, RX, RY, RS, RS, 14); g.stroke(); g.shadowBlur = 0;
+      const col = bits(E.rest) ? COL[[1, 2, 3].filter(n => E.rest & (1 << (n - 1)))[0] - 1] : 'rgba(255,255,255,.35)'; g.strokeStyle = col; g.lineWidth = 3; g.shadowColor = col; g.shadowBlur = 14; rr(g, RX, RY, RS, RS, 14); g.stroke(); g.shadowBlur = 0; marcoSala(g);
       if ((enJuego || pausa) && !E.gana) { capaColor(g, now); bandas(g, now); }
-      panel(g, now); vuelosGemas(g, now);
+      panel(g, now); vuelosGemas(g, now); confeti(g, now);
       // avisos
       let ty = 74; for (let i = toasts.length - 1; i >= 0; i--) { const t = toasts[i], e = now - t.t0; if (e > t.d) { toasts.splice(i, 1); continue; } }
       toasts.slice(-2).forEach((t, i) => { const e = now - t.t0, a = clamp(Math.min(e / 0.2, (t.d - e) / 0.4), 0, 1); g.globalAlpha = a * .93; g.font = '16px ' + FUENTE; const w = g.measureText(t.t).width + 28; g.fillStyle = 'rgba(10,10,30,.8)'; rr(g, RX + RS / 2 - w / 2, ty + i * 36 - 4, w, 30, 15); g.fill(); g.strokeStyle = t.c; g.lineWidth = 2; g.stroke(); texto(g, t.t, RX + RS / 2, ty + i * 36 + 11, 16, t.c); g.globalAlpha = 1; });
