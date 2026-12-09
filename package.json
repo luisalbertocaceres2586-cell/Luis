@@ -20,7 +20,8 @@
     "precache": "node tools/generar_precache.js",
     "presupuesto": "node tools/presupuesto.js",
     "optimizar": "node tools/optimizar_imagenes.js",
-    "banco": "node tools/generar_banco_arte.js"
+    "banco": "node tools/generar_banco_arte.js",
+    "memoria": "node tools/memoria_imagenes.js"
   },
   "devDependencies": {
     "typescript": "^5.6.0"
