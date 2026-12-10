@@ -29,6 +29,16 @@ ok('haySroll deja pasar el arrastre dentro de listas desplazables y lo bloquea f
   win.document.scrollingElement.scrollHeight = 900; assert.strictEqual(I.haySroll(suelto, win), true, 'si la página entera se desplaza, tampoco se bloquea');
 });
 
+ok('detecta el navegador interno de Instagram/Facebook (y no confunde Safari ni Chrome)', () => {
+  assert.strictEqual(I.detectar({ userAgent: UA_IPHONE + ' Instagram 300.0' }).enApp, true);
+  assert.strictEqual(I.detectar({ userAgent: UA_IPHONE + ' [FBAN/FBIOS;FBAV/450]' }).enApp, true);
+  assert.strictEqual(I.detectar({ userAgent: UA_IPHONE }).enApp, false); assert.strictEqual(I.detectar({ userAgent: UA_IPHONE_CHROME }).enApp, false);
+});
+ok('el icono de pantalla de inicio es PNG en todas las páginas (iOS no siempre acepta WebP ahí)', () => {
+  fs.readdirSync(raiz('.')).filter(f => /\.html$/.test(f)).forEach(f => { const h = fs.readFileSync(raiz(f), 'utf8'); assert.ok(!/apple-touch-icon[^>]*\.webp/.test(h), f); });
+  assert.ok(fs.existsSync(raiz('assets/icons/icon-192.png')));
+});
+
 console.log('Aplicación');
 ok('iniciar() en un iPhone pone clases, metas, medida de pantalla y bloquea los gestos; en Android no hace nada', () => {
   const mk = ua => {
