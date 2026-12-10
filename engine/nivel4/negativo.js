@@ -197,7 +197,7 @@
     const HM = heroe === 'kage' ? window.ANTAREZ_MANIFEST : window.SAKURA_EVE_MANIFEST;
     const frames = n => (HM && HM.animations && HM.animations[n] && HM.animations[n].frames) || [];
     const fps = n => (HM && HM.animations && HM.animations[n] && HM.animations[n].fps) || 8;
-    ['idle', 'walk'].forEach(n => frames(n).forEach(f => IMG(HM.base + f.file)));
+    ['idle', 'walk'].forEach(n => frames(n).forEach(f => IMG(HM.base + (HM.rutaJuego ? HM.rutaJuego(f.file) : f.file))));
     const POSES = ['caer_1', 'caer_2', 'aterrizar', 'girar_mundo', 'pensando', 'asustada', 'celebrar_1', 'celebrar_2'];
     const poseImg = n => IMG(A + 'nivel4/heroe/' + (heroe === 'kage' ? 'antarez' : 'sakura') + '/' + n + '.png');
     POSES.forEach(poseImg);
@@ -683,7 +683,7 @@
       }
       const anim = V.mov ? 'walk' : 'idle', lst = frames(anim); if (!lst.length) { g.fillStyle = '#fff'; g.fillRect(-10, -T / 2, 20, T); return; }
       const ref = frames('idle')[0] || lst[0], k = (T * 1.3) / ref.h;
-      const f = lst[Math.floor(now * fps(anim)) % lst.length], im = IMG(HM.base + f.file);
+      const f = lst[Math.floor(now * fps(anim)) % lst.length], im = IMG(HM.base + (HM.rutaJuego ? HM.rutaJuego(f.file) : f.file));
       const sh = V.tShake.hero ? clamp(1 - (now - V.tShake.hero) / 0.25, 0, 1) : 0, dis = V.muertoT ? clamp((now - V.muertoT) / 0.8, 0, 1) : 0;
       g.save(); g.translate(Math.sin(now * 70) * 3 * sh, T / 2 - 2); g.scale(V.mira < 0 ? -1 : 1, 1); if (dis > 0) g.globalAlpha = 1 - dis;
       if (listo(im)) g.drawImage(im, -f.ax * k, -f.ay * k, f.w * k, f.h * k); g.restore();

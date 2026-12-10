@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
-<script src="engine/core/webp-mapa.js?v=70b6c083"></script>
+<script src="engine/core/webp-mapa.js?v=30088b5e"></script>
 <script src="engine/core/webp.js?v=1"></script>
 <script src="engine/core/ios-comun.js?v=1"></script>
 <script src="engine/ui/portal-entrada.js?v=1"></script>
@@ -273,14 +273,14 @@ const HERO={
 const ANIMS={sakura:{idle:'idle',poder:'kunai',gana:'win',mal:'hurt',celebra:'special'},antarez:{idle:'idle',poder:'melee',gana:'win',mal:'hurt',celebra:'special'}};
 const animDe=(h,n)=>(h.M&&h.M.animations&&h.M.animations[n])||null;
 function sonar(k,clave){const h=HERO[k],n=ANIMS[k][clave]||clave;if(!animDe(h,n))return;h.anim=n;h.t0=performance.now();}
-function precargarHeroes(){['sakura','antarez'].forEach(k=>{const h=HERO[k];if(!h.M)return;Object.keys(ANIMS[k]).forEach(c=>{const a=animDe(h,ANIMS[k][c]);if(a)a.frames.forEach(f=>IM(h.M.base+f.file));});});}
+function precargarHeroes(){['sakura','antarez'].forEach(k=>{const h=HERO[k];if(!h.M)return;Object.keys(ANIMS[k]).forEach(c=>{const a=animDe(h,ANIMS[k][c]);if(a)a.frames.forEach(f=>IM(h.M.base+(h.M.rutaJuego?h.M.rutaJuego(f.file):f.file)));});});}
 function dibujarHeroe(k,now){
  const h=HERO[k],M=h.M,H=LAY.hero[k];if(!M||!H)return;
  let a=animDe(h,h.anim)||animDe(h,'idle');if(!a)return;
  const seg=Math.max(0,(now-h.t0)/1000),n=a.frames.length;let idx;
  if(a.loop||h.anim==='idle')idx=Math.floor(seg*a.fps)%n;
  else{idx=Math.min(n-1,Math.floor(seg*a.fps));if(seg*a.fps>n+(h.anim===ANIMS[k].gana?5:1)&&h.anim!==ANIMS[k].gana){h.anim='idle';h.t0=now;a=animDe(h,'idle');idx=0;}}
- const f=a.frames[idx],img=IM(M.base+f.file);if(!ok(img))return;
+ const f=a.frames[idx],img=IM(M.base+(M.rutaJuego?M.rutaJuego(f.file):f.file));if(!ok(img))return;
  const kk=H.alto/M.animations.idle.frames[0].h,resp=Math.sin(now/600+(k==='sakura'?0:1.7))*H.alto*.006;
  c2.save();c2.translate(H.x,H.y+resp);if(h.flip)c2.scale(-1,1);
  if(h.listo){const g=c2.createRadialGradient(0,-H.alto*.45,0,0,-H.alto*.45,H.alto*.75),p=.35+.2*Math.sin(now/180);g.addColorStop(0,h.col+Math.round(p*255).toString(16).padStart(2,'0'));g.addColorStop(1,h.col+'00');c2.fillStyle=g;c2.fillRect(-H.alto,-H.alto*1.3,H.alto*2,H.alto*1.6);}
