@@ -100,7 +100,7 @@
     if (M.animations) {
       const files = new Set();
       Object.keys(M.animations).forEach(name => M.animations[name].frames.forEach(f => files.add(f.file)));
-      files.forEach(file => lista.push([file, base + file]));
+      files.forEach(file => lista.push([file, base + (M.rutaJuego ? M.rutaJuego(file) : file)]));
     } else {
       ['idle', 'run', 'jump', 'atk', 'hurt', 'death'].forEach(set => (M[set] || []).forEach((f, i) => lista.push(['h:' + set + ':' + i, base + f.file])));
     }

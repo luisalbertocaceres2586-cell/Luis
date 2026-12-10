@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
-<script src="engine/core/webp-mapa.js?v=053f6b5d"></script>
+<script src="engine/core/webp-mapa.js?v=30088b5e"></script>
 <script src="engine/core/webp.js?v=1"></script>
 <script src="engine/core/ios-comun.js?v=1"></script>
 <script src="engine/ui/portal-entrada.js?v=1"></script>
@@ -373,7 +373,7 @@ let miedo=false,miedoAviso=false;
 const ANIMS={sakura:{idle:'idle',poder:'kunai',gana:'win',mal:'hurt',celebra:'special',salta:'jump',agacha:'crouch'},antarez:{idle:'idle',poder:'melee',gana:'win',mal:'hurt',celebra:'special',salta:'jump',agacha:'crouch'}};
 function animDe(h,nombre){const M=h.M;if(!M||!M.animations)return null;return M.animations[nombre]||null;}
 function sonar(quien,clave){const h=HERO[quien],n=ANIMS[quien][clave]||clave;if(!animDe(h,n))return;h.anim=n;h.t0=performance.now();}
-function precargarHeroes(){['sakura','antarez'].forEach(k=>{const h=HERO[k];if(!h.M)return;Object.keys(ANIMS[k]).forEach(c=>{const a=animDe(h,ANIMS[k][c]);if(a)a.frames.forEach(f=>IM(h.M.base+f.file));});});}
+function precargarHeroes(){['sakura','antarez'].forEach(k=>{const h=HERO[k];if(!h.M)return;Object.keys(ANIMS[k]).forEach(c=>{const a=animDe(h,ANIMS[k][c]);if(a)a.frames.forEach(f=>IM(h.M.base+(h.M.rutaJuego?h.M.rutaJuego(f.file):f.file)));});});}
 function dibujarHeroe(k,now){
  const h=HERO[k],M=h.M;if(!M||!LAY.hero[k])return;
  const anim=(h.anim==='idle'&&miedo&&animDe(h,'crouch'))?'crouch':h.anim;
@@ -381,7 +381,7 @@ function dibujarHeroe(k,now){
  const seg=Math.max(0,(now-h.t0)/1000),n=a.frames.length;let idx;
  if(a.loop||h.anim==='idle')idx=Math.floor(seg*a.fps)%n;
  else{idx=Math.min(n-1,Math.floor(seg*a.fps));if(seg*a.fps>n+(h.anim===ANIMS[k].gana?5:1)&&h.anim!==ANIMS[k].gana){h.anim='idle';h.t0=now;a=animDe(h,'idle');idx=0;}}
- const f=a.frames[idx],img=IM(M.base+f.file);if(!ok(img))return;
+ const f=a.frames[idx],img=IM(M.base+(M.rutaJuego?M.rutaJuego(f.file):f.file));if(!ok(img))return;
  const ref=M.animations.idle.frames[0].h,H=LAY.hero[k],kk=H.alto/ref;
  const respira=Math.sin(now/600+(k==='sakura'?0:1.7))*H.alto*.006;
  const tem=(miedo&&h.anim==='idle')?Math.sin(now/45+(k==='sakura'?0:2))*H.alto*(E.movs<=1?.016:.009):0;

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
-<script src="engine/core/webp-mapa.js?v=053f6b5d"></script>
+<script src="engine/core/webp-mapa.js?v=30088b5e"></script>
 <script src="engine/core/webp.js?v=1"></script>
 <script src="engine/core/ios-comun.js?v=1"></script>
 <script src="engine/ui/portal-entrada.js?v=1"></script>
@@ -112,7 +112,7 @@ for(const k in F)TX[k]=ld(F[k]);
 /* Sakura en todas las direcciones (assets/characters/sakura_persp): lado ×8 cuadros, espalda ×2, frente ×2 y 4 diagonales (3/4). ?persp=0 vuelve a la Sakura anterior */
 const PM=window.SAKURA_PERSP_MANIFEST,PERSP=NUEVA&&!!PM&&!!PM.views&&q.get('persp')!=='0';
 const KH=PERSP?3.0/492:NUEVA?3.0/500:2.3/230;
-function cuadros(nombres){const r=[];for(const nm of nombres){const a=MS.animations[nm];if(!a)continue;for(const f of a.frames){const tx=L.load(MS.base+f.file);tx.encoding=T.sRGBEncoding;tx.anisotropy=4;r.push({tex:tx,w:f.w,h:f.h,ax:f.ax,ay:f.ay});}}return r;}
+function cuadros(nombres){const r=[];for(const nm of nombres){const a=MS.animations[nm];if(!a)continue;for(const f of a.frames){const tx=L.load(MS.base+(MS.rutaJuego?MS.rutaJuego(f.file):f.file));tx.encoding=T.sRGBEncoding;tx.anisotropy=4;r.push({tex:tx,w:f.w,h:f.h,ax:f.ax,ay:f.ay});}}return r;}
 let DIR=null;
 if(PERSP){const IX={},CA={};for(const v in PM.views)IX[PM.views[v].file.replace('.png','')]=PM.views[v];
  for(const a in PM.animations)for(const fr of PM.animations[a].frames)IX[fr.file.replace('.png','')]=fr;
