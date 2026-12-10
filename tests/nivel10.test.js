@@ -18,6 +18,6 @@ assert(/ctlVel\(\)/.test(html.split('function pausar')[1]), 'el deslizador tambi
 assert(/NL=Math\.max\(4/.test(html) && /S\.lane/.test(html), 'las gemas salen por carriles (no se encimen)');
 // poderes: el arte existe
 const pw = html.match(/const PWR=\{([^}]*)\}/)[1].split(',').map(x => x.split(':')[1]);
-for (const r of pw) { const f = r.replace(/N7\+'/, 'assets/nivel7/').replace(/'/g, ''); assert(fs.existsSync(path.join(raiz, f)), 'falta arte del poder: ' + f); }
-for (const k of ['hielo', 'oro', 'ojo', 'escudo', 'vida', 'limpia']) assert(new RegExp(k + ':N7').test(html), 'poder ' + k);
+for (const r of pw) { const f = r.replace(/N7\+'/, 'assets/nivel7/').replace(/N10\+'/, 'assets/nivel10/').replace(/'/g, ''); assert(fs.existsSync(path.join(raiz, f)), 'falta arte del poder: ' + f); }
+for (const k of ['hielo', 'oro', 'ojo', 'escudo', 'vida', 'limpia']) assert(new RegExp(k + ':N(7|10)').test(html), 'poder ' + k);
 console.log('nivel10 OK');
