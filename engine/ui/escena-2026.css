@@ -26,4 +26,8 @@
 @keyframes n26fall{0%{translate:0 0;rotate:0deg;opacity:0}10%{opacity:.85}90%{opacity:.6}100%{translate:var(--dx,120px) 112vh;rotate:var(--rot,540deg);opacity:0}}
 @media(max-aspect-ratio:1/1){#n26scene .tree.t1{width:40vw;opacity:.8}#n26scene .tree.t2{width:34vw;opacity:.8}#n26scene .temple,#n26scene .lamp{display:none}#n26scene .moon{width:38vw;right:4%}#n26scene .isle.i1{width:19vw;top:3%;left:-1%}#n26scene .isle.i2{width:16vw;top:23%}}
 @media(max-height:460px){#n26scene .tree,#n26scene .temple{opacity:.35}}
+/* onda de luz al tocar el fondo y pétalos que saltan (los anima escena-2026.js) */
+#n26scene .wave{position:absolute;left:0;top:0;border-radius:50%;pointer-events:none;mix-blend-mode:screen;will-change:transform,opacity;
+  background:radial-gradient(circle,transparent 54%,rgba(255,232,165,.78) 66%,rgba(255,150,225,.52) 74%,rgba(120,170,255,.24) 82%,transparent 90%)}
+#n26scene img.pburst{left:0;top:0;will-change:transform,opacity}
 @media(prefers-reduced-motion:reduce){#n26scene *{animation:none!important}}
