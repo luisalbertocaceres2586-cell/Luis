@@ -24,8 +24,9 @@
     const ios = iphone || ipad;
     const mm = q => { try { return !!(win.matchMedia && win.matchMedia(q).matches); } catch (e) { return false; } };
     const standalone = nav.standalone === true || mm('(display-mode: standalone)') || mm('(display-mode: fullscreen)');
-    const otroNavegador = /CriOS|FxiOS|EdgiOS|OPiOS|GSA\//.test(ua);   // Chrome/Firefox/Edge en iOS también usan WebKit
-    return { ios, iphone, ipad, android: /Android/.test(ua), standalone, safari: ios && /Safari/.test(ua) && !otroNavegador, otroNavegador: ios && otroNavegador };
+    const otroNavegador = /CriOS|FxiOS|EdgiOS|OPiOS|GSA\//.test(ua);
+    const enApp = /FBAN|FBAV|FB_IAB|Instagram|Line\/|MicroMessenger|Snapchat|musical_ly|BytedanceWebview|Twitter/i.test(ua);   // navegador interno de otra app (rompe sonido, guardado y pantalla completa)   // Chrome/Firefox/Edge en iOS también usan WebKit
+    return { ios, iphone, ipad, android: /Android/.test(ua), enApp, standalone, safari: ios && /Safari/.test(ua) && !otroNavegador, otroNavegador: ios && otroNavegador };
   }
 
   const METAS = [
@@ -65,7 +66,7 @@ html.nj-ios canvas{touch-action:none}
     // metas de app + icono (al «Añadir a pantalla de inicio» Safari las lee del documento)
     const head = doc.head || html;
     METAS.forEach(([n, c]) => { if (!doc.querySelector('meta[name="' + n + '"]')) { const m = doc.createElement('meta'); m.name = n; m.content = c; head.appendChild(m); } });
-    if (!doc.querySelector('link[rel="apple-touch-icon"]')) { const l = doc.createElement('link'); l.rel = 'apple-touch-icon'; l.href = 'assets/icons/icon-192.webp'; head.appendChild(l); }
+    if (!doc.querySelector('link[rel="apple-touch-icon"]')) { const l = doc.createElement('link'); l.rel = 'apple-touch-icon'; l.href = 'assets/icons/icon-192.png'; head.appendChild(l); }
 
     const st = doc.createElement('style'); st.id = 'njIosCss'; st.textContent = CSS; head.appendChild(st);
 
@@ -91,7 +92,19 @@ html.nj-ios canvas{touch-action:none}
       }, { passive: false });
       doc.addEventListener('contextmenu', ev => { const t = ev.target; if (!(t && /^(INPUT|TEXTAREA)$/.test(t.tagName))) ev.preventDefault(); });
     }
+    if (d.enApp && !d.standalone) avisoEnApp(doc);
     return { medir, d };
+  }
+
+  /** Aviso arriba cuando el enlace se abrió dentro de otra app: ahí el sonido y el progreso fallan y no hay pantalla completa. */
+  function avisoEnApp(doc) {
+    if (doc.getElementById('njEnApp')) return;
+    const b = doc.createElement('div'); b.id = 'njEnApp';
+    b.style.cssText = 'position:fixed;left:8px;right:8px;top:calc(6px + env(safe-area-inset-top,0px));z-index:2147483000;background:#fff3c4;color:#3a2600;border:2px solid #f59e0b;border-radius:14px;padding:8px 12px;font:700 13px/1.3 system-ui,sans-serif;display:flex;gap:10px;align-items:center;box-shadow:0 6px 22px #0006';
+    b.innerHTML = '<span style="flex:1">⚠️ Estás dentro de otra app. Para que funcione bien toca <b>⋯</b> o <b>Compartir</b> y elige <b>«Abrir en Safari»</b> (o Chrome).</span><button type="button" style="border:0;border-radius:10px;padding:6px 10px;font:800 12px system-ui;background:#f59e0b;color:#3a2600">Entendido</button>';
+    b.querySelector('button').onclick = () => b.remove();
+    (doc.body || doc.documentElement).appendChild(b);
+    setTimeout(() => { if (b.parentNode) b.remove(); }, 20000);
   }
 
   /** Pantalla completa donde el sistema la permite (Android, iPad, computador). En iPhone Safari devuelve false. */

@@ -235,7 +235,7 @@
       nombre: 'Burbujas Ninja',
       epico: 'Tormenta de Burbujas',
       nivel: 'MUNDO 8',
-      lema: 'Apunta, rebota y revienta burbujas con gemas. Suelta pergaminos, rompe sellos y lanza los poderes de Sakura y Antarez. 8 subniveles.',
+      lema: 'Apunta, rebota y revienta burbujas con gemas. Suelta pergaminos, rompe sellos y lanza los poderes de Sakura y Antarez y vence al Oni del Festival. 9 subniveles.',
       tablas: 'Tablas 2–9 (pergaminos y metas)',
       duracion: '25–40 min',
       dificultad: 2,

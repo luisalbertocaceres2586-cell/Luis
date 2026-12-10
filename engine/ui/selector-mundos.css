@@ -490,3 +490,125 @@
   .mw-pro-guia{font-size:12px;padding:4px 10px;margin-bottom:2px}
   .mw-pro-nodos{padding:4px 16px 2px}
 }
+
+/* ═══════════════════════════════════════════════════════════════════════════════════════════
+   PULIDO VISUAL v3 — solo estilos (no cambia la lógica). Todo vive bajo .mw-pro.
+   ═══════════════════════════════════════════════════════════════════════════════════════════ */
+
+/* 1 · El título épico ya no choca con las etiquetas de arriba (MUNDO / NUEVO / RECOMENDADO) */
+.mw-pro .mw-pc-epico{top:max(70px,27%);padding:0 20px;font-size:clamp(18px,4.4vh,32px);letter-spacing:.01em}
+.mw-pro .mw-pc-num,.mw-pro .mw-pc-tag,.mw-pro .mw-pc-sig,.mw-pro .mw-pc-sello{z-index:5}
+.mw-pro .mw-pc-num{background:#0a0520b8;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-color:color-mix(in srgb,var(--acc) 80%,#fff);box-shadow:0 2px 10px #0008}
+.mw-pro .mw-pc-tag{box-shadow:0 2px 10px #0008,inset 0 1px 0 #ffffff66}
+.mw-pro .mw-pc-sig{box-shadow:0 3px 12px #0009,inset 0 1px 0 #fff9;letter-spacing:.04em}
+
+/* 2 · Profundidad: las tarjetas laterales se apagan un poco; la central brilla con su color */
+.mw-pro .mw-pc{border-radius:26px;border-color:#ffffff24}
+.mw-pro .mw-pc:not(.act) .mw-pc-esc{filter:saturate(.7) brightness(.82)}
+.mw-pro .mw-pc.act{border-color:color-mix(in srgb,var(--acc) 85%,#fff);
+  box-shadow:0 0 0 3px #0007,0 0 16px 2px color-mix(in srgb,var(--acc) 75%,transparent),0 14px 22px -6px #000c}
+.mw-pro .mw-pro-track{padding-top:16px;padding-bottom:16px}
+.mw-pro .mw-pc-esc::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
+  box-shadow:inset 0 0 46px #0009,inset 0 -34px 38px -18px #000b}
+
+/* 3 · Panel de información: cristal teñido con el color del mundo y filo de luz arriba */
+.mw-pro .mw-pc-info{gap:6px;padding:12px 18px 16px;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--acc2) 26%,#160b3e) 0,#0b0722 100%)}
+.mw-pro .mw-pc-info::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;
+  background:linear-gradient(90deg,transparent,var(--acc) 30%,var(--acc) 70%,transparent);opacity:.95;box-shadow:0 0 14px var(--acc)}
+.mw-pro .mw-pc-info h2{background:linear-gradient(#fff 35%,color-mix(in srgb,var(--acc) 45%,#fff));-webkit-background-clip:text;background-clip:text;
+  color:transparent;-webkit-text-fill-color:transparent;text-shadow:none;filter:drop-shadow(0 2px 0 #0009)}
+.mw-pro .mw-pc-nom{letter-spacing:.12em;text-shadow:0 0 12px color-mix(in srgb,var(--acc) 60%,transparent)}
+.mw-pro .mw-pc-chips span{background:#ffffff14;border:1px solid #ffffff2e;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.mw-pro .mw-pc-chips .dif{border-color:#ffd76a66;background:#ffd76a1c}
+.mw-pro .mw-pc-req{padding:7px 11px;border-radius:12px;border:1px solid #ffd9a055;background:#ffb44a1c}
+.mw-pro .mw-pc-est{text-shadow:0 0 12px #ffb400aa}
+
+/* 4 · Botón JUGAR con relieve (se hunde al pulsar) y destello que lo cruza */
+.mw-pro .mw-pc-go{position:relative;overflow:hidden;border:1px solid #ffffff80;border-radius:16px;letter-spacing:.07em;text-shadow:0 1px 0 #ffffff66;
+  box-shadow:0 5px 0 color-mix(in srgb,var(--acc2) 60%,#000),0 12px 24px #000a,inset 0 2px 0 #ffffffa0,inset 0 -8px 14px #0000002e;
+  transition:transform .12s,box-shadow .12s,filter .15s}
+.mw-pro .mw-pc-go::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;pointer-events:none;
+  background:linear-gradient(100deg,transparent,#ffffff8c,transparent);transform:skewX(-18deg);animation:mwPcGoBrillo 3.8s 1.4s ease-in-out infinite}
+.mw-pro .mw-pc-go:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.mw-pro .mw-pc-go:active{transform:translateY(4px);
+  box-shadow:0 1px 0 color-mix(in srgb,var(--acc2) 60%,#000),0 4px 10px #000a,inset 0 2px 0 #ffffff80,inset 0 -8px 14px #0000002e}
+.mw-pro .mw-pc[data-estado="bloqueado"] .mw-pc-go{border-color:#ffffff33;text-shadow:none;box-shadow:none;background:#ffffff1c}
+.mw-pro .mw-pc[data-estado="bloqueado"] .mw-pc-go::after{display:none}
+@keyframes mwPcGoBrillo{0%,55%{left:-60%}100%{left:130%}}
+
+/* 5 · Candado: sello de cristal en vez de un emoji suelto */
+.mw-pro .mw-pc-lock{width:clamp(62px,13vh,92px);height:clamp(62px,13vh,92px);display:grid;place-items:center;border-radius:50%;
+  font-size:clamp(28px,6.4vh,46px);background:radial-gradient(circle at 35% 30%,#2b1c66cc,#0a0520e6);border:2px solid #ffffff4d;box-shadow:0 0 0 6px #ffffff10,0 10px 30px #000c}
+.mw-pro .mw-pc[data-estado="bloqueado"] .mw-pc-esc{filter:grayscale(.9) brightness(.5) contrast(1.05)}
+
+/* 6 · Mapa de nodos: el camino recorrido se ilumina y los hechos brillan */
+.mw-pro .mw-pro-nw+.mw-pro-nw::before{height:4px;background:#ffffff26}
+.mw-pro .mw-pro-nw:has(.mw-pro-nodo[data-estado="completado"])::before,
+.mw-pro .mw-pro-nw:has(.mw-pro-nodo[data-estado="en_curso"])::before,
+.mw-pro .mw-pro-nw:has(.mw-pro-nodo[data-sig="1"])::before{background:linear-gradient(90deg,#ffd76a,#ff9d4a);box-shadow:0 0 9px #ffb44a99}
+.mw-pro .mw-pro-nodo{border-width:3px;box-shadow:0 3px 8px #0008}
+.mw-pro .mw-pro-nodo[data-estado="completado"]{box-shadow:0 0 12px 1px color-mix(in srgb,var(--acc) 70%,transparent),0 3px 8px #0008}
+.mw-pro .mw-pro-nodo.on{box-shadow:0 0 0 4px #ffffff22,0 0 20px 4px var(--acc)}
+.mw-pro .mw-pro-cuenta{text-shadow:0 1px 8px #000}
+
+/* 7 · Flechas y fondo */
+.mw-pro .mw-pro-fl{border:1px solid #ffffff40;background:#0a0520b3;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 6px 18px #0009}
+.mw-pro .mw-pro-fl:hover{background:#2a1670e6;border-color:#ffe27a}
+.mw-pro .mw-bg i{filter:blur(22px) saturate(1.55) brightness(.72)}
+.mw-pro .mw-guia,.mw-pro .mw-pro-guia{box-shadow:0 8px 22px #000a,0 0 0 2px #ffffff55}
+
+@media (max-height:540px){.mw-pro .mw-pc-epico{top:max(52px,24%);font-size:clamp(15px,4.4vh,22px)}}
+@media (prefers-reduced-motion:reduce){.mw-pro .mw-pc-go::after{animation:none;display:none}}
+
+/* ═══════════════════════════════════════════════════════════════════════════════════════════
+   GALERÍA 3D v4 — coverflow con perspectiva compartida.
+   El JS ya publica por tarjeta: --r (−1…1, lado y distancia al centro), --s (1 = centrada, .8 = lejos),
+   --tx/--ty (ratón sobre la tarjeta activa). Aquí solo se traducen a profundidad real.
+   ═══════════════════════════════════════════════════════════════════════════════════════════ */
+.mw-pro .mw-pro-stage{--luz:var(--acc,#ffb44a)}
+.mw-pro .mw-pro-track{position:relative;z-index:1;perspective:1500px;perspective-origin:50% 42%}
+
+/* Cada tarjeta: se aleja (Z), gira hacia el centro (rotateY) y se acerca al centro (X) para solaparse como un coverflow */
+.mw-pro .mw-pc{
+  transform:translateX(calc(var(--r,0) * -96px)) translateZ(calc((var(--s,.8) - 1) * 1900px))
+            rotateY(calc(var(--r,0) * -50deg + var(--tx,0) * 7deg)) rotateX(calc(var(--ty,0) * -5deg));
+  transform-origin:50% 55%;transition:border-color .3s,box-shadow .3s,translate .45s cubic-bezier(.2,.9,.25,1.1)}
+.mw-pro .mw-pc.act{translate:0 -2px 24px;z-index:2}
+
+/* Sombra de contacto en el «suelo» bajo la tarjeta central (el borde de la tarjeta recorta, así que va en el escenario) */
+.mw-pro .mw-pro-stage::before{content:"";position:absolute;z-index:0;left:50%;bottom:-2%;width:min(92vw,820px);height:44%;translate:-50% 0;pointer-events:none;
+  background:
+    radial-gradient(ellipse at 50% 100%,color-mix(in srgb,var(--luz) 38%,transparent),transparent 62%),
+    repeating-linear-gradient(90deg,#ffffff1f 0 2px,transparent 2px 64px),
+    repeating-linear-gradient(0deg,#ffffff1a 0 2px,transparent 2px 46px);
+  transform:perspective(520px) rotateX(64deg);transform-origin:50% 100%;
+  -webkit-mask-image:radial-gradient(ellipse at 50% 100%,#000 8%,transparent 70%);mask-image:radial-gradient(ellipse at 50% 100%,#000 8%,transparent 70%)}
+/* Foco de luz del color del mundo que cae sobre la tarjeta activa */
+.mw-pro .mw-pro-stage::after{content:"";position:absolute;z-index:0;left:50%;top:-14%;width:min(70vw,640px);height:86%;translate:-50% 0;pointer-events:none;
+  background:radial-gradient(ellipse 50% 100% at 50% 0,color-mix(in srgb,var(--luz) 30%,transparent),transparent);opacity:.85;mix-blend-mode:screen}
+
+/* Paralaje: la escena se desplaza al revés que el ratón, dentro del marco (da sensación de ventana con profundidad) */
+.mw-pro .mw-pc.act .mw-demo,.mw-pro .mw-pc.act .mw-pc-far,.mw-pro .mw-pc.act .mw-pc-suelo{
+  transform:translate(calc(var(--tx,0) * -9px),calc(var(--ty,0) * -6px)) scale(1.06);transition:transform .25s ease-out}
+.mw-pro .mw-pc.act .mw-pc-heroe,.mw-pro .mw-pc.act .mw-pc-extra,.mw-pro .mw-pc.act .mw-pc-prop{
+  transform:translate(calc(var(--tx,0) * 7px),calc(var(--ty,0) * 4px));transition:transform .25s ease-out}
+.mw-pro .mw-pc.act .mw-pc-heroe,.mw-pro .mw-pc.act .mw-pc-prop{translate:-50% 0}
+
+/* Lanzamiento: la elegida «salta» hacia la cámara */
+.mw-pro.mw-lanza .mw-pc.mw-elegida{transform:translateZ(170px) rotateY(0) scale(1.03);transition:transform .55s cubic-bezier(.2,.9,.25,1)}
+
+@media (max-width:560px){
+  .mw-pro .mw-pro-track{perspective:1000px}
+  .mw-pro .mw-pc{transform:translateX(calc(var(--r,0) * -44px)) translateZ(calc((var(--s,.8) - 1) * 1300px)) rotateY(calc(var(--r,0) * -46deg + var(--tx,0) * 7deg)) rotateX(calc(var(--ty,0) * -5deg))}
+  .mw-pro .mw-pc.act{translate:0 0 24px}
+}
+@media (max-height:540px){.mw-pro .mw-pro-stage::before{height:30%}}
+@media (prefers-reduced-motion:reduce){
+  .mw-pro .mw-pro-track{perspective:none}
+  .mw-pro .mw-pc,.mw-pro .mw-pc.act{translate:none}
+  .mw-pro .mw-pc.act .mw-demo,.mw-pro .mw-pc.act .mw-pc-far,.mw-pro .mw-pc.act .mw-pc-suelo,.mw-pro .mw-pc.act .mw-pc-heroe,.mw-pro .mw-pc.act .mw-pc-extra,.mw-pro .mw-pc.act .mw-pc-prop{transform:none}
+}
+
+/* La pantalla nunca se desplaza sola de lado: con las tarjetas en 3D sobresalen más y scrollIntoView movía toda la raíz. «clip» lo impide incluso por código. */
+.mw-pro.mw-root{overflow:hidden;overflow:clip}

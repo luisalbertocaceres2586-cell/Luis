@@ -165,6 +165,28 @@ ok('misiones: cascada, combo, tiros y cofre se miden con lo que pasó en la part
   assert.deepStrictEqual(m.map(x => x.hecho), [true, false, true, false]);
 });
 
+console.log('Jefe Oni');
+const jefeNv = (mapa, extra) => base(mapa, Object.assign({ obj: [{ k: 'jefe' }], jefeCada: 5 }, extra || {}));
+ok('jefe: el punto débil solo se golpea con un combo de SU elemento y aguanta 2 golpes; sin puntos débiles se gana', () => {
+  const E = L.crear(jefeNv(['..J......', '00U00000']), 5); assert.strictEqual(E.jefeHpTotal, 2); assert.ok(E.jefe);
+  E.cargas.antarez = 100; const r = L.usarPoder(E, 'antarez', 1, 0); const g1 = r.pasos.find(p => p.t === 'jefeGolpe'); assert.ok(g1, 'primer golpe'); assert.strictEqual(g1.celdas[0].hp, 1); assert.strictEqual(E.estado, 'jugando'); assert.strictEqual(L.progreso(E)[0].actual, 1);
+  E.cargas.antarez = 100; const r2 = L.usarPoder(E, 'antarez', 1, 4); assert.ok(r2.pasos.some(p => p.t === 'jefeGolpe' && p.celdas[0].hp === 0)); assert.strictEqual(E.estado, 'ganado'); assert.strictEqual(L.jefeHp(E), 0);
+});
+ok('jefe: un combo de otro elemento no lo toca; el cuerpo y los puntos débiles no se rompen con poderes ni caen', () => {
+  const E = L.crear(jefeNv(['..J......', '00v00000']), 5); E.cargas.antarez = 100; E.cargas.sakura = 100;
+  const r = L.usarPoder(E, 'antarez', 1, 0); assert.ok(!r.pasos.some(p => p.t === 'jefeGolpe'), 'el agua (0) no toca un punto débil de cerezo (1)');
+  L.usarPoder(E, 'sakura', 0, 2); assert.ok(E.rows[0][2] && E.rows[0][2].k === 'jefecuerpo'); assert.ok(E.rows[1][2] && E.rows[1][2].k === 'jefe');
+  const pasos = []; L.caidas(E, pasos, 1); assert.ok(E.rows[0][2] && E.rows[1][2], 'anclados: no caen');
+});
+ok('jefe: cada jefeCada tiros exhala humo y convierte burbujas en humo (y avisa con un paso)', () => {
+  const E = L.crear(jefeNv(['0..JJ....', '.1x20102', '01020102'], { jefeCada: 1, tipos: 3 }), 5); fija(E, 1, 1);
+  const r = L.disparar(E, 0.3); const at = r.pasos.find(p => p.t === 'jefeAtaca'); assert.ok(at && at.celdas.length >= 1 && at.celdas.length <= 3);
+  at.celdas.forEach(o => assert.ok(E.rows[o.r][o.c] && E.rows[o.r][o.c].s === 'humo'));
+});
+ok('jefe: el color del punto débil sigue saliendo como burbuja aunque ya no quede otra de ese color', () => {
+  const E = L.crear(jefeNv(['..J......', '11x.....']), 5); const vistos = new Set(); for (let i = 0; i < 80; i++) vistos.add(L.nuevaBurbuja(E).t); assert.ok(vistos.has(3), 'debe poder salir farolillo (3)');
+});
+
 console.log('Pergamino del Sensei');
 ok('acertar da +3 lanzamientos y burbuja arcoíris; fallar no castiga y se repasa', () => {
   const E = L.crear(base(['?????????', '????????']), 3); E.sabio = L.CARGA_SABIO; assert.ok(L.sabioListo(E));
@@ -202,8 +224,8 @@ ok('diseño: los aros van por parejas (exactamente 2 por letra) y los cofres/per
     Object.keys(cuenta).forEach(k => assert.strictEqual(cuenta[k], 2, l.id + ': aro ' + k)); assert.ok(!/[pq]/.test(l.mapa[0]), l.id + ': nada de p/q en la fila 0'); });
 });
 ok('hay 4 zonas, 8 subniveles y cada uno apunta a una zona existente con 2 misiones secundarias', () => {
-  assert.strictEqual(N.ZONAS.length, 4); assert.strictEqual(N.LISTA.length, 8);
+  assert.strictEqual(N.ZONAS.length, 4); assert.strictEqual(N.LISTA.length, 9);
   N.LISTA.forEach(l => { assert.ok(N.ZONAS[l.zona], l.id); assert.strictEqual(l.misiones.length, 2, l.id + ' debe tener 2 misiones'); assert.ok(l.dialogo.sakura && l.dialogo.antarez); });
-  assert.strictEqual(N.siguiente('8-8'), null); assert.strictEqual(N.siguiente('8-1').id, '8-2');
+  assert.strictEqual(N.siguiente('8-9'), null); assert.strictEqual(N.siguiente('8-8').id, '8-9'); assert.strictEqual(N.siguiente('8-1').id, '8-2');
 });
 console.log('\n' + n + ' pruebas OK');

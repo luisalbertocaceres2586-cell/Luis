@@ -61,3 +61,9 @@ Biblioteca completa y reutilizable: `assets/nivel8/LEEME.md` y `assets/nivel8/ga
 
 ## Arte de la Hoja 2 y la Hoja 5
 Sello numerado (placa en blanco + número por código; liberado al romperse; agrietado cuando el combo no tiene el tamaño), aros dorado (`f`) y azul (`e`), mira de aterrizaje, botón cambiar con la burbuja siguiente como insignia, medalla en las misiones cumplidas, barrera de peligro que parpadea cuando las burbujas se acercan a la línea roja, tirachinas en el tutorial y cartel en la ficha de cada subnivel. Máscaras del Oni, marco de vida y brújula de viento esperan al jefe y al viento.
+
+## Jefe: el Oni del Festival (8-9)
+- **Mapa:** `J` = cuerpo de la máscara (inmóvil, ancla, no se rompe ni cae); `u`-`z` = gema débil de 1 golpe y `U`-`Z` de 2 golpes; la letra es el elemento (0 agua, 1 cerezo, 2 bambú, 3 farolillo, 4 fuego, 5 shuriken). Meta `{k:'jefe'}`; `jefeCada` = cada cuántos tiros exhala humo.
+- **Reglas:** una gema se golpea con un combo de SU elemento pegado a ella (los poderes también cuentan por cada burbuja que revientan). Cada `jefeCada` tiros el Oni convierte hasta 3 burbujas en humo (se disuelve al reventar una vecina); una pastilla en la esquina del tablero cuenta los tiros. La máscara baja con el techo y, si toca la línea roja, pierdes. El color de las gemas vivas sigue saliendo como burbuja para no quedarte sin él.
+- **Arte:** máscara intacta/herida (cambia con la mitad del daño), gemas = burbujas elementales con aro dorado y «2» si aguantan 2 golpes, efectos de humo del Oni, cerradura rota y golpe. Barra: ícono `marco_vida_oni` + barra de progreso de la meta.
+- **Pendiente (opcional):** poder combinado de Sakura y Antarez, fase 2 con cambio de elemento y viento telegrafiado.

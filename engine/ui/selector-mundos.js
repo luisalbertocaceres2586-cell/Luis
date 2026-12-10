@@ -17,7 +17,7 @@
   /** Solo se usa en el navegador (en Node las funciones que lo necesitan no se llaman). */
   const doc = /** @type {Document} */ (typeof document !== 'undefined' ? document : null);
   const VISTO_KEY = 'ninja_mundos_visto_v1';
-  const CSS_HREF = 'engine/ui/selector-mundos.css?v=11';
+  const CSS_HREF = 'engine/ui/selector-mundos.css?v=13';
 
   const pad = (n, w) => String(n).padStart(w || 2, '0');
   const rango = (pre, a, b, suf, w) => { const r = []; for (let i = a; i <= b; i++) r.push(pre + pad(i, w) + suf); return r; };
@@ -451,7 +451,7 @@
       });
     }
     function fijar(i) {
-      const antes = cur; cur = i; activar(i); cargarCerca(i); R.fondo(i);
+      const antes = cur; cur = i; activar(i); cargarCerca(i); R.fondo(i); rootEl.style.setProperty('--acc', items[i].mundo.acento);
       nodos.forEach((n, k) => { n.classList.toggle('on', k === i); if (k === i) n.setAttribute('aria-current', 'true'); else n.removeAttribute('aria-current'); });
       const it = items[i]; cuenta.innerHTML = 'Mundo <b>' + (i + 1) + '</b> de <b>' + total + '</b> · <span></span>'; cuenta.querySelector('span').textContent = it.mundo.epico || it.mundo.nombre;
       bIzq.classList.toggle('off', i <= 0); bDer.classList.toggle('off', i >= total - 1);
