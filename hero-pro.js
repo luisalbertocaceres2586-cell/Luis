@@ -38,8 +38,9 @@ function installSakura(h,M,X){
     const source=M.animations[name];
     animations[name]={fps:source.fps,loop:source.loop,frames:source.frames.map(f=>{
       let img=cache.get(f.file);
-      if(!img){img=new Image();img.src=M.base+f.file;cache.set(f.file,img);}
-      return {img,ax:f.ax,ay:f.ay,s:f.s||1,file:f.file};
+      if(!img){img=new Image();img.src=M.base+(M.rutaJuego?M.rutaJuego(f.file):f.file);cache.set(f.file,img);}
+      const r=(M.juego&&M.juego.res)||1;   // cuadro a r× de tamaño: el ancla baja a r× y la escala sube 1/r → se dibuja igual
+      return {img,ax:f.ax*r,ay:f.ay*r,s:(f.s||1)/r,file:f.file};
     })};
   });
   const KM=M.kmul||{};

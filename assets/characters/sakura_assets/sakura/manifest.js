@@ -72,6 +72,11 @@
     character: 'Sakura Eve',
     base: BASE,
     fluid: true,
+    /* Cuadros a la MITAD de tamaño para jugar (frames_juego/): decodificados ocupan 17 MB en vez de 64 MB. Mismos nombres y misma geometría
+       (w, h, ax, ay son los del cuadro original). Menú, intro y selector siguen con frames/ (tamaño completo, se ven grandes). Quien dibuje
+       con las medidas del manifiesto (f.w, f.h) no tiene que hacer nada; quien use naturalWidth debe dividir por juego.res. */
+    juego: { dir: 'frames_juego/', res: 0.5 },
+    rutaJuego: function (file) { return file.replace(/^frames\//, 'frames_juego/'); },
     scale: 0.16275,
     kmul: { idle: 1, walk: 1, run: 1, sprint: 1, jump: 1, crouch: 1, atk: 1, hurt: 1 },
     animations,

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
-<script src="engine/core/webp-mapa.js?v=f7ba8518"></script>
+<script src="engine/core/webp-mapa.js?v=30088b5e"></script>
 <script src="engine/core/webp.js?v=1"></script>
 <script src="engine/core/ios-comun.js?v=1"></script>
 <script src="engine/ui/portal-entrada.js?v=1"></script>
@@ -325,7 +325,7 @@ function empezar(id,reinicio){
 }
 function tutoMostrar(){
  const t=$('tuto');if(!tuto){t.classList.add('oculto');return;}
- const msg=['👆 Toca la estrella en la honda, <b>jala hacia atrás</b> y suelta','✨ Mientras vuela, <b>toca la pantalla</b> para usar su poder','🎯 Derriba la torre del pergamino con la <b>respuesta correcta</b>'][tuto.paso];
+ const msg=['👆 Toca el shuriken en la cadena del poste, <b>jala hacia atrás</b> y suelta','✨ Mientras vuela, <b>toca la pantalla</b> para usar su poder','🎯 Derriba la torre del pergamino con la <b>respuesta correcta</b>'][tuto.paso];
  $('tutoT').innerHTML=msg;t.classList.remove('oculto');
 }
 function tutoPaso(ev){
