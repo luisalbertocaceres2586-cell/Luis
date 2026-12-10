@@ -452,6 +452,35 @@ Islas `isla_101` a `isla_115` (hoja 1) e `isla_201` a `isla_215` (hoja 2). Cada 
 | `nivel8/interactivos/corte_petalos_morado.png` | **Tajo de pétalos.** Tajo morado con pétalos de cerezo. | Efecto de ataque cortante. · Usado en: sin usar todavía (listo para cualquier nivel) | 256×250 | tajo, pétalos, ataque, morado |  |
 | `nivel8/interactivos/tornado_agua.png` | **Tornado de agua.** Torbellino de agua azul con burbujas y espuma. | Poder de agua, obstáculo o evento de clima. · Usado en: sin usar todavía (listo para cualquier nivel) | 211×256 | tornado, agua, poder, azul |  |
 
+## Nivel 8 · obstáculos, portales y jefe
+
+| Archivo | Qué es | Para qué sirve | Tamaño | Etiquetas | Nota |
+|---|---|---|---|---|---|
+| `nivel8/obstaculos/sello_numerado_intacto.png` | **Sello numerado (con 2×3).** Sello de piedra con musgo, cuerda trenzada, remaches, campanilla y moño rosa; la placa trae grabado 2×3. | Referencia/arte final del sello con el número 2×3. Para otros números usa la versión sin número. · Usado en: sin usar todavía (listo para cualquier nivel) | 245×256 | sello, piedra, multiplicación, 2x3 |  |
+| `nivel8/obstaculos/sello_numerado_intacto_sin_numero.png` | **Sello numerado (placa en blanco).** El mismo sello con la placa limpia: el juego escribe encima el número (2×3, 2×4, 3×3, 2×5…). | Mundo 8: sello numerado; solo se rompe con un combo del tamaño exacto. · Usado en: nivel8.html | 245×256 | sello, piedra, placa, multiplicación |  |
+| `nivel8/obstaculos/sello_numerado_agrietado.png` | **Sello numerado agrietado (con 2×3).** Sello con grietas doradas brillantes y esquirlas, número 2×3 partido. | Referencia del estado dañado. · Usado en: sin usar todavía (listo para cualquier nivel) | 243×256 | sello, grietas, daño |  |
+| `nivel8/obstaculos/sello_numerado_agrietado_sin_numero.png` | **Sello agrietado (sin número).** Sello con grietas doradas, sin número grabado. | Mundo 8: destello cuando un combo no tiene el tamaño pedido. También sirve de estado dañado en cualquier nivel. · Usado en: nivel8.html | 243×256 | sello, grietas, error, daño |  |
+| `nivel8/obstaculos/sello_numerado_liberado.png` | **Sello liberado (con 2×3).** Sello estallando en pedazos con remolinos de energía dorada; se lee 2× partido. | Referencia de la rotura. · Usado en: sin usar todavía (listo para cualquier nivel) | 310×320 | sello, romper, explosión |  |
+| `nivel8/obstaculos/sello_numerado_liberado_sin_numero.png` | **Sello liberado (sin número).** Sello estallando en pedazos con remolinos de energía dorada. | Mundo 8: animación al romperse un sello numerado. Sirve para romper cualquier bloque de piedra. · Usado en: nivel8.html | 310×320 | sello, romper, explosión, energía |  |
+| `nivel8/obstaculos/aro_viento_dorado.png` | **Aro de viento dorado.** Anillo de energía dorada en espiral con nubes blancas de estilo japonés. | Mundo 8: portal (pareja `f`). Sirve de portal, aro de poder o marco. · Usado en: nivel8.html | 320×316 | aro, portal, dorado, viento |  |
+| `nivel8/obstaculos/aro_viento_azul_energia.png` | **Aro de viento azul.** Anillo de energía azul y dorada en espiral. | Mundo 8: portal (pareja `e`). Sirve de portal o aro de poder. · Usado en: nivel8.html | 320×309 | aro, portal, azul, viento |  |
+| `nivel8/obstaculos/mascara_oni_intacta.png` | **Máscara del Oni.** Máscara roja de oni con cuernos dorados, colmillos, ojos amarillos y borlas con campanillas. | Jefe final del Mundo 8 (todavía no usado). Sirve de jefe o enemigo en cualquier nivel. · Usado en: sin usar todavía (listo para cualquier nivel) | 180×256 | oni, máscara, jefe, enemigo |  |
+| `nivel8/obstaculos/mascara_oni_herida.png` | **Máscara del Oni herida.** La máscara con una grieta, un cuerno astillado y la mitad derecha dañada. | Estado herido del jefe Oni. · Usado en: sin usar todavía (listo para cualquier nivel) | 174×256 | oni, máscara, jefe, herido |  |
+
+## Nivel 8 · interfaz y móvil
+
+| Archivo | Qué es | Para qué sirve | Tamaño | Etiquetas | Nota |
+|---|---|---|---|---|---|
+| `nivel8/interfaz/banda_tirachinas.png` | **Tirachinas.** Honda de madera con cintas rojas y banda elástica dorada brillante. | Mundo 8: ícono del tutorial de apuntar arrastrando hacia atrás. · Usado en: nivel8.html | 230×256 | tirachinas, apuntar, tutorial, honda |  |
+| `nivel8/interfaz/mira_aterrizaje.png` | **Mira de aterrizaje.** Retícula rosa y dorada con anillo doble, cuatro puntas y centro brillante. | Mundo 8: marca dónde se pegará la burbuja. Sirve de mira en cualquier juego. · Usado en: nivel8.html | 252×256 | mira, retícula, apuntar |  |
+| `nivel8/interfaz/boton_cambiar.png` | **Botón cambiar.** Botón redondo con borde dorado, vórtice morado, flechas azul y amarilla en círculo y flores de cerezo. | Mundo 8: intercambiar la burbuja actual con la siguiente. Sirve de botón de cambio/recarga. · Usado en: nivel8.html | 255×256 | botón, cambiar, intercambiar, flechas |  |
+| `nivel8/interfaz/medalla_mision.png` | **Medalla de misión.** Medalla dorada con estrella central, laureles y listón rojo con flor de cerezo. | Mundo 8: marca una misión cumplida. Sirve de logro o premio. · Usado en: nivel8.html | 203×256 | medalla, logro, misión, estrella |  |
+| `nivel8/interfaz/barrera_peligro.png` | **Barrera de peligro.** Barrera con luces rojas, panel de energía roja y base de franjas amarillas y negras. | Mundo 8: aviso cuando las burbujas se acercan a la línea roja. Sirve de aviso de peligro. · Usado en: nivel8.html | 256×194 | barrera, peligro, aviso, rojo |  |
+| `nivel8/interfaz/brujula_viento.png` | **Brújula de viento.** Brújula de bronce con aguja azul y plata, rodeada de agua y hojas. | Para mostrar la dirección del viento que desvía el tiro (mecánica pendiente) o como objeto/coleccionable. · Usado en: sin usar todavía (listo para cualquier nivel) | 256×250 | brújula, viento, dirección |  |
+| `nivel8/interfaz/marco_vida_oni.png` | **Marco de vida del Oni.** Cabeza de oni con flores de cerezo junto a una barra roja con marco dorado. | Barra de vida del jefe Oni (pendiente). Sirve de barra de vida de cualquier jefe. · Usado en: sin usar todavía (listo para cualquier nivel) | 248×150 | barra de vida, jefe, oni, interfaz |  |
+| `nivel8/interfaz/cartel_nivel.png` | **Cartel de nivel (1-1).** Cartel de troncos con cuerdas, pergamino con «1-1», flores de cerezo y listón rojo. | Referencia del cartel con número. · Usado en: sin usar todavía (listo para cualquier nivel) | 222×253 | cartel, nivel, pergamino |  |
+| `nivel8/interfaz/cartel_nivel_sin_numero.png` | **Cartel de nivel (en blanco).** El mismo cartel con el pergamino en blanco para escribir encima el nombre o número. | Mundo 8: encabezado de la ficha de cada subnivel. Sirve de cartel para cualquier título. · Usado en: nivel8.html | 222×253 | cartel, nivel, pergamino, título |  |
+
 ## Ítems comunes · coleccionables y poderes
 
 | Archivo | Qué es | Para qué sirve | Tamaño | Etiquetas | Nota |

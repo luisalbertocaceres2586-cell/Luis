@@ -15,7 +15,7 @@
   'use strict';
 
   const WW = 1600, WH = 720, GY = 640, SX = 232, SY = 452;     // mundo, suelo y honda
-  const G = 1.2, VMAX = 21.5, VMIN = 7, PULL = 118;             // gravedad (× Matter), velocidad máx./mín. del tiro (px por paso), estirón máximo de la liga (px)
+  const G = 1.2, VMAX = 25, VMIN = 7, PULL = 118;             // gravedad (× Matter), velocidad máx./mín. del tiro (px por paso), estirón máximo de la liga (px)
   const DT = 1000 / 60;
   const E0 = 70;                                                // energía de impacto que se ignora (roces y apoyos)
 
