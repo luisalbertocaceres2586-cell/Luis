@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
-<script src="engine/core/webp-mapa.js?v=bf96a624"></script>
+<script src="engine/core/webp-mapa.js?v=70b6c083"></script>
 <script src="engine/core/webp.js?v=1"></script>
 <script src="engine/ui/portal-entrada.js?v=1"></script>
 <script src="engine/core/audio-maestro.js?v=1"></script>
@@ -71,7 +71,7 @@ canvas{display:block;width:100%;height:100%}
 <div id="ruta" aria-label="Progreso por las islas"><div class="rr" id="rr"></div><div id="rn"></div></div>
 <div id="ini"><div class="mundo">Mundo 6</div><h1 id="tit">Senda en Diorama 3D</h1>
 <p id="msg">Ahora el mundo tiene <b>profundidad real</b>: Sakura puede correr y saltar hacia el fondo, de isla flotante en isla flotante. En cada isla hay un <b>reto</b> (pergaminos, sellos, pinchos, acertijos, memoria, ninjas, una carrera contra el reloj): al resolverlo aparece el puente a la siguiente. Junta los 3 orbes y cruza el portal.<br><br>
-<kbd>←</kbd><kbd>→</kbd> izquierda/derecha · <kbd>↑</kbd><kbd>↓</kbd> hacia el fondo / hacia ti · <kbd>Espacio</kbd> saltar · <kbd>Espacio</kbd> otra vez en el aire = <b>doble salto</b>. En el móvil: palanca y botón ▲.<br><b>¿Tu teclado no deja pulsar ← + ↑ + Espacio a la vez?</b> Es una limitación de muchos teclados. Salta con <kbd>Shift</kbd> (siempre funciona), con <kbd>K</kbd> o <kbd>J</kbd> usando WASD, con un <b>clic del ratón</b> o con un mando.<br>Lanza <b>kunai</b> con <kbd>F</kbd>, clic derecho o el botón 🗡: al final te espera el <b>Oni Guardián</b>. Un <b>zorro</b> te acompaña y da pistas, y cada reto superado deja un <b>cofre</b>.<br>Fíjate en la <b>sombra</b> bajo Sakura: te muestra dónde vas a aterrizar. <b>Pausa</b>: Esc o P · <b>Empezar</b>: Enter.</p>
+<kbd>←</kbd><kbd>→</kbd> izquierda/derecha · <kbd>↑</kbd><kbd>↓</kbd> hacia el fondo / hacia ti · <kbd>Espacio</kbd> saltar · <kbd>Espacio</kbd> otra vez en el aire = <b>doble salto</b>. En el móvil: palanca y botón ▲.<br><b>Diagonal + salto con solo 2 teclas:</b> <kbd>Q</kbd>↖ <kbd>E</kbd>↗ <kbd>Z</kbd>↙ <kbd>C</kbd>↘ (o el teclado numérico 7 9 1 3). Muévete con la mano izquierda (<kbd>Q W E / A S D / Z X C</kbd>) y salta con <kbd>Espacio</kbd>. ¿Prefieres las flechas? Salta con <kbd>Shift</kbd> (siempre funciona), con <kbd>K</kbd>/<kbd>J</kbd>, con un <b>clic del ratón</b> o con un mando. Puedes <b>girar y corregir el salto en el aire</b>.<br>Lanza <b>kunai</b> con <kbd>F</kbd>, clic derecho o el botón 🗡: al final te espera el <b>Oni Guardián</b>. Un <b>zorro</b> te acompaña y da pistas, y cada reto superado deja un <b>cofre</b>.<br>Fíjate en la <b>sombra</b> bajo Sakura: te muestra dónde vas a aterrizar. <b>Pausa</b>: Esc o P · <b>Empezar</b>: Enter.</p>
 <div id="dif"><span>Dificultad:</span><button id="d-facil" data-d="facil" type="button">Fácil</button><button id="d-normal" data-d="normal" type="button" class="on">Normal</button><button id="d-dificil" data-d="dificil" type="button">Difícil</button></div>
 <button id="go" type="button" disabled>Cargando…</button></div>
 <script src="engine/vendor/three.min.js"></script>
@@ -252,6 +252,9 @@ let hintT=0,perfectos=0,cofres=0;
 const hero=new T.Mesh(new T.PlaneGeometry(1,1),new T.MeshBasicMaterial({map:HT.idle[0].tex,transparent:true,alphaTest:.04,fog:false,depthTest:false,depthWrite:false,side:T.DoubleSide}));S.add(hero);
 const shT=cv(64,64,x=>{const g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'#000d');g.addColorStop(1,'#0000');x.fillStyle=g;x.fillRect(0,0,64,64);});
 const shadow=new T.Mesh(new T.PlaneGeometry(2.4,2.4),new T.MeshBasicMaterial({map:shT,transparent:true,depthWrite:false,depthTest:false}));shadow.rotation.x=-Math.PI/2;S.add(shadow);
+/* anillo dorado que marca dónde vas a aterrizar: grande y suave arriba, se cierra y brilla al acercarte al suelo */
+const ringT=cv(128,128,x=>{x.strokeStyle='#fff';x.lineWidth=9;x.beginPath();x.arc(64,64,54,0,6.283);x.stroke();x.lineWidth=4;x.beginPath();x.arc(64,64,35,0,6.283);x.stroke();for(let i=0;i<4;i++){const a=i*1.5708;x.lineWidth=7;x.beginPath();x.moveTo(64+Math.cos(a)*54,64+Math.sin(a)*54);x.lineTo(64+Math.cos(a)*40,64+Math.sin(a)*40);x.stroke();}});
+const mark=new T.Mesh(new T.PlaneGeometry(2.4,2.4),new T.MeshBasicMaterial({map:ringT,transparent:true,depthWrite:false,depthTest:false,color:0xffd45a,opacity:0}));mark.rotation.x=-Math.PI/2;mark.visible=false;S.add(mark);
 
 /* pétalos y luciérnagas que acompañan a la cámara */
 function cloud(n,col,size,add,rx,ry,rz){const a=new Float32Array(n*3);for(let i=0;i<n;i++){a[i*3]=rnd(-rx,rx);a[i*3+1]=rnd(-ry,ry);a[i*3+2]=rnd(-rz,rz);}
@@ -382,9 +385,13 @@ function die(){sfx('error');toast('¡Casi! Vuelves a la última isla segura');re
    Muchos teclados NO pueden enviar flecha+flecha+Espacio a la vez (ghosting de hardware). Por eso el salto también va en Shift (las teclas modificadoras
    siempre se leen), en K/J/L (para usar con WASD), en el clic del ratón y en el mando. */
 const PR=new Set(),J={key:0,mouse:0,touch:0,pad:0},gp={x:0,y:0};
-const JK=['Space','ShiftLeft','ShiftRight','KeyK','KeyJ','KeyL','KeyX','KeyZ','KeyN','KeyM','Enter','NumpadEnter','Numpad0'];
+const JK=['Space','ShiftLeft','ShiftRight','KeyK','KeyJ','KeyL','KeyN','KeyM','Enter','NumpadEnter','Numpad0'];
+/* Diagonales con UNA sola tecla (cuadrícula clásica Q W E / A S D / Z X C, teclado numérico y bloque Inicio/Fin): diagonal + salto = solo 2 teclas,
+   así nunca se llega al límite de 3 teclas simultáneas de muchos teclados. [izquierda(-1)/derecha(+1), fondo(+1)/frente(-1)] */
+const DIAG={KeyQ:[-1,1],KeyE:[1,1],KeyZ:[-1,-1],KeyC:[1,-1],Numpad7:[-1,1],Numpad9:[1,1],Numpad1:[-1,-1],Numpad3:[1,-1],Home:[-1,1],PageUp:[1,1],End:[-1,-1],PageDown:[1,-1]};
 const setJ=(src,v)=>{J[src]=v?1:0;const a=J.key||J.mouse||J.touch||J.pad;if(a&&!k.j)p.buf=.2;k.j=a?1:0;};
-const upd=()=>{const h=(...c)=>c.some(x=>PR.has(x))?1:0;k.l=h('ArrowLeft','KeyA','Numpad4');k.r=h('ArrowRight','KeyD','Numpad6');k.u=h('ArrowUp','KeyW','Numpad8');k.d=h('ArrowDown','KeyS','Numpad5','Numpad2');};
+const upd=()=>{const h=(...c)=>c.some(x=>PR.has(x))?1:0;let l=h('ArrowLeft','KeyA','Numpad4'),r=h('ArrowRight','KeyD','Numpad6'),u=h('ArrowUp','KeyW','Numpad8'),d=h('ArrowDown','KeyS','KeyX','Numpad5','Numpad2');
+ for(const c of PR){const g=DIAG[c];if(!g)continue;if(g[0]<0)l=1;else r=1;if(g[1]>0)u=1;else d=1;}k.l=l;k.r=r;k.u=u;k.d=d;};
 let paused=false;
 const iniVisible=()=>$('ini').style.display!=='none';
 const key=(e,v)=>{const c=e.code;
@@ -392,7 +399,7 @@ const key=(e,v)=>{const c=e.code;
  if(v&&!e.repeat&&(c==='Escape'||c==='KeyP')){e.preventDefault();pausar();return;}
  if(v&&!e.repeat&&c==='KeyF'&&!paused){e.preventDefault();attack();return;}
  if(paused){if(v&&!e.repeat&&(c==='Enter'||c==='NumpadEnter'||c==='Space')){e.preventDefault();pausar(false);}return;}
- if(v)PR.add(c);else PR.delete(c);upd();if(JK.includes(c)){setJ('key',JK.some(x=>PR.has(x)));e.preventDefault();}if(c.startsWith('Arrow')||c=='Space')e.preventDefault();};
+ if(v)PR.add(c);else PR.delete(c);upd();if(JK.includes(c)){setJ('key',JK.some(x=>PR.has(x)));e.preventDefault();}if(c.startsWith('Arrow')||c=='Space'||c==='KeyX'||DIAG[c])e.preventDefault();};
 addEventListener('keydown',e=>key(e,1));addEventListener('keyup',e=>key(e,0));
 const bindB=(id,f)=>{const b=$(id);b.addEventListener('pointerdown',e=>{e.preventDefault();try{b.setPointerCapture(e.pointerId);}catch(_){}f(1);});['pointerup','pointercancel','lostpointercapture'].forEach(n=>b.addEventListener(n,()=>f(0)));};
 const clearIn=()=>{PR.clear();upd();J.key=J.mouse=J.touch=0;k.j=0;st.x=st.y=0;};
@@ -477,13 +484,15 @@ function step(dt){
  let ix=cl(k.r-k.l+st.x+gp.x,-1,1),iz=cl(k.u-k.d+st.y+gp.y,-1,1);const m=Math.hypot(ix,iz);if(m>1){ix/=m;iz/=m;}
  /* palanca/mando: se pega a las 8 direcciones cuando estás casi alineado, para correr recto sin esfuerzo */
  if(!(k.r||k.l||k.u||k.d)&&m>.2){const an=Math.atan2(iz,ix),sn=Math.round(an/(Math.PI/4))*(Math.PI/4);if(Math.abs(an-sn)<.17){const mm=Math.min(1,m);ix=Math.cos(sn)*mm;iz=Math.sin(sn)*mm;}}
- const tx=(c*ix-s*iz)*SP,tz=(-s*ix-c*iz)*SP,ac=Math.min(1,(p.gr?34:13)*dt*((tx*p.vx+tz*p.vz)<0&&(ix||iz)?1.8:1));
+ const hasIn=!!(ix||iz),tx=(c*ix-s*iz)*SP,tz=(-s*ix-c*iz)*SP,ac=Math.min(1,(p.gr?34:hasIn?26:1.6)*dt*((tx*p.vx+tz*p.vz)<0&&hasIn?1.8:1));
+ /* en el aire: con la palanca/teclas giras y corriges el salto con fuerza (26); sin tocar nada conservas el impulso en vez de frenarte en seco (1.6) */
  p.vx+=(tx-p.vx)*ac;p.vz+=(tz-p.vz)*ac;
  if(Math.abs(ix)>.25)p.dir=ix>0?1:-1;else{const sx=p.vx*c-p.vz*s;if(Math.abs(sx)>.6)p.dir=sx>0?1:-1;}
  p.coy=p.gr?.16:p.coy-dt;p.buf-=dt;
- if(p.buf>0&&p.coy>0){p.vy=JV;p.jc=1;p.buf=0;p.coy=0;p.gr=false;p.sq=-.25;sfx('salto');}
- else if(p.buf>0&&!p.gr&&!p.dj&&p.coy<=0){p.vy=JV*.92;p.dj=1;p.jc=1;p.buf=0;p.sq=-.2;p.vx*=1.05;p.vz*=1.05;sfx('salto');}
+ if(p.buf>0&&p.coy>0){p.vy=JV;p.jc=1;p.buf=0;p.coy=0;p.gr=false;p.sq=-.25;sfx('salto');if(hasIn){p.vx=tx;p.vz=tz;}/* el salto sale ya orientado hacia donde apuntas */burst(p.x,p.y+.12,p.z,8,0xffe6f0,2.6,1.7);}
+ else if(p.buf>0&&!p.gr&&!p.dj&&p.coy<=0){p.vy=JV*.92;p.dj=1;p.jc=1;p.buf=0;p.sq=-.2;if(hasIn){p.vx=tx*1.05;p.vz=tz*1.05;}else{p.vx*=1.05;p.vz*=1.05;}/* el doble salto también reorienta */sfx('salto');burst(p.x,p.y+.5,p.z,18,0x8fe8ff,4.6,.5);}
  if(p.jc&&!k.j&&p.vy>5)p.vy*=.6;
+ if(!p.gr&&p.vy>5){p.tr=(p.tr||0)-dt;if(p.tr<=0){p.tr=.05;burst(p.x,p.y+.9,p.z,1,p.dj?0x8fe8ff:0xffb0d6,.5,.25);}}
  p.vy=Math.max(-42,p.vy-GR*dt);
  /* ayuda de aterrizaje: si caes cerca de una isla, la física te acerca suavemente a ella */
  if(!p.gr&&p.vy<3){let bu=null,bd=0,bnx=0,bnz=0;for(const u of PL){if(u.top>p.y+.2||p.y-u.top>5)continue;const e=ex(u),nx=cl(p.x,e.x0,e.x1),nz=cl(p.z,e.z0,e.z1),d=Math.hypot(p.x-nx,p.z-nz);if(d<1.6&&(!bu||u.top>bu.top)){bu=u;bd=d;bnx=nx;bnz=nz;}}
@@ -493,7 +502,7 @@ function step(dt){
  const oy=p.y,vyIn=p.vy;p.y+=p.vy*dt;const was=p.gr;p.gr=false;let b=null;
  if(p.vy<=0)for(const u of PL){const e=ex(u);if(p.x>e.x0-EDGE&&p.x<e.x1+EDGE&&p.z>e.z0-EDGE&&p.z<e.z1+EDGE&&oy>=u.top-.15&&p.y<=u.top&&(!b||u.top>b.top))b=u;}
  else for(const u of PL){const e=ex(u);if(p.x>e.x0-.2&&p.x<e.x1+.2&&p.z>e.z0-.2&&p.z<e.z1+.2&&oy+HEAD<=e.b+.01&&p.y+HEAD>e.b){p.y=e.b-HEAD;p.vy=0;}}
- if(b){p.y=b.top;p.vy=0;p.gr=true;p.on=b;p.dj=0;if(!was){p.sq=.3;p.landT=.14;if(vyIn<-4)sfx('aterriza',cl(-vyIn/30,0,1));}
+ if(b){p.y=b.top;p.vy=0;p.gr=true;p.on=b;p.dj=0;if(!was){p.sq=.3;p.landT=.14;if(vyIn<-4)sfx('aterriza',cl(-vyIn/30,0,1));if(vyIn<-7)burst(p.x,b.top+.12,p.z,Math.min(16,Math.round(-vyIn/2.2)),0xffe6f0,3.4,1.9);}
   {const e=ex(b);if(!b.tram&&!b.rock&&p.x>e.x0+1&&p.x<e.x1-1&&p.z>e.z0+1&&p.z<e.z1-1)safe={x:p.x,y:b.top,z:p.z,q:b};}
   if(b.tram&&Math.hypot(p.x-b.x,p.z-b.z)<1.7){p.vy=31;p.jc=0;p.gr=false;p.sq=-.35;sfx('rebote');}
   if((b.cp||b.ch)&&cp.q!==b){const r_=b.rsp||[0,0];cp={x:b.x+r_[0],y:b.top,z:b.z+r_[1],q:b};if(b.fl)b.fl.material.color.set(0xffffff);if(!b.vis||b.cp)toast('🏝 Isla '+(b.n+1)+': '+NOMS[b.n]+(b.cp?' · ¡Banderín!':''));b.vis=1;if(b.cp)sfx('acierto');}
@@ -545,7 +554,7 @@ function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/
   else if((set=='rise'||set=='fall')&&spd>1&&(fsec==0||fsec==1||fsec==7))FO=DIR.salto;}
  const F=FO||HT[set][fr],tx=F.tex;hero.material.map=tx;p.sq*=Math.pow(.001,dt);
  const iw=tx.image?tx.image.width:1,ih=tx.image?tx.image.height:1,fw=F.w||iw,fh=F.h||ih,fax=F.ax==null?fw/2:F.ax,fay=F.ay==null?fh:F.ay,
-  hh=fh*KH*(1-p.sq),ww=fw*KH*(1+p.sq*.5),offx=fl*(fw/2-fax)*KH,offy=(fay-fh/2)*KH*(1-p.sq);
+  sv=p.gr?0:cl(p.vy/90,-.08,.1),hh=fh*KH*(1-p.sq+sv),ww=fw*KH*(1+p.sq*.5-sv*.5),offx=fl*(fw/2-fax)*KH,offy=(fay-fh/2)*KH*(1-p.sq);
  hero.scale.set(ww*fl,hh,1);hero.position.set(p.x+rv.x*offx+uv.x*offy,p.y+rv.y*offx+uv.y*offy+bob,p.z+rv.z*offx+uv.z*offy);if(sway)hero.rotateZ(sway);
  hero.material.opacity=inv>0?(Math.floor(t*16)%2?.35:1):1;
  /* isla que hay debajo del héroe: sombra de aterrizaje y orden de dibujo */
@@ -556,6 +565,7 @@ function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/
   const th=host&&!host.br?host.art.split('_')[0]:'';if(th&&th!==TINT._t){TINT._t=th;TINT.style.backgroundColor=TINTES[th]||'transparent';}}
  hero.renderOrder=host?O(host.x,host.z)+5+(ord(p.x,p.z)-ord(host.x,host.z))*.3+.1:O(p.x,p.z)+5;
  shadow.renderOrder=hero.renderOrder-.05;
+ {const hg=p.y-gy;if(gy<-900||p.gr||hg<1.2){mark.visible=false;}else{const ap=cl(1-(hg-1.2)/7,0,1);mark.visible=true;mark.position.set(p.x,gy+.07,p.z);const ms=1.15+(1-ap)*.9;mark.scale.set(ms,ms,1);mark.rotation.z=t*1.8;mark.material.opacity=(.3+.6*ap)*(.75+.25*Math.sin(t*10));mark.material.color.setHex(ap>.8?0xfff2a8:0xffd45a);mark.renderOrder=hero.renderOrder-.04;}}
  if(gy<-900){shadow.visible=false;}else{shadow.visible=true;shadow.position.set(p.x,gy+.05,p.z);const s=Math.max(.35,1.1-(p.y-gy)*.05);shadow.scale.set(s,s,1);shadow.material.opacity=Math.max(.35,s);}
  for(const it of items){if(!it.on)continue;const by=it.y0+Math.sin(t*2.5+it.x)*.22;it.m.position.y=by;if(it.g){it.g.position.y=by;it.g.material.opacity=.5+.25*Math.sin(t*4);}}
  for(const e of EN){if(!e.alive||e.k=='jefe')continue;e.t.offset.x=(Math.floor(t*(e.k=='ninja'?9:7))%8)/8;e.m.position.set(e.x,e.y+e.h/2,e.z);e.m.scale.x=(e.k=='ninja'&&e.dirx<0)?-1:1;}
