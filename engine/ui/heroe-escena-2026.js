@@ -110,8 +110,10 @@
   function menuVisible() { return S0.classList.contains('on') && !document.getElementById('pfOverlay') && !document.getElementById('n26'); }
 
   function enganchar() {
+    /** @type {any} */
     var previa = window.selChar;
     if (typeof previa !== 'function' || previa.__heroeEscena) return !!(previa && previa.__heroeEscena);
+    /** @type {any} */
     var nueva = function (c) {
       var r = previa.apply(this, arguments);
       try { if (interactuo && menuVisible()) escena(c); } catch (e) {}
