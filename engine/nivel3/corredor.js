@@ -575,6 +575,7 @@
     function reaparecer() { S.vidas = CFG.VIDAS; S.inv = 2.5; S.cae = 0; }
     function accion(a) {
       if (!S || !S.corriendo || S.pausa || S.fin || S.cae > 0) return;
+      if (TUTO) tutoAccion(a);
       if (S.plaza && !S.listo) S.listo = true; // en la plaza, cualquier gesto significa «ya elegí, seguimos»
       if (S.pistaHold > 0) { if (S.pista && S.t - S.pista.t0 > S.pista.n * 0.36 + 0.9) S.pistaHold = 0; return; }   // durante la pista visual no hay nada que esquivar; un toque (cuando ya se vieron los grupos) sigue
       if (a === 'listo') return;
@@ -1670,12 +1671,53 @@
     const retrato = est => '<div class="retrato"><img class="ret" src="' + UI + 'retratos/' + (heroe === 'kage' ? 'antarez' : 'sakura') + '_' + (est || 'normal') + '.png" alt=""><img class="mar" src="' + UI + 'marcos/medallon_marco.png" alt=""></div>';
     const BARRA = '<img class="barra" src="' + UI + 'extras/barra_ornamental_azul_dorada.png" alt="">';
     function inicio() {
-      S = nuevo(); S.cazaBase = 0; PREGS = construir(m3, m2);
-      pantalla(retrato('normal') + '<h1>CARRERA DE LOS FAROLILLOS</h1>' + BARRA + '<p>Corre por <b>6 mundos</b>, junta <b>monedas</b> 🪙 y, en cada <b>plaza</b>, elige con calma la respuesta de las tablas del <b>7, 8 y 9</b>.</p>' +
-        '<div class="reglas"><span>🪙 Monedas y combos</span><span>🤔 En la plaza no hay prisa</span><span>💛 Si fallas, hay pista</span><span>🛹 3 aciertos: ¡premio!</span><span>☁️ Nubes y 🕳 huecos</span><span>⚡ Relámpago y portales</span><span>🔗 Cadenas de números</span><span>🧠 Memoria de farolillos</span><span>⚔️ Guardianes y jefe</span><span>🏮 Farolillos dorados: ' + FAR.length + '/' + FAR_TOTAL + '</span></div>' +
-        '<p class="ctl">' + (tactil() ? 'Desliza ← → para cambiar de carril, ↑ para saltar (vallas, barriles y nubes), ↓ para deslizarte (arcos y barras). En la plaza, toca para seguir.' : 'Flechas ← → cambian de carril · ↑ salta vallas, barriles y nubes · ↓ te desliza bajo los arcos (o te baja de la nube) · Espacio sigue en la plaza · P pausa · M sonido · V voz.') + '</p>' +
-        '<button id="go" type="button">▶ JUGAR</button>');
-      document.getElementById('go').onclick = () => { intentarPantallaCompleta(); try { ac() && ac().resume && ac().resume(); } catch (e) {} pantalla(''); S.corriendo = true; ponBanner(0, PREGS[0].T, 3); vigilarGiro(); };
+      S = nuevo(); S.cazaBase = 0; PREGS = construir(m3, m2); tutoFin(true);
+      pantalla(retrato('normal') + '<h1>CARRERA DE LOS FAROLILLOS</h1>' + BARRA + '<p class="sub">Corre, junta monedas 🪙 y elige la respuesta correcta de las tablas del <b>7, 8 y 9</b>.</p>' +
+        '<button id="go" type="button">▶ JUGAR</button>', 'inicio');
+      document.getElementById('go').onclick = () => { intentarPantallaCompleta(); try { ac() && ac().resume && ac().resume(); } catch (e) {} pantalla(''); S.corriendo = true; ponBanner(0, PREGS[0].T, 3); vigilarGiro(); tutoIni(); };
+    }
+    // ───────────── mini-tutorial no invasivo: aparece al empezar, no detiene el juego, se avanza haciendo el gesto y se puede omitir ─────────────
+    let TUTO = null;
+    const tutoBox = document.createElement('div'); tutoBox.id = 'tuto'; marco.appendChild(tutoBox);
+    function tutoPasos() {
+      const t = tactil();
+      return [
+        { a: ['izq', 'der'], ic: '↔', tx: t ? 'Desliza a los lados para cambiar de carril' : 'Cambia de carril con ← →' },
+        { a: ['salta'], ic: '↑', tx: t ? 'Desliza hacia arriba para saltar' : 'Salta con ↑' },
+        { a: ['baja'], ic: '↓', tx: t ? 'Desliza hacia abajo para deslizarte bajo los arcos' : 'Deslízate bajo los arcos con ↓' },
+        { a: [], ic: '🤔', tx: 'En cada plaza, elige con calma la respuesta correcta', fin: true }
+      ];
+    }
+    function tutoVisto() { try { return localStorage.getItem('n3_tuto_v1') === '1'; } catch (e) { return false; } }
+    function tutoMarca() { try { localStorage.setItem('n3_tuto_v1', '1'); } catch (e) { } }
+    function tutoMuestra() {
+      if (!TUTO) return; const p = TUTO.pasos[TUTO.i];
+      tutoBox.innerHTML = '<span class="ti">' + p.ic + '</span><span class="tt">' + p.tx + '</span><button type="button" id="tutoOmitir">Omitir</button>';
+      tutoBox.className = 'on'; document.getElementById('tutoOmitir').onclick = e => { e.stopPropagation(); tutoFin(false); };
+    }
+    function tutoIni() {
+      if (tutoVisto()) return; TUTO = { pasos: tutoPasos(), i: 0, t: 0, ult: performance.now(), ok: false };
+      tutoMuestra();
+      TUTO.iv = setInterval(() => {
+        if (!TUTO) return; const n = performance.now(), dt = (n - TUTO.ult) / 1000; TUTO.ult = n;
+        if (!S || S.fin || !vivo) { tutoFin(true); return; }
+        if (S.plaza) { tutoFin(false); return; }           // llegó la primera plaza: ya no estorbamos
+        if (S.pausa || !S.corriendo) return;
+        TUTO.t += dt; const p = TUTO.pasos[TUTO.i];
+        if (TUTO.ok ? TUTO.t > 0.9 : TUTO.t > (p.fin ? 3.5 : 4.5)) tutoSig();
+      }, 150);
+    }
+    function tutoSig() {
+      if (!TUTO) return; const p = TUTO.pasos[TUTO.i]; if (p.fin) { tutoFin(false); return; }
+      TUTO.i++; TUTO.t = 0; TUTO.ok = false; tutoBox.className = ''; setTimeout(tutoMuestra, 120);
+    }
+    function tutoAccion(a) {
+      if (!TUTO || TUTO.ok) return; const p = TUTO.pasos[TUTO.i];
+      if (p.a.indexOf(a) >= 0) { TUTO.ok = true; TUTO.t = 0; tutoBox.className = 'on ok'; tutoBox.querySelector('.ti').textContent = '✅'; }
+    }
+    function tutoFin(silencio) {
+      if (TUTO) { clearInterval(TUTO.iv); if (!silencio) tutoMarca(); TUTO = null; }
+      tutoBox.className = '';
     }
     function pausar(forzar) {
       if (!S || !S.corriendo || S.fin) return; if (S.pausa && !forzar) { S.pausa = false; pantalla(''); return; } if (S.pausa) return; S.pausa = true;
@@ -1683,7 +1725,7 @@
       document.getElementById('seg').onclick = () => { if (!vigilarGiro()) { S.pausa = false; pantalla(''); } };
       document.getElementById('sal').onclick = () => salir();
     }
-    function salir() { if (S && !S.fin && S.corriendo) guardar(false); vivo = false; cancelAnimationFrame(raf); if (o.onSalir) o.onSalir(); }
+    function salir() { tutoFin(true); if (S && !S.fin && S.corriendo) guardar(false); vivo = false; cancelAnimationFrame(raf); if (o.onSalir) o.onSalir(); }
     function terminar() {
       if (S.fin) return; S.fin = true; S.tl = 1; S.jh = 0; S.jv = 0; S.base = 0; S.sobre = null; S.dash = 0; S.slide = 0; S.skate = 0; sfx.gana();
       const conCel = !!(HB && fb('celebra').length);
