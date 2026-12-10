@@ -33,6 +33,11 @@
   // arte extra (decorado, cueva, terreno, enemigos, objetos, hojas del Oni): se carga en segundo plano, sin alargar la pantalla de carga
   const IMGS_EXTRA = {
     rejaBambu: 'muros/reja_bambu', paredBambu: 'muros/pared_bambu', muroPiedra: 'muros/muro_piedra',
+    // arte de otros niveles para ambientar cada zona: Nivel 4 (torii roto, farolillo y roca flotantes, pergamino de runas, hongo luminoso),
+    // luces comunes (faroles de piedra y brasero), Nivel 8 (pilar de la noche) y farol colgante
+    torioRoto: '../nivel4/decorado/torii_roto', farolFlot: '../nivel4/decorado/farolillo_flotante', pergRunas: '../nivel4/decorado/pergamino_runas', rocaFlot: '../nivel4/decorado/roca_flotante', hongoLum: '../nivel4/decorado/hongo_luminoso',
+    faroA: '../environment/props/lights/stone_lantern_a', faroB: '../environment/props/lights/stone_lantern_b', faroC: '../environment/props/lights/stone_lantern_c', faroD: '../environment/props/lights/stone_lantern_d',
+    brasero: '../environment/props/lights/fire_brazier_c', farolColg: '../environment/props/lights/hanging_lantern_c', pilarNoche: '../nivel8/escenario/pared_noche',
     bgLejosA: '../environment/levels/nivel1/n1_bg_bambu_lejos_a', bgLejosB: '../environment/levels/nivel1/n1_bg_bambu_lejos_b',
     bgMedioA: '../environment/levels/nivel1/n1_bg_bambu_medio_a', bgMedioB: '../environment/levels/nivel1/n1_bg_bambu_medio_b', bgMedioC: '../environment/levels/nivel1/n1_bg_bambu_medio_c',
     cerezo: 'decorado_extra/cerezo_sakura', pino: 'decorado_extra/pino_bonsai', rocasMusgo: 'decorado_extra/rocas_musgo', valla: 'decorado_extra/valla_madera', cartel: 'decorado_extra/cartel_flecha',
@@ -690,8 +695,19 @@
       cx.restore();
     });
   }
-  const DECO = { bambu: ['bambuDeco', 130], toro: ['toro', 110], kitsune: ['kitsune', 110], estandarte: ['estandarte', 100], cristal: ['cristal', 110], hongo: ['hongo', 100], cerezo: ['cerezo', 330], pino: ['pino', 250], rocas: ['rocasMusgo', 180], valla: ['valla', 210], fuente: ['fuente', 150], farolitos: ['farolitos', 190], cartel: ['cartel', 115], helechos: ['helechos', 200],
+  const DECO = { torioRoto: ['torioRoto', 250], farolFlot: ['farolFlot', 90], pergRunas: ['pergRunas', 150], rocaFlot: ['rocaFlot', 160], hongoLum: ['hongoLum', 120], faroA: ['faroA', 120], faroB: ['faroB', 95], faroC: ['faroC', 100], faroD: ['faroD', 100], brasero: ['brasero', 110], farolColg: ['farolColg', 70], pilarNoche: ['pilarNoche', 90],
+    bambu: ['bambuDeco', 130], toro: ['toro', 110], kitsune: ['kitsune', 110], estandarte: ['estandarte', 100], cristal: ['cristal', 110], hongo: ['hongo', 100], cerezo: ['cerezo', 330], pino: ['pino', 250], rocas: ['rocasMusgo', 180], valla: ['valla', 210], fuente: ['fuente', 150], farolitos: ['farolitos', 190], cartel: ['cartel', 115], helechos: ['helechos', 200],
     columna: ['columna', 140], hongoGigante: ['hongoGigante', 150], floresLuz: ['floresLuz', 120], altar: ['altar', 130], arco: ['arco', 270], paredMineral: ['paredMineral', 150], cristalesTecho: ['cristalesTecho', 150], raices: ['raices', 170] };
+  // flotan a cierta altura sobre el suelo: [altura, vaivén]
+  const FLOTA = { farolFlot: [190, 9], rocaFlot: [95, 12] };
+  // luz propia de los adornos: [color, radio, parpadeo, altura relativa del foco (0 = arriba, 1 = base)]
+  const BRILLO = { brasero: ['255,150,60', 120, 1, .28], faroA: ['255,190,90', 80, .35, .3], faroB: ['255,190,90', 72, .35, .3], faroC: ['255,190,90', 74, .35, .28], faroD: ['255,190,90', 70, .35, .3], farolFlot: ['255,120,70', 78, .3, .55],
+    farolColg: ['255,140,70', 80, .3, .8], pergRunas: ['255,226,122', 85, .25, .45], hongoLum: ['190,110,255', 105, .3, .4], rocaFlot: ['110,190,255', 100, .25, .55] };
+  function brillo(d, x, w, hh) {
+    const q = BRILLO[d.tipo], top = d.techo ? -4 : G + 4 - hh - (FLOTA[d.tipo] ? FLOTA[d.tipo][0] : 0), y = top + hh * q[3], pu = 1 + q[2] * (.35 * Math.sin(S.t * 7 + d.x * .3) + .2 * Math.sin(S.t * 13 + d.x));
+    const r = q[1] * pu, g = cx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, 'rgba(' + q[0] + ',.42)'); g.addColorStop(1, 'rgba(' + q[0] + ',0)');
+    cx.save(); cx.globalCompositeOperation = 'lighter'; cx.fillStyle = g; cx.fillRect(x - r, y - r, r * 2, r * 2); cx.restore();
+  }
   core.tira = function (im, x, y, w, h) { const sw = Math.min(im.width, im.height * w / h); cx.drawImage(im, (im.width - sw) / 2, 0, sw, im.height, x, y, w, h); };   // franja central de un sprite alto (para hitbox estrechas)
   core.DECO = DECO;   // lo usa ambiente.js para saber el tamaño de cada decorado
   core.tilesBosque = tilesBosque;   // lo usa profundidad.js: las capas de bambú ilustradas se reutilizan en el parallax 2.5D
@@ -703,7 +719,9 @@
       if (d.techo) sprite(im, x - w / 2, -4, w, hh);
       else if (d.tipo === 'estandarte') sprite(im, x - w / 2, G - hh - 60, w, hh);
       else if (d.tipo === 'farolitos') { cx.strokeStyle = 'rgba(70,45,25,.85)'; cx.lineWidth = 3; cx.beginPath(); cx.moveTo(x - w * .38, G - 330); cx.lineTo(x - w * .38, 0); cx.moveTo(x + w * .38, G - 330); cx.lineTo(x + w * .38, 0); cx.stroke(); sprite(im, x - w / 2, G - 332, w, hh); }
+      else if (FLOTA[d.tipo]) sprite(im, x - w / 2, G - FLOTA[d.tipo][0] - hh + Math.sin(S.t * 1.5 + d.x * .013) * FLOTA[d.tipo][1], w, hh);   // flotan y se mecen (farolillo y roca del Nivel 4)
       else sprite(im, x - w / 2, G + 4 - hh, w, hh);
+      if (BRILLO[d.tipo]) brillo(d, x, w, hh);
       if (T) cx.restore();
       cx.globalAlpha = 1;
       if (!d.techo && window.N1amb) N1amb.extra(d, x, d.tipo === 'estandarte' ? G - hh - 60 : d.tipo === 'farolitos' ? G - 332 : G + 4 - hh, w);

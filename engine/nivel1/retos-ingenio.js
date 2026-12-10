@@ -24,6 +24,12 @@
   const SIMB = ['fuego', 'agua', 'bambu', 'shuriken', 'cerezo', 'bomba', 'arcoiris', 'farolillo'];
   const EXTRA = { pedestal_off: 'assets/nivel1/puzzles/pedestal_off.png', pedestal_on: 'assets/nivel1/puzzles/pedestal_on.png', caja_piedra: 'assets/nivel1/puzzles/caja_piedra.png',
     frasco_luz: 'assets/nivel1/objetos_extra/frasco_luz.png', llave_dorada: 'assets/nivel1/objetos_extra/llave_dorada.png', maestro_sensei: 'assets/nivel1/objetos_extra/maestro_sensei.png', cartel_flecha: 'assets/nivel1/decorado_extra/cartel_flecha.png', losa_runas: 'assets/nivel1/terreno_extra/losa_runas.png' };
+  // festejo al resolver (efectos del Nivel 4 y de «desaparición» del Nivel 7), gemas del Nivel 7 y estrellas/insignias de la interfaz común
+  Object.assign(EXTRA, { fx_columna: 'assets/nivel7/efectos_desaparicion/vanish_a_columna_luz.png', fx_estallido: 'assets/nivel7/efectos_desaparicion/vanish_b_estallido_radial.png',
+    fx_petalos: 'assets/nivel4/efectos/petalos_de_cerezo.png', fx_onda: 'assets/nivel4/efectos/onda_de_color.png', fx_lluvia: 'assets/nivel4/efectos/lluvia_de_estrellas.png',
+    tres_estrellas: 'assets/ui/habilidades/tres_estrellas.webp', insignia_1: 'assets/ui/habilidades/insignia_i.webp', insignia_2: 'assets/ui/habilidades/insignia_ii.webp', insignia_3: 'assets/ui/habilidades/insignia_iii.webp', aura: 'assets/ui/habilidades/aura_maestria.webp' });
+  const GEMAS = ['amarilla_sol', 'ambar_rayo', 'azul_ola', 'morada_luna', 'perla_copo', 'roja_llama', 'rosa_flor', 'verde_hoja'];
+  GEMAS.forEach((g, i) => { EXTRA['gema_' + i] = 'assets/nivel7/gemas2/gema_' + g + '.png'; });
   SIMB.forEach(n => { EXTRA['bur_' + n] = 'assets/nivel8/burbujas/elementales/burbuja_' + n + '.png'; });
   const SAKURA_Z = ['vista_frente', 'vista_espalda', 'vista_lado_der', 'vista_lado_izq', 'vista_tres_cuartos_der_frente', 'vista_tres_cuartos_izq_frente', 'vista_tres_cuartos_der_espalda', 'vista_tres_cuartos_izq_espalda',
     'espalda_correr_a', 'espalda_correr_b', 'frente_correr_a', 'frente_correr_b', 'run_lado_01', 'run_lado_02', 'run_lado_03', 'run_lado_04', 'run_lado_05', 'run_lado_06', 'run_lado_07', 'run_lado_08'];
@@ -63,20 +69,61 @@
     const s = S(); x = x === undefined ? r.x : x;
     s.aviso = { t: 3.6, s: TITULO[r.tipo] }; s.shake = Math.max(s.shake || 0, .25); core.chispas(x, G - 140, 28, '#ffe27a'); sfx('victoria');
     for (let i = 0; i < 5; i++) s.items.push({ x: x - 100 + i * 50, y: G - 70, tipo: 'pergamino', tomado: false });
-    s.retosResueltos = (s.retosResueltos || 0) + 1;
+    s.retosResueltos = (s.retosResueltos || 0) + 1; festejar(r, x);
+  }
+  // ---------- festejo al resolver: luz, pétalos, gemas y estrellas (solo adorno: no cambia nada del juego) ----------
+  function festejar(r, x) {
+    const s = S(); if (!s.festejos) s.festejos = [];
+    const est = r.estrellas || 1, n = 4 + est * 2, gemas = [];
+    for (let i = 0; i < n; i++) gemas.push({ vx: (i - (n - 1) / 2) * 58 + ((i * 37) % 23 - 11), vy: -340 - (i * 53) % 160, g: (i * 3 + ((r.x | 0) % 8 + 8)) % GEMAS.length, rot: (i % 2 ? 1 : -1) * (2 + i % 3), w: 34 + (i * 7) % 14 });
+    s.festejos.push({ tipo: 'reto', t: 0, dur: 3.8, x, y: G - 130, est, gemas });
+  }
+  const estrella = (c, x, y, R0, lleno) => {
+    c.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? R0 * .45 : R0; c[i ? 'lineTo' : 'moveTo'](x + Math.cos(a) * rr, y + Math.sin(a) * rr); } c.closePath();
+    if (lleno) { const g = c.createLinearGradient(x, y - R0, x, y + R0); g.addColorStop(0, '#fff3a8'); g.addColorStop(1, '#ffb524'); c.fillStyle = g; c.fill(); c.lineWidth = 3; c.strokeStyle = '#9a5a00'; c.stroke(); }
+    else { c.fillStyle = 'rgba(40,30,70,.55)'; c.fill(); c.lineWidth = 2.5; c.strokeStyle = 'rgba(255,255,255,.35)'; c.stroke(); }
+  };
+  function dibujarFestejos(s) {
+    if (!s.festejos || !s.festejos.length) return; const c = cx();
+    s.festejos.forEach(f => {
+      const t = f.t, k = t / f.dur, X = f.x - s.cam; if (X < -500 || X > W + 500) return;
+      if (f.tipo === 'rango') {   // insignia grande sobre el aura de maestría
+        const a = Math.min(1, t / .5) * Math.min(1, (f.dur - t) / .6), pop = 1 + .25 * Math.max(0, 1 - t * 3) + .03 * Math.sin(t * 4);
+        c.save(); c.globalAlpha = a * .9; dib('aura', X, f.y + 150 * pop, 330 * pop); c.globalAlpha = a; dib('insignia_' + f.rango, X, f.y + 112 * pop, 190 * pop);
+        c.font = 'bold 26px Lilita One,Inter,sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineWidth = 6; c.strokeStyle = '#2a1450'; c.fillStyle = '#ffe27a'; const tx = R.RANGO_NOMBRE[f.rango]; c.strokeText(tx, X, f.y + 150); c.fillText(tx, X, f.y + 150); c.restore(); return;
+      }
+      // columna de luz sobre la reja + estallido + onda de color en el suelo
+      if (t < 1.6) { const a = 1 - t / 1.6; c.save(); c.globalCompositeOperation = 'lighter'; c.globalAlpha = a; dib('fx_columna', X, G + 12, 230, { a }); c.restore(); }
+      if (t < 1.1) { const e = 1 - Math.pow(1 - t / 1.1, 3), w = 120 + 560 * e; c.save(); c.globalCompositeOperation = 'lighter'; dib('fx_estallido', X, f.y + w * .42, w, { a: (1 - t / 1.1) * .95 }); c.restore(); }
+      if (t < 1.5) { const e = 1 - Math.pow(1 - t / 1.5, 3), w = 220 + 760 * e; c.save(); c.translate(X, G + 8); c.scale(1, .3); dib('fx_onda', 0, w * .45, w, { a: .85 * (1 - t / 1.5) }); c.restore(); }
+      // pétalos (2★ y 3★) y lluvia de estrellas (3★)
+      if (f.est >= 2 && t < 3) dib('fx_petalos', X + Math.sin(t * 2) * 30, f.y - 40 - t * 40 + 190, 330, { a: Math.max(0, 1 - t / 3) * .9 });
+      if (f.est === 3 && t < 2.6) dib('fx_lluvia', X, f.y - 230 + t * 150 + 190, 300, { a: Math.max(0, 1 - t / 2.6) * .95 });
+      // gemas que saltan y caen
+      f.gemas.forEach(g => { const gy = f.y + g.vy * t + 560 * t * t, gx = X + g.vx * t * .7; if (gy > G + 20) return; dib('gema_' + g.g, gx, gy + g.w / 2, g.w, { rot: g.rot * t, a: Math.min(1, (1 - k) * 3) }); });
+      // estrellas ganadas (3★ usa la imagen «tres estrellas» de la interfaz)
+      if (t > .4) {
+        const a = Math.min(1, (t - .4) / .3) * Math.min(1, (f.dur - t) / .6);
+        if (f.est === 3) { const pop = 1 + .2 * Math.max(0, 1 - (t - .4) * 3); c.save(); c.globalAlpha = a; dib('tres_estrellas', X, f.y - 70 + 90 * pop, 190 * pop); c.font = 'bold 24px Lilita One,Inter,sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineWidth = 6; c.strokeStyle = '#2a1450'; c.fillStyle = '#ffe27a'; c.strokeText('¡PERFECTO!', X, f.y - 100); c.fillText('¡PERFECTO!', X, f.y - 100); c.restore(); }
+        else for (let i = 0; i < 3; i++) { const ti = t - .4 - i * .22; if (ti < 0) continue; const pop = ti < .3 ? 1 + .5 * Math.sin(ti / .3 * Math.PI) : 1; c.save(); c.globalAlpha = a; estrella(c, X + (i - 1) * 56, f.y - 40 - (i === 1 ? 10 : 0), 26 * pop, i < f.est); c.restore(); }
+      }
+    });
   }
   /** Marca el reto como resuelto, abre su reja y da el premio. Lo llaman los paneles y las simulaciones. */
   function resolver(r, x) {
     if (r.resuelto) return; r.resuelto = true; r.t0 = S().t; r.seg = Math.max(0, Math.round(S().t - (r.tIni === undefined ? S().t : r.tIni)));
     S().N.muros.forEach(m => { if (m.tipo === 'reja' && m.id === r.id) m.abierta = true; });
+    r.estrellas = R.estrellasReto(r);
     recompensa(r, x);
     const todos = retos(); if (todos.length && todos.every(q => q.resuelto) && !S().maestroIngenio) maestro(x === undefined ? r.x : x);
   }
   /** Todos los retos resueltos: título y un corazón extra (+1 ♥ máx.), una sola vez por partida. */
   function maestro(x) {
-    const s = S(); s.maestroIngenio = true; s.aviso = { t: 5, s: '🧩 ¡MAESTRO DEL INGENIO! Resolviste los ' + retos().length + ' retos' }; core.chispas(x, G - 160, 40, '#ffd23c'); core.texto(x, G - 230, '¡MAESTRO DEL INGENIO!', '#ffe27a');
+    const s = S(); s.maestroIngenio = true; const rg = R.rangoEstrellas(estrellasTotal(), retos().length); s.aviso = { t: 5, s: '🧩 ¡MAESTRO DEL INGENIO! Resolviste los ' + retos().length + ' retos' + (rg ? ' · ' + R.RANGO_NOMBRE[rg] : '') };
+    if (rg) { s.festejos = s.festejos || []; s.festejos.push({ tipo: 'rango', t: 0, dur: 5, x: x + 20, y: G - 330, rango: rg }); } core.chispas(x, G - 160, 40, '#ffd23c'); core.texto(x, G - 230, '¡MAESTRO DEL INGENIO!', '#ffe27a');
     s.items.push({ x: x + 150, y: G - 90, tipo: 'corazon', tomado: false });
   }
+  const estrellasTotal = () => retos().reduce((a, r) => a + (r.resuelto ? (r.estrellas || 1) : 0), 0);
   P.resolver = resolver;
   const consola = ['puente', 'estanque', 'espejos', 'balanza', 'losasz', 'secuencias', 'trasvase', 'candado', 'sendero', 'lotos'];
   const cercano = () => { const h = S().h; return retos().find(r => consola.indexOf(r.tipo) >= 0 && !r.resuelto && !(r.tipo === 'puente' && r.armando) && Math.abs(r.x - h.x) < 200); };
@@ -91,6 +138,7 @@
       else if (r.tipo === 'sigilo') pasoSigilo(r, dt);
     });
     s.retoCerca = P.activo() ? null : cercano() || null;
+    if (s.festejos) { s.festejos.forEach(f => { f.t += dt; }); s.festejos = s.festejos.filter(f => f.t < f.dur); }
   };
 
   // puente: el panel llama a P.armar(r, sel); aquí se extiende el tramo mientras se anima
@@ -167,8 +215,9 @@
   P.resumen = function () {
     const s = S(); if (!s) return { total: 0, resueltos: 0, pistas: 0, errores: 0, porReto: {} };
     const rs = retos(), porReto = {}; let pistas = 0, errores = 0;
-    rs.forEach(r => { const e = (r.errores || 0) + (r.err || 0) + (r.vistos || 0), p = r.pistas || 0; pistas += p; errores += e; porReto[r.tipo] = { resuelto: !!r.resuelto, pistas: p, errores: e, segundos: r.seg || 0, intentos: r.intentos || 0 }; });
-    return { total: rs.length, resueltos: rs.filter(r => r.resuelto).length, pistas, errores, maestro: !!s.maestroIngenio, porReto };
+    rs.forEach(r => { const e = (r.errores || 0) + (r.err || 0) + (r.vistos || 0), p = r.pistas || 0; pistas += p; errores += e; porReto[r.tipo] = { resuelto: !!r.resuelto, pistas: p, errores: e, segundos: r.seg || 0, intentos: r.intentos || 0, estrellas: r.resuelto ? (r.estrellas || 1) : 0 }; });
+    const estrellas = estrellasTotal();
+    return { total: rs.length, resueltos: rs.filter(r => r.resuelto).length, pistas, errores, maestro: !!s.maestroIngenio, estrellas, rango: R.rangoEstrellas(estrellas, rs.length), porReto };
   };
   P.alReaparecer = function () {   // lo resuelto se queda resuelto; lo demás vuelve a empezar su ciclo
     const s = S(); if (!s || !s.N._r) return;
@@ -322,7 +371,7 @@
   }
 
   P.dibujar = function (capa) {
-    const s = S(); if (!s) return; const vis = r => Math.abs(r.x - s.cam - W / 2) < W / 2 + (r.mitad || 300) + 300;
+    const s = S(); if (!s) return; if (capa === 'frente') dibujarFestejos(s); const vis = r => Math.abs(r.x - s.cam - W / 2) < W / 2 + (r.mitad || 300) + 300;
     retos().forEach(r => {
       if (!vis(r)) return;
       if (capa === 'atras') { if (r.tipo === 'puente') dibujarPuente(r, s); else if (r.tipo === 'linternas') dibujarLinternas(r, s); else if (r.tipo === 'sigilo') dibujarSigilo(r, s, 'atras'); else dibujarConsola(r, s); }
@@ -357,7 +406,9 @@
     }
     const hechos = rs.filter(r => r.resuelto).length;
     if (!hechos && !rs.some(r => Math.abs(r.x - s.h.x) < 2600)) return; const todos = hechos === rs.length;
-    caja(20, 144, 156, 34, 10, 'rgba(10,4,30,.55)', todos ? '#7dff9a' : 'rgba(255,201,60,.6)');
-    c.save(); c.font = 'bold 17px Lilita One,Inter,sans-serif'; c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillStyle = todos ? '#7dff9a' : '#ffe27a'; c.fillText('🧩 Retos ' + hechos + '/' + rs.length, 34, 162); c.restore();
+    const est = estrellasTotal(), rg = R.rangoEstrellas(est, rs.length), wc = 198 + (rg ? 34 : 0);
+    caja(20, 144, wc, 34, 10, 'rgba(10,4,30,.55)', todos ? '#7dff9a' : 'rgba(255,201,60,.6)');
+    c.save(); c.font = 'bold 17px Lilita One,Inter,sans-serif'; c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillStyle = todos ? '#7dff9a' : '#ffe27a'; c.fillText('🧩 Retos ' + hechos + '/' + rs.length + '  ⭐ ' + est, 34, 162); c.restore();
+    if (rg && im['insignia_' + rg]) { const m = im['insignia_' + rg], h = 38, w = m.width * h / m.height; c.drawImage(m, 20 + wc - w - 6, 142, w, h); }
   };
 })();

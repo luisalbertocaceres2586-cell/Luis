@@ -330,4 +330,44 @@ ok('candado (ventana): código malo avisa qué pista falla y el código correcto
     st.p.codigo.forEach((v, i) => { st.v[i] = v; }); d.probar(st); assert(st.fin, 'etapa ' + e); PAN._ventana().avanzar(); }
   assert(r.resuelto && r.errores === 1);
 });
+
+console.log('Estrellas, rangos y festejo (arte del Nivel 4, 7 y común)');
+ok('estrellas: sin tropiezos 3★, hasta 2 por etapa 2★, más ayuda 1★ (y los errores, pistas y avistamientos cuentan igual)', () => {
+  assert.strictEqual(RL.estrellasReto({}), 3); assert.strictEqual(RL.estrellasReto({ errores: 0, pistas: 0, etapas: 3 }), 3);
+  assert.strictEqual(RL.estrellasReto({ pistas: 1 }), 2); assert.strictEqual(RL.estrellasReto({ errores: 2 }), 2); assert.strictEqual(RL.estrellasReto({ errores: 3 }), 1);
+  assert.strictEqual(RL.estrellasReto({ errores: 6, etapas: 3 }), 2); assert.strictEqual(RL.estrellasReto({ errores: 5, pistas: 2, etapas: 3 }), 1);
+  assert.strictEqual(RL.estrellasReto({ err: 1, vistos: 1 }), 2); assert.strictEqual(RL.estrellasReto({ err: 2, vistos: 1 }), 1);
+  for (let e = 0; e < 12; e++) for (let p = 0; p < 12; p++) { const k = RL.estrellasReto({ errores: e, pistas: p, etapas: 3 }); assert(k >= 1 && k <= 3); }
+});
+ok('rangos: I desde 30 %, II desde 55 %, III desde 80 % de las estrellas posibles', () => {
+  const T = 12, max = 36; assert.strictEqual(RL.rangoEstrellas(0, T), 0); assert.strictEqual(RL.rangoEstrellas(10, T), 0); assert.strictEqual(RL.rangoEstrellas(11, T), 1);
+  assert.strictEqual(RL.rangoEstrellas(19, T), 1); assert.strictEqual(RL.rangoEstrellas(20, T), 2); assert.strictEqual(RL.rangoEstrellas(28, T), 2); assert.strictEqual(RL.rangoEstrellas(29, T), 3); assert.strictEqual(RL.rangoEstrellas(max, T), 3);
+  assert.strictEqual(RL.rangoEstrellas(5, 0), 0); assert.strictEqual(RL.RANGO_NOMBRE.length, 4);
+  assert.strictEqual(RL.rangoEstrellas(12, T), 1, 'resolver todo con 1★ ya da el rango I');
+});
+ok('al resolver un reto: guarda las estrellas, lanza el festejo (gemas) y este se apaga solo a los pocos segundos', () => {
+  const N = nuevo(61), r = reto(N, 'estanque'); r.errores = 0; S.h.x = r.x - 100; P.resolver(r);
+  assert.strictEqual(r.estrellas, 3); assert.strictEqual(S.festejos.length, 1); const f = S.festejos[0]; assert.strictEqual(f.tipo, 'reto'); assert.strictEqual(f.est, 3); assert(f.gemas.length >= 10 && f.gemas.every(g => g.g >= 0 && g.g < 8));
+  paso(60); assert.strictEqual(S.festejos.length, 1, 'sigue un segundo después'); paso(60 * 5); assert.strictEqual(S.festejos.length, 0, 'se apagó');
+  const r2 = reto(N, 'espejos'); r2.errores = 1; r2.etapas = 3; P.resolver(r2); assert.strictEqual(r2.estrellas, 2); assert.strictEqual(S.festejos[0].gemas.length, 8);
+  const r3 = reto(N, 'balanza'); r3.errores = 9; P.resolver(r3); assert.strictEqual(r3.estrellas, 1); assert.strictEqual(S.festejos[1].gemas.length, 6);
+});
+ok('resumen: estrellas por reto, total y rango; el maestro del ingenio muestra su insignia', () => {
+  const N = nuevo(62); const rs = N.elem.filter(e => e.t === 'reto'); assert.strictEqual(rs.length, 12);
+  rs.forEach((r, i) => { r.errores = i < 8 ? 0 : 7; P.resolver(r); });
+  const res = P.resumen(); assert.strictEqual(res.estrellas, 8 * 3 + 4 * 1); assert.strictEqual(res.rango, 2, '28/36 → rango II'); assert(res.maestro);
+  Object.keys(res.porReto).forEach(t => assert([1, 3].indexOf(res.porReto[t].estrellas) >= 0));
+  const rg = S.festejos.find(f => f.tipo === 'rango'); assert(rg && rg.rango === 2, 'insignia de rango II'); assert(/Rango II/.test(S.aviso.s) || /MAESTRO/.test(S.aviso.s));
+});
+ok('el festejo y el contador se dibujan sin fallar (con y sin imágenes cargadas)', () => {
+  const N = nuevo(63), r = reto(N, 'estanque'); P.resolver(r); S.cam = r.x - 600; paso(30);
+  P.dibujar('frente'); P.dibujar('atras'); const cajas = []; P.hud(ctxFalso(), (...a) => cajas.push(a)); assert(cajas.length >= 1);
+  const rs = N.elem.filter(e => e.t === 'reto'); rs.forEach(q => P.resolver(q)); paso(60); P.dibujar('frente'); P.hud(ctxFalso(), () => { });
+});
+ok('decorado nuevo: sale en las 3 zonas, cada tipo tiene ancho, y los premios ocultos se mantienen', () => {
+  const nuevos = ['faroA', 'faroB', 'faroC', 'faroD', 'brasero', 'pilarNoche', 'torioRoto', 'farolFlot', 'pergRunas', 'rocaFlot', 'hongoLum', 'farolColg'], vistos = {}; let premios = 0;
+  for (let s = 1; s <= 40; s++) { const N = Gen.generar({ semilla: s, tablas: [2], templo: true, retos: true }, null); assert.deepStrictEqual(Gen.validar(N), []); N.deco.forEach(d => { if (nuevos.indexOf(d.tipo) >= 0) { vistos[d.zona] = vistos[d.zona] || new Set(); vistos[d.zona].add(d.tipo); if (!d.techo) assert(d.w > 0, d.tipo + ' sin ancho'); } if (d.premio) premios++; }); }
+  ['bosque', 'cueva', 'templo'].forEach(z => assert(vistos[z] && vistos[z].size >= 3, 'pocos adornos nuevos en ' + z)); assert(premios / 40 >= 4, 'premios: ' + premios / 40);
+  assert(vistos.cueva.has('hongoLum') && vistos.cueva.has('farolColg') && vistos.bosque.has('brasero'));
+});
 console.log(n + ' pruebas OK');
