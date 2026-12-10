@@ -67,8 +67,27 @@
           this.gx = this.add.graphics().setDepth(30);               // cuerdas y puntería
           this.gl = this.add.graphics().setDepth(12);               // liga
           this.input.on('pointerdown', this.abajo, this); this.input.on('pointermove', this.mueve, this); this.input.on('pointerup', this.arriba, this); this.input.on('pointerupoutside', this.arriba, this);
+          this.preparaPantalla();
           this.mundoHecho = false; ctl.escena = this; ctl.listo = true; cb.listo && cb.listo();
           pend.splice(0).forEach(([m, a]) => this[m](a));
+        }
+
+        /** El lienzo se ajusta solo al contenedor (no con el modo FIT de Phaser, que se confunde cuando la página está girada por software)
+            y los toques se convierten a coordenadas del juego sabiendo si la pantalla está girada (cb.rotacion() → 0, 1 = 90° o −1 = −90°). */
+        preparaPantalla() {
+          const cv = this.game.canvas, cont = cv.parentNode, IM = this.game.input, SM = this.game.scale;
+          const ajustar = () => { const cw = cont.clientWidth || root.innerWidth, ch = cont.clientHeight || root.innerHeight, k = Math.min(cw / VW, ch / VH); cv.style.width = Math.floor(VW * k) + 'px'; cv.style.height = Math.floor(VH * k) + 'px'; cv.style.margin = '0'; };
+          ajustar(); ctl.ajustar = ajustar; root.addEventListener('resize', ajustar);
+          if (root.ResizeObserver) { try { new root.ResizeObserver(ajustar).observe(cont); } catch (e) { } }
+          let ult = [0, 0]; const tp0 = IM.transformPointer.bind(IM);
+          IM.transformPointer = function (pointer, px, py, wasMove) { ult = [px, py]; return tp0(pointer, px, py, wasMove); };
+          const mapa = () => {
+            const b = cv.getBoundingClientRect(), r = (cb.rotacion && cb.rotacion()) || 0, px = ult[0], py = ult[1];
+            if (!r) return { x: (px - b.left) * VW / b.width, y: (py - b.top) * VH / b.height };
+            const cu = r > 0 ? py - b.top : b.bottom - py, cvv = r > 0 ? b.right - px : px - b.left;
+            return { x: cu * VW / b.height, y: cvv * VH / b.width };
+          };
+          SM.transformX = () => mapa().x; SM.transformY = () => mapa().y;
         }
 
         // ------------------------------------------------------------------------------ fondo
@@ -315,7 +334,7 @@
 
       ctl.juego = new Phaser.Game({
         type: Phaser.AUTO, parent: op.contenedor, backgroundColor: '#000000', transparent: false, width: VW, height: VH, render: { antialias: true, roundPixels: false, powerPreference: 'high-performance' },
-        scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH }, input: { activePointers: 2, touch: { capture: true } }, scene: [Escena], audio: { noAudio: true }
+        scale: { mode: Phaser.Scale.NONE }, input: { activePointers: 2, touch: { capture: true } }, scene: [Escena], audio: { noAudio: true }
       });
     }).catch(e => { try { op.cb && op.cb.error && op.cb.error(e); } catch (x) { } });
     return ctl;

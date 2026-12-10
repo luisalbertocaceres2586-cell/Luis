@@ -18,6 +18,11 @@ load('assets/characters/sakura_assets/sakura/manifest.js');
 load('assets/characters/antarez/manifest.js');
 load('engine/hero-pro.js');
 const T=ctx.__HERO_PRO_TEST;assert(T,'hero-pro no exportó el modo de prueba');
+// Carga perezosa: al abrir solo se instala el héroe elegido (GS.char 'mario' = Sakura); Antarez espera a que se elija
+assert(T.act.pink&&!T.act.black,'al abrir debe estar solo Sakura (el héroe elegido)');
+ctx.GS.char='peach';assert.strictEqual(T.quien(),'black');T.asegurar('black');
+assert(T.act.black,'al elegir a Antarez debe instalarse');
+ctx.GS.char='mario';
 const P=ctx.P;let t=0;
 
 function sim(d){

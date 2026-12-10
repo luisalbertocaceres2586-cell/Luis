@@ -24,9 +24,9 @@
   const SIMB = ['fuego', 'agua', 'bambu', 'shuriken', 'cerezo', 'bomba', 'arcoiris', 'farolillo'];
   const EXTRA = { pedestal_off: 'assets/nivel1/puzzles/pedestal_off.png', pedestal_on: 'assets/nivel1/puzzles/pedestal_on.png', caja_piedra: 'assets/nivel1/puzzles/caja_piedra.png',
     frasco_luz: 'assets/nivel1/objetos_extra/frasco_luz.png', llave_dorada: 'assets/nivel1/objetos_extra/llave_dorada.png', maestro_sensei: 'assets/nivel1/objetos_extra/maestro_sensei.png', cartel_flecha: 'assets/nivel1/decorado_extra/cartel_flecha.png', losa_runas: 'assets/nivel1/terreno_extra/losa_runas.png' };
-  // festejo al resolver (efectos del Nivel 4 y de «desaparición» del Nivel 7), gemas del Nivel 7 y estrellas/insignias de la interfaz común
+  // festejo al resolver (efectos de «desaparición» y de retroalimentación del Nivel 7), gemas del Nivel 7 y estrellas/insignias de la interfaz común
   Object.assign(EXTRA, { fx_columna: 'assets/nivel7/efectos_desaparicion/vanish_a_columna_luz.png', fx_estallido: 'assets/nivel7/efectos_desaparicion/vanish_b_estallido_radial.png',
-    fx_petalos: 'assets/nivel4/efectos/petalos_de_cerezo.png', fx_onda: 'assets/nivel4/efectos/onda_de_color.png', fx_lluvia: 'assets/nivel4/efectos/lluvia_de_estrellas.png',
+    fx_petalos: 'assets/nivel7/feedback/petalos.png', fx_onda: 'assets/nivel7/efectos_desaparicion/vanish_b_anillo_gemas.png', fx_lluvia: 'assets/nivel7/feedback/fuegos_artificiales.png',
     tres_estrellas: 'assets/ui/habilidades/tres_estrellas.webp', insignia_1: 'assets/ui/habilidades/insignia_i.webp', insignia_2: 'assets/ui/habilidades/insignia_ii.webp', insignia_3: 'assets/ui/habilidades/insignia_iii.webp', aura: 'assets/ui/habilidades/aura_maestria.webp' });
   const GEMAS = ['amarilla_sol', 'ambar_rayo', 'azul_ola', 'morada_luna', 'perla_copo', 'roja_llama', 'rosa_flor', 'verde_hoja'];
   GEMAS.forEach((g, i) => { EXTRA['gema_' + i] = 'assets/nivel7/gemas2/gema_' + g + '.png'; });
@@ -96,7 +96,7 @@
       if (t < 1.6) { const a = 1 - t / 1.6; c.save(); c.globalCompositeOperation = 'lighter'; c.globalAlpha = a; dib('fx_columna', X, G + 12, 230, { a }); c.restore(); }
       if (t < 1.1) { const e = 1 - Math.pow(1 - t / 1.1, 3), w = 120 + 560 * e; c.save(); c.globalCompositeOperation = 'lighter'; dib('fx_estallido', X, f.y + w * .42, w, { a: (1 - t / 1.1) * .95 }); c.restore(); }
       if (t < 1.5) { const e = 1 - Math.pow(1 - t / 1.5, 3), w = 220 + 760 * e; c.save(); c.translate(X, G + 8); c.scale(1, .3); dib('fx_onda', 0, w * .45, w, { a: .85 * (1 - t / 1.5) }); c.restore(); }
-      // pétalos (2★ y 3★) y lluvia de estrellas (3★)
+      // pétalos (2★ y 3★) y fuegos artificiales (3★)
       if (f.est >= 2 && t < 3) dib('fx_petalos', X + Math.sin(t * 2) * 30, f.y - 40 - t * 40 + 190, 330, { a: Math.max(0, 1 - t / 3) * .9 });
       if (f.est === 3 && t < 2.6) dib('fx_lluvia', X, f.y - 230 + t * 150 + 190, 300, { a: Math.max(0, 1 - t / 2.6) * .95 });
       // gemas que saltan y caen

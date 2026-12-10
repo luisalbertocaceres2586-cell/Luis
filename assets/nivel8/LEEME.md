@@ -11,8 +11,10 @@ assets/nivel8/
 ├── escenario/         8  Techos (bosque, mina, cielo, noche) y paredes (bosque, mina, cielo, noche): marco de cada zona (300 px)
 ├── efectos/           8  Revelado de sombra, aro de luz, cerradura rota, estela de tiro, chispa de rebote, remolino de portal, humo del Oni, golpe del techo (384 px)
 │   └── alternativa/   8  Segunda versión de los mismos 8 efectos (por si prefieres otro estilo)
+├── obstaculos/       10  Sello numerado (intacto, agrietado, liberado, con y sin número), aros de viento dorado y azul, máscara del Oni intacta y herida (256-320 px)
+├── interfaz/          9  Tirachinas, mira de aterrizaje, botón cambiar, medalla de misión, barrera de peligro, brújula de viento, marco de vida del Oni, cartel de nivel (con y sin número) (256 px)
 ├── interactivos/     10  Toldo morado, aro de viento, orbe de cristal, pergamino colgante, humo morado, nube, aro de shuriken, shuriken con cuerda, tajo de pétalos, tornado de agua (256 px)
-└── _hojas/                Las hojas originales completas, tal como se recibieron (para volver a recortar)
+└── _hojas/                Las 7 hojas originales completas, tal como se recibieron (para volver a recortar)
 ```
 
 ## Cómo usar una imagen en cualquier nivel
@@ -24,7 +26,7 @@ const img = new Image(); img.src = 'assets/nivel8/burbujas/elementales/burbuja_f
 - Techos y paredes están pensados para repetirse (techo: 6 módulos a lo ancho; pared: apilados en vertical).
 
 ## Qué se usa ya en el juego y qué está disponible
-- **En uso (`nivel8.html`):** burbujas elementales y especiales, techos y paredes, 7 de los 8 efectos, pergamino colgante y nube.
-- **Disponibles sin usar:** `efecto_estela_tiro`, la versión `alternativa/` de los efectos y 8 de los 10 objetos de `interactivos/` (aro de viento, tornado, orbe, toldo… listos para próximas mecánicas).
+- **En uso (`nivel8.html`):** burbujas elementales y especiales, techos y paredes, 7 de los 8 efectos, sello numerado, aros dorado y azul, mira, botón cambiar, medalla, barrera de peligro, tirachinas (tutorial), cartel de nivel, pergamino colgante y nube.
+- **Disponibles sin usar:** máscaras del Oni y marco de vida (jefe), brújula de viento, `efecto_estela_tiro`, la versión `alternativa/` de los efectos y 8 de los 10 objetos de `interactivos/`.
 
-Otros íconos sueltos reutilizables: `assets/items-comunes/`. Las 5 hojas se generaron con los prompts de `docs/nivel8/` (análisis del Mundo 8).
+Otros íconos sueltos reutilizables: `assets/items-comunes/`. Las hojas se generaron con los prompts del análisis del Mundo 8. Los sellos y el cartel traen una versión `_sin_numero` para escribir el texto por código.

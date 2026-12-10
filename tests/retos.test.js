@@ -331,7 +331,7 @@ ok('candado (ventana): código malo avisa qué pista falla y el código correcto
   assert(r.resuelto && r.errores === 1);
 });
 
-console.log('Estrellas, rangos y festejo (arte del Nivel 4, 7 y común)');
+console.log('Estrellas, rangos y festejo (arte del Nivel 7, 4 y común)');
 ok('estrellas: sin tropiezos 3★, hasta 2 por etapa 2★, más ayuda 1★ (y los errores, pistas y avistamientos cuentan igual)', () => {
   assert.strictEqual(RL.estrellasReto({}), 3); assert.strictEqual(RL.estrellasReto({ errores: 0, pistas: 0, etapas: 3 }), 3);
   assert.strictEqual(RL.estrellasReto({ pistas: 1 }), 2); assert.strictEqual(RL.estrellasReto({ errores: 2 }), 2); assert.strictEqual(RL.estrellasReto({ errores: 3 }), 1);

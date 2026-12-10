@@ -58,3 +58,6 @@ Biblioteca completa y reutilizable: `assets/nivel8/LEEME.md` y `assets/nivel8/ga
 
 **Misiones secundarias**: cada subnivel tiene 2. 1 estrella por ganar + 1 por cada misión cumplida. Tipos: `techo` (que no baje), `tiros` (tiros sobrantes), `cascada` (caída de N), `combo` (grupo de N), `poder` (usar los dos) y `cofre`. Se ven como dos estrellas bajo el lanzador (tocarlas abre la lista) y se avisan al cumplirse.
 **Cofre (`q`)**: queda en una isla; se recoge cuando cae con lo que lo sostiene (+1 tiro y puntos). Nunca en la fila 0.
+
+## Arte de la Hoja 2 y la Hoja 5
+Sello numerado (placa en blanco + número por código; liberado al romperse; agrietado cuando el combo no tiene el tamaño), aros dorado (`f`) y azul (`e`), mira de aterrizaje, botón cambiar con la burbuja siguiente como insignia, medalla en las misiones cumplidas, barrera de peligro que parpadea cuando las burbujas se acercan a la línea roja, tirachinas en el tutorial y cartel en la ficha de cada subnivel. Máscaras del Oni, marco de vida y brújula de viento esperan al jefe y al viento.

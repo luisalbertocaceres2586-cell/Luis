@@ -5200,5 +5200,361 @@
   ],
   "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
   "usado_en": "sin usar todavía (listo para cualquier nivel)"
+ },
+ {
+  "ruta": "assets/nivel8/obstaculos/sello_numerado_intacto.png",
+  "grupo": "Nivel 8 · obstáculos, portales y jefe",
+  "nombre": "Sello numerado (con 2×3)",
+  "descripcion": "Sello de piedra con musgo, cuerda trenzada, remaches, campanilla y moño rosa; la placa trae grabado 2×3.",
+  "uso": "Referencia/arte final del sello con el número 2×3. Para otros números usa la versión sin número.",
+  "etiquetas": [
+   "sello",
+   "piedra",
+   "multiplicación",
+   "2x3"
+  ],
+  "tamano_px": [
+   245,
+   256
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "sin usar todavía (listo para cualquier nivel)"
+ },
+ {
+  "ruta": "assets/nivel8/obstaculos/sello_numerado_intacto_sin_numero.png",
+  "grupo": "Nivel 8 · obstáculos, portales y jefe",
+  "nombre": "Sello numerado (placa en blanco)",
+  "descripcion": "El mismo sello con la placa limpia: el juego escribe encima el número (2×3, 2×4, 3×3, 2×5…).",
+  "uso": "Mundo 8: sello numerado; solo se rompe con un combo del tamaño exacto.",
+  "etiquetas": [
+   "sello",
+   "piedra",
+   "placa",
+   "multiplicación"
+  ],
+  "tamano_px": [
+   245,
+   256
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "nivel8.html"
+ },
+ {
+  "ruta": "assets/nivel8/obstaculos/sello_numerado_agrietado.png",
+  "grupo": "Nivel 8 · obstáculos, portales y jefe",
+  "nombre": "Sello numerado agrietado (con 2×3)",
+  "descripcion": "Sello con grietas doradas brillantes y esquirlas, número 2×3 partido.",
+  "uso": "Referencia del estado dañado.",
+  "etiquetas": [
+   "sello",
+   "grietas",
+   "daño"
+  ],
+  "tamano_px": [
+   243,
+   256
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "sin usar todavía (listo para cualquier nivel)"
+ },
+ {
+  "ruta": "assets/nivel8/obstaculos/sello_numerado_agrietado_sin_numero.png",
+  "grupo": "Nivel 8 · obstáculos, portales y jefe",
+  "nombre": "Sello agrietado (sin número)",
+  "descripcion": "Sello con grietas doradas, sin número grabado.",
+  "uso": "Mundo 8: destello cuando un combo no tiene el tamaño pedido. También sirve de estado dañado en cualquier nivel.",
+  "etiquetas": [
+   "sello",
+   "grietas",
+   "error",
+   "daño"
+  ],
+  "tamano_px": [
+   243,
+   256
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "nivel8.html"
+ },
+ {
+  "ruta": "assets/nivel8/obstaculos/sello_numerado_liberado.png",
+  "grupo": "Nivel 8 · obstáculos, portales y jefe",
+  "nombre": "Sello liberado (con 2×3)",
+  "descripcion": "Sello estallando en pedazos con remolinos de energía dorada; se lee 2× partido.",
+  "uso": "Referencia de la rotura.",
+  "etiquetas": [
+   "sello",
+   "romper",
+   "explosión"
+  ],
+  "tamano_px": [
+   310,
+   320
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "sin usar todavía (listo para cualquier nivel)"
+ },
+ {
+  "ruta": "assets/nivel8/obstaculos/sello_numerado_liberado_sin_numero.png",
+  "grupo": "Nivel 8 · obstáculos, portales y jefe",
+  "nombre": "Sello liberado (sin número)",
+  "descripcion": "Sello estallando en pedazos con remolinos de energía dorada.",
+  "uso": "Mundo 8: animación al romperse un sello numerado. Sirve para romper cualquier bloque de piedra.",
+  "etiquetas": [
+   "sello",
+   "romper",
+   "explosión",
+   "energía"
+  ],
+  "tamano_px": [
+   310,
+   320
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "nivel8.html"
+ },
+ {
+  "ruta": "assets/nivel8/obstaculos/aro_viento_dorado.png",
+  "grupo": "Nivel 8 · obstáculos, portales y jefe",
+  "nombre": "Aro de viento dorado",
+  "descripcion": "Anillo de energía dorada en espiral con nubes blancas de estilo japonés.",
+  "uso": "Mundo 8: portal (pareja `f`). Sirve de portal, aro de poder o marco.",
+  "etiquetas": [
+   "aro",
+   "portal",
+   "dorado",
+   "viento"
+  ],
+  "tamano_px": [
+   320,
+   316
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "nivel8.html"
+ },
+ {
+  "ruta": "assets/nivel8/obstaculos/aro_viento_azul_energia.png",
+  "grupo": "Nivel 8 · obstáculos, portales y jefe",
+  "nombre": "Aro de viento azul",
+  "descripcion": "Anillo de energía azul y dorada en espiral.",
+  "uso": "Mundo 8: portal (pareja `e`). Sirve de portal o aro de poder.",
+  "etiquetas": [
+   "aro",
+   "portal",
+   "azul",
+   "viento"
+  ],
+  "tamano_px": [
+   320,
+   309
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "nivel8.html"
+ },
+ {
+  "ruta": "assets/nivel8/obstaculos/mascara_oni_intacta.png",
+  "grupo": "Nivel 8 · obstáculos, portales y jefe",
+  "nombre": "Máscara del Oni",
+  "descripcion": "Máscara roja de oni con cuernos dorados, colmillos, ojos amarillos y borlas con campanillas.",
+  "uso": "Jefe final del Mundo 8 (todavía no usado). Sirve de jefe o enemigo en cualquier nivel.",
+  "etiquetas": [
+   "oni",
+   "máscara",
+   "jefe",
+   "enemigo"
+  ],
+  "tamano_px": [
+   180,
+   256
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "sin usar todavía (listo para cualquier nivel)"
+ },
+ {
+  "ruta": "assets/nivel8/obstaculos/mascara_oni_herida.png",
+  "grupo": "Nivel 8 · obstáculos, portales y jefe",
+  "nombre": "Máscara del Oni herida",
+  "descripcion": "La máscara con una grieta, un cuerno astillado y la mitad derecha dañada.",
+  "uso": "Estado herido del jefe Oni.",
+  "etiquetas": [
+   "oni",
+   "máscara",
+   "jefe",
+   "herido"
+  ],
+  "tamano_px": [
+   174,
+   256
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "sin usar todavía (listo para cualquier nivel)"
+ },
+ {
+  "ruta": "assets/nivel8/interfaz/banda_tirachinas.png",
+  "grupo": "Nivel 8 · interfaz y móvil",
+  "nombre": "Tirachinas",
+  "descripcion": "Honda de madera con cintas rojas y banda elástica dorada brillante.",
+  "uso": "Mundo 8: ícono del tutorial de apuntar arrastrando hacia atrás.",
+  "etiquetas": [
+   "tirachinas",
+   "apuntar",
+   "tutorial",
+   "honda"
+  ],
+  "tamano_px": [
+   230,
+   256
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "nivel8.html"
+ },
+ {
+  "ruta": "assets/nivel8/interfaz/mira_aterrizaje.png",
+  "grupo": "Nivel 8 · interfaz y móvil",
+  "nombre": "Mira de aterrizaje",
+  "descripcion": "Retícula rosa y dorada con anillo doble, cuatro puntas y centro brillante.",
+  "uso": "Mundo 8: marca dónde se pegará la burbuja. Sirve de mira en cualquier juego.",
+  "etiquetas": [
+   "mira",
+   "retícula",
+   "apuntar"
+  ],
+  "tamano_px": [
+   252,
+   256
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "nivel8.html"
+ },
+ {
+  "ruta": "assets/nivel8/interfaz/boton_cambiar.png",
+  "grupo": "Nivel 8 · interfaz y móvil",
+  "nombre": "Botón cambiar",
+  "descripcion": "Botón redondo con borde dorado, vórtice morado, flechas azul y amarilla en círculo y flores de cerezo.",
+  "uso": "Mundo 8: intercambiar la burbuja actual con la siguiente. Sirve de botón de cambio/recarga.",
+  "etiquetas": [
+   "botón",
+   "cambiar",
+   "intercambiar",
+   "flechas"
+  ],
+  "tamano_px": [
+   255,
+   256
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "nivel8.html"
+ },
+ {
+  "ruta": "assets/nivel8/interfaz/medalla_mision.png",
+  "grupo": "Nivel 8 · interfaz y móvil",
+  "nombre": "Medalla de misión",
+  "descripcion": "Medalla dorada con estrella central, laureles y listón rojo con flor de cerezo.",
+  "uso": "Mundo 8: marca una misión cumplida. Sirve de logro o premio.",
+  "etiquetas": [
+   "medalla",
+   "logro",
+   "misión",
+   "estrella"
+  ],
+  "tamano_px": [
+   203,
+   256
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "nivel8.html"
+ },
+ {
+  "ruta": "assets/nivel8/interfaz/barrera_peligro.png",
+  "grupo": "Nivel 8 · interfaz y móvil",
+  "nombre": "Barrera de peligro",
+  "descripcion": "Barrera con luces rojas, panel de energía roja y base de franjas amarillas y negras.",
+  "uso": "Mundo 8: aviso cuando las burbujas se acercan a la línea roja. Sirve de aviso de peligro.",
+  "etiquetas": [
+   "barrera",
+   "peligro",
+   "aviso",
+   "rojo"
+  ],
+  "tamano_px": [
+   256,
+   194
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "nivel8.html"
+ },
+ {
+  "ruta": "assets/nivel8/interfaz/brujula_viento.png",
+  "grupo": "Nivel 8 · interfaz y móvil",
+  "nombre": "Brújula de viento",
+  "descripcion": "Brújula de bronce con aguja azul y plata, rodeada de agua y hojas.",
+  "uso": "Para mostrar la dirección del viento que desvía el tiro (mecánica pendiente) o como objeto/coleccionable.",
+  "etiquetas": [
+   "brújula",
+   "viento",
+   "dirección"
+  ],
+  "tamano_px": [
+   256,
+   250
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "sin usar todavía (listo para cualquier nivel)"
+ },
+ {
+  "ruta": "assets/nivel8/interfaz/marco_vida_oni.png",
+  "grupo": "Nivel 8 · interfaz y móvil",
+  "nombre": "Marco de vida del Oni",
+  "descripcion": "Cabeza de oni con flores de cerezo junto a una barra roja con marco dorado.",
+  "uso": "Barra de vida del jefe Oni (pendiente). Sirve de barra de vida de cualquier jefe.",
+  "etiquetas": [
+   "barra de vida",
+   "jefe",
+   "oni",
+   "interfaz"
+  ],
+  "tamano_px": [
+   248,
+   150
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "sin usar todavía (listo para cualquier nivel)"
+ },
+ {
+  "ruta": "assets/nivel8/interfaz/cartel_nivel.png",
+  "grupo": "Nivel 8 · interfaz y móvil",
+  "nombre": "Cartel de nivel (1-1)",
+  "descripcion": "Cartel de troncos con cuerdas, pergamino con «1-1», flores de cerezo y listón rojo.",
+  "uso": "Referencia del cartel con número.",
+  "etiquetas": [
+   "cartel",
+   "nivel",
+   "pergamino"
+  ],
+  "tamano_px": [
+   222,
+   253
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "sin usar todavía (listo para cualquier nivel)"
+ },
+ {
+  "ruta": "assets/nivel8/interfaz/cartel_nivel_sin_numero.png",
+  "grupo": "Nivel 8 · interfaz y móvil",
+  "nombre": "Cartel de nivel (en blanco)",
+  "descripcion": "El mismo cartel con el pergamino en blanco para escribir encima el nombre o número.",
+  "uso": "Mundo 8: encabezado de la ficha de cada subnivel. Sirve de cartel para cualquier título.",
+  "etiquetas": [
+   "cartel",
+   "nivel",
+   "pergamino",
+   "título"
+  ],
+  "tamano_px": [
+   222,
+   253
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "nivel8.html"
  }
 ]

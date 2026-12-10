@@ -55,4 +55,35 @@ const run = (W, s, f) => { for (let i = 0; i < Math.round(s * 60); i++) { if (f)
 {
   const W = nuevo(); W.place(W.byId.b1, 0, 0); W.rot(1); const t0 = W.t; run(W, .2); assert.strictEqual(W.t, t0, 'el tiempo se detiene al girar'); run(W, .5); assert(W.t > t0);
 }
+/* piedra agrietada s1: cierra el paso; un kunai la rompe */
+{
+  const W = nuevo(); W.place(W.byId.d2, -2, 0); W.k.r = 1; run(W, 1.2); assert(W.p.x < 108.5, 'la piedra frena el paso: x=' + W.p.x);
+  W.k.r = 0; W.p.dir = 1; W.throwK(); run(W, .5); assert(W.byId.s1.open, 'el kunai rompe la piedra'); W.k.r = 1; run(W, 1.2); assert(W.p.x > 110, 'sin piedra se puede pasar');
+}
+/* sierra: va y viene en profundidad y te hiere si te quedas en su camino */
+{
+  const W = nuevo(); let h = 0; W.onEvent = e => { if (e === 'hurt') h++; }; W.place(W.byId.c5, 0, 0); run(W, 6); assert(h > 0, 'la sierra de c5 hiere');
+  const V = nuevo(); V.place(V.byId.c5, 0, 0); V.noHurt = true; run(V, 6); assert.strictEqual(V.hearts, 3);
+}
+/* teletransporte: hay que quedarse encima; no rebota de ida y vuelta; pasar corriendo no activa */
+{
+  const W = nuevo({ noHurt: true }); W.place(W.byId.c2, 0, 0); W.p.x = 53.2; W.k.r = 1; run(W, .5); W.k.r = 0; assert(W.p.on.id === 'c2', 'cruzar corriendo no teletransporta');
+  W.p.x = 54.2; W.p.z = -30; W.p.vh = 0; run(W, .5); assert(W.p.on.id === 'c2', 'aún no'); run(W, .4); assert.strictEqual(W.p.on.id, 'k1', 'tras ~0,7 s te lleva al rincón secreto'); run(W, 2); assert.strictEqual(W.p.on.id, 'k1', 'no rebota solo');
+  W.p.x = 59.5; run(W, .3); W.p.x = 56.4; W.p.vh = 0; run(W, 1); assert.strictEqual(W.p.on.id, 'c2', 'la pareja te devuelve');
+}
+/* cofres: suman sus pergaminos una sola vez */
+{
+  const W = nuevo({ noHurt: true }); const c = W.items.find(i => i.type === 'chest'); W.place(W.byId.h1, 0, 0); W.p.x = c.x; W.p.z = c.z; run(W, .2); assert(c.done && W.score >= 4, 'el cofre da +4'); const sc0 = W.score; run(W, 1); assert.strictEqual(W.score, sc0, 'solo se abre una vez');
+  assert(W.nScroll >= 30, 'el total de pergaminos incluye cofres: ' + W.nScroll);
+}
+/* Oni Guardián: despierta al entrar, manda ondas que se esquivan saltando, cae con kunais y suelta el orbe 3 */
+{
+  const W = nuevo(); W.place(W.byId.f2, 3.5, 0); assert.strictEqual(W.boss.st, 'dormant'); run(W, .1); assert.notStrictEqual(W.boss.st, 'dormant', 'despierta al entrar a la arena');
+  let hb = 0; W.onEvent = e => { if (e === 'hurt') hb++; }; run(W, 14); assert(hb > 0, 'las ondas del jefe golpean a quien se queda quieto');
+  const V = nuevo({ noHurt: true }); V.place(V.byId.f2, 3.5, 0); V.orbs = 2; let n = 0;
+  run(V, 40, () => { V.p.dir = V.H(V.boss.x, V.boss.z) >= V.H(V.p.x, V.p.z) ? 1 : -1; if (V.boss.alive && ++n % 27 === 0) V.throwK(); });
+  assert(!V.boss.alive && V.boss.hp === 0, 'el jefe cae con los kunais: hp ' + V.boss.hp);
+  const orb = V.items.find(i => i.drop); assert(orb.on, 'suelta el orbe');
+  V.p.x = orb.x; V.p.z = orb.z; V.p.vh = 0; run(V, .3); assert.strictEqual(V.orbs, 3, 'recoge el orbe 3'); V.p.x = V.portal.x; run(V, .3); assert(V.over, 'con el jefe vencido y 3 orbes se gana');
+}
 console.log('nivel5-retos OK');
