@@ -20,4 +20,15 @@ assert(/NL=Math\.max\(4/.test(html) && /S\.lane/.test(html), 'las gemas salen po
 const pw = html.match(/const PWR=\{([^}]*)\}/)[1].split(',').map(x => x.split(':')[1]);
 for (const r of pw) { const f = r.replace(/N7\+'/, 'assets/nivel7/').replace(/'/g, ''); assert(fs.existsSync(path.join(raiz, f)), 'falta arte del poder: ' + f); }
 for (const k of ['hielo', 'oro', 'ojo', 'escudo', 'vida', 'limpia']) assert(new RegExp(k + ':N7').test(html), 'poder ' + k);
-console.log('nivel10 OK');
+// escenarios, retos y jefes (incorporado desde el PR #134 sobre la versión actual)
+const js = html.match(/<script>([\s\S]*?)<\/script>/g).pop().replace(/<\/?script>/g, '');
+assert.doesNotThrow(() => new Function(js), 'nivel10.html: el script debe ser JavaScript válido');
+['g1_cerezo', 'g2_farolillo', 'g4_golem', 'g3_dragon', 'g5_raijin'].forEach(g => assert.ok(fs.existsSync(path.join(raiz, 'assets/nivel3/arte/guardianes', g + '.png')), 'falta el jefe ' + g));
+assert.strictEqual((js.match(/\['10-\d','g\d_/g) || []).length, 5, 'hay 5 jefes');
+['dir', 'falt', 'div', 'mult'].forEach(t => assert.ok(js.includes("'" + t + "'"), 'falta el tipo de reto ' + t));
+const esc = js.match(/const ESC=\{([^}]*)\}/)[1];
+(js.match(/fon:\[([^\]]*)\]/g) || []).join(',').match(/pano_\w+/g).concat(js.match(/jf:'(pano_\w+)'/g).map(x => x.slice(4, -1))).forEach(n => {
+  assert.ok(esc.includes(n + ':'), 'el fondo ' + n + ' no tiene escenario (ESC)');
+  assert.ok(fs.existsSync(path.join(raiz, 'assets/nivel3/arte/mundos', n + '.jpg')), 'falta el fondo ' + n);
+});
+console.log('nivel10 OK · 8 subniveles, 5 jefes, 4 tipos de reto, escenarios con fondo');
