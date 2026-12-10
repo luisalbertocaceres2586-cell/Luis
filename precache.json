@@ -1,7 +1,7 @@
 {
  "_nota": "Generado por tools/generar_precache.js (lo hace solo GitHub al publicar). No editar a mano.",
- "v": "52f21acc75",
- "mb": 86.3,
+ "v": "57d8c4ad05",
+ "mb": 86.2,
  "codigo": [
   "engine/combate/jefe-cinematica.js",
   "engine/combate/racha.js",
@@ -1676,8 +1676,6 @@
   "assets/nivel3/arte/mundos/lava/roca_plantas.webp",
   "assets/nivel3/arte/mundos/lava/torii.webp",
   "assets/nivel3/arte/mundos/lava/valla.webp",
-  "assets/nivel3/arte/mundos/lights/farol_templo.webp",
-  "assets/nivel3/arte/mundos/lights/toro_piedra.webp",
   "assets/nivel3/arte/mundos/pano_aldea.jpg",
   "assets/nivel3/arte/mundos/pano_aldea_loop.jpg",
   "assets/nivel3/arte/mundos/pano_bambu.jpg",
@@ -2506,8 +2504,6 @@
    "assets/nivel3/arte/mundos/lava/roca_plantas.webp",
    "assets/nivel3/arte/mundos/lava/torii.webp",
    "assets/nivel3/arte/mundos/lava/valla.webp",
-   "assets/nivel3/arte/mundos/lights/farol_templo.webp",
-   "assets/nivel3/arte/mundos/lights/toro_piedra.webp",
    "assets/nivel3/arte/mundos/pano_aldea.jpg",
    "assets/nivel3/arte/mundos/pano_aldea_loop.jpg",
    "assets/nivel3/arte/mundos/pano_bambu.jpg",
