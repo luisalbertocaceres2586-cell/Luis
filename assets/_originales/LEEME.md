@@ -18,3 +18,12 @@ Archivos de arte tal cual se recibieron, sin recortar ni modificar. Sirven para 
 | `barra_progreso_shuriken.gif` | Barra de progreso alternativa con shuriken en los extremos |
 | `efectos_heroe_5_hojas.gif` | 5 hojas de efectos (aura, curación, golpe, sudor, mareo); cada cuadro es una hoja |
 | `esquinas_rojas_peligro.gif` | 4 esquinas rojas (+ 2 cuadros vacíos) |
+
+## Hojas movidas aquí desde las carpetas de los niveles (orden, sin cambiar el juego)
+Ninguna se carga en el juego; todas sirven para volver a recortar. Antes estaban repartidas:
+- `nivel1_hojas/` ← `assets/nivel1/_hojas_originales/`
+- `nivel4/` ← `assets/nivel4/_originales/`
+- `nivel8_hojas/` ← `assets/nivel8/_hojas/`
+- `nivel9_hojas/` ← `assets/nivel9/_hojas/`
+- `antarez_fuentes/` ← `assets/characters/antarez_sprites_procesados/fuentes_originales/`
+- `sakura_persp/` ← `assets/characters/sakura_persp/_originales/` (la lee `tools/procesar_sakura_direcciones.py`)

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Corta las hojas de Sakura (8 cuadros, cuadrícula 4x2) en cuadros PNG y los registra en el manifest.
 
-Uso:  python3 tools/procesar_sakura_direcciones.py            (usa assets/characters/sakura_persp/_originales/)
+Uso:  python3 tools/procesar_sakura_direcciones.py            (usa assets/_originales/sakura_persp/)
 Salida: assets/characters/sakura_persp/<prefijo>_01..08.png  +  animaciones nuevas en manifest.js
 Después:  borra los .webp viejos de esos cuadros, ejecuta  python3 tools/convertir_webp.py  y  python3 tools/generar_indice_sakura.py
 
@@ -26,7 +26,7 @@ from scipy import ndimage as ndi
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CARPETA = os.path.join(RAIZ, 'assets', 'characters', 'sakura_persp')
-ORIG = os.path.join(CARPETA, '_originales')
+ORIG = os.path.join(RAIZ, 'assets', '_originales', 'sakura_persp')
 REF_H = 484          # alto mediano de los cuadros de run_lado (mismo tamaño en pantalla en todas las direcciones)
 COLS, FILAS = 4, 2
 PAD = 4
