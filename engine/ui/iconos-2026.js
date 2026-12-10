@@ -11,7 +11,12 @@ function marcar(i){
   if(i.dataset.icp===m[1])return;                       /* ya se está pidiendo (o falló: se queda el emoji, sin reintentar) */
   i.dataset.icp=m[1];
   /* El emoji sigue visible hasta que la imagen haya llegado; antes el botón quedaba vacío mientras bajaba (conexión lenta). */
-  const url=(window.ICONOS_26&&window.ICONOS_26[m[1]])||new URL(P+m[0]+'.webp',document.baseURI).href,im=new Image();   /* data URI incrustado (iconos-datos.js): sin descarga; si falta, el archivo */   /* ruta absoluta: dentro de una variable CSS se resolvería desde la hoja de estilos */
+  const inc=window.ICONOS_26&&window.ICONOS_26[m[1]];
+  if(inc){   /* incrustado: ya está en memoria, se asigna al instante (sin esperar onload) */
+    i.dataset.ic=m[1];i.style.setProperty('--ic','url("'+inc+'")');
+    if(!i.__mo){i.__mo=1;new MutationObserver(()=>estado(i)).observe(i,{childList:true,characterData:true,subtree:true});}
+    estado(i);return;}
+  const url=new URL(P+m[0]+'.webp',document.baseURI).href,im=new Image();   /* data URI incrustado (iconos-datos.js): sin descarga; si falta, el archivo */   /* ruta absoluta: dentro de una variable CSS se resolvería desde la hoja de estilos */
   im.onload=()=>{if(i.dataset.icp!==m[1])return;i.dataset.ic=m[1];i.style.setProperty('--ic','url("'+url+'")');
     if(!i.__mo){i.__mo=1;new MutationObserver(()=>estado(i)).observe(i,{childList:true,characterData:true,subtree:true});}
     estado(i);};
