@@ -1,9 +1,14 @@
 {
- "_nota": "Carpetas cuyos archivos el juego arma con código (nombre+número) y que el escáner no puede ver. Se incluyen enteras en precache.json. Si una prueba de 'sin internet' falla por una imagen, agrega su carpeta aquí.",
+ "_nota": "Carpetas cuyos archivos el juego arma con código (nombre+número) y que el escáner no puede ver. Se incluyen enteras en precache.json. Si una prueba de 'sin internet' falla por una imagen, agrega su carpeta aquí. Sakura a tamaño completo: solo las hojas que usan menú, intro, selector y preview (walk, glide_fall, wall y hurt_death_win ya solo se usan en frames_juego).",
  "carpetas": [
   "assets/characters/villain",
-  "assets/characters/sakura_assets/sakura/frames",
   "assets/characters/sakura_assets/sakura/frames_juego",
+  "assets/characters/sakura_assets/sakura/frames/special",
+  "assets/characters/sakura_assets/sakura/frames/melee",
+  "assets/characters/sakura_assets/sakura/frames/crouch_slide_dash",
+  "assets/characters/sakura_assets/sakura/frames/jump",
+  "assets/characters/sakura_assets/sakura/frames/run",
+  "assets/characters/sakura_assets/sakura/frames/idle",
   "assets/intro-2026/ambiente",
   "assets/intro-2026/interfaz",
   "assets/nivel2/ambientes",
