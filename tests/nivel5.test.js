@@ -22,7 +22,11 @@ const DT = 1 / 60, seed = () => { let s = 7; return () => (s = (s * 16807) % 214
 function pruebas(opts) {
   const W = N.crear(Object.assign({ rng: seed(), noHurt: true, noMove: true }, opts));
   const q0 = W.PL, ids = q0.map(q => q.id), edges = {};
+  // una posición de salida «dentro» de una pared cerrada (compuerta o piedra) no es alcanzable en el juego: se descarta
+  const dentro = (q, hOff, view) => { W.place(q, hOff, view); const h = W.H(W.p.x, W.p.z), d = W.D(W.p.x, W.p.z);
+    return W.PL.some(r => r !== q && W.act(r) && r.top > q.top + .3 && r.top - r.th < q.top + 2.2 && (() => { const e = W.ext(r); return h + .4 > e[0] && h - .4 < e[1] && d > e[2] - .3 && d < e[3] + .3; })()); };
   const sim = (q, hOff, view, dir, runT, kind, delay, air) => {
+    if (dentro(q, hOff, view)) return null;
     W.place(q, hOff, view); W.hearts = 3; W.k.l = W.k.r = W.k.j = 0; W.p.dir = dir || 1;
     let t = 0, jumped = false, j2 = false, jt = 0;
     for (let i = 0; i < 60 * 4.5; i++, t += DT) {
@@ -38,7 +42,7 @@ function pruebas(opts) {
     return null;
   };
   for (const q of q0) {
-    if (q.gate) continue;
+    if (q.gate || q.brk) continue;
     for (let view = 0; view < 4; view++) for (const hOff of [-1, 0, 1]) {
       const e = W.ext(q), half = (e[1] - e[0]) / 2 - .6, off = hOff * Math.max(0, half);
       for (const dir of [-1, 0, 1]) for (const runT of [0, .2, .5]) {
@@ -56,16 +60,21 @@ function pruebas(opts) {
 }
 
 const abierto = process.env.N5_ONLY_CLOSED ? null : pruebas({ openAll: true });
+if (process.env.N5_STONE) { const r = pruebas({ openGates: true }); for (const k in r.edges) if (/>(e1|e2|d2)$/.test(k)) console.log(k, [...r.edges[k]].join('')); console.log([...r.seen].join(',')); process.exit(0); }
 const cerrado = pruebas({});
+const sinRomper = process.env.N5_ONLY_CLOSED ? null : pruebas({ openGates: true });
 if (process.env.N5_VERBOSE && abierto) { for (const k in abierto.edges) console.log(k, [...abierto.edges[k]].join('')); }
 if (process.env.N5_ONLY_CLOSED) { for (const k in cerrado.edges) { const [a,b]=k.split('>'); console.log(k,[...cerrado.edges[k]].join('')); } console.log('seen',[...cerrado.seen].join(',')); process.exit(0); }
 const meta = abierto.W.PL.find(q => q.goal).id;
 assert(abierto.seen.has(meta), 'con las compuertas abiertas se llega a la meta. Alcanzado: ' + [...abierto.seen].join(','));
-for (const q of abierto.W.PL) if (!q.gate && !q.crumble) assert(abierto.seen.has(q.id), 'plataforma inalcanzable: ' + q.id);
+for (const q of abierto.W.PL) if (!q.gate && !q.brk && !q.crumble) assert(abierto.seen.has(q.id), 'plataforma inalcanzable: ' + q.id);
 // reto 1: b1→b2 solo se cruza girando la vista
 const e12 = abierto.edges['b1>b2'] ? [...abierto.edges['b1>b2']] : [];
 assert(e12.length && e12.every(v => v % 2 === 1), 'b1→b2 solo con la vista girada (vistas 1/3), salió: ' + e12.join());
 // los retos no se saltan: con las compuertas cerradas no se llega a lo que está detrás
 for (const id of ['c1', 'd2', 'f2']) assert(!cerrado.seen.has(id), 'atajo detectado: se llega a ' + id + ' sin abrir la compuerta');
 assert(cerrado.seen.has('b2'), 'b2 (orbe 1) se alcanza girando la vista');
+// la piedra agrietada s1 es obligatoria: aun con las compuertas abiertas, sin romperla no se llega a la torre ni al jefe
+for (const id of ['e1', 'e6', 'f2']) assert(!sinRomper.seen.has(id), 'atajo: se llega a ' + id + ' sin romper la piedra s1');
+assert(sinRomper.seen.has('d2'), 'con las compuertas abiertas se llega hasta d2');
 console.log('nivel5 OK · alcanzables con compuertas abiertas:', abierto.seen.size, '· sin abrir:', [...cerrado.seen].join(','));

@@ -286,6 +286,33 @@
       url: p => 'nivel9.html?' + qs(p)
     },
     {
+      id: 'corte',
+      nombre: 'Corta y Gana',
+      nivel: 'MUNDO 10',
+      lema: 'Desliza el dedo y corta solo la gema con la respuesta correcta. Esquiva los barriles bomba, encadena rachas y usa poderes. 8 subniveles.',
+      tablas: 'Tablas 2–9 (la gema con la respuesta)',
+      duracion: '15–25 min',
+      dificultad: 2,
+      acento: '#8cf04a', acento2: '#2fa84a',
+      cielo: ['#2a1a6a', '#e8689a'],
+      fases: [{ nombre: 'Huerto del Dojo', far: 'assets/nivel3/arte/mundos/pano_sakura_loop.jpg', suelo: ['#3a2a7a', '#120a30'] }],
+      flota: 'assets/nivel3/arte/mundos/pano_sakura_loop.jpg',
+      props: [
+        { img: N1 + 'decorado/farol_templo.png', x: 10, h: 44, capa: 'cerca' },
+        { img: N1 + 'decorado_extra/cerezo_sakura.png', x: 84, h: 58, capa: 'medio' }
+      ],
+      extra: { img: 'assets/nivel7/gemas/gema_roja.png', lado: 'der', h: 30, y: 0 },
+      heroe: 'corre',
+      demo: { tipo: 'corte' },
+      particulas: 'petalos',
+      progreso: p => {
+        const n = (p && p.nivel10) || {};
+        const est = n.completado ? 'completado' : (numero(n.completados) > 0 || numero(n.intentos) > 0 ? 'en_curso' : 'nuevo');
+        return { estado: est, estrellas: Math.min(3, Math.floor(numero(n.estrellas) / 8)), veces: numero(n.completados) };
+      },
+      url: p => 'nivel10.html?' + qs(p)
+    },
+    {
       id: 'clasico',
       nombre: 'Torneo Clásico',
       epico: 'El Gran Torneo',

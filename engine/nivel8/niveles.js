@@ -53,7 +53,7 @@
       dialogo: { sakura: 'El aro de la izquierda pide un tiro en diagonal. Dentro encaja una burbuja de FUEGO; ¡cuidado con los espejos!', antarez: 'Hay un cofre escondido en la isla: cae con ella y trae un tiro extra. ¡Cada tiro que sobre cuenta!' } },
     // ---- Zona 4 · Noche de Farolillos ----
     { id: '8-7', zona: 3, nombre: 'Farolillos Dorados', tipos: 5, movs: 38, cada: 5, tablas: [6, 7, 8, 9],
-      mapa: ['313031303', '0h31h313', '33h013e.1', '10803131', '044441303', '.444213.', '......e..'],
+      mapa: ['313031303', '0h31h313', '33h013f.1', '10803131', '044441303', '.444213.', '......f..'],
       obj: [{ k: 'gema', t: 3, mult: [3, 4] }, { k: 'puntos', n: 6000 }], misiones: [{ k: 'poder' }, { k: 'techo' }],
       dialogo: { sakura: 'Hay farolillos encerrados a la derecha: solo se llega por el aro de viento.', antarez: 'El sello 2 × 4 pide 8. Cuenta: ya hay 7 juntas.' } },
     { id: '8-8', zona: 3, nombre: 'Gran Festival', tipos: 5, movs: 34, cada: 4, tablas: [2, 3, 4, 5, 6, 7, 8, 9],
