@@ -190,7 +190,7 @@
     const heroe = o.heroe === 'kage' ? 'kage' : 'sakura';
     const HM = heroe === 'kage' ? window.ANTAREZ_MANIFEST : window.SAKURA_EVE_MANIFEST;
     const fr = n => (HM && HM.animations && HM.animations[n] && HM.animations[n].frames) || [];
-    if (HM) ['run', 'jump', 'slide', 'hurt', 'win'].forEach(n => fr(n).forEach(f => IMG(HM.base + f.file)));
+    if (HM) ['run', 'jump', 'slide', 'hurt', 'win'].forEach(n => fr(n).forEach(f => IMG(HM.base + (HM.rutaJuego ? HM.rutaJuego(f.file) : f.file))));
     // Sakura se dibuja DE ESPALDA (cuadros nuevos); Kage conserva los cuadros de lado hasta tener los suyos
     const HB = (heroe === 'sakura' && window.NIVEL3_SAKURA_ESPALDA) || null;
     const fb = n => (HB && HB.animations[n] && HB.animations[n].frames) || [];
@@ -1459,7 +1459,7 @@
         const A = HM.animations; if (estado === 'run') idx = Math.floor(S.tAnim * (A.run.fps || 14) * 0.55) % lista.length;
         else if (estado === 'jump') idx = clamp(Math.floor(clamp(S.jt / 0.7, 0, 0.99) * lista.length), 0, lista.length - 1);
         else if (estado === 'slide') idx = Math.min(lista.length - 1, Math.floor((0.75 - S.slide) * 14)); else idx = Math.floor(S.t * 10) % lista.length;
-        const f = lista[idx], im = IMG(HM.base + f.file);
+        const f = lista[idx], im = IMG(HM.base + (HM.rutaJuego ? HM.rutaJuego(f.file) : f.file));
         if (listo(im)) { ctx.scale(flip ? -1 : 1, 1); ctx.drawImage(im, -f.ax * k, -f.ay * k, f.w * k, f.h * k); }
       } else { ctx.font = '120px serif'; ctx.textAlign = 'center'; ctx.fillText('🥷', 0, -20); }
       ctx.restore(); ctx.globalAlpha = 1;

@@ -27,7 +27,8 @@ const esImg = u => /\.(png|webp|jpe?g|gif)$/i.test(u);
 const unicas = L => { const v = new Set(); return L.filter(u => esImg(u) && !v.has(base(u)) && v.add(base(u))); };
 
 const HEROES = {
-  'Sakura (cuadros del juego principal y nivel 1)': 'assets/characters/sakura_assets/sakura/',
+  'Sakura para JUGAR (mitad de tamaño, frames_juego)': 'assets/characters/sakura_assets/sakura/frames_juego/',
+  'Sakura para menú e intro (tamaño completo, frames)': 'assets/characters/sakura_assets/sakura/frames/',
   'Antarez (cuadros del nivel 1)': 'assets/characters/antarez/',
   'Antarez (cuadros procesados)': 'assets/characters/antarez_sprites_procesados/',
   'Sakura del nivel 3 (runner)': 'assets/nivel3/heroe/sakura/',
