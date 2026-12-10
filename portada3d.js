@@ -22,7 +22,11 @@ var SEC={sakura:[['aparicion',0,0],['aparicion',1350,1],['ready',3000,0]],kage:[
 var inst=[],tx=0,ty=0,corre=false;
 /* equipos modestos: sin sombras pesadas ni rayos, para que la intro no se trabe */
 var LITE=(navigator.deviceMemory||8)<=4||(navigator.hardwareConcurrency||8)<=4||/[?&]lite=1/.test(location.search);
-if(fine)addEventListener('pointermove',function(e){tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5},{passive:true});
+/* mouse: sigue al puntero. Dedo: inclina la escena mientras arrastra (eventos táctiles: el navegador cancela los de puntero al deslizar) y al soltar vuelve al centro */
+addEventListener('pointermove',function(e){if(e.pointerType==='touch')return;tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5},{passive:true});
+addEventListener('touchmove',function(e){var d=e.touches[0];if(!d)return;tx=d.clientX/innerWidth-.5;ty=d.clientY/innerHeight-.5},{passive:true});
+function suelta(){tx=0;ty=0}
+addEventListener('touchend',function(e){if(!e.touches.length)suelta()},{passive:true});addEventListener('touchcancel',suelta,{passive:true});
 function rnd(a,b){return a+Math.random()*(b-a)}
 function img(a,side){return '<img class="p3d-i '+(side?'p3d-side ':'')+(a[2]||'')+'" src="'+A+a[0]+'" alt="" decoding="async" '+(a[7]?' data-h="'+a[7]+'"':'')+' style="'+a[1]+';--z:'+a[3]+'px;--s:'+a[4]+';--d:'+(a[5]||0)+'s;--t:'+(a[6]||6)+'s" onerror="this.remove()">'}
 function montar(padre,o){o=o||{};
