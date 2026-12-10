@@ -1,0 +1,35 @@
+/* Mini-escena al elegir ninja: aura, destello, luz de fondo y "pop". Aditivo: no cambia menu-2026.css. */
+
+#m26 .m26-hero .j2-layer{position:absolute;left:0;right:0;bottom:0;top:0;pointer-events:none;overflow:visible}
+
+/* aura propia (aura_rosa / aura_violeta): visible mientras el ninja está elegido */
+.j2-aura{position:absolute;left:50%;bottom:calc(clamp(40px,7vh,64px) + 2%);width:150%;aspect-ratio:1;
+  transform:translateX(-50%) scale(.55);opacity:0;mix-blend-mode:screen;background:center/contain no-repeat;
+  transition:opacity .45s ease,transform .6s cubic-bezier(.2,.9,.3,1.15);will-change:transform,opacity}
+.j2-aura.rosa{background-image:url("../../assets/intro-2026/efectos/aura_rosa.webp")}
+.j2-aura.violeta{background-image:url("../../assets/intro-2026/efectos/aura_violeta.webp")}
+#m26 .m26-hero.on .j2-aura{opacity:.62;transform:translateX(-50%) scale(1)}
+#m26 .m26-hero.on .j2-aura.rosa{animation:j2spin 16s linear infinite}
+#m26 .m26-hero.on .j2-aura.violeta{animation:j2pulse 2.6s ease-in-out infinite}
+@keyframes j2spin{to{transform:translateX(-50%) scale(1) rotate(360deg)}}
+@keyframes j2pulse{0%,100%{transform:translateX(-50%) scale(.94);opacity:.5}50%{transform:translateX(-50%) scale(1.08);opacity:.78}}
+
+/* efectos de un solo uso (los crea heroe-escena-2026.js y los quita al terminar) */
+.j2-fx{position:absolute;left:50%;transform:translateX(-50%);background:center/contain no-repeat;opacity:0;pointer-events:none;will-change:transform,opacity}
+.j2-fx.destello{bottom:38%;width:62%;aspect-ratio:5/6;background-image:url("../../assets/logo-ninja-x/fx_destello.webp")}
+.j2-fx.onda{bottom:calc(clamp(40px,7vh,64px) - 8%);width:130%;aspect-ratio:6/7;background-image:url("../../assets/logo-ninja-x/fx_onda.webp");mix-blend-mode:screen}
+.j2-fx.vortice{bottom:calc(clamp(40px,7vh,64px) - 4%);width:84%;aspect-ratio:366/394;background-image:url("../../assets/intro-2026/efectos/vortice_viento.webp");mix-blend-mode:screen}
+
+/* pequeño "pop" de la tarjeta (propiedad `scale`: no choca con los transform del menú) */
+#m26 .m26-hero.j2-pop{animation:j2pop .5s cubic-bezier(.2,.9,.3,1.3)}
+@keyframes j2pop{0%{scale:1}35%{scale:1.07}100%{scale:1}}
+
+/* luz de fondo: pulso del color del ninja (rosa Sakura / violeta Antarez) */
+#m26bg .j2-lux{position:absolute;inset:-10%;opacity:0;pointer-events:none;mix-blend-mode:screen}
+#m26bg .j2-lux.rosa{background:radial-gradient(ellipse at 50% 58%,rgba(255,90,170,.62),rgba(255,90,170,.18) 38%,transparent 62%)}
+#m26bg .j2-lux.violeta{background:radial-gradient(ellipse at 50% 58%,rgba(140,90,255,.66),rgba(120,70,255,.2) 38%,transparent 62%)}
+
+@media(prefers-reduced-motion:reduce){
+  #m26 .m26-hero.on .j2-aura{animation:none}
+  #m26 .m26-hero.j2-pop{animation:none}
+}
