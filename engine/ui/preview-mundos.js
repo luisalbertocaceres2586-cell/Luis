@@ -4,7 +4,7 @@
  * Todo se calcula como función del tiempo `t` (sin estado acumulado), así que el bucle siempre es limpio.
  *
  *   PreviewMundos.montar(escena, tarjeta, mundo, heroe, { pausa: () => bool }) → { visible(bool), destruir() } | null
- *   El mundo debe traer  demo: { tipo: 'carril' | 'lateral' | 'vuelo' | 'sala' | 'diorama' | 'gemas' | 'burbujas' | 'honda' }  (ver mundos-registro.js).
+ *   El mundo debe traer  demo: { tipo: 'carril' | 'lateral' | 'vuelo' | 'sala' | 'diorama' | 'gemas' | 'burbujas' | 'honda' | 'corte' }  (ver mundos-registro.js).
  * Cuando la primera imagen ya está lista, la tarjeta recibe la clase .demo-on (el CSS oculta entonces la escena estática). */
 (/** @param {any} root @param {(...deps: any[]) => any} factory */ function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory(root);
@@ -576,7 +576,39 @@
     return { dur: T * 3, imgs, dibujar, listo: () => ok(IM(CAJA)) && ok(IM(SHU)) && ok(IM(H.special[0])) };
   }
 
-  const TIPOS = { carril: crearCarril, lateral: crearLateral, vuelo: crearVuelo, sala: crearSala, diorama: crearDiorama, gemas: crearGemas, burbujas: crearBurbujas, honda: crearHonda };
+  /** Mundo 10 · Corta y Gana: gemas con números vuelan, un tajo corta la correcta (se parte en dos) y un barril bomba pasa de largo. */
+  function crearCorte(m, heroeId) {
+    const H = HEROES[heroeId] || HEROES.sakura, N7 = A + 'nivel7/', PANO = A + 'nivel3/arte/mundos/pano_sakura_loop.jpg', BOMBA = N7 + 'objetos/obj_a_barril_bomba.png', BIEN = N7 + 'efectos_desaparicion/vanish_a_estallido_gemas.png';
+    const GEM = ['gemas/gema_azul_gota', 'gemas/gema_roja', 'gemas2/gema_rosa_flor', 'gemas/gema_verde_hexagono', 'gemas2/gema_amarilla_sol'].map(n => N7 + n + '.png');
+    const T = 4, imgs = [PANO, BOMBA, BIEN].concat(GEM, H.melee).filter(Boolean);
+    const Q = [[6, 4], [7, 3], [8, 5]];
+    function dibujar(c, W, Hh, t, op) {
+      const Ws = Math.min(W, Hh * 1.1), sinHud = !!(op && op.sinHud), k = Math.floor(t / T), ph = (t - k * T) / T, q = Q[k % Q.length], b = Math.min(Ws * .17, Hh * .15);
+      let g = c.createLinearGradient(0, 0, 0, Hh); g.addColorStop(0, m.cielo[0]); g.addColorStop(1, m.cielo[1]); c.fillStyle = g; c.fillRect(0, 0, W, Hh);
+      const pn = IM(PANO); if (ok(pn)) { const w = Hh * iw(pn) / ih(pn); for (let x = -mod(t * 8, w); x < W; x += w) c.drawImage(pn, x, 0, w, Hh); c.fillStyle = 'rgba(0,0,0,.25)'; c.fillRect(0, 0, W, Hh); }
+      const cx = W / 2, cy = Hh * .55, caida = suave((ph - .45) / .5);
+      // trayectorias: 3 gemas en arco (la del medio es la correcta) + barril
+      const vuelo = (u, x0, x1, alto) => [x0 + (x1 - x0) * u, Hh * 1.02 - Math.sin(u * Math.PI) * alto];
+      const u = clamp(ph / .9, 0, 1);
+      const gem = (i, x0, x1, alto, num, cortada) => { const [x, y] = vuelo(clamp(u + (i - 1) * .05, 0, 1), x0, x1, alto), im = IM(GEM[(k + i) % GEM.length]); if (!ok(im)) return [x, y];
+        const w = b * 1.9, h = w * ih(im) / iw(im);
+        if (cortada && ph > .45) { for (const s of [-1, 1]) { c.save(); c.translate(x + s * caida * b * .8, y + caida * caida * b * 2.2); c.rotate(s * caida * .9); c.globalAlpha = 1 - caida * .6; c.beginPath(); c.rect(s < 0 ? -w : 0, -h, w, h * 2); c.clip(); c.drawImage(im, -w / 2, -h / 2, w, h); c.restore(); } c.globalAlpha = 1; }
+        else { c.drawImage(im, x - w / 2, y - h / 2, w, h); texto(c, String(num), x, y + 1, b * .8); }
+        return [x, y]; };
+      gem(0, W * .18, W * .38, Hh * .62, q[0] * q[1] + q[0], false);
+      const [mx, my] = gem(1, W * .4, W * .55, Hh * .78, q[0] * q[1], true);
+      gem(2, W * .85, W * .66, Hh * .6, q[0] * q[1] - q[1], false);
+      { const [x, y] = vuelo(clamp(u * .9, 0, 1), W * .95, W * .7, Hh * .5), im = IM(BOMBA); if (ok(im) && ph < .85) { const w = b * 1.5; c.drawImage(im, x - w / 2, y - w * ih(im) / iw(im) / 2, w, w * ih(im) / iw(im)); } }
+      // tajo
+      if (ph > .4 && ph < .55) { const e = (ph - .4) / .15; c.strokeStyle = 'rgba(255,255,255,' + (1 - e * .6) + ')'; c.lineWidth = b * .22; c.lineCap = 'round'; c.shadowColor = '#7fe8ff'; c.shadowBlur = 12; c.beginPath(); c.moveTo(mx - b * 1.8 * e, my + b * 1.4 * e - b); c.lineTo(mx + b * 1.8 * e, my - b * 1.4 * e + b); c.stroke(); c.shadowBlur = 0; }
+      if (ph > .44 && ph < .8) { const im = IM(BIEN); if (ok(im)) { const e = (ph - .44) / .36, w = b * (2 + e * 2.5); c.globalAlpha = 1 - e; c.drawImage(im, mx - w / 2, my - w * ih(im) / iw(im) / 2, w, w * ih(im) / iw(im)); c.globalAlpha = 1; } texto(c, '+100', mx, my - b * (1 + (ph - .44) * 2), b * .6, '#ffe27a'); }
+      lado(c, H.melee, t * 9, W * .13, Hh * .9, Hh * .34);
+      if (!sinHud) pastilla(c, '¡Corta el ' + q[0] * q[1] + '!  ' + q[0] + ' × ' + q[1], W / 2, .1 * Hh, Ws * .9, .06 * Hh, m.acento, .034 * Hh);
+    }
+    return { dur: T * 3, imgs, dibujar, listo: () => ok(IM(PANO)) && ok(IM(GEM[0])) && ok(IM(H.melee[0])) };
+  }
+
+  const TIPOS = { carril: crearCarril, lateral: crearLateral, vuelo: crearVuelo, sala: crearSala, diorama: crearDiorama, gemas: crearGemas, burbujas: crearBurbujas, honda: crearHonda, crearCorte, corte: crearCorte };
   const vivos = []; let raf = 0, ult = 0;
   function bucle(ts) {
     raf = root.requestAnimationFrame(bucle);
@@ -606,5 +638,5 @@
     return vivos.map(v => ({ mundo: v.tarjeta.getAttribute('data-id') || v.tarjeta.className, visible: v.vis, pausada: !!(v.pausa && v.pausa()), enMarcha: v.on, tamano: v.cv.clientWidth + 'x' + v.cv.clientHeight,
       imagenListo: (function () { try { return v.demo.listo(); } catch (e) { return String(e); } })(), error: v.error || null, segundos: Math.round(v.t * 10) / 10 }));
   }
-  return { diagnostico, montar, crearMontaje, precargar, crearCarril, crearLateral, crearVuelo, crearSala, crearDiorama, crearGemas, crearBurbujas, crearHonda, _cache: cache, _hash: hash };
+  return { diagnostico, montar, crearMontaje, precargar, crearCarril, crearLateral, crearVuelo, crearSala, crearDiorama, crearGemas, crearBurbujas, crearHonda, crearCorte, _cache: cache, _hash: hash };
 });
