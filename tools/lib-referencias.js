@@ -22,6 +22,9 @@ const NO_CODIGO = new Set(['sw.js', 'version.json', 'precache.json', 'package.js
   'tsconfig.json', 'tsconfig.basico.json']);
 // el banco de arte (tools/generar_banco_arte.js) lista todas las imágenes; leerlo haría creer que todas se usan
 const NO_ESCANEAR = new Set(['banco-arte.json', 'banco-arte-fuentes.json', 'descripciones.json']);
+// manifest.js de la RAÍZ: manifiesto viejo de Antarez ("KAGE_MANIFEST" → antarez_sprites_procesados/, 116 cuadros, 23 MB) que ninguna página carga
+// (el que se usa es assets/characters/kage/manifest.js). Contarlo hacía descargar esos 116 cuadros en el modo sin internet sin que el juego los use.
+const NO_ESCANEAR_RUTAS = new Set(['manifest.js']);
 const MAX_ARCHIVO = 8 * 1024 * 1024; // mismo tope que sw.js
 
 function recorrer(dir, cb, raiz = dir) {
@@ -49,7 +52,7 @@ function referencias() {
     const ext = path.extname(rel).toLowerCase();
     if (!EXT_CODIGO.has(ext)) return;
     const base = path.basename(rel);
-    if (NO_ESCANEAR.has(base)) return;   // índices que nombran TODAS las imágenes: no significan que el juego las use
+    if (NO_ESCANEAR.has(base) || NO_ESCANEAR_RUTAS.has(rel)) return;   // índices que nombran TODAS las imágenes: no significan que el juego las use
     if (!NO_CODIGO.has(base) && !rel.startsWith('assets/')) codigo.add(rel);
     let txt;
     try { txt = fs.readFileSync(abs, 'utf8'); } catch (e) { return; }

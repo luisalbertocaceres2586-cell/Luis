@@ -30,7 +30,6 @@ const HEROES = {
   'Sakura para JUGAR (mitad de tamaño, frames_juego)': 'assets/characters/sakura_assets/sakura/frames_juego/',
   'Sakura para menú e intro (tamaño completo, frames)': 'assets/characters/sakura_assets/sakura/frames/',
   'Antarez (cuadros del nivel 1)': 'assets/characters/antarez/',
-  'Antarez (cuadros procesados)': 'assets/characters/antarez_sprites_procesados/',
   'Sakura del nivel 3 (runner)': 'assets/nivel3/heroe/sakura/',
 };
 const filas = []; let fallos = 0;
