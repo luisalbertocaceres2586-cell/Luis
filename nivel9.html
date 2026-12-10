@@ -2,9 +2,15 @@
 <html lang="es"><head><meta charset="utf-8">
 <script src="engine/core/webp-mapa.js?v=f7ba8518"></script>
 <script src="engine/core/webp.js?v=1"></script>
+<script src="engine/core/ios-comun.js?v=1"></script>
 <script src="engine/ui/portal-entrada.js?v=1"></script>
 <script src="engine/core/audio-maestro.js?v=1"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="NINJA X">
+<link rel="apple-touch-icon" href="assets/icons/icon-192.webp">
 <meta name="theme-color" content="#2b1a4a">
 <link rel="manifest" href="manifest.json">
 <title>Nivel 9 · Lluvia de Shurikens · NINJA X</title>
@@ -101,6 +107,28 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 #bGirar{display:none}
 @media (orientation:portrait){body.jugando #bGirar{display:grid}}
 #carga{position:fixed;inset:0;z-index:30;display:grid;place-items:center;background:#0a0618;font-weight:800;color:var(--gold);font-size:20px}
+/* iPhone: pantallas bajas en horizontal (y en vertical con el juego girado): barras y letras más compactas para dejar libre el campo de tiro */
+@media (max-height:430px) and (orientation:landscape),(max-width:430px) and (orientation:portrait){
+ .bt{width:34px;height:34px;font-size:15px}
+ #top{top:calc(3px + var(--st));gap:5px}
+ #tit small{display:none}#tit{font-size:12px}
+ .stat{padding:1px 8px;min-width:48px}.stat small{font-size:8px}.stat b{font-size:15px}
+ #vidas b{font-size:13px}
+ #preg{top:calc(40px + var(--st));padding:1px 14px 3px;border-radius:14px}#preg b{font-size:24px}#preg small{font-size:8.5px}
+ #poder{font-size:10.5px;padding:3px 8px;max-width:230px}
+ #colaI .ti{width:30px;height:30px;border-radius:9px}
+ #cola{left:max(6px,var(--sl));bottom:calc(5px + var(--sb))}
+ #tuto{font-size:12px;padding:4px 5px 4px 10px;bottom:calc(5px + var(--sb))}
+ #tuto button{font-size:10px;padding:3px 7px}
+ #toast{font-size:13px;padding:6px 12px;top:26%}
+ .tarj{padding:10px 14px 9px}.tarj h2{font-size:21px}.tarj .sub{font-size:12px;margin-bottom:5px}
+ .dial img{width:46px}.dial .glo{font-size:11.5px;padding:6px 9px}
+ .btn{padding:7px 18px;font-size:14px;margin:3px 4px 1px}
+ .chip img{width:22px;height:22px}.chip{font-size:10.5px}
+ .estrellas img{width:48px}.filas{font-size:12px;margin:3px auto 5px}
+ .nodo{width:clamp(82px,22vw,128px);padding:6px 4px 5px}.nodo .num{font-size:20px}
+ .zona p{margin-bottom:6px}
+}
 :focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important}}
 @media (max-width:440px){#tit small{display:none}.stat{min-width:52px;padding:3px 8px}}
@@ -212,11 +240,11 @@ function aplicarRot(){
 function girarSentido(){inv=!inv;try{localStorage.setItem(LSR,inv?'1':'0');}catch(e){}aplicarRot();toast('🔄 Pantalla girada',900);}
 async function intentarHorizontal(){
  // Android/Chrome: pantalla completa + bloqueo en horizontal (necesita un toque del jugador). iPhone no lo permite: ahí se gira por software.
- try{const el=document.documentElement;if(!document.fullscreenElement&&el.requestFullscreen)await el.requestFullscreen({navigationUI:'hide'});}catch(e){}
+ try{if(!document.fullscreenElement&&!document.webkitFullscreenElement){if(window.NJIos&&NJIos.pantallaCompleta)await NJIos.pantallaCompleta(window);else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen({navigationUI:'hide'});}}catch(e){}
  try{if(screen.orientation&&screen.orientation.lock)await screen.orientation.lock('landscape');}catch(e){}
  aplicarRot();
 }
-function soltarHorizontal(){try{if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock();}catch(e){}try{if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen();}catch(e){}}
+function soltarHorizontal(){try{if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock();}catch(e){}try{if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen();else if(document.webkitFullscreenElement&&document.webkitExitFullscreen)document.webkitExitFullscreen();}catch(e){}}
 window.addEventListener('resize',aplicarRotSuave);window.addEventListener('orientationchange',aplicarRotSuave);
 function aplicarRotSuave(){try{if(ctl&&ctl.ajustar)ctl.ajustar();}catch(e){}}
 $('bGirar').onclick=girarSentido;

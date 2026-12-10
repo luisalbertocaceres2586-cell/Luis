@@ -1,6 +1,6 @@
 {
  "_nota": "Generado por tools/generar_precache.js (lo hace solo GitHub al publicar). No editar a mano.",
- "v": "ed248a270a",
+ "v": "76a2d0ad6c",
  "mb": 86.2,
  "codigo": [
   "engine/combate/jefe-cinematica.js",
@@ -16,6 +16,7 @@
   "engine/core/dispositivo.js",
   "engine/core/fisica-visual.js",
   "engine/core/interpolacion.js",
+  "engine/core/ios-comun.js",
   "engine/core/ios-fix.js",
   "engine/core/menu-pausa.js",
   "engine/core/modulos.js",
