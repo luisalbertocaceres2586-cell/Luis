@@ -1,6 +1,6 @@
 {
  "_nota": "Generado por tools/generar_precache.js (lo hace solo GitHub al publicar). No editar a mano.",
- "v": "206d6ac104",
+ "v": "cf09cd7eb3",
  "mb": 91.2,
  "codigo": [
   "engine/combate/jefe-cinematica.js",
@@ -103,6 +103,8 @@
   "engine/ui/escena-2026.js",
   "engine/ui/fuentes.css",
   "engine/ui/fuentes.js",
+  "engine/ui/heroe-escena-2026.css",
+  "engine/ui/heroe-escena-2026.js",
   "engine/ui/hud-nuevo.js",
   "engine/ui/iconos-2026.css",
   "engine/ui/iconos-2026.js",
