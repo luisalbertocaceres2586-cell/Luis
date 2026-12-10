@@ -1,7 +1,7 @@
 {
  "_nota": "Generado por tools/generar_precache.js (lo hace solo GitHub al publicar). No editar a mano.",
- "v": "7133629074",
- "mb": 91.2,
+ "v": "f4d0be345c",
+ "mb": 91.4,
  "codigo": [
   "engine/combate/jefe-cinematica.js",
   "engine/combate/racha.js",
@@ -1939,6 +1939,7 @@
   "assets/nivel7/marcos/tubo_lleno.webp",
   "assets/nivel7/marcos/tubo_vacio.webp",
   "assets/nivel7/objetos/obj_a_barril_bomba.png",
+  "assets/nivel7/objetos/obj_b_escudo_cristal.png",
   "assets/nivel7/objetos/obj_b_pergamino_sakura.png",
   "assets/nivel7/objetos/obj_b_pocion_verde.png",
   "assets/nivel7/objetos/obj_b_portal_flores_farolillos.webp",
@@ -2769,6 +2770,7 @@
    "assets/nivel7/marcos/tubo_lleno.webp",
    "assets/nivel7/marcos/tubo_vacio.webp",
    "assets/nivel7/objetos/obj_a_barril_bomba.png",
+   "assets/nivel7/objetos/obj_b_escudo_cristal.png",
    "assets/nivel7/objetos/obj_b_pergamino_sakura.png",
    "assets/nivel7/objetos/obj_b_pocion_verde.png",
    "assets/nivel7/objetos/obj_b_portal_flores_farolillos.webp",
