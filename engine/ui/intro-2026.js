@@ -205,9 +205,10 @@ function plate(txt,sub,x,y,col,al){if(al<=.01)return;cx.save();cx.globalAlpha=al
 
 
 /* ---------- biblioteca de los otros niveles: guardianes del caos (acto 2) y tráiler de los mundos (acto 5) ---------- */
-let K=0,WV=null,BOS=null;      /* K = segundos que dura el tráiler de mundos (0 si no hay datos) */
+let K=0,WV=null,BOS=null,ultCarta=-1;      /* K = segundos que dura el tráiler de mundos (0 si no hay datos) */
 const hexA=(h,a)=>{const n=parseInt(String(h||'#ffd76a').slice(1),16);return 'rgba('+(n>>16&255)+','+(n>>8&255)+','+(n&255)+','+a+')';};
 function prepMundos(){
+  ultCarta=-1;
   try{
     if(window.MundosRegistro&&!WV){WV=[];MundosRegistro.lista.filter(m=>m.id!=='clasico'&&m.fases&&m.fases[0]).forEach(m=>{
       /* el Mundo 2 recorre sus 4 paisajes (dunas, mina de cristal, islas del cielo, templo); los demás, su primer paisaje */
@@ -251,7 +252,7 @@ function drawMundos(t){   /* t = segundos desde que empieza el tráiler */
     cx.font='400 '+sz+'px "Lilita One",Inter,system-ui,sans-serif';const y=VH*.15+sz*1.05+(1-eo(u*5))*-26;
     cx.strokeStyle='rgba(8,4,30,.85)';cx.lineWidth=sz*.2;cx.strokeText(w.t,VW/2,y);cx.fillStyle='#fff';cx.fillText(w.t,VW/2,y);
     cx.strokeStyle=w.c;cx.lineWidth=2;cx.strokeText(w.t,VW/2,y);cx.restore();}
-  if(u<.06&&i!==mundoCarta.ult){mundoCarta.ult=i;flash=Math.max(flash,.22);}
+  if(u<.06&&i!==ultCarta){ultCarta=i;flash=Math.max(flash,.22);}
   cx.restore();
 }
 

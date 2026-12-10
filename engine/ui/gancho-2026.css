@@ -1,0 +1,45 @@
+/* Gancho 2026: pastilla 🔥 (racha) + pergamino que se despliega (reto del día, novedad, instalar). Aditivo. */
+#S0 .g26-pill{position:absolute;z-index:30;top:max(8px,env(safe-area-inset-top));right:max(8px,env(safe-area-inset-right));
+  width:46px;height:46px;padding:0;border:0;border-radius:50%;background:rgba(14,10,40,.72);cursor:pointer;
+  box-shadow:0 0 0 2px rgba(255,205,90,.85),0 6px 16px rgba(0,0,0,.45);-webkit-tap-highlight-color:transparent;
+  display:flex;align-items:center;justify-content:center;visibility:hidden}
+#S0 .g26-pill:active{transform:scale(.94)}
+#S0 .g26-pill .g26-fuego{width:34px;height:34px;object-fit:contain;pointer-events:none;filter:drop-shadow(0 0 6px rgba(190,110,255,.7))}
+#S0 .g26-pill.apagada .g26-fuego{filter:grayscale(.85) brightness(.75)}
+#S0 .g26-pill .g26-num{position:absolute;right:-4px;bottom:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:99px;box-sizing:border-box;
+  background:#ffd36b;color:#3a1f00;font:800 12px/20px Inter,system-ui,sans-serif;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.5)}
+#S0 .g26-pill .g26-punto{position:absolute;left:-1px;top:-1px;width:12px;height:12px;border-radius:50%;background:#ff4f8b;border:2px solid #fff;display:none}
+#S0 .g26-pill.urge{animation:g26urge 1.8s ease-in-out infinite}
+@keyframes g26urge{0%,100%{box-shadow:0 0 0 2px rgba(255,205,90,.85),0 0 0 0 rgba(255,150,60,.6),0 6px 16px rgba(0,0,0,.45)}60%{box-shadow:0 0 0 2px rgba(255,205,90,.85),0 0 0 12px rgba(255,150,60,0),0 6px 16px rgba(0,0,0,.45)}}
+
+/* pergamino: dos rodillos y un cuerpo que se despliega hacia abajo */
+#S0 .g26-panel{position:absolute;z-index:31;top:calc(max(8px,env(safe-area-inset-top)) + 54px);right:max(18px,calc(env(safe-area-inset-right) + 10px));
+  width:min(86vw,320px);max-height:calc(100% - 80px);display:flex;flex-direction:column;pointer-events:none;visibility:hidden;
+  filter:drop-shadow(0 12px 22px rgba(0,0,0,.55));transform-origin:top right;transform:scale(.92);opacity:0;
+  transition:opacity .25s ease,transform .45s cubic-bezier(.2,.9,.3,1.2),visibility 0s .45s}
+#S0 .g26-panel.abierto{pointer-events:auto;visibility:visible;opacity:1;transform:none;transition:opacity .25s ease,transform .45s cubic-bezier(.2,.9,.3,1.2),visibility 0s}
+.g26-rodillo{flex:0 0 auto;height:16px;margin:0 -7px;border-radius:99px;position:relative;z-index:2;
+  background:linear-gradient(#ffe39a,#d9953a 45%,#8a4f1c);box-shadow:inset 0 -2px 3px rgba(0,0,0,.35),0 2px 4px rgba(0,0,0,.4)}
+.g26-rodillo:before,.g26-rodillo:after{content:"";position:absolute;top:-2px;width:14px;height:20px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#c98cff,#5b2bb0 70%)}
+.g26-rodillo:before{left:-4px}.g26-rodillo:after{right:-4px}
+.g26-cuerpoW{display:grid;grid-template-rows:0fr;overflow:hidden;min-height:0;transition:grid-template-rows .6s cubic-bezier(.2,.8,.2,1)}
+#S0 .g26-panel.abierto .g26-cuerpoW{grid-template-rows:1fr}
+.g26-cuerpo{min-height:0;overflow:auto;padding:12px 14px 10px;box-sizing:border-box;color:#4a2f12;font-family:Inter,system-ui,sans-serif;
+  background:linear-gradient(90deg,rgba(120,70,20,.16),transparent 9%,transparent 91%,rgba(120,70,20,.16)),linear-gradient(#f8ebc8,#ecd39b)}
+.g26-tit{font:800 16px/1.2 Inter,system-ui,sans-serif;color:#5a2d86;margin:0 0 8px;text-align:center}
+.g26-fila{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px dashed rgba(120,70,20,.35)}
+.g26-fila:first-of-type{border-top:0}
+.g26-fi{width:38px;height:38px;flex:0 0 auto;object-fit:contain}
+.g26-tx{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.g26-tx b{font-size:14px;line-height:1.2}
+.g26-tx span{font-size:12px;line-height:1.3;color:#6b4a24}
+.g26-tx .g26-sug{color:#5a2d86;font-weight:700}
+.g26-barra{height:14px;border-radius:99px;background:#1a1240;border:2px solid #d9953a;box-shadow:inset 0 0 6px #000;overflow:hidden}
+.g26-barra i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#7b3dff,#c27bff);transition:width .8s .4s ease}
+.g26-btn{flex:0 0 auto;border:0;border-radius:99px;padding:9px 14px;cursor:pointer;font:800 13px/1 Inter,system-ui,sans-serif;color:#3a1f00;
+  background:linear-gradient(#ffe08a,#ffa83a);box-shadow:0 3px 0 #a85d12,0 5px 10px rgba(0,0,0,.3)}
+.g26-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #a85d12}
+.g26-cerrar{display:block;margin:6px auto 0;border:0;background:none;color:#7a5a30;font:700 12px Inter,system-ui,sans-serif;text-decoration:underline;cursor:pointer;padding:6px 10px}
+
+@media(max-height:520px){#S0 .g26-panel{width:min(60vw,300px)}.g26-cuerpo{padding:8px 12px}}
+@media(prefers-reduced-motion:reduce){#S0 .g26-pill.urge{animation:none}#S0 .g26-panel,#S0 .g26-panel.abierto,.g26-cuerpoW,.g26-barra i{transition:none}}
