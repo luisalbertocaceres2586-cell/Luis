@@ -1,0 +1,116 @@
+/* ===== Selector de personaje · mejora visual =====
+   Se carga DESPUÉS del <style> de index.html.
+   No cambia la lógica: usa las mismas clases (.hcard, .on, --hc1/2/3). */
+
+.heroPick{max-width:520px}
+
+/* Título de la sección */
+.pickHeading{
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  margin:6px 0 12px;animation:none;
+  font-size:clamp(9px,1.9vw,13px);letter-spacing:3px;
+}
+.pickHeading::before,.pickHeading::after{
+  content:"";flex:1;max-width:70px;height:2px;
+  background:linear-gradient(90deg,transparent,#ffd700,transparent);
+}
+
+/* Rejilla */
+.heroGrid{max-width:480px;gap:clamp(10px,2.4vw,18px);padding:0 4px}
+
+/* Tarjeta */
+.hcard{
+  --tilt:0deg;
+  display:flex;flex-direction:column;align-items:center;
+  padding:12px 8px 10px;border-radius:20px;
+  background:
+    radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--hc1) 28%,transparent),transparent 62%),
+    linear-gradient(170deg,rgba(18,8,40,.92),rgba(5,2,14,.97));
+  border:2px solid rgba(255,255,255,.14);
+  filter:saturate(.75) brightness(.88);
+  animation:none;
+  transition:transform .3s cubic-bezier(.2,1.3,.4,1),border-color .25s,box-shadow .25s,filter .25s;
+}
+.hcard:hover{filter:saturate(.95) brightness(1);transform:translateY(-4px)}
+.hcard:active{transform:scale(.97)}
+.hcard:focus-visible{outline:3px solid #00d4ff;outline-offset:3px}
+
+/* Seleccionada */
+.hcard.on{
+  filter:none;
+  border-color:var(--hc3);
+  transform:translateY(-8px) scale(1.04);
+  box-shadow:
+    0 0 0 3px color-mix(in srgb,var(--hc1) 45%,transparent),
+    0 0 34px var(--hc1),
+    0 14px 28px rgba(0,0,0,.55);
+}
+
+/* Foco de luz detrás del personaje */
+.hcardGlow{inset:6% 8% auto 8%;height:62%;opacity:.5;filter:blur(14px)}
+
+/* Pedestal bajo los pies */
+.hcard::after{
+  content:"";position:absolute;left:14%;right:14%;bottom:62px;height:14px;border-radius:50%;
+  background:radial-gradient(ellipse,var(--hc1) 0%,transparent 70%);
+  opacity:.45;filter:blur(3px);pointer-events:none;transition:opacity .25s;
+}
+.hcard.on::after{opacity:.95}
+
+/* Personaje */
+.hcardArtBig{
+  position:relative;z-index:2;max-width:150px;width:88%;
+  transition:transform .3s cubic-bezier(.2,1.3,.4,1),filter .25s;
+}
+.hcard:hover .hcardArtBig{transform:translateY(-3px)}
+.hcard.on .hcardArtBig{
+  transform:scale(1.06);
+  filter:drop-shadow(0 8px 12px rgba(0,0,0,.75)) drop-shadow(0 0 16px var(--hc1));
+}
+
+/* Placa con el nombre */
+.hcardName{
+  position:relative;z-index:2;margin:8px 0 0;padding:6px 14px;
+  font-size:clamp(8px,1.5vw,11px);letter-spacing:2px;color:#fff;
+  background:linear-gradient(180deg,var(--hc1),var(--hc2));
+  border:1.5px solid var(--hc3);border-radius:10px;
+  box-shadow:0 3px 0 rgba(0,0,0,.55);
+  text-shadow:1px 1px 0 rgba(0,0,0,.8);
+}
+.hcardTag{
+  position:relative;z-index:2;margin-top:6px;line-height:1.6;
+  font-size:clamp(5.5px,1vw,7.5px);color:rgba(235,235,255,.8);
+}
+
+/* Teclas */
+.hcardKeys{margin-top:8px;font-size:clamp(5px,.9vw,6.5px);line-height:2}
+.hcardKeys span{
+  background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.35);
+  box-shadow:0 2px 0 rgba(0,0,0,.5);
+}
+
+/* Marca de elegido: de círculo a cinta */
+.hcardCheck{
+  top:8px;right:8px;width:auto;height:auto;border-radius:8px;padding:4px 7px;
+  font-family:'Press Start 2P';font-size:6px;letter-spacing:1px;
+  background:#ffd700;color:#2a1800;box-shadow:0 0 12px rgba(255,215,0,.8);
+}
+.hcardCheck::before{content:"ELEGIDO "}
+
+/* Brillo que cruza la tarjeta elegida */
+.hcard.on::before{
+  content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;z-index:3;pointer-events:none;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.18),transparent);
+  animation:hcardSweep 3.2s ease-in-out infinite;
+}
+@keyframes hcardSweep{0%,55%{left:-60%}100%{left:130%}}
+
+/* Móvil horizontal bajo: tarjetas más compactas */
+@media(max-height:520px){
+  .hcardArtBig{max-width:104px}
+  .hcardTag{display:none}
+  .hcard::after{bottom:48px}
+}
+@media(prefers-reduced-motion:reduce){
+  .hcard.on::before,.hcard.on .hcardGlow{animation:none}
+}
