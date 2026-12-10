@@ -13,18 +13,18 @@
   else root.Nivel9Niveles = factory();
 })(typeof globalThis !== 'undefined' ? globalThis : typeof self !== 'undefined' ? self : this, function () {
   'use strict';
-  const A = 'assets/', EN = A + 'environment/', N1 = A + 'nivel1/', N2 = A + 'nivel2/', N7 = A + 'nivel7/', N4 = A + 'nivel4/';
+  const A = 'assets/', EN = A + 'environment/', N1 = A + 'nivel1/', N2 = A + 'nivel2/', N7 = A + 'nivel7/', N4 = A + 'nivel4/', N9 = A + 'nivel9/';
 
   /** clave → imagen (todas salen del repo). La pantalla las carga una vez y las reutiliza. */
   const ARTE = {
-    caja: EN + 'props/objects/crate_c.png', caja2: EN + 'props/objects/crate_wood_e.png', barril: EN + 'props/objects/barrel_c.png',
-    bambu: N1 + 'terreno/plataforma_bambu.png', roca: N7 + 'obstaculos/roca_musgo.png', losa: N1 + 'terreno_extra/losa_runas.png', muro: N1 + 'muros/muro_piedra.png',
-    hielo: N7 + 'objetos/obj_a_cubo_hielo.png', cristal: N7 + 'obstaculos/cristal_1_intacto.png', cristal2: N7 + 'obstaculos/cristal_2_fisurado.png', cristal3: N7 + 'obstaculos/cristal_3_por_romperse.png',
-    tnt: N7 + 'objetos/obj_a_barril_bomba.png', ninja_sombra: N1 + 'enemigos/ninja_sombra.png', ninja_arquero: N1 + 'enemigos_extra/ninja_arquero.png', placa: N1 + 'items_jefe/pergamino.png',
-    shu_azul: N7 + 'objetos/obj_a_shuriken_azul.png', shu_dorado: N7 + 'objetos/obj_b_shuriken_dorado.png', shu_acero: N7 + 'objetos/obj_c_shuriken_acero.png', kunai: N7 + 'objetos/obj_d_kunai_rojos.png',
-    orbe_sakura: N7 + 'poderes/orbe_antarez.png', orbe_antarez: N2 + 'extras/bola_fuego.png',
-    explosion: N7 + 'poderes/explosion_zona.png', estallido: N7 + 'poderes/estallido_carga.png', fragmentos: N7 + 'especiales/fragmentos_cristal.png', destello: N7 + 'especiales/destello_estrella.png', bomba: N7 + 'especiales/bomba.png',
-    rafaga: N7 + 'poderes/rafaga_sakura.png', tajo: N7 + 'poderes/tajo_fuego_antarez.png', combo: N7 + 'feedback/estrella_combo.png', fuegos: N7 + 'feedback/fuegos_artificiales.png', petalos: N7 + 'feedback/petalos.png',
+    caja: N9 + 'bloques/bloque_madera.png', caja2: N9 + 'bloques/caja_madera_sakura.png', barril: EN + 'props/objects/barrel_c.png',
+    bambu: N9 + 'bloques/viga_bambu_horizontal.png', roca: N9 + 'bloques/bloque_piedra.png', losa: N1 + 'terreno_extra/losa_runas.png', muro: N1 + 'muros/muro_piedra.png',
+    hielo: N9 + 'bloques/bloque_hielo.png', cristal: N9 + 'bloques/bloque_cristal.png', cristal2: N9 + 'bloques/bloque_cristal_fisurado.png', cristal3: N9 + 'bloques/bloque_cristal_por_romperse.png',
+    tnt: N7 + 'objetos/obj_a_barril_bomba.png', ninja_sombra: N1 + 'enemigos/ninja_sombra.png', ninja_arquero: N1 + 'enemigos_extra/ninja_arquero.png', placa: N9 + 'pergaminos/pergamino_horizontal_vacio.png', placaOk: N9 + 'pergaminos/pergamino_horizontal_correcto.png', placaX: N9 + 'pergaminos/pergamino_horizontal_incorrecto.png',
+    shu_azul: N9 + 'proyectiles/shurikens/shuriken_hielo_a.png', shu_dorado: N9 + 'proyectiles/shurikens/shuriken_trueno_a.png', shu_acero: N9 + 'proyectiles/shurikens/shuriken_acero_a.png', kunai: N9 + 'proyectiles/kunai/kunai_rojo_01.png',
+    orbe_sakura: N9 + 'proyectiles/shurikens_aura/shuriken_sakura_aura.png', orbe_antarez: N9 + 'proyectiles/shurikens_aura/shuriken_fuego_aura.png',
+    explosion: N9 + 'efectos/impactos/impacto_fuego.png', estallido: N9 + 'efectos/impactos/impacto_dorado.png', fragmentos: N9 + 'destruccion/destruccion_hielo_fragmentos.png', fragCristal: N9 + 'destruccion/destruccion_cristal_esquirlas.png', astillasImg: N9 + 'destruccion/destruccion_madera_astillas.png', escombrosImg: N9 + 'destruccion/destruccion_piedra_escombros.png', destello: N9 + 'efectos/impactos/destello_impacto_dorado.png', bomba: N9 + 'efectos/impactos/explosion_fuego_a.png', poste: N9 + 'lanzadores/kusari/kusari_poste_ancla.png', miraPunto: N9 + 'mira/mira_centro_estrella_b.png',
+    rafaga: N9 + 'efectos/impactos/remolino_viento_petalos.png', tajo: N9 + 'efectos/estelas/estela_curva_dorada.png', combo: N7 + 'feedback/estrella_combo.png', fuegos: N7 + 'feedback/fuegos_artificiales.png', petalos: N7 + 'feedback/petalos.png',
     mano: N7 + 'feedback/mano_tactil.png', farolillo: N7 + 'feedback/farolillo.png', nubeA: N2 + 'ambientes/nube_a.png', nubeB: N2 + 'ambientes/nube_b.png',
     estL: A + 'ui/habilidades/estrella_llena.webp', estV: A + 'ui/habilidades/estrella_vacia.webp', cofre: N7 + 'objetos/obj_d_cofre_monedas.png', campanas: N7 + 'objetos/obj_c_campanas_sakura.png',
     cerezo: N1 + 'decorado_extra/cerezo_sakura.png', farol: N1 + 'decorado/farol_templo.png', torii: N1 + 'decorado/torii_activo.png', bambuFondo: EN + 'props/nature/bamboo_a.png', cristalFondo: EN + 'props/crystals/crystal_blue_d.png', cristalFondo2: EN + 'props/crystals/crystal_purple_b.png',
@@ -45,9 +45,9 @@
 
   const LISTA = [
     // ===================================== Zona 1 · Bosque de Cerezos =====================================
-    // Regla de diseño: las torres de ATRÁS son más altas que las de adelante, así todas se ven desde la honda y se alcanzan con un tiro en arco.
+    // Regla de diseño: las torres de ATRÁS son más altas que las de adelante, así todas se ven desde el poste kusari y se alcanzan con un tiro en arco.
     { id: '9-1', zona: 0, nombre: 'Primer Lanzamiento', tablas: [2, 3], estrellas: [9000, 14000],
-      dialogo: { sakura: 'Jala la liga hacia atrás y suelta. ¡Derriba la torre cuyo pergamino tenga la respuesta!', antarez: 'Si tiras la que no es, solo pierdes una estrellita. ¡Sin prisa!' },
+      dialogo: { sakura: 'Jala la cadena kusari hacia atrás y suelta. ¡Derriba la torre cuyo pergamino tenga la respuesta!', antarez: 'Si tiras la que no es, solo pierdes una estrellita. ¡Sin prisa!' },
       rondas: [
         { tiros: ['azul', 'azul', 'azul', 'azul'], piezas: cat(T(980, 'caja', 'P0'), T(1170, 'caja', 'caja', 'P1'), T(1360, 'caja', 'caja', 'caja', 'P2')) },
         { tiros: ['azul', 'azul', 'azul', 'azul', 'azul'], piezas: cat(T(1000, 'barril', 'P0'), T(1210, 'caja', 'tablaC', 'P1'), T(1420, 'caja', 'barril', 'caja', 'P2')) }

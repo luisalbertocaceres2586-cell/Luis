@@ -536,6 +536,23 @@
     }) };
   }
 
+  // ====================== 12. ESTRELLAS Y RANGOS ======================
+  // Cada reto da de 1 a 3 estrellas según lo que costó resolverlo (errores + pistas + veces que te vieron, todo cuenta igual).
+  // 3★ = limpio, sin errores ni pistas · 2★ = hasta 2 tropiezos por etapa · 1★ = lo resolviste, con más ayuda. Resolver siempre da al menos 1★.
+  // El RANGO sale de las estrellas ganadas sobre el máximo posible del nivel (3 por reto): I desde 30 %, II desde 55 %, III desde 80 %.
+  const RANGO_MIN = [0, .30, .55, .80];
+  const retoTropiezos = r => (r.errores || 0) + (r.err || 0) + (r.vistos || 0) + (r.pistas || 0);
+  function estrellasReto(r) {
+    const t = retoTropiezos(r); if (t === 0) return 3;
+    return t <= 2 * Math.max(1, r.etapas || 1) ? 2 : 1;
+  }
+  /** 0 (sin rango) · 1 (I) · 2 (II) · 3 (III) */
+  function rangoEstrellas(estrellas, totalRetos) {
+    const max = 3 * (totalRetos || 0); if (max <= 0) return 0; const f = estrellas / max;
+    return f >= RANGO_MIN[3] ? 3 : f >= RANGO_MIN[2] ? 2 : f >= RANGO_MIN[1] ? 1 : 0;
+  }
+  const RANGO_NOMBRE = ['Aprendiz', 'Rango I · Genin', 'Rango II · Chunin', 'Rango III · Jonin'];
+
   return { CANAS, PESAS, SOKOBAN, SOKOBAN_TIERS, ESPEJOS, ESPEJOS_TIERS, RONDAS_LINTERNAS, DIR, planPuente, solucionPuente, subconjunto, pistaPuente, sumasPosibles,
     tableroSoko, tableroEspejos, variantes,
     sokoNuevo, sokoCopia, sokoMover, sokoResuelto, sokoResolver, sokoCamino, trazar, espejosResuelto, espejosSoluciones, espejosPista,
@@ -544,6 +561,7 @@
     SIMBOLOS, planSecuencias, secValores, secExplica, secResuelve,
     TRASVASE_TIERS, tvNuevo, tvAccion, tvResuelto, tvCamino, tvPasosMin, tableroTrasvase, TV_ACCIONES,
     CANDADO_ETAPAS, planCandado, candadoCumple, candadoSoluciones, candadoTexto,
+    estrellasReto, rangoEstrellas, retoTropiezos, RANGO_MIN, RANGO_NOMBRE,
     SENDERO_TIERS, planSendero, senderoNuevo, senderoMover, senderoResuelto, senderoCamino, senderoEsMultiplo,
     LOTOS_TIERS, planLotos, lotosNuevo, lotosTocar, lotosResuelto, lotosSolucion, lotosAfecta };
 });

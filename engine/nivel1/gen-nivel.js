@@ -30,8 +30,8 @@
     const decorar = (x0, x1) => {
       const tipos = zona === 'templo' ? ['toro', 'toro', 'farolitos', 'estandarte', 'kitsune', 'fuente', 'cartel', 'rocas', 'valla', 'cerezo', 'pino'] : zona === 'bosque' ? ['bambu', 'bambu', 'cerezo', 'pino', 'rocas', 'valla', 'fuente', 'farolitos', 'cartel', 'helechos', 'toro', 'kitsune', 'estandarte'] : ['cristal', 'cristal', 'hongo', 'hongoGigante', 'columna', 'floresLuz', 'altar', 'arco', 'paredMineral', 'toro'];
       const n = Math.floor((x1 - x0) / 240);
-      for (let i = 0; i < n; i++) { const t = rng.pick(tipos); N.deco.push({ x: x0 + 100 + i * 240 + rng.int(-50, 50), tipo: t, capa: (t === 'bambu' || t === 'helechos') && rng.chance(.3) ? 'frente' : 'atras', zona }); }
-      if (zona === 'cueva' && n >= 2 && rng.chance(.8)) N.deco.push({ x: x0 + rng.int(120, Math.max(130, x1 - x0 - 120)), tipo: rng.pick(['cristalesTecho', 'raices']), capa: 'atras', techo: true, zona });
+      for (let i = 0; i < n; i++) { let t = rng.pick(tipos); if (RELLENO[t] && rng.chance(.5)) t = rng.pick(NUEVOS[zona] || NUEVOS.bosque); N.deco.push({ x: x0 + 100 + i * 240 + rng.int(-50, 50), tipo: t, capa: (t === 'bambu' || t === 'helechos') && rng.chance(.3) ? 'frente' : 'atras', zona }); }
+      if (zona === 'cueva' && n >= 2 && rng.chance(.8)) N.deco.push({ x: x0 + rng.int(120, Math.max(130, x1 - x0 - 120)), tipo: rng.pick(['cristalesTecho', 'raices', 'farolColg']), capa: 'atras', techo: true, zona });
     };
     const pl = () => zona === 'templo' ? rng.pick(['losa', 'losa', 'roca', 'tronco']) : zona === 'bosque' ? rng.pick(['bambu', 'bambu', 'tronco', 'flores', 'losa', 'loto']) : rng.pick(['roca', 'roca', 'cristal', 'hongoPlat']);
     const frasco = px => N.items.push({ x: px, y: G - 70, tipo: 'frasco' });
@@ -483,8 +483,12 @@
   // Usa su propio azar derivado: NO cambia la forma del nivel (enemigos, retos y suelo salen igual que antes).
   // Los anchos deben coincidir con la tabla DECO de motor.js.
   const ANCHO = { bambu: 130, toro: 110, kitsune: 110, estandarte: 100, cristal: 110, hongo: 100, cerezo: 330, pino: 250, rocas: 180, valla: 210, fuente: 150, farolitos: 190, cartel: 115, helechos: 200,
-    columna: 140, hongoGigante: 150, floresLuz: 120, altar: 130, arco: 270, paredMineral: 150, cristalesTecho: 150, raices: 170 };
-  const GRANDE = { cerezo: 1, pino: 1, valla: 1, farolitos: 1, rocas: 1, helechos: 1, arco: 1 };
+    columna: 140, hongoGigante: 150, floresLuz: 120, altar: 130, arco: 270, paredMineral: 150, cristalesTecho: 150, raices: 170,
+    torioRoto: 250, farolFlot: 90, pergRunas: 150, rocaFlot: 160, hongoLum: 120, faroA: 120, faroB: 95, faroC: 100, faroD: 100, brasero: 110, farolColg: 70, pilarNoche: 90 };
+  // arte de otros niveles (Nivel 4, luces comunes y Nivel 8): reemplaza SOLO a decorado de relleno, nunca a lo que esconde premios (cerezo, rocas, helechos, toro, fuente)
+  const RELLENO = { valla: 1, pino: 1, kitsune: 1, estandarte: 1, altar: 1, columna: 1 };
+  const NUEVOS = { bosque: ['faroA', 'faroB', 'brasero', 'farolFlot', 'torioRoto', 'pergRunas'], templo: ['faroC', 'faroD', 'brasero', 'pilarNoche', 'torioRoto', 'farolFlot', 'pergRunas', 'rocaFlot'], cueva: ['hongoLum', 'hongoLum', 'rocaFlot', 'pergRunas'] };
+  const GRANDE = { cerezo: 1, pino: 1, valla: 1, farolitos: 1, rocas: 1, helechos: 1, arco: 1, torioRoto: 1 };
   const POOL = { bosque: { grande: ['cerezo', 'pino', 'valla', 'rocas', 'helechos', 'farolitos'], medio: ['bambu', 'toro', 'kitsune', 'estandarte', 'fuente', 'cartel'] },
     cueva: { grande: ['arco'], medio: ['cristal', 'hongo', 'hongoGigante', 'columna', 'floresLuz', 'altar', 'paredMineral'] } };
   const PREMIABLE = { cerezo: 'pergaminos', helechos: 'pergaminos', rocas: 'pergaminos', toro: 'pergaminos', fuente: 'cura' };   // se abren de un tajo (solo bosque)

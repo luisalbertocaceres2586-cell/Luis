@@ -431,11 +431,11 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:var
 <link rel="stylesheet" href="engine/ui/ninjas-fx-2026.css?v=1">
 <link rel="stylesheet" href="engine/ui/carga-2026.css?v=1">
 <link rel="stylesheet" href="engine/ui/interaccion-2026.css?v=1">
-<link rel="stylesheet" href="engine/ui/coreografia-2026.css?v=1">
+<link rel="stylesheet" href="engine/ui/coreografia-2026.css?v=1b">
 <link rel="stylesheet" href="engine/ui/rendimiento-2026.css?v=2">
 <link rel="stylesheet" href="engine/ui/logo-ninjax.css?v=1">
 <link rel="stylesheet" href="engine/ui/transicion-2026.css?v=1">
-<link rel="stylesheet" href="engine/ui/iconos-2026.css?v=1">
+<link rel="stylesheet" href="engine/ui/iconos-2026.css?v=1b">
 <link rel="stylesheet" href="engine/ui/cambio-2026.css?v=1">
 <link rel="stylesheet" href="engine/ui/menu-compacto.css?v=1">
 <link rel="stylesheet" href="engine/ui/jugar-2026.css?v=1">
@@ -744,17 +744,21 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:var
 .ember.p3{left:78%;top:58%;--dx:6px;animation-delay:2.8s}
 .heroPick{width:100%;max-width:460px;text-align:center;margin-top:4px}
     </style>
+    <link rel="stylesheet" href="engine/ui/seleccion-heroes-2026.css?v=1">
     <!-- Hero select — the real centerpiece of the cover now -->
     <div class="heroPick">
       <button class="pbtn gr" id="btnCont" style="display:none;font-size:clamp(8px,1.5vw,10px);margin-bottom:12px">▶ CONTINUAR PARTIDA</button>
 
 
+      <div class="pickHeading"><span class="pickHeadIcon">⚔️</span> ELIGE TU NINJA <span class="pickHeadIcon">⚔️</span></div>
       <div class="heroGrid" id="cgrid">
         <div class="hcard on" data-c="mario" onclick="selChar('mario')" style="--hc1:#FF2E92;--hc2:#8A0057;--hc3:#FFB3DA">
           <div class="hcardGlow"></div>
           <span class="petal p1">🌸</span><span class="petal p2">🌸</span><span class="petal p3">🌸</span>
           <div class="hcardCheck">✓</div>
           <img src="assets/characters/sakura_assets/sakura/frames/idle/sakura_idle_01.webp" alt="Sakura Eve" class="hcardArtBig">
+          <div class="hcardName">SAKURA</div>
+          <div class="hcardTag">Veloz y precisa</div>
           <div class="hcardKeys"><span>F</span> Disparo &nbsp; <span>X</span> Triple &nbsp; <span>C</span> Tajo</div>
         </div>
         <div class="hcard" data-c="peach" onclick="selChar('peach')" style="--hc1:#FF3B44;--hc2:#5A0006;--hc3:#FFC2C5">
@@ -762,6 +766,8 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:var
           <span class="ember p1">🔥</span><span class="ember p2">🔥</span><span class="ember p3">🔥</span>
           <div class="hcardCheck">✓</div>
           <img src="assets/characters/antarez/mov_01.webp" alt="Antarez" class="hcardArtBig">
+          <div class="hcardName">ANTAREZ</div>
+          <div class="hcardTag">Fuerza de fuego</div>
           <div class="hcardKeys"><span>X</span> Dual &nbsp; <span>F</span> Disparo &nbsp; <span>C</span> Tajo</div>
         </div>
       </div>
@@ -966,9 +972,9 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:var
 <script src="engine/ui/coreografia-2026.js?v=1"></script>
 <script src="engine/ui/transicion-2026.js?v=1"></script>
 <script src="assets/intro-2026/datos/iconos-datos.js?v=2"></script>
-<script src="engine/ui/iconos-2026.js?v=3"></script>
+<script src="engine/ui/iconos-2026.js?v=3b"></script>
 <!-- Mejoras por carpetas (motores): core → escenario → ui. Se apagan desde 🧩 MEJORAS o con ?mods=0 -->
-<script>window.NJ_BUILD="2026-12-10-3483b7d";</script>
+<script>window.NJ_BUILD="2026-12-10-bb2e113";</script>
 <script>/* Créditos: muestra la fecha de la versión publicada (NJ_BUILD la escribe el robot de Publicar versión) */
 (function(){var e=document.getElementById('creditVer'),m=/^(\d{4})-(\d{2})-(\d{2})/.exec(window.NJ_BUILD||'');if(e&&m)e.textContent=m[3]+'/'+m[2]+'/'+m[1];})();</script>
 <script src="engine/core/version.js?v=1"></script>

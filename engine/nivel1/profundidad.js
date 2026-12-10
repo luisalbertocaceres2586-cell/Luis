@@ -6,6 +6,8 @@
  *   · PROFUNDIDAD DE CAMPO: las capas lejanas se pre-desenfocan; el primer plano va muy desenfocado, con círculos de «bokeh».
  *   · SOMBRAS proyectadas: héroe (contacto + penumbra), enemigos, objetos, plataformas, torii y decorado, con la luz entrando por la derecha.
  *   · RAYOS DE LUZ y motas de polvo/polen.
+ *   · PANORAMAS ILUSTRADOS de otros niveles como capa muy lejana (se funden por zona): valle de bambú del Nivel 3 en el bosque, pagodas con cerezos y luna
+ *     del Nivel 3 en el Templo y la mina de cristales del Nivel 2 en la cueva. Se cargan en segundo plano; si faltan, el fondo queda como siempre.
  * Todo se dibuja con código (sin imágenes nuevas) en «baldosas» que se generan una sola vez y se repiten sin costuras: cada fotograma solo
  * pega unas pocas imágenes, así que casi no cuesta rendimiento. En móvil se apagan los efectos caros (rayos, bokeh, hueco del primer plano).
  * Si algo falla, cada gancho devuelve false y motor.js usa su fondo de siempre. Se conecta desde motor.js con window.N1prof (ver ganchos allí).
@@ -135,7 +137,26 @@
   }
 
   // ---------- estado y construcción ----------
-  const E = { S: null, bosque: null, cueva: null, desierto: null, dead: false, tp: 0, avg: 16.7, lento: 0, lite: false };
+  const E = { S: null, bosque: null, cueva: null, desierto: null, dead: false, tp: 0, avg: 16.7, lento: 0, lite: false, pano: {} };
+  // ---------- panoramas ilustrados (arte de otros niveles) ----------
+  // espejo = true: el panorama no es repetible, así que se enlaza consigo mismo al revés y no se ve la costura
+  const PANOS = { bambu: ['assets/nivel3/arte/mundos/pano_bambu_loop.jpg', false, 330], sakura: ['assets/nivel3/arte/mundos/pano_sakura_loop.jpg', false, 330], mina: ['assets/nivel2/ambientes/fondo_mina.jpg', true, 360] };
+  function panoTile(clave) {
+    const P = E.pano[clave]; if (P && P.tile) return P.tile; if (P || typeof Image === 'undefined') return null;
+    const d = PANOS[clave], rec = E.pano[clave] = { tile: null }, im = new Image();
+    im.onload = () => {
+      try {
+        const th = d[2], w0 = Math.round(im.width * th / im.height), tw = d[1] ? w0 * 2 : w0, c = mk(tw, th), g = c.getContext('2d');
+        g.drawImage(im, 0, 0, w0, th); if (d[1]) { g.save(); g.translate(tw, 0); g.scale(-1, 1); g.drawImage(im, 0, 0, w0, th); g.restore(); }
+        // la franja de arriba y la de abajo se funden con el cielo y el suelo (así el panorama no parece una foto pegada)
+        g.globalCompositeOperation = 'destination-in'; const m = g.createLinearGradient(0, 0, 0, th); m.addColorStop(0, 'rgba(0,0,0,0)'); m.addColorStop(.32, 'rgba(0,0,0,1)'); m.addColorStop(.72, 'rgba(0,0,0,1)'); m.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = m; g.fillRect(0, 0, tw, th);
+        rec.tile = { c, tw, th };
+      } catch (e) { /* sin panorama: queda el fondo de siempre */ }
+    };
+    im.onerror = () => { if (root.console) console.warn('[prof] falta el panorama', clave); };
+    im.src = d[0]; return null;
+  }
+  const tTemplo = S => { const N = S.N, h = S.h; return N && N.templo && h ? clamp((h.x - (N.templo.x + 120)) / 360, 0, 1) : 0; };   // 0 bosque · 1 dentro del Templo (igual que motor.js)
   /* Red de seguridad de rendimiento: si el juego va lento de forma sostenida (≈ menos de 38 fps durante ~1,5 s), apaga solo los efectos caros. */
   function ritmo() { const n = performance.now(), d = n - E.tp; E.tp = n; if (d > 0 && d < 250) { E.avg = E.avg * .94 + d * .06; E.lento = E.avg > 26 ? E.lento + 1 : 0; if (E.lento > 90) E.lite = true; } }
   function estado() { const k = K(); if (!k) return null; const S = k.S(); if (!S) return null; if (E.S !== S) { E.S = S; E.bosque = E.cueva = E.desierto = null; } return S; }
@@ -262,6 +283,9 @@
       const nube = k.img.nube; if (nube) for (let i = 0; i < 4; i++) { const w = 280 + i * 60, x = ((i * 430 - (S.t * (8 + i * 3) + (S.vd || 0) * (5 + i * 2)) - S.cam * (.04 + i * .01)) % (W + 500) + (W + 500)) % (W + 500) - 250; cx.globalAlpha = alfa * .75; cx.drawImage(nube, x, 60 + i * 55, w, nube.height * w / nube.width); }
       cx.restore();
       // Capas, de lo más lejano a lo más cercano
+      if (calid > 1) { const tt = tTemplo(S), pb = panoTile('bambu'), ps = panoTile('sakura');   // panorama ilustrado: valle de bambú → pagodas y cerezos al entrar al Templo
+        if (pb && tt < .98) pegar(pb, .06, G - pb.th + 70, S, k, alfa * .5 * (1 - tt), .36);
+        if (ps && tt > .02) pegar(ps, .06, G - ps.th + 70, S, k, alfa * .55 * tt, .36); }
       if (L.montes) pegar(L.montes, .05, G - L.montes.th + 30, S, k, alfa, .45);
       pegar(L.colinas, .09, base - L.colinas.th, S, k, alfa, .5);
       { const v = cx.createLinearGradient(0, G - 230, 0, G + 40); v.addColorStop(0, rgb(L.hor, 0)); v.addColorStop(.55, rgb(L.hor, .3)); v.addColorStop(1, rgb(L.hor, .36)); cx.globalAlpha = alfa; cx.fillStyle = v; cx.fillRect(0, G - 230, W, 270); }   // velo de horizonte
@@ -289,6 +313,7 @@
       cx.globalAlpha = alfa; const g = cx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#07050f'); g.addColorStop(.6, '#150e2c'); g.addColorStop(1, '#241648'); cx.fillStyle = g; cx.fillRect(-60, 0, W + 120, H); cx.fillStyle = '#07050f'; cx.fillRect(-60, -520, W + 120, 521);
       // Cristales lejanos que brillan (luz azul) con parallax
       for (let i = 0; i < 9; i++) { const par = .12 + (i % 3) * .07, x = ((i * 337 - S.cam * par) % (W + 200) + W + 200) % (W + 200) - 100, y = 200 + (i * 97) % 260 + dyl(.3), r = 50 + (i * 31) % 40 + Math.sin(S.t * 1.2 + i) * 4; const gl = cx.createRadialGradient(x, y, 0, x, y, r); gl.addColorStop(0, 'rgba(80,170,255,.3)'); gl.addColorStop(1, 'rgba(80,170,255,0)'); cx.globalAlpha = alfa; cx.fillStyle = gl; cx.fillRect(x - r, y - r, r * 2, r * 2); }
+      if (calid > 1) { const pm = panoTile('mina'); if (pm) pegar(pm, .05, G - pm.th + 90, S, k, alfa * .42, .34); }   // mina de cristales del Nivel 2, muy al fondo
       pegar(L.techoLejos, .08, -OVT, S, k, alfa, .5);
       pegar(L.suelosLejos, .12, G + 30 - (L.suelosLejos.th - SK), S, k, alfa, .55);
       if (calid > 1) bancos(L, S, k, 0, alfa, 0, .3);
