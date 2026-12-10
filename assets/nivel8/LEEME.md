@@ -26,7 +26,7 @@ const img = new Image(); img.src = 'assets/nivel8/burbujas/elementales/burbuja_f
 - Techos y paredes están pensados para repetirse (techo: 6 módulos a lo ancho; pared: apilados en vertical).
 
 ## Qué se usa ya en el juego y qué está disponible
-- **En uso (`nivel8.html`):** burbujas elementales y especiales, techos y paredes, 7 de los 8 efectos, sello numerado, aros dorado y azul, mira, botón cambiar, medalla, barrera de peligro, tirachinas (tutorial), cartel de nivel, pergamino colgante y nube.
-- **Disponibles sin usar:** máscaras del Oni y marco de vida (jefe), brújula de viento, `efecto_estela_tiro`, la versión `alternativa/` de los efectos y 8 de los 10 objetos de `interactivos/`.
+- **En uso (`nivel8.html`):** burbujas elementales y especiales, techos y paredes, máscaras del Oni y marco de vida (jefe 8-9), 7 de los 8 efectos, sello numerado, aros dorado y azul, mira, botón cambiar, medalla, barrera de peligro, tirachinas (tutorial), cartel de nivel, pergamino colgante y nube.
+- **Disponibles sin usar:** brújula de viento, `efecto_estela_tiro`, la versión `alternativa/` de los efectos y 8 de los 10 objetos de `interactivos/`.
 
 Otros íconos sueltos reutilizables: `assets/items-comunes/`. Las hojas se generaron con los prompts del análisis del Mundo 8. Los sellos y el cartel traen una versión `_sin_numero` para escribir el texto por código.

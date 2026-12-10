@@ -10,6 +10,8 @@
      · {k:'esp',s:'capullo'|'linterna'|'humo'|'kunai'|'nudo'|'espejo',edad} pieza especial · null vacío.
    Pasos extra: {t:'esp',celdas} {t:'revela',celdas} {t:'florece',celdas} {t:'cofre',celdas} {t:'sellonNo',celdas}.
    Más piezas: {k:'sellon',n} sello numerado · {k:'cofre'} cofre escondido (se recoge al caer) · {k:'esp',s:'aro',id} aro de viento (portal: el tiro entra por uno y sale por su pareja).
+   JEFE: 'J' = cuerpo de la máscara del Oni (inmóvil, ancla) · 'u'-'z' = punto débil de 1 golpe y 'U'-'Z' de 2 golpes (la letra dice el elemento 0-5): se golpea con un combo de SU elemento pegado a él.
+   Cada `jefeCada` tiros el Oni exhala humo y convierte hasta 3 burbujas en humo. Meta {k:'jefe'}: romper todos los puntos débiles. Pasos extra: {t:'jefeGolpe',celdas} {t:'jefeAtaca',celdas}.
    Misiones secundarias (nivel.misiones): 'techo' · 'tiros' · 'cascada' · 'combo' · 'poder' · 'cofre'; cada una cumplida suma una estrella (1 por ganar + hasta 2). */
 (/** @param {any} root @param {(...deps: any[]) => any} factory */ function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory();
@@ -20,6 +22,7 @@
   const W = 9, LIM = 11, HF = Math.sqrt(3) / 2;      // columnas, fila-límite (si una burbuja llega aquí se pierde), alto de fila
   const CARGA_PODER = 100, CARGA_SABIO = 12, GANA_CARGA = 8, MIN_ANG = 0.2;
   const ESP = { c: 'capullo', l: 'linterna', h: 'humo', k: 'kunai', n: 'nudo', m: 'espejo' };   // piezas especiales del mapa
+  const DEBIL = { u: 0, v: 1, w: 2, x: 3, y: 4, z: 5 };       // punto débil del jefe: la letra dice el elemento (0 agua … 5 shuriken); minúscula = 1 golpe, MAYÚSCULA = 2
   const SELLO = { 6: 6, 8: 8, 9: 9, T: 10 };                 // sello numerado: solo se rompe con un combo de EXACTAMENTE ese tamaño a su lado
   const EQUIPO = [0, 0, 0, 1, 1, 1];                  // agua, cerezo y bambú cargan a Sakura; farolillo, fuego y shuriken a Antarez
 
@@ -44,7 +47,7 @@
       tablas: nivel.tablas || [2, 3], cada: nivel.cada || 5, fallosSeguidos: 0, cuenta: [0, 0, 0, 0, 0, 0], piedras: 0, colect: 0,
       cargas: { sakura: 0, antarez: 0 }, sabio: 0, estado: 'jugando', preguntas: { ok: 0, mal: 0 }, fallos: [], mejorCascada: 0, piedrasIni: 0, pergIni: 0,
       cur: null, sig: null, techoBajo: 0, mejorCaida: 0, mejorGrupo: 0, poderes: { sakura: false, antarez: false }, cofres: 0, cofresIni: 0, tieneSello: false,
-      misiones: (nivel.misiones || []).map(m => Object.assign({}, m)), premio: null
+      misiones: (nivel.misiones || []).map(m => Object.assign({}, m)), premio: null, jefe: null, jefeHpTotal: 0, jefeGolpes: 0
     };
     nivel.mapa.forEach((f, r) => {
       const fila = [];
@@ -57,6 +60,8 @@
         else if (ch === 'p') { p = { k: 'perg' }; E.pergIni++; }
         else if (ESP[ch]) p = { k: 'esp', s: ESP[ch], edad: 0 };
         else if (ch === 'e' || ch === 'f') p = { k: 'esp', s: 'aro', id: ch };
+        else if (ch === 'J') p = { k: 'jefecuerpo' };
+        else if (DEBIL[ch.toLowerCase()] != null && /[u-zU-Z]/.test(ch)) { const hp = ch === ch.toLowerCase() ? 1 : 2; p = { k: 'jefe', t: DEBIL[ch.toLowerCase()], hp }; E.jefeHpTotal += hp; }
         else if (SELLO[ch]) { p = { k: 'sellon', n: SELLO[ch] }; E.piedrasIni++; E.tieneSello = true; }
         else if (ch === 'q') { p = { k: 'cofre' }; E.cofresIni++; }
         else if (ch === 'O') p = { k: 'sombra', t: entero(E, E.tipos) };
@@ -65,6 +70,7 @@
       }
       E.rows.push(fila);
     });
+    if (E.jefeHpTotal) E.jefe = { cada: nivel.jefeCada || 5, cuenta: nivel.jefeCada || 5 };
     E.cur = nuevaBurbuja(E); E.sig = nuevaBurbuja(E);
     return E;
   }
@@ -72,7 +78,7 @@
   /** Elige un color que todavía exista en el tablero (así nunca te quedas sin jugada). */
   function nuevaBurbuja(E) {
     const hay = new Set();
-    E.rows.forEach(f => f.forEach(p => { if (p && (p.k === 'g' || p.k === 'sombra') && p.t >= 0) hay.add(p.t); }));
+    E.rows.forEach(f => f.forEach(p => { if (p && (p.k === 'g' || p.k === 'sombra' || p.k === 'jefe') && p.t >= 0) hay.add(p.t); }));
     const lista = hay.size ? Array.from(hay) : Array.from({ length: E.tipos }, (_, i) => i);
     return burb(lista[entero(E, lista.length)]);
   }
@@ -170,7 +176,7 @@
     const celdas = [], vistos = new Set(), K = (r, c) => r * 100 + c, espR = [], ilum = [];
     lista.forEach(([r, c]) => {
       const p = celda(E, r, c); if (!p || vistos.has(K(r, c))) return; vistos.add(K(r, c));
-      if (p.k === 'perg' || p.k === 'cofre') return;    // pergaminos y cofres no se rompen: solo se recogen cuando caen
+      if (p.k === 'perg' || p.k === 'cofre' || p.k === 'jefe' || p.k === 'jefecuerpo') return;    // pergaminos y cofres no se rompen: solo se recogen cuando caen
       if (p.k === 'stone' || p.k === 'sellon') { if (directo) { E.rows[r][c] = null; E.piedras++; celdas.push({ r, c, b: p, piedra: true }); } return; }
       if (p.k === 'esp') { if (directo && frag(p)) { E.rows[r][c] = null; espR.push({ r, c, s: p.s }); reaccion(E, p, r, c, pasos, ilum); } return; }
       const b = p.k === 'sombra' ? { k: 'g', t: p.t, e: null } : Object.assign({}, p);
@@ -182,15 +188,20 @@
     E.puntos += pts; E.mejorCascada = Math.max(E.mejorCascada, casc);
     if (celdas.length) pasos.push({ t: 'pop', celdas, pts, casc });
     // lo que está pegado a lo que se rompió: sellos (golpe), piezas especiales (se rompen) y sombras (se revelan)
-    const golpes = new Map(), rotas = new Map(), revel = new Map(), nums = new Map();
+    const golpes = new Map(), rotas = new Map(), revel = new Map(), nums = new Map(), debiles = new Map();
     celdas.concat(espR).forEach(o => vecinos(E, o.r, o.c).forEach(([r, c]) => {
       const q = celda(E, r, c); if (!q) return;
+      if (q.k === 'jefe' && o.b && o.b.k === 'g' && o.b.t === q.t) { debiles.set(K(r, c), [r, c]); return; }
       if (q.k === 'stone') golpes.set(K(r, c), [r, c]); else if (q.k === 'sellon') nums.set(K(r, c), [r, c]); else if (frag(q)) rotas.set(K(r, c), [r, c]); else if (q.k === 'sombra') revel.set(K(r, c), [r, c]);
     }));
     if (golpes.size) {
       const lst = [];
       golpes.forEach(([r, c]) => { const p = E.rows[r][c]; p.hp--; if (p.hp <= 0) { E.rows[r][c] = null; E.piedras++; lst.push({ r, c, hp: 0 }); } else lst.push({ r, c, hp: p.hp }); });
       pasos.push({ t: 'piedra', celdas: lst }); E.puntos += lst.filter(o => o.hp <= 0).length * 300;
+    }
+    if (debiles.size) {                                    // punto débil del Oni: un combo de su elemento pegado a él lo golpea
+      const lst = []; debiles.forEach(([r, c]) => { const q = E.rows[r][c]; q.hp--; E.jefeGolpes++; if (q.hp <= 0) E.rows[r][c] = null; lst.push({ r, c, t: q.t, hp: Math.max(0, q.hp) }); });
+      E.puntos += lst.length * 800; pasos.push({ t: 'jefeGolpe', celdas: lst });
     }
     if (nums.size && !directo) {                           // sello numerado: se rompe solo si el combo tiene exactamente su número de burbujas
       const rotos = [], no = [];
@@ -213,7 +224,7 @@
   function caidas(E, pasos, casc) {
     const conect = new Set(), K = (r, c) => r * 100 + c, pila = [];
     const aro = p => p && p.k === 'esp' && p.s === 'aro';        // los aros flotan en el aire: no sostienen nada y nunca caen
-    E.rows.forEach((f, r) => f.forEach((p, c) => { if (p && !aro(p) && (r === 0 || (p.k === 'esp' && p.s === 'nudo'))) { conect.add(K(r, c)); pila.push([r, c]); } }));
+    E.rows.forEach((f, r) => f.forEach((p, c) => { if (p && !aro(p) && (r === 0 || p.k === 'jefecuerpo' || p.k === 'jefe' || (p.k === 'esp' && p.s === 'nudo'))) { conect.add(K(r, c)); pila.push([r, c]); } }));
     while (pila.length) { const [r, c] = pila.pop(); vecinos(E, r, c).forEach(([a, b]) => { if (celda(E, a, b) && !aro(celda(E, a, b)) && !conect.has(K(a, b))) { conect.add(K(a, b)); pila.push([a, b]); } }); }
     const caen = [], perg = [], cof = [];
     E.rows.forEach((f, r) => f.forEach((p, c) => {
@@ -263,10 +274,21 @@
     // el techo baja cuando fallas varias veces seguidas
     if (!hizo && E.fallosSeguidos >= E.cada && E.movs > 0 && !metasCumplidas(E)) { E.fallosSeguidos = 0; bajarTecho(E, pasos); }
     florecer(E, pasos);
+    turnoJefe(E, pasos);
     recortar(E);
     cerrar(E, pasos);
     return { valido: true, pasos };
   }
+
+  /** Cada `jefeCada` tiros el Oni exhala humo: hasta 3 burbujas se vuelven humo (se disuelve al reventar una vecina). */
+  function turnoJefe(E, pasos) {
+    if (!E.jefe || jefeHp(E) <= 0) return;
+    E.jefe.cuenta--; if (E.jefe.cuenta > 0) return; E.jefe.cuenta = E.jefe.cada;
+    const cand = []; E.rows.forEach((f, r) => { if (r >= 1) f.forEach((p, c) => { if (p && p.k === 'g' && !p.e) cand.push([r, c]); }); });
+    const lst = []; for (let i = 0; i < 3 && cand.length; i++) { const [r, c] = cand.splice(entero(E, cand.length), 1)[0]; E.rows[r][c] = { k: 'esp', s: 'humo', edad: 0 }; lst.push({ r, c }); }
+    if (lst.length) pasos.push({ t: 'jefeAtaca', celdas: lst });
+  }
+  const jefeHp = E => { let h = 0; E.rows.forEach(f => f.forEach(p => { if (p && p.k === 'jefe') h += p.hp; })); return h; };
 
   /** Cada tiro envejece los capullos: a los 3 avisan y al 4.º florecen, sembrando hasta 2 burbujas a su alrededor. */
   function florecer(E, pasos) {
@@ -336,6 +358,7 @@
       if (o.k === 'puntos') { actual = Math.min(E.puntos, o.n); meta = o.n; }
       else if (o.k === 'gema') { meta = o.mult[0] * o.mult[1]; actual = Math.min(E.cuenta[o.t], meta); }
       else if (o.k === 'perg') { meta = E.pergIni; actual = Math.min(E.colect, meta); }
+      else if (o.k === 'jefe') { meta = E.jefeHpTotal; actual = meta - jefeHp(E); }
       else if (o.k === 'piedras') { meta = E.piedrasIni; actual = Math.min(E.piedras, meta); }
       else { const total = E.rows.reduce((s, f) => s + f.filter(p => p && p.k !== 'stone' && !(p.k === 'esp' && p.s === 'espejo')).length, 0); meta = 1; actual = total === 0 ? 1 : 0; }
       return Object.assign({}, o, { actual, meta, hecho: actual >= meta });
@@ -369,11 +392,11 @@
     let mejor = null, mp = -1;
     for (let a = -1.3; a <= 1.3; a += 0.04) {
       const T = JSON.parse(JSON.stringify(E)); disparar(T, a);
-      const g = (T.puntos - E.puntos) + (T.colect - E.colect) * 3000 + (T.piedras - E.piedras) * 1500 + E.obj.reduce((a, o) => a + (o.k === 'gema' ? (T.cuenta[o.t] - E.cuenta[o.t]) * 900 : 0), 0) + (T.estado === 'perdido' ? -1e6 : 0);
+      const g = (T.puntos - E.puntos) + (T.colect - E.colect) * 3000 + (T.piedras - E.piedras) * 1500 + (T.jefeGolpes - E.jefeGolpes) * 2500 + E.obj.reduce((a, o) => a + (o.k === 'gema' ? (T.cuenta[o.t] - E.cuenta[o.t]) * 900 : 0), 0) + (T.estado === 'perdido' ? -1e6 : 0);
       if (g > mp) { mp = g; mejor = a; }
     }
     return { ang: mejor, pts: mp };
   }
 
-  return { W, LIM, HF, CARGA_PODER, CARGA_SABIO, crear, trayectoria, disparar, cambiar, usarPoder, poderListo, sabioListo, pregunta, responderSabio, progreso, progresoMisiones, tamGrupo, metasCumplidas, estrellas, bonusFinal, mejorTiro, florecer, caidas, posX, posY, ancho, impar, vecinos, nuevaBurbuja };
+  return { W, LIM, HF, CARGA_PODER, CARGA_SABIO, crear, trayectoria, disparar, cambiar, usarPoder, poderListo, sabioListo, pregunta, responderSabio, progreso, progresoMisiones, tamGrupo, metasCumplidas, estrellas, bonusFinal, mejorTiro, florecer, caidas, jefeHp, posX, posY, ancho, impar, vecinos, nuevaBurbuja };
 });

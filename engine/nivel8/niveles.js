@@ -3,6 +3,7 @@
    · 'c' capullo (florece al 4.º tiro) · 'O' o 'A'-'F' burbuja sombra (color oculto) · 'l' linterna · 'h' humo del Oni · 'k' kunai extra (+1 tiro)
    · 'n' nudo de soga (ancla: al romperlo cae lo que cuelga de él) · 'm' espejo de bronce (rebota el tiro)
    · 'e'/'f' aro de viento (portal: siempre por parejas del mismo carácter) · '6' '8' '9' 'T' sello numerado (6, 8, 9 o 10: solo se rompe con un combo de ese tamaño exacto)
+   · 'J' cuerpo de la máscara del Oni · 'u'-'z' punto débil del Oni de 1 golpe y 'U'-'Z' de 2 golpes (la letra es el elemento 0-5) — ver 8-9
    · 'q' cofre escondido (se recoge cuando cae: +1 tiro). Un cofre/pergamino en la fila 0 nunca cae; un sello numerado necesita un grupo vecino de n-1 del mismo color con una casilla libre al lado.
    · 's' sello de piedra · 'S' sello doble · 'p' pergamino (cae cuando lo sueltas del techo; no lo pongas en la fila 0, que es el techo).
    Colores (t) = elementos: 0 agua · 1 cerezo · 2 bambú (equipo de Sakura) — 3 farolillo · 4 fuego · 5 shuriken (equipo de Antarez).
@@ -59,7 +60,11 @@
     { id: '8-8', zona: 3, nombre: 'Gran Festival', tipos: 5, movs: 34, cada: 4, tablas: [2, 3, 4, 5, 6, 7, 8, 9],
       mapa: ['1.0.2.1.0', '........', '201SnS2O1', 'p21..1q2', '1321e2c30', '20612301', '014421321', '.444.2.l', '.e.......'],
       obj: [{ k: 'perg' }, { k: 'piedras' }, { k: 'puntos', n: 9000 }], misiones: [{ k: 'poder' }, { k: 'tiros', n: 8 }],
-      dialogo: { sakura: '¡La última prueba! El nudo está protegido por sellos: entra por el aro del fondo.', antarez: 'Juntos somos imparables, Sakura. ¡A brillar!' } }
+      dialogo: { sakura: '¡La última prueba! El nudo está protegido por sellos: entra por el aro del fondo.', antarez: 'Juntos somos imparables, Sakura. ¡A brillar!' } },
+    { id: '8-9', zona: 3, nombre: 'El Oni del Festival', tipos: 5, movs: 46, cada: 6, jefeCada: 6, tablas: [2, 3, 4, 5, 6, 7, 8, 9],
+      mapa: ['11JJJJJ22', '12JJJJ21', '120uJx312', '210YJ321', '120413212', '2..4..12'],
+      obj: [{ k: 'jefe' }], misiones: [{ k: 'poder' }, { k: 'tiros', n: 6 }],
+      dialogo: { sakura: '¡El Oni del Festival! Tiene 3 gemas débiles: agua y farolillo (1 golpe) y fuego (2 golpes).', antarez: 'Rompe una gema con un combo de SU elemento pegado a ella. Cada 6 tiros el Oni exhala humo: ¡cuenta los tiros!' } }
   ];
 
   function obtener(id) { return LISTA.filter(n => n.id === id)[0] || null; }
