@@ -1,7 +1,7 @@
 {
  "_nota": "Generado por tools/generar_precache.js (lo hace solo GitHub al publicar). No editar a mano.",
- "v": "29ed0c18a9",
- "mb": 86.2,
+ "v": "30297a6702",
+ "mb": 87.6,
  "codigo": [
   "engine/combate/jefe-cinematica.js",
   "engine/combate/racha.js",
@@ -1510,6 +1510,13 @@
   "assets/nivel1/terreno_extra/suelo_bosque_lajas.webp",
   "assets/nivel1/terreno_extra/suelo_otonal.webp",
   "assets/nivel1/terreno_extra/tronco_caido.webp",
+  "assets/nivel10/gemas/orbe_misterioso.png",
+  "assets/nivel10/interfaz/interfaz_trofeo_dorado.png",
+  "assets/nivel10/obstaculos/bomba_calavera.png",
+  "assets/nivel10/obstaculos/bomba_hielo.png",
+  "assets/nivel10/obstaculos/bomba_humo.png",
+  "assets/nivel10/obstaculos/bomba_lava.png",
+  "assets/nivel10/obstaculos/bomba_rayo.png",
   "assets/nivel2/ambientes/acantilado.webp",
   "assets/nivel2/ambientes/anillo_mal.webp",
   "assets/nivel2/ambientes/anillo_neutro.webp",
@@ -2334,6 +2341,15 @@
    "assets/nivel1/terreno_extra/suelo_bosque_lajas.webp",
    "assets/nivel1/terreno_extra/suelo_otonal.webp",
    "assets/nivel1/terreno_extra/tronco_caido.webp"
+  ],
+  "nivel10": [
+   "assets/nivel10/gemas/orbe_misterioso.png",
+   "assets/nivel10/interfaz/interfaz_trofeo_dorado.png",
+   "assets/nivel10/obstaculos/bomba_calavera.png",
+   "assets/nivel10/obstaculos/bomba_hielo.png",
+   "assets/nivel10/obstaculos/bomba_humo.png",
+   "assets/nivel10/obstaculos/bomba_lava.png",
+   "assets/nivel10/obstaculos/bomba_rayo.png"
   ],
   "nivel2": [
    "assets/nivel2/ambientes/acantilado.webp",
