@@ -59,8 +59,8 @@ ok('una casilla fantasma que se solidifica con alguien dentro espera (no atrapa)
 });
 
 console.log('Salas del mundo');
-ok('hay 11 salas y cada mapa (o fase de jefe) es de 9×9 con héroe y portal', () => {
-  assert.strictEqual(S.salas.length, 11);
+ok('hay 14 salas y cada mapa (o fase de jefe) es de 9×9 con héroe y portal', () => {
+  assert.strictEqual(S.salas.length, 14);
   S.salas.forEach(s => (s.fases ? s.fases.map(f => f.mapa) : [s.mapa]).forEach(m => { assert.strictEqual(m.length, 9); m.forEach(f => assert.strictEqual(f.length, 9)); const j = m.join(''); assert.ok(j.includes('H') && j.includes('X'), s.nombre); }));
 });
 ok('TODAS las salas tienen solución y esta gana de verdad', () => {
@@ -140,20 +140,57 @@ ok('cada pieza nueva es IMPRESCINDIBLE en su sala (sin ella no hay solución o e
   assert.ok(!sin(7, 'B'), 'sala 8: la caja sobre la placa'); assert.ok(!sin(8, 'W'), 'sala 9: los portales');
 });
 ok('sala 10: la solución respeta el límite de giros y está dentro de él', () => {
-  const d = S.copia(9); assert.strictEqual(d.maxGiros, 6); const sol = L.resolver(L.crear(d)); assert.ok(sol.filter(a => a === 'CW' || a === 'CCW').length <= 6);
+  const d = S.copia(12); assert.strictEqual(d.maxGiros, 6); const sol = L.resolver(L.crear(d)); assert.ok(sol.filter(a => a === 'CW' || a === 'CCW').length <= 6);
 });
 ok('jefe: al restaurar el cristal el Guardián REORDENA la sala (3 fases, la fase espera a la animación)', () => {
-  const d = S.copia(10), E = L.crear(d); L.rellenar(E, d.tablas); assert.strictEqual(E.fases.length, 3); assert.strictEqual(E.fase, 0);
+  const d = S.copia(13), E = L.crear(d); L.rellenar(E, d.tablas); assert.strictEqual(E.fases.length, 3); assert.strictEqual(E.fase, 0);
   const pl = L.plan(E), F = L.clonar(E); let vistas = 0, mapas = new Set([F.mapa.join('|')]);
   pl.sol.forEach(a => { const r = L.aplicar(F, a, true); if (r.ev.some(e => e.t === 'fase')) { assert.ok(F.faseLista, 'pendiente hasta que termine la animación'); L.reordenar(F); vistas++; assert.strictEqual(F.rest, 0); assert.strictEqual(F.r, 0); mapas.add(F.mapa.join('|')); } });
   assert.strictEqual(vistas, 2); assert.strictEqual(mapas.size, 3, 'cada fase es una sala distinta'); assert.ok(F.gana); assert.strictEqual(F.errores, 0);
-  const G = L.crear(S.copia(10)); L.rellenar(G, d.tablas); L.plan(G).sol.forEach(a => L.aplicar(G, a)); assert.ok(G.gana, 'sin animación el cambio de fase es automático');
+  const G = L.crear(S.copia(13)); L.rellenar(G, d.tablas); L.plan(G).sol.forEach(a => L.aplicar(G, a)); assert.ok(G.gana, 'sin animación el cambio de fase es automático');
 });
 ok('la clave del solucionador distingue cajas, pinchos móviles, llaves, giros y fase', () => {
   const E = L.crear(sala(con([[1, 7, 'H'], [3, 7, 'B'], [4, 3, 'M'], [6, 7, 'K']]))), k0 = L.clave(E);
   const A = L.clonar(E); A.cajas[0].x = 4; assert.notStrictEqual(L.clave(A), k0); const B = L.clonar(E); B.moviles[0].x = 5; assert.notStrictEqual(L.clave(B), k0);
   const C = L.clonar(E); C.llaves = 1; assert.notStrictEqual(L.clave(C), k0);
+  const F2 = L.crear(sala(con([[1, 7, 'H'], [4, 7, 'F'], [6, 7, '*']]))), kf = L.clave(F2); const F3 = L.clonar(F2); F3.frag[0].n = 1; assert.notStrictEqual(L.clave(F3), kf, 'las grietas cuentan'); const F4 = L.clonar(F2); F4.gm = 1; assert.notStrictEqual(L.clave(F4), kf, 'las gemas recogidas cuentan');
   const D = L.crear(Object.assign(sala(con([[1, 7, 'H']])), { maxGiros: 3 })), kd = L.clave(D); L.aplicar(D, 'CW'); L.aplicar(D, 'CCW'); assert.notStrictEqual(L.clave(D), kd, 'gastar giros cambia el estado');
+});
+
+console.log('Cristal frágil y gemas de cielo');
+const suelo4 = ['#########', '#H......#', '#.......#', '#.......#', '#FFFFFFF#', '#.......#', '#.......#', '#.......#', '#########'];
+ok('el cristal frágil es sólido: se camina encima y no se atraviesa', () => {
+  const E = L.crear(sala(suelo4)); L.aplicar(E, 'R'); assert.strictEqual(E.hero.y, 3, 'cae y se apoya en el cristal'); assert.strictEqual(L.aplicar(E, 'R').valida, true);
+});
+ok('aterrizar agrieta el cristal; el 2º aterrizaje lo rompe y se sigue cayendo', () => {
+  const E = L.crear(sala(suelo4)); const r = L.aplicar(E, 'R'); assert.strictEqual(E.frag.filter(f => f.n === 1).length, 1, 'la 1ª caída lo agrieta'); assert.ok(r.ev.some(e => e.t === 'fragil' && e.n === 1));
+  const F = L.crear(sala(suelo4)); L.aplicar(F, 'R'); const evs = []; for (let k = 0; k < 2; k++) for (let i = 0; i < 4; i++) { const q = L.aplicar(F, 'CW'); q.ev.forEach(e => evs.push(e)); }
+  assert.ok(evs.some(e => e.t === 'fragil' && e.n === 2), 'se rompe'); assert.ok(F.hero.y > 4, 'el héroe cae por el hueco hasta el suelo de abajo');
+});
+ok('caminar por encima NO agrieta (solo cuenta aterrizar tras caer)', () => {
+  const E = L.crear(sala(suelo4)); L.aplicar(E, 'R'); const n0 = E.frag.reduce((a, f) => a + f.n, 0); for (let i = 0; i < 4; i++) L.aplicar(E, 'R'); assert.strictEqual(E.frag.reduce((a, f) => a + f.n, 0), n0);
+});
+ok('una caja que cae sobre el cristal también lo agrieta; el estado se clona y se deshace', () => {
+  const E = L.crear(sala(con([[3, 1, 'B'], [3, 4, 'F'], [1, 7, 'H']]))); L.aplicar(E, 'R'); assert.strictEqual(E.frag[0].n, 1, 'la caja lo golpeó al caer');
+  const antes = L.clonar(E); L.aplicar(E, 'CW'); L.aplicar(E, 'CW'); L.aplicar(E, 'CW'); L.aplicar(E, 'CW'); assert.ok(E.frag[0].n >= 1); assert.strictEqual(antes.frag[0].n, 1, 'el clon no cambia');
+});
+ok('la gema se recoge al pasar (también cayendo) y no hace falta para ganar', () => {
+  const E = L.crear(sala(con([[2, 1, 'H'], [3, 5, '*'], [6, 7, 'X']]))); const r = L.aplicar(E, 'R'); assert.ok(r.ev.some(e => e.t === 'gema'), 'cayendo por su columna'); assert.strictEqual(E.gm, 1);
+  const F = L.crear(sala(con([[1, 7, 'H'], [6, 7, 'X'], [7, 4, '*']]))); const sol = L.resolver(F); assert.ok(sol && sol.length > 0, 'se gana sin la gema');
+  const todas = L.resolver(L.crear(sala(con([[1, 7, 'H'], [6, 7, 'X'], [7, 4, '*']]))), 90000, false, true); assert.ok(todas && todas.length > sol.length, 'con la gema cuesta más pasos');
+});
+ok('las 3 salas del cristal usan el cristal DE VERDAD: sin él (sólido) no tienen solución y en la solución se rompe', () => {
+  [9, 10, 11].forEach(i => {
+    const d = S.copia(i), sol = L.resolver(L.crear(d)); assert.ok(sol, d.nombre);
+    const solido = S.copia(i); solido.mapa = solido.mapa.map(f => f.split('F').join('#')); assert.ok(!L.resolver(L.crear(solido), 200000), 'si no se rompiera, sin solución en ' + d.nombre);
+    const E = L.crear(S.copia(i)); let rotos = 0; sol.forEach(a => L.aplicar(E, a).ev.forEach(e => { if (e.t === 'fragil' && e.n >= 2) rotos++; })); assert.ok(rotos >= 1, 'en la solución se rompe algún cristal en ' + d.nombre);
+  });
+});
+ok('TODAS las gemas de cada sala se pueden recoger y GANAR (el bonus siempre es alcanzable)', () => {
+  let con = 0; S.salas.forEach((s, i) => { if (s.fases) return; const n = s.mapa.join('').split('*').length - 1; if (!n) return; con++;
+    const sol = L.resolver(L.crear(S.copia(i)), 400000), t = L.resolver(L.crear(S.copia(i)), 400000, false, true); assert.ok(t, 'gemas imposibles en ' + s.nombre); assert.ok(t.length >= sol.length);
+    const F = L.crear(S.copia(i)); t.forEach(a => assert.ok(L.aplicar(F, a).valida)); assert.ok(F.gana && F.gm === (1 << n) - 1, 'recoge las ' + n + ' gemas en ' + s.nombre); });
+  assert.ok(con >= 9, 'hay gemas en al menos 9 salas, hay ' + con);
 });
 
 console.log('Arte del Mundo 4');
