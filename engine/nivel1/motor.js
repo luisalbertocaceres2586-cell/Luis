@@ -237,14 +237,29 @@
     if (CTRL.indexOf(e.code) >= 0) e.preventDefault();
     if (e.code === 'Escape' || e.code === 'KeyP') { if (S.apunta) { S.apunta = null; } else if (!S.fin) S.pausa = !S.pausa; return; }
     if (S.pausa && e.code === 'KeyU' && window.N1hab) { N1hab.abrirDojo(); return; }
+    if (S.pausa && e.code === 'KeyR') { const o2 = { heroe: S.heroeId, dispositivo: S.movil ? 'movil' : 'pc', perfil: S.perfil && window.Perfiles ? Perfiles.obtener(S.perfil.id) : null, onSalir: S.onSalir, onSiguiente: S.onSiguiente, nivel2: S.nivel2 }; iniciar(o2); return; }
     if (S.pausa && e.code === 'KeyQ') { cerrar(); return; }
     if (!keys[e.code]) pulsar(e.code); keys[e.code] = 1; e.stopImmediatePropagation();
   }
   function onKeyUp(e) { if (!S) return; if (keys[e.code]) soltar(e.code); keys[e.code] = 0; if (CTRL.indexOf(e.code) >= 0) { e.preventDefault(); e.stopImmediatePropagation(); } }
-  const ICONO_SONIDO = { x: W / 2 - 24, y: 8, w: 48, h: 46 };   // icono 🔊/🔇 arriba al centro (se dibuja en hud())
-  function alternarSonido() { const mudo = NJAudio.alternar(); S.aviso = { t: 1.4, s: mudo ? '🔇 SONIDO APAGADO' : '🔊 SONIDO ACTIVADO' }; }
-  function onPointer(e) {   // toque o clic sobre un objetivo: lo elige y lanza
-    if (S && cv && window.NJAudio) { const r0 = cv.getBoundingClientRect(), x0 = (e.clientX - r0.left) * W / r0.width, y0 = (e.clientY - r0.top) * H / r0.height, I = ICONO_SONIDO; if (x0 >= I.x && x0 <= I.x + I.w && y0 >= I.y && y0 <= I.y + I.h) { alternarSonido(); return; } }
+  const ICONO_SONIDO = { x: W / 2 - 24, y: 8, w: 48, h: 46 };   // icono sonido arriba al centro (se dibuja en hud())
+  const BTN_PAUSA = { x: W - 68, y: 8, w: 56, h: 46 };
+  function alternarSonido() { const mudo = NJAudio.alternar(); S.aviso = { t: 1.4, s: mudo ? 'SONIDO APAGADO' : 'SONIDO ACTIVADO' }; }
+  function pausaBotones() {
+    const bw = 260, bh = 52, x = W / 2 - bw / 2, y0 = H / 2 + 10;
+    return [
+      { x, y: y0, w: bw, h: bh, t: 'SEGUIR', fn: () => { S.pausa = false; } },
+      { x, y: y0 + 64, w: bw, h: bh, t: 'REINTENTAR', fn: () => { const o2 = { heroe: S.heroeId, dispositivo: S.movil ? 'movil' : 'pc', perfil: S.perfil && window.Perfiles ? Perfiles.obtener(S.perfil.id) : null, onSalir: S.onSalir, onSiguiente: S.onSiguiente, nivel2: S.nivel2 }; iniciar(o2); } },
+      { x, y: y0 + 128, w: bw, h: bh, t: 'SALIR AL MENU', fn: () => cerrar() }
+    ];
+  }
+  function tocarPausa(x, y) { for (const b of pausaBotones()) { if (x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h) { b.fn(); return true; } } return false; }
+  function onPointer(e) {   // toque/clic: pausa, icono sonido, o objetivo
+    if (S && cv) { const r0 = cv.getBoundingClientRect(), x0 = (e.clientX - r0.left) * W / r0.width, y0 = (e.clientY - r0.top) * H / r0.height;
+      if (window.NJAudio) { const I = ICONO_SONIDO; if (x0 >= I.x && x0 <= I.x + I.w && y0 >= I.y && y0 <= I.y + I.h) { alternarSonido(); return; } }
+      const P = BTN_PAUSA; if (!S.eligiendo && !S.fin && x0 >= P.x && x0 <= P.x + P.w && y0 >= P.y && y0 <= P.y + P.h) { S.pausa = !S.pausa; return; }
+      if (S.pausa && tocarPausa(x0, y0)) return;
+    }
     if (!S || S.fin || S.pausa || S.eligiendo) return; const r = cv.getBoundingClientRect(), sp = { x: (e.clientX - r.left) * W / r.width, y: (e.clientY - r.top) * H / r.height }, q = window.N1persp ? N1persp.inv(sp.x, sp.y) : sp, pm = window.N1cam ? N1cam.mundo(q.x, q.y) : q, px = pm.x + S.cam, py = pm.y;   // N1cam.mundo deshace el zoom y el desplazamiento de la cámara
     const est = S.estSel; if (!est) return; const lst = objetivos(est);
     let mejor = null, d = 70; lst.forEach(o => { const dd = Math.hypot(o.x - px, o.y - py); if (dd < d) { d = dd; mejor = o; } }); if (mejor) disparar(mejor, est);
@@ -490,6 +505,7 @@
       p.maestria = S.maestria.estado; p.tutoriales = S.tutoVisto;
       const progresoNivel = /** @type {Nivel1Datos & Nivel2Datos} */ (S.nivel2 ? (p.nivel2 = p.nivel2 || {}) : (p.nivel1 = p.nivel1 || {}));
       if (!S.nivel2 && window.N1ret) progresoNivel.retos = N1ret.resumen();   // retos de ingenio: resueltos, pistas, errores y segundos
+    if (!S.nivel2 && window.N1extra) progresoNivel.extras = N1extra.resumen();
       progresoNivel.plan = S.plan; progresoNivel.semilla = S.plan.semilla; progresoNivel.intentos = (progresoNivel.intentos || 0) + 1; progresoNivel.completados = (progresoNivel.completados || 0) + 1;
       p.estadisticas = p.estadisticas || { aciertos: 0, errores: 0, minutos: 0 }; p.estadisticas.aciertos += S.aciertos; p.estadisticas.errores += S.errores; p.estadisticas.minutos += Math.round(seg / 6) / 10;
       p.progreso = p.progreso || { fase: 'easy', nivel: 0, puntos: 0 }; p.progreso.puntos += S.pergaminos * 10 + S.aciertos * 50;
@@ -976,7 +992,13 @@
       cx.font = '16px Inter,system-ui,sans-serif'; cx.fillStyle = '#fff'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText(t.txt, W / 2, by + 74); cx.restore();
       if (img.sensei) { const sw = 84, sh = img.sensei.height * sw / img.sensei.width; sprite(img.sensei, bx - sw + 14, by + 104 - sh, sw, sh); }
     }
-    if (S.pausa) { cx.fillStyle = 'rgba(8,3,24,.75)'; cx.fillRect(0, 0, W, H); cx.fillStyle = '#ffc93c'; cx.font = '44px Lilita One,Inter,sans-serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText('PAUSA', W / 2, H / 2 - 20); cx.font = '18px Inter,system-ui,sans-serif'; cx.fillStyle = '#fff'; cx.fillText('ESC para seguir · U: Dojo (mejorar poderes 🔱) · Q para salir al menú', W / 2, H / 2 + 30); if (window.NJAudio) { cx.font = '16px Inter,system-ui,sans-serif'; cx.fillStyle = '#ffe27a'; cx.fillText((NJAudio.silenciado() ? '🔇 Sonido apagado' : '🔊 Sonido activado') + ' · M para cambiar', W / 2, H / 2 + 64); } }
+    if (S.pausa) {
+      cx.fillStyle = 'rgba(8,3,24,.78)'; cx.fillRect(0, 0, W, H);
+      cx.fillStyle = '#ffc93c'; cx.font = '52px Lilita One,Inter,sans-serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText('PAUSA', W / 2, H / 2 - 120);
+      pausaBotones().forEach((b, i) => { caja(b.x, b.y, b.w, b.h, 14, i===0?'rgba(255,201,60,.24)':'rgba(255,255,255,.08)', i===0?'#ffc93c':'rgba(255,255,255,.35)'); cx.font = '22px Lilita One,Inter,sans-serif'; cx.fillStyle = i===0?'#ffe27a':'#fff'; cx.textAlign='center'; cx.textBaseline='middle'; cx.fillText(b.t, b.x+b.w/2, b.y+b.h/2+1); });
+      cx.font = '16px Inter,system-ui,sans-serif'; cx.fillStyle = '#d9d2ff'; cx.textAlign='center'; cx.fillText('ESC/P seguir · R reintentar · U dojo · M sonido · Q salir', W / 2, H / 2 + 220);
+      if (window.NJAudio) { cx.fillStyle = '#ffe27a'; cx.fillText(NJAudio.silenciado() ? 'Sonido: apagado' : 'Sonido: activado', W / 2, H / 2 + 248); }
+    }
   }
 
   window.Nivel1 = { iniciar, cerrar, _estado: () => S, _debug: { G, DT, paso: n => { for (let i = 0; i < (n || 1); i++) paso(DT); }, keys } };
