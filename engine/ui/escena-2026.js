@@ -1,4 +1,4 @@
-/* Escena 2026 del menú: arma las capas con los sprites de assets/intro-2026 dentro de #m26bg (creado por menu-2026.js).
+﻿/* Escena 2026 del menú: arma las capas con los sprites de assets/intro-2026 dentro de #m26bg (creado por menu-2026.js).
    Escena viva: parallax con mouse, dedo y giroscopio, y una onda de luz al tocar el fondo (enciende faroles, luna y árboles). */
 (function(){
 'use strict';
@@ -12,9 +12,10 @@ add('isle i1','isla_mediana');add('isle i2','isla_pequena');
 add('temple','templo');
 add('tree t1','sakura_grande');add('tree t2','sakura_pequeno');
 add('lamp l1','farol');add('lamp l2','farol');
-for(let i=0;i<14;i++){const p=add('petal','petalo');p.style.left=(Math.random()*100)+'%';
-  p.style.setProperty('--s',(9+Math.random()*13)+'px');p.style.setProperty('--dur',(9+Math.random()*9)+'s');p.style.setProperty('--dl',(-Math.random()*16)+'s');
-  p.style.setProperty('--dx',((Math.random()-.2)*220)+'px');p.style.setProperty('--rot',((Math.random()-.5)*900)+'deg');}
+const flare=document.createElement('div');flare.className='flare';sc.appendChild(flare);
+for(let i=0;i<22;i++){const p=add('petal','petalo');p.style.left=(Math.random()*100)+'%';
+  p.style.setProperty('--s',(8+Math.random()*16)+'px');p.style.setProperty('--dur',(8+Math.random()*10)+'s');p.style.setProperty('--dl',(-Math.random()*16)+'s');
+  p.style.setProperty('--dx',((Math.random()-.2)*240)+'px');p.style.setProperty('--rot',((Math.random()-.5)*900)+'deg');}
 const vg=bg.querySelector('.vg');bg.insertBefore(sc,vg||null);
 /* ---------- escena viva ---------- */
 const calm=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -24,7 +25,7 @@ const coarse=matchMedia('(pointer:coarse)').matches;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const rnd=(a,b)=>a+Math.random()*(b-a);
 const visible=()=>!html.classList.contains('ipActive')&&bg.getClientRects().length>0;
-/* tx/ty: puntero o dedo · gx/gy: giroscopio · kx/ky: empujón al tocar · cx/cy: lo que se ve (suavizado). Rango -1..1 */
+/* tx/ty: puntero o dedo — gx/gy: giroscopio — kx/ky: empujón al tocar — cx/cy: lo que se ve (suavizado). Rango -1..1 */
 let tx=0,ty=0,gx=0,gy=0,kx=0,ky=0,cx=0,cy=0,raf=0;
 function paso(){
   raf=0;
@@ -73,9 +74,9 @@ if(!ios)pedirGiro();
 /* onda de luz: un toque al fondo (no a un botón) lanza un anillo de luz; al llegar a cada pieza la enciende */
 const INTER='button,a,input,select,textarea,label,summary,[role="button"],[onclick]';
 const LUCES={
-  lamp:['drop-shadow(0 0 22px rgba(255,190,80,.55)) brightness(1)','drop-shadow(0 0 60px rgba(255,215,120,1)) brightness(2.2)'],
-  moon:['drop-shadow(0 0 40px rgba(150,190,255,.65)) brightness(1)','drop-shadow(0 0 90px rgba(190,225,255,1)) brightness(1.5)'],
-  tree:['drop-shadow(0 0 30px rgba(255,100,190,.25)) brightness(1)','drop-shadow(0 0 60px rgba(255,130,210,.9)) brightness(1.35)']
+  lamp:['drop-shadow(0 0 24px rgba(255,190,80,.6)) brightness(1)','drop-shadow(0 0 70px rgba(255,220,130,1)) brightness(2.35)'],
+  moon:['drop-shadow(0 0 50px rgba(150,190,255,.72)) brightness(1)','drop-shadow(0 0 110px rgba(200,230,255,1)) brightness(1.6)'],
+  tree:['drop-shadow(0 0 36px rgba(255,100,190,.28)) brightness(1)','drop-shadow(0 0 70px rgba(255,140,220,.95)) brightness(1.4)']
 };
 const petalo=A+'petalo.webp';
 let ultima=0;
