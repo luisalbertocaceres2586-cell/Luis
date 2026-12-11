@@ -27,6 +27,8 @@
     creditos: [
       // { rol: 'Música', nombre: 'Nombre del autor o de la pista', licencia: 'CC BY 4.0', enlace: 'https://…' },
       { rol: 'Tipografías', nombre: 'Inter (Rasmus Andersson) y Lilita One (Juan Montoreano)', licencia: 'SIL Open Font License 1.1', nota: 'incluidas en el propio juego (assets/fonts), sin pedirlas a terceros' },
+      { rol: 'Motor de juego 2D', nombre: 'Phaser 3.80.1 (Photon Storm)', licencia: 'MIT', nota: 'engine/vendor/phaser.min.js' },
+      { rol: 'Gráficos 3D', nombre: 'three.js (Three.js Authors)', licencia: 'MIT', nota: 'engine/vendor/three.min.js' },
       { rol: 'Programación', nombre: 'Desarrollada con la ayuda de Claude, un asistente de inteligencia artificial de Anthropic' }
     ]
   };

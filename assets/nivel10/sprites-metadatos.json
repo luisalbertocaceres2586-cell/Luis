@@ -982,44 +982,6 @@
    "usado_en": "por definir"
   },
   {
-   "ruta": "items/item_pergamino_remolino.png",
-   "grupo": "Mundo 10 · ítems y recompensas",
-   "nombre": "Pergamino con emblema de remolino",
-   "descripcion": "Pergamino con borlas rojas y un emblema de remolino con hoja. Ojo: el símbolo se parece al de una serie de anime conocida; revisar antes de publicar.",
-   "uso": "Pergamino de misión o habilidad (sin usar).",
-   "etiquetas": [
-    "item",
-    "pergamino",
-    "remolino",
-    "emblema"
-   ],
-   "tamano_px": [
-    402,
-    425
-   ],
-   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal (hoja 7 de 7, diciembre 2026); recortado de la hoja original en assets/_originales/nivel10/",
-   "usado_en": "por definir"
-  },
-  {
-   "ruta": "items/item_bandana_ninja.png",
-   "grupo": "Mundo 10 · ítems y recompensas",
-   "nombre": "Bandana ninja",
-   "descripcion": "Bandana negra con placa metálica con emblema de remolino y cintas rojas. Ojo: el emblema se parece al de una serie de anime conocida; revisar antes de publicar.",
-   "uso": "Accesorio de personaje o insignia (sin usar).",
-   "etiquetas": [
-    "item",
-    "bandana",
-    "ninja",
-    "accesorio"
-   ],
-   "tamano_px": [
-    387,
-    346
-   ],
-   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal (hoja 7 de 7, diciembre 2026); recortado de la hoja original en assets/_originales/nivel10/",
-   "usado_en": "por definir"
-  },
-  {
    "ruta": "items/item_pocion_morada.png",
    "grupo": "Mundo 10 · ítems y recompensas",
    "nombre": "Poción morada ninja",

@@ -19,7 +19,6 @@ const rayo   = BancoArte.obtener('nivel10-obstaculos-bomba-rayo');
 o directamente `new Image().src = 'assets/nivel10/obstaculos/bomba_rayo.png'` (`webp.js` sirve el `.webp` si existe).
 
 ## Aviso de propiedad intelectual
-`items/item_pergamino_remolino.png` e `items/item_bandana_ninja.png` llevan un emblema de remolino con hoja que se parece al de una serie de anime conocida.
 Están guardados pero **no se usan en el juego**; conviene reemplazar el emblema antes de publicarlos.
 
 ## Inventario
@@ -76,8 +75,6 @@ Están guardados pero **no se usan en el juego**; conviene reemplazar el emblema
 | `interfaz/interfaz_caja_regalo.png` | **Caja de regalo.** Caja azul con estrellas, cintas y lazo dorado. | Premio sorpresa, regalo diario. | 376×434 |
 | `items/item_corona_gema_laurel.png` | **Gema dorada con corona y laureles.** Gema amarilla facetada con corona de oro y ramas de laurel doradas. | Insignia de campeón o rango máximo. | 428×417 |
 | `items/item_gato_maneki_neko.png` | **Gato de la suerte (maneki-neko).** Gato blanco sentado en cojín rojo, con la pata levantada y una moneda dorada. | Amuleto de suerte, bonus o mascota. | 342×425 |
-| `items/item_pergamino_remolino.png` | **Pergamino con emblema de remolino.** Pergamino con borlas rojas y un emblema de remolino con hoja. Ojo: el símbolo se parece al de una serie de anime conocida; revisar antes de publicar. | Pergamino de misión o habilidad (sin usar). | 402×425 |
-| `items/item_bandana_ninja.png` | **Bandana ninja.** Bandana negra con placa metálica con emblema de remolino y cintas rojas. Ojo: el emblema se parece al de una serie de anime conocida; revisar antes de publicar. | Accesorio de personaje o insignia (sin usar). | 387×346 |
 | `items/item_pocion_morada.png` | **Poción morada ninja.** Frasco morado con corcho, humo violeta y etiqueta dorada con shuriken. | Poción de poder o invisibilidad. | 410×418 |
 | `items/item_corazon_aura_dorada.png` | **Corazón con aura dorada.** Corazón rojo brillante rodeado de anillos de luz dorada. | Vida extra o revivir. | 392×356 |
 | `items/item_diamante_destellos.png` | **Diamante con destellos.** Diamante azul con cuatro destellos alrededor. | Moneda premium o recompensa. | 364×414 |
