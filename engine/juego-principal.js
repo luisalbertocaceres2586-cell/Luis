@@ -4,7 +4,7 @@
 
 'use strict';
 /* ═══════════════════════════════════════════════════
-   MATES CON EL PROFE LUIS — v10
+   MATES NINJA — v10
    • Salto normal (alcanza primera plataforma)
    • 15 preguntas por nivel
    • 10 niveles normales + pantalla victoria + modo difícil
@@ -243,11 +243,6 @@ document.addEventListener('keyup',e=>{ K[e.key]=0;K[e.code]=0; });
 // Better feel: snappier gravity, wider speed range
 const GRAV       = 0.68;   // slightly lighter gravity = floatier, better platforming
 
-// ── REAL MARIO SPRITE ART (provided by Profe Luis) — replaces the vector-drawn
-// Mario body. Canonical orientation is facing RIGHT; drawPlayer's existing
-// facing<0 canvas flip mirrors it for walking left, same as before.
-const marioSpriteIdle=new Image(); marioSpriteIdle.src='assets/embebidas/14cc8978d9.png';
-const marioSpriteWalk=new Image(); marioSpriteWalk.src='assets/embebidas/cd72de211a.png';
 const ninjaSpriteIdle=new Image(); ninjaSpriteIdle.src='assets/embebidas/6c2b4e19d2.png';
 const pinkNinjaSpriteIdle=new Image(); pinkNinjaSpriteIdle.src='assets/embebidas/b87cf8098e.png';
 // ── NINJA SPRITE ASSETS (real extracted frames, replaces lean-hack animation) ──
@@ -1270,12 +1265,12 @@ function gdInit(){
   _gdY=_gdFloor-30;
   _gdObstacles=_gdBuildTrack(W+260, isBonus);
   if(isBonus){
-    spawnTfx(W/2-160,H*.32,'🟦 GEOMARIO DASH — BONUS','#FFD700','clamp(13px,2.5vw,20px)');
+    spawnTfx(W/2-160,H*.32,'🟦 NINJA DASH — BONUS','#FFD700','clamp(13px,2.5vw,20px)');
     setTimeout(()=>spawnTfx(W/2-140,H*.44,'¡Recoge poderes y llega a la META! Sin preguntas 🎉','#AAFFCC','clamp(8px,1.4vw,11px)'),600);
     // Spawn many sky powers immediately for the bonus level
     setTimeout(()=>{for(let i=0;i<5;i++) setTimeout(()=>spawnSkyItem(),i*400);},1000);
   } else {
-    spawnTfx(W/2-140,H*.32,'🟦 GEOMARIO DASH','#00FFCC','clamp(15px,3vw,24px)');
+    spawnTfx(W/2-140,H*.32,'🟦 NINJA DASH','#00FFCC','clamp(15px,3vw,24px)');
     setTimeout(()=>spawnTfx(W/2-120,H*.44,'SALTA ↑  |  responde con 1·2·3·4','#FFFFFF','clamp(9px,1.6vw,13px)'),600);
   }
   tone(523,'square',.15,.3,0);tone(784,'square',.12,.3,.15);tone(1047,'square',.1,.3,.3);
@@ -1597,7 +1592,7 @@ function gdRender(){
     CX.globalAlpha=Math.min(1,_gdIntro/50);
     CX.shadowColor=c2;CX.shadowBlur=28;CX.fillStyle=c2;
     CX.font=`bold ${Math.floor(W*.028)}px monospace`;CX.textAlign='center';
-    CX.fillText('🟦 GEOMARIO DASH 🟦',W/2,H*.37);
+    CX.fillText('🟦 NINJA DASH 🟦',W/2,H*.37);
     CX.shadowBlur=0;CX.fillStyle='rgba(255,255,255,.9)';
     CX.font=`${Math.floor(W*.014)}px monospace`;
     CX.fillText('↑ ESPACIO = saltar obstáculos',W/2,H*.50);
@@ -8156,7 +8151,7 @@ document.getElementById('btnWHome').addEventListener('click',()=>{GS.totalScore=
   });
 })();
 
-console.log('★ MATES CON EL PROFE LUIS v10 — listo!');
+console.log('★ MATES NINJA v10 — listo!');
 
 // ── EPIC CINEMATIC INTRO BACKGROUND ANIMATION ──
 (function(){
