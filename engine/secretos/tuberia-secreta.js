@@ -1,13 +1,13 @@
-/* engine/secretos — Tubería secreta del Nivel 1 🟢
-   Hay una tubería distinta a las demás: de vez en cuando suelta una chispa dorada. Párate junto a ella y mantén ⬇
+/* engine/secretos — Columna secreta del Nivel 1 🟢
+   Hay una columna de piedra distinta a las demás: de vez en cuando suelta una chispa dorada. Párate junto a ella y mantén ⬇
    (S o el botón BAJAR) un momento: te lleva a una SALA SECRETA con lluvia de monedas, +1 vida y puntos.
    Solo se puede usar una vez por partida. */
 (function(){
 if(!window.NinjaMods)return;
 const U=()=>NinjaMods.util;
-const TUBO=5;                       // número de tubería (la 6.ª de izquierda a derecha)
-NinjaMods.register({id:'tuberia-secreta',carpeta:'secretos',nombre:'Tubería secreta (Nivel 1)',
- desc:'Secreto: una tubería escondida suelta chispas doradas. Mantén ⬇ junto a ella para entrar a una sala de tesoros.',
+const TUBO=5;                       // número de columna (la 6.ª de izquierda a derecha)
+NinjaMods.register({id:'tuberia-secreta',carpeta:'secretos',nombre:'Columna secreta (Nivel 1)',
+ desc:'Secreto: una columna escondida suelta chispas doradas. Mantén ⬇ junto a ella para entrar a una sala de tesoros.',
  init(){
   let hold=0,usada=false,sala=null,chispa=0;
   const MAX=70;

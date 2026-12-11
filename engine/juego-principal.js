@@ -4,7 +4,7 @@
 
 'use strict';
 /* ═══════════════════════════════════════════════════
-   MATES CON EL PROFE LUIS — v10
+   MATES NINJA — v10
    • Salto normal (alcanza primera plataforma)
    • 15 preguntas por nivel
    • 10 niveles normales + pantalla victoria + modo difícil
@@ -243,9 +243,6 @@ document.addEventListener('keyup',e=>{ K[e.key]=0;K[e.code]=0; });
 // Better feel: snappier gravity, wider speed range
 const GRAV       = 0.68;   // slightly lighter gravity = floatier, better platforming
 
-// ── REAL MARIO SPRITE ART (provided by Profe Luis) — replaces the vector-drawn
-// Mario body. Canonical orientation is facing RIGHT; drawPlayer's existing
-// facing<0 canvas flip mirrors it for walking left, same as before.
 const ninjaSpriteIdle=new Image(); ninjaSpriteIdle.src='assets/embebidas/6c2b4e19d2.png';
 const pinkNinjaSpriteIdle=new Image(); pinkNinjaSpriteIdle.src='assets/embebidas/b87cf8098e.png';
 // ── NINJA SPRITE ASSETS (real extracted frames, replaces lean-hack animation) ──
@@ -323,14 +320,14 @@ const _SPR_B64={
   'en_cloud_enemy':'assets/embebidas/97ed4d5029.png',
   'en_thunder_enemy':'assets/embebidas/9db606382b.png',
   'en_buzzy':'assets/embebidas/79c8195f3b.png',
-  'en_koopa':'assets/embebidas/452f298bb9.png',
-  'en_tubeGoomba':'assets/embebidas/04387bc434.png',
+  'en_koopa':'assets/embebidas/278e40de43.png',
+  'en_tubeGoomba':'assets/embebidas/5c6c325d44.png',
   'fx_comet_orange1':'assets/embebidas/7b51d44abb.png',
   'fx_comet_orange2':'assets/embebidas/718acd57e2.png',
   'fx_comet_blue':'assets/embebidas/57e5edf8c5.png',
   'fx_comet_purple1':'assets/embebidas/9e868500a5.png',
   'fx_comet_purple2':'assets/embebidas/60576b25f9.png',
-  'fx_star':'assets/embebidas/9b570ce5b3.png',
+  'fx_star':'assets/nivel3/arte/monedas/shuriken.png',
   'fx_bubble':'assets/embebidas/cbfb28caf3.png',
   'fx_explosion1':'assets/embebidas/40a9d56099.png',
   'fx_explosion2':'assets/embebidas/3f59e7b68e.png',
@@ -703,12 +700,12 @@ const NJ = {
   }
 };
 // ── AREA 1 ENEMY SPRITES (real art, replaces procedural goomba/koopa) ──
-const _BE_mushroom='assets/embebidas/1c92e446e0.png';
+const _BE_mushroom='assets/embebidas/5c6c325d44.png';   // fantasma (antes: hongo)
 const _BE_snail='assets/embebidas/2000a9a47a.png';
 const _BE_bat='assets/embebidas/e407d1e4a9.png';
 const _BE_boar='assets/embebidas/16fa78f0df.png';
 const _BE_bee='assets/embebidas/ea2563e626.png';
-const _BE_turtle='assets/embebidas/b27fbb0291.png';
+const _BE_turtle='assets/embebidas/278e40de43.png';     // esqueleto (antes: tortuga)
 const EN1 = {
   mushroom:_img(_BE_mushroom),
   snail:_img(_BE_snail),
@@ -717,11 +714,6 @@ const EN1 = {
   bee:_img(_BE_bee),
   turtle:_img(_BE_turtle),
 };
-// ── AREA 1 TERRAIN TILES (real art — pipe / ground block / platform block) ──
-const _BT_pipeTile='assets/embebidas/267b379abf.png';
-const _BT_groundTile='assets/embebidas/b93a1381b0.png';
-const _BT_platTile='assets/embebidas/47910077c8.png';
-const PRAIRIE_TILES = { pipe:_img(_BT_pipeTile), ground:_img(_BT_groundTile), plat:_img(_BT_platTile) };
 // ── AREA 1 v2 — Japanese/ninja temple tileset (real art) ──
 const _BJ_njGround='assets/embebidas/f0c064a7f3.png';
 const _BJ_njPlatLong='assets/embebidas/4f23fb188a.png';
@@ -756,7 +748,7 @@ const _BPW_bounce='assets/embebidas/82f2445ce8.png';
 const _BPW_rainbowstorm='assets/embebidas/432dbeb9de.png';
 const _BPW_lightning_storm='assets/embebidas/b5ff6f012e.png';
 const _BPW_aura='assets/embebidas/ee4cc57cb2.png';
-// Power drop icons — real badge art (by Profe Luis), one per power type;
+// Power drop icons — real badge art, one per power type;
 // POWER_ICONS[type] is looked up in drawSkyItems() and falls back to the
 // plain emoji-in-circle rendering for any type not illustrated yet.
 const _BPW_superjump='assets/embebidas/db536e0389.png';
@@ -776,7 +768,7 @@ const _BPW_freeze='assets/embebidas/c3df555058.png';
 const _BPW_berserker='assets/embebidas/86c3af3a41.png';
 const _BPW_giant='assets/embebidas/845da583b0.png';
 const _BPW_crown='assets/embebidas/2e07d7f4c8.png';
-const _BPW_star='assets/embebidas/0e89a918ef.png';
+const _BPW_star='assets/embebidas/c891e37bcc.png';   // aura de sombra (antes: estrella)
 const _BPW_life='assets/embebidas/a45bd20b0f.png';
 const _BPW_meteor='assets/embebidas/daf17530a3.png';
 const POWER_ICONS = {
@@ -1268,12 +1260,12 @@ function gdInit(){
   _gdY=_gdFloor-30;
   _gdObstacles=_gdBuildTrack(W+260, isBonus);
   if(isBonus){
-    spawnTfx(W/2-160,H*.32,'🟦 GEOMARIO DASH — BONUS','#FFD700','clamp(13px,2.5vw,20px)');
+    spawnTfx(W/2-160,H*.32,'🟦 NINJA DASH — BONUS','#FFD700','clamp(13px,2.5vw,20px)');
     setTimeout(()=>spawnTfx(W/2-140,H*.44,'¡Recoge poderes y llega a la META! Sin preguntas 🎉','#AAFFCC','clamp(8px,1.4vw,11px)'),600);
     // Spawn many sky powers immediately for the bonus level
     setTimeout(()=>{for(let i=0;i<5;i++) setTimeout(()=>spawnSkyItem(),i*400);},1000);
   } else {
-    spawnTfx(W/2-140,H*.32,'🟦 GEOMARIO DASH','#00FFCC','clamp(15px,3vw,24px)');
+    spawnTfx(W/2-140,H*.32,'🟦 NINJA DASH','#00FFCC','clamp(15px,3vw,24px)');
     setTimeout(()=>spawnTfx(W/2-120,H*.44,'SALTA ↑  |  responde con 1·2·3·4','#FFFFFF','clamp(9px,1.6vw,13px)'),600);
   }
   tone(523,'square',.15,.3,0);tone(784,'square',.12,.3,.15);tone(1047,'square',.1,.3,.3);
@@ -1595,7 +1587,7 @@ function gdRender(){
     CX.globalAlpha=Math.min(1,_gdIntro/50);
     CX.shadowColor=c2;CX.shadowBlur=28;CX.fillStyle=c2;
     CX.font=`bold ${Math.floor(W*.028)}px monospace`;CX.textAlign='center';
-    CX.fillText('🟦 GEOMARIO DASH 🟦',W/2,H*.37);
+    CX.fillText('🟦 NINJA DASH 🟦',W/2,H*.37);
     CX.shadowBlur=0;CX.fillStyle='rgba(255,255,255,.9)';
     CX.font=`${Math.floor(W*.014)}px monospace`;
     CX.fillText('↑ ESPACIO = saltar obstáculos',W/2,H*.50);
@@ -1694,7 +1686,7 @@ function drawTurboTrail(){
 }
 function drawXPBar(){
   if(!GS.running) return;
-  // Ninja plaque frame (by Profe Luis) drawn over a canvas-filled progress
+  // Ninja plaque frame drawn over a canvas-filled progress
   // track — the plaque's own PNG has a transparent cut-out where the track
   // goes, so the fill we draw first is only visible through that cut-out.
   const barW = Math.min(W*0.52, 480);
@@ -3038,7 +3030,7 @@ function showPowerChooser(){
     {type:'life',   emoji:'🍄',color:'#00FF88',desc:'+1 VIDA EXTRA',dur:0,category:'safe'},
     {type:'shield', emoji:'🛡️',color:'#88FF88',desc:'ESCUDO PROTECTOR 5s',dur:300,category:'safe'},
     {type:'magnet', emoji:'🧲',color:'#FFD700',desc:'IMÁN DE MONEDAS 15s',dur:900,category:'safe'},
-    {type:'star',   emoji:'🌟',color:'#FFFF00',desc:'INVENCIBLE 6s',dur:360,category:'safe'},
+    {type:'star',   emoji:'🔰',color:'#FFFF00',desc:'INVENCIBLE 6s',dur:360,category:'safe'},
   ];
   opts.push({...safePool[rnd(0,safePool.length-1)],category:'safe'});
   usedTypes.add(opts[0].type);
@@ -3135,7 +3127,7 @@ function spawnSkyItem(){
     item={type:'life',emoji:'🍄',color:'#00FF88',desc:'+1 VIDA'};
   } else if(pick==='star'){
     _skyBudget.star++;
-    item={type:'star',emoji:'🌟',color:'#FFFF00',desc:'INVENCIBLE 6s!'};
+    item={type:'star',emoji:'🔰',color:'#FFFF00',desc:'INVENCIBLE 6s!'};
   } else if(pick==='speed'){
     _skyBudget.speed = (_skyBudget.speed||0)+1;
     item={type:'speed',emoji:'💨',color:'#00FFFF',desc:'SÚPER VELOCIDAD 6s!'};
@@ -4543,7 +4535,7 @@ function renderBg(lv){
     const co=(t*.025)%W;
     const _n1=N1.ok(); if(_n1) N1.draw(Date.now());
     if(!_n1){
-    // Full moon — real painted art (by Profe Luis), soft glow rings kept
+    // Full moon — real painted art, soft glow rings kept
     // behind it for the same atmospheric halo the old vector version had
     const moonX=W*.82, moonY=H*.14;
     CX.save();
@@ -4580,7 +4572,7 @@ function renderBg(lv){
     });
     CX.restore();
 
-    // Drifting clouds — 3 parallax layers, real painted art (by Profe Luis)
+    // Drifting clouds — 3 parallax layers, real painted art
     // cycled through 6 variants so the sky doesn't feel like one cloud
     // copy-pasted everywhere; falls back to the old vector blobs if the
     // art hasn't finished loading yet.
@@ -4639,8 +4631,8 @@ function renderBg(lv){
       CX.restore();
     }
 
-    // Sakura petals drifting near the ground — real painted petals (by
-    // Profe Luis), cycled through 7 variants and gently rotating; falls
+    // Sakura petals drifting near the ground — real painted petals
+    // cycled through 7 variants and gently rotating; falls
     // back to plain pink ellipses if the art isn't loaded yet
     CX.save();
     const flCo=(t*.015)%W;
@@ -4666,7 +4658,7 @@ function renderBg(lv){
     CX.globalAlpha=1;CX.restore();
 
     // Fireflies drifting near the ground — small ambient glow points,
-    // real art (by Profe Luis) reused per firefly and gently bobbing
+    // real art reused per firefly and gently bobbing
     if(!window._prairieFireflies)window._prairieFireflies=Array.from({length:7},()=>({x:Math.random(),yBase:0.62+Math.random()*.3,spd:0.15+Math.random()*.2,ph:Math.random()*Math.PI*2}));
     if(PRAIRIE_SKY.fireflies.complete && PRAIRIE_SKY.fireflies.naturalWidth>0){
       CX.save();
@@ -5685,7 +5677,7 @@ function render(){
     }
   }
 
-  // ── FOREGROUND GRASS ── real painted grass (by Profe Luis), drawn as
+  // ── FOREGROUND GRASS ── real painted grass, drawn as
   // the very last thing so it sits IN FRONT of the player/enemies —
   // ground-level "closer than the camera" depth that nothing else in the
   // scene provides. Tiled across the screen width, anchored to the ground.
@@ -7784,7 +7776,7 @@ function showWinHard(){
     `👑 ¡${GS.name.toUpperCase()}, ERES EL MAESTRO SUPREMO!${ngLabel}<br><br>`+
     `¡Venciste la Sesión 2 y derrotaste al Boss Final en El Trono del Caos! 💀🔥<br>`+
     `¡Dominas TODAS las tablas de multiplicar! 🧮⭐<br><br>`+
-    `¡El Profe Luis está muy orgulloso de ti! 🎉`;
+    `¡Tu sensei está muy orgulloso de ti! 🎉`;
   document.getElementById('winSc').textContent=GS.totalScore.toLocaleString();
   document.getElementById('winRnk').textContent=`#${rank}`;
   document.getElementById('winExtra').textContent='👑 ¡CAMPEÓN SUPREMO — PUNTAJE GUARDADO!';
@@ -8154,7 +8146,7 @@ document.getElementById('btnWHome').addEventListener('click',()=>{GS.totalScore=
   });
 })();
 
-console.log('★ MATES CON EL PROFE LUIS v10 — listo!');
+console.log('★ MATES NINJA v10 — listo!');
 
 // ── EPIC CINEMATIC INTRO BACKGROUND ANIMATION ──
 (function(){

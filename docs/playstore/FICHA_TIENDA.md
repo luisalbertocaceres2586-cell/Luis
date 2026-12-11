@@ -19,9 +19,9 @@
 >
 > Ideal para estudiantes de primaria y para practicar en casa o en clase.
 
-- **Etiquetas/categoría:** Juegos → Educativos (o Aventura). Correo de contacto: *(el tuyo)*.
-- **Política de privacidad (URL):** `https://TU-DOMINIO/privacidad.html`
-- **URL de eliminación de cuenta/datos:** `https://TU-DOMINIO/eliminar-cuenta.html`
+- **Etiquetas/categoría:** Juegos → Educativos (o Aventura). Correo de contacto: luis2586ac@gmail.com.
+- **Política de privacidad (URL):** `https://luisalbertocaceres2586-cell.github.io/Luis/privacidad.html`
+- **URL de eliminación de cuenta/datos:** `https://luisalbertocaceres2586-cell.github.io/Luis/eliminar-cuenta.html`
 - Si dices «Sin anuncios ni compras», debe ser cierto el día que publiques.
 
 ## Gráficos
