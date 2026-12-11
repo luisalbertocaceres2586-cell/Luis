@@ -1,0 +1,105 @@
+/* engine/ui — Pantalla "¿Quién juega?" PRO: tarjetas grandes por jugador (retrato + insignia del héroe), nombre siempre visible,
+   botón ELEGIR MUNDO grande y legible, y pie con acciones cómodas para el dedo.
+   Aditivo: se carga DESPUÉS de perfil-2026.css y menu-2026.css; el marco de cristal (panel_cristal.webp) se conserva.
+   El HTML lo arma engine/nivel1/perfil-ui.js (vistaLista / vistaCrear). Selectores largos a propósito (ganan a los !important de perfil-2026). */
+
+html body #pfOverlay{padding:clamp(8px,2vw,24px);align-items:center}
+html body #pfOverlay .pf-card.pf-card-s{display:flex;flex-direction:column;gap:12px;width:min(960px,97vw);max-width:min(960px,97vw)!important;min-height:0!important;max-height:96vh!important;max-height:96dvh!important;overflow:hidden;padding:4px 12px 12px!important}
+
+/* ── Encabezado ── */
+html body #pfOverlay .pf-orn{display:block;margin:0 auto -6px;height:clamp(26px,5vh,46px);width:auto;max-width:72%;object-fit:contain;filter:drop-shadow(0 3px 6px rgba(0,0,0,.5));flex:none}
+html body #pfOverlay .pf-card-s h2{margin:0;font-size:clamp(26px,3.6vw,38px)!important;line-height:1.1;letter-spacing:.04em;flex:none}
+html body #pfOverlay .pf-card-s .pf-sub{margin:0!important;font-size:clamp(13px,1.7vw,17px)!important;flex:none}
+html body #pfOverlay .pf-div{display:block;margin:0 auto;height:18px;width:auto;opacity:.9;flex:none}
+
+/* ── Lista de jugadores: tarjetas grandes, hacen scroll solas si hay muchas ── */
+html body #pfOverlay .pf-card-s .pf-lista{align-self:stretch;width:100%;box-sizing:border-box;flex:1 1 auto;min-height:0;max-height:none!important;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,266px),1fr));justify-content:center;align-content:start;gap:14px;margin:0;padding:4px 6px 8px}
+html body #pfOverlay .pf-jug{position:relative;display:flex;align-items:stretch;gap:clamp(10px,1.6vw,18px);padding:12px 14px 12px 10px;border-radius:22px;
+  border:1.5px solid color-mix(in srgb,var(--c,#f6c768) 52%,transparent);
+  background:radial-gradient(ellipse at 18% 45%,color-mix(in srgb,var(--c,#f6c768) 28%,transparent),transparent 64%),linear-gradient(150deg,rgba(28,22,70,.94),rgba(8,12,38,.96));
+  box-shadow:0 10px 24px rgba(0,0,0,.38),inset 0 1px rgba(255,255,255,.1)}
+html body #pfOverlay .pf-jug:only-child{max-width:460px;width:100%;justify-self:center}
+html body #pfOverlay .pf-jug.act{box-shadow:0 0 0 2px color-mix(in srgb,var(--c,#f6c768) 75%,white),0 0 24px color-mix(in srgb,var(--c,#f6c768) 50%,transparent),0 10px 24px rgba(0,0,0,.38)}
+
+/* retrato: insignia del héroe de fondo + sprite en pose "listo" */
+html body #pfOverlay .pf-jug-av{position:relative;flex:none;width:clamp(84px,13vw,124px);min-height:120px}
+html body #pfOverlay .pf-jug-av .ins{position:absolute;left:50%;top:54%;width:124%;max-width:none;transform:translate(-50%,-50%);opacity:.4;pointer-events:none}
+html body #pfOverlay .pf-jug-av .her{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 6px 8px rgba(0,0,0,.55))}
+
+/* datos: el NOMBRE va primero y nunca queda tapado por botones */
+html body #pfOverlay .pf-jug-cu{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:9px}
+html body #pfOverlay .pf-jug-top{display:flex;align-items:flex-start;gap:8px}
+html body #pfOverlay .pf-jug-nm{flex:1;min-width:0}
+html body #pfOverlay .pf-jug-nm b{display:block;font:900 clamp(18px,2.3vw,23px)/1.15 Inter,system-ui,sans-serif;letter-spacing:.04em;color:#fff;overflow-wrap:anywhere;text-shadow:0 2px 6px rgba(0,0,0,.55)}
+html body #pfOverlay .pf-jug-nm small{display:block;margin-top:3px;font:800 11px/1.2 Inter,system-ui,sans-serif;letter-spacing:.14em;color:color-mix(in srgb,var(--c,#f6c768) 55%,white)}
+html body #pfOverlay .pf-jug-tools{display:flex;gap:6px;flex:none}
+html body #pfOverlay .pf-jug-tools .pf-ic{width:40px;height:40px;font-size:18px;display:flex;align-items:center;justify-content:center;padding:0}
+html body #pfOverlay .pf-jug-st{display:flex;flex-wrap:wrap;gap:6px}
+html body #pfOverlay .pf-chip{display:inline-flex;align-items:center;gap:5px;padding:4px 11px;border-radius:99px;font:800 12px/1.3 Inter,system-ui,sans-serif;letter-spacing:.06em;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:#e8eeff}
+html body #pfOverlay .pf-chip.niv{background:rgba(255,201,60,.16);border-color:rgba(255,201,60,.6);color:#ffe18a}
+html body #pfOverlay .pf-chip img{width:16px;height:16px;object-fit:contain}
+
+/* botón principal: grande, dorado y con letra clara */
+html body #pfOverlay .pf-go{width:100%;min-height:54px;padding:0 14px;border-radius:15px;border:1px solid rgba(255,230,160,.85);cursor:pointer;white-space:nowrap;
+  background:linear-gradient(180deg,#ffe992,#f6bd37 58%,#e8a01e);color:#2a1300;font:900 clamp(15px,1.9vw,18px)/1 Inter,system-ui,sans-serif;letter-spacing:.05em;
+  box-shadow:0 5px 0 #9a6a20,0 10px 22px rgba(242,185,62,.28);transition:transform .16s,filter .16s;-webkit-tap-highlight-color:transparent}
+html body #pfOverlay .pf-go:hover{filter:brightness(1.08);transform:translateY(-2px)}
+html body #pfOverlay .pf-go:active{transform:translateY(3px);box-shadow:0 2px 0 #9a6a20}
+
+/* ── Pie ── */
+html body #pfOverlay .pf-card-s .pf-pie{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:center;gap:10px 14px;margin:0;padding:12px 0 0;border-top:1px solid rgba(190,205,245,.16);flex:none}
+html body #pfOverlay .pf-nuevo{flex:1 1 230px;max-width:520px;height:54px;min-height:54px;align-self:auto;display:flex;align-items:center;justify-content:center;gap:10px;padding:0 16px;border-radius:15px;cursor:pointer;
+  border:1.5px solid rgba(196,176,255,.65);background:linear-gradient(180deg,rgba(128,88,228,.55),rgba(60,38,140,.78));color:#fff;
+  font:900 clamp(14px,1.8vw,17px)/1 Inter,system-ui,sans-serif;letter-spacing:.05em;box-shadow:0 5px 0 rgba(20,10,60,.75);transition:transform .16s,filter .16s}
+html body #pfOverlay .pf-nuevo img{height:32px;width:auto}
+html body #pfOverlay .pf-nuevo:hover{filter:brightness(1.12);transform:translateY(-2px)}
+html body #pfOverlay .pf-nuevo:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(20,10,60,.75)}
+html body #pfOverlay .pf-mas{display:flex;gap:8px;justify-content:center}
+html body #pfOverlay .pf-link{min-height:48px;padding:0 18px;border-radius:13px;border:1px solid rgba(190,205,245,.3);background:rgba(255,255,255,.07);color:#dbe6ff;font:800 14px/1 Inter,system-ui,sans-serif;letter-spacing:.06em}
+html body #pfOverlay .pf-link:hover{background:rgba(255,255,255,.15)}
+
+/* ── Vista "¿Cómo te llamas?": héroe a la izquierda, campo grande a la derecha ── */
+html body #pfOverlay .pf-crear{display:flex;align-items:center;justify-content:center;gap:clamp(12px,3vw,34px);flex:1 1 auto;min-height:0;padding:2px 6px}
+html body #pfOverlay .pf-crear .pf-jug-av{width:clamp(110px,22vw,190px);min-height:clamp(140px,32vh,250px);align-self:stretch}
+html body #pfOverlay .pf-crear-f{flex:1;min-width:0;max-width:520px;display:flex;flex-direction:column;gap:10px}
+html body #pfOverlay .pf-crear-f h2,html body #pfOverlay .pf-crear-f .pf-sub{text-align:left}
+html body #pfOverlay .pf-crear-f .pf-name input{height:64px;font-size:21px!important;letter-spacing:.06em}
+html body #pfOverlay .pf-crear-f .pf-err{margin:0;min-height:0;font-size:13px}
+html body #pfOverlay .pf-card-s .pf-pie>.pf-btn{flex:1 1 200px;width:auto;min-height:58px!important;font-size:16px!important}
+
+/* ── Celular en horizontal (poca altura): se compacta el marco y se quitan adornos para dar espacio a las tarjetas ── */
+@media(max-height:430px){
+  html body #pfOverlay .pf-card.pf-card-s{border-width:20px!important;border-image-width:20px!important;gap:8px;padding:0 8px 6px!important}
+  html body #pfOverlay .pf-orn,html body #pfOverlay .pf-div{display:none}
+  html body #pfOverlay .pf-card-s h2{font-size:26px!important}
+  html body #pfOverlay .pf-card-s .pf-sub{font-size:13px!important}
+  html body #pfOverlay .pf-jug{padding:9px 12px 9px 8px}
+  html body #pfOverlay .pf-jug-av{min-height:104px;width:clamp(76px,11vw,100px)}
+  html body #pfOverlay .pf-jug-cu{gap:6px}
+  html body #pfOverlay .pf-chip{font-size:11px;padding:3px 8px;gap:4px;letter-spacing:.03em}
+  html body #pfOverlay .pf-chip img{width:14px;height:14px}
+  html body #pfOverlay .pf-jug-nm small{letter-spacing:.08em;font-size:10px}
+  html body #pfOverlay .pf-jug-tools .pf-ic{width:36px;height:36px;font-size:16px}
+  html body #pfOverlay .pf-jug-nm b{font-size:17px}
+  html body #pfOverlay .pf-go{min-height:48px}
+  html body #pfOverlay .pf-card-s .pf-pie{padding-top:8px}
+  html body #pfOverlay .pf-nuevo,html body #pfOverlay .pf-link{min-height:46px}
+  html body #pfOverlay .pf-crear .pf-jug-av{min-height:120px}
+  html body #pfOverlay .pf-crear-f .pf-name input{height:54px}
+  html body #pfOverlay .pf-card-s .pf-pie>.pf-btn{min-height:50px!important}
+}
+/* ── Celular en vertical / pantallas angostas: una columna ── */
+@media(max-width:560px){
+  html body #pfOverlay .pf-card.pf-card-s{max-width:98vw!important}
+  html body #pfOverlay .pf-card-s .pf-pie{flex-wrap:wrap}
+  html body #pfOverlay .pf-nuevo{max-width:none}
+  html body #pfOverlay .pf-card.pf-card-s{width:98vw;border-width:20px!important;border-image-width:20px!important}
+  html body #pfOverlay .pf-card-s .pf-lista{grid-template-columns:1fr}
+  html body #pfOverlay .pf-crear{flex-direction:column}
+  html body #pfOverlay .pf-crear .pf-jug-av{align-self:center;width:130px;min-height:150px}
+  html body #pfOverlay .pf-crear-f{max-width:none;width:100%}
+  html body #pfOverlay .pf-crear-f h2,html body #pfOverlay .pf-crear-f .pf-sub{text-align:center}
+}
+html.fx-low body #pfOverlay .pf-jug-av .ins{display:none}
+@media(prefers-reduced-motion:reduce){html body #pfOverlay .pf-go,html body #pfOverlay .pf-nuevo{transition:none}}

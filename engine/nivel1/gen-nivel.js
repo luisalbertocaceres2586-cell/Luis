@@ -311,6 +311,46 @@
         enem({ kind: zona === 'cueva' ? 'serpiente' : 'ninja', x: x + 520, min: x + 380, max: x + 700, vx: 55 });
         N.muros.push({ x: x + 880, y: G - 520, w: 36, h: 520, tipo: 'reja', id, abierta: false, zona }); x += w; especial('llave', x - w, x);   // 520: no se salta con doble salto, planeo ni gancho
       },
+      // ---------- RETOS EXTRA INTERACTIVOS (bosque, usan assets existentes) ----------
+      campanaDojo() {
+        const w = 860; suelo(x, x + w); decorar(x, x + w);
+        elem({ t: 'pista', x: x + 40, msg: 'Una campana del dojo: golpeala 3 veces para despertar un secreto' });
+        elem({ tx: 'campana', x: x + 430, zona, n: 0, ok: false, cd: 0, swing: 0 });
+        perg(x + 240, G - 120); perg(x + 620, G - 120);
+        x += w; especial('campanaDojo', x - w, x);
+      },
+      farolesNoche() {
+        const w = 980; suelo(x, x + w); decorar(x, x + w);
+        elem({ t: 'pista', x: x + 50, msg: 'Enciende los 3 faroles con tu tajo o shuriken' });
+        elem({ tx: 'faroles', x: x + 470, zona, ok: false, lamps: [{ dx: -170, on: false, cd: 0 }, { dx: 0, on: false, cd: 0 }, { dx: 170, on: false, cd: 0 }] });
+        arco(x + 220, x + 760, G - 80, 4);
+        x += w; especial('farolesNoche', x - w, x);
+      },
+      cofreSecreto() {
+        const w = 920; suelo(x, x + w); decorar(x, x + w);
+        plat(x + 300, G - 150, 150, pl()); plat(x + 560, G - 240, 150, pl());
+        elem({ t: 'pista', x: x + 50, msg: 'Hay algo escondido en lo alto... acercate y pulsa E' });
+        elem({ tx: 'cofre', x: x + 635, y: G - 240, zona, ok: false, lock: false });
+        perg(x + 320, G - 220); perg(x + 560, G - 310);
+        x += w; especial('cofreSecreto', x - w, x);
+      },
+      carreraNinja() {
+        const w = 1500; suelo(x, x + w); decorar(x, x + w);
+        N.haz.push({ x: x + 620, y: G - 46, w: 120, h: 46, tipo: 'kunai' });
+        plat(x + 860, G - 120, 140, pl()); plat(x + 1060, G - 170, 140, pl());
+        elem({ t: 'pista', x: x + 40, msg: 'Reto de velocidad: toca el cartel y llega a la meta antes del tiempo' });
+        elem({ tx: 'carrera', x: x + 170, x2: x + 1260, zona, ok: false, on: false, left: 0, time: 13 });
+        arco(x + 320, x + 1200, G - 50, 6);
+        x += w; especial('carreraNinja', x - w, x);
+      },
+      dianaMatematica() {
+        const w = 980, t = tablaPara(N.est.length), a = rng.int(2, 9), ans = t * a;
+        const opts = [ans, ans + t, Math.max(t, ans - t)].sort(() => rng.next() - .5);
+        suelo(x, x + w); decorar(x, x + w);
+        elem({ t: 'pista', x: x + 50, msg: 'Golpea el sello con la respuesta correcta' });
+        elem({ tx: 'diana', x: x + 500, zona, ok: false, preg: 'Cuanto es ' + t + ' x ' + a + '?', answer: ans, opts: [{ dx: -170, v: opts[0] }, { dx: 0, v: opts[1] }, { dx: 170, v: opts[2] }] });
+        x += w; especial('dianaMatematica', x - w, x);
+      },
       // ---- cueva ----
       bestias() {   // serpiente + escarabajo de cristal
         const w = rng.int(1000, 1200); suelo(x, x + w); decorar(x, x + w);
@@ -353,7 +393,7 @@
     const usados = {};   // (placas, pilares y puenteCadena solo entran por MUST: una vez cada uno en el bosque)
     // cada zona incluye SIEMPRE todos estos retos y enemigos (el resto se sortea)
     const MUST = {
-      bosque: ['patrulla', 'patrulla', 'patrullaB', 'patrullaC', 'llave', 'emboscada', 'roca', 'taikos', 'moviles', 'fragil', 'carreta', 'palanca', 'kunaiR', 'sierras', 'viento', 'ruptura', 'chimenea', 'placas', 'pilares', 'puenteCadena'],
+      bosque: ['patrulla', 'patrulla', 'patrullaB', 'patrullaC', 'llave', 'emboscada', 'roca', 'taikos', 'moviles', 'fragil', 'carreta', 'palanca', 'kunaiR', 'sierras', 'viento', 'ruptura', 'chimenea', 'placas', 'pilares', 'puenteCadena', 'campanaDojo', 'farolesNoche', 'cofreSecreto', 'carreraNinja', 'dianaMatematica'],
       templo: ['laberinto', 'laberinto', 'laberinto', 'placas', 'pilares', 'puenteCadena', 'emboscada', 'roca', 'carreta', 'sierras', 'llave'],
       cueva: ['pasillo', 'pasillo', 'bestias', 'llave', 'ruptura', 'estalactitas', 'telaranas', 'fuegos', 'hongos', 'arana', 'emboscada', 'carreta', 'palanca', 'kunaiR', 'sierras', 'moviles', 'fragil', 'taikos']
     };
