@@ -1,6 +1,6 @@
 {
  "_nota": "Generado por tools/generar_precache.js (lo hace solo GitHub al publicar). No editar a mano.",
- "v": "7a2b12f5c9",
+ "v": "8787805356",
  "mb": 93,
  "codigo": [
   "engine/combate/jefe-cinematica.js",
@@ -130,6 +130,7 @@
   "engine/ui/paneles-2026.css",
   "engine/ui/pantalla-movil.js",
   "engine/ui/perfil-2026.css",
+  "engine/ui/perfil-pro.css",
   "engine/ui/portada-pro.css",
   "engine/ui/portal-entrada.js",
   "engine/ui/poses-heroes.js",
@@ -1232,6 +1233,7 @@
   "assets/intro-2026/iconos/icono_sonido.webp",
   "assets/intro-2026/identidad/divisor.webp",
   "assets/intro-2026/identidad/insignia_sakura.webp",
+  "assets/intro-2026/identidad/ornamento_superior.webp",
   "assets/intro-2026/identidad/placa_dorada.webp",
   "assets/intro-2026/interfaz/barra_progreso.webp",
   "assets/intro-2026/interfaz/boton_config.webp",
