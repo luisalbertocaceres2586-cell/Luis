@@ -156,7 +156,7 @@
           'En un equipo compartido, al cerrar sesión elijan borrar también el progreso de ese equipo.'
         ]],
         ['h', 'Ver, corregir o borrar los datos de un niño'],
-        ['p', 'Pueden pedirlo en cualquier momento y sin costo. ' + contacto + ' Si el docente anotó qué apodo corresponde a cada estudiante, esa lista es del docente o del colegio: no se guarda dentro del juego.'],
+        ['p', 'Pueden pedirlo en cualquier momento y sin costo. Además, cada jugador puede eliminar su cuenta y todo su progreso él mismo: dentro del juego (Cuenta → Eliminar mi cuenta) o en la página eliminar-cuenta.html del juego. ' + contacto + ' Si el docente anotó qué apodo corresponde a cada estudiante, esa lista es del docente o del colegio: no se guarda dentro del juego.'],
         pie
       ]
     };

@@ -206,6 +206,7 @@ const run=(f)=>vm.runInContext(f+'()',ctx);
  // 2) una cuenta creada con el método ANTERIOR sigue entrando
  const shV=ss.sheets.Users;const rowV=shV.getLastRow()+1;const saltV=crypto2.randomUUID();
  [ 'antiguo_1','antiguo_1',saltV,hashViejo('claveVieja9',saltV),'tokViejo','{}',new Date(),'','','',0,'',''].forEach((v,i)=>shV.set(rowV,i+1,v));
+ ctx.fijarAjuste_('CLAVES_VISIBLES','si');   // el administrador la enciende (por defecto está apagada)
  const lg0=call({action:'login',nick:'ANTIGUO_1',pass:'claveVieja9'});assert.ok(lg0.ok,'cuenta antigua entra con el cifrado nuevo');
  assert.strictEqual(call({action:'login',nick:'antiguo_1',pass:'otra'}).error,'credenciales');
  // 3) cuántas veces se bloquea y cuánto toca la hoja cada acción (cada llamada a Google cuesta tiempo real)
@@ -269,7 +270,9 @@ const run=(f)=>vm.runInContext(f+'()',ctx);
  const shR=ss.sheets['Registro'];shR.set(2,1,new Date(Date.now()-400*86400000));shR.set(3,1,new Date(Date.now()-300*86400000));
  props.alertBtn='YES';props.prompts=['30'];const nAntes=shR.getLastRow();run('adminLimpiarRegistro');assert.ok(shR.getLastRow()<nAntes&&/Se borraron 2 evento/.test(props.alerts.pop()[0]));
  props.prompts=['5'];run('adminLimpiarRegistro');assert.ok(/30 o más/.test(props.alerts.pop()[0]));
- // 7) claves visibles para el administrador
+ // 7) claves visibles para el administrador (APAGADO por defecto: política de Familias de Google Play)
+ delete propStore['CLAVES_VISIBLES'];assert.strictEqual(ctx.clavesVisibles_(),false,'por defecto nadie ve las claves de los niños');
+ ctx.fijarAjuste_('CLAVES_VISIBLES','si');   // las pruebas siguientes verifican la función cuando el administrador la enciende
  const colM=n=>shV.get(ctx.findRow(n),13);
  call({action:'register',nick:'vis_1',pass:'MiClave55',progress:{}});assert.strictEqual(colM('vis_1'),'MiClave55','se ve al registrarse');
  call({action:'register',nick:'vis_num',pass:'123456',progress:{}});assert.strictEqual(colM('vis_num'),'123456');assert.strictEqual(typeof colM('vis_num'),'string','una clave numérica sigue siendo texto');
@@ -354,6 +357,22 @@ const run=(f)=>vm.runInContext(f+'()',ctx);
  call({action:'register',nick:'otro_9',pass:'abcd'});sh.set(ctx.findRow('otro_9'),1,'EDITADOMANO');run('adminReparar');assert.ok(/repetidos/.test(props.alerts.pop()[1]));
  run('adminProbar');assert.ok(/funciona/.test(props.alerts.pop()[1]));
  props.dialogs.length=0;['ayudaUso','ayudaProblemas','ayudaURL','ayudaPrivacidad','ayudaLegal'].forEach(f=>run(f));assert.strictEqual(props.dialogs.length,5);
+ // 8) ELIMINAR CUENTA (exigido por Google Play)
+ ctx.fijarAjuste_('CLAVES_VISIBLES','no');
+ call({action:'register',nick:'borrame_1',pass:'MiClave77',progress:{v:1,datos:{a:'1'}}});
+ assert.ok(ctx.findRow('borrame_1')>=2,'la cuenta existe');
+ assert.strictEqual(call({action:'delete',nick:'borrame_1',pass:'incorrecta'}).error,'credenciales','con clave incorrecta no borra');
+ assert.ok(ctx.findRow('borrame_1')>=2,'sigue existiendo tras clave incorrecta');
+ assert.strictEqual(call({action:'delete',nick:'no_existe_99',pass:'x1234'}).error,'credenciales','no revela si el apodo existe');
+ assert.deepStrictEqual(call({action:'delete',nick:'borrame_1',pass:'MiClave77'}),{ok:true});
+ assert.strictEqual(ctx.findRow('borrame_1'),-1,'la fila se borró');
+ assert.strictEqual(call({action:'login',nick:'borrame_1',pass:'MiClave77'}).ok,false,'ya no puede entrar');
+ assert.strictEqual(call({action:'check',nick:'borrame_1'}).available,true,'el apodo queda libre');
+ const regTxt=JSON.stringify(ss.sheets['Registro'].d);assert.ok(/cuenta_eliminada/.test(regTxt),'queda constancia sin datos personales');
+ call({action:'register',nick:'borrame_2',pass:'MiClave88',progress:{}});
+ for(let i=0;i<5;i++)call({action:'delete',nick:'borrame_2',pass:'mal'+i});
+ assert.strictEqual(call({action:'delete',nick:'borrame_2',pass:'MiClave88'}).error,'demasiados_intentos','bloqueo tras 5 intentos fallidos');
+ assert.ok(ctx.findRow('borrame_2')>=2,'bloqueada: la cuenta no se borra');
  // errores del menú se muestran, no revientan
  ss.sheets={};ctx.SpreadsheetApp.getActiveSpreadsheet=()=>null;run('adminResumen');assert.ok(/no está dentro de una hoja/.test(props.alerts.pop()[1]));
  console.log('OK: todo el servidor y el menú pasaron');

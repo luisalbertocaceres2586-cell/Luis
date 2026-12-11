@@ -63,6 +63,7 @@ function doPost(e) {
       case 'save':     return out(save(nick, req.token, req.progress));
       case 'recover':  return out(recover(nick, req.codigo, String(req.newpass || '')));
       case 'changepass': return out(changePass(nick, req.token, pass, String(req.newpass || '')));
+      case 'delete':     return out(deleteAccount(nick, pass));   // eliminar la cuenta (política de Google Play)
       case 'newrescue':  return out(newRescue(nick, req.token, pass));
       case 'checkclass': return out(checkClass(req.codigo));
       case 'joinclass':  return out(joinClass(nick, req.token, req.codigo));
@@ -127,7 +128,7 @@ function fijarAjuste_(clave, valor) {
   PropertiesService.getScriptProperties().setProperty(clave, String(valor));
   ajustes_ = null;
 }
-function clavesVisibles_() { return ajuste_('CLAVES_VISIBLES', 'si') !== 'no'; }
+function clavesVisibles_() { return ajuste_('CLAVES_VISIBLES', 'no') === 'si'; }   // apagado por defecto: nadie debe ver las claves de los niños
 function exigirConsentimiento_() { return ajuste_('EXIGIR_CONSENTIMIENTO', 'si') !== 'no'; }
 
 /* Datos que el juego necesita para su aviso de privacidad (quién es el responsable y qué se guarda). */
@@ -544,6 +545,38 @@ function changePass(nick, token, pass, nueva) {
   });
   registrar_('clave_cambiada', String(f[0]), 'el jugador cambió su clave');
   return { ok: true };
+}
+
+/* ELIMINAR LA CUENTA (exigido por Google Play para apps con cuentas). Pide apodo y clave, borra la fila entera
+   (apodo, claves cifradas, sesiones, progreso, clase, puntaje) y deja en el Registro solo "cuenta eliminada", sin el apodo.
+   Sirve igual desde el juego y desde la página web eliminar-cuenta.html. */
+function deleteAccount(nick, pass) {
+  if (!validNick(nick)) return { ok: false, error: 'credenciales' };
+  if (bloqueado_('del_', nick)) return { ok: false, error: 'demasiados_intentos' };
+  const row = findRow(nick);
+  if (row === -1) return { ok: false, error: 'credenciales' };
+  const sh = sheet();
+  const f = sh.getRange(row, 1, 1, 6).getValues()[0];
+  if (hash(String(pass || ''), String(f[2])) !== String(f[3])) {
+    const n = fallo_('del_', nick);
+    registrar_('borrado_fallido', String(f[0]), 'clave incorrecta (' + n + ' de 5)');
+    return { ok: false, error: 'credenciales' };
+  }
+  limpiarFallos_('del_', nick);
+  conLock_(function () {
+    const fila = findRow(nick);                       // se vuelve a buscar dentro del bloqueo: otra fila pudo moverse
+    if (fila !== -1) sh.deleteRow(fila);
+  });
+  try { const c = CacheService.getScriptCache(); c.remove('row_' + String(nick).toLowerCase()); } catch (e) {}
+  registrar_('cuenta_eliminada', '(eliminada)', 'el jugador eliminó su cuenta y su progreso');
+  return { ok: true };
+}
+
+/* Úsala UNA VEZ desde el editor de Apps Script si antes se guardaban las claves a la vista: borra esa columna. */
+function borrarClavesGuardadas() {
+  const sh = sheet(), last = sh.getLastRow();
+  if (last >= 2) sh.getRange(2, COL.CLAVE, last - 1, 1).clearContent();
+  fijarAjuste_('CLAVES_VISIBLES', 'no');
 }
 
 /* Generar un código de rescate nuevo estando conectado (pide la clave actual). Reemplaza al anterior. */
