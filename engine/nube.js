@@ -270,6 +270,13 @@
       if (!r.ok && r.error === 'sesion') caducar();
       return r;
     }
+    /** Elimina la cuenta y todo su progreso de la nube (pide la clave) y limpia este dispositivo. */
+    async function borrarCuenta(clave) {
+      const s = sesion(); if (!s) return { ok: false, error: 'sesion' };
+      const r = await api('delete', { nick: s.nick, pass: String(clave || '') });
+      if (r.ok) { await salir({ borrarLocal: true }); }
+      return r;
+    }
     /** ¿Existe y está activo este código de clase? → { ok, valid, nombre } (para mostrar el nombre al escribirlo) */
     async function verificarClase(codigo) {
       codigo = String(codigo || '').trim();
@@ -373,7 +380,7 @@
 
     ultimoVisto = nickActual() ? estable(leerDatos(nickActual())) : null;
     return {
-      snapshot, aplicar, sesion, cuenta, disponible, registrar, entrar, recuperar, cambiarClave, nuevoCodigo, verificarClase, unirseClase, verEnRanking, ranking, resolver, salir,
+      snapshot, aplicar, sesion, cuenta, disponible, registrar, entrar, recuperar, cambiarClave, nuevoCodigo, borrarCuenta, verificarClase, unirseClase, verEnRanking, ranking, resolver, salir,
       cambio, guardarYa, sincronizarAlAbrir, config, cargarConfig, get pendiente() { return !!timer; }
     };
   }
@@ -547,6 +554,7 @@
           el('button', { className: 'nb-sec', type: 'button', textContent: cu.clase ? '🏫 Mi clase' : '🏫 Unirme a una clase', onclick: () => pintar(vistaClase) }),
           el('button', { className: 'nb-sec', type: 'button', textContent: '🔑 Cambiar clave', onclick: () => pintar(vistaCambiarClave) }),
           el('button', { className: 'nb-sec', type: 'button', textContent: '🆘 Código de rescate', onclick: () => pintar(vistaNuevoCodigo) }),
+          el('button', { className: 'nb-sec', type: 'button', textContent: '🗑️ Eliminar mi cuenta', onclick: () => pintar(vistaEliminarCuenta) }),
           enlaceLegal(),
           el('button', { className: 'nb-sec', type: 'button', textContent: 'Cerrar sesión', onclick: async () => {
             await n.guardarYa(); await n.salir();
@@ -568,6 +576,26 @@
           const r = await n.cambiarClave(act.value, nue.value); go.disabled = false;
           if (!r.ok) { msg.className = 'nb-msg bad'; msg.textContent = msgDe(r.error, 'actual'); if (r.error === 'sesion') pintar(() => vistaEntrada('entrar')); return; }
           pintar(vistaSesion); aviso('🔑 Clave cambiada');
+        });
+        setTimeout(() => act.focus(), 50);
+        return null;
+      }
+
+      /* ── eliminar la cuenta (exigido por Google Play) ── */
+      function vistaEliminarCuenta() {
+        cab('🗑️ Eliminar mi cuenta');
+        put(el('p', { textContent: 'Se borrarán para siempre tu apodo, tu clave y todo tu progreso guardado en la nube. Esto no se puede deshacer.' }));
+        const act = campoClave('Tu clave de ahora', 'current-password');
+        const msg = el('div', { className: 'nb-msg' }), go = el('button', { className: 'nb-go', type: 'button', textContent: 'Eliminar para siempre' });
+        put(el('label', { textContent: 'Escribe tu clave para confirmar' }), act, go, msg,
+          el('button', { className: 'nb-link', type: 'button', textContent: '← No, volver', onclick: () => pintar(vistaSesion) }));
+        go.addEventListener('click', async () => {
+          if (!act.value) { msg.className = 'nb-msg bad'; msg.textContent = 'Escribe tu clave para confirmar.'; return; }
+          if (!confirm('¿Seguro que quieres eliminar tu cuenta y todo tu progreso? No se puede recuperar.')) return;
+          msg.className = 'nb-msg mid'; msg.textContent = 'Eliminando…'; go.disabled = true;
+          const r = await n.borrarCuenta(act.value); go.disabled = false;
+          if (!r.ok) { msg.className = 'nb-msg bad'; msg.textContent = msgDe(r.error, 'actual'); if (r.error === 'sesion') pintar(() => vistaEntrada('entrar')); return; }
+          location.reload();
         });
         setTimeout(() => act.focus(), 50);
         return null;

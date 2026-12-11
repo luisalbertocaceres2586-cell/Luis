@@ -58,7 +58,7 @@ ok('iniciar() en un iPhone pone clases, metas, medida de pantalla y bloquea los 
 
 console.log('Páginas');
 ok('todas las páginas de nivel traen ios-comun.js y las metas de app; la principal trae ios-fix.js', () => {
-  const paginas = fs.readdirSync(raiz('.')).filter(f => /\.html$/.test(f) && f !== 'index.html');
+  const paginas = fs.readdirSync(raiz('.')).filter(f => /\.html$/.test(f) && f !== 'index.html' && !['offline.html', 'privacidad.html', 'eliminar-cuenta.html'].includes(f));  // utilitarias: no son niveles
   assert.ok(paginas.length >= 11, 'faltan páginas: ' + paginas.join());
   paginas.forEach(f => { const h = fs.readFileSync(raiz(f), 'utf8'); assert.ok(h.includes('engine/core/ios-comun.js'), f + ' sin ios-comun.js'); assert.ok(/apple-mobile-web-app-capable/.test(h), f + ' sin meta de app'); assert.ok(/viewport-fit=cover/.test(h), f + ' sin viewport-fit'); });
   assert.ok(fs.readFileSync(raiz('index.html'), 'utf8').includes('engine/core/ios-fix.js'));

@@ -247,30 +247,41 @@
     } catch (e) { const b = document.getElementById('btnStart'); if (b) { pasarClasico = true; try { b.click(); } finally { pasarClasico = false; } } }
   }
 
+  const IMG = 'assets/intro-2026/';
+  function spriteHeroe(av) { return IMG + (av === 'kage' ? 'kage/kage_ready.webp' : 'sakura/sakura_ready.webp'); }
+  function insigniaHeroe(av) { return IMG + 'identidad/' + (av === 'kage' ? 'insignia_kage' : 'insignia_sakura') + '.webp'; }
+  function retrato(av, extra) { return el('div', { class: 'pf-jug-av' + (extra ? ' ' + extra : '') }, [el('img', { class: 'ins', src: insigniaHeroe(av), alt: '' }), el('img', { class: 'her', src: spriteHeroe(av), alt: AV[av].nombre })]); }
+
   function vistaLista(card) {
     card.classList.add('pf-card-s');
-    const ps = Perfiles.listar();
+    const ps = Perfiles.listar(), act = Perfiles.activo();
+    card.appendChild(el('img', { class: 'pf-orn', src: IMG + 'identidad/ornamento_superior.webp', alt: '' }));
     card.appendChild(el('h2', { text: '¿QUIÉN JUEGA?' }));
-    card.appendChild(el('p', { class: 'pf-sub', text: 'Elige tu jugador para seguir tu partida.' }));
+    card.appendChild(el('p', { class: 'pf-sub', text: 'Toca tu perfil para seguir tu aventura.' }));
+    card.appendChild(el('img', { class: 'pf-div', src: IMG + 'identidad/divisor.webp', alt: '' }));
     const lista = el('div', { class: 'pf-lista' });
     ps.forEach(p => {
       const tiene = p.progreso && (p.progreso.puntos > 0 || p.progreso.nivel > 0 || (p.nivel1 && p.nivel1.intentos > 0) || (p.nivel2 && p.nivel2.intentos > 0) || (p.nivel3 && p.nivel3.intentos > 0));
       const reiniciar = () => { if (confirm('¿Empezar de nuevo desde el nivel 1? Se conserva tu nombre pero se borra tu avance.')) { Perfiles.actualizar(p.id, q => { q.progreso = { fase: 'easy', nivel: 0, puntos: 0 }; q.nivel1 = { intentos: 0, semilla: null, plan: null, estado: null, completados: 0 }; }); jugarNuevo(Perfiles.obtener(p.id)); } };
       const borrar = () => { if (confirm('¿Borrar a ' + p.nombre + ' y todo su avance?')) { Perfiles.borrar(p.id); render(); } };
-      const acc = el('div', { class: 'pf-acc' }, [
-        tiene ? el('button', { class: 'pf-btn', text: '🌍 ELEGIR MUNDO', onclick: () => abrirMundos(p) }) : el('button', { class: 'pf-btn', text: '▶ JUGAR', onclick: () => jugarNuevo(p) })
-      ]);
-      if (tiene) acc.appendChild(el('button', { class: 'pf-ic', text: '↺', title: 'Empezar de nuevo desde el nivel 1', 'aria-label': 'Empezar de nuevo', onclick: reiniciar }));
-      acc.appendChild(el('button', { class: 'pf-ic', text: '🗑', title: 'Borrar jugador', 'aria-label': 'Borrar jugador', onclick: borrar }));
-      lista.appendChild(el('div', { class: 'pf-fila', style: '--c:' + AV[p.avatar].color }, [
-        el('img', { src: imgAvatar(p.avatar), alt: '' }),
-        el('div', { class: 'pf-info' }, [el('b', { text: p.nombre.toUpperCase() }), el('small', { text: tiene ? 'Nivel ' + (p.progreso.nivel + 1) + ' · ' + p.progreso.puntos.toLocaleString() + ' pts' : 'Partida nueva' })]),
-        acc
+      const tools = el('div', { class: 'pf-jug-tools' });
+      if (tiene) tools.appendChild(el('button', { class: 'pf-ic', text: '↺', title: 'Empezar de nuevo desde el nivel 1', 'aria-label': 'Empezar de nuevo', onclick: reiniciar }));
+      tools.appendChild(el('button', { class: 'pf-ic', text: '🗑', title: 'Borrar jugador', 'aria-label': 'Borrar jugador', onclick: borrar }));
+      const stats = tiene
+        ? [el('span', { class: 'pf-chip niv', text: 'NIVEL ' + (p.progreso.nivel + 1) }), el('span', { class: 'pf-chip' }, [el('img', { src: IMG + 'interfaz/icono_estrella.webp', alt: '' }), (p.progreso.puntos || 0).toLocaleString() + ' pts'])]
+        : [el('span', { class: 'pf-chip nuevo', text: '✨ PARTIDA NUEVA' })];
+      lista.appendChild(el('div', { class: 'pf-jug' + (act && act.id === p.id ? ' act' : ''), style: '--c:' + AV[p.avatar].color }, [
+        retrato(p.avatar),
+        el('div', { class: 'pf-jug-cu' }, [
+          el('div', { class: 'pf-jug-top' }, [el('div', { class: 'pf-jug-nm' }, [el('b', { text: p.nombre.toUpperCase() }), el('small', { text: AV[p.avatar].nombre })]), tools]),
+          el('div', { class: 'pf-jug-st' }, stats),
+          el('button', { class: 'pf-go', text: tiene ? '🌍 ELEGIR MUNDO' : '▶ JUGAR', onclick: () => tiene ? abrirMundos(p) : jugarNuevo(p) })
+        ])
       ]));
     });
     card.appendChild(lista);
     card.appendChild(el('div', { class: 'pf-pie' }, [
-      el('button', { class: 'pf-btn', text: '＋ JUGADOR NUEVO', onclick: () => { vista = 'crear'; render(); } }),
+      el('button', { class: 'pf-nuevo', onclick: () => { vista = 'crear'; render(); } }, [el('img', { src: IMG + 'iconos/icono_jugador.webp', alt: '' }), '＋ JUGADOR NUEVO']),
       el('span', { class: 'pf-mas' }, [el('button', { class: 'pf-link', text: 'Exportar', onclick: () => { vista = 'exportar'; render(); } }), el('button', { class: 'pf-link', text: 'Importar', onclick: () => { vista = 'importar'; render(); } })])
     ]));
   }
@@ -280,13 +291,15 @@
     // Solo se pide el nombre: el ninja es el que se eligió en el menú y el dispositivo se detecta solo.
     borrador.avatar = heroeActual();
     borrador.dispositivo = dispo();
-    card.appendChild(el('h2', { text: '¿CÓMO TE LLAMAS?' }));
-    card.appendChild(el('p', { class: 'pf-sub', text: 'Con tu nombre guardamos tu avance. Jugarás con ' + AV[borrador.avatar].nombre + '.' }));
+    const col = el('div', { class: 'pf-crear-f' });
+    col.appendChild(el('h2', { text: '¿CÓMO TE LLAMAS?' }));
+    col.appendChild(el('p', { class: 'pf-sub', text: 'Con tu nombre guardamos tu avance. Jugarás con ' + AV[borrador.avatar].nombre + '.' }));
     const inp = el('input', { type: 'text', maxlength: '16', placeholder: 'TU NOMBRE', autocomplete: 'off', value: borrador.nombre });
     inp.addEventListener('input', () => { borrador.nombre = inp.value; });
-    card.appendChild(el('div', { class: 'pf-campo pf-name' }, [inp]));
+    col.appendChild(el('div', { class: 'pf-campo pf-name' }, [inp]));
     const err = el('div', { class: 'pf-err' });
-    card.appendChild(err);
+    col.appendChild(err);
+    card.appendChild(el('div', { class: 'pf-crear' }, [retrato(borrador.avatar, 'grande'), col]));
     const crear = () => {
       const r = Perfiles.crear({ nombre: borrador.nombre, avatar: borrador.avatar, dispositivo: borrador.dispositivo });
       if (!r.ok) { err.textContent = r.error; return; }

@@ -748,7 +748,7 @@ const _BPW_bounce='assets/embebidas/82f2445ce8.png';
 const _BPW_rainbowstorm='assets/embebidas/432dbeb9de.png';
 const _BPW_lightning_storm='assets/embebidas/b5ff6f012e.png';
 const _BPW_aura='assets/embebidas/ee4cc57cb2.png';
-// Power drop icons — real badge art (by Profe Luis), one per power type;
+// Power drop icons — real badge art, one per power type;
 // POWER_ICONS[type] is looked up in drawSkyItems() and falls back to the
 // plain emoji-in-circle rendering for any type not illustrated yet.
 const _BPW_superjump='assets/embebidas/db536e0389.png';
@@ -1686,7 +1686,7 @@ function drawTurboTrail(){
 }
 function drawXPBar(){
   if(!GS.running) return;
-  // Ninja plaque frame (by Profe Luis) drawn over a canvas-filled progress
+  // Ninja plaque frame drawn over a canvas-filled progress
   // track — the plaque's own PNG has a transparent cut-out where the track
   // goes, so the fill we draw first is only visible through that cut-out.
   const barW = Math.min(W*0.52, 480);
@@ -4535,7 +4535,7 @@ function renderBg(lv){
     const co=(t*.025)%W;
     const _n1=N1.ok(); if(_n1) N1.draw(Date.now());
     if(!_n1){
-    // Full moon — real painted art (by Profe Luis), soft glow rings kept
+    // Full moon — real painted art, soft glow rings kept
     // behind it for the same atmospheric halo the old vector version had
     const moonX=W*.82, moonY=H*.14;
     CX.save();
@@ -4572,7 +4572,7 @@ function renderBg(lv){
     });
     CX.restore();
 
-    // Drifting clouds — 3 parallax layers, real painted art (by Profe Luis)
+    // Drifting clouds — 3 parallax layers, real painted art
     // cycled through 6 variants so the sky doesn't feel like one cloud
     // copy-pasted everywhere; falls back to the old vector blobs if the
     // art hasn't finished loading yet.
@@ -4631,8 +4631,8 @@ function renderBg(lv){
       CX.restore();
     }
 
-    // Sakura petals drifting near the ground — real painted petals (by
-    // Profe Luis), cycled through 7 variants and gently rotating; falls
+    // Sakura petals drifting near the ground — real painted petals
+    // cycled through 7 variants and gently rotating; falls
     // back to plain pink ellipses if the art isn't loaded yet
     CX.save();
     const flCo=(t*.015)%W;
@@ -4658,7 +4658,7 @@ function renderBg(lv){
     CX.globalAlpha=1;CX.restore();
 
     // Fireflies drifting near the ground — small ambient glow points,
-    // real art (by Profe Luis) reused per firefly and gently bobbing
+    // real art reused per firefly and gently bobbing
     if(!window._prairieFireflies)window._prairieFireflies=Array.from({length:7},()=>({x:Math.random(),yBase:0.62+Math.random()*.3,spd:0.15+Math.random()*.2,ph:Math.random()*Math.PI*2}));
     if(PRAIRIE_SKY.fireflies.complete && PRAIRIE_SKY.fireflies.naturalWidth>0){
       CX.save();
@@ -5677,7 +5677,7 @@ function render(){
     }
   }
 
-  // ── FOREGROUND GRASS ── real painted grass (by Profe Luis), drawn as
+  // ── FOREGROUND GRASS ── real painted grass, drawn as
   // the very last thing so it sits IN FRONT of the player/enemies —
   // ground-level "closer than the camera" depth that nothing else in the
   // scene provides. Tiled across the screen width, anchored to the ground.
@@ -7776,7 +7776,7 @@ function showWinHard(){
     `👑 ¡${GS.name.toUpperCase()}, ERES EL MAESTRO SUPREMO!${ngLabel}<br><br>`+
     `¡Venciste la Sesión 2 y derrotaste al Boss Final en El Trono del Caos! 💀🔥<br>`+
     `¡Dominas TODAS las tablas de multiplicar! 🧮⭐<br><br>`+
-    `¡El Profe Luis está muy orgulloso de ti! 🎉`;
+    `¡Tu sensei está muy orgulloso de ti! 🎉`;
   document.getElementById('winSc').textContent=GS.totalScore.toLocaleString();
   document.getElementById('winRnk').textContent=`#${rank}`;
   document.getElementById('winExtra').textContent='👑 ¡CAMPEÓN SUPREMO — PUNTAJE GUARDADO!';

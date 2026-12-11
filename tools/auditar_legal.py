@@ -16,7 +16,7 @@ import re
 import sys
 
 RAIZ = os.getcwd()
-IGNORAR = {".git", "node_modules", "vendor", "tests", "legal"}
+IGNORAR = {".git", "node_modules", "vendor", "tests", "legal", "playstore"}
 TEXTO = {".html", ".js", ".mjs", ".css", ".json", ".md", ".py", ".ts", ".gs"}
 AUDIO = {".mp3", ".ogg", ".wav", ".m4a", ".aac", ".flac"}
 OMITIR_ARCHIVOS = {"precache.json", "package-lock.json", "privacidad.html"}

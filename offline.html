@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>NINJA X · Sin conexión</title>
+<meta name="theme-color" content="#06031a">
+<style>
+:root{--fondo:#06031a;--texto:#f4f1ff;--acento:#ffb02e}
+@media (prefers-color-scheme: light){:root{--fondo:#06031a;--texto:#f4f1ff}}
+html,body{height:100%;margin:0;background:var(--fondo);color:var(--texto);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center;box-sizing:border-box}
+img{width:96px;height:96px;border-radius:20px}
+h1{margin:0;font-size:1.5rem}
+p{margin:0;max-width:30em;line-height:1.5;opacity:.9}
+button{font:inherit;font-weight:700;padding:12px 28px;border:0;border-radius:999px;background:var(--acento);color:#1b1000;cursor:pointer}
+</style>
+</head>
+<body>
+<main>
+  <img src="assets/icons/icon-192.png" alt="NINJA X">
+  <h1>Sin conexión</h1>
+  <p>No pudimos abrir esta parte del juego porque todavía no se ha guardado en tu dispositivo. Conéctate a internet una vez y vuelve a intentarlo: después podrás jugar sin conexión.</p>
+  <button type="button" onclick="location.reload()">Reintentar</button>
+</main>
+</body>
+</html>

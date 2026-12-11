@@ -12,7 +12,7 @@
 <meta name="format-detection" content="telephone=no">
 <meta name="color-scheme" content="dark">
 <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
-<script src="engine/core/webp-mapa.js?v=ab7fb2a2"></script>
+<script src="engine/core/webp-mapa.js?v=c09d0137"></script>
 <script src="engine/core/webp.js?v=1"></script>
 <script src="engine/core/prioridad-carga.js?v=3"></script>
 <script src="engine/ui/portal-entrada.js?v=1"></script>
@@ -31,12 +31,13 @@
 <script src="engine/core/sw-registro.js?v=5"></script>
 <script src="engine/nube.js?v=3"></script>
 <script src="engine/legal.js?v=1"></script>
+<script src="engine/ui/descarga-offline.js?v=1"></script>
 <script src="engine/core/menu-pausa.js?v=2"></script>
 <link rel="preload" href="assets/fonts/lilita-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="engine/ui/fuentes.css?v=1">
 <link rel="stylesheet" href="engine/ui/tokens.css?v=1">
-<link rel="stylesheet" href="portada3d.css?v=5">
+<link rel="stylesheet" href="portada3d.css?v=6">
 <script src="engine/ui/fuentes.js?v=1"></script>
 <style>
 /* Pantalla de arranque: se ve al instante (antes de que cargue el resto) y la intro la toma sin saltos */
@@ -422,12 +423,13 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:var
   font-family:var(--nj-font-display);transition:opacity .3s;pointer-events:none}
 #godIcon:hover::after{opacity:0.5}
 </style>
-<link rel="stylesheet" href="engine/ui/menu-2026.css?v=3">
+<link rel="stylesheet" href="engine/ui/menu-2026.css?v=4">
 <link rel="stylesheet" href="engine/ui/perfil-2026.css?v=1">
+<link rel="stylesheet" href="engine/ui/perfil-pro.css?v=1">
 <link rel="stylesheet" href="engine/ui/paneles-2026.css?v=1">
 <link rel="stylesheet" href="engine/ui/logros-2026.css?v=1">
 <link rel="stylesheet" href="engine/ui/resultados-2026.css?v=2">
-<link rel="stylesheet" href="engine/ui/escena-2026.css?v=2">
+<link rel="stylesheet" href="engine/ui/escena-2026.css?v=5">
 <link rel="stylesheet" href="engine/ui/ninjas-fx-2026.css?v=1">
 <link rel="stylesheet" href="engine/ui/carga-2026.css?v=1">
 <link rel="stylesheet" href="engine/ui/interaccion-2026.css?v=1">
@@ -583,8 +585,8 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:var
 <!-- S0 MENU -->
 <div id="S0" class="scr on" style="background:none;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch">
   <!-- Epic night-school background art -->
-  <div style="position:fixed;inset:0;z-index:-2;background-image:url('assets/embebidas/f6bc290b80.jpg');background-size:cover;background-position:center;"></div>
-  <div style="position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(5,0,15,.10) 0%,rgba(5,0,15,.45) 55%,rgba(3,0,10,.85) 100%)"></div>
+  <div style="position:fixed;inset:0;z-index:-2;background-image:url('assets/embebidas/f6bc290b80.jpg');background-size:cover;background-position:center;transform:scale(1.04);filter:saturate(1.15) brightness(.82) contrast(1.06)"></div>
+  <div style="position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse 70% 50% at 50% 38%,rgba(50,30,110,.2),transparent 68%),radial-gradient(ellipse 40% 30% at 50% 80%,rgba(255,120,60,.08),transparent 70%),linear-gradient(180deg,rgba(5,0,15,.14) 0%,rgba(5,0,15,.30) 42%,rgba(3,0,10,.82) 100%)"></div>
   <!-- Animated background canvas for intro -->
   <canvas id="introBg" style="position:fixed;inset:0;z-index:0;pointer-events:none"></canvas>
   <div style="position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;width:100%;min-height:100%;padding:10px 12px 28px">
@@ -594,9 +596,9 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:var
 
       <!-- GAME LOGO (artwork by Profe Luis) -->
       <div id="introTitle" class="nxl" role="img" aria-label="NINJA X: Guardianes de las Tablas">
-        <img class="nxl-base" src="assets/logo-ninja-x/logo_completo.webp" alt="NINJA X: Guardianes de las Tablas" style="display:block;width:100%;height:auto">
+        <img class="nxl-base" src="assets/logo-ninja-x/logo_completo.webp" alt="NINJA X: Guardianes de las Tablas" style="display:block;width:100%;height:auto;filter:drop-shadow(0 0 30px rgba(255,150,40,.5)) drop-shadow(0 0 70px rgba(255,110,30,.2)) drop-shadow(0 10px 18px rgba(0,0,0,.65))">
       </div>
-      <h1 id="menuTypewriter" aria-label="Domina las tablas">¡DOMINA LAS TABLAS!</h1>
+      <h1 id="menuTypewriter" aria-label="Domina las tablas">⚡ DOMINA LAS TABLAS</h1>
 
     </div>
     <style>
@@ -966,7 +968,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:var
 <script src="assets/nivel3/heroe/manifest.js?v=2"></script>
 <script src="engine/ui/preview-mundos.js?v=8"></script>
 <script src="engine/ui/mundos-registro.js?v=6"></script>
-<script src="portada3d.js?v=7"></script>
+<script src="portada3d.js?v=8"></script>
 <script src="engine/ui/intro-2026.js?v=an13"></script>
 <script src="engine/ui/carga-2026.js?v=1"></script>
 <script src="engine/ui/interaccion-2026.js?v=1"></script>
@@ -975,7 +977,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:var
 <script src="assets/intro-2026/datos/iconos-datos.js?v=2"></script>
 <script src="engine/ui/iconos-2026.js?v=3b"></script>
 <!-- Mejoras por carpetas (motores): core → escenario → ui. Se apagan desde 🧩 MEJORAS o con ?mods=0 -->
-<script>window.NJ_BUILD="2026-12-10-37f1874";</script>
+<script>window.NJ_BUILD="2026-12-11-149a56c";</script>
 <script>/* Créditos: muestra la fecha de la versión publicada (NJ_BUILD la escribe el robot de Publicar versión) */
 (function(){var e=document.getElementById('creditVer'),m=/^(\d{4})-(\d{2})-(\d{2})/.exec(window.NJ_BUILD||'');if(e&&m)e.textContent=m[3]+'/'+m[2]+'/'+m[1];})();</script>
 <script src="engine/core/version.js?v=1"></script>
@@ -990,15 +992,15 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:var
 <script src="engine/ui/gancho-2026.js?v=1"></script>
 <script src="engine/ui/logo-ninjax.js?v=1"></script>
 <script src="engine/ui/rendimiento-2026.js?v=2"></script>
-<script src="engine/ui/escena-2026.js?v=2"></script>
+<script src="engine/ui/escena-2026.js?v=3"></script>
 <script src="engine/ui/poses-heroes.js?v=4"></script>
 <script src="engine/ui/resultados-heroes.js?v=3"></script>
 <script src="engine/ui/ninjas-fx-2026.js?v=1"></script>
 <script src="engine/ui/cambio-2026.js?v=1"></script>
 <script src="engine/nivel1/perfiles.js?v=2"></script>
 <script src="engine/core/precarga-niveles.js?v=1"></script>
-<script src="engine/ui/selector-mundos.js?v=15"></script>
-<script src="engine/nivel1/perfil-ui.js?v=20"></script>
+<script src="engine/ui/selector-mundos.js?v=17"></script>
+<script src="engine/nivel1/perfil-ui.js?v=22"></script>
 <script src="engine/ui/pantalla-movil.js?v=12"></script>
 <script src="engine/ui/hud-nuevo.js?v=an2"></script>
 <script src="engine/ui/controles-tactiles-extra.js?v=12"></script>

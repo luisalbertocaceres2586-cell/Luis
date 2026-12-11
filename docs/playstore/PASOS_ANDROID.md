@@ -1,0 +1,43 @@
+# Cómo generar el .aab y subirlo a Google Play (TWA con Bubblewrap)
+
+Requisitos en tu computador: Node.js 18+, Java JDK 17 y el Android SDK (Bubblewrap los descarga si se lo permites).
+
+## 0. Antes de empezar (bloqueante)
+1. El juego debe estar en **HTTPS en la raíz de un dominio** (no en `usuario.github.io/Luis/`):
+   - repositorio `luisalbertocaceres2586-cell.github.io`, o
+   - dominio propio (Cloudflare Pages / Netlify / GitHub Pages con dominio personalizado).
+2. Completa `RESPONSABLE` y `CONTACTO` en `privacidad.html`.
+3. Completa `assets/CREDITOS.md` (origen del arte).
+4. Redespliega `servidor/Code.gs` en Apps Script (nueva versión) para activar el borrado de cuenta, y ejecuta una vez
+   `borrarClavesGuardadas()` para eliminar claves que se hubieran guardado a la vista.
+
+## 1. Probar la PWA
+Chrome → F12 → Lighthouse → «Progressive Web App» en tu dominio. Prueba también en un teléfono real en modo avión
+(primero abre el juego con internet y pulsa «Sin internet» en el menú).
+
+## 2. Crear el proyecto Android
+```bash
+npm i -g @bubblewrap/cli
+mkdir ninjax-android && cd ninjax-android
+cp /ruta/al/repo/docs/playstore/twa-manifest.json .     # edita packageId y host
+bubblewrap init --manifest=https://TU-DOMINIO/manifest.json
+bubblewrap build        # genera app-release-bundle.aab y app-release-signed.apk
+```
+- Guarda `android.keystore` y su contraseña en un lugar seguro y con copia. Si la pierdes no podrás actualizar tu app
+  (con «Play App Signing» Google guarda la clave de distribución, pero igual conserva la tuya de subida).
+
+## 3. Verificar el dominio (Digital Asset Links)
+1. Sube el `.aab` a Play Console (Prueba interna). En **Configuración → Integridad de la app → Firma de apps**, copia la huella
+   **SHA-256 del certificado de firma de la app**.
+2. Copia `.well-known/assetlinks.json.plantilla` como `.well-known/assetlinks.json`, con tu `package_name` y esa huella.
+3. Publícalo en `https://TU-DOMINIO/.well-known/assetlinks.json` (en GitHub Pages el archivo `.nojekyll` ya permite la carpeta oculta).
+4. Comprueba: `https://digitalassetlinks.googleapis.com/v1/statements:list?source.web.site=https://TU-DOMINIO&relation=delegate_permission/common.handle_all_urls`
+   Si falla, la app muestra una barra de dirección del navegador (se verá como un sitio web, no como app).
+
+## 4. Publicar
+1. Play Console → crear app (Idioma: español · Juego · Gratis).
+2. Completa «Contenido de la app»: política de privacidad, anuncios, acceso, público objetivo, clasificación, seguridad de los
+   datos, eliminación de cuenta (ver `FICHA_TIENDA.md`).
+3. Cuenta personal nueva: **prueba cerrada** con el mínimo de testers durante el periodo exigido (hoy 12 testers × 14 días;
+   verifica el requisito vigente) y luego solicita acceso a producción.
+4. Cada actualización: sube `appVersionCode` (2, 3…) y vuelve a ejecutar `bubblewrap build`.
