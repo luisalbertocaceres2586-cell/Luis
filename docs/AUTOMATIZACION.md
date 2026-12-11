@@ -12,7 +12,15 @@ Todo esto corre solo en GitHub (pestaña **Actions**). Resumen de qué hace cada
 | `dependabot.yml` | mensual | Abre PR para actualizar acciones de GitHub y TypeScript. |
 
 ## Jugar sin internet (opcional)
-El juego completo pesa ~72 MB (con WebP), así que **no se descarga solo con datos móviles**. Para activarlo en un teléfono, abre el juego **una vez** con Wi‑Fi y la dirección terminada en `?offline=1` (por ejemplo `.../Luis/?offline=1`). Aparece «✅ Listo: el juego ya funciona sin internet».
+El juego completo pesa ~86 MB (con WebP), así que **no se descarga solo con datos móviles** y, desde ahora, **tampoco de golpe**: el modo sin internet baja **por paquetes** (`precache.json` → `mundos`).
+
+- `?offline=1` (una sola vez en ese teléfono, con wifi): baja el paquete **base** (selector y lo compartido, ~20 MB). Cada **mundo** se baja solo al **entrar a él** (`engine/core/offline-mundos.js`; entre 0,6 y 16 MB cada uno). Se hace en segundo plano, una sola vez, y nunca con datos móviles, ahorro de datos o 2G.
+- `?offline=todo`: baja todo junto (base + todos los mundos + «resto»), como antes.
+- `?offline=0`: lo apaga.
+- El service worker no vuelve a bajar lo que ya está guardado, se detiene si no hay espacio y hace fila si llegan varios pedidos. Además pide almacenamiento persistente (`navigator.storage.persist()`), para que iPhone/Android no lo borren cuando falte espacio.
+- Después de agregar un mundo o imágenes: `npm run precache` (regenera los paquetes; la prueba `tests/offline-mundos.test.js` avisa si algo quedó sin paquete).
+
+**Botón «Abrir en Chrome» (iPhone/iPad):** un enlace siempre abre en el navegador predeterminado; la página no puede cambiarlo. `engine/ui/abrir-chrome.js` muestra en el selector (solo en Safari de iOS, no en Chrome-iOS ni en la app instalada) un botón que reabre el mismo juego con `googlechromes://`. Si Chrome no está instalado, avisa. `?chrome=0` lo apaga y `?chrome=1` lo fuerza para probar.
 - Se recuerda en ese teléfono. Después se mantiene al día solo, **nunca con datos móviles ni con ahorro de datos**.
 - `?offline=0` lo olvida. `?sw=0` apaga todo el sistema de caché (interruptor de emergencia que ya existía).
 - Si falta espacio en el teléfono, no descarga nada y lo avisa.
