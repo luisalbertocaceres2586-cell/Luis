@@ -1,7 +1,7 @@
 {
  "_nota": "Generado por tools/generar_precache.js (lo hace solo GitHub al publicar). No editar a mano.",
- "v": "316781875f",
- "mb": 86.2,
+ "v": "2777811ad2",
+ "mb": 86.4,
  "codigo": [
   "engine/combate/jefe-cinematica.js",
   "engine/combate/racha.js",
@@ -161,6 +161,7 @@
   "nivel7.html",
   "nivel8.html",
   "nivel9.html",
+  "offline.html",
   "portada3d.css",
   "portada3d.js"
  ],
@@ -617,7 +618,6 @@
   "assets/embebidas/134562ec01.png",
   "assets/embebidas/13ee138cc5.png",
   "assets/embebidas/143d5974e8.png",
-  "assets/embebidas/14cc8978d9.webp",
   "assets/embebidas/157b8fcffd.png",
   "assets/embebidas/15ed642278.webp",
   "assets/embebidas/1653b74b65.png",
@@ -889,7 +889,6 @@
   "assets/embebidas/cc76e35424.webp",
   "assets/embebidas/ccbb8fed05.png",
   "assets/embebidas/ccbe9cd4fc.webp",
-  "assets/embebidas/cd72de211a.webp",
   "assets/embebidas/ce34ee6722.png",
   "assets/embebidas/ce45521980.webp",
   "assets/embebidas/cefd08ef9e.png",
@@ -1195,6 +1194,8 @@
   "assets/fonts/lilita-one-latin-ext-400-normal.woff2",
   "assets/icons/icon-192.webp",
   "assets/icons/icon-512.webp",
+  "assets/icons/icon-maskable-192.png",
+  "assets/icons/icon-maskable-512.png",
   "assets/intro-2026/ambiente/farol.webp",
   "assets/intro-2026/ambiente/isla_mediana.webp",
   "assets/intro-2026/ambiente/isla_pequena.webp",

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NINJA X · Política de privacidad</title>
+<meta name="robots" content="index,follow">
+<style>
+:root{--fondo:#12163a;--texto:#dfe3ff;--titulo:#ffe27a;--borde:#5b6cff}
+@media (prefers-color-scheme: light){:root{--fondo:#fff;--texto:#1b1f3a;--titulo:#5b3a00}}
+body{margin:0;background:var(--fondo);color:var(--texto);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}
+h1{font-size:1.6rem}h2{margin-top:2.2em;border-bottom:2px solid var(--borde);padding-bottom:4px}
+h3{color:var(--titulo);margin:1.4em 0 .2em}
+.aviso{border:2px dashed #e33;padding:10px 14px;border-radius:10px;font-weight:700}
+</style>
+</head>
+<body>
+<main id="raiz"><p>Cargando…</p></main>
+<script>window.LEGAL_SIN_UI = true;</script>
+<script src="engine/legal.js"></script>
+<script>
+/* ⚠️ COMPLETA ESTOS DOS DATOS antes de publicar en Play Store (Google exige un contacto real en la política de privacidad).
+   Después borra el aviso rojo que sale mientras estén vacíos. */
+var RESPONSABLE = '';   // ej.: 'Luis Alberto Cáceres'
+var CONTACTO = '';      // ej.: 'tucorreo@ejemplo.com'
+
+var raiz = document.getElementById('raiz');
+raiz.textContent = '';
+function el(t, txt, cls){ var e = document.createElement(t); if (txt) e.textContent = txt; if (cls) e.className = cls; return e; }
+var h = el('h1', 'NINJA X: Guardianes de las Tablas — Política de privacidad y legal');
+raiz.appendChild(h);
+if (!RESPONSABLE || !CONTACTO) raiz.appendChild(el('p', 'PENDIENTE: el responsable debe completar su nombre y su correo de contacto en privacidad.html (variables RESPONSABLE y CONTACTO).', 'aviso'));
+Legal.secciones({ responsable: RESPONSABLE, contacto: CONTACTO, clavesVisibles: true }).forEach(function (sec) {
+  raiz.appendChild(el('h2', sec.titulo));
+  sec.bloques.forEach(function (b) {
+    if (b[0] === 'h') raiz.appendChild(el('h3', b[1]));
+    else if (b[0] === 'p') raiz.appendChild(el('p', b[1]));
+    else if (b[0] === 'ul') { var u = el('ul'); b[1].forEach(function (t) { u.appendChild(el('li', t)); }); raiz.appendChild(u); }
+  });
+});
+</script>
+</body>
+</html>

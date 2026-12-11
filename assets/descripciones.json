@@ -931,16 +931,6 @@
   ],
   "clave_codigo": "plat_ice"
  },
- "assets/embebidas/14cc8978d9": {
-  "nombre": "Plomero de gorra roja (reposo)",
-  "descripcion": "Personaje de gorra y camisa roja con overol azul, de pie. Se parece a Mario de Nintendo: personaje con derechos de autor, conviene reemplazarlo antes de publicar.",
-  "etiquetas": [
-   "personaje",
-   "antiguo",
-   "reemplazar"
-  ],
-  "clave_codigo": "src"
- },
  "assets/embebidas/157b8fcffd": {
   "nombre": "Kunai mediano",
   "descripcion": "Kunai negro con cinta roja.",
@@ -3886,16 +3876,6 @@
    "obstaculo"
   ],
   "clave_codigo": "_BJ_njPipe"
- },
- "assets/embebidas/cd72de211a": {
-  "nombre": "Plomero de gorra roja (caminar)",
-  "descripcion": "Mismo personaje de gorra roja caminando. Se parece a Mario de Nintendo: conviene reemplazarlo.",
-  "etiquetas": [
-   "personaje",
-   "antiguo",
-   "reemplazar"
-  ],
-  "clave_codigo": "src"
  },
  "assets/embebidas/ce34ee6722": {
   "nombre": "Pétalo de cerezo 5",
