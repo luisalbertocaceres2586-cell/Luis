@@ -44,7 +44,7 @@ Lo que **sí** se protege y debes evitar copiar:
 | Texto visible «GEOMARIO DASH» (mezcla de Mario y Geometry Dash) en el modo bonus | **Renombrado** a «NINJA DASH» |
 | Referencias internas «mario»/«peach» como identificadores técnicos de los héroes Sakura y Kage | Solo nombres internos de código, no se ven en el juego; puedes renombrarlos más adelante |
 | Comentarios con el nombre de un colegio o de «profe» en el código | Cambiado el encabezado del juego a «MATES NINJA»; ver `INFORME_AUDITORIA.md` para lo pendiente |
-| Tubo verde, tortuga verde enemiga, hongo rojo enemigo, estrella y monedas (`assets/embebidas/`) | **Pendiente de decisión.** Son elementos genéricos de plataformas, pero juntos recuerdan al estilo de Mario. Recomendado: reemplazarlos por elementos propios del universo ninja (bambú, tanuki, farolillo, etc.) antes de publicar |
+| Tubo verde, tortugas, hongos rojos enemigos, estrella amarilla e insignia de estrella (`assets/embebidas/`) | **Eliminados y reemplazados** por fantasma, esqueleto, shuriken dorado y aura de sombra, que ya estaban en el repo |
 | Personajes Sakura y Kage | Diseños propios y distintivos (cabello negro con flor y katana magenta; ninja de cabello oscuro con bufanda roja). El nombre «Sakura» es un nombre común, pero también lo usa un personaje de Naruto: no uses ese anime en la ficha ni en palabras clave. Considera darle un nombre más propio |
 | Música y sonidos | Sin archivos de audio; todo se sintetiza por código |
 | Marca «Ninja X» y el título | Sin verificar. Busca en Google Play, en la SIC (Colombia) y en EUIPO/USPTO antes de fijarlo |

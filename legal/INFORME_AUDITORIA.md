@@ -8,7 +8,7 @@ Fecha: 11 de diciembre de 2026. No es asesoría legal; es una revisión técnica
 
 Consecuencias para Google Play:
 
-- La política de `privacidad.html` y las respuestas de `FICHA_PLAY_STORE.md` dicen «no se recogen datos». **Solo son verdaderas si la versión que subes a Play no tiene cuentas ni nube.**
+- La política de `legal/privacidad.html` y las respuestas de `FICHA_PLAY_STORE.md` dicen «no se recogen datos». **Solo son verdaderas si la versión que subes a Play no tiene cuentas ni nube.**
 - Con público infantil, cuentas con clave visible para un administrador y reportes a docentes son un riesgo alto de rechazo (política de Familias, consentimiento parental, eliminación de cuenta).
 - Además contradicen la idea de una app general sin vínculo con un colegio.
 
@@ -25,7 +25,7 @@ Si prefieres conservar las cuentas en Play: hay que reescribir la política con 
 
 ## 3. Pendiente de tu decisión
 
-1. **Estilo Mario residual:** tubo verde (`267b379abf`), tortuga/caparazón verde (`452f298bb9`, `b27fbb0291`), hongo rojo enemigo (`1c92e446e0`, `04387bc434`), monedas y estrella. Por separado son elementos comunes; juntos recuerdan a Mario. Reemplázalos por arte propio (bambú, tanuki, farolillos). El módulo `engine/secretos/tuberia-secreta.js` también conserva la idea de tubería.
+1. ~~Estilo Mario residual~~ **Resuelto el 11 de diciembre de 2026.** Se eliminaron del repo el tubo verde, las dos tortugas, los dos hongos rojos, la estrella amarilla y la insignia de estrella. Se reemplazaron por arte que ya estaba en el repo: fantasma (`5c6c325d44`) y esqueleto (`278e40de43`) como enemigos, shuriken dorado (`assets/nivel3/arte/monedas/shuriken.png`) como objeto coleccionable del cielo, y el ícono de aura de sombra para el poder de invencibilidad (emoji 🔰). La «Tubería secreta» pasó a llamarse «Columna secreta». Quedan **sin cambiar** por seguridad de las partidas guardadas: los identificadores internos `mario`/`peach` de los dos héroes en el código (no se ven en el juego). Si quieres, los migro con un cambio probado.
 2. **Menciones al colegio y al docente** dentro del juego: textos como «pídele a tu profe…» y el flujo de clases/reportes pertenecen a la función de cuentas (punto 1). Se limpian en bloque al decidir ese punto. `engine/legal.js` y `servidor/Code.gs` deben cambiar juntos (versión del aviso).
 3. **Nombre del héroe «Sakura»:** también es el nombre de un personaje de Naruto. El diseño es distinto, pero conviene un nombre propio.
 4. **Marca «Ninja X»:** sin verificar. Busca en Google Play, SIC (Colombia) y EUIPO/USPTO. El mercado ya tiene «Math Ninja», «Ninja Math» y «Fruit Ninja Academy», así que evita esos nombres.

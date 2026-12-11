@@ -11,7 +11,7 @@ Textos listos para copiar a Play Console. Todos asumen la **versión Play sin cu
 | Descripción breve | Entrena con ninjas: multiplica, calcula y supera 10 mundos de aventura. | 80 |
 | Categoría | Juegos → Educativos (o Aplicaciones → Educación) | |
 | Correo de contacto | luis2586ac@gmail.com | |
-| URL política de privacidad | https://luisalbertocaceres2586-cell.github.io/Luis/privacidad.html | |
+| URL política de privacidad | https://luisalbertocaceres2586-cell.github.io/Luis/legal/privacidad.html | |
 | Idioma principal | Español (Latinoamérica) | |
 
 No uses «Math Ninja», «Ninja Math» ni «Fruit Ninja» en el título o las palabras clave: ya existen apps con esos nombres.

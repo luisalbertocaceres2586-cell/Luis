@@ -320,14 +320,14 @@ const _SPR_B64={
   'en_cloud_enemy':'assets/embebidas/97ed4d5029.png',
   'en_thunder_enemy':'assets/embebidas/9db606382b.png',
   'en_buzzy':'assets/embebidas/79c8195f3b.png',
-  'en_koopa':'assets/embebidas/452f298bb9.png',
-  'en_tubeGoomba':'assets/embebidas/04387bc434.png',
+  'en_koopa':'assets/embebidas/278e40de43.png',
+  'en_tubeGoomba':'assets/embebidas/5c6c325d44.png',
   'fx_comet_orange1':'assets/embebidas/7b51d44abb.png',
   'fx_comet_orange2':'assets/embebidas/718acd57e2.png',
   'fx_comet_blue':'assets/embebidas/57e5edf8c5.png',
   'fx_comet_purple1':'assets/embebidas/9e868500a5.png',
   'fx_comet_purple2':'assets/embebidas/60576b25f9.png',
-  'fx_star':'assets/embebidas/9b570ce5b3.png',
+  'fx_star':'assets/nivel3/arte/monedas/shuriken.png',
   'fx_bubble':'assets/embebidas/cbfb28caf3.png',
   'fx_explosion1':'assets/embebidas/40a9d56099.png',
   'fx_explosion2':'assets/embebidas/3f59e7b68e.png',
@@ -700,12 +700,12 @@ const NJ = {
   }
 };
 // ── AREA 1 ENEMY SPRITES (real art, replaces procedural goomba/koopa) ──
-const _BE_mushroom='assets/embebidas/1c92e446e0.png';
+const _BE_mushroom='assets/embebidas/5c6c325d44.png';   // fantasma (antes: hongo)
 const _BE_snail='assets/embebidas/2000a9a47a.png';
 const _BE_bat='assets/embebidas/e407d1e4a9.png';
 const _BE_boar='assets/embebidas/16fa78f0df.png';
 const _BE_bee='assets/embebidas/ea2563e626.png';
-const _BE_turtle='assets/embebidas/b27fbb0291.png';
+const _BE_turtle='assets/embebidas/278e40de43.png';     // esqueleto (antes: tortuga)
 const EN1 = {
   mushroom:_img(_BE_mushroom),
   snail:_img(_BE_snail),
@@ -714,11 +714,6 @@ const EN1 = {
   bee:_img(_BE_bee),
   turtle:_img(_BE_turtle),
 };
-// ── AREA 1 TERRAIN TILES (real art — pipe / ground block / platform block) ──
-const _BT_pipeTile='assets/embebidas/267b379abf.png';
-const _BT_groundTile='assets/embebidas/b93a1381b0.png';
-const _BT_platTile='assets/embebidas/47910077c8.png';
-const PRAIRIE_TILES = { pipe:_img(_BT_pipeTile), ground:_img(_BT_groundTile), plat:_img(_BT_platTile) };
 // ── AREA 1 v2 — Japanese/ninja temple tileset (real art) ──
 const _BJ_njGround='assets/embebidas/f0c064a7f3.png';
 const _BJ_njPlatLong='assets/embebidas/4f23fb188a.png';
@@ -773,7 +768,7 @@ const _BPW_freeze='assets/embebidas/c3df555058.png';
 const _BPW_berserker='assets/embebidas/86c3af3a41.png';
 const _BPW_giant='assets/embebidas/845da583b0.png';
 const _BPW_crown='assets/embebidas/2e07d7f4c8.png';
-const _BPW_star='assets/embebidas/0e89a918ef.png';
+const _BPW_star='assets/embebidas/c891e37bcc.png';   // aura de sombra (antes: estrella)
 const _BPW_life='assets/embebidas/a45bd20b0f.png';
 const _BPW_meteor='assets/embebidas/daf17530a3.png';
 const POWER_ICONS = {
@@ -3035,7 +3030,7 @@ function showPowerChooser(){
     {type:'life',   emoji:'🍄',color:'#00FF88',desc:'+1 VIDA EXTRA',dur:0,category:'safe'},
     {type:'shield', emoji:'🛡️',color:'#88FF88',desc:'ESCUDO PROTECTOR 5s',dur:300,category:'safe'},
     {type:'magnet', emoji:'🧲',color:'#FFD700',desc:'IMÁN DE MONEDAS 15s',dur:900,category:'safe'},
-    {type:'star',   emoji:'🌟',color:'#FFFF00',desc:'INVENCIBLE 6s',dur:360,category:'safe'},
+    {type:'star',   emoji:'🔰',color:'#FFFF00',desc:'INVENCIBLE 6s',dur:360,category:'safe'},
   ];
   opts.push({...safePool[rnd(0,safePool.length-1)],category:'safe'});
   usedTypes.add(opts[0].type);
@@ -3132,7 +3127,7 @@ function spawnSkyItem(){
     item={type:'life',emoji:'🍄',color:'#00FF88',desc:'+1 VIDA'};
   } else if(pick==='star'){
     _skyBudget.star++;
-    item={type:'star',emoji:'🌟',color:'#FFFF00',desc:'INVENCIBLE 6s!'};
+    item={type:'star',emoji:'🔰',color:'#FFFF00',desc:'INVENCIBLE 6s!'};
   } else if(pick==='speed'){
     _skyBudget.speed = (_skyBudget.speed||0)+1;
     item={type:'speed',emoji:'💨',color:'#00FFFF',desc:'SÚPER VELOCIDAD 6s!'};

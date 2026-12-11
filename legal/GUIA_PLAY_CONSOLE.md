@@ -12,8 +12,8 @@ No es asesoría legal. Google cambia sus políticas con frecuencia: verifica cad
 
 ## 1. Política de privacidad
 
-- Archivo: `privacidad.html` (raíz del repo).
-- URL pública (cuando GitHub Pages sirva la rama principal): `https://luisalbertocaceres2586-cell.github.io/Luis/privacidad.html`
+- Archivo: `legal/privacidad.html`.
+- URL pública (cuando GitHub Pages sirva la rama principal): `https://luisalbertocaceres2586-cell.github.io/Luis/legal/privacidad.html`
 - Pégala en **Contenido de la app → Política de privacidad** y en la ficha.
 - La política debe decir la verdad. Si añades cuentas, anuncios o analítica, se reescribe antes de publicar.
 
@@ -47,7 +47,7 @@ Obligatoria. Respuestas sugeridas en `FICHA_PLAY_STORE.md`. Si cambias el juego,
 ## 7. Lista final
 
 - [ ] Versión Play sin nube probada en un celular
-- [ ] `privacidad.html` publicada y URL pegada
+- [ ] `legal/privacidad.html` publicada y URL pegada
 - [ ] Marca/título verificados
 - [ ] Elementos tipo Mario reemplazados
 - [ ] Sin audio ni imágenes de terceros (`python tools/auditar_legal.py`)
