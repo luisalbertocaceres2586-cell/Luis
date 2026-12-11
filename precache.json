@@ -1,7 +1,7 @@
 {
  "_nota": "Generado por tools/generar_precache.js (lo hace solo GitHub al publicar). No editar a mano.",
- "v": "2777811ad2",
- "mb": 86.4,
+ "v": "cc7ada6e56",
+ "mb": 86.8,
  "codigo": [
   "engine/combate/jefe-cinematica.js",
   "engine/combate/racha.js",
@@ -129,6 +129,7 @@
   "engine/ui/paneles-2026.css",
   "engine/ui/pantalla-movil.js",
   "engine/ui/perfil-2026.css",
+  "engine/ui/portada-pro.css",
   "engine/ui/portal-entrada.js",
   "engine/ui/poses-heroes.js",
   "engine/ui/preview-mundos.js",
@@ -146,7 +147,6 @@
   "engine/vendor/phaser.min.js",
   "engine/vendor/three.min.js",
   "engine/villain-boss.js",
-  "hero-pro.js",
   "index.html",
   "manifest.json",
   "mundos.html",
@@ -163,7 +163,8 @@
   "nivel9.html",
   "offline.html",
   "portada3d.css",
-  "portada3d.js"
+  "portada3d.js",
+  "privacidad.html"
  ],
  "activos": [
   "assets/characters/antarez/hono_01.webp",
@@ -1511,6 +1512,13 @@
   "assets/nivel1/terreno_extra/suelo_bosque_lajas.webp",
   "assets/nivel1/terreno_extra/suelo_otonal.webp",
   "assets/nivel1/terreno_extra/tronco_caido.webp",
+  "assets/nivel10/gemas/orbe_misterioso.webp",
+  "assets/nivel10/interfaz/interfaz_trofeo_dorado.webp",
+  "assets/nivel10/obstaculos/bomba_calavera.webp",
+  "assets/nivel10/obstaculos/bomba_hielo.webp",
+  "assets/nivel10/obstaculos/bomba_humo.webp",
+  "assets/nivel10/obstaculos/bomba_lava.webp",
+  "assets/nivel10/obstaculos/bomba_rayo.webp",
   "assets/nivel2/ambientes/acantilado.webp",
   "assets/nivel2/ambientes/anillo_mal.webp",
   "assets/nivel2/ambientes/anillo_neutro.webp",
@@ -1677,8 +1685,6 @@
   "assets/nivel3/arte/mundos/lava/roca_plantas.webp",
   "assets/nivel3/arte/mundos/lava/torii.webp",
   "assets/nivel3/arte/mundos/lava/valla.webp",
-  "assets/nivel3/arte/mundos/lights/farol_templo.webp",
-  "assets/nivel3/arte/mundos/lights/toro_piedra.webp",
   "assets/nivel3/arte/mundos/pano_aldea.jpg",
   "assets/nivel3/arte/mundos/pano_aldea_loop.jpg",
   "assets/nivel3/arte/mundos/pano_bambu.jpg",
@@ -2338,6 +2344,15 @@
    "assets/nivel1/terreno_extra/suelo_otonal.webp",
    "assets/nivel1/terreno_extra/tronco_caido.webp"
   ],
+  "nivel10": [
+   "assets/nivel10/gemas/orbe_misterioso.webp",
+   "assets/nivel10/interfaz/interfaz_trofeo_dorado.webp",
+   "assets/nivel10/obstaculos/bomba_calavera.webp",
+   "assets/nivel10/obstaculos/bomba_hielo.webp",
+   "assets/nivel10/obstaculos/bomba_humo.webp",
+   "assets/nivel10/obstaculos/bomba_lava.webp",
+   "assets/nivel10/obstaculos/bomba_rayo.webp"
+  ],
   "nivel2": [
    "assets/nivel2/ambientes/acantilado.webp",
    "assets/nivel2/ambientes/anillo_mal.webp",
@@ -2507,8 +2522,6 @@
    "assets/nivel3/arte/mundos/lava/roca_plantas.webp",
    "assets/nivel3/arte/mundos/lava/torii.webp",
    "assets/nivel3/arte/mundos/lava/valla.webp",
-   "assets/nivel3/arte/mundos/lights/farol_templo.webp",
-   "assets/nivel3/arte/mundos/lights/toro_piedra.webp",
    "assets/nivel3/arte/mundos/pano_aldea.jpg",
    "assets/nivel3/arte/mundos/pano_aldea_loop.jpg",
    "assets/nivel3/arte/mundos/pano_bambu.jpg",

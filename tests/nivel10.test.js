@@ -20,4 +20,28 @@ assert(/NL=Math\.max\(4/.test(html) && /S\.lane/.test(html), 'las gemas salen po
 const pw = html.match(/const PWR=\{([^}]*)\}/)[1].split(',').map(x => x.split(':')[1]);
 for (const r of pw) { const f = r.replace(/N7\+'/, 'assets/nivel7/').replace(/'/g, ''); assert(fs.existsSync(path.join(raiz, f)), 'falta arte del poder: ' + f); }
 for (const k of ['hielo', 'oro', 'ojo', 'escudo', 'vida', 'limpia']) assert(new RegExp(k + ':N7').test(html), 'poder ' + k);
-console.log('nivel10 OK');
+// escenarios, retos y jefes (incorporado desde el PR #134 sobre la versión actual)
+const js = html.match(/<script>([\s\S]*?)<\/script>/g).pop().replace(/<\/?script>/g, '');
+assert.doesNotThrow(() => new Function(js), 'nivel10.html: el script debe ser JavaScript válido');
+['g1_cerezo', 'g2_farolillo', 'g4_golem', 'g3_dragon', 'g5_raijin'].forEach(g => assert.ok(fs.existsSync(path.join(raiz, 'assets/nivel3/arte/guardianes', g + '.png')), 'falta el jefe ' + g));
+assert.strictEqual((js.match(/\['10-\d','g\d_/g) || []).length, 5, 'hay 5 jefes');
+['dir', 'falt', 'div', 'mult'].forEach(t => assert.ok(js.includes("'" + t + "'"), 'falta el tipo de reto ' + t));
+const esc = js.match(/const ESC=\{([^}]*)\}/)[1];
+(js.match(/fon:\[([^\]]*)\]/g) || []).join(',').match(/pano_\w+/g).concat(js.match(/jf:'(pano_\w+)'/g).map(x => x.slice(4, -1))).forEach(n => {
+  assert.ok(esc.includes(n + ':'), 'el fondo ' + n + ' no tiene escenario (ESC)');
+  assert.ok(fs.existsSync(path.join(raiz, 'assets/nivel3/arte/mundos', n + '.jpg')), 'falta el fondo ' + n);
+});
+console.log('nivel10 OK · 8 subniveles, 5 jefes, 4 tipos de reto, escenarios con fondo');
+
+// mejoras de diciembre: la respuesta ya no sale siempre primero, velocidad en juego y arte propio del mundo 10
+assert(/splice\(p,0,nuevo\('f',S\.good\(\)\)\)/.test(html) && /S\.pre/.test(html), 'la respuesta correcta entra en un lugar al azar de la oleada y a veces llegan antes los señuelos');
+assert(!/lst\.push\(nuevo\('f',S\.good\(\)\)\)/.test(html), 'la correcta ya no se mete siempre de primera');
+assert(/id="vMas"/.test(html) && /id="vMenos"/.test(html) && /function setRIT/.test(html), 'hay botones + y − para cambiar la velocidad durante la partida');
+assert(/max="300"/.test(html) && /Math\.min\(3,/.test(html), 'la velocidad llega hasta 300 %');
+assert(/vTop/.test(html) && /n\.vmax/.test(html), 'se guarda la velocidad máxima con racha');
+const n10 = [...html.matchAll(/N10\+'([^']*?\.png)/g)].map(m => m[1]);
+assert(n10.length >= 7, 'se usa arte de assets/nivel10');
+n10.forEach(f => assert.ok(fs.existsSync(path.join(raiz, 'assets/nivel10', f)), 'falta el arte assets/nivel10/' + f));
+const bombas = html.match(/const BOM=\{([^}]*)\}/)[1].match(/\w+:/g).map(x => x.slice(0, -1));
+(js.match(/'(calavera|humo|hielo|lava|rayo)'\]/g) || []).forEach(x => assert(bombas.includes(x.slice(1, -2)), 'bomba sin arte: ' + x));
+console.log('nivel10 mejoras OK · orden al azar, velocidad en juego, bombas por escenario');

@@ -289,7 +289,7 @@
       id: 'corte',
       nombre: 'Corta y Gana',
       nivel: 'MUNDO 10',
-      lema: 'Desliza el dedo y corta solo la gema con la respuesta correcta. Esquiva los barriles bomba, encadena rachas y usa poderes. 8 subniveles.',
+      lema: 'Corta la gema con la respuesta: factor que falta, divisiones y múltiplos. Escenarios que cambian, 6 poderes, bombas y 5 jefes. 8 subniveles.',
       tablas: 'Tablas 2–9 (la gema con la respuesta)',
       duracion: '15–25 min',
       dificultad: 2,
