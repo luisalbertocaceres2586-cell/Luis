@@ -60,6 +60,7 @@ function calentar(){
 var KO='ninja_sw_offline',KV='ninja_sw_offline_v';
 try{
   if(/[?&]offline=1/.test(Q))localStorage.setItem(KO,'1');
+  if(/[?&]offline=todo/.test(Q))localStorage.setItem(KO,'todo');
   if(/[?&]offline=0/.test(Q)){localStorage.removeItem(KO);localStorage.removeItem(KV);}
 }catch(e){}
 function aviso(txt){
@@ -70,32 +71,33 @@ function aviso(txt){
     document.body.appendChild(d);setTimeout(function(){if(d.parentNode)d.parentNode.removeChild(d);},4000);
   }catch(e){}
 }
-function precargar(forzar){
+function precargar(forzar,mundo){
   try{
     var c=navigator.connection||{};
     if(!forzar&&(c.saveData||c.type==='cellular'))return;
     navigator.serviceWorker.ready.then(function(reg){
       var w=reg.active||navigator.serviceWorker.controller;
-      if(w)w.postMessage({tipo:'precargar'});
+      if(w)w.postMessage({tipo:'precargar',mundo:mundo});
     });
   }catch(e){}
 }
-var pedida=false;try{pedida=localStorage.getItem(KO)==='1';}catch(e){}
+var pedida=false,modoTodo=false;try{var vo=localStorage.getItem(KO);pedida=vo==='1'||vo==='todo';modoTodo=vo==='todo';}catch(e){}
 navigator.serviceWorker.addEventListener('message',function(ev){
   var d=ev.data;if(!d||d.tipo!=='precarga')return;
   window.NinjaSW=window.NinjaSW||{};window.NinjaSW.precarga=d;
   try{window.dispatchEvent(new CustomEvent('ninja-precarga',{detail:d}));}catch(e){}
-  if(d.estado==='listo'){try{localStorage.setItem(KV,d.v||'');}catch(e){}if(/[?&]offline=1/.test(Q))aviso('✅ Listo: el juego ya funciona sin internet');}
+  if(d.estado==='listo'){if(!d.mundo||d.mundo==='base'){try{localStorage.setItem(KV,d.v||'');}catch(e){}}if(/[?&]offline=(1|todo)/.test(Q))aviso(d.mundo?'✅ Listo: el selector funciona sin internet (cada mundo se guarda al entrar a él)':'✅ Listo: el juego ya funciona sin internet');}
   else if(d.estado==='sin-espacio')aviso('⚠️ No hay espacio en el teléfono para el modo sin internet');
   else if(d.estado==='incompleto')aviso('⚠️ Faltaron algunos archivos; se completarán la próxima vez');
 });
 /* ¿hay que (re)precargar? → si la pidió y la lista cambió desde la última vez que quedó lista */
 function revisarPrecarga(){
   if(!pedida)return;
-  var explicita=/[?&]offline=1/.test(Q);
+  var explicita=/[?&]offline=(1|todo)/.test(Q);
   fetch('precache.json',{cache:'no-cache'}).then(function(r){return r.json();}).then(function(j){
     var v='';try{v=localStorage.getItem(KV)||'';}catch(e){}
-    if(explicita||v!==j.v)precargar(explicita);
+    if(explicita||v!==j.v)precargar(explicita,modoTodo?undefined:'base');   /* ?offline=1 → solo la base; cada mundo baja al entrar a él (offline-mundos.js). ?offline=todo → todo junto */
+    try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){}   /* pide a iPhone/Android que no borre lo guardado cuando falte espacio */
   }).catch(function(){});
 }
 
