@@ -17,7 +17,7 @@
   /** Solo se usa en el navegador (en Node las funciones que lo necesitan no se llaman). */
   const doc = /** @type {Document} */ (typeof document !== 'undefined' ? document : null);
   const VISTO_KEY = 'ninja_mundos_visto_v1';
-  const CSS_HREF = 'engine/ui/selector-mundos.css?v=13';
+  const CSS_HREF = 'engine/ui/selector-mundos.css?v=14';
 
   const pad = (n, w) => String(n).padStart(w || 2, '0');
   const rango = (pre, a, b, suf, w) => { const r = []; for (let i = a; i <= b; i++) r.push(pre + pad(i, w) + suf); return r; };
@@ -534,6 +534,129 @@
     return R;
   }
 
+  // ---------- Selector en pantalla dividida (por defecto) ----------
+  // Izquierda: miniaturas de TODOS los mundos a la vez (con su estado). Derecha: vista previa grande y en vivo del mundo elegido.
+  // Con el ratón basta pasar por encima para ver la vista previa y hacer clic para jugar; en pantallas táctiles, un toque elige y otro juega.
+  // ?mundos=carrusel (o el botón de la cabecera) vuelve al carrusel; ?mundos=rejilla, a la rejilla antigua.
+  const VISTA_KEY = 'ninja_mundos_vista_v1';
+  function vistaElegida() {
+    const m = /[?&]mundos=(carrusel|dividida)/.exec(String((root.location && root.location.search) || '')); if (m) return m[1];
+    try { if (root.localStorage.getItem(VISTA_KEY) === 'carrusel') return 'carrusel'; } catch (e) {}
+    return 'dividida';
+  }
+
+  function montarSplit(rootEl, items, ctx, perfil, opts, pid, bg, sig) {
+    rootEl.classList.add('mw-pro', 'mw-split');
+    const total = items.length, tarjetas = items.map((it, i) => crearTarjetaPro(it, i, ctx));
+    const cuerpo = el('div', 'mw-sp-cuerpo'), grid = el('div', 'mw-sp-grid'), prev = el('div', 'mw-sp-prev');
+    grid.setAttribute('role', 'listbox'); grid.setAttribute('aria-label', 'Mundos');
+    const ESTADO = { completado: 'terminado', en_curso: 'en curso', bloqueado: 'bloqueado', nuevo: 'nuevo' };
+
+    const minis = items.map((it, i) => {
+      const m = it.mundo, p = it.prog, bloq = tarjetas[i].bloq, f = m.fases[0];
+      const b = el('button', 'mw-sp-mini'); b.type = 'button'; b.tabIndex = -1; b.setAttribute('role', 'option'); b.setAttribute('aria-selected', 'false');
+      b.dataset.estado = bloq ? 'bloqueado' : p.estado; if (m.id === sig && p.estado !== 'completado' && !bloq) b.dataset.sig = '1';
+      b.style.setProperty('--acc', m.acento); b.style.setProperty('--acc2', m.acento2);
+      b.style.setProperty('--c1', m.cielo[0]); b.style.setProperty('--c2', m.cielo[1]); b.style.setProperty('--s1', f.suelo[0]); b.style.setProperty('--s2', f.suelo[1]);
+      b.setAttribute('aria-label', 'Mundo ' + (i + 1) + ': ' + m.nombre + ' (' + (bloq ? 'bloqueado' : (ESTADO[p.estado] || 'nuevo')) + ')');
+      const arte = el('div', 'mw-sp-arte');
+      if (!f.completo) arte.appendChild(el('div', 'mw-sp-suelo'));
+      const im = img(f.far, 'mw-sp-far' + (f.completo ? ' completo' : '')); im.loading = 'lazy'; im.decoding = 'async'; arte.appendChild(im);
+      // decorados, compañero y héroe: cada mundo se reconoce de un vistazo (no solo por el fondo)
+      const hero = HEROES[ctx.heroe] || HEROES.sakura, suelta = (src, cls) => { const x = img(src, cls); x.loading = 'lazy'; x.decoding = 'async'; return x; };
+      if (m.flota) arte.appendChild(suelta(m.flota, 'mw-sp-flota'));
+      (f.props || m.props || []).filter(pr => pr.capa !== 'cerca' && !pr.alto).slice(0, 3).forEach(pr => { const x = suelta(pr.img, 'mw-sp-prop'); x.style.left = pr.x + '%'; x.style.height = Math.round((pr.h || 40) * .72) + '%'; arte.appendChild(x); });
+      if (m.extra) { const ex = m.extra, x = suelta((ex.frames && ex.frames[0]) || ex.img, 'mw-sp-extra ' + (ex.lado || 'der')); x.style.setProperty('--h', ex.h || 30); arte.appendChild(x); }
+      arte.appendChild(suelta(m.heroe === 'vuela' ? hero.alfombra[0] : hero.idle[0], 'mw-sp-heroe' + (m.heroe === 'vuela' ? ' vuela' : '')));
+      b.appendChild(arte);
+      b.appendChild(el('span', 'mw-sp-num', String(i + 1)));
+      const marca = bloq ? '🔒' : p.estado === 'completado' ? '✔' : p.estado === 'en_curso' ? '▶' : '';
+      if (marca) b.appendChild(el('span', 'mw-sp-marca', marca));
+      if (b.dataset.sig) b.appendChild(el('span', 'mw-sp-sig', '★'));
+      const nom = el('span', 'mw-sp-nom'); nom.appendChild(el('b')).textContent = m.epico || m.nombre;
+      if (p.estado === 'completado' && !bloq && m.id !== 'senda') nom.appendChild(el('i', '', '★'.repeat(p.estrellas || 0) + '<u>' + '★'.repeat(Math.max(0, 3 - (p.estrellas || 0))) + '</u>'));
+      b.appendChild(nom);
+      grid.appendChild(b); return b;
+    });
+    cuerpo.appendChild(grid); cuerpo.appendChild(prev); rootEl.appendChild(cuerpo);
+    rootEl.appendChild(el('footer', 'mw-pie', 'Pasa el ratón o toca un mundo · <kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd> · <kbd>Enter</kbd> para jugar'));
+    rootEl.appendChild(el('div', 'mw-iris', '<small>PREPÁRATE</small><h2></h2><div class="mw-carga"><i></i></div>'));
+    ['keydown', 'keyup', 'keypress'].forEach(ev => rootEl.addEventListener(ev, e => e.stopPropagation()));
+    doc.body.appendChild(rootEl);
+
+    R = { sonar: false, pro: true, root: rootEl, track: grid, tarjetas, perfil, opts, bg, ctx, timers: /** @type {number[]} */ ([]), io: null, raf: 0, lanzando: false, onKey: /** @type {((e: KeyboardEvent) => void) | null} */ (null),
+      fondo(idx) { Array.prototype.forEach.call(bg.children, (b, k) => { if (Math.abs(k - idx) <= 1 && !b.style.backgroundImage && b.dataset.bg) b.style.backgroundImage = b.dataset.bg; b.classList.toggle('on', k === idx); }); } };
+
+    let cur = -1, hov = 0, ultimoGiro = 0;
+    const columnas = () => Math.max(1, String(root.getComputedStyle(grid).gridTemplateColumns || '').split(' ').filter(Boolean).length);
+    function mostrar(i) {
+      i = Math.max(0, Math.min(total - 1, i)); if (i === cur) return;
+      const antes = cur, ant = tarjetas[cur];
+      if (ant) { ant.card.classList.remove('act'); if (ant.demo) { ant.demo.destruir(); ant.demo = null; } if (ant.part) { ant.part.remove(); ant.part = null; } ant.card.remove(); }
+      cur = i; const t = tarjetas[i];
+      t.card.querySelectorAll('img[data-src]').forEach(im => { im.src = im.dataset.src; im.removeAttribute('data-src'); });
+      t.card.style.setProperty('--s', '1'); t.card.style.setProperty('--o', '1'); t.card.style.setProperty('--r', '0');
+      prev.appendChild(t.card); t.card.classList.add('act'); t.card.tabIndex = 0;
+      const PM = root.PreviewMundos;
+      if (PM && !t.bloq && !reducido()) { try { t.demo = PM.montar(t.esc, t.card, t.m, ctx.heroe, { pausa: () => reducido() }); } catch (e) { t.demo = null; } if (t.demo) t.demo.visible(true); }
+      if (t.m.particulas && !reducido()) { t.part = particulas(t.m.particulas, 1000 + i * 77); t.esc.insertBefore(t.part, t.esc.querySelector('.mw-vig')); }
+      minis.forEach((b, k) => { const on = k === i; b.classList.toggle('on', on); b.tabIndex = on ? 0 : -1; b.setAttribute('aria-selected', on ? 'true' : 'false'); });
+      try { minis[i].scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch (e) {}
+      R.fondo(i);
+      if (antes >= 0 && R.sonar) SND.mover();
+      if (t.card.querySelector('.mw-pc-sello.nuevo') && !t.sellado) { t.sellado = true; setTimeout(() => { if (R && R.root === rootEl) { SND.sello(); chispas(t.card); } }, 450); }
+    }
+
+    minis.forEach((b, i) => {
+      b.addEventListener('click', () => { if (R && R.lanzando) return; if (i === cur) elegir(tarjetas[i]); else mostrar(i); });
+      b.addEventListener('pointerenter', e => { if (e.pointerType !== 'mouse') return; root.clearTimeout(hov); hov = root.setTimeout(() => { if (R && !R.lanzando) mostrar(i); }, 120); });
+    });
+    grid.addEventListener('pointerleave', () => root.clearTimeout(hov));
+    tarjetas.forEach((t, i) => {
+      t.card.addEventListener('click', () => { if (i === cur) elegir(t); });
+      t.go.addEventListener('click', e => { e.stopPropagation(); if (i === cur) elegir(t); });
+    });
+    // inclinación 3D de la vista previa según el mouse (solo con puntero fino)
+    prev.addEventListener('pointermove', e => {
+      if (e.pointerType !== 'mouse' || reducido()) return; const c = tarjetas[cur] && tarjetas[cur].card; if (!c) return;
+      const r = c.getBoundingClientRect(), nx = ((e.clientX - r.left) / r.width - .5) * 2, ny = ((e.clientY - r.top) / r.height - .5) * 2;
+      c.style.setProperty('--tx', Math.max(-1, Math.min(1, nx)).toFixed(2)); c.style.setProperty('--ty', Math.max(-1, Math.min(1, ny)).toFixed(2));
+      c.style.setProperty('--gx', ((nx + 1) * 50).toFixed(0) + '%'); c.style.setProperty('--gy', ((ny + 1) * 50).toFixed(0) + '%');
+    });
+    prev.addEventListener('pointerleave', () => { tarjetas.forEach(t => { t.card.style.removeProperty('--tx'); t.card.style.removeProperty('--ty'); }); });
+
+    const onKey = e => {
+      if (!R || R.root !== rootEl) return;
+      if (R.panel) { if (e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); cerrarPanel(); return; } if (e.key !== 'Tab') { e.stopImmediatePropagation(); if (e.key === 'Enter' || e.key === ' ') return; e.preventDefault(); } return; }
+      e.stopImmediatePropagation(); if (R.lanzando) { e.preventDefault(); return; }
+      const c = columnas();
+      if (e.key === 'ArrowRight') { e.preventDefault(); mostrar(cur + 1); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); mostrar(cur - 1); }
+      else if (e.key === 'ArrowDown') { e.preventDefault(); mostrar(cur + c <= total - 1 ? cur + c : cur); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); mostrar(cur - c >= 0 ? cur - c : cur); }
+      else if (e.key === 'Home') { e.preventDefault(); mostrar(0); } else if (e.key === 'End') { e.preventDefault(); mostrar(total - 1); }
+      else if (e.key === 'Enter' || e.key === ' ') { if (doc.activeElement && doc.activeElement.closest && doc.activeElement.closest('.mw-top')) return; e.preventDefault(); elegir(tarjetas[cur]); }
+      else if (/^[1-9]$/.test(e.key) && tarjetas[+e.key - 1]) { e.preventDefault(); mostrar(+e.key - 1); }
+      else if (e.key === 'Escape' && opts.cerrable) { e.preventDefault(); cerrar(); }
+    };
+    root.addEventListener('keydown', onKey, true); R.onKey = onKey;
+
+    // el mundo elegido respira: su héroe mueve el reposo mientras la vista previa en vivo no está lista
+    (HEROES[ctx.heroe] || HEROES.sakura).idle.forEach(u => { const im = new Image(); im.src = u; });
+    R.timers.push(root.setInterval(() => {
+      if (doc.hidden || reducido() || !tarjetas[cur] || R.lanzando || tarjetas[cur].card.classList.contains('demo-on')) return;
+      tarjetas[cur].sprites.forEach(s => { if (!s.el.src || s.lista.length < 2) return; s.t += .125 * s.fps; const f = s.lista[Math.floor(s.t) % s.lista.length]; if (s.last !== f) { s.last = f; s.el.src = f; } });
+    }, 125));
+
+    const first = Math.max(0, tarjetas.findIndex(t => t.m.id === sig));
+    mostrar(first);
+    setTimeout(() => { if (R) R.sonar = true; }, 900);
+    if (root.NJ_PRECARGA && sig) root.NJ_PRECARGA.mundo(sig);   // baja en segundo plano el arte del próximo nivel
+    const vistos = {}; items.forEach(it => { if (it.prog.estado === 'completado') vistos[it.mundo.id] = true; });
+    if (perfil) guardarVisto(pid, vistos);
+    return R;
+  }
+
   function abrir(opts) {
     if (!doc) return; opts = opts || {};
     cerrar(true); asegurarCss();
@@ -592,6 +715,12 @@
       tb.onclick = e => { e.stopPropagation(); R.ultimoFoco = doc.activeElement; abrirPanelTablas(); };
       top.appendChild(tb);
     }
+    if (PRO()) {
+      const car = vistaElegida() === 'carrusel';
+      const vb = el('button', 'mw-mute mw-vista', car ? '▦' : '🎠'); vb.type = 'button'; vb.title = car ? 'Ver todos los mundos a la vez' : 'Ver los mundos en carrusel'; vb.setAttribute('aria-label', vb.title);
+      vb.onclick = e => { e.stopPropagation(); if (R && R.lanzando) return; try { root.localStorage.setItem(VISTA_KEY, car ? 'dividida' : 'carrusel'); } catch (x) {} const o = R && R.opts; if (/[?&]mundos=(carrusel|dividida)/.test(String((root.location && root.location.search) || '')) && root.history && root.history.replaceState) { try { root.history.replaceState(null, '', String(root.location.pathname) + String(root.location.search).replace(/([?&])mundos=(carrusel|dividida)&?/, '$1').replace(/[?&]$/, '') + String(root.location.hash || '')); } catch (x2) {} } cerrar(true); if (o) abrir(o); };
+      top.appendChild(vb);
+    }
     // botón de animaciones: si el sistema pide «menos movimiento», aquí el niño o el profe puede activarlas (se recuerda)
     const an = el('button', 'mw-mute mw-anim' + (reducido() ? ' mw-anim-off' : ''), reducido() ? '⏸ Activar animaciones' : '🎞'); an.type = 'button'; an.title = reducido() ? 'Animaciones apagadas: tocar para activarlas' : 'Animaciones activadas: tocar para apagarlas'; an.setAttribute('aria-label', 'Activar o apagar las animaciones de las tarjetas');
     an.onclick = e => { e.stopPropagation(); try { root.localStorage.setItem(ANIM_KEY, reducido() ? '1' : '0'); } catch (x) {} const o = R && R.opts; cerrar(true); if (o) abrir(o); };
@@ -607,7 +736,7 @@
     }
     if (opts.cerrable) { const x = el('button', 'mw-x', '✕'); x.type = 'button'; x.setAttribute('aria-label', 'Cerrar'); x.onclick = () => cerrar(); top.appendChild(x); }
     rootEl.appendChild(top);
-    if (PRO()) { root.requestAnimationFrame(() => { const bi = pr.querySelector('.mw-bar i'); if (bi) bi.style.width = (jugables.length ? Math.round(hechos / jugables.length * 100) : 0) + '%'; }); return montarPro(rootEl, items, ctx, perfil, opts, pid, bg, sig); }
+    if (PRO()) { root.requestAnimationFrame(() => { const bi = pr.querySelector('.mw-bar i'); if (bi) bi.style.width = (jugables.length ? Math.round(hechos / jugables.length * 100) : 0) + '%'; }); return (vistaElegida() === 'carrusel' ? montarPro : montarSplit)(rootEl, items, ctx, perfil, opts, pid, bg, sig); }
 
     const track = el('div', 'mw-track'); track.setAttribute('role', 'listbox');
     rootEl.classList.add('mw-rejilla'); track.style.setProperty('--cols', String(Math.max(1, Math.ceil(items.length / 2)))); track.style.setProperty('--rows', '2');   // vista en 2 filas; en vertical el CSS pasa a 2 columnas

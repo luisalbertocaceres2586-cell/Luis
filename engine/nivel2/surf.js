@@ -150,7 +150,7 @@
       cx.save(); cx.translate(x, y); if (ang) cx.rotate(ang); if (voltear) cx.scale(-1, 1); if (alfa != null) cx.globalAlpha = alfa;
       cx.drawImage(m, -w / 2, -alto, w, alto); cx.restore(); return true;
     }
-    ['alfombra_' + hero + '_planeo', 'alfombra_' + hero + '_sube', 'alfombra_' + hero + '_baja', 'vagoneta_' + hero + '_rueda', 'vagoneta_' + hero + '_salto',
+    ['alfombra_' + hero + '_planeo', 'alfombra_' + hero + '_sube', 'alfombra_' + hero + '_baja', 'alfombra_' + hero + '_giro', 'alfombra_' + hero + '_impulso', 'tabla_arena', 'aviso_ataque', 'zona_respuesta', 'onda_aterrizaje', 'vagoneta_' + hero + '_rueda', 'vagoneta_' + hero + '_salto',
       'zorro_run', 'zorro_idle', 'zorro_alerta', 'zorro_celebra', 'compuerta_neutral', 'compuerta_correcta', 'compuerta_incorrecta', 'compuerta_usada',
       'gota_agua', 'corazon_desierto', 'bandera_checkpoint', 'cactus_saguaro', 'cactus_barril', 'roca_grande', 'rocas_pequenas', 'rueda_carreta',
       'escorpion_walk', 'serpiente_slither', 'serpiente_alerta', 'buitre_vuelo', 'buitre_picada', 'buitre_huida',
@@ -487,7 +487,7 @@
       if (S.saltoBuf > 0 && S.z === 0) { S.vz = VSALTO; S.saltoBuf = 0; beep(420, .08, 'triangle'); } S.inputs.salto = false;
       { S.vz -= (S.vz > 0 ? GR : GR_CAIDA) * dt; S.z = Math.max(0, S.z + S.vz * dt); const vzI = S.vz; if (S.z === 0 && S.vz < 0) S.vz = 0;
         if (window.FisicaVisual && !S.vuelo) { if (!S.fv) S.fv = FisicaVisual.nuevo(); const ev = FisicaVisual.paso(S.fv, dt, { suelo: S.z === 0, vy: -S.vz, vyImpacto: vzI, vx: 1, vmax: 1, vref: 800 });
-          if (ev && ev.tipo === 'aterriza') { chispas(X_H, laneY(S.d, S.ly) - 4, 4 + Math.round(8 * ev.f), ['#e8c890', '#d8b878'], 170, .5); if (ev.f > .45) beep(110, .09, 'triangle'); } else if (ev && ev.tipo === 'despega') chispas(X_H, laneY(S.d, S.ly) - 4, 3, ['#e8c890'], 110, .35); } } S.fz += (S.z - S.fz) * Math.min(1, dt * 7);
+          if (ev && ev.tipo === 'aterriza') { S.onda = { t0: S.t, f: ev.f }; chispas(X_H, laneY(S.d, S.ly) - 4, 4 + Math.round(8 * ev.f), ['#e8c890', '#d8b878'], 170, .5); if (ev.f > .45) beep(110, .09, 'triangle'); } else if (ev && ev.tipo === 'despega') chispas(X_H, laneY(S.d, S.ly) - 4, 3, ['#e8c890'], 110, .35); } } S.fz += (S.z - S.fz) * Math.min(1, dt * 7);
       S.v += (velObjetivo() - S.v) * Math.min(1, dt * 2.5); S.d += S.v * dt;
       const lh = clamp(Math.round(S.ly), 0, 2);
       // comodín: tacha una respuesta mala de la próxima puerta; dragón de origami decorativo en el cielo
@@ -713,6 +713,7 @@
         let id = ga(g, 'compuerta_neutral'), k = 1;
         if (g.res) { id = l === g.lane ? (g.ok ? ga(g, 'compuerta_correcta') : ga(g, 'compuerta_incorrecta')) : (l === g.corr ? ga(g, 'compuerta_correcta') : ga(g, 'compuerta_usada')); if (l === g.lane) { if (g.ok) k = 1 + .18 * Math.max(0, 1 - g.t * 2.5); else x += Math.sin(g.t * 55) * 5 * Math.max(0, 1 - g.t * 1.6); } }
         const cerca = !g.res && g.x - S.d < 950;
+        if (cerca) spr('zona_respuesta', 0, x - 118, y + 12, 46, false, l === S.lane ? .95 : .55);
         if (cerca && l === S.lane) { const gr = cx.createRadialGradient(x, y - 50, 10, x, y - 50, 90); gr.addColorStop(0, COL[l] + 'cc'); gr.addColorStop(1, COL[l] + '00'); cx.fillStyle = gr; cx.fillRect(x - 100, y - 150, 200, 190); }
         if (!g.res && g.ayuda && l === g.corr) { cx.globalAlpha = .55 + .35 * Math.sin(S.t * 6); const gr = cx.createRadialGradient(x, y - 50, 10, x, y - 50, 100); gr.addColorStop(0, '#53e08a'); gr.addColorStop(1, '#53e08a00'); cx.fillStyle = gr; cx.fillRect(x - 110, y - 160, 220, 200); cx.globalAlpha = 1; }
         if (!spr(id, 0, x, y + 4, alto * k, false, g.tach === l && !g.res ? .3 : (g.res && (g.amb === 'mina' || g.amb === 'cielo') && l !== g.lane && l !== g.corr ? .4 : null))) {
@@ -760,7 +761,7 @@
       // avisos rojos de ataque
       const atq = (S.jefe && S.jefe.atq && S.jefe.atq.lanes.includes(l)) ? S.jefe.atq : null, bu = S.buitre && (S.buitre.est === 'aviso' || S.buitre.est === 'picada') && S.buitre.lane === l;
       if (atq || bu) {
-        const y = laneY(S.d, l); cx.fillStyle = 'rgba(255,40,40,' + (.2 + .18 * Math.sin(S.t * 24)) + ')'; cx.fillRect(X_H - 70, y - CARR / 2 + 6, 190, CARR - 12);
+        const y = laneY(S.d, l); if (!spr('aviso_ataque', 0, X_H + 25, y + 16, 84, false, .55 + .4 * Math.sin(S.t * 24) ** 2)) { cx.fillStyle = 'rgba(255,40,40,' + (.2 + .18 * Math.sin(S.t * 24)) + ')'; cx.fillRect(X_H - 70, y - CARR / 2 + 6, 190, CARR - 12); }
         T('!', X_H + 48, y - 56 + Math.sin(S.t * 20) * 3, 40, '#ffd35a', 'center', 6);
       }
       if (S.jefe) jefeCuerpo(l);
@@ -791,6 +792,7 @@
       const ok = e === 'celebra' ? spr('zorro_celebra', 0, x, y + 4 - salto, 84 * ESC_H) : e === 'alerta' ? spr('zorro_alerta', 0, x, y + 4, 84 * ESC_H) : spr('zorro_run', S.t * 11, x, y + 3, 62 * ESC_H);
       if (!ok) { cx.fillStyle = '#f2a040'; cx.beginPath(); cx.ellipse(x, y - 20, 26, 16, 0, 0, 7); cx.fill(); }
     }
+    const tablaDib = () => (tablaId === 'tabla_clasica' && ARTE.tabla_arena) ? spr('tabla_arena', 0, 0, 30 * ESC_H, 50 * ESC_H) : spr(tablaId, 0, 0, 22 * ESC_H, 54 * ESC_H);
     function dibujarSprite() {      // personaje corriendo sobre la tabla (vehículo "tabla")
       const a = S.inv > 1.1 && IMG.hurt ? 'hurt' : S.z > 6 && IMG.jump ? 'jump' : S.boost > 0 && IMG.sprint ? 'sprint' : 'run', fr = IMG[a];
       if (!fr || !fr.length) return false;
@@ -801,23 +803,24 @@
     }
     function heroeEn(x, gy, z, ang, alfa) {     // el héroe parado/andando en cualquier punto (puente)
       const y = gy - z, vehA = vehAct(); cx.globalAlpha = .3; cx.fillStyle = '#000'; cx.beginPath(); cx.ellipse(x, gy + 5, 52 * ESC_H, 8 * ESC_H, 0, 0, 7); cx.fill(); cx.globalAlpha = 1;
-      if (vehA === 'vagoneta') return spr('vagoneta_' + hero + '_rueda', S.t * 12, x, y + 4, 128 * ESC_H, false, alfa, ang);
+      if (vehA === 'vagoneta') return spr('vagoneta_' + hero + '_rueda', S.t * 12, x, y + 4, 138 * ESC_H, false, alfa, ang);
       if (vehA === 'alfombra') return spr('alfombra_' + hero + '_planeo', S.t * 5, x, y - 6 + Math.sin(S.t * 5) * 3, 122 * ESC_H, false, alfa, ang);
-      cx.save(); cx.translate(x, y); spr(tablaId, 0, 0, 22 * ESC_H, 54 * ESC_H); const ok = dibujarSprite(); cx.restore(); return ok;
+      cx.save(); cx.translate(x, y); tablaDib(); const ok = dibujarSprite(); cx.restore(); return ok;
     }
     function heroe() {
       const x = X_H, gy = laneY(S.d, S.ly), y = gy - S.z, ang = Math.atan((hY(S.d + 10) - hY(S.d - 10)) / 20) * .7;
       cx.globalAlpha = clamp(.38 - S.z / 380, .08, .38); cx.fillStyle = '#000'; cx.beginPath(); cx.ellipse(x, gy + 5, 58 * ESC_H * (1 - clamp(S.z / 420, 0, .3)), 9 * ESC_H * (1 - clamp(S.z / 420, 0, .3)), 0, 0, 7); cx.fill(); cx.globalAlpha = 1;
+      if (S.onda && S.t - S.onda.t0 < .45) { const ed = S.t - S.onda.t0; spr('onda_aterrizaje', 0, x, gy + 12, (36 + ed * 110) * (.6 + .6 * S.onda.f) * ESC_H, false, 1 - ed / .45); }
       const fvT = (window.FisicaVisual && S.fv && !S.vuelo) ? FisicaVisual.transformar(S.fv, { suelo: S.z === 0, vy: -S.vz, vx: 1, vmax: 1, vref: 800, bob: 0, amp: .8 }) : null;
       cx.save(); if (fvT) { cx.translate(x, y); cx.scale(fvT.sx, fvT.sy); cx.translate(-x, -y); }
       const parp = S.inv > 0 && Math.floor(S.t * 14) % 2, alfa = parp ? .4 : 1;
       let ok;
       const vehA = vehAct();
-      if (vehA === 'vagoneta') { const id = S.z > 8 ? 'vagoneta_' + hero + '_salto' : 'vagoneta_' + hero + '_rueda'; ok = spr(id, S.t * 12, x, y + 4, 128 * ESC_H, false, alfa, ang); }
-      else if (vehA === 'alfombra') { const bob = S.z === 0 ? Math.sin(S.t * 5) * 3 : 0, id = S.vz > 160 ? 'alfombra_' + hero + '_sube' : S.vz < -160 ? 'alfombra_' + hero + '_baja' : 'alfombra_' + hero + '_planeo'; ok = spr(id, S.t * 5, x, y - 6 + bob, 122 * ESC_H, false, alfa, ang); }
+      if (vehA === 'vagoneta') { const id = S.z > 8 ? 'vagoneta_' + hero + '_salto' : 'vagoneta_' + hero + '_rueda'; ok = spr(id, S.t * 12, x, y + 4, 138 * ESC_H, false, alfa, ang); }
+      else if (vehA === 'alfombra') { const bob = S.z === 0 ? Math.sin(S.t * 5) * 3 : 0, id = S.boost > 0 && ARTE['alfombra_' + hero + '_impulso'] ? 'alfombra_' + hero + '_impulso' : Math.abs(S.ly - (S.vuelo ? S.laneF : S.lane)) > .3 && ARTE['alfombra_' + hero + '_giro'] ? 'alfombra_' + hero + '_giro' : S.vz > 160 ? 'alfombra_' + hero + '_sube' : S.vz < -160 ? 'alfombra_' + hero + '_baja' : 'alfombra_' + hero + '_planeo'; ok = spr(id, S.t * 5, x, y - 6 + bob, 122 * ESC_H, false, alfa, ang); }
       else {
         cx.save(); cx.globalAlpha = alfa; cx.translate(x, y); cx.rotate(ang * .8);
-        if (!spr(tablaId, 0, 0, 22 * ESC_H, 54 * ESC_H)) { cx.fillStyle = '#7a4a8c'; cx.beginPath(); cx.ellipse(0, 4, 40, 8, 0, 0, 7); cx.fill(); }
+        if (!tablaDib()) { cx.fillStyle = '#7a4a8c'; cx.beginPath(); cx.ellipse(0, 4, 40, 8, 0, 0, 7); cx.fill(); }
         ok = dibujarSprite(); cx.restore();
       }
       if (!ok) { cx.save(); cx.globalAlpha = alfa; cx.fillStyle = '#7a4a8c'; cx.fillRect(x - 40, y - 8, 80, 8); cx.fillStyle = kage ? '#4aa3ff' : '#ff6fa8'; cx.fillRect(x - 10, y - 50, 20, 40); cx.fillStyle = '#f2d1ad'; cx.beginPath(); cx.arc(x, y - 60, 12, 0, 7); cx.fill(); cx.restore(); }

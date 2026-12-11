@@ -246,8 +246,6 @@ const GRAV       = 0.68;   // slightly lighter gravity = floatier, better platfo
 // ── REAL MARIO SPRITE ART (provided by Profe Luis) — replaces the vector-drawn
 // Mario body. Canonical orientation is facing RIGHT; drawPlayer's existing
 // facing<0 canvas flip mirrors it for walking left, same as before.
-const marioSpriteIdle=new Image(); marioSpriteIdle.src='assets/embebidas/14cc8978d9.png';
-const marioSpriteWalk=new Image(); marioSpriteWalk.src='assets/embebidas/cd72de211a.png';
 const ninjaSpriteIdle=new Image(); ninjaSpriteIdle.src='assets/embebidas/6c2b4e19d2.png';
 const pinkNinjaSpriteIdle=new Image(); pinkNinjaSpriteIdle.src='assets/embebidas/b87cf8098e.png';
 // ── NINJA SPRITE ASSETS (real extracted frames, replaces lean-hack animation) ──
