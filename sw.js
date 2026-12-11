@@ -18,7 +18,36 @@ const MAX_ARCHIVO = 8 * 1024 * 1024;       // no se guardan archivos de más de 
 const MAX_ENTRADAS_CODIGO = 400;           // tope de entradas del caché de código (los scripts con ?v= viejos se van borrando)
 const ESPERA_RED = 6000;                   // ms antes de usar la copia guardada si la red no responde
 
-self.addEventListener('install', () => { self.skipWaiting(); });
+/* Lo mínimo para que el juego ABRA sin internet desde la primera instalación (requisito de PWA / Play Store):
+   la página principal, la pantalla de "sin conexión", el manifest, los íconos y el código (≈ 5 MB, lista en precache.json).
+   Los dibujos pesados (decenas de MB) se guardan al jugar o con la precarga opcional (?offline=1). Si algo falla aquí, se ignora:
+   la instalación NUNCA se bloquea por esto. */
+const NUCLEO = ['./', 'index.html', 'offline.html', 'manifest.json'];
+const ICONOS = ['assets/icons/icon-192.png', 'assets/icons/icon-512.png', 'assets/icons/icon-maskable-192.png', 'assets/icons/icon-maskable-512.png'];
+async function instalarNucleo() {
+  try {
+    const base = self.registration.scope;
+    const cCodigo = await caches.open(SHELL), cActivos = await caches.open(ASSETS);
+    const poner = async (r, cache, esActivo) => {
+      try {
+        const url = new URL(r, base).href;
+        const net = await fetch(url, { cache: 'no-cache', credentials: 'same-origin' });
+        if (!net || !net.ok || net.type !== 'basic') return;
+        if (esActivo) await guardar(cActivos, new Request(url), net);
+        else await cache.put(new Request(url), net);
+      } catch (err) { /* sin red o sin espacio: se ignora */ }
+    };
+    await Promise.all(NUCLEO.map(r => poner(r, cCodigo, false)));
+    await Promise.all(ICONOS.map(r => poner(r, cActivos, true)));
+    try {
+      const lista = await (await fetch(new URL('precache.json', base).href, { cache: 'no-cache' })).json();
+      const codigoLista = (lista.codigo || []).filter(r => !NUCLEO.includes(r));
+      let i = 0;
+      await Promise.all(Array.from({ length: 6 }, async () => { while (i < codigoLista.length) await poner(codigoLista[i++], cCodigo, false); }));
+    } catch (err) { /* sin precache.json: solo el núcleo */ }
+  } catch (err) { /* nunca bloquea la instalación */ }
+}
+self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(instalarNucleo()); });
 
 self.addEventListener('activate', e => {
   e.waitUntil((async () => {
@@ -80,6 +109,8 @@ async function codigo(e) {
     if (req.mode === 'navigate') {
       const idx = (await cache.match('index.html', { ignoreSearch: true })) || (await cache.match('./', { ignoreSearch: true }));
       if (idx) return idx;
+      const off = await cache.match('offline.html', { ignoreSearch: true });
+      if (off) return off;
     }
     return Response.error();
   }

@@ -1,26 +1,23 @@
 {
+ "id": "ninja-x-guardianes-de-las-tablas",
  "name": "NINJA X: Guardianes de las Tablas",
  "short_name": "NINJA X",
- "description": "Juego de tablas de multiplicar",
- "start_url": ".",
- "scope": ".",
+ "description": "Juego educativo de aventuras para aprender y practicar las tablas de multiplicar.",
+ "start_url": "./index.html",
+ "scope": "./",
  "display": "fullscreen",
+ "display_override": ["fullscreen", "standalone"],
  "orientation": "any",
  "background_color": "#06031a",
  "theme_color": "#06031a",
  "lang": "es",
+ "dir": "ltr",
+ "categories": ["games", "education", "kids"],
+ "prefer_related_applications": false,
  "icons": [
-  {
-   "src": "assets/icons/icon-192.png",
-   "sizes": "192x192",
-   "type": "image/png",
-   "purpose": "any"
-  },
-  {
-   "src": "assets/icons/icon-512.png",
-   "sizes": "512x512",
-   "type": "image/png",
-   "purpose": "any"
-  }
+  { "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+  { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+  { "src": "assets/icons/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+  { "src": "assets/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
  ]
 }

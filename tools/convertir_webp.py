@@ -91,8 +91,8 @@ def reescribir(conjunto):
         s = open(f, encoding='utf8').read()
         def sub(m):
             nonlocal cambios
-            if 'apple-touch-icon' in s[max(0, m.start() - 90):m.start()]: return m.group(0)   # el icono de la pantalla de inicio de iPhone debe quedar en PNG (iOS no siempre acepta WebP ahí)
-            if m.group(0) in conjunto: cambios += 1; return m.group(0)[:-4] + '.webp'
+            # los iconos de la app (apple-touch-icon, manifest) deben seguir en PNG: iOS no siempre acepta WebP ahí
+            if m.group(0) in conjunto and '/icons/' not in m.group(0): cambios += 1; return m.group(0)[:-4] + '.webp'
             return m.group(0)
         n = patron.sub(sub, s)
         if n != s: open(f, 'w', encoding='utf8').write(n)

@@ -5356,7 +5356,7 @@
   "grupo": "Nivel 8 · obstáculos, portales y jefe",
   "nombre": "Máscara del Oni",
   "descripcion": "Máscara roja de oni con cuernos dorados, colmillos, ojos amarillos y borlas con campanillas.",
-  "uso": "Jefe final del Mundo 8 (todavía no usado). Sirve de jefe o enemigo en cualquier nivel.",
+  "uso": "Mundo 8 (8-9): jefe final. La máscara se dibuja detrás de las burbujas; sus gemas débiles son burbujas elementales. Sirve de jefe o enemigo en cualquier nivel.",
   "etiquetas": [
    "oni",
    "máscara",
@@ -5368,14 +5368,14 @@
    256
   ],
   "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
-  "usado_en": "sin usar todavía (listo para cualquier nivel)"
+  "usado_en": "nivel8.html"
  },
  {
   "ruta": "assets/nivel8/obstaculos/mascara_oni_herida.png",
   "grupo": "Nivel 8 · obstáculos, portales y jefe",
   "nombre": "Máscara del Oni herida",
   "descripcion": "La máscara con una grieta, un cuerno astillado y la mitad derecha dañada.",
-  "uso": "Estado herido del jefe Oni.",
+  "uso": "Mundo 8 (8-9): la máscara del jefe cuando ya recibió la mitad del daño.",
   "etiquetas": [
    "oni",
    "máscara",
@@ -5387,7 +5387,7 @@
    256
   ],
   "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
-  "usado_en": "sin usar todavía (listo para cualquier nivel)"
+  "usado_en": "nivel8.html"
  },
  {
   "ruta": "assets/nivel8/interfaz/banda_tirachinas.png",
@@ -5506,7 +5506,7 @@
   "grupo": "Nivel 8 · interfaz y móvil",
   "nombre": "Marco de vida del Oni",
   "descripcion": "Cabeza de oni con flores de cerezo junto a una barra roja con marco dorado.",
-  "uso": "Barra de vida del jefe Oni (pendiente). Sirve de barra de vida de cualquier jefe.",
+  "uso": "Mundo 8 (8-9): ícono de la meta «Derrota al Oni» con su barra de progreso. Sirve de barra de vida de cualquier jefe.",
   "etiquetas": [
    "barra de vida",
    "jefe",
@@ -5518,7 +5518,7 @@
    150
   ],
   "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
-  "usado_en": "sin usar todavía (listo para cualquier nivel)"
+  "usado_en": "nivel8.html"
  },
  {
   "ruta": "assets/nivel8/interfaz/cartel_nivel.png",

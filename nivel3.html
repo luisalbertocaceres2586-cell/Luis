@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
-<script src="engine/core/webp-mapa.js?v=b134901d"></script>
+<script src="engine/core/webp-mapa.js?v=4ab67bc4"></script>
 <script src="engine/core/webp.js?v=1"></script>
 <script src="engine/core/ios-comun.js?v=1"></script>
 <script src="engine/core/offline-mundos.js?v=1"></script>
@@ -53,6 +53,18 @@ aside kbd{background:#ffffff1c;border:1px solid #ffffff44;border-radius:6px;padd
 #bPausa,#bMudo{position:absolute;top:calc(var(--u,1px)*10);width:calc(var(--u,1px)*52);height:calc(var(--u,1px)*52);border-radius:50%;border:2px solid #ffffff66;background:#0f0828cc;color:#fff;font-size:calc(var(--u,1px)*26);cursor:pointer;padding:0;z-index:5}
 #bPausa{border:0;background:url(assets/ui/hud/marcos/boton_pausa.webp) center/contain no-repeat}
 #bPausa{right:calc(var(--u,1px)*10)}#bMudo{right:calc(var(--u,1px)*70)}
+#ov.inicio{gap:calc(var(--u,1px)*14);justify-content:center;overflow:auto}
+#ov.inicio .retrato{width:calc(var(--u,1px)*120);height:calc(var(--u,1px)*120)}
+#ov.inicio h1{font-size:calc(var(--u,1px)*42)}
+#ov .sub{max-width:88%;font-size:calc(var(--u,1px)*26)}
+#ov.inicio button#go{font-size:calc(var(--u,1px)*36);padding:calc(var(--u,1px)*18) calc(var(--u,1px)*58);margin-top:calc(var(--u,1px)*8);animation:latido 1.6s ease-in-out infinite}
+@keyframes latido{50%{transform:scale(1.06)}}
+#tuto{position:absolute;left:50%;bottom:calc(var(--u,1px)*26);transform:translate(-50%,calc(var(--u,1px)*20));opacity:0;pointer-events:none;display:flex;align-items:center;gap:calc(var(--u,1px)*12);max-width:92%;padding:calc(var(--u,1px)*10) calc(var(--u,1px)*14);border-radius:calc(var(--u,1px)*40);background:#0f0828d9;border:2px solid #ffc93c99;color:#fff;font-size:calc(var(--u,1px)*24);font-weight:bold;transition:opacity .25s,transform .25s;z-index:4;box-shadow:0 0 calc(var(--u,1px)*20) #000a}
+#tuto.on{opacity:1;transform:translate(-50%,0)}
+#tuto.ok{border-color:#6be38c;background:#0b3a22d9}
+#tuto .ti{font-size:calc(var(--u,1px)*34);color:#ffe27a;line-height:1}
+#tuto .tt{line-height:1.2}
+#tuto button{pointer-events:auto;font:inherit;font-size:calc(var(--u,1px)*20);padding:calc(var(--u,1px)*6) calc(var(--u,1px)*14);border-radius:calc(var(--u,1px)*20);border:1px solid #ffffff66;background:#ffffff1c;color:#fff;cursor:pointer;white-space:nowrap}
 #girar{position:fixed;inset:0;z-index:50;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:20px;background:#06031a}
 #girar.on{display:flex}#girar h2{color:#ffe27a;margin:0;font-size:24px}#girar p{margin:0;color:#d7d4ee;max-width:360px}
 #girar button{font:inherit;font-weight:bold;font-size:17px;padding:13px 22px;border-radius:14px;border:2px solid #ffe27a;background:#ffe27a;color:#1a0f3a;cursor:pointer;touch-action:manipulation;min-width:230px}
@@ -65,9 +77,7 @@ aside kbd{background:#ffffff1c;border:1px solid #ffffff44;border-radius:6px;padd
 <script src="engine/ui/fuentes.js?v=1"></script>
 </head><body>
 <div id="app">
- <aside><h2>CARRERA DE LOS FAROLILLOS</h2>Corre, junta monedas y elige la respuesta correcta en cada plaza.<br><br><kbd>←</kbd> <kbd>→</kbd> cambian de carril<br><kbd>↑</kbd> salta vallas, barriles y nubes<br><kbd>↓</kbd> te desliza bajo arcos<br><kbd>P</kbd> pausa · <kbd>M</kbd> sonido</aside>
  <div id="marco"><canvas id="cv"></canvas></div>
- <aside><h2>Cómo se juega</h2>🪙 <b>Corre y junta monedas</b>: salta los barriles (hay arcos de monedas en el aire) y deslízate bajo los arcos.<br><br>🤔 <b>En cada plaza</b> aparece una pregunta. No hay prisa: la pista se detiene y tú eliges el carril con la respuesta correcta.<br><br>💛 Si fallas no pasa nada: te damos una pista y la pregunta vuelve más adelante.<br><br>🛹 Cada <b>3 aciertos seguidos</b> aparece una patineta: rompe obstáculos y gana monedas.<br><br>❓ Las <b>cajas sorpresa</b> dan imán de monedas 🧲 o escudo 🛡.<br><br>☁️ <b>Nubes-plataforma</b>: salta para subirte y corre por un tercer nivel lleno de monedas. Con <kbd>↓</kbd> bajas.<br><br>⚡ <b>Portales de poder</b>: elige la respuesta y gana <b>dash ninja</b>, imán o escudo.<br><br>🔗 <b>Retos sin parar</b>: ⚡ <i>relámpago</i> (¿qué operación da 56?), 🔗 <i>cadena</i> (7 · 14 · 21 · ?) y 🧠 <i>memoria</i> (los números se apagan: ¡recuerda el carril!). La pista <b>no se detiene</b>.<br><br>⚔️ <b>Guardianes</b>: al final de cada mundo, 3 preguntas seguidas para vencerlos.<br><br>🕳 <b>Huecos</b> en el puente: ¡salta con <kbd>↑</kbd>!<br><br>🧱 Vallas, muros con hueco, shurikens que cruzan y vigas que caen (¡cambia de carril!).<br><br>🌪🔄🌙🌸 Eventos: viento, carriles invertidos, tramo oscuro y lluvia de monedas.<br><br>🔥 <b>Combo</b>: monedas seguidas suben el multiplicador (×2 … ×5).<br><br>☁️ En cada mundo hay un tramo de <b>tabla voladora</b> lleno de monedas en el aire.<br><br>🎁 Al final de cada mundo: <b>cofre con estrellas</b> ⭐ según tus aciertos.<br><br>✨ Con 3 aciertos seguidos las monedas valen <b>×2</b>.<br><br>💡 Si fallas dos seguidas, la puerta correcta se pone verde.<br><br>🔊 Tecla <b>V</b>: lee la pregunta en voz alta.<br><br>🥷 Cada racha suma sombras.<br><br>🏮 <b>Farolillos dorados</b>: hay escondidos en lo alto de las nubes y detrás de los muros. ¡Se guardan aunque salgas!</aside>
 </div>
 <div id="girar"><div class="tel"></div><h2>GIRA TU TELÉFONO</h2><p>Este nivel se juega en <b>vertical</b>, como una carrera hacia el fondo de la pantalla.</p>
  <button id="girarAuto" type="button">🔄 Girar automáticamente</button>
@@ -83,7 +93,7 @@ aside kbd{background:#ffffff1c;border:1px solid #ffffff44;border-radius:6px;padd
 <script src="assets/characters/sakura_persp/eve.js?v=2"></script>
 <script src="assets/characters/villain/manifest.js"></script>
 <script src="engine/core/camara-niveles.js?v=1"></script>
-<script src="engine/nivel3/corredor.js?v=29"></script>
+<script src="engine/nivel3/corredor.js?v=30"></script>
 <script>
 (function(){
   var q=new URLSearchParams(location.search),perfil=null;
