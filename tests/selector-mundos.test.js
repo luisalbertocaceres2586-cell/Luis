@@ -50,7 +50,7 @@ ok('la rejilla de dos filas existe en los estilos (columnas y filas adaptativas,
   ['.mw-rejilla .mw-track', '--cols', '--rows', '--cw', 'container-type:size', 'orientation:portrait'].forEach(k => assert.ok(css.includes(k), 'falta ' + k));
 });
 ok('el Mundo 5 (Diorama Giratorio) está registrado entre el 4 y el 6, abre nivel5-3d.html y no cuenta para el progreso', () => {
-  const nivel = Reg.lista.map(m => m.nivel); assert.deepStrictEqual(nivel, ['MUNDO 1', 'MUNDO 2', 'MUNDO 3', 'MUNDO 4', 'MUNDO 5', 'MUNDO 6', 'MUNDO 7', 'MUNDO 8', 'MUNDO 9', 'MUNDO 10', 'CLÁSICO'], 'numeración seguida y el clásico al final');
+  const nivel = Reg.lista.map(m => m.nivel); assert.deepStrictEqual(nivel, ['MUNDO 1', 'MUNDO 2', 'MUNDO 3', 'MUNDO 4', 'MUNDO 5', 'MUNDO 6', 'MUNDO 7', 'MUNDO 8', 'MUNDO 9', 'MUNDO 10', 'MUNDO 11'], 'numeración seguida; el Torneo Clásico es el Mundo 11');
   const m = Reg.obtener('giratorio'); assert.ok(m && !m.bloqueado && m.fueraDeProgreso && /^nivel5-3d\.html\?/.test(m.url({ id: 'a', avatar: 'sakura' })));
   const e = Sel.estado(base()).find(x => x.mundo.id === 'giratorio'); assert.ok(e, 'aparece para un jugador nuevo'); assert.strictEqual(e.prog.estado, 'nuevo');
   assert.notStrictEqual(Sel.siguiente(base()), 'giratorio', 'no se sugiere como siguiente');

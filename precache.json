@@ -1,7 +1,7 @@
 {
  "_nota": "Generado por tools/generar_precache.js (lo hace solo GitHub al publicar). No editar a mano.",
- "v": "873c6c9ddd",
- "mb": 92.2,
+ "v": "c033f81527",
+ "mb": 92.3,
  "codigo": [
   "eliminar-cuenta.html",
   "engine/combate/jefe-cinematica.js",
@@ -159,6 +159,7 @@
   "nivel1-3d.html",
   "nivel1.html",
   "nivel10.html",
+  "nivel11.html",
   "nivel2.html",
   "nivel3.html",
   "nivel4.html",
@@ -4371,6 +4372,14 @@
     "assets/nivel7/ui/hud/corazon.webp"
    ],
    "mb": 4.9
+  },
+  "nivel11": {
+   "codigo": [
+    "engine/core/ios-comun.js",
+    "nivel11.html"
+   ],
+   "activos": [],
+   "mb": 0.1
   },
   "nivel2": {
    "codigo": [
