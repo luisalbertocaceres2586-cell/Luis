@@ -6,8 +6,7 @@ Estado de cada punto: ✅ hecho en el código · 🟡 lo debes completar tú · 
 - ✅ `manifest.json` completo (id, categorías, íconos `any` y `maskable` 192/512).
 - ✅ `sw.js` guarda al instalarse: página principal, `offline.html`, manifest, íconos y el código (~5 MB).
 - ✅ Si no hay copia guardada, se muestra `offline.html` en vez del error del navegador.
-- 🟡 Los dibujos (~86 MB) se guardan al jugar o con la precarga opcional `?offline=1`. Recomendado: añadir un botón
-  "Descargar para jugar sin internet" dentro del juego que dispare esa precarga.
+- ✅ Botón «📴 Sin internet» en el menú principal (`engine/ui/descarga-offline.js`): descarga todo el juego (~90 MB) con barra de progreso.
 - 🟡 Probar con Lighthouse (Chrome → F12 → Lighthouse → PWA) y en un teléfono real en modo avión.
 
 ## 2. Hosting para TWA (🔴 importante)
@@ -33,16 +32,16 @@ Nota: GitHub Pages ignora carpetas que empiezan con punto salvo que exista un ar
 El juego es educativo y para niños → Play lo trata como app dirigida a menores (política **Familias**).
 - ✅ Página pública `privacidad.html` (URL para Play Console: `https://TU-DOMINIO/privacidad.html`).
 - 🟡 Completa `RESPONSABLE` y `CONTACTO` en `privacidad.html` y en la hoja de Google (Datos del responsable).
-- 🔴 Eliminación de cuenta: si el juego permite crear cuentas, Play exige (a) opción para eliminar la cuenta DENTRO de la app y
-  (b) una URL web para pedir la eliminación. Hoy no existe una función de borrado en `engine/nube.js` / `servidor/Code.gs`.
-- 🔴 `clavesVisibles` está activado por defecto: el administrador puede VER las claves de niños. Es mala práctica y choca con
-  la política de Familias. Recomendado desactivarlo (solo código de rescate).
+- ✅ Eliminación de cuenta: botón «🗑️ Eliminar mi cuenta» dentro del juego y página web `eliminar-cuenta.html` (servidor: acción `delete`).
+  🟡 Debes REDESPLEGAR `servidor/Code.gs` en Apps Script (Implementar → Administrar implementaciones → Nueva versión).
+- ✅ `CLAVES_VISIBLES` ahora está APAGADO por defecto en el servidor. 🟡 Tras redesplegar, ejecuta una vez `borrarClavesGuardadas()` en Apps Script.
 - 🟡 Formulario "Seguridad de los datos": declarar apodo, identificadores de cuenta, progreso del juego, datos cifrados en
   tránsito, y que el usuario puede pedir su eliminación. Sin anuncios ni analítica.
 - 🟡 Público objetivo: elegir el rango de edad real. Si incluye menores de 13, aplica Familias (sin anuncios de SDK no certificados).
 - 🟡 La URL del servidor (Google Apps Script) es pública: asegúrate de que valide entradas y limite abusos.
 
 ## 5. Ficha de la tienda
+- ✅ Textos, formulario de datos y clasificación preparados en `FICHA_TIENDA.md`; pasos de compilación en `PASOS_ANDROID.md`.
 - 🟡 Ícono 512×512, imagen destacada 1024×500, mínimo 2 capturas (idealmente 4–8), título ≤ 30 caracteres, descripciones honestas.
 - 🟡 Cuestionario de clasificación de contenido (violencia de fantasía ninja: responder con honestidad).
 - 🟡 Cuenta de desarrollador (25 USD) y, si es personal nueva, prueba cerrada con testers antes de producción (verifica el requisito vigente).

@@ -1,8 +1,9 @@
 {
  "_nota": "Generado por tools/generar_precache.js (lo hace solo GitHub al publicar). No editar a mano.",
- "v": "cc7ada6e56",
+ "v": "cd165d9541",
  "mb": 86.8,
  "codigo": [
+  "eliminar-cuenta.html",
   "engine/combate/jefe-cinematica.js",
   "engine/combate/racha.js",
   "engine/core/ajustes-controles.js",
@@ -100,6 +101,7 @@
   "engine/ui/controles-tactiles-extra.js",
   "engine/ui/coreografia-2026.css",
   "engine/ui/coreografia-2026.js",
+  "engine/ui/descarga-offline.js",
   "engine/ui/escena-2026.css",
   "engine/ui/escena-2026.js",
   "engine/ui/fuentes.css",
