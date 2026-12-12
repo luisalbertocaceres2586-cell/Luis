@@ -1,4 +1,4 @@
-/* Botón A JUGAR protagonista: marco dorado, chispas y pétalos al tocar; Reporte (Profe) oculto.
+/* Botón A JUGAR protagonista: marco dorado, chispas y pétalos al tocar; Reporte (modo familia) oculto.
    Aditivo: no cambia menu-2026.css. Se apoya en #m26 #btnStart (menu-2026.js). */
 
 #m26 .m26-play{position:relative}
@@ -32,7 +32,7 @@
 .j26-s{position:absolute;width:5px;height:5px;margin:-2px 0 0 -2px;border-radius:50%;
   background:#fff3b8;box-shadow:0 0 8px 2px rgba(255,200,70,.9);will-change:transform,opacity}
 
-/* ---- Reporte (Profe): oculto para los niños; se activa con pulsación larga en el logo ---- */
+/* ---- Reporte (modo familia): oculto para los niños; se activa con pulsación larga en el logo ---- */
 html:not(.j26-profe) #m26 [onclick="showReport()"]{display:none!important}
 .j26-toast{position:fixed;left:50%;bottom:max(22px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:99999;
   padding:10px 18px;border-radius:99px;background:rgba(10,16,40,.92);border:1px solid rgba(255,211,107,.6);

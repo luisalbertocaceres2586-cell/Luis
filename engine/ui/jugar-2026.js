@@ -1,4 +1,4 @@
-/* Botón A JUGAR protagonista (marco dorado, chispas, pétalos) y modo Profe. Aditivo y a prueba de fallos:
+/* Botón A JUGAR protagonista (marco dorado, chispas, pétalos) y modo Familia. Aditivo y a prueba de fallos:
    si algo no existe, simplemente no hace nada. No toca la lógica del juego. */
 (function () {
   'use strict';
@@ -110,7 +110,7 @@
     }, { passive: true });
   }
 
-  /* ---------- modo Profe: Reporte oculto; pulsación larga (1,2 s) en el logo lo muestra/oculta ---------- */
+  /* ---------- modo Familia: Reporte oculto; pulsación larga (1,2 s) en el logo lo muestra/oculta ---------- */
   function profeOn() { try { return localStorage.getItem(KEY) === '1'; } catch (e) { return false; } }
   function aplicarProfe() { html.classList.toggle('j26-profe', profeOn() || /[?&]profe=1\b/.test(location.search)); }
   function aviso(txt) {
@@ -131,7 +131,7 @@
       var nuevo = !profeOn();
       try { localStorage.setItem(KEY, nuevo ? '1' : '0'); } catch (err) {}
       aplicarProfe();
-      aviso(nuevo ? '📊 Modo profe activado: Reporte visible' : 'Modo profe desactivado');
+      aviso(nuevo ? '📊 Modo familia activado: Reporte visible' : 'Modo familia desactivado');
     }, 1200);
   }, true);
   ['pointerup', 'pointercancel', 'pointermove'].forEach(function (ev) { document.addEventListener(ev, cancelar, true); });

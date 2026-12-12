@@ -15,8 +15,8 @@ const ebase=(EVE&&EVE.base)||'assets/characters/sakura/';
 const KM=window.ANTAREZ_MANIFEST,kbase=(KM&&KM.base)||'assets/characters/antarez/',KA=n=>((KM&&KM.animations&&KM.animations[n]&&KM.animations[n].frames)||[]),slow=(l,k)=>[].concat(...l.map(f=>Array(k).fill(f)));
 
 const HEROES=[
- {id:'mario',nm:'SAKURA EVE',tag:'Viento · Velocidad',a:'#ff5fa8',a2:'#ffc2e0',idle:frames(ebase,EVE&&EVE.idle),atk:frames(ebase,EVE&&EVE.atk),ifps:9,afps:20},
- {id:'peach',nm:'ANTAREZ',tag:'Katana · Potencia',a:'#ff5a4a',a2:'#ffc4b0',idle:frames(kbase,slow(KA('idle'),4)),atk:frames(kbase,KA('melee')),ifps:8,afps:18}
+ {id:'sakura',nm:'SAKURA EVE',tag:'Viento · Velocidad',a:'#ff5fa8',a2:'#ffc2e0',idle:frames(ebase,EVE&&EVE.idle),atk:frames(ebase,EVE&&EVE.atk),ifps:9,afps:20},
+ {id:'kage',nm:'ANTAREZ',tag:'Katana · Potencia',a:'#ff5a4a',a2:'#ffc4b0',idle:frames(kbase,slow(KA('idle'),4)),atk:frames(kbase,KA('melee')),ifps:8,afps:18}
 ];
 HEROES.forEach(h=>{h.nom=nomOf(h.idle);h.atkT=null;h.t0=Math.random()*3;});
 
@@ -68,7 +68,7 @@ new MutationObserver(()=>dockBtns.forEach(([b,ico,l])=>iconize(b,ico,l))).observ
 
 /* ---------- selección ---------- */
 function paintSel(c){
-  if(c!=='mario'&&c!=='peach')c='mario';S0.dataset.sel=c;
+  if(c!=='sakura'&&c!=='kage')c='sakura';S0.dataset.sel=c;
   HEROES.forEach(h=>{const on=h.id===c;h.el.classList.toggle('on',on);h.el.setAttribute('aria-checked',String(on));});
 }
 function pick(c){
@@ -80,11 +80,11 @@ function pick(c){
 }
 const orig=window.selChar;
 if(typeof orig==='function')window.selChar=function(c){const r=orig.apply(this,arguments);paintSel(c);return r;};
-paintSel(typeof _char!=='undefined'?_char:'mario');
+paintSel(typeof _char!=='undefined'?_char:'sakura');
 
 /* si ya hay un jugador activo, su ninja sale elegido (sin sonido ni ataque) */
 function syncActivo(){
-  try{if(window.Perfiles){const a=Perfiles.activo();if(a){const c=a.avatar==='kage'?'peach':'mario';_char=c;paintSel(c);}}}catch(e){}
+  try{if(window.Perfiles){const a=Perfiles.activo();if(a){const c=a.avatar==='kage'?'kage':'sakura';_char=c;paintSel(c);}}}catch(e){}
 }
 syncActivo();addEventListener('introdone',syncActivo);
 
@@ -92,13 +92,13 @@ syncActivo();addEventListener('introdone',syncActivo);
 function menuLibre(){return S0.classList.contains('on')&&!document.getElementById('n26')&&!document.getElementById('pfOverlay')&&!document.getElementById('tutorialModal')?.style.display.includes('flex');}
 addEventListener('keydown',e=>{
   if(!menuLibre())return;
-  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();pick(e.key==='ArrowLeft'?'mario':'peach');}
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();pick(e.key==='ArrowLeft'?'sakura':'kage');}
   else if((e.key==='Enter')&&start&&!(e.target&&/INPUT|TEXTAREA|BUTTON/.test(e.target.tagName))){e.preventDefault();start.click();}
 });
 let sx=null;
 stage.addEventListener('pointerdown',e=>{sx=e.clientX;});
 addEventListener('pointerup',e=>{if(sx==null)return;const dx=e.clientX-sx;sx=null;
-  if(Math.abs(dx)>50&&menuLibre()){const cur=S0.dataset.sel;pick(dx<0?'peach':'mario');if(cur===S0.dataset.sel)return;}});
+  if(Math.abs(dx)>50&&menuLibre()){const cur=S0.dataset.sel;pick(dx<0?'kage':'sakura');if(cur===S0.dataset.sel)return;}});
 
 /* ---------- animación de los sprites ---------- */
 const HTML=document.documentElement;

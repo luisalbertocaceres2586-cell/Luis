@@ -9,7 +9,7 @@ ctx.Image=Img;
 ctx.CX={drawImage(){},save(){},restore(){},translate(){},scale(){},imageSmoothingEnabled:true,imageSmoothingQuality:'low'};
 ctx.NJX={pink:{refH:46,k:{},run:[],jump:[]},black:{refH:46,k:{},run:[],jump:[]}};ctx.NJ={};
 ctx.P={x:100,y:100,w:22,h:46,vx:0,vy:0,facing:1,onGround:true,iframes:0,jumpForce:-13,spd:5,alive:true,_baseH:46};
-ctx.GS={running:true,dying:false,doneFired:false,char:'mario'};
+ctx.GS={running:true,dying:false,doneFired:false,char:'sakura'};
 ctx.K={};ctx.camX=0;ctx.MELEE_DUR=22;ctx.platforms=[];ctx._prev=null;
 ctx.FX={collect(){}};ctx._drawNinjaX=()=>false;ctx.update=()=>{};ctx._drawBulletSpr=()=>false;
 vm.createContext(ctx);
@@ -18,11 +18,11 @@ load('assets/characters/sakura_assets/sakura/manifest.js');
 load('assets/characters/antarez/manifest.js');
 load('engine/hero-pro.js');
 const T=ctx.__HERO_PRO_TEST;assert(T,'hero-pro no exportó el modo de prueba');
-// Carga perezosa: al abrir solo se instala el héroe elegido (GS.char 'mario' = Sakura); Antarez espera a que se elija
+// Carga perezosa: al abrir solo se instala el héroe elegido (GS.char 'sakura' = Sakura); Antarez espera a que se elija
 assert(T.act.pink&&!T.act.black,'al abrir debe estar solo Sakura (el héroe elegido)');
-ctx.GS.char='peach';assert.strictEqual(T.quien(),'black');T.asegurar('black');
+ctx.GS.char='kage';assert.strictEqual(T.quien(),'black');T.asegurar('black');
 assert(T.act.black,'al elegir a Antarez debe instalarse');
-ctx.GS.char='mario';
+ctx.GS.char='sakura';
 const P=ctx.P;let t=0;
 
 function sim(d){
@@ -75,10 +75,10 @@ function informe(nombre,d,esperado){
 sim(T.act.pink);informe('Sakura',T.act.pink,100);
 // ── Antarez: se repite todo con cada katana ──
 const A=T.act.black,AZ=ctx.ANTAREZ;assert(AZ,'Antarez no inicializó las katanas');
-ctx.GS.char='peach';
+ctx.GS.char='kage';
 ['hono','raiden','kaze'].forEach(k=>{AZ.set(k);t+=1;sim(A);t+=1;run3();});
 function run3(){for(let i=0;i<40;i++){t+=1/60;const r=T.sakuraState(A,true,t,0);T.selectFrame(A,r[0],r[1],t,r[2]);}}   // destello al cambiar de katana
 // kunais: sprites reales (twin hacia delante, single hacia atrás)
-P.facing=1;ctx._drawBulletSpr('kunai',{vx:12,r:13,y:0,char:'peach'},0);ctx._drawBulletSpr('kunai',{vx:-12,r:13,y:0,char:'peach'},0);
+P.facing=1;ctx._drawBulletSpr('kunai',{vx:12,r:13,y:0,char:'kage'},0);ctx._drawBulletSpr('kunai',{vx:-12,r:13,y:0,char:'kage'},0);
 informe('Antarez',A,116);
 console.log('Todas las pruebas de fotogramas OK');

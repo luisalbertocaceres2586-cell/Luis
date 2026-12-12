@@ -20,7 +20,7 @@
 
 const SHEET = 'Users';
 const VERSION = '3.0';
-const VERSION_LEGAL = '1.0';   // sube este número cuando cambies el aviso de privacidad o los términos
+const VERSION_LEGAL = '1.1';   // sube este número cuando cambies el aviso de privacidad o los términos
 const HEADERS = ['nick', 'nickLower', 'salt', 'hash', 'token', 'progress', 'updated', 'rescueSalt', 'rescueHash', 'clase', 'puntaje', 'ocultoRanking', 'claveVisible', 'consentimiento'];
 const COL = { NICK: 1, LOWER: 2, SALT: 3, HASH: 4, TOKEN: 5, PROGRESS: 6, UPDATED: 7, RSALT: 8, RHASH: 9, CLASE: 10, PUNTAJE: 11, OCULTO: 12, CLAVE: 13, CONSENT: 14 };
 const NC = HEADERS.length;

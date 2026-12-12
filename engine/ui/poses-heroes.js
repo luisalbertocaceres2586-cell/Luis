@@ -9,7 +9,7 @@
   const S0 = document.getElementById('S0');
   if (!S0 || S0.dataset.ph) return; S0.dataset.ph = '1';
   const A = 'assets/intro-2026/';
-  const CARPETA = { mario: 'sakura', peach: 'kage' };            // en el menú "mario" = Sakura Eve y "peach" = el ninja oscuro
+  const CARPETA = { sakura: 'sakura', kage: 'kage' };            // en el menú "sakura" = Sakura Eve y "kage" = el ninja oscuro
   const calm = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   if (calm) return;
 
@@ -32,8 +32,8 @@
 
   const hero = id => S0.querySelector('.m26-hero[data-hero="' + id + '"]');
   const url = (id, n) => A + CARPETA[id] + '/' + CARPETA[id] + '_' + n + '.webp';
-  const PRE = { mario: ['aparicion', 'victoria'], peach: ['aparicion', 'victoria', 'teletransporte'] };   // Sakura no tiene teletransporte
-  ['mario', 'peach'].forEach(id => PRE[id].forEach(n => { const i = new Image(); i.src = url(id, n); }));
+  const PRE = { sakura: ['aparicion', 'victoria'], kage: ['aparicion', 'victoria', 'teletransporte'] };   // Sakura no tiene teletransporte
+  ['sakura', 'kage'].forEach(id => PRE[id].forEach(n => { const i = new Image(); i.src = url(id, n); }));
 
   function capa(b) {
     let img = b.querySelector('.ph-pose');
@@ -64,9 +64,9 @@
   /* entrada: Sakura aparece; el ninja oscuro se teletransporta y aparece */
   function entrada() {
     if (document.documentElement.classList.contains('fx-low')) return;
-    setTimeout(() => pose('mario', 'aparicion', 1250, true), 250);
-    setTimeout(() => pose('peach', 'teletransporte', 700, false), 250);
-    setTimeout(() => pose('peach', 'aparicion', 1200, true), 950);
+    setTimeout(() => pose('sakura', 'aparicion', 1250, true), 250);
+    setTimeout(() => pose('kage', 'teletransporte', 700, false), 250);
+    setTimeout(() => pose('kage', 'aparicion', 1200, true), 950);
   }
   let was = S0.classList.contains('n26In');
   new MutationObserver(() => { const now = S0.classList.contains('n26In'); if (now && !was) entrada(); was = now; })
@@ -76,7 +76,7 @@
   document.addEventListener('click', e => {
     const b = e.target && e.target.closest && e.target.closest('#btnStart');
     if (!b || !S0.classList.contains('on')) return;
-    const sel = S0.dataset.sel === 'peach' ? 'peach' : 'mario';
+    const sel = S0.dataset.sel === 'kage' ? 'kage' : 'sakura';
     pose(sel, 'victoria', 1600, true);
   }, true);
 
@@ -88,11 +88,11 @@
     if (!e) { e = new Image(); e.className = 'ph-fx'; e.alt = ''; e.draggable = false; b.appendChild(e); }
     e.src = A + ruta; e.classList.remove('go'); void e.offsetWidth; e.classList.add('go');
   }
-  const LISTO = { mario: ['aparicion', 'giro', 'viento'], peach: ['aparicion', 'ataque', 'salto'] };
-  ['mario', 'peach'].forEach(id => LISTO[id].forEach(n => { const i = new Image(); i.src = url(id, n); }));
+  const LISTO = { sakura: ['aparicion', 'giro', 'viento'], kage: ['aparicion', 'ataque', 'salto'] };
+  ['sakura', 'kage'].forEach(id => LISTO[id].forEach(n => { const i = new Image(); i.src = url(id, n); }));
   /* movimiento propio del ninja al elegirlo; y un gesto de vez en cuando mientras el menú está en reposo */
-  const MOV = { mario: ['giro', 'auras/aura_viento_rosa.webp'], peach: ['ataque', 'efectos/estela_energia.webp'] };
-  const GESTO = { mario: ['viento', 'efectos/vortice_viento.webp'], peach: ['salto', 'efectos/estela_energia.webp'] };
+  const MOV = { sakura: ['giro', 'auras/aura_viento_rosa.webp'], kage: ['ataque', 'efectos/estela_energia.webp'] };
+  const GESTO = { sakura: ['viento', 'efectos/vortice_viento.webp'], kage: ['salto', 'efectos/estela_energia.webp'] };
   const libre = () => S0.classList.contains('on') && S0.classList.contains('n26In') && !document.getElementById('n26') && !document.getElementById('pfOverlay') && !document.getElementById('pn26') && !document.hidden;
   let sel = S0.dataset.sel;
   new MutationObserver(() => {
@@ -109,7 +109,7 @@
 
   /* Reposo largo (30 s sin tocar nada): el ninja elegido descansa — Sakura medita con un aura rosa, Antarez se queda en guardia con aura violeta.
      Cualquier toque, tecla o movimiento del mouse lo despierta. Usa la pose de meditación; si su archivo falla, usa la pose normal. */
-  const CALMA = { mario: ['meditacion', 'efectos/aura_rosa.webp'], peach: ['idle', 'efectos/aura_violeta.webp'] };
+  const CALMA = { sakura: ['meditacion', 'efectos/aura_rosa.webp'], kage: ['idle', 'efectos/aura_violeta.webp'] };
   let dormido = null, reloj = 0;
   function despertar() {
     if (dormido) { const b = hero(dormido); if (b) b.classList.remove('ph-calma'); quitar(dormido); dormido = null; }

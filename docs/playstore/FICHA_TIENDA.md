@@ -17,7 +17,7 @@
 > • Cuenta opcional para guardar tu progreso en la nube. Puedes eliminarla cuando quieras.
 > • Sin anuncios ni compras dentro del juego.
 >
-> Ideal para estudiantes de primaria y para practicar en casa o en clase.
+> Ideal para niñas y niños de primaria y para practicar en casa.
 
 - **Etiquetas/categoría:** Juegos → Educativos (o Aventura). Correo de contacto: luis2586ac@gmail.com.
 - **Política de privacidad (URL):** `https://luisalbertocaceres2586-cell.github.io/Luis/privacidad.html`
@@ -41,7 +41,7 @@ proporción 16:9) · No uses personajes ajenos ni textos como «#1» o «gratis�
 |---|---|
 | ¿Recopila o comparte datos? | Sí, recopila (solo si el jugador crea una cuenta). No comparte con terceros. |
 | Datos de cuenta | Apodo (se declara como «Nombre de usuario / ID de usuario»). La clave se guarda cifrada (hash con sal). |
-| Actividad en la app | Progreso del juego, puntaje y clase (código escolar) → «Otras acciones en la app». |
+| Actividad en la app | Progreso del juego y puntaje → «Otras acciones en la app». |
 | Datos personales (nombre real, correo, teléfono, ubicación, contactos, fotos, audio) | **No se recopilan.** |
 | ¿Datos cifrados en tránsito? | Sí (HTTPS con el servidor de Google Apps Script). |
 | ¿El usuario puede pedir que se eliminen? | Sí: en el juego (Cuenta → Eliminar mi cuenta) y en `eliminar-cuenta.html`. |

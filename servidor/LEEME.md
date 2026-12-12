@@ -6,6 +6,8 @@ Aquí está solo como **respaldo y para llevar el historial de cambios**: el que
 (**Implementar → Administrar implementaciones → ✏️ → Nueva versión → Implementar**; la URL `/exec` no cambia).
 
 ## Instalación desde cero
+
+> **Nota (11 de diciembre de 2026):** la app ya no envía códigos de clase ni muestra funciones para docentes. Los endpoints de clases y reportes de `Code.gs` quedan sin uso. `VERSION_LEGAL` subió a 1.1 para coincidir con `engine/legal.js`: vuelve a desplegar el script para que el servidor muestre la misma versión.
 1. Crea una hoja de Google y abre **Extensiones → Apps Script**.
 2. Pega todo `Code.gs` y guarda.
 3. **Implementar → Nueva implementación → Aplicación web**: ejecutar como **Yo**, acceso **Cualquier persona**. Copia la URL que termina en `/exec`.

@@ -10,7 +10,7 @@
  *  - La cuenta ES el jugador: el apodo es el nombre del perfil (perfil-ui.js lo crea y lo elige solo, sin pedir nombre).
  *    Solo se sincroniza el perfil de la cuenta (no los demás jugadores que haya en el mismo dispositivo).
  *  - Recuperar la clave: código de rescate (XXXX-XXXX-XXXX) que se muestra al crear la cuenta.
- *  - Clases y rankings: código de clase (lo da el docente) y rankings de la clase y de todos (solo apodo y puntaje).
+ *  - Ranking general (opcional): solo apodo y puntaje; cada jugador puede ocultarse.
  *
  * Funciona en navegador y en Node (para las pruebas: Nube.crear({ store, fetch })). */
 (/** @param {any} root @param {(...deps: any[]) => any} factory */ function (root, factory) {
@@ -24,7 +24,7 @@
   const K_TS = 'ninja_nube_ts_v1';
   const K_PERFILES = 'ninja_perfiles_v1';
   const K_CONFIG = 'ninja_nube_config_v1';   // datos del aviso de privacidad que manda el servidor (responsable, contacto, claves visibles)
-  const K_CUENTA = 'ninja_nube_cuenta_v1';   // { clase: {codigo, nombre} | null, ranking: bool } — datos de la cuenta, no es progreso           // momento del último cambio local (para saber qué copia es más reciente)
+  const K_CUENTA = 'ninja_nube_cuenta_v1';   // { ranking: bool } — datos de la cuenta, no es progreso           // momento del último cambio local (para saber qué copia es más reciente)
   const global_ = typeof globalThis !== 'undefined' ? globalThis : typeof self !== 'undefined' ? self : {};
   const versionLegal = () => (global_.Legal && global_.Legal.CONFIG && global_.Legal.CONFIG.version) || '1.0';
   const MAX_JSON = 45000;                    // mismo límite que el servidor (Code.gs)
@@ -62,10 +62,8 @@
     sesion: 'Tu sesión terminó. Inicia sesión de nuevo.',
     ocupado: 'El servidor está muy ocupado ahora mismo (muchos jugadores a la vez). Espera unos segundos e inténtalo otra vez.',
     sin_consentimiento: 'Un adulto responsable debe leer el aviso de privacidad y autorizar la cuenta.',
-    clase_invalida: 'Ese código de clase no existe o está desactivado. Pídeselo a tu profe.',
-    sin_clase: 'Todavía no estás en ninguna clase.',
     codigo_invalido: 'Ese código de rescate no es correcto. Revisa que lo escribiste igual (letras y números).',
-    sin_codigo: 'Esta cuenta aún no tiene código de rescate. Pídele a tu profe o a tus padres que te restablezcan la clave.',
+    sin_codigo: 'Esta cuenta aún no tiene código de rescate. Pídele a un adulto de tu familia que escriba al correo de contacto del aviso de privacidad para restablecerla.',
     muy_grande: 'El progreso es demasiado grande para guardarlo en la nube.',
     red: 'No hay conexión con el servidor. Revisa tu internet e inténtalo otra vez.',
     error_servidor: 'El servidor tuvo un problema. Inténtalo en un momento.',
@@ -78,7 +76,7 @@
     const store = o.store, doFetch = o.fetch, url = o.url || API_URL;
     const ahora = o.now || Date.now, on = o.on || {};
     // Guardar: espera a que el niño deje de jugar un momento (6 s), pero nunca más de 30 s seguidos sin guardar.
-    // Menos escrituras = el servidor aguanta una clase entera a la vez.
+    // Menos escrituras = el servidor aguanta muchos jugadores a la vez.
     const espera = o.espera == null ? 6000 : o.espera, maxEspera = o.maxEspera == null ? 30000 : o.maxEspera;
     const retardos = o.retardos || [900, 2200];
     let aplicando = false, timer = null, primerCambio = 0, ultimoEnviado = null, ultimoVisto = null, guardando = false, otraVez = false, conflicto = null;
@@ -107,14 +105,14 @@
     }
     const nickActual = () => { const s = sesion(); return s ? s.nick : null; };
 
-    /* datos de la cuenta que manda el servidor (clase y si aparece en los rankings) */
+    /* datos de la cuenta que manda el servidor (si aparece en los rankings) */
     function cuenta() {
-      try { const c = JSON.parse(store.getItem(K_CUENTA) || 'null'); if (c && typeof c === 'object') return { clase: c.clase || null, ranking: c.ranking !== false }; } catch (e) {}
-      return { clase: null, ranking: true };
+      try { const c = JSON.parse(store.getItem(K_CUENTA) || 'null'); if (c && typeof c === 'object') return { ranking: c.ranking !== false }; } catch (e) {}
+      return { ranking: true };
     }
     function guardarCuenta(c) {
       if (!c || typeof c !== 'object') return;
-      try { store.setItem(K_CUENTA, JSON.stringify({ clase: c.clase && c.clase.codigo ? { codigo: String(c.clase.codigo), nombre: String(c.clase.nombre || '') } : null, ranking: c.ranking !== false })); } catch (e) {}
+      try { store.setItem(K_CUENTA, JSON.stringify({ ranking: c.ranking !== false })); } catch (e) {}
     }
     const tieneProgreso = d => Object.keys(d || {}).some(k => !esPref(k));
     function snapshot(nick) { return { v: 1, ts: Number(store.getItem(K_TS)) || 0, datos: leerDatos(nick || nickActual()) }; }
@@ -176,7 +174,7 @@
     }
     // Acciones que se pueden repetir sin riesgo si falla la conexión. 'ocupado' (el servidor no llegó a hacer nada)
     // se reintenta siempre; 'red' y 'error_servidor' solo en estas, para no crear dos cuentas ni cambiar dos veces una clave.
-    const REPETIBLES = { check: 1, checkclass: 1, config: 1, load: 1, save: 1, top: 1, setranking: 1, joinclass: 1, login: 1 };
+    const REPETIBLES = { check: 1, config: 1, load: 1, save: 1, top: 1, setranking: 1, login: 1 };
     const pausa = ms => new Promise(r => setTimeout(r, ms));
     async function api(accion, datos, opc) {
       let r;
@@ -211,21 +209,21 @@
     const avisarSesion = motivo => { if (on.sesion) { try { on.sesion(nickActual(), motivo); } catch (e) {} } };
     function caducar() { ponerSesion(null); if (on.sesionExpirada) on.sesionExpirada(); avisarSesion('expirada'); }
 
-    async function registrar(nick, clave, clase, consentimiento) {
-      nick = String(nick || '').trim(); clave = String(clave || ''); clase = String(clase || '').trim();
+    async function registrar(nick, clave, consentimiento) {
+      nick = String(nick || '').trim(); clave = String(clave || '');
       if (!NICK_RE.test(nick)) return { ok: false, error: 'nick_invalido' };
       if (clave.length < CLAVE_MIN) return { ok: false, error: 'clave_corta' };
       if (!Number(store.getItem(K_TS))) store.setItem(K_TS, String(ahora()));
       const snap = snapshot(nick);
-      const r = await api('register', { nick, pass: clave, progress: snap, clase, consentimiento: { aceptado: !!(consentimiento && consentimiento.aceptado), version: versionLegal() } });
-      if (r.ok) { ponerSesion({ nick, token: r.token }); guardarCuenta(r.cuenta || { clase: null, ranking: true }); ultimoEnviado = ultimoVisto = estable(snap.datos); avisarSesion('entrar'); }
+      const r = await api('register', { nick, pass: clave, progress: snap, consentimiento: { aceptado: !!(consentimiento && consentimiento.aceptado), version: versionLegal() } });
+      if (r.ok) { ponerSesion({ nick, token: r.token }); guardarCuenta(r.cuenta || { ranking: true }); ultimoEnviado = ultimoVisto = estable(snap.datos); avisarSesion('entrar'); }
       return r;
     }
     // Lo que sigue a un inicio de sesión correcto (con clave o con código de rescate)
     async function tras(nick, r) {
       if (r.nick && NICK_RE.test(String(r.nick))) nick = String(r.nick);   // el apodo tal como se registró (mayúsculas incluidas)
       ponerSesion({ nick, token: r.token });
-      guardarCuenta(r.cuenta || { clase: null, ranking: true });
+      guardarCuenta(r.cuenta || { ranking: true });
       const nube = normalizar(r.progress), local = snapshot(nick);
       const nubeTiene = tieneProgreso(nube.datos), localTiene = tieneProgreso(local.datos);
       /** @type {any} */ let res;
@@ -277,19 +275,6 @@
       if (r.ok) { await salir({ borrarLocal: true }); }
       return r;
     }
-    /** ¿Existe y está activo este código de clase? → { ok, valid, nombre } (para mostrar el nombre al escribirlo) */
-    async function verificarClase(codigo) {
-      codigo = String(codigo || '').trim();
-      if (!codigo) return { ok: true, valid: false, nombre: '' };
-      return api('checkclass', { codigo });
-    }
-    /** Unirse a una clase con su código. Código vacío = salir de la clase. */
-    async function unirseClase(codigo) {
-      const s = sesion(); if (!s) return { ok: false, error: 'sesion' };
-      const r = await api('joinclass', { nick: s.nick, token: s.token, codigo: String(codigo || '').trim() });
-      if (r.ok) guardarCuenta(r.cuenta); else if (r.error === 'sesion') caducar();
-      return r;
-    }
     /** Aparecer (true) o no (false) en los rankings. */
     async function verEnRanking(visible) {
       const s = sesion(); if (!s) return { ok: false, error: 'sesion' };
@@ -297,11 +282,11 @@
       if (r.ok) guardarCuenta(r.cuenta); else if (r.error === 'sesion') caducar();
       return r;
     }
-    /** Ranking de 'clase' o de 'todos'. Antes sube el avance pendiente para que el puntaje propio esté al día. */
-    async function ranking(ambito, limite) {
+    /** Ranking general. Antes sube el avance pendiente para que el puntaje propio esté al día. */
+    async function ranking(limite) {
       const s = sesion(); if (!s) return { ok: false, error: 'sesion' };
       await guardarYa();
-      const r = await api('top', { nick: s.nick, token: s.token, ambito: ambito === 'clase' ? 'clase' : 'todos', limite: limite || 10 });
+      const r = await api('top', { nick: s.nick, token: s.token, ambito: 'todos', limite: limite || 10 });
       if (!r.ok && r.error === 'sesion') caducar();
       return r;
     }
@@ -380,7 +365,7 @@
 
     ultimoVisto = nickActual() ? estable(leerDatos(nickActual())) : null;
     return {
-      snapshot, aplicar, sesion, cuenta, disponible, registrar, entrar, recuperar, cambiarClave, nuevoCodigo, borrarCuenta, verificarClase, unirseClase, verEnRanking, ranking, resolver, salir,
+      snapshot, aplicar, sesion, cuenta, disponible, registrar, entrar, recuperar, cambiarClave, nuevoCodigo, borrarCuenta, verEnRanking, ranking, resolver, salir,
       cambio, guardarYa, sincronizarAlAbrir, config, cargarConfig, get pendiente() { return !!timer; }
     };
   }
@@ -425,7 +410,7 @@
       aviso('☁️ Progreso actualizado desde la nube');
       setTimeout(() => location.reload(), 1200);
     };
-    // Un pequeño retraso al azar evita que toda una clase pida lo mismo en el mismo segundo al empezar.
+    // Un pequeño retraso al azar evita que muchos jugadores pidan lo mismo en el mismo segundo al empezar.
     if (n.sesion()) setTimeout(() => { n.sincronizarAlAbrir().then(r => { if (r && r.accion === 'cargado') recargar(); avisar(); }); }, Math.random() * 1500);
 
     if (!window.NUBE_SIN_UI) montarUI(n, ui, recargar);
@@ -516,21 +501,6 @@
       const campoClave = (ph, auto) => el('input', { type: 'password', autocomplete: auto, placeholder: ph });
       const enlaceLegal = () => el('button', { className: 'nb-link', type: 'button', style: 'font-size:12px;opacity:.8', textContent: '⚖️ Privacidad, términos y créditos', onclick: () => { if (window.Legal && window.Legal.abrir) window.Legal.abrir(); } });
       const numero = x => Number(x || 0).toLocaleString('es');
-      // Comprueba el código de clase mientras se escribe y muestra el nombre de la clase
-      const vigilarClase = (input, msg) => {
-        let t = null, seq = 0;
-        input.addEventListener('input', () => {
-          clearTimeout(t); msg.className = 'nb-msg mid'; msg.textContent = '';
-          const v = input.value.trim(); if (v.length < 4) return;
-          msg.textContent = 'Revisando…'; const mi = ++seq;
-          t = setTimeout(async () => {
-            const r = await n.verificarClase(v); if (mi !== seq) return;
-            if (!r.ok) { msg.className = 'nb-msg bad'; msg.textContent = mensajeDe(r.error); }
-            else if (r.valid) { msg.className = 'nb-msg ok'; msg.textContent = '✅ Clase: ' + (r.nombre || 'encontrada'); }
-            else { msg.className = 'nb-msg bad'; msg.textContent = '❌ ' + mensajeDe('clase_invalida'); }
-          }, 500);
-        });
-      };
       const msgDe = (e, ctx) => (ctx === 'actual' && e === 'credenciales') ? 'La clave actual no es correcta.' : mensajeDe(e);
 
       /* ── con sesión ── */
@@ -547,11 +517,10 @@
         };
         est.textContent = txt();
         const cu = n.cuenta();
-        put(quien, el('p', { textContent: cu.clase ? '🏫 Clase: ' + (cu.clase.nombre || cu.clase.codigo) : '🏫 Aún no estás en una clase' }), est);
+        put(quien, est);
         if (ui.sinRescate) put(el('div', { className: 'nb-warn', textContent: '⚠️ Tu cuenta no tiene código de rescate. Genera uno para poder recuperar tu clave si la olvidas.' }));
         const ya = el('button', { className: 'nb-sec', type: 'button', textContent: 'Guardar ahora', onclick: async () => { ya.disabled = true; await n.guardarYa({ force: true }); ya.disabled = false; } });
         put(el('button', { className: 'nb-go', type: 'button', textContent: '🏆 Ranking', onclick: () => pintar(() => vistaRanking()) }), ya,
-          el('button', { className: 'nb-sec', type: 'button', textContent: cu.clase ? '🏫 Mi clase' : '🏫 Unirme a una clase', onclick: () => pintar(vistaClase) }),
           el('button', { className: 'nb-sec', type: 'button', textContent: '🔑 Cambiar clave', onclick: () => pintar(vistaCambiarClave) }),
           el('button', { className: 'nb-sec', type: 'button', textContent: '🆘 Código de rescate', onclick: () => pintar(vistaNuevoCodigo) }),
           el('button', { className: 'nb-sec', type: 'button', textContent: '🗑️ Eliminar mi cuenta', onclick: () => pintar(vistaEliminarCuenta) }),
@@ -633,62 +602,22 @@
         return null;
       }
 
-      /* ── mi clase / unirme a una clase ── */
-      function vistaClase() {
+      /* ── ranking general ── */
+      function vistaRanking() {
         const cu = n.cuenta();
-        cab('🏫 Mi clase');
-        const volver = el('button', { className: 'nb-link', type: 'button', textContent: '← Volver', onclick: () => pintar(vistaSesion) });
-        if (cu.clase) {
-          put(el('p', {}, ['Estás en la clase ', el('b', { textContent: cu.clase.nombre || cu.clase.codigo })]),
-            el('p', { textContent: 'Tu docente puede ver tu avance y compites en el ranking de tu clase.' }));
-          const msg = el('div', { className: 'nb-msg' });
-          put(el('button', { className: 'nb-sec', type: 'button', textContent: 'Salir de la clase', onclick: async () => {
-            if (!confirm('¿Salir de la clase? Dejarás de aparecer en su ranking.')) return;
-            const r = await n.unirseClase(''); if (!r.ok) { msg.className = 'nb-msg bad'; msg.textContent = msgDe(r.error); return; }
-            pintar(vistaSesion); aviso('Saliste de la clase');
-          } }), msg, volver);
-          return null;
-        }
-        put(el('p', { textContent: 'Escribe el código de clase que te dio tu profe. Así compites con tus compañeros.' }));
-        const cod = el('input', { type: 'text', maxLength: 10, autocapitalize: 'characters', autocomplete: 'off', spellcheck: false, placeholder: 'Ej: K7M24P', style: 'text-transform:uppercase;letter-spacing:2px' });
-        const msgCod = el('div', { className: 'nb-msg mid' }), msg = el('div', { className: 'nb-msg' });
-        const go = el('button', { className: 'nb-go', type: 'button', textContent: 'Unirme a la clase' });
-        put(el('label', { textContent: 'Código de clase' }), cod, msgCod, go, msg, volver);
-        vigilarClase(cod, msgCod);
-        const enviar = async () => {
-          msg.className = 'nb-msg mid'; msg.textContent = 'Uniéndote…'; go.disabled = true;
-          const r = await n.unirseClase(cod.value); go.disabled = false;
-          if (!r.ok) { msg.className = 'nb-msg bad'; msg.textContent = mensajeDe(r.error); if (r.error === 'sesion') pintar(() => vistaEntrada('entrar')); return; }
-          pintar(vistaSesion); aviso('🏫 ¡Ya estás en la clase!');
-        };
-        go.addEventListener('click', enviar);
-        cod.addEventListener('keydown', e => { if (e.key === 'Enter') enviar(); });
-        setTimeout(() => cod.focus(), 50);
-        return null;
-      }
-
-      /* ── ranking: de mi clase o de todos ── */
-      function vistaRanking(ambito) {
-        const cu = n.cuenta();
-        ambito = ambito === 'todos' ? 'todos' : (ambito === 'clase' || cu.clase) ? (cu.clase ? 'clase' : 'todos') : 'todos';
         cab('🏆 Ranking');
-        const tabs = el('div', { className: 'nb-tabs' }, [
-          el('button', { type: 'button', textContent: '🏫 Mi clase', className: ambito === 'clase' ? 'on' : '', onclick: () => pintar(() => cu.clase ? vistaRanking('clase') : vistaClase()) }),
-          el('button', { type: 'button', textContent: '🌍 Todos', className: ambito === 'todos' ? 'on' : '', onclick: () => pintar(() => vistaRanking('todos')) })
-        ]);
         const caja = el('div', { textContent: 'Cargando…', className: 'nb-msg mid' }), pie = el('p', { className: 'nb-msg mid' });
         const chk = el('input', { type: 'checkbox', checked: cu.ranking });
-        chk.addEventListener('change', async () => { chk.disabled = true; await n.verEnRanking(chk.checked); pintar(() => vistaRanking(ambito)); });
-        put(tabs, caja, pie, el('label', { className: 'nb-chk' }, [chk, 'Aparecer en los rankings (solo se ve tu apodo y tu puntaje)']),
+        chk.addEventListener('change', async () => { chk.disabled = true; await n.verEnRanking(chk.checked); pintar(() => vistaRanking()); });
+        put(caja, pie, el('label', { className: 'nb-chk' }, [chk, 'Aparecer en los rankings (solo se ve tu apodo y tu puntaje)']),
           el('button', { className: 'nb-link', type: 'button', textContent: '← Volver', onclick: () => pintar(vistaSesion) }));
-        n.ranking(ambito).then(r => {
+        n.ranking().then(r => {
           if (!box.contains(caja)) return;                       // ya cambió de pantalla
           caja.className = ''; caja.textContent = '';
           if (!r.ok) {
             if (r.error === 'sesion') return pintar(() => vistaEntrada('entrar'));
             caja.className = 'nb-msg bad'; caja.textContent = mensajeDe(r.error); return;
           }
-          if (r.clase && ambito === 'clase') caja.appendChild(el('p', { textContent: 'Clase: ' + (r.clase.nombre || r.clase.codigo) }));
           if (!r.top.length) caja.appendChild(el('p', { textContent: 'Todavía no hay nadie en este ranking. ¡Juega y aparece aquí!' }));
           r.top.forEach(f => caja.appendChild(el('div', { className: 'nb-rk' + (f.yo ? ' yo' : '') }, [
             el('span', { className: 'p', textContent: f.pos === 1 ? '🥇' : f.pos === 2 ? '🥈' : f.pos === 3 ? '🥉' : '#' + f.pos }),
@@ -734,16 +663,13 @@
         const msgNick = el('div', { className: 'nb-msg mid' }), msg = el('div', { className: 'nb-msg' });
         let chkAdulto = null;
         const go = el('button', { className: 'nb-go', type: 'button', textContent: modo === 'crear' ? 'Crear cuenta' : 'Entrar' });
-        const cls = el('input', { type: 'text', maxLength: 10, autocapitalize: 'characters', autocomplete: 'off', spellcheck: false, placeholder: 'Ej: K7M24P', style: 'text-transform:uppercase;letter-spacing:2px' });
-        const msgCls = el('div', { className: 'nb-msg mid' });
         put(tabs, el('label', { textContent: 'Apodo' }), nick, msgNick, el('label', { textContent: 'Clave' }), el('div', { className: 'nb-row' }, [clave, ojo(clave)]));
-        if (modo === 'crear') { put(el('label', { textContent: 'Código de clase (opcional, te lo da tu profe)' }), cls, msgCls); vigilarClase(cls, msgCls); }
         if (modo === 'crear') {
-          const notaClave = () => (n.config().clavesVisibles !== false ? '🔑 Usa una clave que solo uses en este juego: tu profe puede verla para ayudarte si la olvidas.' : '🔑 Usa una clave que solo uses en este juego.');
+          const notaClave = () => (n.config().clavesVisibles !== false ? '🔑 Usa una clave que solo uses en este juego. El administrador puede verla para ayudarte si la olvidas.' : '🔑 Usa una clave que solo uses en este juego.');
           const nota = el('p', { className: 'nb-msg mid', textContent: notaClave() });
           n.cargarConfig().then(() => { if (box.contains(nota)) nota.textContent = notaClave(); }).catch(() => {});
           chkAdulto = el('input', { type: 'checkbox' });
-          put(nota, el('label', { className: 'nb-chk' }, [chkAdulto, el('span', { textContent: 'Un adulto responsable (papá, mamá, acudiente o profe) leyó el aviso de privacidad y autoriza que yo juegue con una cuenta.' })]),
+          put(nota, el('label', { className: 'nb-chk' }, [chkAdulto, el('span', { textContent: 'Un adulto responsable (papá, mamá o acudiente) leyó el aviso de privacidad y autoriza que yo juegue con una cuenta.' })]),
             el('button', { className: 'nb-link', type: 'button', textContent: '📄 Leer el aviso de privacidad', onclick: () => { if (window.Legal && window.Legal.abrir) window.Legal.abrir('privacidad'); else aviso('El aviso de privacidad no está disponible ahora.'); } }));
         }
         put(go, msg);
@@ -769,7 +695,7 @@
         const enviar = async () => {
           if (modo === 'crear' && !(chkAdulto && chkAdulto.checked)) { msg.className = 'nb-msg bad'; msg.textContent = 'Pídele a un adulto que lea el aviso de privacidad y marca la casilla para crear tu cuenta.'; return; }
           msg.className = 'nb-msg mid'; msg.textContent = modo === 'crear' ? 'Creando tu cuenta…' : 'Entrando…'; go.disabled = true;
-          const r = modo === 'crear' ? await n.registrar(nick.value, clave.value, cls.value, { aceptado: true }) : await n.entrar(nick.value, clave.value);
+          const r = modo === 'crear' ? await n.registrar(nick.value, clave.value, { aceptado: true }) : await n.entrar(nick.value, clave.value);
           go.disabled = false;
           if (!r.ok) { msg.className = 'nb-msg bad'; msg.textContent = mensajeDe(r.error); return; }
           if (modo === 'crear') { ui.estado = 'guardado'; ui.hora = Date.now(); pintarBoton(); return pintar(() => vistaRescate(r.rescate, () => { pintar(vistaSesion); aviso('☁️ ¡Listo! Tu progreso se guardará solo'); })); }
@@ -790,7 +716,7 @@
         const nue = campoClave('Clave nueva (mínimo ' + CLAVE_MIN + ')', 'new-password');
         const msg = el('div', { className: 'nb-msg' }), go = el('button', { className: 'nb-go', type: 'button', textContent: 'Crear clave nueva y entrar' });
         put(el('label', { textContent: 'Apodo' }), nick, el('label', { textContent: 'Código de rescate' }), cod, el('label', { textContent: 'Clave nueva' }), el('div', { className: 'nb-row' }, [nue, ojo(nue)]), go, msg,
-          el('div', { className: 'nb-warn', textContent: '¿No tienes el código? Pídele a tu profe o a tus padres que te restablezcan la clave.' }),
+          el('div', { className: 'nb-warn', textContent: '¿No tienes el código? Pídele a un adulto de tu familia que escriba al correo de contacto del aviso de privacidad para restablecerla.' }),
           el('button', { className: 'nb-link', type: 'button', textContent: '← Volver', onclick: () => pintar(() => vistaEntrada('entrar')) }));
         const enviar = async () => {
           msg.className = 'nb-msg mid'; msg.textContent = 'Revisando…'; go.disabled = true;

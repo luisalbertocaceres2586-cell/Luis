@@ -136,7 +136,7 @@
   const ANIM_KEY = 'ninja_mundos_anim_v1';
   const prefAnim = () => { try { return root.localStorage.getItem(ANIM_KEY); } catch (e) { return null; } };
   const osReducido = () => !!(root.matchMedia && root.matchMedia('(prefers-reduced-motion: reduce)').matches);
-  // Las tarjetas se animan SIEMPRE, aunque el sistema pida «menos movimiento» (en muchos PC de colegio ese ajuste viene activado sin que nadie lo sepa).
+  // Las tarjetas se animan SIEMPRE, aunque el sistema pida «menos movimiento» (en muchos equipos compartidos ese ajuste viene activado sin que nadie lo sepa).
   // Solo se apagan si la persona toca el botón 🎞 (queda guardado). El resto de la accesibilidad del juego no cambia.
   const reducido = () => prefAnim() === '0';
   const sinHover = () => root.matchMedia && root.matchMedia('(hover: none)').matches;
@@ -721,7 +721,7 @@
       vb.onclick = e => { e.stopPropagation(); if (R && R.lanzando) return; try { root.localStorage.setItem(VISTA_KEY, car ? 'dividida' : 'carrusel'); } catch (x) {} const o = R && R.opts; if (/[?&]mundos=(carrusel|dividida)/.test(String((root.location && root.location.search) || '')) && root.history && root.history.replaceState) { try { root.history.replaceState(null, '', String(root.location.pathname) + String(root.location.search).replace(/([?&])mundos=(carrusel|dividida)&?/, '$1').replace(/[?&]$/, '') + String(root.location.hash || '')); } catch (x2) {} } cerrar(true); if (o) abrir(o); };
       top.appendChild(vb);
     }
-    // botón de animaciones: si el sistema pide «menos movimiento», aquí el niño o el profe puede activarlas (se recuerda)
+    // botón de animaciones: si el sistema pide «menos movimiento», aquí el niño o su familia puede activarlas (se recuerda)
     const an = el('button', 'mw-mute mw-anim' + (reducido() ? ' mw-anim-off' : ''), reducido() ? '⏸ Activar animaciones' : '🎞'); an.type = 'button'; an.title = reducido() ? 'Animaciones apagadas: tocar para activarlas' : 'Animaciones activadas: tocar para apagarlas'; an.setAttribute('aria-label', 'Activar o apagar las animaciones de las tarjetas');
     an.onclick = e => { e.stopPropagation(); try { root.localStorage.setItem(ANIM_KEY, reducido() ? '1' : '0'); } catch (x) {} const o = R && R.opts; cerrar(true); if (o) abrir(o); };
     top.appendChild(an);

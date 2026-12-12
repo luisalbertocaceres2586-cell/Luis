@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   if (typeof Perfiles === 'undefined') return;
-  const AV = { sakura: { char: 'mario', nombre: 'SAKURA EVE', color: '#FF2E92' }, kage: { char: 'peach', nombre: 'ANTAREZ', color: '#FF3B44' } };
+  const AV = { sakura: { char: 'sakura', nombre: 'SAKURA EVE', color: '#FF2E92' }, kage: { char: 'kage', nombre: 'ANTAREZ', color: '#FF3B44' } };
   let listo = false, vista = 'auto', borrador = { nombre: '', avatar: 'sakura', dispositivo: null };
 
   const css = `
@@ -161,7 +161,7 @@
     const nick = cuentaNick(); if (!nick) return null;
     try { return Perfiles.paraCuenta(nick, heroeActual(), dispo()); } catch (e) { return null; }
   }
-  function heroeActual() { try { return _char === 'peach' ? 'kage' : 'sakura'; } catch (e) { return 'sakura'; } }
+  function heroeActual() { try { return _char === 'kage' ? 'kage' : 'sakura'; } catch (e) { return 'sakura'; } }
 
   function aplicar(p) {
     p.dispositivo = dispo();
