@@ -128,6 +128,10 @@
             const ang = (Math.random() * Math.PI * 2);
             const dist = 20 + Math.random() * 30;
             t.debris || (t.debris = []); t.debris.push({ x: t.x + Math.cos(ang) * dist, y: t.y + Math.sin(ang) * dist, vx: (Math.random() - .5) * 40, vy: (Math.random() - .5) * 30 - 10, t: 1, tt: 0.5 + Math.random() * .5 });
+          // Efecto polvo al destruir
+          fx('fx_polvo', t.x - t.w / 2, G - 14, 64, .5, { add: false, s0: .5, s1: 1, vy: -22, a: .8 });
+          // Chispas al impacto
+          fx('fx_chispas', t.x, t.y - t.h * .5, 26, .8, { s0: .3, s1: 1.1 });
           }
           t.min = t.x; t.max = t.x; // bloquea movimiento posterior
         }
