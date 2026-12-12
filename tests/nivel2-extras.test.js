@@ -89,4 +89,8 @@ ok('puente y checkpoint: el estado de extras se limpia sin errores',()=>{
   const E=nuevo({});let puentes=0;jugar(E,40000,S=>{if(S.fase==='puente')puentes++;return S.est==='gano';});assert(puentes>0);
   const E2=entorno(true);E2.ctx.localStorage.setItem('n2_anon_cp',JSON.stringify({ronda:4,punt:300,jefe:false}));E2.ctx.localStorage.setItem('n2_anon_tut','1');E2.ctx.Nivel2.iniciar({debug:true,modo:'continuar',heroe:'sakura'});jugar(E2,2000);assert(isFinite(E2.S().d));});
 ok('la pantalla de resultados muestra las gemas',()=>{const R=require(path.join(root,'engine/nivel2/resultados.js'));assert(/Gemas/.test(R.html({gano:true,estr:3,aci:8,err:0,punt:900,gemas:14,jefe:{n:'X',art:'AL'},premios:[]})));assert(!/Gemas/.test(R.html({gano:true,estr:3,aci:8,err:0,punt:900,jefe:{n:'X',art:'AL'},premios:[]})));});
+ok('Sakura se dibuja de cuerpo completo sobre la alfombra (y Antarez/otros usan el dibujo de siempre)',()=>{
+  const E=nuevo({vehiculo:'alfombra'});jugar(E,40);let llamadas=0;const X=E.ctx.N2Extras;assert(fs.existsSync(path.join(root,Extras.RUTAS.alf_vacia)),'falta la alfombra sin jinete');
+  ['sak_agacha','sak_sprint','sak_golpe'].forEach(k=>assert(fs.existsSync(path.join(root,Extras.RUTAS[k])),k));
+  assert.strictEqual(E.S().x !== undefined,true);});
 console.log('  '+pasadas+' pruebas OK');

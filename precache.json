@@ -1,7 +1,7 @@
 {
  "_nota": "Generado por tools/generar_precache.js (lo hace solo GitHub al publicar). No editar a mano.",
- "v": "204311d8ca",
- "mb": 92.5,
+ "v": "0a8a287f9c",
+ "mb": 92.7,
  "codigo": [
   "eliminar-cuenta.html",
   "engine/combate/jefe-cinematica.js",
@@ -291,6 +291,17 @@
   "assets/characters/antarez/run_22.webp",
   "assets/characters/antarez/run_23.webp",
   "assets/characters/antarez/run_24.webp",
+  "assets/characters/sakura/crouch_00.png",
+  "assets/characters/sakura/hurt_00.png",
+  "assets/characters/sakura/hurt_01.png",
+  "assets/characters/sakura/hurt_02.png",
+  "assets/characters/sakura/hurt_03.png",
+  "assets/characters/sakura/hurt_04.png",
+  "assets/characters/sakura/sprint_00.png",
+  "assets/characters/sakura/sprint_01.png",
+  "assets/characters/sakura/sprint_02.png",
+  "assets/characters/sakura/sprint_03.png",
+  "assets/characters/sakura/sprint_04.png",
   "assets/characters/sakura_assets/sakura/frames/crouch_slide_dash/sakura_crouch_slide_dash_01.webp",
   "assets/characters/sakura_assets/sakura/frames/crouch_slide_dash/sakura_crouch_slide_dash_02.webp",
   "assets/characters/sakura_assets/sakura/frames/crouch_slide_dash/sakura_crouch_slide_dash_03.webp",
@@ -1635,6 +1646,7 @@
   "assets/nivel2/jefes/jefe_gusano_derrota.webp",
   "assets/nivel2/jefes/jefe_gusano_golpe.webp",
   "assets/nivel2/jefes/jefe_gusano_idle.webp",
+  "assets/nivel2/nuevo/alfombra_sakura_vacia.png",
   "assets/nivel2/nuevo/bomba_calavera.png",
   "assets/nivel2/nuevo/bomba_hielo.png",
   "assets/nivel2/nuevo/bomba_lava.png",
@@ -2535,6 +2547,7 @@
    "assets/nivel2/jefes/jefe_gusano_derrota.webp",
    "assets/nivel2/jefes/jefe_gusano_golpe.webp",
    "assets/nivel2/jefes/jefe_gusano_idle.webp",
+   "assets/nivel2/nuevo/alfombra_sakura_vacia.png",
    "assets/nivel2/nuevo/bomba_calavera.png",
    "assets/nivel2/nuevo/bomba_hielo.png",
    "assets/nivel2/nuevo/bomba_lava.png",
@@ -4433,6 +4446,17 @@
     "nivel2.html"
    ],
    "activos": [
+    "assets/characters/sakura/crouch_00.png",
+    "assets/characters/sakura/hurt_00.png",
+    "assets/characters/sakura/hurt_01.png",
+    "assets/characters/sakura/hurt_02.png",
+    "assets/characters/sakura/hurt_03.png",
+    "assets/characters/sakura/hurt_04.png",
+    "assets/characters/sakura/sprint_00.png",
+    "assets/characters/sakura/sprint_01.png",
+    "assets/characters/sakura/sprint_02.png",
+    "assets/characters/sakura/sprint_03.png",
+    "assets/characters/sakura/sprint_04.png",
     "assets/effects/explosion_fuego_a.webp",
     "assets/effects/explosion_fuego_b.webp",
     "assets/effects/explosion_hielo_a.webp",
@@ -4576,6 +4600,7 @@
     "assets/nivel2/jefes/jefe_gusano_idle.webp",
     "assets/nivel2/manifest.js",
     "assets/nivel2/manifest_amb.js",
+    "assets/nivel2/nuevo/alfombra_sakura_vacia.png",
     "assets/nivel2/nuevo/bomba_calavera.png",
     "assets/nivel2/nuevo/bomba_hielo.png",
     "assets/nivel2/nuevo/bomba_lava.png",
@@ -4657,7 +4682,7 @@
     "assets/nivel2/vehiculos/vagoneta_sakura_rueda_01.webp",
     "assets/nivel2/vehiculos/vagoneta_sakura_salto.webp"
    ],
-   "mb": 9.4
+   "mb": 9.6
   },
   "nivel3": {
    "codigo": [
