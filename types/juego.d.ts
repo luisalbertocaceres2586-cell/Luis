@@ -18,7 +18,7 @@ declare global {
   interface ProgresoClasico { fase: string; nivel: number; puntos: number }
 
   interface Nivel1Datos { intentos?: number; completados?: number; plan?: unknown; estado?: unknown; semilla?: unknown; retos?: unknown }
-  interface Nivel2Datos { plan?: unknown; semilla?: unknown; intentos?: number; completados?: number; estrellas?: number; mejor?: number; tutorial?: boolean; fallos?: Record<string, number> }
+  interface Nivel2Datos { plan?: unknown; semilla?: unknown; intentos?: number; completados?: number; estrellas?: number; mejor?: number; tutorial?: boolean; fallos?: Record<string, number>; gemas?: number }
   interface Nivel4Datos { intentos?: number; completado?: boolean; estrellas?: number; mejor?: number; salaMax?: number; fallos?: Record<string, number> }
   interface Nivel6Datos { intentos?: number; completados?: number }
   interface Nivel9Datos { intentos?: number; completados?: number; estrellas?: number; completado?: boolean; ultimo?: string; niveles?: Record<string, { e: number; m: number; v?: number }> }

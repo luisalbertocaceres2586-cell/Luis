@@ -130,6 +130,9 @@
     const estrellas = Array.from({ length: 70 }, () => ({ x: R(0, W), y: R(0, 230), r: R(.4, 1.6), f: R(0, 6) }));
     const viento = Array.from({ length: 22 }, () => ({ x: R(0, W), y: R(250, H), l: R(30, 90), s: R(.6, 1.4) }));
     let S, raf = 0, ult = 0, ac = null;
+    // Capa opcional de retos e imágenes extra (engine/nivel2/extras.js). Todos los ganchos pasan por xx(): si algo falla, se apaga sola y el nivel sigue como antes.
+    let X = null;
+    const xx = (fn, ...a) => { if (!X) return undefined; try { return X[fn](...a); } catch (e) { if (o.debug) throw e; try { console.error('N2Extras', e); } catch (e2) {} X = null; return undefined; } };
     window.Nivel2._estado = () => S;   // solo lectura, para pruebas (igual que Nivel1._estado)
 
     const beep = (f, d, tipo, vol) => { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); const os = ac.createOscillator(), g = ac.createGain(); os.type = tipo || 'square'; os.frequency.value = f; g.gain.value = vol || .05; os.connect(g); g.connect(ac.destination); os.start(); g.gain.exponentialRampToValueAtTime(.0001, ac.currentTime + d); os.stop(ac.currentTime + d); } catch (e) {} };
@@ -193,6 +196,7 @@
         msg: { s: '', t: 0 }, banner: null, inputs: {}, zorro: { est: '', t: 0 }, tut: null, pausa: false,
         pows: [], cofres: [], pads: [], decor: [], balas: [], lento: 0, iman: 0, comodin: 0, dragon: null, proxD: 24, jefeInfo: jefeActual()
       };
+      xx('nuevo', S);
       if (modo === 'continuar') {
         const c = leer(KCP); if (c) { S.cp = c; aplicarCheckpoint(); banner('CONTINUAMOS', 'Desde tu último checkpoint', 2.6); return; }
         modo = 'ruta';
@@ -205,9 +209,9 @@
 
     // ───────────────────────── generación del recorrido ─────────────────────────
     function addObs(x, l, tipo, v) {
-      const h = ({ cac: v ? 44 : 68, roca: v === 2 ? 56 : v ? 30 : 52, rueda: 46, ser: 26, esc: 30, pin: 24, sie: 46, can: 44, oni: 64, cri: 40, nube: 54 })[tipo];
-      const alto = Math.round(({ cac: v ? 68 : 112, roca: v === 2 ? 92 : v ? 46 : 80, rueda: 74, ser: 34, esc: 58, pin: 46, sie: 72, can: 76, oni: 124, cri: 78, nube: 96 })[tipo] * (tipo === 'oni' ? 1.3 : ESC_O));
-      const ob = { x, l, tipo, v, h, alto, hit: false, cd: -1, cambio: false }; S.obs.push(ob); return ob;
+      const h = ({ cac: v ? 44 : 68, roca: v === 2 ? 56 : v ? 30 : 52, rueda: 46, ser: 26, esc: 30, pin: 24, sie: 46, can: 44, oni: 64, cri: 40, nube: 54, met: 26, bom: 34 })[tipo];
+      const alto = Math.round(({ cac: v ? 68 : 112, roca: v === 2 ? 92 : v ? 46 : 80, rueda: 74, ser: 34, esc: 58, pin: 46, sie: 72, can: 76, oni: 124, cri: 78, nube: 96, met: 70, bom: 80 })[tipo] * (tipo === 'oni' ? 1.3 : ESC_O));
+      const ob = { x, l, tipo, v, h, alto, hit: false, cd: -1, cambio: false, amb: S.ambGen }; S.obs.push(ob); return ob;
     }
     const addGota = (x, l, y) => S.drops.push({ x, l, y, ok: false });
     function arcoGotas(x, l) { for (let k = 0; k < 5; k++) addGota(x - 100 + k * 50, l, 38 + 56 * Math.sin(Math.PI * k / 4)); }
@@ -226,7 +230,7 @@
       // los enemigos se van sumando poco a poco: así cada ronda enseña algo nuevo sin abrumar
       const tipos = jefe ? ['cac', 'roca', 'pin'] : r < 2 ? ['cac', 'roca'] : r < 3 ? ['cac', 'roca', 'rueda', 'esc'] : r < 4 ? ['cac', 'roca', 'rueda', 'esc', 'pin', 'ser'] : r < 5 ? ['cac', 'roca', 'rueda', 'esc', 'pin', 'ser', 'sie'] : ['cac', 'roca', 'rueda', 'esc', 'pin', 'ser', 'sie', 'can', 'oni'];
       const nObs = jefe ? 1 : Math.max(1, Math.round((r < 2 ? 1 : r < 5 ? 2 : 3) * CONFIG.DENS)), largo = jefe ? 1500 : 1750;
-      const amb = jefe ? 'templo' : ambPorRonda(r); S.ambGen = amb; const tiposA = tiposAmb(amb, r, jefe);
+      const amb = jefe ? 'templo' : ambPorRonda(r); S.ambGen = amb; const tiposA = tiposAmb(amb, r, jefe).concat(jefe ? [] : (xx('tipos', amb, r) || []));
       if (S.zonas[S.zonas.length - 1].amb !== amb) { S.zonas.push({ x: x0 + 250, amb }); if (amb === 'mina') S.flags.push({ tipo: 'tunel', x: x0 + 250 }); }
       lineaGotas(x0 + 110, RI(0, 2), 5);
       let x = x0 + 400;
@@ -258,9 +262,11 @@
         if (tra) [[80, 150], [160, 240], [240, 270], [320, 240], [400, 150]].forEach(([dx, y]) => addGota(p.x + dx, p.l, y));
       }
       for (let k = 0; k < 3; k++) S.decor.push({ x: x0 + RI(0, largo), id: pick(DEC[amb || 'dunas']), alto: Math.round((amb === 'cielo' ? RI(40, 64) : RI(54, 86)) * ESC_O), amb, dy: amb === 'cielo' ? -RI(30, 120) : 0 });
+      xx('generar', S, x0, largo, amb || 'dunas', { lugar, libre, a, b });
     }
     function recoger(p) {
       p.ok = true; beep(900, .08, 'sine'); const px = X_H, py = laneY(S.d, S.lane) - 150;
+      if (xx('recoger', S, p, px, py)) return;
       if (p.tipo === 'poder_escarabajo') { S.escudo = true; msg('¡ESCARABAJO! Te protege de 1 golpe', 2); pop('ESCUDO', px, py, '#ffd35a', 30); }
       else if (p.tipo === 'poder_reloj') { S.lento = 6; msg('¡RELOJ! El tiempo va más lento', 2); pop('RELOJ', px, py, '#8fb8ff', 30); }
       else if (p.tipo === 'poder_iman') { S.iman = 8; msg('¡IMÁN! Atrae las gotas', 2); pop('IMÁN', px, py, '#ff9a9a', 30); }
@@ -278,7 +284,7 @@
       const c = S.cp;
       S.obs = []; S.gates = []; S.drops = []; S.flags = []; S.buitre = null; S.proxB = 22; S.vuelos = []; S.pows = []; S.cofres = []; S.pads = []; S.balas = []; S.decor = []; S.lento = 0; S.iman = 0; S.comodin = 0;
       S.rondaGen = c.ronda; S.respondidas = c.ronda; S.punt = c.punt; S.fase = c.jefe ? 'jefe' : 'ruta'; S.jefe = c.jefe ? nuevoJefe() : null;
-      S.zonas = [{ x: -1e9, amb: ambPorRonda(c.jefe ? 99 : c.ronda) }]; S.amb = S.zonas[0].amb; S.ambPrev = null; S.ambT = 0; S.ambGen = S.amb; S.vuelo = !!AMBS[S.amb].vuelo; S.puente = null; S.puenteT = 0; S.laneF = 1; S.hold = { up: 0, down: 0 };
+      xx('limpiar', S); S.zonas = [{ x: -1e9, amb: ambPorRonda(c.jefe ? 99 : c.ronda) }]; S.amb = S.zonas[0].amb; S.ambPrev = null; S.ambT = 0; S.ambGen = S.amb; S.vuelo = !!AMBS[S.amb].vuelo; S.puente = null; S.puenteT = 0; S.laneF = 1; S.hold = { up: 0, down: 0 };
       S.gen = S.d + 700; S.vidas = CONFIG.VIDAS; S.racha = 0; S.errSeg = 0; S.inv = 2.5; S.v = 140; S.lane = 1; S.ly = 1; S.fly = 1; S.z = 0; S.vz = 0; S.escudo = false; S.fade = 1; S.caido = 0; S.boost = 0;
     }
 
@@ -344,7 +350,7 @@
     const SLOT_X = i => 262 + i * 87, SLOT_Y = 300, BLK_Y = 508;
     function iniciarPuente() {
       const tabla = pick([4, 5, 6]), vals = [1, 2, 3, 4, 5, 6].map(n => tabla * n), lim = S.d + 1000, lejos = x => x > lim;
-      S.obs = S.obs.filter(ob => lejos(ob.x)); S.drops = S.drops.filter(d => lejos(d.x)); S.pows = S.pows.filter(p => lejos(p.x)); S.cofres = S.cofres.filter(c => lejos(c.x)); S.pads = S.pads.filter(p => lejos(p.x)); S.balas = []; S.buitre = null; S.hold = { up: 0, down: 0 };
+      S.obs = S.obs.filter(ob => lejos(ob.x)); S.drops = S.drops.filter(d => lejos(d.x)); S.pows = S.pows.filter(p => lejos(p.x)); S.cofres = S.cofres.filter(c => lejos(c.x)); S.pads = S.pads.filter(p => lejos(p.x)); S.balas = []; S.buitre = null; S.hold = { up: 0, down: 0 }; xx('purgar', S, lejos);
       S.fase = 'puente'; S.puente = { tabla, vals, paso: 0, errs: 0, t: 0, est: 'juega', hx: 150, bl: mez(vals.slice()).map((v, i) => ({ v, x: 120 + i * 144, y: BLK_Y, est: 'normal', t: 0 })) };
       banner('PUENTE DE MÚLTIPLOS', 'Toca los bloques en orden: ' + tabla + ', ' + tabla * 2 + ', ' + tabla * 3 + '…', 3.6, '#ffe27a'); beep(180, .3, 'triangle');
     }
@@ -405,8 +411,8 @@
     function segundaOportunidad(g, gx, gy) {
       const [a, b] = g.q.key.split('x').map(Number), nx = S.d + 1150, lej = x => x < S.d - 60 || x > nx + 150;
       S.err++; S.racha = 0; S.errSeg++; S.fallos[g.q.key] = (S.fallos[g.q.key] || 0) + 1; hecho(g.q.key, false); S.zorro = { est: 'alerta', t: 2 };
-      chispas(gx, gy, 16, ['#ffb347', '#ffe27a'], 220, .8); msg('¡Casi! ' + a + ' × ' + b + ' = ' + a * b + ' · ¡otra oportunidad!', 2.8); beep(300, .18, 'triangle');
-      S.obs = S.obs.filter(ob => lej(ob.x)); S.drops = S.drops.filter(d => lej(d.x)); S.pows = S.pows.filter(p => lej(p.x)); S.cofres = S.cofres.filter(c => lej(c.x)); S.pads = S.pads.filter(p => lej(p.x)); S.balas = [];
+      chispas(gx, gy, 16, ['#ffb347', '#ffe27a'], 220, .8); xx('error', S, gx, gy); msg('¡Casi! ' + a + ' × ' + b + ' = ' + a * b + ' · ¡otra oportunidad!', 2.8); beep(300, .18, 'triangle');
+      S.obs = S.obs.filter(ob => lej(ob.x)); S.drops = S.drops.filter(d => lej(d.x)); S.pows = S.pows.filter(p => lej(p.x)); S.cofres = S.cofres.filter(c => lej(c.x)); S.pads = S.pads.filter(p => lej(p.x)); S.balas = []; xx('purgar', S, lej);
       const ng = nuevaPuerta(nx, pregunta(S.fallos, false, [a, b]), true); ng.reint = true; ng.amb = g.amb; S.gates.sort((u, v) => u.x - v.x);
       S.flags.forEach(f => { if (!f.tipo && !f.tomada && f.x < nx + 300) f.x = nx + 300; });
     }
@@ -419,14 +425,14 @@
       S.respondidas++;
       if (ok) {
         S.aci++; hecho(g.q.key, true); S.racha++; S.errSeg = 0; const pts = 100 + Math.min(S.racha, 6) * 25; S.punt += pts; S.boost = .9; S.flash = .22; S.zorro = { est: 'celebra', t: 1.3 };
-        chispas(gx, gy, 34, ['#53e08a', '#ffe27a', '#fff', '#6fd6ff'], 320, 1.1); pop('+' + pts, gx, gy - 40, '#53e08a', 34); sonidoOk();
+        chispas(gx, gy, 34, ['#53e08a', '#ffe27a', '#fff', '#6fd6ff'], 320, 1.1); xx('acierto', S, gx, gy); pop('+' + pts, gx, gy - 40, '#53e08a', 34); sonidoOk();
         msg(S.racha >= 3 ? '¡RACHA ×' + S.racha + '!' : '¡CORRECTO! ' + g.q.txt.replace('?', g.q.ans), 1.6);
         if (CONFIG.RACHA_VIDA && S.racha % 3 === 0 && S.vidas < CONFIG.VIDAS) { S.vidas++; msg('¡RACHA ×' + S.racha + '! +1 corazón', 2.2); pop('+1 ♥', gx, gy - 80, '#ff6f8f', 34); }
-        if (S.jefe) { S.jefe.hp--; S.jefe.golpe = 1; S.jefe.atq = null; S.shake = .5; if (S.jefe.hp <= 0) return terminar(true); }
+        if (S.jefe) { S.jefe.hp--; S.jefe.golpe = 1; S.jefe.atq = null; S.shake = .5; xx('jefeGolpe', S); if (S.jefe.hp <= 0) return terminar(true); }
       } else {
         const [a, b] = g.q.key.split('x').map(Number);
         S.err++; S.racha = 0; S.errSeg++; S.fallos[g.q.key] = (S.fallos[g.q.key] || 0) + 1; hecho(g.q.key, false); S.zorro = { est: 'alerta', t: 1.8 };
-        chispas(gx, gy, 18, ['#ff5a5a', '#ffb0a0'], 240, .8); msg('¡Era ' + a + ' × ' + b + ' = ' + a * b + '!', 2.4);
+        chispas(gx, gy, 18, ['#ff5a5a', '#ffb0a0'], 240, .8); xx('error', S, gx, gy); msg('¡Era ' + a + ' × ' + b + ' = ' + a * b + '!', 2.4);
         daño(); if (S.errSeg === CONFIG.PISTA_TRAS_ERRORES) setTimeout(() => S && S.est === 'play' && msg('Zorrito te ayudará con una pista ✨', 2.2), 1400);
       }
       if (!S.jefe && S.respondidas >= CONFIG.RONDAS && S.fase === 'ruta') {
@@ -435,7 +441,7 @@
       }
     }
     function daño() {
-      if (S.inv > 0 || S.caido > 0) return false;
+      if (S.inv > 0 || S.caido > 0 || xx('turbo', S)) return false;
       if (S.escudo) { S.escudo = false; S.inv = 1.2; S.shake = .15; pop('¡Escudo!', X_H, laneY(S.d, S.lane) - 150, '#6fd6ff', 30); chispas(X_H, laneY(S.d, S.lane) - 60, 20, ['#6fd6ff', '#fff'], 260, .7); beep(500, .12, 'triangle'); return false; }
       S.vidas--; S.inv = 1.8; S.v = Math.min(S.v, 140); S.shake = .35; beep(150, .3, 'sawtooth');
       if (S.vidas <= 0) { S.caido = 2.3; S.caidas++; S.racha = 0; banner('¡SIN CORAZONES!', 'Volverás a la última bandera', 2.3, '#ff6b6b'); }
@@ -454,7 +460,7 @@
     }
     function checkpoint(f) {
       f.tomada = true; const cura = S.vidas < CONFIG.VIDAS; if (cura) S.vidas++; else S.punt += 200; S.cp = { ronda: f.n, punt: S.punt, jefe: f.n === CONFIG.RONDAS }; guardar(KCP, S.cp);
-      banner('CHECKPOINT', cura ? 'Avance guardado · +1 corazón' : 'Avance guardado · +200 puntos', 2.4, '#ffe27a'); S.zorro = { est: 'celebra', t: 1.5 }; sonidoOk(); if (f.puente) S.puenteT = 1.1;
+      banner('CHECKPOINT', cura ? 'Avance guardado · +1 corazón' : 'Avance guardado · +200 puntos', 2.4, '#ffe27a'); S.zorro = { est: 'celebra', t: 1.5 }; sonidoOk(); xx('checkpoint', S, f.x); if (f.puente) S.puenteT = 1.1;
       chispas(f.x - (S.d - X_H), laneY(f.x, 1) - 70, 36, ['#ffe27a', '#fff', '#ffad58'], 330, 1.1);
     }
 
@@ -502,9 +508,9 @@
         const dx = ob.x - S.d;
         if (ob.tipo === 'esc' && dx > -100 && dx < 800 && S.fase !== 'tut') ob.x -= 45 * dt;
         if (ob.tipo === 'ser' && !ob.cambio && dx > 0 && dx < 700) { if (ob.cd < 0) ob.cd = .9; ob.cd -= dt; if (ob.cd <= 0) { ob.cambio = true; ob.l = pick([0, 1, 2].filter(n => n !== ob.l)); chispas(ob.x - (S.d - X_H), laneY(ob.x, ob.l) - 10, 8, ['#e8c890'], 120, .5); } }
-        if (!ob.hit && ob.l === lh && Math.abs(ob.x - S.d) < 28 && S.z < ob.h - 8) {
+        if (!ob.hit && ob.activo !== false && ob.l === lh && Math.abs(ob.x - S.d) < 28 && S.z < ob.h - 8) {
           ob.hit = true;
-          if (S.fase === 'tut') { S.tut.golpeado = true; S.shake = .15; pop('¡Casi!', X_H, laneY(S.d, S.lane) - 150, '#ffb0a0', 28); beep(200, .15, 'triangle'); } else daño();
+          if (S.fase === 'tut') { S.tut.golpeado = true; S.shake = .15; pop('¡Casi!', X_H, laneY(S.d, S.lane) - 150, '#ffb0a0', 28); beep(200, .15, 'triangle'); } else if (!xx('chocar', S, ob)) daño();
         }
       });
       // gotas (con imán suave para que se noten y se recojan)
@@ -525,6 +531,7 @@
       if (S.zorro.t <= 0 && S.fase !== 'tut' && (S.obs.some(ob => ob.l === lh && ob.x - S.d > 80 && ob.x - S.d < 420 && !ob.hit) || S.balas.some(b => !b.hit && b.l === lh && b.x - S.d > 0 && b.x - S.d < 420))) S.zorro = { est: 'alerta', t: .35 };
       // estela de la alfombra
       if (Math.random() < dt * 26) S.fx.push({ x: X_H - 50, y: laneY(S.d, S.ly) - S.z - 6, vx: -R(90, 190) - S.v * .3, vy: R(-30, 30), t: .5, t0: .5, c: S.jefe ? '#ffb347' : '#ffe9a8', r: R(1.5, 3.2) });
+      xx('actualizar', S, dt);
       fxUpdate(dt);
       S.obs = S.obs.filter(ob => ob.x > S.d - 400); S.drops = S.drops.filter(g => g.x > S.d - 400); S.gates = S.gates.filter(g => !g.res || g.x > S.d - 500); S.flags = S.flags.filter(f => f.x > S.d - 500);
       S.pows = S.pows.filter(p => p.x > S.d - 400); S.cofres = S.cofres.filter(c => c.x > S.d - 400); S.pads = S.pads.filter(p => p.x > S.d - 400); S.decor = S.decor.filter(d => d.x > S.d - 500); S.balas = S.balas.filter(b => b.x > S.d - 400);
@@ -536,6 +543,7 @@
       banner(AMBS[a].n, a === 'cielo' ? '¡Vuelo libre! Mantén ▲ ▼ o arrastra el dedo' : a === 'mina' ? 'Tu vagoneta va sobre rieles · tira de la palanca correcta' : a === 'templo' ? 'El jefe te espera al final' : '', 3.2, '#8fe9ff');
     }
     function fxUpdate(dt) {
+      xx('fxUpdate', S, dt);
       // estela del héroe: arena, chispas de la vagoneta o polvo de estrellas de la alfombra
       S.estelaT = (S.estelaT || 0) - dt;
       if (S.estelaT <= 0 && S.est === 'play' && S.fase !== 'puente' && S.v > 60 && (S.z <= 2 || AMBS[S.amb].vuelo)) {
@@ -571,7 +579,7 @@
         if (!j.atq && j.cd <= 0 && dg > 650) { let lanes = [RI(0, 2)]; if (tipo === 'faraon') { const libre = RI(0, 2); lanes = [0, 1, 2].filter(n => n !== libre); } j.atq = { lanes, t: 0, golpe: false }; beep(260, .3, 'triangle'); }
         if (j.atq) {
           const A = j.atq; A.t += dt;
-          if (A.t > 1.3 && !A.golpe) { A.golpe = true; S.shake = .3; const lh = clamp(Math.round(S.ly), 0, 2); if (A.lanes.includes(lh) && (tipo === 'esfinge' || S.z < 55) && daño()) msg(S.jefeInfo.aguijon, 1.2); }
+          if (A.t > 1.3 && !A.golpe) { A.golpe = true; S.shake = .3; xx('jefeAtaque', S, A.lanes); const lh = clamp(Math.round(S.ly), 0, 2); if (A.lanes.includes(lh) && (tipo === 'esfinge' || S.z < 55) && daño()) msg(S.jefeInfo.aguijon, 1.2); }
           if (A.t > 1.7) { j.atq = null; j.cd = R(2.2, 3.2); }
         }
       }
@@ -627,6 +635,7 @@
     function fondo(cam) {
       if (S.ambT > 0 && S.ambPrev) { fondoAmb(S.ambPrev, cam); cx.globalAlpha = 1 - S.ambT; fondoAmb(S.amb, cam); cx.globalAlpha = 1; } else fondoAmb(S.amb, cam);
       S.decor.forEach(d => { const x = d.x - cam; if (x < -90 || x > W + 90) return; spr(d.id, 0, x, laneY(d.x, 0) - CARR / 2 + 6 + (d.dy || 0), d.alto, false, d.amb === 'cielo' ? .85 : null); });
+      xx('dibDecor', cx, S, cam);
     }
     function rieles(l, cam) {
       const m = img('riel_recto', 0); if (!m) return; const al = 30, tw = m.naturalWidth * al / m.naturalHeight * .96;
@@ -742,6 +751,7 @@
       });
     }
     function obsSprite(ob, x, y) {
+      if (X && (ob.tipo === 'met' || ob.tipo === 'bom')) return xx('dibObs', cx, S, ob, x, y);
       if (ob.tipo === 'cri') return spr('cristales_azules', 0, x, y + 6, ob.alto);
       if (ob.tipo === 'nube') return spr('nube_tormenta', 0, x, y - 6 + Math.sin(S.t * 2 + ob.x) * 4, ob.alto);
       if (ob.tipo === 'cac') return spr(ob.v ? 'cactus_barril' : 'cactus_saguaro', 0, x, y + 6, ob.alto);
@@ -778,12 +788,13 @@
       dibujarCompuertas(l, cam);
       S.pads.forEach(pd => { if (pd.l !== l) return; const x = sx(pd.x); if (x < -60 || x > W + 60) return; spr(pd.tipo, 0, x, sy(pd.x, 0) + 8, pd.tipo === 'trampolin' ? 44 - (pd.t > 0 ? 12 : 0) : 34, false, pd.ok && pd.tipo !== 'trampolin' ? .6 : null); });
       S.cofres.forEach(c => { if (c.l !== l) return; const x = sx(c.x); if (x < -60 || x > W + 60) return; spr(c.est === 0 ? (c.oscuro ? 'cofre_oscuro_cerrado' : 'cofre_cerrado') : c.est === 1 && !c.oscuro ? 'cofre_entreabierto' : (c.oscuro ? 'cofre_oscuro_abierto' : 'cofre_abierto'), 0, x, sy(c.x, 0) + 8, 56); });
-      S.pows.forEach(pw => { if (pw.l !== l || pw.ok) return; const x = sx(pw.x); if (x < -40 || x > W + 40) return; spr(pw.tipo, 0, x, sy(pw.x, 40 + Math.sin(S.t * 4 + pw.x) * 5) + 22, 44); });
+      S.pows.forEach(pw => { if (pw.l !== l || pw.ok) return; const x = sx(pw.x); if (x < -40 || x > W + 40) return; const yp = sy(pw.x, 40 + Math.sin(S.t * 4 + pw.x) * 5) + 22; if (!spr(pw.tipo, 0, x, yp, 44)) xx('dibPoder', cx, S, pw, x, yp); });
       S.balas.forEach(b => { if (b.l !== l || b.hit) return; const x = sx(b.x); if (x < -40 || x > W + 40) return; spr('bola_fuego', 0, x, sy(b.x, 14) + 22, 46); });
       S.obs.forEach(ob => { if (ob.l !== l) return; const x = sx(ob.x), y = laneY(ob.x, l); if (x < -60 || x > W + 60) return; if (!obsSprite(ob, x, y)) obsFallback(ob, x, y); });
       S.drops.forEach(g => { if (g.l !== l || g.ok) return; const x = sx(g.x), y = laneY(g.x, l) - g.y; if (x < -20 || x > W + 20) return;
         const bob = Math.sin(S.t * 4 + g.x * .05) * 3; cx.globalAlpha = .28; cx.fillStyle = '#000'; cx.beginPath(); cx.ellipse(x, laneY(g.x, l) + 3, 10, 3.5, 0, 0, 7); cx.fill(); cx.globalAlpha = 1;
         if (!(S.amb === 'cielo' ? spr('anillo_neutro', 0, x, y + 26 + bob, 48) : spr('gota_agua', 0, x, y + 15 + bob, 32))) { cx.fillStyle = '#6fd6ff'; cx.beginPath(); cx.arc(x, y + bob, 9, 0, 7); cx.fill(); } });
+      xx('dibLane', cx, S, l, cam);
       if (l === clamp(Math.round(S.fly), 0, 2)) zorro();
       if (l === clamp(Math.round(S.ly), 0, 2)) heroe();
     }
@@ -837,17 +848,17 @@
     function jefeCuerpo(l) {     // se llama en cada carril; dibuja solo cuando le toca
       const j = S.jefe, tipo = S.jefeInfo.id, A = j.atq, id = 'jefe_' + tipo + '_' + poseJefe(), sac = j.golpe > 0 ? Math.sin(S.t * 60) * 5 : 0;
       if (tipo === 'escorpion' && l === 1) {
-        const bx = 40, by = laneY(S.d - 220, 1) + 34, adel = A && A.t > 1.3 ? 70 : 0; j.bx = bx + adel; j.by = by;
+        const bx = 40, by = laneY(S.d - 220, 1) + 34, adel = A && A.t > 1.3 ? 70 : 0; j.bx = bx + adel; j.by = by; j.px = bx + adel; j.py = by - 110;
         cx.globalAlpha = .35; cx.fillStyle = '#000'; cx.beginPath(); cx.ellipse(bx, by + 4, 110, 14, 0, 0, 7); cx.fill(); cx.globalAlpha = 1;
         if (!spr(id, 0, bx + adel + sac, by, 235 + Math.sin(S.t * 3) * 4)) { cx.fillStyle = '#9c2f3b'; cx.beginPath(); cx.ellipse(bx, by - 50, 90, 50, 0, 0, 7); cx.fill(); }
       } else if (tipo === 'gusano' && A && S.est !== 'gano' && l === A.lanes[0]) {
-        spr(id, 0, X_H + 130, laneY(S.d + 130, l) + 12, A.t < 1.3 ? 120 : 170, true);
+        j.px = X_H + 130; j.py = laneY(S.d + 130, l) - 55; spr(id, 0, X_H + 130, laneY(S.d + 130, l) + 12, A.t < 1.3 ? 120 : 170, true);
       }
     }
     function jefeFondo(cam) {    // guardianes gigantes detrás de las dunas (no tapan nada de los carriles)
       const j = S.jefe, tipo = S.jefeInfo.id; if (!j || tipo === 'escorpion' || (tipo === 'gusano' && j.atq && S.est !== 'gano')) return;
       const bx = W - 150, by = laneY(cam + bx, 0) - CARR / 2 + 66 + (tipo === 'faraon' ? Math.sin(S.t * 3) * 6 : 0), sac = j.golpe > 0 ? Math.sin(S.t * 60) * 5 : 0;
-      spr('jefe_' + tipo + '_' + poseJefe(), 0, bx + sac, by, 235, true);
+      j.px = bx; j.py = by - 110; spr('jefe_' + tipo + '_' + poseJefe(), 0, bx + sac, by, 235, true);
     }
     function jefeRayos(cam) {    // ataques que cruzan los carriles: se dibujan encima de todo para que se vean
       const j = S.jefe; if (!j || !j.atq || !(j.atq.t > 1.3 && j.atq.t < 1.65)) return; const A = j.atq, tipo = S.jefeInfo.id, yA = l => laneY(S.d, l) - 38, bx = W - 210;
@@ -871,7 +882,8 @@
       viento.forEach(w => { const x = ((w.x - cam * .9 * w.s) % (W + 120) + (W + 120)) % (W + 120) - 60; cx.strokeStyle = 'rgba(255,230,190,.16)'; cx.lineWidth = 2; cx.beginPath(); cx.moveTo(x, w.y); cx.lineTo(x - w.l, w.y + 2); cx.stroke(); });
       if (S.jefe) jefeFondo(cam);
       if (S.fase === 'puente') dibujarPuente(); else for (let l = 0; l < 3; l++) { banda(l, cam); texturaBanda(l, cam); if (l === 2) primerPlano(cam); if (S.amb === 'mina') rieles(l, cam); guias(l, cam); dibujarLane(l, cam); }
-      jefeRayos(cam); numerosPuertas(cam); dibujarBuitre();
+      if (S.fase !== 'puente') xx('dibFg', cx, S, cam);
+      jefeRayos(cam); numerosPuertas(cam); dibujarBuitre(); xx('dibFx', cx, S, cam);
       S.fx.forEach(p => { cx.globalAlpha = clamp(p.t / p.t0, 0, 1); cx.fillStyle = p.c; cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 7); cx.fill(); }); cx.globalAlpha = 1;
       cx.restore(); if (window.NCam) NCam.n2.encima(cx); if (window.N2Escenas) N2Escenas.dibujar(cx, S, W, H); luzFinal(); hud();
     }
@@ -887,6 +899,7 @@
       T(S.gotas + '/' + CONFIG.GOTAS_X_CORAZON + ' gotas = ♥', mx + 26, my + 40, 12, '#bfeaff', 'left', 3);
       let ix = 16; const ic = (id, t) => { if (spr(id, 0, ix + 17, 152, 34)) { if (t) T(Math.ceil(t) + 's', ix + 17, 166, 12, '#fff', 'center', 3); ix += 42; } };
       if (S.escudo) ic('poder_escarabajo'); if (S.lento > 0) ic('poder_reloj', S.lento); if (S.iman > 0) ic('poder_iman', S.iman); if (S.comodin) ic('poder_comodin');
+      ix = xx('hudIconos', cx, S, ix, 152) || ix;
       // pregunta
       const g = S.fase === 'puente' ? null : siguienteGate();
       if (g) {
@@ -912,7 +925,7 @@
         }
       }
       // progreso (derecha)
-      progreso();
+      progreso(); xx('hud', cx, S);
       // textos
       if (S.msg.t > 0) T(S.msg.s, W / 2, g ? 114 : 120, 26, '#fff', 'center', 7);
       if (S.fase === 'ruta' && Math.abs(S.mulV - 1) > .12) T(S.mulV > 1 ? '⏩ RÁPIDO' : '⏪ LENTO', W / 2, H - 22, 20, S.mulV > 1 ? '#8dffb0' : '#ffb28a', 'center', 4);
@@ -966,16 +979,16 @@
     // ───────────────────────── fin de partida ─────────────────────────
     function terminar(gano) {
       if (S.est !== 'play') return; S.est = gano ? 'gano' : 'perdio'; if (gano) ganadasSesion++; beep(gano ? 988 : 120, .6, gano ? 'sine' : 'sawtooth');
-      if (gano) { guardar(KCP, null); S.zorro = { est: 'celebra', t: 9 }; chispas(W / 2, 220, 60, ['#ffe27a', '#53e08a', '#fff', '#ff7fae'], 420, 1.6); }
+      if (gano) { guardar(KCP, null); S.zorro = { est: 'celebra', t: 9 }; xx('jefeFin', S); chispas(W / 2, 220, 60, ['#ffe27a', '#53e08a', '#fff', '#ff7fae'], 420, 1.6); }
       const estr = !gano ? 0 : S.caidas > 0 ? (S.err <= 5 ? 2 : 1) : S.err <= 1 ? 3 : S.err <= 4 ? 2 : 1;
       const mejorAntes = (o.perfil && o.perfil.nivel2 && o.perfil.nivel2.mejor) || 0;   // el récord de antes de esta partida
       if (o.perfil && window.Perfiles && Perfiles.registrarHechos) { try { Perfiles.registrarHechos(o.perfil.id, S.hechos); } catch (e) {} }
-      if (o.perfil && window.Perfiles) { try { Perfiles.actualizar(o.perfil.id, p => { p.nivel2 = p.nivel2 || {}; p.nivel2.fallos = S.fallos; p.nivel2.mejor = Math.max(p.nivel2.mejor || 0, S.punt); p.nivel2.intentos = (p.nivel2.intentos || 0) + 1; p.nivel2.estrellas = Math.max(p.nivel2.estrellas || 0, estr); if (gano) p.nivel2.completados = (p.nivel2.completados || 0) + 1; p.estadisticas = p.estadisticas || { aciertos: 0, errores: 0, minutos: 0 }; p.estadisticas.aciertos += S.aci; p.estadisticas.errores += S.err; p.estadisticas.minutos += Math.round(S.t / 6) / 10; }); } catch (e) {} }
+      if (o.perfil && window.Perfiles) { try { Perfiles.actualizar(o.perfil.id, p => { p.nivel2 = p.nivel2 || {}; p.nivel2.fallos = S.fallos; p.nivel2.mejor = Math.max(p.nivel2.mejor || 0, S.punt); p.nivel2.intentos = (p.nivel2.intentos || 0) + 1; p.nivel2.gemas = (p.nivel2.gemas || 0) + ((X && X.resumen(S).gemas) || 0); p.nivel2.estrellas = Math.max(p.nivel2.estrellas || 0, estr); if (gano) p.nivel2.completados = (p.nivel2.completados || 0) + 1; p.estadisticas = p.estadisticas || { aciertos: 0, errores: 0, minutos: 0 }; p.estadisticas.aciertos += S.aci; p.estadisticas.errores += S.err; p.estadisticas.minutos += Math.round(S.t / 6) / 10; }); } catch (e) {} }
       setTimeout(() => {
         const url = id => ARTE[id] ? 'assets/nivel2/' + ARTE[id].frames[0].f : '', premio = [S.jefeInfo.id === 'escorpion' ? 'trofeo_escorpion' : 'cofre_abierto', 'bandera_meta'].filter(url);
         if (window.N2Resultados && gano) {      // pantalla nueva (panel de cristal, estrellas que se encienden, puntos que suben); si falla, queda el panel clásico de abajo
           try {
-            N2Resultados.mostrar(root, { gano, estr, aci: S.aci, err: S.err, punt: S.punt, caidas: S.caidas, mejorAntes, jefe: S.jefeInfo, premios: premio.map(url), sonido: (f, d) => beep(f, d, 'triangle', .06),
+            N2Resultados.mostrar(root, { gano, estr, aci: S.aci, err: S.err, punt: S.punt, caidas: S.caidas, mejorAntes, jefe: S.jefeInfo, gemas: (X && X.resumen(S).gemas) || 0, premios: premio.map(url), sonido: (f, d) => beep(f, d, 'triangle', .06),
               onRepetir: () => { const f = S.fallos; nuevo('ruta'); S.fallos = f; ult = 0; ombit.style.display = 'none'; }, onSalir: salir,
               onNivel3: () => { location.href = 'nivel3.html?' + new URLSearchParams({ heroe: o.heroe || 'sakura', perfil: (o.perfil && o.perfil.id) || '' }).toString(); } });
             return;
@@ -1057,6 +1070,7 @@
     // modo: 'tut' (por defecto la primera vez), 'ruta' (sin tutorial) o 'continuar' (desde el último checkpoint)
     const hechoTut = leer(KTUT) || (o.perfil && o.perfil.nivel2 && o.perfil.nivel2.tutorial);
     if (o.debug || /[?&]debug/.test(location.search)) { window.__n2 = () => S; window.__n2puente = puenteTapIdx; }   // ganchos de prueba
+    if (window.N2Extras) { try { X = window.N2Extras.crear({ W, H, X_H, CARR, laneY, clamp, R, RI, pick, daño, msg, pop, chispas, beep, sonidoOk, hecho, pregunta, siguienteGate, T, caja, cfg: CONFIG }); } catch (e) { X = null; } }
     nuevo(o.modo || (hechoTut || o.directo ? 'ruta' : 'tut')); raf = requestAnimationFrame(bucle);
   }
 

@@ -49,6 +49,16 @@ button.sec{background:#ffffff14;color:#fff;border-color:#ffffff55;padding:10px 1
   .op{padding:4px 8px}
   button{padding:11px 20px}
 }
+/* ── pantalla de inicio más gráfica: fondo del templo, tarjetas de los 4 mundos y los retos nuevos ── */
+#ini{background:linear-gradient(rgba(9,11,36,.72),rgba(9,11,36,.9)),url(assets/nivel2/ambientes/fondo_templo.jpg) center/cover,radial-gradient(ellipse at 50% 35%,#3a2a63,#090b24 72%)}
+.mundos,.nuevo{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;max-width:700px}
+.mundo{width:140px;border-radius:12px;overflow:hidden;border:2px solid #ffffff3d;background:#0008;font-size:12px;box-shadow:0 4px 14px #0008}
+.mundo i{display:block;height:66px;background-size:cover;background-position:center}
+.mundo b{display:block;padding:4px 2px 5px;color:#ffe27a;font-weight:normal;letter-spacing:.03em}
+.nuevo .t{flex-basis:100%;font-size:12px;color:#ffe27a;letter-spacing:.12em}
+.nuevo span.c{display:flex;align-items:center;gap:6px;background:#ffffff14;border:1px solid #d9a8ff66;border-radius:12px;padding:4px 10px 4px 6px;font-size:12px}
+.nuevo img{height:30px;width:auto;object-fit:contain;filter:drop-shadow(0 0 6px #ffd27a88)}
+@media (max-height:480px) and (orientation:landscape){.mundo{width:96px}.mundo i{height:34px}.mundo b{padding:2px}.nuevo{display:none}}
 </style><link rel="stylesheet" href="engine/ui/fuentes.css?v=1">
 <link rel="stylesheet" href="engine/ui/tokens.css?v=1">
 <script src="engine/ui/fuentes.js?v=1"></script>
@@ -56,6 +66,22 @@ button.sec{background:#ffffff14;color:#fff;border-color:#ffffff55;padding:10px 1
 <main id="ini">
 <h1>VIAJE POR 4 MUNDOS</h1>
 <p>Cruza dunas, una mina de cristales, islas en el cielo y un templo. Tu vehículo avanza solo: cambia de carril y cruza la puerta con la <b>respuesta correcta</b> de las tablas del 4, 5 y 6. Entre mundos armarás puentes de múltiplos, y al final te espera el jefe.</p>
+<div class="mundos" aria-label="Los 4 mundos">
+<div class="mundo"><i style="background-image:url(assets/environment/backgrounds/themes/montanas_desert.png)"></i><b>🌙 Dunas de la Luna</b></div>
+<div class="mundo"><i style="background-image:url(assets/nivel2/ambientes/fondo_mina.jpg)"></i><b>💎 Mina de cristales</b></div>
+<div class="mundo"><i style="background-image:url(assets/nivel2/ambientes/fondo_cielo.jpg)"></i><b>☁️ Islas en el cielo</b></div>
+<div class="mundo"><i style="background-image:url(assets/nivel2/ambientes/fondo_templo.jpg)"></i><b>🏛️ Templo del Faraón</b></div>
+</div>
+<div class="nuevo" aria-label="Novedades">
+<div class="t">✨ NOVEDADES</div>
+<span class="c"><img src="assets/nivel2/nuevo/gema_arcoiris.png" alt="">Gemas y cofres</span>
+<span class="c"><img src="assets/nivel2/nuevo/orbe_misterioso.png" alt="">Reto relámpago: ¡atrapa el múltiplo!</span>
+<span class="c"><img src="assets/effects/meteoro_cabeza.png" alt="">Meteoros</span>
+<span class="c"><img src="assets/nivel2/nuevo/bomba_calavera.png" alt="">Bombas</span>
+<span class="c"><img src="assets/nivel2/nuevo/poder_estrella2x.png" alt="">Estrella ×2</span>
+<span class="c"><img src="assets/nivel2/nuevo/poder_rayo.png" alt="">Rayo turbo</span>
+<span class="c"><img src="assets/nivel2/nuevo/poder_gato.png" alt="">Gato de la suerte</span>
+</div>
 <div class="reglas">
 <span>🦊 Un tutorial corto te enseña todo</span>
 <span>🌄 4 mundos con ritmo propio</span>
@@ -85,7 +111,8 @@ button.sec{background:#ffffff14;color:#fff;border-color:#ffffff55;padding:10px 1
 <script src="engine/nivel2/escenas.js?v=1"></script>
 <script src="engine/nivel2/resultados.js?v=1"></script>
 <script src="engine/nivel2/fx-phaser.js?v=1"></script>
-<script src="engine/nivel2/surf.js?v=20"></script>
+<script src="engine/nivel2/extras.js?v=1"></script>
+<script src="engine/nivel2/surf.js?v=21"></script>
 <script>
 (function(){
   var A=window.NIVEL2_ARTE||{},U=function(id){return A[id]?'assets/nivel2/'+A[id].frames[0].f:'';};
