@@ -196,8 +196,8 @@ ok('TODAS las gemas de cada sala se pueden recoger y GANAR (el bonus siempre es 
 console.log('Arte del Mundo 4');
 ok('todas las imágenes de assets/nivel4 que usa el juego existen', () => {
   const fs = require('fs'), path = require('path'), src = fs.readFileSync(path.join(__dirname, '../engine/nivel4/negativo.js'), 'utf8');
-  const rutas = (src.match(/A \+ '(nivel4\/[^']+)'/g) || []).map(t => t.replace(/^A \+ '|'$/g, ''));
-  assert.ok(rutas.length >= 40, 'se esperaban al menos 40 imágenes, hay ' + rutas.length);
+  const rutas = (src.match(/A \+ '([^']+\.png)'/g) || []).map(t => t.replace(/^A \+ '|'$/g, ''));   // TODAS las imágenes del juego (también las prestadas de los niveles 1, 7, 9 y 10)
+  assert.ok(rutas.length >= 70, 'se esperaban al menos 70 imágenes, hay ' + rutas.length);
   rutas.forEach(r => assert.ok(fs.existsSync(path.join(__dirname, '../assets', r)), 'falta assets/' + r));
 });
 ok('los dos héroes tienen sus 8 poses', () => {

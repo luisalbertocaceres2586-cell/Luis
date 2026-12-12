@@ -74,9 +74,9 @@ aside kbd{background:#ffffff1c;border:1px solid #ffffff44;border-radius:6px;padd
 <script src="engine/nivel1/perfiles.js?v=8"></script>
 <script src="assets/characters/sakura_assets/sakura/manifest.js?v=sk2"></script>
 <script src="assets/characters/antarez/manifest.js?v=an2"></script>
-<script src="engine/nivel4/logica.js?v=3"></script>
-<script src="engine/nivel4/salas.js?v=2"></script>
-<script src="engine/nivel4/negativo.js?v=9"></script>
+<script src="engine/nivel4/logica.js?v=4"></script>
+<script src="engine/nivel4/salas.js?v=4"></script>
+<script src="engine/nivel4/negativo.js?v=10"></script>
 <script>
 (function(){
   var q=new URLSearchParams(location.search),perfil=null;
@@ -89,6 +89,6 @@ aside kbd{background:#ffffff1c;border:1px solid #ffffff44;border-radius:6px;padd
   document.getElementById('girarAsi').onclick=function(){asi=true;vigila();};
   document.getElementById('girarAuto').onclick=function(){if(window.NinjaOrient)NinjaOrient.forzar('landscape');};
   var ios=document.getElementById('girarIos');if(ios&&window.NinjaOrient&&NinjaOrient.iOS){ios.style.display='block';document.getElementById('girarAuto').style.display='none';}
-  window.__n4=Nivel4.iniciar({heroe:heroe,perfil:perfil||null,onSalir:function(){try{sessionStorage.setItem('ninja_abrir_mundos','1');}catch(e){}location.href='index.html?mundos=1';}});
+  window.__n4=Nivel4.iniciar({heroe:heroe,perfil:perfil||null,sala:+q.get('sala')||0,onSalir:function(){try{sessionStorage.setItem('ninja_abrir_mundos','1');}catch(e){}location.href='index.html?mundos=1';}});
 })();
 </script></body></html>

@@ -64,7 +64,7 @@
       mapa: ['#########', '#.#.b*^.#', '###.##.##', '###.*..##', '##.aNBrc#', '###.FFFF#', '####F.qH#', '##X....p#', '#########'],
       retos: [mult(1), sec(2)] },
     { id: 13, nombre: 'Pinchos que patrullan', tinte0: 0.95, tablas: [6, 7, 8, 9], maxGiros: 6,
-      aviso: 'Los pinchos móviles dan un paso cada vez que tú haces algo. ¡Y tienes pocos giros!',
+      aviso: 'Los fuegos fatuos dan un paso cada vez que tú haces algo. ¡Y tienes pocos giros!',
       mapa: ['#########', '#...###.#', '#H..##..#', '#.X.cE.##', '####..*^#', '##.a.M..#', '##..#.NS#', '#.##b####', '#########'],
       retos: [mult(1), sombra(2)] },
     { id: 14, nombre: 'El Guardián del Color', tinte0: 0.97, tablas: [6, 7, 8, 9], jefe: true,

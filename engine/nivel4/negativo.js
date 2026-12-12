@@ -34,8 +34,8 @@
     7: ['🗝️ Pisa la <b>llave</b> y la <b>puerta</b> del mismo color se abre para siempre.', '🚪 Sin la llave, la puerta no te deja pasar.'],
     8: ['🟩 La <b>placa de peso</b> mantiene abierta la puerta verde SOLO mientras algo la pisa.', '📦 Una caja puede quedarse ahí por ti… ¡pero cae cuando giras!'],
     9: ['🌀 Hay dos <b>portales gemelos</b> (A y B): entras por uno y sales por el otro.', '⬇️ Al salir, la gravedad te hace caer otra vez.'],
-    10: ['🔴 Los <b>pinchos móviles</b> dan un paso cada vez que tú haces algo, y rebotan en las paredes.', '⟳ Esta sala tiene un <b>límite de giros</b>: míralo arriba a la derecha.'],
-    11: ['👹 ¡El <b>Guardián del Color</b>! Cada cristal que restauras REORDENA la sala.', '⚡ Son 3 fases, con todo lo que aprendiste: cajas, portales y pinchos que patrullan.', '💡 Si te pierdes, toca 💡.']
+    13: ['🔥 Los <b>fuegos fatuos</b> dan un paso cada vez que tú haces algo, y rebotan en las paredes.', '⟳ Esta sala tiene un <b>límite de giros</b>: míralo arriba a la derecha.'],
+    14: ['👹 ¡El <b>Guardián del Color</b>! Cada cristal que restauras REORDENA la sala.', '⚡ Son 3 fases, con todo lo que aprendiste: cajas, portales y fuegos que patrullan.', '💡 Si te pierdes, toca 💡.']
   });
   const AYUDA_HTML = '<h1>¿CÓMO SE JUEGA?</h1><div class="reglas"><span>⟲ ⟳ <b>GIRAR</b>: toda la sala gira y cambia el suelo. Sakura cae hacia el nuevo suelo.</span><span>◀ ▶ <b>CAMINAR</b> por el suelo.</span>' +
     '<span>① ② ③ <b>PREGUNTAS</b>: cada una tiene su número y su color. Sus losas llevan ese mismo número y color.</span><span>👻 <b>FANTASMAS</b>: se atraviesan hasta que resuelvas la pregunta de su color.</span>' +
@@ -48,7 +48,8 @@
     { ini: 0, tema: 't_ice', nombre: 'Valle helado', col: '#7cc8ff' },
     { ini: 3, tema: 't_night', nombre: 'Noche de tinta', col: '#a79bff' },
     { ini: 6, tema: 't_storm', nombre: 'Cumbres de tormenta', col: '#b4c0d6' },
-    { ini: 9, tema: 't_lava', nombre: 'Corazón del Guardián', col: '#ff9a4a' }
+    { ini: 9, tema: 't_jungle', nombre: 'Jardín de cristal', col: '#d58bff' },
+    { ini: 12, tema: 't_lava', nombre: 'Corazón del Guardián', col: '#ff9a4a' }
   ];
   const zonaDe = i => { let z = 0; ZONAS.forEach((c, k) => { if (i >= c.ini) z = k; }); return z; };
   const zonaFin = z => (z + 1 < ZONAS.length ? ZONAS[z + 1].ini - 1 : SA.salas.length - 1);
@@ -77,6 +78,15 @@
     // fondos por zona (ya existen en el repositorio; cada zona del nivel tiene su paisaje)
     t_ice: A + 'environment/backgrounds/themes/montanas_ice.png', t_night: A + 'environment/backgrounds/themes/montanas_night.png',
     t_storm: A + 'environment/backgrounds/themes/montanas_storm.png', t_lava: A + 'environment/backgrounds/themes/montanas_lava.png',
+    // arte NUEVO del Mundo 4 sacado del repositorio (niveles 1, 7, 9 y 10): cristal frágil, gemas de cielo, fuegos fatuos, cajas, decorado y zona nueva
+    f_0: A + 'nivel9/bloques/bloque_cristal.png', f_1: A + 'nivel9/bloques/bloque_cristal_fisurado.png', f_2: A + 'nivel9/bloques/bloque_cristal_por_romperse.png',
+    f_esq: A + 'nivel9/destruccion/destruccion_cristal_esquirlas.png', f_anillo: A + 'nivel9/efectos/anillos/anillo_suelo_cian.png', f_anillo2: A + 'nivel9/efectos/anillos/anillo_suelo_violeta.png',
+    g_star: A + 'nivel10/gemas/gema_estrella_dorada.png', g_dest: A + 'nivel7/ui/efectos/destello_dorado_a.png',
+    w_0: A + 'nivel1/enemigos_anim/fuego_flotar_8.png', w_1: A + 'nivel1/enemigos_anim/fuego_alerta_8.png',
+    c_0: A + 'nivel9/bloques/caja_madera_clasica.png', c_1: A + 'nivel9/bloques/caja_madera_sakura.png', c_2: A + 'nivel9/bloques/caja_hierro_b.png',
+    d_8: A + 'nivel9/decorado/cerezo_con_farol.png', d_9: A + 'nivel9/decorado/torii_rojo_negro.png', d_10: A + 'nivel9/decorado/estandarte_sakura_mastil.png',
+    d_11: A + 'nivel9/decorado/portico_madera_soga.png', d_12: A + 'nivel9/decorado/bambu_grupo.png',
+    t_jungle: A + 'environment/backgrounds/themes/montanas_jungle.png',
     // marcos del HUD (ya existen en assets/ui/hud/marcos)
     h_insignia: UI + 'marcos/insignia_nivel.png', h_medallon: UI + 'marcos/medallon_marco.png'
   };
@@ -139,6 +149,7 @@
     { raiz: 261.63, esc: [0, 2, 4, 7, 9, 12, 14, 16], tempo: 2.6, onda: 'sine', dron: 'triangle', dens: .8, eco: .6, vol: .05 },                          // Valle helado: campanitas claras
     { raiz: 220.00, esc: [0, 3, 5, 7, 10, 12, 15], tempo: 3.2, onda: 'triangle', dron: 'sine', dens: .65, eco: .7, vol: .05 },                          // Noche de tinta: suave y misteriosa
     { raiz: 146.83, esc: [0, 2, 3, 5, 7, 9, 10, 12], tempo: 2.2, onda: 'sine', dron: 'sawtooth', dens: .7, eco: .5, vol: .045, trueno: true },           // Cumbres de tormenta: grave, con truenos lejanos
+    { raiz: 196.00, esc: [0, 4, 7, 11, 12, 16, 19, 23], tempo: 1.9, onda: 'sine', dron: 'triangle', dens: .9, eco: .85, vol: .05 },                          // Jardín de cristal: campanas brillantes
     { raiz: 164.81, esc: [0, 1, 4, 5, 7, 8, 12, 13], tempo: 1.7, onda: 'triangle', dron: 'sawtooth', dens: .75, eco: .4, vol: .05, pulso: true }        // Corazón del Guardián: tenso, con latido
   ];
   const semitono = (raiz, k) => raiz * Math.pow(2, k / 12);
@@ -188,6 +199,11 @@
     }
   });
 
+  Object.assign(INTRO, {
+    10: ['💠 El <b>cristal frágil</b> es sólido, pero se <b>agrieta</b> cada vez que algo ATERRIZA encima (caminar no cuenta).', '💥 A la <b>segunda caída</b> se rompe y deja un hueco. ¡Sube, vuelve a caer… y rómpelo para pasar!', '⭐ Las <b>gemas de cielo</b> son opcionales: recógelas para el bonus.'],
+    11: ['📦 Una <b>caja</b> que cae sobre el cristal también lo golpea: ¡úsala de martillo!', '⚠️ Cuidado: bajo el cristal te esperan <b>pinchos</b>. ¿Quién cae primero?'],
+    12: ['🔥 Un <b>fuego fatuo</b> patrulla mientras tú piensas… ¡da un paso por cada acción tuya!', '💠 Mezcla cristales que se rompen con una secuencia. ¡Piensa cada giro!']
+  });
   function iniciar(o) {
     mudo = !!(window.NJAudio && NJAudio.silenciado());   // arranca como lo dejó el jugador (silencio global)
     o = o || {};
@@ -233,7 +249,7 @@
       // evitar repetir las preguntas que el niño ya domina: pesa más lo que falló
       Lg.rellenar(E, def.tablas, Math.random, null);
       pila = [];
-      V = { hx: E.hero.x, hy: E.hero.y, en: E.enemigos.map(e => ({ x: e.x, y: e.y })), cj: E.cajas.map(e => ({ x: e.x, y: e.y })), pm: E.moviles.map(e => ({ x: e.x, y: e.y })), ang: 0, angObj: 0, mira: 1, mov: 0, cola: [], seg: null, pend: null, inks: /** @type {any[]} */ ([]), ordenRest: [], restPos: {}, t0: performance.now() / 1000, fx: [], pista: null, ultimaAccion: performance.now() / 1000, aterrizaT: 0, susto: 0, tShake: {}, aviso: performance.now() / 1000, erroresSala: 0, pistasSala: 0, ganaT: 0, muertoT: 0, rVis: 0, orden: /** @type {number[]} */ ([]), coach: null, guiaPasos: null, guiaMeta: 0, nudge: false, idle: false };
+      V = { hx: E.hero.x, hy: E.hero.y, en: E.enemigos.map(e => ({ x: e.x, y: e.y })), cj: E.cajas.map(e => ({ x: e.x, y: e.y })), pm: E.moviles.map(e => ({ x: e.x, y: e.y })), fr: E.frag.map(f => f.n), gm: E.gm, ang: 0, angObj: 0, mira: 1, mov: 0, cola: [], seg: null, pend: null, inks: /** @type {any[]} */ ([]), ordenRest: [], restPos: {}, t0: performance.now() / 1000, fx: [], pista: null, ultimaAccion: performance.now() / 1000, aterrizaT: 0, susto: 0, tShake: {}, aviso: performance.now() / 1000, erroresSala: 0, pistasSala: 0, ganaT: 0, muertoT: 0, rVis: 0, orden: /** @type {number[]} */ ([]), coach: null, guiaPasos: null, guiaMeta: 0, nudge: false, idle: false };
       try { const pl = Lg.plan(E, 400000); if (pl) V.orden = pl.orden.slice(0, E.retos.length); } catch (e) { /* sin plan: no se marca «primero» */ }
       if (def.tinte0 > 0) V.inks.push({ cx: 0, cy: 0, t0: -99, rMax: def.tinte0 * 14 * T, base: true, lobes: lobulos(i + 7) });
       const ex = findXY('X'); if (ex && V.inks[0]) { V.inks[0].cx = (ex[0] + .5) * T; V.inks[0].cy = (ex[1] + .5) * T; }
@@ -273,9 +289,9 @@
         const s = V.seg; s.t += dt; const k = clamp(s.t / s.dur, 0, 1);
         if (s.tipo === 'giro') V.ang = lerp(s.desde, s.hasta, ease(k) + (REDUCIR ? 0 : .045 * Math.sin(Math.PI * clamp((k - .55) / .45, 0, 1))));
         else { const kh = s.a.tp ? (k < .5 ? 0 : 1) : k; V.hx = lerp(s.de.hero.x, s.a.hero.x, kh); V.hy = lerp(s.de.hero.y, s.a.hero.y, kh); V.en = s.a.enemigos.map((e, i) => ({ x: lerp(s.de.enemigos[i].x, e.x, k), y: lerp(s.de.enemigos[i].y, e.y, k) })); V.cj = s.a.cajas.map((e, i) => ({ x: lerp(s.de.cajas[i].x, e.x, k), y: lerp(s.de.cajas[i].y, e.y, k) })); V.mov = s.a.tp ? 0 : 1; if (s.tipo === 'paso') polvoEmpuje(s); }
-        if (k >= 1) { dt = s.t - s.dur; if (s.tipo === 'cae') { V.cn = (V.cn || 0) + 1; sfxCajas(s); sfxAter(s); } else if (s.tipo === 'paso') sfx.paso(); V.seg = null; if (!V.cola.length) V.mov = 0; } else break;
+        if (k >= 1) { dt = s.t - s.dur; if (s.tipo === 'cae') { V.cn = (V.cn || 0) + 1; sfxCajas(s); sfxAter(s); } else if (s.tipo === 'paso') sfx.paso(); if (s.a) sincSnap(s.a); V.seg = null; if (!V.cola.length) V.mov = 0; } else break;
       }
-      if (!V.seg && !V.cola.length) { V.mov = 0; V.hx = E.hero.x; V.hy = E.hero.y; V.en = E.enemigos.map(e => ({ x: e.x, y: e.y })); V.cj = E.cajas.map(e => ({ x: e.x, y: e.y })); if (V.pend) { const p = V.pend; V.pend = null; accion(p); } }
+      if (!V.seg && !V.cola.length) { V.fr = E.frag.map(f => f.n); V.gm = E.gm; V.mov = 0; V.hx = E.hero.x; V.hy = E.hero.y; V.en = E.enemigos.map(e => ({ x: e.x, y: e.y })); V.cj = E.cajas.map(e => ({ x: e.x, y: e.y })); if (V.pend) { const p = V.pend; V.pend = null; accion(p); } }
     }
     /** Polvo al empujar una caja: se arrastra por el suelo. */
     function polvoEmpuje(s) { if (!s.de.cajas) return; s.de.cajas.forEach((c, i) => { const b = s.a.cajas[i]; if ((c.x !== b.x || c.y !== b.y) && V.cj[i] && Math.random() < .5) chispas(cx(V.cj[i].x), cx(V.cj[i].y) + T * .38, '#e0cba0', 1); }); }
@@ -290,6 +306,32 @@
       });
     }
     function sfxAter(s) { if (s.a.hero.x === E.hero.x && s.a.hero.y === E.hero.y && !V.cola.some(c => c.tipo === 'cae')) { sfx.aterriza(); V.aterrizaT = performance.now() / 1000; const n = V.cn || 1; V.sq = Math.min(.26, .07 + n * .035); if (n >= 3) destello(cx(E.hero.x), cx(E.hero.y) + T * .3, '#ffffff', T * 2.4, .4); V.cn = 0; camara(2 + Math.min(6, n * 1.4), .26, .006 + Math.min(.02, n * .004)); vib(n > 2 ? 14 : 8); chispas((E.hero.x + .5) * T, (E.hero.y + 1) * T - 4, '#ffffff', 6 + Math.min(10, n * 2)); } }
+
+    // ───────────────────────── cristal frágil y gemas de cielo: efectos al ocurrir (cada casilla de la animación) ─────────────────────────
+    /** Pasa lo que cambió en esta casilla de la animación (grietas, gemas) al dibujo y lanza sus efectos justo cuando ocurre. */
+    function sincSnap(a) {
+      if (!a || !a.fr || !V.fr) return;
+      a.fr.forEach((n, i) => { const v = V.fr[i] || 0; if (n > v && E.frag[i]) fragilGolpe(i, n); V.fr[i] = n; });
+      if (a.gm !== V.gm) { for (let i = 0; i < E.gemas.length; i++) if ((a.gm & (1 << i)) && !((V.gm || 0) & (1 << i))) gemaRecogida(i, a.gm); V.gm = a.gm; }
+    }
+    /** n = golpes recibidos: 1 → agrietado, 2 → roto (flash, esquirlas y anillo; lo que estaba encima sigue cayendo). */
+    function fragilGolpe(i, n) {
+      const f = E.frag[i], ahora = performance.now() / 1000;
+      if (n < 2) {
+        tono(1760, .07, 'triangle', .07); tono(1320, .12, 'sine', .06, .03); ruido(.08, .05, 0, 5200, 1, 'highpass'); chispas(cx(f.x), cx(f.y), '#bdf3ff', 14);
+        efecto('f_anillo', f.x, f.y + .3, ahora, .55, T * .5, T * 1.9); camara(2.4, .2, .004); vib(8); toast('💠 ¡Se agrietó! Otro aterrizaje y se rompe.', '#bdf3ff', 2.6);
+      } else {
+        [880, 660, 440].forEach((fq, k) => tono(fq, .18, 'sawtooth', .06, k * .04, fq / 3, .1)); ruido(.35, .09, 0, 3600, .9, 'highpass'); chispas(cx(f.x), cx(f.y), '#ff9be8', 34); chispas(cx(f.x), cx(f.y), '#bdf3ff', 18);
+        efecto('f_2', f.x, f.y, ahora, .22, T * 1.1, T * 1.3); efecto('f_esq', f.x, f.y, ahora + .04, .85, T * .9, T * 2.8, .45); efecto('f_anillo2', f.x, f.y + .3, ahora, .65, T * .6, T * 2.6);
+        destello(cx(f.x), cx(f.y), '#d58bff', T * 3.2, .5); camara(6, .4, .02); vib([20, 30, 20]); toast('💥 ¡El cristal se rompió!', '#ff9be8', 2.3);
+      }
+    }
+    function gemaRecogida(i, mask) {
+      const q = E.gemas[i], ahora = performance.now() / 1000, n = bits(mask), t = E.gemas.length;
+      [1319, 1568, 2093].forEach((fq, k) => tono(fq, .28, 'triangle', .08, k * .06, 0, .4, 5)); chispas(cx(q.x), cx(q.y), '#ffe27a', 24); destello(cx(q.x), cx(q.y), '#ffd84a', T * 2.6, .6);
+      efecto('g_dest', q.x, q.y, ahora, .6, T * .6, T * 2.1); efecto('e_estrellas', q.x, q.y - .4, ahora, 1.1, T * 1, T * 2); vib(10); V.gemT = ahora;
+      toast('⭐ ¡Gema de cielo! ' + n + '/' + t + (n === t ? ' — ¡todas!' : ''), '#ffe27a', 2);
+    }
 
     function finAccion(ev) {
       const ahora = performance.now() / 1000;
@@ -389,7 +431,7 @@
     function ayudaHtml() {
       if (!E || !E.def || E.def.id < 5) return AYUDA_HTML;
       const extra = '<span>📦 <b>CAJA</b>: empújala caminando; cae con la gravedad. Tapa pinchos y sirve de escalón.</span><span>🗝️ <b>LLAVE</b> abre su puerta · 🟩 <b>PLACA</b> abre su puerta mientras algo la pisa.</span>' +
-        '<span>🌀 <b>PORTALES</b> A y B son gemelos · 🔴 <b>PINCHOS MÓVILES</b> dan un paso por cada acción tuya.</span><span>⟳ Algunas salas tienen <b>límite de giros</b>.</span>';
+        '<span>🌀 <b>PORTALES</b> A y B son gemelos · 🔥 <b>FUEGOS FATUOS</b> dan un paso por cada acción tuya.</span><span>💠 <b>CRISTAL FRÁGIL</b>: se agrieta cada vez que algo ATERRIZA encima y se rompe a la 2ª caída.</span><span>⭐ <b>GEMAS DE CIELO</b>: opcionales, ¡dan el bonus «perfecto»!</span><span>⟳ Algunas salas tienen <b>límite de giros</b>.</span>';
       return AYUDA_HTML.replace(/<\/div>$/, extra + '</div>');
     }
     function ayuda() {
@@ -469,7 +511,7 @@
       g.strokeStyle = 'rgba(80,40,120,.10)'; g.lineWidth = 1; for (let i = 1; i < 9; i++) { g.beginPath(); g.moveTo(i * T, 0); g.lineTo(i * T, RS); g.moveTo(0, i * T); g.lineTo(RS, i * T); g.stroke(); }
       const deco = [RUTA.farol, RUTA.kitsune, RUTA.bambu, RUTA.torii];
       for (let y = 1; y < 8; y++) for (let x = 1; x < 8; x++) if (E.mapa[y][x] === '.' && hash(x + salaIdx * 9, y) > 0.88) {
-        const nuevo = IMG(RUTA['d_' + Math.floor(hash(x * 3 + salaIdx, y * 7) * 8)]), im = listo(nuevo) ? nuevo : IMG(deco[(x + y + salaIdx) % 4]);
+        const pool = POOL_DECO[zonaDe(salaIdx)] || POOL_DECO[0], nuevo = IMG(RUTA['d_' + pool[Math.floor(hash(x * 3 + salaIdx, y * 7) * pool.length)]]), im = listo(nuevo) ? nuevo : IMG(deco[(x + y + salaIdx) % 4]);
         if (listo(im)) local(g, cx(x), cx(y), () => { g.globalAlpha = .55; const k = Math.min(T * 1.1 / im.naturalWidth, T * 1.15 / im.naturalHeight), w = im.naturalWidth * k, h = im.naturalHeight * k; g.drawImage(im, -w / 2, T / 2 - h, w, h); g.globalAlpha = 1; });
       }
       // 1ª pasada: costados (dan volumen 3D), 2ª: caras
@@ -480,6 +522,7 @@
       for (let y = 0; y < E.h; y++) for (let x = 0; x < E.w; x++) { const t = E.mapa[y][x]; if (Lg.esFantasma(t) && !solidoVis(x, y)) local(g, cx(x), cx(y), () => fantasma(g, +t, x, y, now)); }
       // casillas especiales
       for (let y = 0; y < E.h; y++) for (let x = 0; x < E.w; x++) { const t = E.mapa[y][x]; if (t === '.' || t === '#' || Lg.esFantasma(t)) continue; local(g, cx(x), cx(y), () => especial(g, t, x, y, now)); }
+      gemasDib(g, now);
       // sombras de piedra y héroe
       V.en.forEach(e => local(g, cx(e.x), cx(e.y), () => enemigo(g, now)));
       V.cj.forEach((c, i) => local(g, cx(c.x), cx(c.y), () => { const tA = V.cajaT && V.cajaT[i] ? now - V.cajaT[i] : 9, q = tA < .4 && !REDUCIR ? (V.cajaSq[i] || .12) * Math.exp(-tA * 9) * Math.cos(tA * 24) : 0, enPlaca = E.placas.some(pl => E.cajas[i] && E.cajas[i].x === pl[0] && E.cajas[i].y === pl[1]); caja(g, now, q, enPlaca); }));
@@ -491,7 +534,7 @@
     }
     function bloque(g, t, x, y) {
       const fan = Lg.esFantasma(t), c = fan ? COL[+t - 1] : null;
-      const spr = IMG(fan ? RUTA['n_b' + t] : RUTA.n_muro); if (listo(spr)) { g.drawImage(spr, -T / 2 - 1, -T / 2 - 1, T + 2, T + 2); return; }
+      const spr = fan ? IMG(RUTA['n_b' + t]) : muroZona(); if (spr && (spr.getContext || listo(spr))) { g.drawImage(spr, -T / 2 - 1, -T / 2 - 1, T + 2, T + 2); return; }
       const gr = g.createLinearGradient(-T / 2, -T / 2, T / 2, T / 2);
       if (fan) { gr.addColorStop(0, '#fff'); gr.addColorStop(.3, c); gr.addColorStop(1, '#2a2a6a'); } else { gr.addColorStop(0, '#6e4fb0'); gr.addColorStop(.5, '#46307f'); gr.addColorStop(1, '#25173f'); }
       g.fillStyle = gr; rr(g, -T / 2, -T / 2, T, T, 6); g.fill();
@@ -514,11 +557,49 @@
     const pisada = (x, y) => (E.hero.x === x && E.hero.y === y) || E.enemigos.some(e => e.x === x && e.y === y) || E.cajas.some(e => e.x === x && e.y === y);
     const placaActiva = () => E.placas.some(p => pisada(p[0], p[1]));
     /** Caja de madera: tablones con vetas, flejes con remaches, aplastamiento al caer y brillo verde si pesa sobre una placa. */
+    // ───────────────────────── arte nuevo: muros teñidos por zona, cristal frágil, gemas, fuegos fatuos ─────────────────────────
+    const MURO_TINTE = ['#6fb4ff', null, '#9db0cc', '#d48cff', '#ff7e4a'], murosZ = /** @type {any} */ ({});
+    /** El muro de piedra de siempre, teñido según la zona (hielo, tormenta, cristal, lava) para que cada zona se vea distinta. */
+    function muroZona() {
+      const z = zonaDe(salaIdx), t = MURO_TINTE[z], im = IMG(RUTA.n_muro); if (!t || !listo(im)) return im;
+      let c = murosZ[z]; if (c) return c;
+      c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight; const k = c.getContext('2d');
+      k.drawImage(im, 0, 0); k.globalCompositeOperation = 'source-atop'; k.globalAlpha = .4; k.fillStyle = t; k.fillRect(0, 0, c.width, c.height);
+      murosZ[z] = c; return c;
+    }
+    const CAJA_ZONA = [0, 1, 2, 1, 2], POOL_DECO = [[0, 4, 3, 7], [6, 5, 1, 8], [1, 2, 7, 9], [6, 4, 0, 12], [2, 10, 11, 1]];
+    /** Cristal frágil: intacto → agrietado (tiembla y late en rosa) → se rompe (ya no se dibuja). Dos puntitos dicen cuántos aterrizajes aguanta. */
+    function fragilDib(g, x, y, now) {
+      const i = E.frag.findIndex(f => f.x === x && f.y === y); if (i < 0) return;
+      const n = V.fr && V.fr[i] !== undefined ? V.fr[i] : E.frag[i].n; if (n >= 2) return;
+      const sp = IMG(n === 0 ? RUTA.f_0 : RUTA.f_1), pul = .5 + .5 * Math.sin(now * (n ? 7 : 2.2) + x * 1.7 + y), tem = n && !REDUCIR ? Math.sin(now * 45 + x * 3) * 1.1 : 0;
+      g.fillStyle = 'rgba(10,6,30,.65)'; rr(g, -T / 2 + 5, -T / 2 + 6, T, T, 8); g.fill();
+      g.save(); g.translate(tem, 0);
+      if (listo(sp)) { const h = T * 1.06, w = h * sp.naturalWidth / sp.naturalHeight; g.drawImage(sp, -w / 2, T / 2 - h + 3, w, h); }
+      else { g.fillStyle = '#b05cff'; rr(g, -T / 2 + 3, -T / 2 + 3, T - 6, T - 6, 8); g.fill(); }
+      g.restore();
+      g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = (n ? .24 : .1) + .12 * pul; g.fillStyle = n ? '#ff8ad8' : '#9fe8ff'; rr(g, -T / 2 + 5, -T / 2 + 5, T - 10, T - 10, 8); g.fill(); g.restore();
+      for (let k = 0; k < 2 - n; k++) { const px = (k - (1 - n) / 2) * 11; g.fillStyle = 'rgba(10,0,40,.7)'; g.beginPath(); g.arc(px, T / 2 - 7, 4.6, 0, 6.283); g.fill(); g.fillStyle = n ? '#ff7ac8' : '#9fe8ff'; g.beginPath(); g.arc(px, T / 2 - 7, 3.2, 0, 6.283); g.fill(); }
+    }
+    /** Gemas de cielo sin recoger: flotan, giran y brillan (siempre de pie, aunque la sala gire). */
+    function gemasDib(g, now) {
+      if (!E.gemas || !E.gemas.length) return; const im = IMG(RUTA.g_star);
+      E.gemas.forEach((q, i) => {
+        if ((V.gm || 0) & (1 << i)) return;
+        local(g, cx(q.x), cx(q.y), () => {
+          const b = REDUCIR ? 0 : Math.sin(now * 2.6 + i * 2) * 3.5, pul = .5 + .5 * Math.sin(now * 3.1 + i);
+          g.save(); g.globalCompositeOperation = 'lighter'; const gr = g.createRadialGradient(0, b, 2, 0, b, T * .62); gr.addColorStop(0, 'rgba(255,226,120,' + (.45 + .25 * pul).toFixed(2) + ')'); gr.addColorStop(1, 'rgba(255,226,120,0)'); g.fillStyle = gr; g.fillRect(-T, -T + b, T * 2, T * 2); g.restore();
+          if (listo(im)) { const h = T * .74, w = h * im.naturalWidth / im.naturalHeight; g.save(); g.translate(0, b); if (!REDUCIR) g.scale(Math.cos(now * 1.7 + i * 1.3) * .22 + .88, 1); g.drawImage(im, -w / 2, -h / 2, w, h); g.restore(); }
+          else texto(g, '★', 0, b, 30, '#ffd84a', '#5a3a00');
+        });
+      });
+    }
     function caja(g, now, sq, verde) {
       const w = T * .88, h = T * .88, x = -w / 2, y = T / 2 - h - 1;
       g.save(); balanceo(g); g.translate(0, T / 2); g.scale(1 + (sq || 0), 1 - (sq || 0)); g.translate(0, -T / 2);
       const sh = g.createRadialGradient(0, T / 2 - 2, 2, 0, T / 2 - 2, T * .5); sh.addColorStop(0, 'rgba(8,4,24,.6)'); sh.addColorStop(1, 'rgba(8,4,24,0)'); g.fillStyle = sh; g.beginPath(); g.ellipse(0, T / 2 - 2, T * .5, 7, 0, 0, 6.283); g.fill();
       if (verde) { g.shadowColor = '#6dffc8'; g.shadowBlur = 18; }
+      { const csp = IMG(RUTA['c_' + CAJA_ZONA[zonaDe(salaIdx)]]); if (listo(csp)) { const ch = T * .94, cw = ch * csp.naturalWidth / csp.naturalHeight; g.drawImage(csp, -cw / 2, T / 2 - ch - 1, cw, ch); g.shadowBlur = 0; g.restore(); return; } }
       const gr = g.createLinearGradient(0, y, 0, y + h); gr.addColorStop(0, '#e0aa62'); gr.addColorStop(.5, '#b87a3a'); gr.addColorStop(1, '#6e421c');
       g.fillStyle = gr; rr(g, x, y, w, h, 6); g.fill(); g.shadowBlur = 0;
       g.save(); rr(g, x, y, w, h, 6); g.clip();
@@ -537,10 +618,17 @@
       const r = T * .27, a = V.ang * Math.PI / 180, ca = Math.cos(a), sa = Math.sin(a);
       if (m && p) { const vx = m.x - p.x, vy = m.y - p.y, d = Math.hypot(vx, vy);
         if (d > .04 && !REDUCIR) { const ux = (vx * ca - vy * sa) / d, uy = (vx * sa + vy * ca) / d; for (let j = 3; j >= 1; j--) { g.globalAlpha = .16 * (4 - j) / 3; g.fillStyle = '#ff5c7a'; g.beginPath(); g.arc(-ux * j * T * .2, -uy * j * T * .2, r * (1 - j * .12), 0, 6.283); g.fill(); } g.globalAlpha = 1; } }
+      const wim = IMG(m && m.dy ? RUTA.w_1 : RUTA.w_0);
+      if (listo(wim)) {   // fuego fatuo animado (8 cuadros del Nivel 1); la hoja trae los cuadros en fila
+        const nf = 8, fw = wim.naturalWidth / nf, fh = wim.naturalHeight, h = T * 1.02, w = h * fw / fh, fr = REDUCIR ? 0 : Math.floor(now * 11 + (p ? p.x * 3 + p.y : 0)) % nf, flota = REDUCIR ? 0 : Math.sin(now * 5 + (p ? p.x : 0)) * 2.5;
+        g.save(); g.globalCompositeOperation = 'lighter'; const gl = g.createRadialGradient(0, flota, 2, 0, flota, T * .62); gl.addColorStop(0, 'rgba(120,255,170,.45)'); gl.addColorStop(1, 'rgba(120,255,170,0)'); g.fillStyle = gl; g.fillRect(-T, -T + flota, T * 2, T * 2); g.restore();
+        g.drawImage(wim, fr * fw, 0, fw, fh, -w / 2, -h / 2 + flota - 2, w, h);
+      } else {
       g.save(); g.shadowColor = '#ff2e5b'; g.shadowBlur = 14 + 6 * Math.sin(now * 6); g.rotate(now * 2.6); g.fillStyle = '#ff5c7a';
       for (let i = 0; i < 8; i++) { g.rotate(Math.PI / 4); g.beginPath(); g.moveTo(-5, -r); g.lineTo(0, -r - 11); g.lineTo(5, -r); g.closePath(); g.fill(); }
       g.shadowBlur = 0; const cg = g.createRadialGradient(-3, -3, 1, 0, 0, r); cg.addColorStop(0, '#5a1f46'); cg.addColorStop(1, '#2a0c20'); g.fillStyle = cg; g.beginPath(); g.arc(0, 0, r, 0, 6.283); g.fill(); g.lineWidth = 3; g.strokeStyle = '#ff8fa3'; g.stroke();
       g.fillStyle = '#ffd1dc'; g.beginPath(); g.arc(0, 0, r * .38, 0, 6.283); g.fill(); g.fillStyle = '#ff2e5b'; g.beginPath(); g.arc(0, 0, r * .16, 0, 6.283); g.fill(); g.restore();
+      }
       if (m) { const dx = m.dx * ca - m.dy * sa, dy = m.dx * sa + m.dy * ca, ax = dx * T * .47, ay = dy * T * .47, ang = Math.atan2(dy, dx);
         g.save(); g.translate(ax, ay); g.rotate(ang); g.fillStyle = 'rgba(255,215,225,.9)'; g.beginPath(); g.moveTo(6, 0); g.lineTo(-4, -5); g.lineTo(-4, 5); g.closePath(); g.fill(); g.restore(); }
     }
@@ -582,6 +670,7 @@
     }
     function nuevaPieza(g, t, x, y, now) {
       const ap = V.ap || { D: 0, G: 0, P: 0 };
+      if (t === 'F') { fragilDib(g, x, y, now); return true; }
       if (t === 'K' || t === 'J') { const n = t === 'K' ? 1 : 2; if (!(E.llaves & n)) llaveDib(g, now, n); return true; }
       if (t === 'D' || t === 'G') { puertaDib(g, ap[t], t === 'D' ? '#ffd84a' : '#ff6b6b', now); return true; }
       if (t === 'T') { V.pl = V.pl || {}; const kk = x + ',' + y; if (V.pl[kk] === undefined) V.pl[kk] = pisada(x, y) ? 1 : 0; placaDib(g, now, V.pl[kk]); return true; }
@@ -917,6 +1006,12 @@
         if (pop > 0) { g.globalAlpha = pop; g.strokeStyle = COL[n - 1]; g.lineWidth = 3; g.beginPath(); g.arc(0, 0, lerp(34, 14, pop), 0, 6.283); g.stroke(); } g.restore();
       });
       texto(g, llegados + '/' + bits(E.req), PX + 24 + ns.length * 40 + 4, 156, 22, '#fff', 'rgba(0,0,30,.8)', 'left');
+      if (E.gemas && E.gemas.length) {   // gemas de cielo (bonus): las recogidas brillan, las que faltan son un contorno
+        const gi = IMG(RUTA.g_star), pg = V.gemT ? clamp(1 - (now - V.gemT) / .5, 0, 1) : 0;
+        E.gemas.forEach((q, i) => { const on = !!((V.gm || 0) & (1 << i)), gx = PX + 196 + i * 27; g.save(); g.translate(gx, 156); if (on) g.scale(1 + .3 * pg, 1 + .3 * pg);
+          if (listo(gi)) { g.globalAlpha = on ? 1 : .28; g.drawImage(gi, -12, -12, 24, 24); } else texto(g, '★', 0, 0, 20, on ? '#ffd84a' : '#555');
+          if (!on) { g.globalAlpha = .45; g.strokeStyle = '#ffe27a'; g.lineWidth = 1.5; g.setLineDash([3, 3]); g.beginPath(); g.arc(0, 0, 13, 0, 6.283); g.stroke(); } g.restore(); });
+      }
       { const inv = (E.llaves & 1 ? '🗝️' : '') + (E.llaves & 2 ? '🔑' : ''); if (inv) texto(g, inv, PX + PW - (E.maxGiros != null ? 84 : 8), 156, 20, '#fff', null, 'right');
         if (E.maxGiros != null) { const qg = E.maxGiros - E.giros, cg = qg <= 1 ? '#ff9b9b' : '#ffe27a'; g.fillStyle = 'rgba(255,255,255,.08)'; rr(g, PX + PW - 74, 138, 70, 36, 12); g.fill(); g.strokeStyle = cg; g.lineWidth = 2; g.stroke(); texto(g, '⟳ ' + qg, PX + PW - 39, 151, 19, cg); texto(g, 'giros', PX + PW - 39, 166, 10, '#c9c6e6'); }
         if (E.fases) { const n = E.fases.length, bx = PX + 40, bw = PW - 48, sw = bw / n, gi = IMG(RUTA.n_golem);
@@ -1090,6 +1185,11 @@
         for (let i = 0; i < 70; i++) { const vy = 520 + hash(i, 4) * 220, x = RX + mod(hash(i, 2) * RS - now * 60, RS), y = RY + mod(hash(i, 3) * RS + now * vy, RS); g.moveTo(x, y); g.lineTo(x - 2.2, y + 11); }
         g.stroke();
         const ph = mod(now, 11); if (ph < .5) { g.fillStyle = 'rgba(225,235,255,' + (.2 * (1 - ph / .5)).toFixed(3) + ')'; g.fillRect(RX, RY, RS, RS); }   // fundido suave: sin parpadeos bruscos
+      } else if (z === 3) {   // Jardín de cristal: motas violeta y celestes que suben y centellean
+        g.save(); g.globalCompositeOperation = 'lighter';
+        for (let i = 0; i < 36; i++) { const x = RX + mod(hash(i, 2) * RS + Math.sin(now * .6 + i * 1.3) * 18, RS), y = RY + mod(hash(i, 3) * RS - now * (9 + hash(i, 1) * 15), RS), a = Math.pow(.5 + .5 * Math.sin(now * 2.1 + i * 1.9), 2);
+          if (a < .04) continue; const gr = g.createRadialGradient(x, y, 0, x, y, 9); gr.addColorStop(0, (i % 2 ? 'rgba(213,139,255,' : 'rgba(130,232,255,') + (.8 * a).toFixed(3) + ')'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(x - 9, y - 9, 18, 18); }
+        g.restore();
       } else {   // Corazón del Guardián: brasas que suben
         g.save(); g.globalCompositeOperation = 'lighter';
         for (let i = 0; i < 42; i++) { const sz = 1 + hash(i, 1) * 2.2, vy = -(22 + sz * 14), x = RX + mod(hash(i, 2) * RS + Math.sin(now * 1.2 + i) * 12, RS), y = RY + mod(hash(i, 3) * RS + now * vy, RS);
@@ -1184,11 +1284,13 @@
     }
     function salir() { guardar(false); musicaOn = false; musica.parar(); vivo = false; cancelAnimationFrame(raf); if (o.onSalir) o.onSalir(); }
     function estrellasSala() { return V.erroresSala <= 1 && V.pistasSala === 0 ? 3 : V.erroresSala <= 4 && V.pistasSala <= 1 ? 2 : 1; }
+    /** Línea del bonus de gemas de cielo en la tarjeta de fin de sala (vacía si la sala no tiene). */
+    function gemasH() { const t = E.gemas ? E.gemas.length : 0; if (!t) return ''; const n = bits(E.gm || 0); return '<p>⭐ Gemas de cielo: <b>' + n + '/' + t + '</b>' + (n === t ? ' · <b>¡PERFECTO!</b> 🌟' : ' · ¡vuelve a intentarlo por el bonus!') + '</p>'; }
     function salaCompletada() {
       const est = estrellasSala(); tot.estrellas[salaIdx] = est; const ultima = salaIdx >= SA.salas.length - 1; guardar(ultima, ultima ? mediaEstrellas() : 0); enJuego = false;
       const estH = '<div class="estrellas">' + [0, 1, 2].map(i => i < est ? '<span class="st" style="animation-delay:' + (0.3 + i * 0.35) + 's">⭐</span>' : '<span class="st0">⭐</span>').join('') + '</div>';
       if (!ultima) {
-        pantalla(retratoH() + '<h1>¡SALA RESTAURADA!</h1>' + BARRA + estH + '<p>' + SA.salas[salaIdx].nombre + ' recuperó su color. Errores: <b>' + V.erroresSala + '</b> · Pistas: <b>' + V.pistasSala + '</b></p><button id="sig" type="button">SIGUIENTE SALA ▶</button><button id="sal2" type="button" class="sec">⟵ SALIR</button>', 'fin');
+        pantalla(retratoH() + '<h1>¡SALA RESTAURADA!</h1>' + BARRA + estH + '<p>' + SA.salas[salaIdx].nombre + ' recuperó su color. Errores: <b>' + V.erroresSala + '</b> · Pistas: <b>' + V.pistasSala + '</b></p>' + gemasH() + '<button id="sig" type="button">SIGUIENTE SALA ▶</button><button id="sal2" type="button" class="sec">⟵ SALIR</button>', 'fin');
         document.getElementById('sig').onclick = () => { pantalla(''); transicion(() => { V0.coachHecho = true; cargarSala(salaIdx + 1); }, () => introSala(arranca)); };
         document.getElementById('sal2').onclick = () => salir();
       } else {
@@ -1205,6 +1307,7 @@
         p.nivel4 = p.nivel4 || {}; p.nivel4.salaMax = Math.max(p.nivel4.salaMax || 0, salaIdx + (E && E.gana ? 1 : 0));
         if (completo && !V0.guardado) { V0.guardado = true; p.nivel4.completado = true; p.nivel4.estrellas = Math.max(p.nivel4.estrellas || 0, est || 1); p.nivel4.intentos = (p.nivel4.intentos || 0) + 1; p.nivel4.mejor = Math.max(p.nivel4.mejor || 0, tot.aciertos * 100 - tot.errores * 10 - tot.pistas * 15); }
         else if (!completo && !p.nivel4.intentos) p.nivel4.intentos = 0;
+        if (E && E.gemas && E.gemas.length) { p.nivel4.gemas = p.nivel4.gemas || {}; const k = String(SA.salas[salaIdx].id); p.nivel4.gemas[k] = Math.max(p.nivel4.gemas[k] || 0, bits(E.gm || 0)); }
         p.nivel4.fallos = Object.assign({}, fallos);
         p.estadisticas = p.estadisticas || { aciertos: 0, errores: 0, minutos: 0 }; p.estadisticas.aciertos += tot.aciertos; p.estadisticas.errores += tot.errores; tot.aciertos = 0; tot.errores = 0;
       }); } catch (e) { }
