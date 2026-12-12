@@ -36,14 +36,14 @@ ok('entre la sala 3 y la 4 cambia de zona: sale → título con «ZONA 2» → a
   ganaSala(J); assert.ok(/SIGUIENTE SALA/.test(elem('ov')._h), 'sale la tarjeta de sala restaurada');
   elem('sig').onclick(); assert.strictEqual(elem('ov').style.display, 'none', 'la tarjeta se oculta al empezar la transición');
   cuadros(20); tecla('d'); cuadros(2); assert.strictEqual(J.estado().def.id, 3, 'durante la salida aún es la sala 3 y no se juega');
-  textos.length = 0; cuadros(60); assert.ok(dice('ZONA 2 · NOCHE DE TINTA'), 'tarjeta de zona'); assert.ok(dice('SALA 4 DE 11'), 'título de sala'); assert.ok(dice('Las tres preguntas'), 'nombre de sala');
+  textos.length = 0; cuadros(60); assert.ok(dice('ZONA 2 · NOCHE DE TINTA'), 'tarjeta de zona'); assert.ok(dice('SALA 4 DE 14'), 'título de sala'); assert.ok(dice('Las tres preguntas'), 'nombre de sala');
   assert.strictEqual(J.estado().def.id, 4, 'ya se cargó la sala 4');
   cuadros(120); assert.ok(/VAMOS/.test(elem('ov')._h), 'al terminar la transición salen las reglas de la sala 4');
 });
 ok('dentro de una misma zona no se anuncia zona nueva, y tocar la tarjeta la salta', () => {
   limpia();
   J = globalThis.Nivel4.iniciar({ sala: 1 }); elem('go').onclick(); cuadros(3); ganaSala(J); elem('sig').onclick();
-  cuadros(36); textos.length = 0; cuadros(5); assert.ok(dice('SALA 2 DE 11')); assert.ok(!dice('ZONA '), 'misma zona');
+  cuadros(36); textos.length = 0; cuadros(5); assert.ok(dice('SALA 2 DE 14')); assert.ok(!dice('ZONA '), 'misma zona');
   const t0 = reloj; (oyentes['cv:pointerdown'] || []).forEach(f => f({ clientX: 10, clientY: 10, preventDefault() { } })); cuadros(40);
   assert.ok(/VAMOS/.test(elem('ov')._h) || J.estado().def.id === 2, 'la transición avanzó'); assert.ok(reloj - t0 < 3000);
 });

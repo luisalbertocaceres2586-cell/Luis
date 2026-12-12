@@ -60,7 +60,7 @@ ok('los sonidos usan capas, ruido y eco, y la música ambiente arranca por zona 
   assert.ok(audio.osc > o0, 'la música programa notas'); const pl = L.plan(J.estado(), 400000); const o1 = audio.osc; pl.sol.slice(0, 3).forEach(a => { J.accion(a); cuadros(40); });
   assert.ok(audio.osc > o1 && audio.ruido > r0, 'los pasos y giros suenan con tono + ruido'); tecla('m'); cuadros(5); const o2 = audio.osc; cuadros(200); assert.strictEqual(audio.osc, o2, 'en silencio no se crea nada');
   tecla('m'); cuadros(120); assert.ok(audio.osc > o2, 'al reactivar el sonido vuelve la música');
-  for (let s = 1; s <= 11; s++) { const t = empieza(s); cuadros(40); assert.ok(t.estado()); }
+  for (let s = 1; s <= 14; s++) { const t = empieza(s); cuadros(40); assert.ok(t.estado()); }
 });
 ok('ambiente de cada zona (nieve, luciérnagas, lluvia, brasas), marco dorado y franja de estrellas se dibujan sin errores', () => {
   for (const sala of [1, 4, 7, 10]) { const J = empieza(sala); textos.length = 0; cuadros(20); assert.ok(J.estado(), 'sala ' + sala); }
