@@ -189,7 +189,7 @@
         obs: [], gates: [], drops: [], flags: [], fx: [], pops: [], vuelos: [], chips: [],
         gen: 900, rondaGen: 0, respondidas: 0, fase: 'ruta', jefe: null, buitre: null, proxB: 26, qpop: 0,
         cp: { ronda: 0, punt: 0, jefe: false }, fallos: Object.assign({}, fallosPrev),
-        amb: 'dunas', ambPrev: null, ambT: 0, ambGen: 'dunas', zonas: [{ x: -1e9, amb: 'dunas' }], vuelo: false, laneF: 1, hold: { up: 0, down: 0 }, puente: null, puenteT: 0,
+        amb: 'dunas', ambPrev: null, ambT: 0, ambGen: 'dunas', zonas: [{ x: -1e9, amb: 'dunas' }], vuelo: false, laneF: 1, hold: { up: 0, down: 0, acc: 0, fre: 0 }, mulV: 1, puente: null, puenteT: 0,
         msg: { s: '', t: 0 }, banner: null, inputs: {}, zorro: { est: '', t: 0 }, tut: null, pausa: false,
         pows: [], cofres: [], pads: [], decor: [], balas: [], lento: 0, iman: 0, comodin: 0, dragon: null, proxD: 24, jefeInfo: jefeActual()
       };
@@ -488,7 +488,10 @@
       { S.vz -= (S.vz > 0 ? GR : GR_CAIDA) * dt; S.z = Math.max(0, S.z + S.vz * dt); const vzI = S.vz; if (S.z === 0 && S.vz < 0) S.vz = 0;
         if (window.FisicaVisual && !S.vuelo) { if (!S.fv) S.fv = FisicaVisual.nuevo(); const ev = FisicaVisual.paso(S.fv, dt, { suelo: S.z === 0, vy: -S.vz, vyImpacto: vzI, vx: 1, vmax: 1, vref: 800 });
           if (ev && ev.tipo === 'aterriza') { S.onda = { t0: S.t, f: ev.f }; chispas(X_H, laneY(S.d, S.ly) - 4, 4 + Math.round(8 * ev.f), ['#e8c890', '#d8b878'], 170, .5); if (ev.f > .45) beep(110, .09, 'triangle'); } else if (ev && ev.tipo === 'despega') chispas(X_H, laneY(S.d, S.ly) - 4, 3, ['#e8c890'], 110, .35); } } S.fz += (S.z - S.fz) * Math.min(1, dt * 7);
-      S.v += (velObjetivo() - S.v) * Math.min(1, dt * 2.5); S.d += S.v * dt;
+      const mvObj = S.fase === 'ruta' && S.est === 'play' ? (S.hold.fre ? .55 : S.hold.acc ? 1.45 : 1) : 1;
+      S.mulV += (mvObj - S.mulV) * Math.min(1, dt * 5);
+      S.v += (velObjetivo() * S.mulV - S.v) * Math.min(1, dt * 2.5); S.d += S.v * dt;
+      if (S.hold.fre && S.mulV < .85 && S.z <= 2 && Math.random() < dt * 38) S.fx.push({ x: X_H - 30, y: laneY(S.d, S.ly) + R(-2, 6), vx: R(-40, 20) + 40, vy: R(-60, -15), t: .4, t0: .4, c: '#e8c890', r: R(2.2, 4.2) });
       const lh = clamp(Math.round(S.ly), 0, 2);
       // comodín: tacha una respuesta mala de la próxima puerta; dragón de origami decorativo en el cielo
       if (S.comodin) { const g = S.gates.find(g => !g.res && g.x > S.d && g.x - S.d < 1900); if (g && g.tach === undefined) { const malas = [0, 1, 2].filter(n => g.q.ops[n] !== g.q.ans); g.tach = pick(malas); } }
@@ -824,6 +827,7 @@
         ok = dibujarSprite(); cx.restore();
       }
       if (!ok) { cx.save(); cx.globalAlpha = alfa; cx.fillStyle = '#7a4a8c'; cx.fillRect(x - 40, y - 8, 80, 8); cx.fillStyle = kage ? '#4aa3ff' : '#ff6fa8'; cx.fillRect(x - 10, y - 50, 20, 40); cx.fillStyle = '#f2d1ad'; cx.beginPath(); cx.arc(x, y - 60, 12, 0, 7); cx.fill(); cx.restore(); }
+      if (S.mulV > 1.1 && S.fase === 'ruta') { cx.save(); cx.globalAlpha = Math.min(.7, (S.mulV - 1) * 1.6); cx.strokeStyle = '#fff'; cx.lineWidth = 2; for (let i = 0; i < 5; i++) { const ly = y - 20 - i * 17 + Math.sin(S.t * 30 + i) * 3, l0 = 70 + (i * 37) % 50; cx.beginPath(); cx.moveTo(x - 60 - l0, ly); cx.lineTo(x - 60, ly); cx.stroke(); } cx.restore(); }
       if (S.boost > 0) { cx.strokeStyle = 'rgba(111,214,255,.8)'; cx.lineWidth = 3; for (let i = 0; i < 3; i++) { cx.beginPath(); cx.moveTo(x - 88 - i * 20, y - 25 + i * 15); cx.lineTo(x - 150 - i * 20, y - 25 + i * 15); cx.stroke(); } }
       if (S.escudo) { const gr = cx.createRadialGradient(x, y - 72, 25, x, y - 72, 98); gr.addColorStop(0, 'rgba(111,214,255,.04)'); gr.addColorStop(.8, 'rgba(111,214,255,.22)'); gr.addColorStop(1, 'rgba(190,240,255,.7)'); cx.fillStyle = gr; cx.beginPath(); cx.arc(x, y - 72, 98 + Math.sin(S.t * 6) * 2, 0, 7); cx.fill(); }
       cx.restore();
@@ -911,6 +915,8 @@
       progreso();
       // textos
       if (S.msg.t > 0) T(S.msg.s, W / 2, g ? 114 : 120, 26, '#fff', 'center', 7);
+      if (S.fase === 'ruta' && Math.abs(S.mulV - 1) > .12) T(S.mulV > 1 ? '⏩ RÁPIDO' : '⏪ LENTO', W / 2, H - 22, 20, S.mulV > 1 ? '#8dffb0' : '#ffb28a', 'center', 4);
+
       if (S.fase === 'tut' && S.tut) panelTutorial(g ? 160 : 100);
       bannerDib();
       S.pops.forEach(p => { cx.globalAlpha = clamp(p.t * 1.6, 0, 1); T(p.s, p.x, p.y, p.size, p.col, 'center', 6); }); cx.globalAlpha = 1;
@@ -994,18 +1000,26 @@
       if (c === 'KeyP' || c === 'Escape') { S.pausa = !S.pausa; return; } if (S.pausa) return;
       if (S.fase === 'puente') { const mm = /^(Digit|Numpad)([1-6])$/.exec(c); if (mm) puenteTapIdx(+mm[2] - 1); return; }
       if (c === 'ArrowUp' || c === 'KeyW') { if (S.vuelo) S.hold.up = 1; else lane(S.lane - 1); } else if (c === 'ArrowDown' || c === 'KeyS') { if (S.vuelo) S.hold.down = 1; else lane(S.lane + 1); }
+      else if (c === 'KeyD' || c === 'ShiftLeft' || c === 'ShiftRight') S.hold.acc = 1; else if (c === 'KeyA') S.hold.fre = 1;
       else if (c === 'Digit1' || c === 'Numpad1') lane(0); else if (c === 'Digit2' || c === 'Numpad2') lane(1); else if (c === 'Digit3' || c === 'Numpad3') lane(2);
       else if (c === 'Space' || c === 'KeyJ' || c === 'ArrowRight') S.inputs.salto = true;
       if (['Space', 'ArrowUp', 'ArrowDown'].includes(c)) e.preventDefault();
     };
-    const ku = e => { if (!S) return; const c = e.code; if (c === 'ArrowUp' || c === 'KeyW') S.hold.up = 0; else if (c === 'ArrowDown' || c === 'KeyS') S.hold.down = 0; };
+    const ku = e => { if (!S) return; const c = e.code; if (c === 'ArrowUp' || c === 'KeyW') S.hold.up = 0; else if (c === 'ArrowDown' || c === 'KeyS') S.hold.down = 0; else if (c === 'KeyD' || c === 'ShiftLeft' || c === 'ShiftRight') S.hold.acc = 0; else if (c === 'KeyA') S.hold.fre = 0; };
     addEventListener('keydown', kd); addEventListener('keyup', ku);
-    const vis = () => { if (document.hidden && S && S.est === 'play') S.pausa = true; };
+    const vis = () => { if (document.hidden && S && S.est === 'play') { S.pausa = true; S.hold.acc = 0; S.hold.fre = 0; } };
     document.addEventListener('visibilitychange', vis);
     if (touch) {
       /** @type {[string, string, () => void][]} */ ([['▲', 'right:14px;bottom:124px;width:76px;height:76px', () => { if (S.vuelo) S.hold.up = 1; else lane(S.lane - 1); }], ['▼', 'right:14px;bottom:40px;width:76px;height:76px', () => { if (S.vuelo) S.hold.down = 1; else lane(S.lane + 1); }], ['SALTAR', 'right:104px;bottom:40px;width:120px;height:76px', () => { if (S) S.inputs.salto = true; }]]).forEach(([t, pos, fn]) => {
         const b = document.createElement('button'); b.textContent = t; b.style.cssText = 'position:absolute;' + pos + ';border-radius:38px;border:2px solid #ffe27a;background:#ffffff26;color:#fff;font:bold 18px ' + FUENTE + ';touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none';
-        b.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); fn(); }); ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => b.addEventListener(ev, () => { if (S) S.hold = { up: 0, down: 0 }; })); root.appendChild(b);
+        b.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); fn(); }); ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => b.addEventListener(ev, () => { if (S) { S.hold.up = 0; S.hold.down = 0; } })); root.appendChild(b);
+      });
+    }
+    if (touch) {   // acelerar / frenar: mantener pulsado
+      [['⏩ ACELERAR', 'right:14px;bottom:208px', 'acc'], ['⏪ FRENAR', 'right:104px;bottom:124px', 'fre']].forEach(([t, pos, k]) => {
+        const b = document.createElement('button'); b.textContent = t; b.style.cssText = 'position:absolute;' + pos + ';width:' + (k === 'acc' ? 120 : 110) + 'px;height:62px;border-radius:31px;border:2px solid ' + (k === 'acc' ? '#6be38c' : '#ff9a6b') + ';background:#ffffff26;color:#fff;font:bold 16px ' + FUENTE + ';touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none';
+        b.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); if (S) S.hold[k] = 1; b.style.background = '#ffffff55'; });
+        ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => b.addEventListener(ev, () => { if (S) S.hold[k] = 0; b.style.background = '#ffffff26'; })); root.appendChild(b);
       });
     }
     const sb = document.createElement('button'); sb.textContent = '✕'; sb.style.cssText = 'position:absolute;right:10px;top:10px;opacity:.55;border:0;border-radius:6px;padding:4px 8px'; sb.onclick = salir; root.appendChild(sb);
