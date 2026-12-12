@@ -1,6 +1,6 @@
 {
  "_nota": "Generado por tools/generar_precache.js (lo hace solo GitHub al publicar). No editar a mano.",
- "v": "0a8a287f9c",
+ "v": "3be3ab6cd2",
  "mb": 92.7,
  "codigo": [
   "eliminar-cuenta.html",
@@ -1242,6 +1242,7 @@
   "assets/intro-2026/iconos/icono_rayo.webp",
   "assets/intro-2026/iconos/icono_sonido.webp",
   "assets/intro-2026/identidad/divisor.webp",
+  "assets/intro-2026/identidad/insignia_kage.webp",
   "assets/intro-2026/identidad/insignia_sakura.webp",
   "assets/intro-2026/identidad/ornamento_superior.webp",
   "assets/intro-2026/identidad/placa_dorada.webp",
@@ -4427,8 +4428,21 @@
     "engine/core/offline-mundos.js",
     "nivel11.html"
    ],
-   "activos": [],
-   "mb": 0.1
+   "activos": [
+    "assets/intro-2026/identidad/insignia_kage.webp",
+    "assets/nivel1/decorado/bambu_roca.webp",
+    "assets/nivel1/decorado/farol_templo.webp",
+    "assets/nivel1/decorado/torii_activo.webp",
+    "assets/nivel1/decorado_extra/cerezo_sakura.webp",
+    "assets/nivel1/decorado_extra/rocas_musgo.webp",
+    "assets/nivel1/enemigos/ninja_sombra.webp",
+    "assets/nivel1/terreno/kunai_trampa.webp",
+    "assets/nivel1/terreno/plataforma_bambu.webp",
+    "assets/nivel1/terreno/plataforma_piedra_toro.webp",
+    "assets/nivel1/terreno/suelo_bosque.webp",
+    "assets/nivel1/terreno_extra/tronco_caido.webp"
+   ],
+   "mb": 0.7
   },
   "nivel2": {
    "codigo": [
