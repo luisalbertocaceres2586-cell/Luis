@@ -35,12 +35,20 @@
     for (let i = 0; i < n; i++) petalos.push({ x: x + (Math.random() - .5) * 60, y: y + (Math.random() - .5) * 50, vx: (vx || 0) * 40 + (Math.random() - .5) * 90, vy: -30 - Math.random() * 70, t: 1.1 + Math.random() * .9, t0: 2, ph: Math.random() * 6, col: cols[i % cols.length], r: tipo === 'luci' ? 3 : 4 + Math.random() * 3, rot: Math.random() * 6, vr: (Math.random() - .5) * 8, tipo });
   }
   function abrir(d) {
-    const s = S(), m = dim(d); d.abierto = true; s.secretos = (s.secretos || 0) + 1; if (window.N1hab) N1hab.sello(1, 'SECRETO'); const top = G - (m ? m.hh : 120);
-    core.chispas(d.x, G - (m ? m.hh * .5 : 60), 16, '#ffe27a'); s.shake = Math.max(s.shake || 0, .05);
-    if (d.premio === 'cura' && s.h.vida < s.vidaMax) { s.h.vida = Math.min(s.vidaMax, s.h.vida + 1); core.texto(d.x, top - 10, '+1 ♥', '#7dff9a'); s.aviso = { t: 1.6, s: '¡EL AGUA TE CURA!' }; return; }
+    const s = S(), m = dim(d); if (!s || d.abierto) return; d.abierto = true; s.secretos = (s.secretos || 0) + 1; if (window.N1hab) N1hab.sello(1, 'SECRETO'); const top = G - (m ? m.hh : 120);
+    core.chispas(d.x, G - (m ? m.hh * .5 : 60), 16, '#ffe27a'); s.shake = Math.max(s.shake || 0, .06);
+    if (d.premio === 'cura' && s.h.vida < s.vidaMax) { s.h.vida = Math.min(s.vidaMax, s.h.vida + 1); core.texto(d.x, top - 10, '+1 VIDA', '#7dff9a'); s.aviso = { t: 1.6, s: 'EL AGUA TE CURA' }; try { window.N1sfx && N1sfx.nota(8); } catch (e) {} return; }
     const n = d.premio === 'cura' ? 2 : 3;
     for (let k = 0; k < n; k++) s.items.push({ x: d.x + (k - (n - 1) / 2) * 48, y: G - 74 - (k % 2) * 22, tipo: 'pergamino', tomado: false });
-    core.texto(d.x, top - 10, '¡TESORO!', '#ffe27a'); s.aviso = { t: 1.6, s: '¡UN SECRETO!' };
+    core.texto(d.x, top - 10, 'TESORO!', '#ffe27a'); s.aviso = { t: 1.6, s: 'SECRETO ENCONTRADO' }; try { window.N1sfx && N1sfx.nota(12); } catch (e) {}
+  }
+  function romperDecor(d, fuerte) {
+    const s = S(); if (!s || d.roto) return; d.roto = true; const m = dim(d); const y = G - (m ? m.hh * .45 : 50);
+    core.chispas(d.x, y, fuerte ? 18 : 10, '#d8c08a'); core.chispas(d.x, y - 10, 8, '#8fd14f'); core.texto(d.x, y - 40, fuerte ? 'CRASH!' : 'TOC!', '#ffe27a');
+    s.shake = Math.max(s.shake || 0, fuerte ? .08 : .03);
+    if (d.drop || d.premio) { abrir(d); d.abierto = true; }
+    else if (Math.random() < .55) s.items.push({ x: d.x, y: G - 70, tipo: 'pergamino', tomado: false });
+    try { window.N1sfx && N1sfx.aterriza(.55); } catch (e) {}
   }
 
 
@@ -104,6 +112,16 @@
     if (hubo) { cx.restore(); cx.globalAlpha = 1; }
   };
 
+  A.interactuar = function () {
+    const s = S(); if (!s || s.nivel2 || !s.N) return false; const h = s.h;
+    for (const d of s.N.deco) {
+      if (d.abierto || d.roto) continue;
+      if ((d.tipo === 'fuente' || d.oculto) && Math.abs(h.x - d.x) < 110 && Math.abs(h.y - G) < 140) { abrir(d); return true; }
+      if (d.rompible && Math.abs(h.x - d.x) < 95 && Math.abs(h.y - G) < 140) { romperDecor(d, false); return true; }
+    }
+    return false;
+  };
+
   A.paso = function (dt) {
     const s = S(); if (!s || s.nivel2 || !s.N) return; const h = s.h, tj = s.tajo;
     s.vd = (s.vd || 0) + A.viento(s.cam + W / 2, s.t) * dt;   // viento acumulado: nubes, niebla y motas lo usan para ir más rápido en las ráfagas
@@ -111,14 +129,20 @@
       const m = MEC[d.tipo]; if (!m || d.x < s.cam - 500 || d.x > s.cam + W + 500) return;
       const e = d.e || (d.e = { sw: 0, v: 0, roce: 0, golpe: 0 }); const dm = dim(d); if (!dm) return;
       e.v += (-62 * e.sw - 5.2 * e.v) * dt; e.sw += e.v * dt; e.roce -= dt; e.golpe -= dt;
+      if (d.roto) { e.sw *= .92; return; }
       if (e.roce <= 0 && Math.abs(h.x - d.x) < dm.w * .38 && h.y > G - dm.hh * .8 && Math.abs(h.vx) > 70 && !h.muerto) {   // pasar corriendo
-        e.roce = .6; e.v += (h.vx > 0 ? 1 : -1) * 1.5 * m.imp; if (m.par !== 'chispa' && m.par !== 'agua') soltar(m.par, d.x, G - dm.hh * .55, 2, h.vx > 0 ? 1 : -1);
+        e.roce = .55; e.v += (h.vx > 0 ? 1 : -1) * 1.9 * m.imp; if (m.par !== 'chispa' && m.par !== 'agua') soltar(m.par, d.x, G - dm.hh * .55, 3, h.vx > 0 ? 1 : -1);
+        if (d.oculto && !d.abierto) abrir(d);
+        if (d.rompible && Math.abs(h.vx) > 260) romperDecor(d, false);
       }
       if (e.golpe <= 0 && tj && cruza(tj, caja(d))) {     // un tajo
-        e.golpe = .45; e.v += (h.dir > 0 ? 1 : -1) * 3.2 * m.imp; soltar(m.par, d.x, G - dm.hh * .55, m.par === 'luci' ? 9 : 11, h.dir);
+        e.golpe = .42; e.v += (h.dir > 0 ? 1 : -1) * 3.8 * m.imp; soltar(m.par, d.x, G - dm.hh * .55, m.par === 'luci' ? 12 : 14, h.dir);
         if (m.par === 'chispa') core.chispas(d.x, G - dm.hh * .5, 7, '#cfd6ff'); if (m.par === 'agua') core.chispas(d.x, G - dm.hh * .45, 8, '#8fe3ff');
         if (d.premio && !d.abierto) abrir(d);
+        if (d.rompible && !d.roto) romperDecor(d, true);
+        if (d.oculto && !d.abierto) abrir(d);
       }
+      if (!d.roto && (d.rompible || d.oculto) && s.shur) s.shur.forEach(q => { if (q.golpe || q.obj) return; const b = rect(q.x - 16, q.y - 16, 32, 32); if (cruza(b, caja(d))) { q.golpe = true; q.t = 0; if (d.oculto && !d.abierto) abrir(d); if (d.rompible) romperDecor(d, false); else { e.v += (q.vx > 0 ? 1 : -1) * 2.2; soltar(m.par, d.x, G - dm.hh * .5, 6, q.vx > 0 ? 1 : -1); } } });
     });
     petalos.forEach(p => { p.t -= dt; p.vy += 55 * dt; p.vx += -A.viento(p.x, s.t) * (p.tipo === 'luci' ? 40 : 110) * dt; p.vx *= (1 - .6 * dt); p.x += (p.vx + Math.sin(s.t * 4 + p.ph) * 26) * dt; p.y += p.vy * dt; p.rot += p.vr * dt; });
     petalos = petalos.filter(p => p.t > 0);
