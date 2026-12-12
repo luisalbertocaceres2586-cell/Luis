@@ -26,6 +26,8 @@
     g_rubi: NUEVO + 'gema_rubi.png', g_cristal: NUEVO + 'gema_cristal.png', g_esmeralda: NUEVO + 'gema_esmeralda.png', g_amatista: NUEVO + 'gema_amatista.png',
     g_topacio: NUEVO + 'gema_topacio.png', g_arco: NUEVO + 'gema_arcoiris.png', g_estrella: NUEVO + 'gema_estrella.png', orbe: NUEVO + 'orbe_misterioso.png',
     cofre: NUEVO + 'cofre_gemas.png', trofeo: NUEVO + 'trofeo.png',
+    // Sakura de cuerpo completo sobre una alfombra sin jinete (la alfombra sale de alfombra_sakura_planeo_02, ver assets/nivel2/nuevo/)
+    alf_vacia: NUEVO + 'alfombra_sakura_vacia.png', sak_agacha: 'assets/characters/sakura/crouch_00.png', sak_sprint: 'assets/characters/sakura/sprint_00.png', sak_golpe: 'assets/characters/sakura/hurt_00.png',
     x_estrella2: NUEVO + 'poder_estrella2x.png', x_rayo: NUEVO + 'poder_rayo.png', x_gato: NUEVO + 'poder_gato.png', x_orbe: NUEVO + 'orbe_misterioso.png',
     b_lava: NUEVO + 'bomba_lava.png', b_hielo: NUEVO + 'bomba_hielo.png', b_rayo: NUEVO + 'bomba_rayo.png', b_calavera: NUEVO + 'bomba_calavera.png',
     // efectos (hojas 3×2) y meteoro: assets/effects
@@ -41,7 +43,7 @@
     d_dragon: PR + 'structures/dragon_statue_d.png', f_rocas_b: PR + 'decor/rocks_low_e.png', f_rocas_p: PR + 'decor/rocks_flat_e.png', f_farolpeq: PR + 'lights/stone_lantern_small_e.png',
     f_nube1: SK + 'clouds/cloud_h02.png', f_nube2: SK + 'clouds/cloud_d01.png'
   };
-  const PRECARGA = ['g_rubi', 'g_cristal', 'g_esmeralda', 'g_amatista', 'g_topacio', 'g_arco', 'g_estrella', 'orbe', 'cofre', 'x_estrella2', 'x_rayo', 'x_gato', 'b_lava', 'b_hielo', 'b_rayo', 'b_calavera',
+  const PRECARGA = ['alf_vacia', 'sak_agacha', 'sak_sprint', 'sak_golpe', 'g_rubi', 'g_cristal', 'g_esmeralda', 'g_amatista', 'g_topacio', 'g_arco', 'g_estrella', 'orbe', 'cofre', 'x_estrella2', 'x_rayo', 'x_gato', 'b_lava', 'b_hielo', 'b_rayo', 'b_calavera',
     'exp_fuego', 'exp_magia', 'crater', 'humo', 'anillos', 'm_cab', 'm_est'];
   // decorado detrás del primer carril (clave, alto en px) y primer plano bajo el último carril
   const DECOR = {
@@ -331,6 +333,19 @@
       if (!(S.x.turbo > 0)) return; const a = (S.x.turbo < 1 ? S.x.turbo : 1) * (.18 + .1 * Math.sin(S.t * 14));
       cx.save(); cx.globalCompositeOperation = 'lighter'; const g = cx.createRadialGradient(W / 2, H / 2, H * .45, W / 2, H / 2, W * .62); g.addColorStop(0, 'rgba(90,170,255,0)'); g.addColorStop(1, 'rgba(120,220,255,' + a * 2 + ')'); cx.fillStyle = g; cx.fillRect(0, 0, W, H); cx.restore();
     }
+    // Sakura de cuerpo completo AGACHADA SOBRE la alfombra (antes se veía solo medio cuerpo asomada detrás del borde).
+    // Se apoya en el centro de la superficie, la alfombra se inclina al subir/bajar y ondula un poco. Devuelve false si falta alguna imagen (surf.js usa entonces el dibujo de siempre).
+    function dibAlfombra(cx, S, x, y, esc, alfa, ang, modo) {
+      const car = img('alf_vacia'); if (!car) return false;
+      const pose = S.inv > 1.1 ? 'sak_golpe' : S.boost > 0 ? 'sak_sprint' : 'sak_agacha', sk = img(pose) || img('sak_agacha'); if (!sk) return false;
+      const cw = 168 * esc, ch = cw * car.naturalHeight / car.naturalWidth, bob = modo === 'ruta' && S.z !== 0 ? 0 : Math.sin(S.t * 5) * 3;
+      const tilt = (ang || 0) + (modo === 'ruta' ? clampN(-S.vz / 2400, -.15, .15) : 0), ond = 1 + .03 * Math.sin(S.t * 5);
+      const sh = (pose === 'sak_agacha' ? 104 : 112) * esc, sw = sk.naturalWidth * sh / sk.naturalHeight;
+      cx.save(); cx.translate(x, y - 6 + bob); cx.rotate(tilt); if (alfa != null) cx.globalAlpha = alfa;
+      cx.save(); cx.scale(1, ond); cx.drawImage(car, -cw / 2, -ch, cw, ch); cx.restore();                                   // alfombra
+      cx.drawImage(sk, -sw / 2 + 4 * esc, -ch * .46 + 3 * esc - sh + Math.sin(S.t * 5 + 1) * 1.2 * esc, sw, sh);            // Sakura, con los pies sobre la superficie
+      cx.restore(); return true;
+    }
     function dibPoder(cx, S, pw, x, y) {
       const k = pw.tipo; if (!RUTAS[k]) return false; const pul = 1 + .06 * Math.sin(S.t * 5 + pw.x);
       cx.save(); cx.globalCompositeOperation = 'lighter'; const gr = cx.createRadialGradient(x, y - 24, 4, x, y - 24, 40); gr.addColorStop(0, 'rgba(255,240,170,.5)'); gr.addColorStop(1, 'rgba(255,240,170,0)'); cx.fillStyle = gr; cx.fillRect(x - 42, y - 66, 84, 84); cx.restore();
@@ -377,7 +392,7 @@
     }
     const resumen = S => (S && S.x ? { gemas: S.x.gTot, retosOk: S.x.retosOk, retosMal: S.x.retosMal } : { gemas: 0, retosOk: 0, retosMal: 0 });
 
-    return { nuevo: S => { S.x = nuevoEstado(S); }, limpiar, purgar, tipos, generar, actualizar, fxUpdate, chocar, recoger, dibObs, dibPoder, dibDecor, dibFg, dibLane, dibFx, hudIconos, hud, acierto, error, checkpoint, jefeGolpe, jefeAtaque, jefeFin, resumen, turbo: S => !!(S.x && S.x.turbo > 0), _img: img };
+    return { nuevo: S => { S.x = nuevoEstado(S); }, limpiar, purgar, tipos, generar, actualizar, fxUpdate, chocar, recoger, dibObs, dibAlfombra, dibPoder, dibDecor, dibFg, dibLane, dibFx, hudIconos, hud, acierto, error, checkpoint, jefeGolpe, jefeAtaque, jefeFin, resumen, turbo: S => !!(S.x && S.x.turbo > 0), _img: img };
   }
 
   return { crear, opcionesReto, cuenta, cofreProgreso, RUTAS, DECOR, FG, GEMAS_COFRE, T_METEORO };

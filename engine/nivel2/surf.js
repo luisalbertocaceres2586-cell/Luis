@@ -818,7 +818,7 @@
     function heroeEn(x, gy, z, ang, alfa) {     // el héroe parado/andando en cualquier punto (puente)
       const y = gy - z, vehA = vehAct(); cx.globalAlpha = .3; cx.fillStyle = '#000'; cx.beginPath(); cx.ellipse(x, gy + 5, 52 * ESC_H, 8 * ESC_H, 0, 0, 7); cx.fill(); cx.globalAlpha = 1;
       if (vehA === 'vagoneta') return spr('vagoneta_' + hero + '_rueda', S.t * 12, x, y + 4, 138 * ESC_H, false, alfa, ang);
-      if (vehA === 'alfombra') return spr('alfombra_' + hero + '_planeo', S.t * 5, x, y - 6 + Math.sin(S.t * 5) * 3, 122 * ESC_H, false, alfa, ang);
+      if (vehA === 'alfombra') return (hero === 'sakura' && xx('dibAlfombra', cx, S, x, y, ESC_H, alfa, ang, 'puente')) || spr('alfombra_' + hero + '_planeo', S.t * 5, x, y - 6 + Math.sin(S.t * 5) * 3, 122 * ESC_H, false, alfa, ang);
       cx.save(); cx.translate(x, y); tablaDib(); const ok = dibujarSprite(); cx.restore(); return ok;
     }
     function heroe() {
@@ -831,7 +831,7 @@
       let ok;
       const vehA = vehAct();
       if (vehA === 'vagoneta') { const id = S.z > 8 ? 'vagoneta_' + hero + '_salto' : 'vagoneta_' + hero + '_rueda'; ok = spr(id, S.t * 12, x, y + 4, 138 * ESC_H, false, alfa, ang); }
-      else if (vehA === 'alfombra') { const bob = S.z === 0 ? Math.sin(S.t * 5) * 3 : 0, id = S.boost > 0 && ARTE['alfombra_' + hero + '_impulso'] ? 'alfombra_' + hero + '_impulso' : Math.abs(S.ly - (S.vuelo ? S.laneF : S.lane)) > .3 && ARTE['alfombra_' + hero + '_giro'] ? 'alfombra_' + hero + '_giro' : S.vz > 160 ? 'alfombra_' + hero + '_sube' : S.vz < -160 ? 'alfombra_' + hero + '_baja' : 'alfombra_' + hero + '_planeo'; ok = spr(id, S.t * 5, x, y - 6 + bob, 122 * ESC_H, false, alfa, ang); }
+      else if (vehA === 'alfombra') { const bob = S.z === 0 ? Math.sin(S.t * 5) * 3 : 0, id = S.boost > 0 && ARTE['alfombra_' + hero + '_impulso'] ? 'alfombra_' + hero + '_impulso' : Math.abs(S.ly - (S.vuelo ? S.laneF : S.lane)) > .3 && ARTE['alfombra_' + hero + '_giro'] ? 'alfombra_' + hero + '_giro' : S.vz > 160 ? 'alfombra_' + hero + '_sube' : S.vz < -160 ? 'alfombra_' + hero + '_baja' : 'alfombra_' + hero + '_planeo'; ok = (hero === 'sakura' && xx('dibAlfombra', cx, S, x, y, ESC_H, alfa, ang, 'ruta')) || spr(id, S.t * 5, x, y - 6 + bob, 122 * ESC_H, false, alfa, ang); }
       else {
         cx.save(); cx.globalAlpha = alfa; cx.translate(x, y); cx.rotate(ang * .8);
         if (!tablaDib()) { cx.fillStyle = '#7a4a8c'; cx.beginPath(); cx.ellipse(0, 4, 40, 8, 0, 0, 7); cx.fill(); }
