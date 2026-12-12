@@ -1,12 +1,12 @@
 /* engine/educativo — Repaso de errores
    Guarda las multiplicaciones que fallaste y, al terminar o perder un nivel, te muestra cuáles repasar.
-   También acumula cuántas veces falló cada operación (localStorage) por si el profe quiere revisarlo. */
+   También acumula cuántas veces falló cada operación (localStorage) por si la familia quiere revisarlo. */
 (function(){
 if(!window.NinjaMods)return;
 const KEY='ninja_repaso_v1';
 function load(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){return{};}}
 NinjaMods.register({id:'repaso-errores',carpeta:'educativo',nombre:'Repaso de errores',
- desc:'Al terminar un nivel muestra las multiplicaciones que fallaste para repasarlas (y las guarda para el profe).',
+ desc:'Al terminar un nivel muestra las multiplicaciones que fallaste para repasarlas (y las guarda para tu familia).',
  init(){
   let nivel=[],lastWrong=0;
   const box=(id)=>{let d=document.getElementById(id);if(!d){d=document.createElement('div');d.id=id;

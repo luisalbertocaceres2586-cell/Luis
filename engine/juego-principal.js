@@ -208,7 +208,7 @@ const HARD_LEVELS = [
 
 // ── STATE ──
 const GS = {
-  running:false, name:'JUGADOR', char:'mario',
+  running:false, name:'JUGADOR', char:'sakura',
   phase:'easy',
   level:0,
   totalScore:0,
@@ -239,7 +239,7 @@ document.addEventListener('keydown',e=>{ K[e.key]=1;K[e.code]=1; if([' ','ArrowL
 document.addEventListener('keyup',e=>{ K[e.key]=0;K[e.code]=0; });
 
 // ── PHYSICS ──
-// Mario jumps higher than Peach (Peach compensates with dual shot)
+// Sakura jumps higher than Kage (Kage compensates with dual shot)
 // Better feel: snappier gravity, wider speed range
 const GRAV       = 0.68;   // slightly lighter gravity = floatier, better platforming
 
@@ -942,8 +942,8 @@ const EN2B = {
 };
 const SPD        = 4.5;    // base speed slightly higher for better feel
 const SPD_TOAD   = 5.2;
-const JUMP_MARIO = -13.2;  // Mario: highest jump
-const JUMP_PEACH = -11.4;  // Peach: shorter jump (compensation: dual shot + extra life)
+const JUMP_SAKURA = -13.2;  // Sakura: highest jump
+const JUMP_KAGE = -11.4;  // Kage: shorter jump (compensation: dual shot + extra life)
 const JUMP       = -13.2;  // default alias
 const JUMP_LUIGI = -13.5;
 
@@ -990,14 +990,14 @@ function groundYAt(worldX){
 
 // ── PLAYER INIT ──
 function initP(){
-  const iP=GS.char==='peach';
+  const iP=GS.char==='kage';
   P={ x:90, y:0, w:36, h:46, vx:0, vy:0,
       onGround:false, jumpHeld:0, jumping:false,
       facing:1, iframes:0, alive:true, anim:0,
       _kunaiT:0, _specialT:0,
       spd:SPD,
       _baseSpd:SPD,
-      jumpForce: iP ? JUMP_PEACH : JUMP_MARIO,   // Mario jumps higher than Peach
+      jumpForce: iP ? JUMP_KAGE : JUMP_SAKURA,   // Sakura jumps higher than Kage
       maxLives:8,
       starOn:false, starTimer:0,
       megaShoot:false, megaTimer:0,
@@ -2757,7 +2757,7 @@ function doMelee(){
     const d=Math.hypot((e.x+e.w/2)-px,(e.y+e.h/2)-py);
     if(d<RANGE&&d<nearD){nearD=d;nearest=e;}
   });
-  const nj=NJ[GS.char==='peach'?'black':'pink'];
+  const nj=NJ[GS.char==='kage'?'black':'pink'];
   spawnPfx(P.x-camX+P.w/2+P.facing*18,P.y+P.h*.4,nj.ribbonColors[0],5);
   if(nearest) spawnShockwave(P.x-camX+P.w/2+P.facing*18,P.y+P.h*.4,nj.ribbonColors[0],55);
   if(nearest){ openQ(nearest); }
@@ -2866,18 +2866,18 @@ function spawnGunBullet(){
 function doJump(){
   if(!GS.running)return;
   const jumpMul = P.superjump3x ? 3.0 : (P.superJump ? 1.6 : 1.0);
-  const isPeach = GS.char==='peach';
+  const isKage = GS.char==='kage';
   P.vy=P.jumpForce*jumpMul;
   P.onGround=false; P.jumping=true;
   P._squashY=1.22; P._squashX=0.85; // launch stretch — eases back to 1 in drawPlayer
-  // Mario holds jump longer (floatier peak); Peach has shorter hold = snappier arc
-  P.jumpHeld = isPeach ? 7 : 11;
+  // Sakura holds jump longer (floatier peak); Kage has shorter hold = snappier arc
+  P.jumpHeld = isKage ? 7 : 11;
   SFX.jump();
   // Jump dust particles
-  const dustColor = isPeach ? '#FFAADD' : '#DDDDDD';
-  spawnPfx(P.x-camX+P.w/2, groundY()+2, dustColor, isPeach?5:4);
-  // Mario: extra jump spark
-  if(!isPeach && _perfMode!=='lite'){
+  const dustColor = isKage ? '#FFAADD' : '#DDDDDD';
+  spawnPfx(P.x-camX+P.w/2, groundY()+2, dustColor, isKage?5:4);
+  // Sakura: extra jump spark
+  if(!isKage && _perfMode!=='lite'){
     spawnPfx(P.x-camX+P.w/2, P.y+P.h, '#88CCFF', 3);
   }
 }
@@ -3984,7 +3984,7 @@ function update(dt){
   else if(K['ArrowRight']||K['KeyD']){P.vx=Math.min(P.vx+_accel*dt,P.spd);P.facing=1;}
   else{P.vx*=_friction; if(Math.abs(P.vx)<0.3)P.vx=0;}
 
-  // CROUCH — ↓ while on ground makes Mario squat (visual + reduced hitbox)
+  // CROUCH — ↓ while on ground makes Sakura squat (visual + reduced hitbox)
   const wantCrouch = (K['ArrowDown']||K['KeyS']) && P.onGround && !_skyZone;
   if(wantCrouch && !P.crouching){
     const fullH = P.giantOn ? 66 : P._baseH; // respect giant mode's current height
@@ -4013,7 +4013,7 @@ function update(dt){
   if(!jP)P.jumpHeld=0;
   P._jWas=!!jP;
 
-  // ATTACK — F = normal shot, X = spread triple shot (or Peach dual forward+back)
+  // ATTACK — F = normal shot, X = spread triple shot (or Kage dual forward+back)
   const aP=K['KeyF']||K['ControlLeft']||K['ControlRight']||K['KeyZ'];
   const xP=K['KeyX'];
   if(aP&&!P._aWas){
@@ -4026,15 +4026,15 @@ function update(dt){
     doAttack(false, pitch);
   }
   if(xP&&!P._xWas){
-    if(GS.char==='peach'){
-      // Peach: X fires BOTH forward AND backward simultaneously (her special ability)
+    if(GS.char==='kage'){
+      // Kage: X fires BOTH forward AND backward simultaneously (her special ability)
       if(_spreadCooldown<=0){
         _spreadCooldown=30;
         const bRad=13;
         // Forward bullet
         const fwdSpd=13*P.facing;
         pushBullet({x:P.x+(P.facing>0?P.w+4:-(bRad+4)),y:P.y+P.h*.35,vx:fwdSpd,vy:-1.5,r:bRad,life:1,bounces:0,maxBounces:2,trail:[],style:'kunai',char:GS.char,spawnTime:Date.now(),active:true});
-        // Backward bullet (opposite direction — Peach's unique trait)
+        // Backward bullet (opposite direction — Kage's unique trait)
         pushBullet({x:P.x+(P.facing>0?-(bRad+4):P.w+4),y:P.y+P.h*.35,vx:-fwdSpd,vy:-1.5,r:bRad,life:1,bounces:0,maxBounces:2,trail:[],style:'kunai',char:GS.char,spawnTime:Date.now(),active:true});
         SFX.combo();
         spawnTfx(P.x-camX,P.y-34,'✨ ⟵ DUAL ⟶','#FF88BB','clamp(11px,2.2vw,16px)');
@@ -4042,7 +4042,7 @@ function update(dt){
         spawnPfx(P.x-camX+P.w/2,P.y+P.h/2,'#FFAADD',4);
       }
     } else {
-      doAttack(true); // triple spread for Mario/others
+      doAttack(true); // triple spread for Sakura/others
     }
   }
   P._aWas=!!(aP);
@@ -5434,7 +5434,7 @@ function render(){
       }
     } else if(bs==='kunai'){
       // Real thrown-weapon sprite (from the character's own sheet), spinning as it flies
-      const kimg = NJ[b.char==='peach'?'black':'pink'].proj;
+      const kimg = NJ[b.char==='kage'?'black':'pink'].proj;
       if(kimg && kimg.complete && kimg.naturalWidth>0){
         const kAR=kimg.naturalWidth/kimg.naturalHeight;
         const kh=b.r*2.6, kw=kh*kAR;
@@ -5442,7 +5442,7 @@ function render(){
         CX.save();
         CX.translate(bsx,b.y);
         CX.rotate(spin*(b.vx<0?-1:1));
-        CX.shadowColor=NJ[b.char==='peach'?'black':'pink'].ribbonColors[0];CX.shadowBlur=_heavy?10:0;
+        CX.shadowColor=NJ[b.char==='kage'?'black':'pink'].ribbonColors[0];CX.shadowBlur=_heavy?10:0;
         CX.drawImage(kimg,-kw/2,-kh/2,kw,kh);
         CX.restore();
       } else {
@@ -6555,7 +6555,7 @@ function drawPlayer(x,y,facing,vx,onGround,star){
     CX.globalAlpha=1;CX.restore();
   }
   const bx=x,by=y;
-  drawNinjaChar(GS.char==='peach'?'black':'pink', bx, by, vx, onGround, t);
+  drawNinjaChar(GS.char==='kage'?'black':'pink', bx, by, vx, onGround, t);
   // Jump effect sparkles
   if(!onGround){
     CX.globalAlpha=0.5;CX.fillStyle=star?'#FFD700':'rgba(100,200,255,.6)';
@@ -8111,11 +8111,11 @@ function updateMiniLB(){
 }
 
 // ── BUTTON WIRING ──
-let _char='mario';
+let _char='sakura';
 function selChar(c){_char=c;document.querySelectorAll('.hcard').forEach(b=>b.classList.remove('on'));document.querySelector(`[data-c="${c}"]`).classList.add('on');uAC();SFX.coin();}
 document.getElementById('btnStart').addEventListener('click',()=>{
   uAC();
-  GS.name=(_char==='peach'?'ANTAREZ':'SAKURA EVE')+'-'+Math.floor(100+Math.random()*900);
+  GS.name=(_char==='kage'?'ANTAREZ':'SAKURA EVE')+'-'+Math.floor(100+Math.random()*900);
   GS.char=_char;GS.phase='easy';GS.totalScore=0;GS.level=0;
   _lifeMilestone=0;
   _xpBar=0; _xpTotalLevels=0; _xpRewardAnim=0; _turboTrail=[];
@@ -8139,7 +8139,8 @@ document.getElementById('btnWHome').addEventListener('click',()=>{GS.totalScore=
   const lv=lvArr[sv.level]||lvArr[0];
   btn.innerHTML=`▶ CONTINUAR — NIVEL ${lv.n} · ${(sv.totalScore||0).toLocaleString()} pts`;
   btn.addEventListener('click',()=>{
-    uAC();GS.name=sv.name||'JUGADOR';_char=sv.char||'mario';GS.char=_char;
+    uAC();GS.name=sv.name||'JUGADOR';_char=({mario:'sakura',peach:'kage'})[sv.char]||sv.char||'sakura';   // las partidas viejas guardaban otros nombres internos
+    if(_char!=='kage')_char='sakura';GS.char=_char;
     GS.phase=sv.phase||'easy';GS.level=sv.level||0;GS.totalScore=sv.totalScore||0;
     selChar(GS.char);
     startLevel(GS.level,GS.phase);
@@ -8411,10 +8412,10 @@ console.log('★ MATES NINJA v10 — listo!');
   setTimeout(type,450);
 })();
 
-// ── DRAW MARIO & PEACH PREVIEW on canvas ──
+// ── DRAW SAKURA & KAGE PREVIEW on canvas ──
 (function(){
   // ── PINK NINJA (real sprite art, same source as in-game) ──
-  const mc=document.getElementById('marioPreview');
+  const mc=document.getElementById('sakuraPreview');
   if(mc){
     mc.width=64;mc.height=80;
     const cx=mc.getContext('2d');
@@ -8432,7 +8433,7 @@ console.log('★ MATES NINJA v10 — listo!');
     else pinkNinjaSpriteIdle.addEventListener('load',drawSprite,{once:true});
   }
   // ── NINJA (real sprite art, same source as in-game) ──
-  const pc=document.getElementById('peachPreview');
+  const pc=document.getElementById('kagePreview');
   if(pc){
     pc.width=64;pc.height=80;
     const cx=pc.getContext('2d');
@@ -8459,7 +8460,7 @@ console.log('★ MATES NINJA v10 — listo!');
 
 
 // ── DRAW MINI CHARS (reusable — used by the menu parade AND the cinematic intro) ──
-function drawMiniMario(canvasId){
+function drawMiniSakura(canvasId){
   const mc=document.getElementById(canvasId);
   if(!mc)return;
   mc.width=48;mc.height=60;
@@ -8476,7 +8477,7 @@ function drawMiniMario(canvasId){
   if(pinkNinjaSpriteIdle.complete && pinkNinjaSpriteIdle.naturalWidth>0) drawSprite();
   else pinkNinjaSpriteIdle.addEventListener('load',drawSprite,{once:true});
 }
-function drawMiniPeach(canvasId){
+function drawMiniKage(canvasId){
   const pc=document.getElementById(canvasId);
   if(!pc)return;
   pc.width=48;pc.height=60;
@@ -8494,8 +8495,8 @@ function drawMiniPeach(canvasId){
   else ninjaSpriteIdle.addEventListener('load',drawSprite,{once:true});
 }
 (function(){
-  drawMiniMario('marioParadeCanvas');
-  drawMiniPeach('peachParadeCanvas');
+  drawMiniSakura('sakuraParadeCanvas');
+  drawMiniKage('kageParadeCanvas');
 })();
 
 // (La intro cinemática antigua se quitó: ahora la hace engine/ui/intro-2026.js)

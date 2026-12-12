@@ -213,37 +213,29 @@ const lista = d => Object.keys(JSON.parse(d.store.getItem('ninja_perfiles_v1') |
   assert.ok(D.eventos.includes('expirada')); assert.deepStrictEqual(D.sesiones.pop(), [null, 'expirada']);
   assert.strictEqual(D.store.getItem('mpl_v10_sv'), '{"level":8}');
 
-  // CLASES Y RANKING
+  // RANKING (ya no existen clases ni docentes)
   const G = dispositivo(srv, 300000);
-  assert.deepStrictEqual(await G.nube.verificarClase('k7m24p'), { ok: true, valid: true, nombre: '3A' });
-  assert.strictEqual((await G.nube.verificarClase('OFF222')).valid, false, 'una clase desactivada no cuenta');
-  assert.strictEqual((await G.nube.verificarClase('')).valid, false);
-  assert.strictEqual((await G.nube.registrar('alumno_1', 'clave1', 'MALA99')).error, 'clase_invalida');
-  assert.strictEqual((await G.nube.disponible('alumno_1')).available, true, 'con clase mala no se crea la cuenta');
-  assert.ok((await G.nube.registrar('alumno_1', 'clave1', ' k7m24p ')).ok);
-  assert.deepStrictEqual(G.nube.cuenta(), { clase: { codigo: 'K7M24P', nombre: '3A' }, ranking: true }, 'la clase queda guardada en el dispositivo');
-  const H = dispositivo(srv, 310000);                                    // otro alumno, sin clase
+  assert.strictEqual(G.nube.verificarClase, undefined, 'ya no hay clases');
+  assert.strictEqual(G.nube.unirseClase, undefined, 'ya no hay clases');
+  assert.ok((await G.nube.registrar('alumno_1', 'clave1')).ok);
+  assert.deepStrictEqual(G.nube.cuenta(), { ranking: true });
+  const H = dispositivo(srv, 310000);
   await H.nube.registrar('alumno_2', 'clave2');
-  assert.deepStrictEqual(H.nube.cuenta(), { clase: null, ranking: true });
-  assert.strictEqual((await H.nube.ranking('clase')).error, 'sin_clase');
-  assert.strictEqual((await H.nube.unirseClase('MALA99')).error, 'clase_invalida');
-  assert.ok((await H.nube.unirseClase('K7M24P')).ok && H.nube.cuenta().clase.nombre === '3A');
-  const rk = await H.nube.ranking('clase');
-  assert.ok(rk.ok && rk.top.length === 2 && rk.top.some(x => x.nick === 'alumno_2' && x.yo));
-  assert.ok((await H.nube.unirseClase('')).ok && H.nube.cuenta().clase === null, 'salir de la clase');
+  assert.deepStrictEqual(H.nube.cuenta(), { ranking: true });
+  const rk = await H.nube.ranking();
+  assert.ok(rk.ok && rk.top.some(x => x.nick === 'alumno_2' && x.yo));
   assert.ok((await H.nube.verEnRanking(false)).ok && H.nube.cuenta().ranking === false);
-  assert.strictEqual((await H.nube.ranking('todos')).oculto, true);
+  assert.strictEqual((await H.nube.ranking()).oculto, true);
   assert.ok((await H.nube.verEnRanking(true)).ok && H.nube.cuenta().ranking === true);
   // pedir el ranking sube antes el avance pendiente (para que el puntaje propio esté al día)
   H.jugar('mpl_v10_sv', '{"level":3}'); const saves1 = srv.llamadas.filter(x => x === 'save').length;
-  await H.nube.ranking('todos'); assert.strictEqual(srv.llamadas.filter(x => x === 'save').length, saves1 + 1);
-  // iniciar sesión en otro dispositivo trae la clase; cerrar sesión la olvida
+  await H.nube.ranking(); assert.strictEqual(srv.llamadas.filter(x => x === 'save').length, saves1 + 1);
+  // iniciar sesión en otro dispositivo; cerrar sesión olvida los datos de la cuenta
   const I = dispositivo(srv, 320000); await I.nube.entrar('alumno_1', 'clave1');
-  assert.strictEqual(I.nube.cuenta().clase.codigo, 'K7M24P');
-  await I.nube.salir(); assert.deepStrictEqual(I.nube.cuenta(), { clase: null, ranking: true });
-  // sesión vencida: ranking/clase avisan
+  await I.nube.salir(); assert.deepStrictEqual(I.nube.cuenta(), { ranking: true });
+  // sesión vencida: el ranking avisa
   srv.users['alumno_1'].tokens = [];
-  assert.strictEqual((await G.nube.ranking('todos')).error, 'sesion'); assert.deepStrictEqual(G.sesiones.pop(), [null, 'expirada']);
+  assert.strictEqual((await G.nube.ranking()).error, 'sesion'); assert.deepStrictEqual(G.sesiones.pop(), [null, 'expirada']);
 
   // SERVIDOR OCUPADO Y CORTES DE RED: reintentos automáticos (solo donde es seguro repetir)
   const srv2 = fakeServer(), Rt = dispositivo(srv2, 400000);
@@ -253,10 +245,10 @@ const lista = d => Object.keys(JSON.parse(d.store.getItem('ninja_perfiles_v1') |
   srv2.fallos.check = ['ocupado', 'ocupado', 'ocupado'];                    // si sigue ocupado, se rinde y avisa
   assert.strictEqual((await Rt.nube.disponible('reintento')).error, 'ocupado');
   srv2.fallos.register = ['ocupado'];                                       // 'ocupado' = no se hizo nada: se puede repetir
-  assert.ok((await Rt.nube.registrar('reintento', 'clave1', '', { aceptado: true })).ok);
+  assert.ok((await Rt.nube.registrar('reintento', 'clave1', { aceptado: true })).ok);
   assert.strictEqual(srv2.llamadas.filter(x => x === 'register').length, 2);
   const Rt2 = dispositivo(srv2, 410000); srv2.fallos.register = ['red'];
-  assert.strictEqual((await Rt2.nube.registrar('otro_reint', 'clave1', '', { aceptado: true })).error, 'red', 'un corte de red NO se repite al registrar (podría crear dos cuentas)');
+  assert.strictEqual((await Rt2.nube.registrar('otro_reint', 'clave1', { aceptado: true })).error, 'red', 'un corte de red NO se repite al registrar (podría crear dos cuentas)');
   assert.strictEqual(srv2.llamadas.filter(x => x === 'register').length, 3);
   srv2.fallos.save = ['red', 'error_servidor'];                              // guardar sí se repite ante cortes
   Rt.jugar('mpl_v10_sv', '{"nivel":4}'); await espera(80);
@@ -266,9 +258,9 @@ const lista = d => Object.keys(JSON.parse(d.store.getItem('ninja_perfiles_v1') |
   // CONSENTIMIENTO de un adulto al crear la cuenta
   srv2.opts.exigeConsent = true;
   assert.strictEqual((await Rt2.nube.registrar('con_aut', 'clave1')).error, 'sin_consentimiento');
-  assert.strictEqual((await Rt2.nube.registrar('con_aut', 'clave1', '', { aceptado: false })).error, 'sin_consentimiento');
+  assert.strictEqual((await Rt2.nube.registrar('con_aut', 'clave1', { aceptado: false })).error, 'sin_consentimiento');
   assert.strictEqual((await Rt2.nube.disponible('con_aut')).available, true, 'sin autorización no se crea la cuenta');
-  assert.ok((await Rt2.nube.registrar('con_aut', 'clave1', '', { aceptado: true })).ok);
+  assert.ok((await Rt2.nube.registrar('con_aut', 'clave1', { aceptado: true })).ok);
   assert.deepStrictEqual(srv2.users['con_aut'].consent, { aceptado: true, version: '1.0' }, 'se envía la versión del aviso aceptado');
   srv2.opts.exigeConsent = false;
 
@@ -283,7 +275,7 @@ const lista = d => Object.keys(JSON.parse(d.store.getItem('ninja_perfiles_v1') |
 
   // GUARDADO: espera a que el niño pause, pero nunca se queda sin guardar más de «maxEspera»
   const Sp = dispositivo(srv2, 430000, { espera: 40, maxEspera: 100 });
-  await Sp.nube.registrar('seguido_1', 'clave1', '', { aceptado: true });
+  await Sp.nube.registrar('seguido_1', 'clave1', { aceptado: true });
   const savesIni = srv2.llamadas.filter(x => x === 'save').length;
   for (let i = 0; i < 20; i++) { Sp.jugar('mpl_v10_sv', JSON.stringify({ i })); await espera(15); }   // cambios cada 15 ms durante 300 ms
   const duranteElJuego = srv2.llamadas.filter(x => x === 'save').length - savesIni;

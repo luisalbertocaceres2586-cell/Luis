@@ -4,8 +4,8 @@
 const root=document.getElementById('m26');if(!root||root.dataset.fx==='1')return;root.dataset.fx='1';
 const P='assets/intro-2026/';
 const mk=(src,cls,par,before)=>{const i=new Image();i.src=P+src;i.className=cls;i.alt='';i.decoding='async';i.draggable=false;i.setAttribute('aria-hidden','true');par.insertBefore(i,before||null);return i;};
-const SET={mario:{plat:'auras/plataforma_rosa.webp',aura:'auras/aura_viento_rosa.webp',extra:'auras/espiral_sakura.webp',burst:'auras/explosion_seleccion.webp'},
-          peach:{plat:'auras/plataforma_violeta.webp',aura:'auras/aura_sombra.webp',extra:'auras/humo_oscuro.webp',burst:'auras/explosion_seleccion.webp'}};
+const SET={sakura:{plat:'auras/plataforma_rosa.webp',aura:'auras/aura_viento_rosa.webp',extra:'auras/espiral_sakura.webp',burst:'auras/explosion_seleccion.webp'},
+          kage:{plat:'auras/plataforma_violeta.webp',aura:'auras/aura_sombra.webp',extra:'auras/humo_oscuro.webp',burst:'auras/explosion_seleccion.webp'}};
 root.querySelectorAll('.m26-hero').forEach(b=>{
   const s=SET[b.dataset.hero];if(!s)return;const first=b.firstChild;
   mk(s.extra,'fx fx-extra',b,first);mk(s.aura,'fx fx-aura',b,first);mk(s.plat,'fx fx-plat',b,first);

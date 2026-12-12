@@ -3,7 +3,7 @@ const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
 const raiz = path.join(__dirname, '..');
-const CARPETA = { mario: 'sakura', peach: 'kage' };
+const CARPETA = { sakura: 'sakura', kage: 'kage' };
 const leer = f => fs.readFileSync(path.join(raiz, f), 'utf8');
 const objeto = (src, nombre) => {
   const m = new RegExp('const ' + nombre + ' = (\\{[^}]*\\})').exec(src);

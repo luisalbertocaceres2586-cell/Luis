@@ -6,14 +6,14 @@
 @keyframes ninjaPlat{50%{filter:drop-shadow(0 0 30px var(--a)) brightness(1.15)}}
 #m26 .m26-hero .fx-aura{z-index:1;bottom:calc(clamp(40px,7vh,64px) + var(--hh)*.02);height:calc(var(--hh)*.98);width:auto;translate:-50% 0;opacity:0;scale:.7;transition:opacity .5s,scale .6s cubic-bezier(.2,.8,.2,1);mix-blend-mode:screen}
 #m26 .m26-hero.on .fx-aura{opacity:.8;scale:1}
-#m26 .m26-hero[data-hero="mario"].on .fx-aura{animation:ninjaSpin 14s linear infinite}
-#m26 .m26-hero[data-hero="peach"].on .fx-aura{animation:ninjaPulse 3.6s ease-in-out infinite;mix-blend-mode:normal}
+#m26 .m26-hero[data-hero="sakura"].on .fx-aura{animation:ninjaSpin 14s linear infinite}
+#m26 .m26-hero[data-hero="kage"].on .fx-aura{animation:ninjaPulse 3.6s ease-in-out infinite;mix-blend-mode:normal}
 @keyframes ninjaSpin{to{rotate:360deg}}
 @keyframes ninjaPulse{50%{scale:1.07;opacity:.95}}
 #m26 .m26-hero .fx-extra{z-index:1;bottom:calc(clamp(40px,7vh,64px) + var(--hh)*.05);height:calc(var(--hh)*.8);width:auto;translate:-50% 0;opacity:0;transition:opacity .6s}
 #m26 .m26-hero.on .fx-extra{opacity:.55}
-#m26 .m26-hero[data-hero="mario"] .fx-extra{animation:ninjaSpin 22s linear infinite reverse}
-#m26 .m26-hero[data-hero="peach"] .fx-extra{bottom:calc(clamp(40px,7vh,64px) - var(--hh)*.04);height:calc(var(--hh)*.5);animation:ninjaSmoke 5s ease-in-out infinite}
+#m26 .m26-hero[data-hero="sakura"] .fx-extra{animation:ninjaSpin 22s linear infinite reverse}
+#m26 .m26-hero[data-hero="kage"] .fx-extra{bottom:calc(clamp(40px,7vh,64px) - var(--hh)*.04);height:calc(var(--hh)*.5);animation:ninjaSmoke 5s ease-in-out infinite}
 @keyframes ninjaSmoke{50%{translate:-50% -6px;opacity:.35}}
 #m26 .m26-hero .fx-burst{z-index:4;bottom:calc(clamp(40px,7vh,64px) + var(--hh)*.2);height:calc(var(--hh)*.8);width:auto;translate:-50% 0;opacity:0;mix-blend-mode:screen}
 #m26 .m26-hero .fx-burst.go{animation:ninjaBurst .75s cubic-bezier(.2,.8,.2,1) forwards}

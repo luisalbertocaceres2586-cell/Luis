@@ -25,11 +25,13 @@ completo.forEach(s => {
 
 // 2) responsable y contacto salen donde hacen falta
 const priv = texto(completo, 'privacidad');
-assert.ok(priv.includes('Colegio San Luis') && priv.includes('datos@colegio.edu.co'), 'el aviso nombra al responsable y su contacto');
-assert.ok(texto(completo, 'familias').includes('datos@colegio.edu.co') && texto(completo, 'creditos').includes('Colegio San Luis'));
+assert.ok(priv.includes('Luis Alberto Avellaneda Cáceres') && priv.includes('luis2586ac@gmail.com'), 'el aviso nombra al responsable y su contacto');
+assert.ok(texto(completo, 'familias').includes('luis2586ac@gmail.com') && texto(completo, 'creditos').includes('Luis Alberto Avellaneda Cáceres'));
 const sinConfig = Legal.secciones({});
 assert.ok(!/undefined|null/.test(todo(sinConfig)), 'sin configurar no aparecen textos rotos');
-assert.ok(/Pregúntale a tu docente/.test(texto(sinConfig, 'privacidad')), 'sin contacto se indica a quién preguntar');
+assert.ok(texto(sinConfig, 'privacidad').includes('luis2586ac@gmail.com'), 'siempre hay un contacto');
+assert.ok(!/docente|colegio|clase|profe/i.test(todo(sinConfig)), 'el aviso no habla de docentes, colegios ni clases');
+assert.ok(/ChatGPT/.test(texto(sinConfig, 'creditos')) && /Claude/.test(texto(sinConfig, 'creditos')), 'los creditos declaran el arte con IA y la ayuda de Claude');
 
 // 3) dice la verdad sobre las claves: visibles o no
 assert.ok(/administrador del juego puede verla/.test(priv) && /que NO utilices en ningún otro sitio/.test(priv));

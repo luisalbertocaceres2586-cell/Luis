@@ -8,10 +8,10 @@
   // Entorno sin navegador completo (pruebas con DOM de mentira): no hace nada.
   if (typeof document === 'undefined' || typeof window === 'undefined' || !document.head || typeof document.head.appendChild !== 'function') return;
   const A = 'assets/intro-2026/';
-  const CARP = { mario: 'sakura', peach: 'kage' };
+  const CARP = { sakura: 'sakura', kage: 'kage' };
   const calm = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   const pose = (id, n) => A + CARP[id] + '/' + CARP[id] + '_' + n + '.webp';
-  const AURA = { mario: 'efectos/aura_rosa.webp', peach: 'efectos/aura_violeta.webp' };
+  const AURA = { sakura: 'efectos/aura_rosa.webp', kage: 'efectos/aura_violeta.webp' };
 
   const s = document.createElement('style'); s.id = 'rh-css';
   s.textContent =
@@ -48,11 +48,11 @@
   const poner = (d, id, n) => { const p = d.querySelector('.p'); p.src = pose(id, n); };
   const boom = d => { const f = d.querySelector('.f'); f.classList.remove('go'); void f.offsetWidth; f.classList.add('go'); };
   const heroe = () => {
-    let c = 'mario';
+    let c = 'sakura';
     try { c = (typeof _char !== 'undefined' && _char) || ''; } catch (e) { }
-    if (!c) { try { const pf = window.Perfiles && window.Perfiles.activo(); if (pf) c = pf.avatar === 'kage' ? 'peach' : 'mario'; } catch (e) { } }
+    if (!c) { try { const pf = window.Perfiles && window.Perfiles.activo(); if (pf) c = pf.avatar === 'kage' ? 'kage' : 'sakura'; } catch (e) { } }
     if (!c) { try { c = document.getElementById('S0').dataset.sel; } catch (e) { } }
-    return c === 'peach' ? 'peach' : 'mario';
+    return c === 'kage' ? 'kage' : 'sakura';
   };
 
   function nivelCompleto(pant) {
@@ -64,14 +64,14 @@
   function derrota(pant) {
     const id = heroe(), d = nuevo(pant, id, 'izq', 'baja');
     d.querySelector('.a').remove();
-    if (id === 'peach') {
+    if (id === 'kage') {
       poner(d, id, 'sombra');
       const h = new Image(); h.className = 'h'; h.alt = ''; h.src = A + 'auras/humo_oscuro.webp'; d.insertBefore(h, d.firstChild);
     } else poner(d, id, 'idle');
   }
   function sesionCompleta(pant) {
-    const dl = nuevo(pant, 'mario', 'izq', calm ? '' : 'festeja'), dr = nuevo2(pant, 'peach', 'der', calm ? '' : 'festeja');
-    [[dl, 'mario', 'giro'], [dr, 'peach', 'ataque']].forEach(([d, id, mov]) => {
+    const dl = nuevo(pant, 'sakura', 'izq', calm ? '' : 'festeja'), dr = nuevo2(pant, 'kage', 'der', calm ? '' : 'festeja');
+    [[dl, 'sakura', 'giro'], [dr, 'kage', 'ataque']].forEach(([d, id, mov]) => {
       poner(d, id, calm ? 'victoria' : mov);
       if (calm) return;
       boom(d); d.__t1 = setTimeout(() => { poner(d, id, 'victoria'); boom(d); }, 900);
@@ -96,6 +96,6 @@
   });
   /* para otras pantallas (niveles 2, 5, 6…): window.HeroeResultado.ganar(contenedor) / perder / festejar / quitar */
   window.HeroeResultado = { ganar: nivelCompleto, perder: derrota, festejar: sesionCompleta, quitar };
-  const TIENE = { mario: ['salto', 'victoria', 'idle', 'giro'], peach: ['salto', 'victoria', 'sombra', 'idle', 'ataque'] };   // solo las poses que existen
-  ['mario', 'peach'].forEach(id => TIENE[id].forEach(n => { setTimeout(() => { const i = new Image(); i.src = pose(id, n); }, 4000); }));
+  const TIENE = { sakura: ['salto', 'victoria', 'idle', 'giro'], kage: ['salto', 'victoria', 'sombra', 'idle', 'ataque'] };   // solo las poses que existen
+  ['sakura', 'kage'].forEach(id => TIENE[id].forEach(n => { setTimeout(() => { const i = new Image(); i.src = pose(id, n); }, 4000); }));
 })();

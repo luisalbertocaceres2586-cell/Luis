@@ -1,8 +1,8 @@
 /* Legal — Ninja Multiplicación
- * Créditos, aviso de privacidad, términos de uso y una sección para familias y docentes, dentro del propio juego (botón ⚖️ Legal del menú).
+ * Créditos, aviso de privacidad, términos de uso y una sección para familias, dentro del propio juego (botón ⚖️ Legal del menú).
  *
  * ⚠️ PLANTILLA: está redactada pensando en la Ley 1581 de 2012, el Decreto 1377 de 2013 (compilado en el Decreto 1074 de 2015)
- *    y la Ley 1098 de 2006 (Colombia), pero NO es asesoría legal. Revísala con tu colegio o un abogado antes de publicarla.
+ *    y la Ley 1098 de 2006 (Colombia), pero NO es asesoría legal.
  *
  * Qué debes completar tú:
  *  1) En la hoja de Google: menú 🥷 Ninja Admin > 🔐 Seguridad y legal > ⚙️ Datos del responsable (nombre y contacto).
@@ -21,14 +21,19 @@
 
   const CONFIG = {
     juego: 'NINJA X: Guardianes de las Tablas',
-    version: '1.0',                         // debe coincidir con VERSION_LEGAL de Code.gs
-    actualizado: '23 de noviembre de 2026',
+    responsable: 'Luis Alberto Avellaneda Cáceres',
+    contacto: 'luis2586ac@gmail.com',
+    version: '1.1',                         // debe coincidir con VERSION_LEGAL de Code.gs
+    actualizado: '11 de diciembre de 2026',
     anio: 2026,
     creditos: [
       // { rol: 'Música', nombre: 'Nombre del autor o de la pista', licencia: 'CC BY 4.0', enlace: 'https://…' },
       { rol: 'Tipografías', nombre: 'Inter (Rasmus Andersson) y Lilita One (Juan Montoreano)', licencia: 'SIL Open Font License 1.1', nota: 'incluidas en el propio juego (assets/fonts), sin pedirlas a terceros' },
       { rol: 'Motor de juego 2D', nombre: 'Phaser 3.80.1 (Photon Storm)', licencia: 'MIT', nota: 'engine/vendor/phaser.min.js' },
       { rol: 'Gráficos 3D', nombre: 'three.js (Three.js Authors)', licencia: 'MIT', nota: 'engine/vendor/three.min.js' },
+      { rol: 'Dirección creativa, diseño del juego y producción', nombre: 'Luis Alberto Avellaneda Cáceres' },
+      { rol: 'Arte (personajes, fondos, objetos, efectos e interfaz)', nombre: 'Generado con herramientas de inteligencia artificial generativa (ChatGPT / OpenAI) bajo la dirección del autor' },
+      { rol: 'Sonido', nombre: 'Sintetizado por el propio juego; no usa música ni grabaciones de terceros' },
       { rol: 'Programación', nombre: 'Desarrollada con la ayuda de Claude, un asistente de inteligencia artificial de Anthropic' }
     ]
   };
@@ -37,8 +42,8 @@
   function normalizar(cfg) {
     cfg = cfg || {};
     return {
-      responsable: String(cfg.responsable || '').trim(),
-      contacto: String(cfg.contacto || '').trim(),
+      responsable: CONFIG.responsable,
+      contacto: CONFIG.contacto,
       clavesVisibles: cfg.clavesVisibles !== false          // si no se sabe, se informa lo más estricto: que sí se pueden ver
     };
   }
@@ -46,24 +51,22 @@
   /** Secciones del aviso legal como datos: [{ id, titulo, bloques: [['h',t] | ['p',t] | ['ul',[t…]]] }] */
   function secciones(cfgServidor) {
     const c = normalizar(cfgServidor), J = CONFIG.juego;
-    const quien = c.responsable || 'la persona o institución que administra el juego';
-    const contacto = c.contacto
-      ? 'Puedes escribir a: ' + c.contacto + '.'
-      : 'Pregúntale a tu docente o a quien te dio este juego cómo contactar al responsable.';
+    const quien = c.responsable;
+    const contacto = 'Puedes escribir a: ' + c.contacto + '.';
     const pie = ['p', 'Versión ' + CONFIG.version + ' · Actualizado el ' + CONFIG.actualizado + '.'];
 
     const creditos = {
       id: 'creditos', titulo: '📜 Créditos', bloques: [
         ['h', J],
         ['p', 'Un juego educativo para practicar las tablas de multiplicar y divertirte mientras aprendes.'],
-        ['p', 'Creado por ' + (c.responsable || 'su autor') + '.'],
+        ['p', 'Creado, diseñado y dirigido por ' + c.responsable + '.'],
         ['h', 'Materiales y herramientas de terceros'],
         ['ul', CONFIG.creditos.map(function (x) {
           return x.rol + ': ' + x.nombre + (x.licencia ? ' — licencia ' + x.licencia : '') + (x.nota ? ' (' + x.nota + ')' : '');
         })],
         ['h', 'Tecnología'],
         ['p', 'Las cuentas y el progreso se guardan con Google Sheets y Google Apps Script.'],
-        ['p', '© ' + CONFIG.anio + ' ' + (c.responsable || 'Autor del juego') + '. Todos los derechos reservados, salvo los materiales de terceros indicados arriba, que conservan su propia licencia.'],
+        ['p', '© ' + CONFIG.anio + ' ' + c.responsable + '. Todos los derechos reservados en la medida permitida por la ley, salvo los materiales de terceros indicados arriba, que conservan su propia licencia.'],
         pie
       ]
     };
@@ -83,7 +86,7 @@
             ? 'Tu clave. Se guarda cifrada y, además, el administrador del juego puede verla para ayudarte si la olvidas. Por eso usa una clave que NO utilices en ningún otro sitio.'
             : 'Tu clave. Se guarda cifrada: nadie puede verla, ni siquiera el administrador.',
           'Tu progreso en el juego: puntos, niveles, estrellas, aciertos, errores y minutos jugados.',
-          'El código de tu clase, si te unes a una, y si prefieres aparecer o no en los rankings.',
+          'Si prefieres aparecer o no en los rankings.',
           'La fecha de tu última conexión.',
           'La constancia de que un adulto autorizó la cuenta (la versión de este aviso y la fecha).'
         ]],
@@ -91,7 +94,6 @@
         ['ul', [
           'Guardar tu avance para que puedas seguir jugando desde otro dispositivo.',
           'Mostrar rankings con tu apodo y tu puntaje.',
-          'Que tu docente, si te unes a una clase, vea el avance del grupo y las tablas de multiplicar que más cuestan, con fines pedagógicos.',
           'Mantener el juego seguro (por ejemplo, anotar intentos fallidos de entrada).'
         ]],
         ['p', 'No vendemos tus datos, no los usamos para publicidad ni para crear perfiles comerciales.'],
@@ -99,7 +101,6 @@
         ['p', 'Los datos de menores de edad se tratan solo con la autorización de su padre, madre, acudiente o representante legal, respetando el interés superior del menor y sus derechos. Por eso, para crear una cuenta, un adulto responsable debe leer este aviso y autorizarla. Si no hay autorización, el niño puede jugar sin cuenta (su avance quedará solo en su dispositivo).'],
         ['h', '6. Con quién se comparten'],
         ['ul', [
-          'Con el docente o la institución a cargo de tu clase: ven apodos y progreso, no datos reales (no los tenemos).',
           'Con Google, que presta la infraestructura (Google Sheets y Apps Script). Al usar sus servicios, Google puede recibir datos técnicos como tu dirección IP, según su propia política de privacidad. Sus servidores pueden estar fuera de Colombia.',
           'Con nadie más, salvo que una autoridad competente lo exija conforme a la ley.'
         ]],
@@ -127,13 +128,13 @@
         ['h', 'Términos de uso'],
         ['p', 'Al jugar ' + J + ' aceptas estas reglas sencillas. Si eres menor de edad, un adulto responsable debe leerlas contigo.'],
         ['ul', [
-          'Es un juego educativo para uso personal y escolar, sin fines comerciales.',
+          'Es un juego educativo para uso personal y familiar.',
           'Usa solo un apodo inventado. No escribas tu nombre real, ni datos de otras personas, ni palabras ofensivas. El administrador puede cambiar un apodo o eliminar una cuenta si hace falta.',
           'No hagas trampa ni intentes dañar, saturar o entrar sin permiso al juego o a las cuentas de otros. Eso puede causar la suspensión de la cuenta.',
-          'Cuida tu clave y no la compartas con tus compañeros. Si la olvidas, pídele ayuda a tu docente o usa tu código de rescate.',
+          'Cuida tu clave y no la compartas con nadie. Si la olvidas, usa tu código de rescate o escribe al correo de contacto.',
           'Los rankings son solo para divertirse; los puntajes pueden no ser exactos.',
           'El juego se ofrece «tal como está», sin garantía de que funcione siempre ni de que tu progreso nunca se pierda. Haremos lo posible por mantenerlo disponible. Esto no limita los derechos que la ley te reconoce.',
-          'El nombre, los personajes, los gráficos y el código del juego están protegidos por derechos de autor y por las licencias de sus autores (ver Créditos). No los copies ni los uses fuera del juego sin permiso.',
+          'El nombre, los personajes, los gráficos y el código del juego están protegidos por las leyes de propiedad intelectual en la medida en que resulten aplicables, y por las licencias de sus autores (ver Créditos). No los copies ni los uses fuera del juego sin permiso.',
           'Estos términos pueden cambiar; la versión vigente estará siempre aquí. Se rigen por las leyes de Colombia.'
         ]],
         pie
@@ -141,8 +142,8 @@
     };
 
     const familias = {
-      id: 'familias', titulo: '👨‍👩‍👧 Familias y docentes', bloques: [
-        ['h', 'Para familias y docentes'],
+      id: 'familias', titulo: '👨‍👩‍👧 Familias', bloques: [
+        ['h', 'Para madres, padres y tutores'],
         ['p', J + ' no pide datos personales: cada niño juega con un apodo inventado. Estas son las cosas más importantes:'],
         ['ul', [
           'Ayuda al niño a elegir un apodo que NO sea su nombre real ni se parezca a él.',
@@ -150,13 +151,12 @@
             ? 'La clave se guarda cifrada y el administrador del juego puede verla para ayudar si se olvida. Recomienda una clave que no use en ningún otro sitio.'
             : 'La clave se guarda cifrada y nadie puede verla. Si el niño la olvida, puede recuperarla con su código de rescate.',
           'Al crear la cuenta se genera un código de rescate: anótenlo en un lugar seguro. Con él, el niño puede crear una clave nueva sin ayuda.',
-          'La cuenta necesita la autorización de un adulto responsable. Si la institución lo pide, firmen además el formato de autorización.',
-          'Si un niño se une a una clase con el código de su docente, el docente puede ver su apodo, su avance y las tablas que más le cuestan. No ve datos reales.',
+          'La cuenta necesita la autorización de un adulto responsable.',
           'En ☁️ Cuenta > 🏆 Ranking, el niño puede dejar de aparecer en los rankings en cualquier momento.',
           'En un equipo compartido, al cerrar sesión elijan borrar también el progreso de ese equipo.'
         ]],
         ['h', 'Ver, corregir o borrar los datos de un niño'],
-        ['p', 'Pueden pedirlo en cualquier momento y sin costo. Además, cada jugador puede eliminar su cuenta y todo su progreso él mismo: dentro del juego (Cuenta → Eliminar mi cuenta) o en la página eliminar-cuenta.html del juego. ' + contacto + ' Si el docente anotó qué apodo corresponde a cada estudiante, esa lista es del docente o del colegio: no se guarda dentro del juego.'],
+        ['p', 'Pueden pedirlo en cualquier momento y sin costo. Además, cada jugador puede eliminar su cuenta y todo su progreso él mismo: dentro del juego (Cuenta → Eliminar mi cuenta) o en la página eliminar-cuenta.html del juego. ' + contacto + ''],
         pie
       ]
     };

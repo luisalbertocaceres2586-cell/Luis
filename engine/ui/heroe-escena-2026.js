@@ -12,8 +12,8 @@
 
   /* cada ninja: color de luz, aura y sonido propios */
   var PERFIL = {
-    mario: { color: 'rosa',    aura: 'rosa',    sonido: 'sakura',  vortice: true,  onda: false },
-    peach: { color: 'violeta', aura: 'violeta', sonido: 'antarez', vortice: false, onda: true  }
+    sakura: { color: 'rosa',    aura: 'rosa',    sonido: 'sakura',  vortice: true,  onda: false },
+    kage: { color: 'violeta', aura: 'violeta', sonido: 'antarez', vortice: false, onda: true  }
   };
 
   /* ---------- sonido (sintetizado: el repo no usa archivos de audio) ---------- */

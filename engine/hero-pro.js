@@ -88,7 +88,7 @@ function initKatanas(h,M,d){
     if(btn){btn.textContent=k.icon;btn.style.borderColor=k.colors[0];btn.style.boxShadow='0 0 12px '+k.colors[0];}
     if(announce){try{spawnTfx(P.x-camX,P.y-34,k.icon+' '+k.name,k.colors[0],'clamp(11px,2.2vw,16px)');spawnPfx(P.x-camX+P.w/2,P.y+P.h/2,k.colors[0],8);}catch(e){}}
   }
-  const isAntarez=()=>typeof GS!=='undefined'&&GS.running&&GS.char==='peach';
+  const isAntarez=()=>typeof GS!=='undefined'&&GS.running&&GS.char==='kage';
   document.addEventListener('keydown',e=>{
     if(e.repeat||!isAntarez()||(typeof AQ!=='undefined'&&AQ))return;
     if(e.code==='KeyQ')A.next();
@@ -107,10 +107,10 @@ function initKatanas(h,M,d){
 }
 /* CARGA SOLO DEL HÉROE ELEGIDO. Antes se creaban las imágenes de los DOS héroes al abrir la página (Sakura 100 cuadros + Antarez 116
    ≈ 100 MB de memoria ya decodificada) aunque el jugador solo usa uno. Ahora cada héroe se instala la primera vez que hace falta:
-   · el que está elegido (GS.char: 'peach' = Antarez, el resto = Sakura) se instala al abrir y cada 0,4 s se revisa si cambió la elección;
+   · el que está elegido (GS.char: 'kage' = Antarez, el resto = Sakura) se instala al abrir y cada 0,4 s se revisa si cambió la elección;
    · mientras sus imágenes llegan, se dibuja el arte anterior (el mismo respaldo que ya existía). ?heroes=todos vuelve a cargar los dos. */
 const instalados={};
-const quien=()=>(typeof GS!=='undefined'&&GS&&GS.char==='peach')?'black':'pink';
+const quien=()=>(typeof GS!=='undefined'&&GS&&GS.char==='kage')?'black':'pink';
 function asegurar(kind){
   if(instalados[kind])return;
   const h=heroes.find(x=>x.kind===kind);if(!h)return;
@@ -314,7 +314,7 @@ if(typeof _upd==='function'){
   window._drawBulletSpr=function(bs,b,bsx){
     const d=act.black;                       // se instala cuando se elige a Antarez: se consulta en cada dibujo
     const M=d&&d.on&&d.M&&d.M.projectiles;
-    if(M&&bs==='kunai'&&b.char==='peach'){
+    if(M&&bs==='kunai'&&b.char==='kage'){
       if(b._ks===undefined)b._ks=(b.vx*P.facing>0)?'twin':'single';
       const pj=M[b._ks];let im=imgs[pj.file];
       if(!im){im=imgs[pj.file]=new Image();im.src=d.M.base+pj.file;}

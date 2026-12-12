@@ -61,7 +61,7 @@
 #bootSplash i:after{content:"";position:absolute;top:0;bottom:0;width:36%;border-radius:9px;background:linear-gradient(90deg,#8b5cf6,#3fa7ff,#ffd36b);animation:bootRun 1.2s ease-in-out infinite}
 @keyframes bootRun{0%{left:-40%}100%{left:104%}}
 </style>
-<title>🥷 NINJA X: Guardianes de las Tablas — con el Profe Luis · ColBolívar</title>
+<title>🥷 NINJA X: Guardianes de las Tablas</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:var(--nj-font-display)}
@@ -156,7 +156,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:var
 #tcirc{fill:none;stroke:rgba(0,200,255,.15);stroke-width:4}
 #tarc{fill:none;stroke:#00D4FF;stroke-width:5;stroke-linecap:round;stroke-dasharray:113;stroke-dashoffset:0;transition:stroke-dashoffset .1s linear,stroke .3s}
 #tnum{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:clamp(11px,2vw,15px);color:#00D4FF;text-shadow:0 0 10px #00D4FF}
-/* HUD — ninja plaque artwork (by Profe Luis) with live values placed inside
+/* HUD — ninja plaque artwork with live values placed inside
    the (transparent) interior of each plaque. The plaque already draws the
    JUGADOR/PUNTOS/NIVEL/ENEMIGOS/VIDAS labels, icons and glow, so only the
    dynamic value text is positioned on top of it. */
@@ -594,7 +594,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:var
     <div style="text-align:center;margin-bottom:clamp(4px,1.2vh,10px)">
 
 
-      <!-- GAME LOGO (artwork by Profe Luis) -->
+      <!-- GAME LOGO -->
       <div id="introTitle" class="nxl" role="img" aria-label="NINJA X: Guardianes de las Tablas">
         <img class="nxl-base" src="assets/logo-ninja-x/logo_completo.webp" alt="NINJA X: Guardianes de las Tablas" style="display:block;width:100%;height:auto;filter:drop-shadow(0 0 30px rgba(255,150,40,.5)) drop-shadow(0 0 70px rgba(255,110,30,.2)) drop-shadow(0 10px 18px rgba(0,0,0,.65))">
       </div>
@@ -755,7 +755,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:var
 
       <div class="pickHeading"><span class="pickHeadIcon">⚔️</span> ELIGE TU NINJA <span class="pickHeadIcon">⚔️</span></div>
       <div class="heroGrid" id="cgrid">
-        <div class="hcard on" data-c="mario" onclick="selChar('mario')" style="--hc1:#FF2E92;--hc2:#8A0057;--hc3:#FFB3DA">
+        <div class="hcard on" data-c="sakura" onclick="selChar('sakura')" style="--hc1:#FF2E92;--hc2:#8A0057;--hc3:#FFB3DA">
           <div class="hcardGlow"></div>
           <span class="petal p1">🌸</span><span class="petal p2">🌸</span><span class="petal p3">🌸</span>
           <div class="hcardCheck">✓</div>
@@ -764,7 +764,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:var
           <div class="hcardTag">Veloz y precisa</div>
           <div class="hcardKeys"><span>F</span> Disparo &nbsp; <span>X</span> Triple &nbsp; <span>C</span> Tajo</div>
         </div>
-        <div class="hcard" data-c="peach" onclick="selChar('peach')" style="--hc1:#FF3B44;--hc2:#5A0006;--hc3:#FFC2C5">
+        <div class="hcard" data-c="kage" onclick="selChar('kage')" style="--hc1:#FF3B44;--hc2:#5A0006;--hc3:#FFC2C5">
           <div class="hcardGlow"></div>
           <span class="ember p1">🔥</span><span class="ember p2">🔥</span><span class="ember p3">🔥</span>
           <div class="hcardCheck">✓</div>
@@ -775,7 +775,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:var
         </div>
       </div>
 
-      <!-- START BUTTON (artwork by Profe Luis) -->
+      <!-- START BUTTON -->
       <button id="btnStart" style="background:none;border:none;padding:0;margin:10px auto 0;display:block;cursor:pointer;
         animation:startPulse 1.8s ease-in-out infinite;-webkit-tap-highlight-color:transparent">
         <img src="assets/embebidas/abe821c0f3.png" alt="A jugar"
@@ -787,7 +787,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:var
         <button class="pbtn sm gh" onclick="showS(5)">ℹ️ CRÉDITOS</button>
       </div>
       <div class="brow" style="margin-top:6px">
-        <button class="pbtn sm gh" onclick="showReport()">📊 REPORTE (PROFE)</button>
+        <button class="pbtn sm gh" onclick="showReport()">📊 MI REPORTE</button>
         <button class="pbtn sm gh" id="btnMuteMenu" onclick="toggleMute()">🔊 SONIDO</button>
       </div>
       <button class="pbtn sm gh" id="achievementsButton" style="margin-top:6px" onclick="window.NinjaAchievements&&NinjaAchievements.open()">🏅 LOGROS</button>
@@ -803,7 +803,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:var
         -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
         filter:drop-shadow(3px 3px 0 rgba(0,0,0,.9)) drop-shadow(0 0 20px rgba(255,180,0,.6));
         margin-bottom:4px">🏆 CAMPEONES</div>
-      <div style="font-family:var(--nj-font-display);font-size:clamp(6px,1.2vw,9px);color:rgba(255,215,0,.6);letter-spacing:2px">NINJA X: GUARDIANES DE LAS TABLAS — COLBOLÍVAR</div>
+      <div style="font-family:var(--nj-font-display);font-size:clamp(6px,1.2vw,9px);color:rgba(255,215,0,.6);letter-spacing:2px">NINJA X: GUARDIANES DE LAS TABLAS</div>
     </div>
     <div style="border:1px solid rgba(255,200,0,.2);border-radius:8px;overflow:hidden">
       <div id="lbRows"></div>
@@ -896,16 +896,16 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:var
       <div style="text-align:center;margin:12px 0 4px">
         <div style="font-family:var(--nj-font-display);font-size:clamp(7px,1.3vw,9px);color:rgba(150,200,255,.6);letter-spacing:2px;margin-bottom:8px">CREADO POR</div>
         <div id="neonName" style="font-family:var(--nj-font-display);font-size:clamp(14px,3vw,22px);letter-spacing:3px;animation:neonPulse 1.5s ease-in-out infinite">LUIS A. AVELLANEDA</div>
-        <div style="font-family:var(--nj-font-display);font-size:clamp(7px,1.3vw,9px);color:rgba(150,200,255,.6);letter-spacing:2px;margin-top:6px">PROFE DE MATEMÁTICAS</div>
+        <div style="font-family:var(--nj-font-display);font-size:clamp(7px,1.3vw,9px);color:rgba(150,200,255,.6);letter-spacing:2px;margin-top:6px">DISEÑO Y PRODUCCIÓN</div>
       </div>
 
-      <div class="srow" style="border-color:rgba(0,200,255,.2)"><span class="sl">INSTITUCIÓN</span><span class="sv" style="color:#00FFCC">COLBOLÍVAR</span></div>
+      <div class="srow" style="border-color:rgba(0,200,255,.2)"><span class="sl">ARTE</span><span class="sv" style="color:#00FFCC">IA GENERATIVA</span></div>
       <div class="srow" style="border-color:rgba(0,200,255,.2)"><span class="sl">VERSIÓN</span><span class="sv" id="creditVer" style="color:#FFD700">2026</span></div>
 
       <!-- Animated stars row -->
       <div style="text-align:center;font-size:clamp(16px,3vw,26px);margin:8px 0;animation:paradeFloat 2s ease-in-out infinite">⭐ 🧮 ✨ 📐 ⭐</div>
 
-      <div style="font-family:var(--nj-font-display);font-size:clamp(7px,1.4vw,10px);text-align:center;animation:neonPulse2 2s ease-in-out infinite">❤️ HECHO CON AMOR PARA MIS ESTUDIANTES ❤️</div>
+      <div style="font-family:var(--nj-font-display);font-size:clamp(7px,1.4vw,10px);text-align:center;animation:neonPulse2 2s ease-in-out infinite">❤️ HECHO CON AMOR PARA APRENDER JUGANDO ❤️</div>
       <button class="pbtn gh" onclick="showS(0)" style="margin-top:14px">◀ VOLVER</button>
     </div>
   </div>

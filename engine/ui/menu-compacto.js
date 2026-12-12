@@ -1,8 +1,8 @@
 /* engine/ui — Menú principal compacto.
    Problema: el dock del menú (menu-2026.js) llegaba a 9 iconos (Ranking, Logros, Reporte, Sonido, Créditos, Historia,
    Cuenta, Legal, Progreso) en una cuadrícula de 4+4+1 con etiquetas de 8 px casi ilegibles sobre el fondo.
-   Solución: una sola fila con lo que usan los estudiantes (Ranking, Logros, Historia, Sonido) y un botón "Más" que abre
-   un panel con el resto (Reporte del profe, Cuenta, Progreso, Créditos, Legal…).
+   Solución: una sola fila con lo que más usan los jugadores (Ranking, Logros, Historia, Sonido) y un botón "Más" que abre
+   un panel con el resto (Reporte, Cuenta, Progreso, Créditos, Legal…).
    · Los botones originales se MUEVEN (no se copian): conservan sus eventos y sus módulos siguen funcionando.
    · El panel vive DENTRO de .m26-dock a propósito: progreso.js busca su botón con dock.querySelector('.njProgBtn') y,
      si no lo encontrara, crearía uno nuevo cada vez.
