@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#10152B">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Ninja ×">
+<meta name="format-detection" content="telephone=no">
+<meta name="color-scheme" content="dark">
+<link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+<script src="engine/core/webp-mapa.js?v=c09d0137"></script>
+<script src="engine/core/webp.js?v=1"></script>
+<script src="engine/core/ios-comun.js?v=1"></script>
+<script src="engine/core/offline-mundos.js?v=1"></script>
+<script src="engine/core/prioridad-carga.js?v=3"></script>
+<script src="engine/ui/portal-entrada.js?v=1"></script>
+<script src="engine/core/audio-maestro.js?v=1"></script>
+<script src="engine/core/diagnostico.js?v=2"></script>
+<script src="engine/core/compat.js?v=1"></script>
+<script src="engine/core/calidad.js?v=1"></script>
+<script src="engine/core/interpolacion.js?v=1"></script>
+<script src="engine/core/tactil.js?v=1"></script>
+<script src="engine/core/orientacion.js?v=1"></script>
+<script src="engine/core/ios-fix.js?v=4"></script>
+<script src="engine/core/movil-comun.js?v=3"></script>
+<script src="engine/core/android-fix.js?v=1"></script>
+<script src="engine/core/ajustes-controles.js?v=2"></script>
+<script src="engine/core/progreso.js?v=3"></script>
+<script src="engine/core/sw-registro.js?v=5"></script>
+<script src="engine/nube.js?v=3"></script>
+<script src="engine/legal.js?v=1"></script>
+<script src="engine/core/menu-pausa.js?v=2"></script>
+<link rel="preload" href="assets/fonts/lilita-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine/ui/fuentes.css?v=1">
+<link rel="stylesheet" href="engine/ui/tokens.css?v=1">
+<link rel="stylesheet" href="portada3d.css?v=6">
+<script src="engine/ui/fuentes.js?v=1"></script>
+<style>
+/* Pantalla de arranque: se ve al instante (antes de que cargue el resto) y la intro la toma sin saltos */
+#bootSplash{position:fixed;inset:0;z-index:2099;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(18px,4vh,34px);padding-bottom:4vh;
+ background:radial-gradient(ellipse at 50% 40%,#16204a 0%,#0a1030 48%,#050817 100%);transition:opacity .5s}
+#bootSplash.off{opacity:0;pointer-events:none}
+/* Marca compartida por la portada y la pantalla de carga de la intro (mismo tamaño y posición: el relevo no se nota).
+   La marca escrita aparece al instante; el logo ilustrado (300 KB) entra con un fundido cuando llega. */
+.nj-lw{--w:min(60vw,500px,63vh);position:relative;flex:none;width:var(--w);aspect-ratio:1475/680}
+@media(max-height:480px){.nj-lw{--w:min(48vw,380px,65vh)}}
+.nj-lw>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .6s ease;filter:drop-shadow(0 0 28px rgba(255,150,30,.5)) drop-shadow(0 8px 14px rgba(0,0,0,.65))}
+.nj-lw.ok>img{opacity:1}
+.nj-wm{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.28em;font-size:calc(var(--w)*.2);transition:opacity .6s ease;pointer-events:none}
+.nj-lw.ok>.nj-wm{opacity:0}
+.nj-wm b{font:400 1em/1 "NJ Display","Lilita One",system-ui,sans-serif;letter-spacing:.03em;white-space:nowrap;background:linear-gradient(180deg,#fff7d1 0%,#ffcb45 46%,#ff8a1e 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+ filter:drop-shadow(0 .045em 0 #4b1d86) drop-shadow(0 0 .3em rgba(255,150,30,.5))}
+.nj-wm b em{font-style:normal;margin-left:.06em;background:linear-gradient(180deg,#eaf6ff 0%,#52b6ff 55%,#7d4dff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nj-wm small{font:800 .2em/1 Inter,system-ui,sans-serif;letter-spacing:.3em;text-indent:.3em;color:#ffe3a6;opacity:.82;text-transform:uppercase;white-space:nowrap}
+.nj-pc{display:block;height:36px;margin-top:-4px}
+#bootSplash i{position:relative;display:block;width:min(56vw,360px);height:4px;border-radius:9px;background:rgba(160,190,255,.16);overflow:hidden}
+#bootSplash i:after{content:"";position:absolute;top:0;bottom:0;width:36%;border-radius:9px;background:linear-gradient(90deg,#8b5cf6,#3fa7ff,#ffd36b);animation:bootRun 1.2s ease-in-out infinite}
+@keyframes bootRun{0%{left:-40%}100%{left:104%}}
+</style>
+<title>🏆 Torneo Clásico · MUNDO 11 — NINJA X: Guardianes de las Tablas</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:var(--nj-font-display)}
+#c{display:block;position:fixed;inset:0;image-rendering:pixelated}
+.scr{position:fixed;inset:0;z-index:100;display:none;flex-direction:column;
+  align-items:center;justify-content:center;padding:16px;
+  background:radial-gradient(ellipse at 50% 38%,#18085a 0%,#05001a 100%)}
+.scr.on{display:flex}
+.card{background:linear-gradient(160deg,rgba(2,4,60,.98),rgba(0,2,38,.99));
+  border:2px solid rgba(80,140,255,.45);border-radius:12px;
+  padding:clamp(14px,2.5vw,24px);width:min(500px,96vw);
+  max-height:96vh;overflow-y:auto;display:flex;flex-direction:column;gap:12px;
+  box-shadow:0 0 70px rgba(0,40,160,.8),inset 0 1px 0 rgba(255,255,255,.07);position:relative}
+.card::before{content:'';position:absolute;top:-1px;left:12%;right:12%;height:2px;
+  background:linear-gradient(90deg,transparent,#F0A800,#CC44FF,transparent)}
+.ttl{font-size:clamp(14px,3.5vw,26px);text-align:center;line-height:1.3;
+  background:linear-gradient(180deg,#FFF 0%,#FFE040 35%,#FF8800 70%,#FF3300 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  filter:drop-shadow(3px 3px 0 rgba(0,0,0,.9))}
+.lbl{font-size:clamp(6px,1.1vw,8px);color:rgba(100,160,255,.8);letter-spacing:2px;margin-bottom:5px}
+.inp{width:100%;background:rgba(0,0,40,.85);border:2px solid rgba(0,180,255,.4);
+  border-radius:7px;padding:10px 13px;color:#FFE040;
+  font-family:var(--nj-font-display);font-size:clamp(10px,2vw,13px);outline:none;transition:.2s}
+.inp:focus{border-color:#00D4FF;box-shadow:0 0 0 3px rgba(0,210,255,.2)}
+.dgrid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.cgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.dbtn,.cbtn{background:rgba(0,0,40,.85);border:2px solid rgba(80,120,255,.35);
+  border-radius:9px;padding:9px 7px;cursor:pointer;text-align:center;transition:.13s}
+.dbtn:hover,.cbtn:hover{border-color:rgba(0,200,255,.7);transform:translateY(-2px)}
+.dbtn.on,.cbtn.on{border-color:#FFD700;background:rgba(0,40,80,.9);box-shadow:0 0 14px rgba(255,215,0,.35)}
+.dname{font-size:clamp(7px,1.4vw,10px);color:#FFF;display:block;margin-bottom:3px}
+.ddesc{font-size:clamp(5.5px,1.1vw,7.5px);color:rgba(140,170,220,.7)}
+.cname{font-size:clamp(6px,1.1vw,8px);color:#FFD700;margin-top:3px}
+.pbtn{width:100%;padding:12px;background:linear-gradient(135deg,#0040AA,#0022CC,#0040AA);
+  border:2px solid #00AAFF;border-radius:9px;color:#FFF;font-family:var(--nj-font-display);
+  font-size:clamp(10px,2vw,13px);cursor:pointer;letter-spacing:1px;
+  box-shadow:0 5px 0 #001166,0 0 28px rgba(0,100,255,.3);
+  transition:.12s;position:relative;overflow:hidden}
+.pbtn::before{content:'';position:absolute;top:0;left:-100%;width:55%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.13),transparent);
+  animation:shine 3s ease-in-out infinite}
+@keyframes shine{0%{left:-100%}50%,100%{left:160%}}
+.pbtn:hover{transform:translateY(-3px);box-shadow:0 8px 0 #001166,0 0 45px rgba(0,150,255,.5)}
+.pbtn:active{transform:translateY(2px);box-shadow:0 2px 0 #001166}
+.pbtn.gr{background:linear-gradient(135deg,#003A18,#005522,#003A18);border-color:#00FF88;box-shadow:0 5px 0 #001A0A,0 0 28px rgba(0,255,100,.2)}
+.pbtn.sm{font-size:clamp(8px,1.5vw,10px);padding:9px;flex:1}
+.pbtn.gh{background:transparent;border-color:rgba(100,130,200,.4);color:rgba(150,185,225,.8);box-shadow:none}
+.pbtn.gh:hover{border-color:rgba(0,200,255,.7);background:rgba(0,20,60,.5)}
+.brow{display:flex;gap:7px}
+.srow{display:flex;justify-content:space-between;align-items:center;
+  background:rgba(0,0,30,.65);border:1px solid rgba(0,80,180,.2);border-radius:7px;padding:7px 11px}
+.sl{font-size:clamp(5.5px,1.1vw,8px);color:rgba(100,150,200,.7);letter-spacing:1px}
+.sv{font-size:clamp(9px,1.8vw,12px);color:#FFD700}
+/* question panel — compact floating top-left */
+#qpanel{position:fixed;left:50%;top:58px;transform:translate(-50%,-160%);
+  width:min(360px,86vw);background:linear-gradient(160deg,rgba(2,2,65,.86),rgba(1,1,42,.9));
+  border:2px solid rgba(0,180,255,.65);border-radius:12px;
+  padding:7px 9px 9px;box-shadow:0 4px 26px rgba(0,150,255,.4),inset 0 1px 0 rgba(255,255,255,.1);
+  transition:transform .3s cubic-bezier(.34,1.3,.64,1);z-index:150;display:none;
+  backdrop-filter:blur(5px)}
+#qpanel.on{display:block;transform:translate(-50%,0)}
+@media(min-height:680px){#qpanel{top:66px}}
+/* blue ninja banner framing the multiplication expression */
+#qexprWrap{position:relative;margin:2px auto 6px;width:100%;max-width:300px;aspect-ratio:760/253}
+#qexprWrap::before{content:"";position:absolute;inset:0;
+  background-image:url('assets/embebidas/ac80e81a94.png');
+  background-size:100% 100%;background-repeat:no-repeat;pointer-events:none}
+#qexprWrap>#qexpr{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;margin:0}
+#qpanel.bonus{border-color:rgba(255,200,0,.8);box-shadow:0 4px 30px rgba(255,180,0,.5)}
+.qctx{font-size:clamp(5px,.9vw,7px);color:rgba(0,220,255,.8);letter-spacing:1px;text-align:center;margin-bottom:3px}
+.qctx.bonus{color:#FFD700}
+#qexpr{text-align:center;font-size:clamp(15px,3.4vw,24px);color:#FFF;letter-spacing:1.5px;text-shadow:0 0 16px rgba(0,200,255,.6),2px 2px 0 rgba(0,0,0,.8)}
+.qnum{color:#FFF}.qop{color:#00D4FF;text-shadow:0 0 14px #00D4FF}
+.qeq{color:rgba(150,180,255,.6)}.qmark{color:#FFD700;animation:qp .7s ease-in-out infinite;text-shadow:0 0 18px #FFD700}
+@keyframes qp{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+#agrid{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+@media(max-width:560px){#agrid{grid-template-columns:repeat(2,1fr);gap:8px}}
+.ans{background:linear-gradient(160deg,rgba(0,20,60,.92),rgba(0,10,42,.95));
+  border:2px solid rgba(0,180,255,.4);border-radius:8px;padding:9px 4px;
+  color:#FFF;font-family:var(--nj-font-display);font-size:clamp(11px,2.1vw,15px);
+  cursor:pointer;text-align:center;transition:.1s;
+  box-shadow:0 3px 0 rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.09);position:relative}
+.ans-wide{font-size:clamp(8.5px,1.6vw,11.5px);letter-spacing:0}
+.ans .kh{position:absolute;top:2px;right:3px;font-size:clamp(4px,.7vw,6px);color:rgba(100,155,255,.5)}
+.ans:hover,.ans.kf{transform:translateY(-3px);border-color:#00D4FF;box-shadow:0 6px 0 rgba(0,0,0,.5),0 0 14px rgba(0,200,255,.4)}
+.ans.ok{background:rgba(0,50,18,.95)!important;border-color:#00FF88!important;color:#00FF88!important;box-shadow:0 3px 0 rgba(0,0,0,.5),0 0 20px rgba(0,255,100,.6)!important}
+.ans.bad{background:rgba(50,0,10,.95)!important;border-color:#FF2244!important;color:#FF2244!important;box-shadow:0 3px 0 rgba(0,0,0,.5),0 0 16px rgba(255,30,60,.5)!important}
+/* timer ring */
+#tring{position:fixed;top:58px;right:8px;width:clamp(36px,6vw,48px);height:clamp(36px,6vw,48px);display:none;z-index:151}
+#tring.on{display:block}
+#tsvg{width:100%;height:100%;transform:rotate(-90deg)}
+#tcirc{fill:none;stroke:rgba(0,200,255,.15);stroke-width:4}
+#tarc{fill:none;stroke:#00D4FF;stroke-width:5;stroke-linecap:round;stroke-dasharray:113;stroke-dashoffset:0;transition:stroke-dashoffset .1s linear,stroke .3s}
+#tnum{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:clamp(11px,2vw,15px);color:#00D4FF;text-shadow:0 0 10px #00D4FF}
+/* HUD — ninja plaque artwork with live values placed inside
+   the (transparent) interior of each plaque. The plaque already draws the
+   JUGADOR/PUNTOS/NIVEL/ENEMIGOS/VIDAS labels, icons and glow, so only the
+   dynamic value text is positioned on top of it. */
+#hud{position:fixed;top:4px;left:50%;transform:translateX(-50%);z-index:90;
+  width:min(94vw,760px);aspect-ratio:2161/216;display:none;pointer-events:none}
+#hud.on{display:block}
+#hudFrame{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;
+  filter:drop-shadow(0 3px 8px rgba(0,0,0,.6))}
+.hval{position:absolute;font-family:var(--nj-font-display);color:#00D4FF;text-align:center;
+  text-shadow:0 0 8px rgba(0,212,255,.9),1px 1px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000;
+  display:flex;align-items:center;justify-content:center;line-height:1}
+#hName{left:7.5%;width:17.5%;top:44%;height:36%;font-size:clamp(6px,1.15vw,9px)}
+#hScore{left:29%;width:16%;top:44%;height:36%;font-size:clamp(7px,1.3vw,10px)}
+#hLevel{left:51%;width:8%;top:44%;height:36%;font-size:clamp(8px,1.6vw,12px)}
+#hQ{left:66.5%;width:9.5%;top:44%;height:36%;font-size:clamp(7px,1.4vw,11px)}
+#hLives{left:79.5%;width:15%;top:44%;height:36%;font-size:clamp(7px,1.3vw,10px)}
+.hchip{background:linear-gradient(135deg,rgba(0,0,80,.95),rgba(0,0,55,.98));border:1px solid rgba(0,180,255,.35);border-radius:6px;padding:3px 9px;display:flex;flex-direction:column;align-items:center;gap:1px;
+  box-shadow:0 0 8px rgba(0,100,255,.2),inset 0 1px 0 rgba(255,255,255,.06)}
+.hlbl{font-size:clamp(4.5px,.85vw,6px);color:rgba(100,155,255,.65);letter-spacing:1px}
+@keyframes scoreFlash{0%{transform:scale(1.4);color:#FFD700}50%{transform:scale(1.2);color:#FFFF00}100%{transform:scale(1);color:#FFD700}}
+.score-bump{animation:scoreFlash .35s ease-out forwards}
+@keyframes streakPulse{0%{transform:scale(1.3);color:#FF44FF}100%{transform:scale(1);color:#CC44FF}}
+.streak-pulse{animation:streakPulse .4s ease-out forwards}
+.hsp{flex:1}
+/* level banner */
+#banner{position:fixed;inset:0;z-index:300;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;background:rgba(0,0,15,.9);backdrop-filter:blur(6px);
+  opacity:0;pointer-events:none;transition:opacity .28s}
+#banner.on{opacity:1;pointer-events:auto}
+.bntitle{font-size:clamp(22px,6vw,52px);text-align:center;line-height:1.2;
+  background:linear-gradient(180deg,#FFF 0%,#FFE040 40%,#FF8000 75%,#FF3300 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  filter:drop-shadow(4px 4px 0 rgba(0,0,0,.9));margin-bottom:8px}
+.bnsub{font-size:clamp(8px,1.6vw,13px);color:#FFD700;text-shadow:2px 2px 0 #000;margin-bottom:8px}
+.bntip{font-size:clamp(6.5px,1.2vw,9px);color:rgba(150,200,255,.65);background:rgba(0,0,45,.75);
+  border:1px solid rgba(0,150,255,.3);border-radius:6px;padding:7px 14px;margin-bottom:14px;
+  text-align:center;line-height:2}
+.bngo{font-size:clamp(8px,1.5vw,11px);color:rgba(200,225,255,.55);animation:blk .8s steps(2) infinite}
+@keyframes blk{0%,100%{opacity:1}50%{opacity:.15}}
+/* flash fx */
+.sflash{position:fixed;inset:0;pointer-events:none;z-index:400;opacity:0;transition:opacity .08s}
+/* pfx/tfx */
+.pfx{position:fixed;pointer-events:none;z-index:500;border-radius:50%}
+@keyframes pfxA{to{transform:translate(var(--tx),var(--ty)) scale(0);opacity:0}}
+.pfx{animation:pfxA var(--d,.65s) ease-out forwards}
+/* Impact shockwave ring — a quick expanding ring on solid hits, so a shot
+   connecting reads as a real impact instead of just particles scattering */
+.shockwave{position:fixed;pointer-events:none;z-index:499;border-radius:50%;
+  border:3px solid var(--sc,#FF6600);transform:translate(-50%,-50%) scale(0);
+  animation:shockA .32s ease-out forwards}
+@keyframes shockA{0%{transform:translate(-50%,-50%) scale(0);opacity:.9}100%{transform:translate(-50%,-50%) scale(1);opacity:0}}
+.tfx{position:fixed;pointer-events:none;z-index:500;font-family:var(--nj-font-display);text-shadow:2px 2px 0 #000,0 0 14px currentColor}
+@keyframes tfxA{0%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-80px) scale(.8)}}
+.tfx{animation:tfxA var(--d,.9s) ease-out forwards}
+@keyframes cff{to{transform:translate(var(--cx),var(--cy)) rotate(720deg) scale(0);opacity:0}}
+@keyframes neonSlide{0%{background-position:0%}100%{background-position:200%}}
+@keyframes neonPulse{
+  0%,100%{color:#00FFFF;text-shadow:0 0 8px #00FFFF,0 0 20px #00AAFF,0 0 40px #0066FF}
+  33%{color:#FF00FF;text-shadow:0 0 8px #FF00FF,0 0 20px #CC00CC,0 0 40px #990099}
+  66%{color:#FFD700;text-shadow:0 0 8px #FFD700,0 0 20px #FFAA00,0 0 40px #FF7700}
+}
+@keyframes neonPulse2{
+  0%,100%{color:#FF4488;text-shadow:0 0 6px #FF4488,0 0 14px #FF0066}
+  50%{color:#FF88BB;text-shadow:0 0 10px #FF88BB,0 0 22px #FF4488}
+}
+/* mobile — botones táctiles compactos, con brillo y movibles */
+#mctl{position:fixed;inset:0;display:none;z-index:95;pointer-events:none;--mbs:clamp(52px,15vh,76px)}
+#mctl.on{display:block}
+.mbt{position:absolute;width:var(--mbs);height:var(--mbs);transform:translate(-50%,-50%);border-radius:50%;
+  border:3px solid rgba(0,225,255,.8);
+  background:radial-gradient(circle at 35% 28%,rgba(150,225,255,.6),rgba(8,28,92,.82) 64%);
+  box-shadow:0 0 12px rgba(0,200,255,.5),inset 0 0 14px rgba(255,255,255,.2),0 5px 12px rgba(0,0,0,.55);
+  color:#fff;font-size:calc(var(--mbs)*.42);line-height:1;display:flex;align-items:center;justify-content:center;
+  text-shadow:0 0 8px rgba(0,229,255,.9),0 2px 3px rgba(0,0,0,.7);
+  pointer-events:all;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
+  -webkit-tap-highlight-color:transparent;opacity:.8;padding:0;
+  transition:transform .08s,box-shadow .08s,background .08s,opacity .08s,border-color .08s}
+.mbt.mjump{border-color:rgba(90,255,150,.85);background:radial-gradient(circle at 35% 28%,rgba(170,255,200,.55),rgba(0,70,40,.82) 64%);box-shadow:0 0 12px rgba(0,255,130,.5),inset 0 0 14px rgba(255,255,255,.2),0 5px 12px rgba(0,0,0,.55)}
+.mbt.matk{border-color:rgba(255,90,100,.9);background:radial-gradient(circle at 35% 28%,rgba(255,180,170,.6),rgba(110,0,30,.85) 64%);box-shadow:0 0 12px rgba(255,60,80,.55),inset 0 0 14px rgba(255,255,255,.2),0 5px 12px rgba(0,0,0,.55)}
+.mbt.mpower{border-color:rgba(220,120,255,.9);background:radial-gradient(circle at 35% 28%,rgba(245,200,255,.65),rgba(70,18,120,.88) 64%);box-shadow:0 0 12px rgba(190,90,255,.55),inset 0 0 14px rgba(255,255,255,.2),0 5px 12px rgba(0,0,0,.55)}
+.mbt.down{opacity:1;transform:translate(-50%,-50%) scale(1.13);border-color:#fff;
+  background:radial-gradient(circle at 50% 45%,#fff,#8fecff 34%,rgba(0,130,255,.9) 82%);
+  box-shadow:0 0 22px #00e5ff,0 0 52px rgba(0,229,255,.85),inset 0 0 20px rgba(255,255,255,.75);text-shadow:0 0 10px #0077ff}
+.mbt.mjump.down{background:radial-gradient(circle at 50% 45%,#fff,#a6ffc6 34%,rgba(0,200,100,.9) 82%);box-shadow:0 0 22px #00ff88,0 0 52px rgba(0,255,136,.85),inset 0 0 20px rgba(255,255,255,.75)}
+.mbt.matk.down{background:radial-gradient(circle at 50% 45%,#fff,#ffb0a8 34%,rgba(255,40,60,.92) 82%);box-shadow:0 0 22px #ff3355,0 0 52px rgba(255,51,85,.85),inset 0 0 20px rgba(255,255,255,.75)}
+.mbt.mpower.down{background:radial-gradient(circle at 50% 45%,#fff,#f2b0ff 34%,rgba(150,40,255,.94) 82%);box-shadow:0 0 22px #d45cff,0 0 52px rgba(180,70,255,.85),inset 0 0 20px rgba(255,255,255,.75)}
+#mctl.edit .mbt{border-style:dashed;border-color:#FFD700;opacity:.95}
+.mbt.drag{opacity:1;transform:translate(-50%,-50%) scale(1.2);border:3px dashed #FFD700;box-shadow:0 0 26px #FFD700,0 0 60px rgba(255,215,0,.7)}
+.mbedit{position:absolute;bottom:8px;pointer-events:all;touch-action:manipulation;z-index:2;
+  font-family:var(--nj-font-display);font-size:11px;color:#FFD700;padding:10px 12px;min-height:44px;
+  background:rgba(20,15,0,.85);border:2px solid rgba(255,215,0,.7);border-radius:10px;opacity:.75;
+  -webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+#mbEdit{left:50%;transform:translateX(-50%)}
+#mbReset{left:calc(50% + 70px);display:none}
+#mctl.edit #mbEdit{opacity:1;background:rgba(80,60,0,.95)}
+#mctl.edit #mbReset{display:block}
+/* result / LB */
+#S3,#S4,#SWIN{background:radial-gradient(ellipse at 50% 35%,#100030,#020210)}
+.stars-row{display:flex;justify-content:center;gap:10px;margin:4px 0}
+.si{font-size:clamp(18px,3.8vw,30px);filter:grayscale(1) brightness(.3);transition:.4s}
+.si.on{filter:none;animation:stp .5s cubic-bezier(.34,1.56,.64,1) forwards}
+@keyframes stp{0%{transform:scale(0)}100%{transform:scale(1)}}
+#S1{background:radial-gradient(ellipse at 50% 35%,#1A1000,#020210)}
+.lbcard{background:linear-gradient(145deg,rgba(10,10,45,.97),rgba(5,5,30,.99));border:1px solid rgba(255,200,0,.35);border-radius:12px;padding:clamp(14px,2.5vw,22px);width:min(600px,96vw);max-height:90vh;overflow-y:auto;display:flex;flex-direction:column;gap:8px;position:relative}
+.lbcard::before{content:'';position:absolute;top:-1px;left:15%;right:15%;height:2px;background:linear-gradient(90deg,transparent,#FFD700,transparent)}
+.lbtitle{font-size:clamp(16px,3.5vw,28px);color:#FFD700;text-align:center;text-shadow:0 0 18px rgba(255,200,0,.5)}
+.lbrow{display:flex;align-items:center;gap:10px;background:rgba(0,0,30,.6);border:1px solid rgba(0,80,180,.2);border-radius:7px;padding:10px 14px}
+.lbrow.me{border-color:rgba(0,200,255,.5);background:rgba(0,35,75,.5)}
+.lbrk{font-size:clamp(12px,2.2vw,17px);min-width:32px;text-align:center}
+.lbrk.g{color:#FFD700;text-shadow:0 0 8px rgba(255,200,0,.7)}.lbrk.s{color:#CCC}.lbrk.b{color:#CD7F32}
+.lbnm{flex:1;font-size:clamp(11px,2vw,16px);color:rgba(180,210,255,.9);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lbsc{font-size:clamp(12px,2.2vw,17px);color:#FFD700}
+::-webkit-scrollbar{width:3px}::-webkit-scrollbar-track{background:rgba(0,0,30,.5)}::-webkit-scrollbar-thumb{background:rgba(0,180,255,.3);border-radius:2px}
+/* Intro animations */
+@keyframes titlePulse{0%,100%{filter:drop-shadow(0 0 18px rgba(255,150,0,.5)) drop-shadow(4px 4px 0 rgba(0,0,0,.9))}50%{filter:drop-shadow(0 0 36px rgba(255,180,0,.9)) drop-shadow(4px 4px 0 rgba(0,0,0,.9))}}
+@keyframes paradeFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes starFloat{0%,100%{transform:translateY(0) rotate(0deg);opacity:1}50%{transform:translateY(-12px) rotate(180deg);opacity:.7}}
+/* extra life bubble */
+#lifeOffer{position:fixed;bottom:185px;right:14px;z-index:210;
+  background:linear-gradient(135deg,rgba(0,60,20,.97),rgba(0,40,10,.98));
+  border:2px solid #00FF88;border-radius:10px;padding:8px 12px;
+  box-shadow:0 0 22px rgba(0,255,100,.5);display:none;max-width:220px;cursor:pointer}
+#lifeOffer.on{display:block;animation:lifePop .4s cubic-bezier(.34,1.56,.64,1)}
+@keyframes lifePop{from{transform:scale(0) translateX(60px)}to{transform:scale(1) translateX(0)}}
+.lo-title{font-size:clamp(7px,1.4vw,9px);color:#00FF88;margin-bottom:4px}
+.lo-q{font-size:clamp(14px,2.8vw,20px);color:#FFF;text-align:center;margin:4px 0}
+.lo-btn{display:flex;gap:5px;margin-top:5px}
+.lo-b{flex:1;padding:6px 4px;border-radius:6px;border:2px solid;cursor:pointer;font-family:var(--nj-font-display);font-size:clamp(8px,1.5vw,11px);text-align:center;transition:.1s}
+.lo-b.yes{background:rgba(0,50,18,.9);border-color:#00FF88;color:#00FF88}
+.lo-b.no{background:rgba(30,0,8,.9);border-color:#FF4466;color:#FF4466}
+.lo-b:hover{transform:translateY(-2px)}
+
+/* Mini leaderboard — BIGGER & CLEARER */
+#miniLB{position:fixed;top:52px;right:8px;z-index:89;
+  background:linear-gradient(160deg,rgba(0,0,50,.95),rgba(0,0,30,.97));
+  border:2px solid rgba(255,200,0,.5);border-radius:10px;
+  padding:7px 10px;min-width:175px;max-width:205px;
+  box-shadow:0 0 20px rgba(255,200,0,.25),0 4px 20px rgba(0,0,0,.7);display:none}
+#miniLB.on{display:none!important}
+.mlb-title{font-size:8px;color:#FFD700;letter-spacing:2px;text-align:center;margin-bottom:5px;
+  border-bottom:1px solid rgba(255,200,0,.3);padding-bottom:4px;
+  text-shadow:0 0 10px rgba(255,215,0,.6)}
+.mlb-row{display:flex;align-items:center;gap:5px;padding:3px 0;border-bottom:1px solid rgba(255,255,255,.04)}
+.mlb-row.me-row{background:rgba(0,180,255,.15);border-radius:5px;padding:3px 5px;margin:0 -4px;border-color:rgba(0,200,255,.3)}
+.mlb-rank{font-size:9px;min-width:18px;color:rgba(255,200,0,.9)}
+.mlb-name{font-size:8px;flex:1;color:rgba(200,230,255,.95);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mlb-score{font-size:9px;color:#FFD700;text-shadow:0 0 8px rgba(255,215,0,.5)}
+/* Pause overlay */
+#pauseOverlay{position:fixed;inset:0;z-index:800;background:rgba(0,0,20,.88);
+  backdrop-filter:blur(8px);display:none;flex-direction:column;
+  align-items:center;justify-content:center;gap:20px}
+#pauseOverlay.on{display:flex}
+#fxVolumeControl{display:flex;align-items:center;gap:10px;margin-top:12px;color:rgba(160,205,255,.8);font:clamp(7px,1.3vw,9px) var(--nj-font-display)}
+#fxMusicVolume{width:min(220px,48vw);accent-color:#00D4FF}
+.pause-title{font-size:clamp(28px,6vw,52px);color:#FFD700;
+  text-shadow:0 0 30px rgba(255,215,0,.8),4px 4px 0 rgba(0,0,0,.9);
+  animation:pausePulse 1.5s ease-in-out infinite}
+@keyframes pausePulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+.pause-sub{font-size:clamp(9px,1.8vw,13px);color:rgba(200,230,255,.8);letter-spacing:2px}
+/* Pause HUD button */
+#pauseBtn{position:fixed;top:5px;right:8px;z-index:300;
+  background:rgba(0,0,40,.85);border:1px solid rgba(0,200,255,.4);
+  border-radius:6px;padding:3px 7px;cursor:pointer;display:none;
+  font-family:var(--nj-font-display);font-size:8px;color:#00D4FF;
+  box-shadow:0 0 10px rgba(0,200,255,.2)}
+#pauseBtn.on{display:block}
+/* Hard mode transition */
+#hardTransition{position:fixed;inset:0;z-index:900;display:none;
+  flex-direction:column;align-items:center;justify-content:center;
+  background:radial-gradient(ellipse at center,#2a0000,#0a0000);overflow:hidden}
+#hardTransition.on{display:flex}
+.ht-fire{font-size:clamp(60px,12vw,100px);animation:htFire .4s ease-in-out infinite alternate}
+@keyframes htFire{from{transform:scale(1) rotate(-3deg)}to{transform:scale(1.1) rotate(3deg)}}
+.ht-title{font-size:clamp(18px,5vw,42px);text-align:center;line-height:1.3;
+  background:linear-gradient(180deg,#FFFF00 0%,#FF8800 50%,#FF0000 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  filter:drop-shadow(0 0 20px rgba(255,100,0,.8));margin:16px 0}
+.ht-sub{font-size:clamp(10px,2.2vw,16px);color:#FFD700;text-align:center;margin-bottom:20px;
+  text-shadow:0 0 15px rgba(255,215,0,.7)}
+.ht-countdown{font-size:clamp(36px,8vw,72px);color:#FF4444;
+  text-shadow:0 0 30px rgba(255,0,0,.9),4px 4px 0 #000}
+/* Sky power item */
+.sky-power{position:fixed;z-index:500;pointer-events:none;font-size:32px;
+  filter:drop-shadow(0 0 12px rgba(255,215,0,.9));
+  animation:skyPowerFloat linear forwards}
+@keyframes skyPowerFloat{from{opacity:1}to{opacity:0.8}}
+
+/* ── POWER CHOOSER PANEL ── */
+#powerChooser{position:fixed;bottom:90px;left:50%;transform:translateX(-50%) translateY(30px);
+  z-index:999;background:linear-gradient(160deg,rgba(2,4,60,.97),rgba(0,2,40,.99));
+  border:2px solid rgba(255,215,0,.6);border-radius:14px;
+  padding:10px 12px 12px;width:min(520px,94vw);
+  box-shadow:0 0 60px rgba(255,160,0,.4),0 8px 32px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.08);
+  display:none;transition:transform .3s cubic-bezier(.34,1.56,.64,1),opacity .25s}
+#powerChooser.on{display:block;transform:translateX(-50%) translateY(0);animation:chooserPop .35s cubic-bezier(.34,1.56,.64,1)}
+@keyframes chooserPop{0%{transform:translateX(-50%) scale(.6) translateY(30px);opacity:0}100%{transform:translateX(-50%) scale(1) translateY(0);opacity:1}}
+.pc-title{font-family:var(--nj-font-display);font-size:clamp(7px,1.3vw,9px);color:#FFD700;text-align:center;
+  letter-spacing:2px;margin-bottom:8px;text-shadow:0 0 12px rgba(255,200,0,.6)}
+.pc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.pc-btn{background:linear-gradient(135deg,rgba(0,0,50,.9),rgba(0,0,30,.95));
+  border:2px solid rgba(80,120,255,.4);border-radius:10px;
+  padding:8px 6px;cursor:pointer;text-align:center;transition:.12s;
+  font-family:var(--nj-font-display);position:relative;overflow:hidden}
+.pc-btn:hover{transform:translateY(-3px) scale(1.04);border-color:#FFD700;
+  box-shadow:0 6px 24px rgba(255,200,0,.5)}
+.pc-btn:active{transform:translateY(0) scale(.97)}
+.pc-emoji{font-size:clamp(20px,3.5vw,28px);display:block;margin-bottom:3px;
+  filter:drop-shadow(0 0 8px currentColor)}
+.pc-name{font-size:clamp(5px,.9vw,7px);color:#FFFFFF;display:block;margin-bottom:2px;letter-spacing:1px}
+.pc-desc{font-size:clamp(4px,.75vw,5.5px);color:rgba(140,180,255,.7);line-height:1.4}
+.pc-btn.gold{border-color:rgba(255,215,0,.7);background:linear-gradient(135deg,rgba(40,30,0,.9),rgba(20,15,0,.95))}
+.pc-btn.red{border-color:rgba(255,60,60,.7);background:linear-gradient(135deg,rgba(40,0,0,.9),rgba(20,0,0,.95))}
+.pc-btn.cyan{border-color:rgba(0,200,255,.7);background:linear-gradient(135deg,rgba(0,20,40,.9),rgba(0,10,25,.95))}
+.pc-timer{height:4px;background:rgba(0,0,0,.4);border-radius:2px;margin-top:8px;overflow:hidden}
+.pc-timer-fill{height:100%;background:linear-gradient(90deg,#FFD700,#FF8800);border-radius:2px;
+  transition:width .1s linear;box-shadow:0 0 6px rgba(255,180,0,.7)}
+
+/* ── VISUAL IMPROVEMENTS ── */
+/* Power pills row below HUD */
+#powerPills{position:fixed;top:44px;left:50%;transform:translateX(-50%);
+  z-index:92;display:none;flex-direction:row;gap:4px;flex-wrap:wrap;
+  justify-content:center;pointer-events:none;max-width:80vw}
+#powerPills.on{display:flex}
+.ppill{font-family:var(--nj-font-display);font-size:clamp(5px,.9vw,7px);
+  border-radius:20px;padding:3px 7px;border:1px solid;
+  display:flex;align-items:center;gap:3px;
+  animation:pillPop .25s cubic-bezier(.34,1.56,.64,1) forwards}
+@keyframes pillPop{from{transform:scale(0)}to{transform:scale(1)}}
+
+/* GD mode distance bar */
+#gdBar{position:fixed;bottom:76px;left:50%;transform:translateX(-50%);
+  width:min(340px,70vw);height:8px;border-radius:4px;
+  background:rgba(0,0,0,.5);border:1px solid rgba(0,255,200,.3);
+  z-index:202;display:none;overflow:hidden}
+#gdBar.on{display:block}
+#gdBarFill{height:100%;border-radius:4px;width:0%;
+  background:linear-gradient(90deg,#00FFCC,#00FF88,#FFD700);
+  transition:width .1s linear;box-shadow:0 0 8px rgba(0,255,200,.6)}
+
+/* Answer button flash effect */
+.ans.ok{animation:ansOkFlash .5s ease-out!important}
+@keyframes ansOkFlash{
+  0%{transform:scale(1.12);box-shadow:0 0 30px rgba(0,255,100,.9)!important}
+  100%{transform:scale(1);box-shadow:0 0 20px rgba(0,255,100,.6)!important}
+}
+
+/* Combo text bigger pop */
+@keyframes comboMega{
+  0%{transform:scale(0) rotate(-8deg);opacity:0}
+  60%{transform:scale(1.2) rotate(2deg);opacity:1}
+  100%{transform:scale(1) rotate(0);opacity:1}
+}
+
+/* HUD lives pulse on change */
+@keyframes livePulse{
+  0%{transform:scale(1.4);filter:drop-shadow(0 0 8px #FF4466)}
+  100%{transform:scale(1);filter:none}
+}
+.life-pulse{animation:livePulse .4s ease-out forwards}
+
+/* God mode icon tooltip */
+#godIcon::after{content:'★ 2319';position:absolute;right:0;bottom:20px;
+  font-size:8px;color:rgba(255,215,0,.6);white-space:nowrap;opacity:0;
+  font-family:var(--nj-font-display);transition:opacity .3s;pointer-events:none}
+#godIcon:hover::after{opacity:0.5}
+</style>
+<link rel="stylesheet" href="engine/ui/menu-2026.css?v=4">
+<link rel="stylesheet" href="engine/ui/perfil-2026.css?v=1">
+<link rel="stylesheet" href="engine/ui/perfil-pro.css?v=1">
+<link rel="stylesheet" href="engine/ui/paneles-2026.css?v=1">
+<link rel="stylesheet" href="engine/ui/logros-2026.css?v=1">
+<link rel="stylesheet" href="engine/ui/resultados-2026.css?v=2">
+<link rel="stylesheet" href="engine/ui/escena-2026.css?v=5">
+<link rel="stylesheet" href="engine/ui/ninjas-fx-2026.css?v=1">
+<link rel="stylesheet" href="engine/ui/carga-2026.css?v=1">
+<link rel="stylesheet" href="engine/ui/interaccion-2026.css?v=1">
+<link rel="stylesheet" href="engine/ui/coreografia-2026.css?v=1b">
+<link rel="stylesheet" href="engine/ui/rendimiento-2026.css?v=2">
+<link rel="stylesheet" href="engine/ui/logo-ninjax.css?v=1">
+<link rel="stylesheet" href="engine/ui/transicion-2026.css?v=1">
+<link rel="stylesheet" href="engine/ui/iconos-2026.css?v=1b">
+<link rel="stylesheet" href="engine/ui/cambio-2026.css?v=1">
+<link rel="stylesheet" href="engine/ui/menu-compacto.css?v=1">
+<link rel="stylesheet" href="engine/ui/jugar-2026.css?v=1">
+<link rel="stylesheet" href="engine/ui/portada-pro.css?v=1">
+<link rel="stylesheet" href="engine/ui/heroe-escena-2026.css?v=1">
+<link rel="stylesheet" href="engine/ui/gancho-2026.css?v=1">
+<style id="n11-css">
+/* MUNDO 11 · Torneo Clásico — la partida original por fases y niveles, como página propia (no es el index del juego) */
+#S0{display:none!important}
+#n11Inicio{position:fixed;inset:0;z-index:10000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;text-align:center;color:#fff;
+ background:radial-gradient(ellipse at 50% 0%,#5a2a2a 0%,#2a0c1e 45%,#0b0410 100%);overflow:auto}
+#n11Inicio.off{display:none}
+#n11Inicio .k{font-family:var(--nj-font-display,'Lilita One',sans-serif);letter-spacing:.2em;color:#ff9a6a;font-size:clamp(12px,2.2vw,16px)}
+#n11Inicio h1{font-family:var(--nj-font-display,'Lilita One',sans-serif);font-weight:400;margin:0;font-size:clamp(34px,8vw,68px);line-height:1.02;color:#ffc24a;text-shadow:0 4px 0 #8a3a12,0 0 30px rgba(255,140,60,.45)}
+#n11Inicio p{margin:0;max-width:34em;color:#e9d6c8;font-size:clamp(13px,2.4vw,17px);line-height:1.5}
+#n11Inicio .info{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:2px 0 6px}
+#n11Inicio .chip{padding:5px 12px;border-radius:99px;background:rgba(255,255,255,.08);border:1px solid rgba(255,190,120,.35);font-size:12px;font-weight:700}
+#n11Inicio .fila{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+#n11Inicio .pbtn{min-width:200px}
+#n11Inicio .sec{background:none;border:0;color:#d9b8a4;text-decoration:underline;font:inherit;font-size:13px;cursor:pointer;padding:8px}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<!-- ADMIN LOCK — subtle bottom-right corner -->
+<div id="adminLock" onclick="_handleGodIconClick()" title="" style="
+  position:fixed;bottom:8px;right:10px;
+  z-index:9999;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;
+  opacity:0.08;transition:opacity .4s;user-select:none">
+  <div style="font-size:16px">🔒</div>
+</div>
+<style>
+#adminLock:hover{opacity:0.35}
+</style>
+<div id="miniLB">
+  <div class="mlb-title">🏆 RECORDS</div>
+  <div id="mlbRows"></div>
+</div>
+<div class="sflash" id="redFlash" style="background:radial-gradient(circle,rgba(255,0,50,.65),transparent 65%)"></div>
+<div class="sflash" id="greenFlash" style="background:radial-gradient(circle,rgba(0,255,100,.28),transparent 65%)"></div>
+
+<!-- HUD -->
+<div id="hud">
+  <img id="hudFrame" src="assets/embebidas/4974b0dc1d.webp" alt="">
+  <span class="hval" id="hName">---</span>
+  <span class="hval" id="hScore" style="color:#FFD700">0</span>
+  <span class="hval" id="hLevel">1</span>
+  <span class="hval" id="hQ">0/15</span>
+  <span class="hval" id="hLives" style="color:#FF6688;font-size:clamp(6px,1.2vw,9px)">❤❤❤❤</span>
+  <!-- streak is a bonus indicator, not part of the plaque art — small floating badge -->
+  <div class="hchip" id="streakChip" style="position:absolute;left:96%;top:8%;border-color:rgba(204,68,255,.4);
+    padding:2px 6px;transform:scale(.8);transform-origin:left top;pointer-events:none">
+    <span class="hlbl">RACHA</span><span class="hval" id="hStreak" style="position:static;color:#CC44FF">×0</span>
+  </div>
+</div>
+<!-- Power pills (active power-ups row) -->
+<div id="powerPills"></div>
+<!-- GD mode distance bar -->
+<div id="gdBar"><div id="gdBarFill"></div></div>
+
+<!-- LEVEL BANNER -->
+<div id="banner">
+  <div class="bntitle" id="bnTitle">MUNDO 1</div>
+  <div class="bnsub" id="bnSub">Tablas del ×2 y ×3</div>
+  <div class="bntip" id="bnTip">← → / A D  MOVER &nbsp;|&nbsp; ↑ / W / ESPACIO  SALTAR<br>
+    <span style="color:#FF9944">F / CTRL</span> &nbsp;⚔️ DISPARO &nbsp;(mant. ↑/↓ = ángulo)<br>
+    <span style="color:#FFD700">X</span> &nbsp;✨ TRIPLE DISPARO ESPECIAL<br>
+    <span style="color:#88FF88">P</span> &nbsp;⏸ PAUSA<br>
+    <span style="color:#FF88AA">¡Recoge poderes del cielo!</span></div>
+  <div class="bngo">▶ CUALQUIER TECLA PARA EMPEZAR</div>
+</div>
+
+<!-- QUESTION PANEL -->
+<div id="qpanel">
+  <div class="qctx" id="qctx">⚔️ ENEMIGO — ¡RESUELVE PARA ATACAR!</div>
+  <div id="qexprWrap"><div id="qexpr"></div></div>
+  <div id="agrid"></div>
+</div>
+<div id="tring">
+  <svg id="tsvg" viewBox="0 0 40 40">
+    <circle id="tcirc" cx="20" cy="20" r="18"/>
+    <circle id="tarc" cx="20" cy="20" r="18"/>
+  </svg>
+  <div id="tnum">20</div>
+</div>
+
+<!-- EXTRA LIFE OFFER -->
+<div id="lifeOffer">
+  <div class="lo-title">❤️ ¿GANAR +1 VIDA?</div>
+  <div class="lo-q" id="loQ">3 × 12 = ?</div>
+  <div style="display:flex;gap:6px;margin-top:5px" id="loAns"></div>
+</div>
+
+<!-- MOBILE CONTROLS -->
+<div id="mctl">
+  <button class="mbt" id="mbL" data-k="L" aria-label="Izquierda">◀</button>
+  <button class="mbt" id="mbR" data-k="R" aria-label="Derecha">▶</button>
+  <button class="mbt mjump" id="mbJ" data-k="J" aria-label="Saltar">⬆</button>
+  <button class="mbt matk" id="mbA" data-k="A" aria-label="Atacar">⚔️</button>
+  <button class="mbt mpower" id="mbP" data-k="P" aria-label="Poder especial">✨</button>
+  <button class="mbedit" id="mbEdit">✥ MOVER</button>
+  <button class="mbedit" id="mbReset">↺</button>
+</div>
+
+<!-- ── POWER CHOOSER PANEL ── -->
+<div id="powerChooser">
+  <div class="pc-title">⚡ ¡ELIGE TU PODER! ⚡</div>
+  <div class="pc-grid" id="pcGrid"></div>
+  <div class="pc-timer"><div class="pc-timer-fill" id="pcTimerFill" style="width:100%"></div></div>
+</div>
+
+<!-- PAUSE OVERLAY -->
+<div id="pauseOverlay">
+  <div class="pause-title">⏸ PAUSA</div>
+  <div class="pause-sub">PRESIONA P PARA CONTINUAR</div>
+  <button id="btnMutePause" onclick="toggleMute()" style="margin-top:14px;background:linear-gradient(160deg,rgba(0,20,60,.9),rgba(0,10,42,.95));
+    border:2px solid rgba(0,180,255,.5);border-radius:8px;padding:8px 16px;color:#FFF;
+    font-family:var(--nj-font-display);font-size:clamp(9px,1.6vw,12px);cursor:pointer">🔊 SONIDO: ON</button>
+  <label id="fxVolumeControl" for="fxMusicVolume">🎵 MÚSICA
+    <input id="fxMusicVolume" type="range" min="0" max="0.4" step="0.01" value="0.22"
+      aria-label="Volumen de la música" oninput="if(window.FX&&FX.music)FX.music.setVolume(this.value)">
+  </label>
+  <div style="font-family:var(--nj-font-display);font-size:clamp(7px,1.4vw,10px);color:rgba(150,200,255,.5);margin-top:8px">ESC = MENÚ PRINCIPAL</div>
+</div>
+<!-- FIRST-TIME TUTORIAL -->
+<div id="tutorialModal" style="display:none;position:fixed;inset:0;z-index:9998;
+  background:rgba(0,0,10,.86);backdrop-filter:blur(4px);align-items:center;justify-content:center;padding:16px">
+  <div style="max-width:420px;width:100%;background:linear-gradient(160deg,rgba(5,5,40,.97),rgba(2,2,20,.98));
+    border:2px solid rgba(0,180,255,.55);border-radius:16px;padding:18px 16px 16px;
+    box-shadow:0 0 50px rgba(0,150,255,.3);text-align:center">
+    <div style="font-family:var(--nj-font-display);font-size:clamp(12px,2.6vw,17px);color:#FFD700;
+      text-shadow:2px 2px 0 #000;margin-bottom:12px">🥷 ¿CÓMO SE JUEGA?</div>
+    <div id="tutStepIcon" style="font-size:44px;margin-bottom:8px">🕹️</div>
+    <div id="tutStepText" style="font-family:var(--nj-font-display);font-size:clamp(9px,2vw,12px);
+      color:#FFF;line-height:1.7;min-height:70px"></div>
+    <div id="tutDots" style="margin:12px 0;display:flex;gap:6px;justify-content:center"></div>
+    <div style="display:flex;gap:8px;justify-content:center">
+      <button class="pbtn sm gh" onclick="tutSkip()">SALTAR</button>
+      <button class="pbtn sm" onclick="tutNext()" id="tutNextBtn">SIGUIENTE ▶</button>
+    </div>
+  </div>
+</div>
+<!-- PAUSE HUD BUTTON -->
+<button id="pauseBtn" onclick="togglePause()">⏸ P</button>
+<!-- HARD MODE EPIC TRANSITION -->
+<div id="hardTransition">
+  <canvas id="htBg" style="position:fixed;inset:0;z-index:0;pointer-events:none"></canvas>
+  <div style="position:relative;z-index:2;display:flex;flex-direction:column;align-items:center">
+    <div class="ht-fire">🔥💀🔥</div>
+    <div class="ht-title">¡ERES EL MEJOR!</div>
+    <div class="ht-sub">¿PERO ESTÁS LISTO PARA EL NIVEL DIFÍCIL?</div>
+    <div style="font-family:var(--nj-font-display);font-size:clamp(8px,1.6vw,12px);color:rgba(255,200,100,.8);text-align:center;max-width:500px;line-height:2;margin-bottom:16px">
+      Los monstruos son más fuertes.<br>Las tablas llegan hasta ×11.<br>¡Solo los más valientes lo superan!</div>
+    <div class="ht-countdown" id="htCountdown">5</div>
+    <div style="font-family:var(--nj-font-display);font-size:clamp(7px,1.3vw,10px);color:rgba(255,100,100,.7);margin-top:10px">Presiona cualquier tecla para empezar ya</div>
+  </div>
+</div>
+<!-- S0 MENU -->
+<div id="S0" class="scr on" style="background:none;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch">
+  <!-- Epic night-school background art -->
+  <div style="position:fixed;inset:0;z-index:-2;background-image:url('assets/embebidas/f6bc290b80.jpg');background-size:cover;background-position:center;transform:scale(1.04);filter:saturate(1.15) brightness(.82) contrast(1.06)"></div>
+  <div style="position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse 70% 50% at 50% 38%,rgba(50,30,110,.2),transparent 68%),radial-gradient(ellipse 40% 30% at 50% 80%,rgba(255,120,60,.08),transparent 70%),linear-gradient(180deg,rgba(5,0,15,.14) 0%,rgba(5,0,15,.30) 42%,rgba(3,0,10,.82) 100%)"></div>
+  <!-- Animated background canvas for intro -->
+  <canvas id="introBg" style="position:fixed;inset:0;z-index:0;pointer-events:none"></canvas>
+  <div style="position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;width:100%;min-height:100%;padding:10px 12px 28px">
+    <!-- Title area with epic 3D animated glow -->
+    <div style="text-align:center;margin-bottom:clamp(4px,1.2vh,10px)">
+
+
+      <!-- GAME LOGO -->
+      <div id="introTitle" class="nxl" role="img" aria-label="NINJA X: Guardianes de las Tablas">
+        <img class="nxl-base" src="assets/logo-ninja-x/logo_completo.webp" alt="NINJA X: Guardianes de las Tablas" style="display:block;width:100%;height:auto;filter:drop-shadow(0 0 30px rgba(255,150,40,.5)) drop-shadow(0 0 70px rgba(255,110,30,.2)) drop-shadow(0 10px 18px rgba(0,0,0,.65))">
+      </div>
+      <h1 id="menuTypewriter" aria-label="Domina las tablas">⚡ DOMINA LAS TABLAS</h1>
+
+    </div>
+    <style>
+    @keyframes logoFloat{
+      0%,100%{transform:translateY(0) scale(1)}
+      50%{transform:translateY(-7px) scale(1.015)}
+    }
+    #menuTypewriter{min-height:1.6em;margin:0 auto;color:#9cf4ff;font:clamp(7px,1.45vw,11px) var(--nj-font-display);letter-spacing:1px;
+      text-shadow:0 0 8px #00d4ff,0 0 20px rgba(0,160,255,.8),2px 2px #000}
+    #menuTypewriter::after{content:'▋';color:#ffd700;animation:typeCaret .7s steps(2) infinite}
+    @keyframes typeCaret{50%{opacity:0}}
+    @media(prefers-reduced-motion:reduce){#menuTypewriter::after{animation:none}}
+    @keyframes title3d{
+  0%{transform:perspective(800px) rotateX(0deg) rotateY(-2deg) scale(1)}
+  25%{transform:perspective(800px) rotateX(4deg) rotateY(2deg) scale(1.03)}
+  50%{transform:perspective(800px) rotateX(2deg) rotateY(-1deg) scale(1.02)}
+  75%{transform:perspective(800px) rotateX(-1deg) rotateY(3deg) scale(1.01)}
+  100%{transform:perspective(800px) rotateX(0deg) rotateY(-2deg) scale(1)}
+}
+@keyframes subtitleGlow{
+  0%,100%{opacity:1;transform:scale(1) translateY(0);letter-spacing:2px}
+  50%{opacity:.9;transform:scale(1.04) translateY(-1px);letter-spacing:4px}
+}
+@keyframes charFloat1{
+  0%,100%{transform:translateY(0) rotate(-3deg) scale(1)}
+  33%{transform:translateY(-10px) rotate(2deg) scale(1.05)}
+  66%{transform:translateY(-5px) rotate(-1deg) scale(1.02)}
+}
+@keyframes charFloat2{
+  0%,100%{transform:translateY(-5px) rotate(3deg) scale(1)}
+  33%{transform:translateY(6px) rotate(-2deg) scale(1.04)}
+  66%{transform:translateY(2px) rotate(1deg) scale(1.02)}
+}
+@keyframes vsCenterPulse{
+  0%{transform:scale(1) rotate(-5deg);text-shadow:0 0 20px #FFD700,0 0 40px #FF8800}
+  25%{transform:scale(1.3) rotate(5deg);text-shadow:0 0 40px #FFD700,0 0 80px #FF4400,0 0 120px rgba(255,80,0,.5)}
+  50%{transform:scale(1.1) rotate(-3deg);text-shadow:0 0 30px #FF4488,0 0 60px #CC0066}
+  75%{transform:scale(1.25) rotate(3deg);text-shadow:0 0 36px #00FFFF,0 0 70px #0088FF}
+  100%{transform:scale(1) rotate(-5deg);text-shadow:0 0 20px #FFD700,0 0 40px #FF8800}
+}
+@keyframes startPulse{
+  0%,100%{box-shadow:0 6px 0 #882200,0 0 30px rgba(255,80,0,.5),0 0 0 0 rgba(255,150,0,.4)}
+  50%{box-shadow:0 6px 0 #882200,0 0 60px rgba(255,120,0,.8),0 0 0 12px rgba(255,100,0,0)}
+}
+@keyframes epicTitleEntrance{
+  0%{transform:perspective(800px) rotateX(-90deg) scale(0.3);opacity:0;filter:blur(20px)}
+  60%{transform:perspective(800px) rotateX(5deg) scale(1.05);opacity:1;filter:blur(0)}
+  100%{transform:perspective(800px) rotateX(0deg) scale(1);opacity:1;filter:blur(0)}
+}
+@keyframes titleTextShimmer{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+@keyframes crownBounce{
+  0%,100%{transform:translateY(0) rotate(-8deg) scale(1)}
+  50%{transform:translateY(-12px) rotate(8deg) scale(1.2)}
+}
+@keyframes schoolBadgePulse{
+  0%,100%{transform:scale(1);box-shadow:0 0 12px rgba(0,200,255,.4)}
+  50%{transform:scale(1.04);box-shadow:0 0 24px rgba(0,220,255,.8),0 0 40px rgba(0,150,255,.4)}
+}
+
+/* ── Hero select — the new centerpiece character-choice UI ── */
+@keyframes pickHeadFloat{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-3px)}
+}
+@keyframes hcardIdle{
+  0%,100%{transform:translateY(0) rotate(0deg)}
+  50%{transform:translateY(-6px) rotate(var(--tilt,-1deg))}
+}
+@keyframes hcardGlowPulse{
+  0%,100%{opacity:.55;transform:scale(1)}
+  50%{opacity:1;transform:scale(1.08)}
+}
+@keyframes hcardCheckPop{
+  0%{transform:scale(0) rotate(-20deg);opacity:0}
+  60%{transform:scale(1.25) rotate(8deg);opacity:1}
+  100%{transform:scale(1) rotate(0deg);opacity:1}
+}
+@keyframes petalDrift{
+  0%{transform:translate(0,0) rotate(0deg);opacity:0}
+  15%{opacity:.9}
+  100%{transform:translate(var(--dx,-18px),-60px) rotate(200deg);opacity:0}
+}
+.pickHeading{
+  font-family:var(--nj-font-display);font-size:clamp(9px,1.8vw,13px);color:#FFD700;
+  letter-spacing:2px;text-shadow:0 0 14px rgba(255,215,0,.8),2px 2px 0 #000;
+  margin:2px 0 8px;animation:pickHeadFloat 2.4s ease-in-out infinite;
+}
+.pickHeadIcon{display:inline-block;filter:drop-shadow(0 0 8px rgba(255,180,0,.8))}
+.heroGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:380px;margin:0 auto;width:100%}
+.hcard{
+  position:relative;cursor:pointer;overflow:hidden;border-radius:16px;padding:8px 6px 8px;
+  background:linear-gradient(160deg,rgba(10,4,20,.92),rgba(4,2,10,.96));
+  border:2px solid rgba(255,255,255,.12);
+  transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease,filter .25s ease;
+  filter:saturate(.55) brightness(.8);
+  animation:hcardIdle 3.2s ease-in-out infinite;
+  --tilt:-1.5deg;
+}
+.hcard:nth-child(2){--tilt:1.5deg;animation-delay:.4s}
+.hcard:hover{filter:saturate(.85) brightness(.95);transform:translateY(-4px) scale(1.02)}
+.hcard.on{
+  filter:saturate(1) brightness(1.08);
+  border-color:var(--hc1);
+  box-shadow:0 0 0 3px rgba(255,255,255,.06),0 0 26px var(--hc1),0 8px 24px rgba(0,0,0,.5);
+  transform:translateY(-6px) scale(1.045);
+}
+.hcardGlow{
+  position:absolute;inset:-30% -10% auto -10%;height:70%;border-radius:50%;
+  background:radial-gradient(circle,var(--hc1) 0%,transparent 70%);
+  opacity:.35;filter:blur(6px);pointer-events:none;
+}
+.hcard.on .hcardGlow{animation:hcardGlowPulse 1.6s ease-in-out infinite}
+.hcardCheck{
+  position:absolute;top:6px;right:8px;width:18px;height:18px;border-radius:50%;
+  background:var(--hc1);color:#fff;font-size:11px;font-weight:900;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 0 10px var(--hc1);opacity:0;
+}
+.hcard.on .hcardCheck{opacity:1;animation:hcardCheckPop .4s ease-out}
+.hcardArt{display:block;margin:0 auto;image-rendering:pixelated;width:56px;height:70px;position:relative;z-index:2;
+  filter:drop-shadow(0 6px 6px rgba(0,0,0,.6))}
+.hcard.on .hcardArt{filter:drop-shadow(0 6px 10px rgba(0,0,0,.7)) drop-shadow(0 0 14px var(--hc1))}
+.hcardArtBig{display:block;margin:0 auto 2px;width:100%;max-width:160px;height:auto;border-radius:10px;
+  position:relative;z-index:2;filter:drop-shadow(0 8px 10px rgba(0,0,0,.65));transition:filter .25s ease}
+.hcard.on .hcardArtBig{filter:drop-shadow(0 8px 14px rgba(0,0,0,.75)) drop-shadow(0 0 18px var(--hc1))}
+.hcardName{
+  font-family:var(--nj-font-display);font-size:clamp(8px,1.4vw,11px);margin-top:6px;position:relative;z-index:2;
+  color:var(--hc3);text-shadow:0 0 10px var(--hc1),1px 1px 0 #000;letter-spacing:1px;
+}
+.hcardTag{font-size:clamp(6px,1vw,7.5px);color:rgba(230,230,255,.75);margin-top:4px;position:relative;z-index:2}
+.hcardKeys{font-size:clamp(5px,.85vw,6.5px);color:rgba(255,255,255,.5);margin-top:6px;position:relative;z-index:2}
+.hcardKeys span{
+  display:inline-block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);
+  border-radius:4px;padding:1px 4px;color:#fff;font-weight:700;
+}
+.petal,.ember{position:absolute;font-size:11px;opacity:0;pointer-events:none;animation:petalDrift 3.5s ease-in infinite}
+.petal.p1{left:14%;top:60%;--dx:-22px;animation-delay:.2s}
+.petal.p2{left:55%;top:70%;--dx:14px;animation-delay:1.4s}
+.petal.p3{left:75%;top:55%;--dx:-8px;animation-delay:2.5s}
+.ember.p1{left:16%;top:62%;--dx:-14px;animation-delay:.5s}
+.ember.p2{left:58%;top:68%;--dx:20px;animation-delay:1.7s}
+.ember.p3{left:78%;top:58%;--dx:6px;animation-delay:2.8s}
+.heroPick{width:100%;max-width:460px;text-align:center;margin-top:4px}
+    </style>
+    <link rel="stylesheet" href="engine/ui/seleccion-heroes-2026.css?v=1">
+    <!-- Hero select — the real centerpiece of the cover now -->
+    <div class="heroPick">
+      <button class="pbtn gr" id="btnCont" style="display:none;font-size:clamp(8px,1.5vw,10px);margin-bottom:12px">▶ CONTINUAR PARTIDA</button>
+
+
+      <div class="pickHeading"><span class="pickHeadIcon">⚔️</span> ELIGE TU NINJA <span class="pickHeadIcon">⚔️</span></div>
+      <div class="heroGrid" id="cgrid">
+        <div class="hcard on" data-c="sakura" onclick="selChar('sakura')" style="--hc1:#FF2E92;--hc2:#8A0057;--hc3:#FFB3DA">
+          <div class="hcardGlow"></div>
+          <span class="petal p1">🌸</span><span class="petal p2">🌸</span><span class="petal p3">🌸</span>
+          <div class="hcardCheck">✓</div>
+          <img src="assets/characters/sakura_assets/sakura/frames/idle/sakura_idle_01.webp" alt="Sakura Eve" class="hcardArtBig">
+          <div class="hcardName">SAKURA</div>
+          <div class="hcardTag">Veloz y precisa</div>
+          <div class="hcardKeys"><span>F</span> Disparo &nbsp; <span>X</span> Triple &nbsp; <span>C</span> Tajo</div>
+        </div>
+        <div class="hcard" data-c="kage" onclick="selChar('kage')" style="--hc1:#FF3B44;--hc2:#5A0006;--hc3:#FFC2C5">
+          <div class="hcardGlow"></div>
+          <span class="ember p1">🔥</span><span class="ember p2">🔥</span><span class="ember p3">🔥</span>
+          <div class="hcardCheck">✓</div>
+          <img src="assets/characters/antarez/mov_01.webp" alt="Antarez" class="hcardArtBig">
+          <div class="hcardName">ANTAREZ</div>
+          <div class="hcardTag">Fuerza de fuego</div>
+          <div class="hcardKeys"><span>X</span> Dual &nbsp; <span>F</span> Disparo &nbsp; <span>C</span> Tajo</div>
+        </div>
+      </div>
+
+      <!-- START BUTTON -->
+      <button id="btnStart" style="background:none;border:none;padding:0;margin:10px auto 0;display:block;cursor:pointer;
+        animation:startPulse 1.8s ease-in-out infinite;-webkit-tap-highlight-color:transparent">
+        <img src="assets/embebidas/abe821c0f3.png" alt="A jugar"
+          style="display:block;width:min(74vw,330px);height:auto;
+          filter:drop-shadow(0 0 22px rgba(255,90,0,.6)) drop-shadow(0 5px 8px rgba(0,0,0,.7))">
+      </button>
+      <div class="brow" style="margin-top:8px">
+        <button class="pbtn sm gh" id="btnLb">🏆 RANKING</button>
+        <button class="pbtn sm gh" onclick="showS(5)">ℹ️ CRÉDITOS</button>
+      </div>
+      <div class="brow" style="margin-top:6px">
+        <button class="pbtn sm gh" onclick="showReport()">📊 MI REPORTE</button>
+        <button class="pbtn sm gh" id="btnMuteMenu" onclick="toggleMute()">🔊 SONIDO</button>
+      </div>
+      <button class="pbtn sm gh" id="achievementsButton" style="margin-top:6px" onclick="window.NinjaAchievements&&NinjaAchievements.open()">🏅 LOGROS</button>
+    </div>
+  </div>
+</div>
+<!-- S1 LB -->
+<div id="S1" class="scr" style="background:radial-gradient(ellipse at 50% 30%,#1A0840 0%,#060018 100%)">
+  <div class="lbcard" style="max-width:600px;gap:10px;border-color:rgba(255,215,0,.5);box-shadow:0 0 60px rgba(255,180,0,.25),0 0 120px rgba(100,0,200,.2)">
+    <div style="text-align:center;margin-bottom:4px">
+      <div style="font-family:var(--nj-font-display);font-size:clamp(22px,5vw,40px);
+        background:linear-gradient(180deg,#FFFFFF 0%,#FFE040 30%,#FF8800 70%,#CC4400 100%);
+        -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+        filter:drop-shadow(3px 3px 0 rgba(0,0,0,.9)) drop-shadow(0 0 20px rgba(255,180,0,.6));
+        margin-bottom:4px">🏆 CAMPEONES</div>
+      <div style="font-family:var(--nj-font-display);font-size:clamp(6px,1.2vw,9px);color:rgba(255,215,0,.6);letter-spacing:2px">NINJA X: GUARDIANES DE LAS TABLAS</div>
+    </div>
+    <div style="border:1px solid rgba(255,200,0,.2);border-radius:8px;overflow:hidden">
+      <div id="lbRows"></div>
+    </div>
+    <div class="brow" style="margin-top:4px">
+      <button class="pbtn sm gh" onclick="showS(0)">◀ VOLVER</button>
+      <button class="pbtn sm gh" id="btnClrLb">🗑️ BORRAR</button>
+    </div>
+  </div>
+</div>
+<!-- S6 TEACHER REPORT -->
+<div id="S6" class="scr" style="background:radial-gradient(ellipse at 50% 30%,#0A1840 0%,#020818 100%)">
+  <div class="lbcard" style="max-width:620px;gap:10px;border-color:rgba(0,200,255,.5);box-shadow:0 0 60px rgba(0,150,255,.25)">
+    <div style="text-align:center;margin-bottom:4px">
+      <div style="font-family:var(--nj-font-display);font-size:clamp(16px,4vw,28px);
+        background:linear-gradient(180deg,#FFFFFF 0%,#88DDFF 40%,#0088FF 100%);
+        -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+        filter:drop-shadow(3px 3px 0 rgba(0,0,0,.9)) drop-shadow(0 0 20px rgba(0,150,255,.6));
+        margin-bottom:4px">📊 REPORTE DE TABLAS</div>
+      <div style="font-family:var(--nj-font-display);font-size:clamp(6px,1.2vw,9px);color:rgba(150,220,255,.7);letter-spacing:1px">
+        ACIERTOS Y FALLOS POR TABLA — EN ESTE NAVEGADOR</div>
+    </div>
+    <div id="reportRows" style="border:1px solid rgba(0,180,255,.2);border-radius:8px;overflow:hidden;padding:8px;max-height:50vh;overflow-y:auto"></div>
+    <div id="reportPerfiles" style="border:1px solid rgba(255,200,80,.25);border-radius:8px;padding:8px;margin-top:6px;max-height:34vh;overflow-y:auto"></div>
+    <div style="font-family:var(--nj-font-display);font-size:clamp(6px,1.1vw,8px);color:rgba(200,220,255,.5);text-align:center;padding:2px 6px">
+      Se guarda automáticamente mientras juegan en este dispositivo/navegador. No se envía a ningún servidor.</div>
+    <div class="brow" style="margin-top:4px">
+      <button class="pbtn sm gh" onclick="showS(0)">◀ VOLVER</button>
+      <button class="pbtn sm gh" onclick="downloadReport()">📥 DESCARGAR</button>
+      <button class="pbtn sm gh" onclick="if(confirm('¿Borrar todas las estadísticas de tablas guardadas en este navegador?'))resetReport()">🗑️ BORRAR</button>
+    </div>
+  </div>
+</div>
+<!-- S2 GAME -->
+<div id="S2" class="scr" style="background:none;padding:0;z-index:10;pointer-events:none"></div>
+<!-- S3 LEVEL CLEAR -->
+<div id="S3" class="scr">
+  <div class="card">
+    <div class="ttl" style="font-size:clamp(12px,3vw,22px)">✨ ¡NIVEL SUPERADO!</div>
+    <div class="stars-row"><span class="si" id="s1">⭐</span><span class="si" id="s2">⭐</span><span class="si" id="s3">⭐</span></div>
+    <div class="srow"><span class="sl">CORRECTAS</span><span class="sv" id="rOk">-</span></div>
+    <div class="srow"><span class="sl">PUNTAJE NIVEL</span><span class="sv" id="rSc">-</span></div>
+    <div class="srow"><span class="sv" style="font-size:clamp(6px,1.1vw,8px);color:rgba(100,150,200,.7)">TOTAL</span><span class="sv" id="rTot">-</span></div>
+    <div class="srow"><span class="sl">BONUS TIEMPO</span><span class="sv" id="rBon">-</span></div>
+    <div class="srow"><span class="sl">POSICIÓN</span><span class="sv" id="rRnk">-</span></div>
+    <div class="brow">
+      <button class="pbtn sm" id="btnNext">SIGUIENTE →</button>
+      <button class="pbtn sm gr" id="btnRetry">↺ REPETIR</button>
+      <button class="pbtn sm gh" id="btnHome">🏠 INICIO</button>
+    </div>
+  </div>
+</div>
+<!-- S4 GAME OVER -->
+<div id="S4" class="scr">
+  <div class="card">
+    <div class="ttl" style="font-size:clamp(14px,3.5vw,26px);background:linear-gradient(180deg,#FF6666,#FF0000,#880000);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">💀 GAME OVER</div>
+    <div id="overMsg" style="font-size:clamp(7px,1.4vw,9px);color:rgba(255,100,120,.8);text-align:center"></div>
+    <div class="srow"><span class="sl">PUNTAJE</span><span class="sv" id="oSc">-</span></div>
+    <div class="srow"><span class="sl">CORRECTAS</span><span class="sv" id="oOk">-</span></div>
+    <div class="srow"><span class="sl">POSICIÓN</span><span class="sv" id="oRnk">-</span></div>
+    <div class="brow">
+      <button class="pbtn sm" id="btnORet">↺ REINTENTAR</button>
+      <button class="pbtn sm gh" id="btnOHome">🏠 INICIO</button>
+    </div>
+  </div>
+</div>
+<!-- SWIN WIN SCREEN -->
+<div id="SWIN" class="scr">
+  <div class="card" style="max-width:520px">
+    <div class="ttl" style="font-size:clamp(14px,3.5vw,26px)">🏆 ¡CAMPEÓN!</div>
+    <div id="winMsg" style="font-size:clamp(8px,1.6vw,11px);color:rgba(150,220,255,.9);text-align:center;line-height:1.8;padding:6px 0"></div>
+    <div class="srow"><span class="sl">PUNTAJE FINAL</span><span class="sv" id="winSc">-</span></div>
+    <div class="srow"><span class="sl">POSICIÓN</span><span class="sv" id="winRnk">-</span></div>
+    <div id="winExtra" style="font-size:clamp(8px,1.6vw,11px);color:#FFD700;text-align:center;padding:4px 0;animation:blk 2s steps(2) infinite"></div>
+    <div class="brow">
+      <button class="pbtn sm" id="btnHard">💀 SESIÓN 2</button>
+      <button class="pbtn sm" id="btnNGPlus" style="display:none;background:linear-gradient(135deg,#FF3355,#CC0033);border-color:#FF6688">🔥 SESIÓN 2+ (+10%)</button>
+      <button class="pbtn sm gh" id="btnWHome">🏠 INICIO</button>
+    </div>
+  </div>
+</div>
+<!-- S5 CREDITS -->
+<div id="S5" class="scr" style="background:radial-gradient(ellipse at 50% 40%,#050018 0%,#000008 100%)">
+  <canvas id="creditsBg" style="position:fixed;inset:0;z-index:0;pointer-events:none"></canvas>
+  <div style="position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;min-height:100vh;padding:20px">
+    <div class="card" style="max-width:480px;background:rgba(0,0,20,.85);border-color:rgba(0,200,255,.4);box-shadow:0 0 60px rgba(0,150,255,.2),0 0 120px rgba(150,0,255,.1)">
+      <div class="ttl" style="font-size:clamp(14px,3vw,24px);background:linear-gradient(90deg,#00FFFF,#FF00FF,#FFD700,#00FF88,#00FFFF);background-size:200%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:neonSlide 3s linear infinite">🥷 NINJA X</div>
+
+      <!-- Animated neon author credit -->
+      <div style="text-align:center;margin:12px 0 4px">
+        <div style="font-family:var(--nj-font-display);font-size:clamp(7px,1.3vw,9px);color:rgba(150,200,255,.6);letter-spacing:2px;margin-bottom:8px">CREADO POR</div>
+        <div id="neonName" style="font-family:var(--nj-font-display);font-size:clamp(14px,3vw,22px);letter-spacing:3px;animation:neonPulse 1.5s ease-in-out infinite">LUIS A. AVELLANEDA</div>
+        <div style="font-family:var(--nj-font-display);font-size:clamp(7px,1.3vw,9px);color:rgba(150,200,255,.6);letter-spacing:2px;margin-top:6px">DISEÑO Y PRODUCCIÓN</div>
+      </div>
+
+      <div class="srow" style="border-color:rgba(0,200,255,.2)"><span class="sl">ARTE</span><span class="sv" style="color:#00FFCC">IA GENERATIVA</span></div>
+      <div class="srow" style="border-color:rgba(0,200,255,.2)"><span class="sl">VERSIÓN</span><span class="sv" id="creditVer" style="color:#FFD700">2026</span></div>
+
+      <!-- Animated stars row -->
+      <div style="text-align:center;font-size:clamp(16px,3vw,26px);margin:8px 0;animation:paradeFloat 2s ease-in-out infinite">⭐ 🧮 ✨ 📐 ⭐</div>
+
+      <div style="font-family:var(--nj-font-display);font-size:clamp(7px,1.4vw,10px);text-align:center;animation:neonPulse2 2s ease-in-out infinite">❤️ HECHO CON AMOR PARA APRENDER JUGANDO ❤️</div>
+      <button class="pbtn gh" onclick="showS(0)" style="margin-top:14px">◀ VOLVER</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── LEVEL SELECTOR MODAL (God Mode / O+P+L) ── -->
+<div id="levelSelectorModal" style="display:none;position:fixed;inset:0;z-index:9999;
+  background:rgba(0,0,15,0.95);backdrop-filter:blur(10px);
+  align-items:center;justify-content:center;flex-direction:column;gap:10px;overflow-y:auto;padding:16px">
+  <div style="font-family:var(--nj-font-display);font-size:clamp(12px,2.5vw,18px);
+    background:linear-gradient(180deg,#FFFFFF 0%,#FFE040 40%,#FF8800 100%);
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+    filter:drop-shadow(3px 3px 0 rgba(0,0,0,.9));letter-spacing:2px;margin-bottom:2px">
+    🎮 SELECCIONAR NIVEL
+  </div>
+  <div style="font-family:var(--nj-font-display);font-size:clamp(5px,1vw,7px);color:rgba(150,200,255,.5);margin-bottom:8px;letter-spacing:2px">
+    MODO DIOS — ELIGE CUALQUIER NIVEL
+  </div>
+
+  <!-- Easy section -->
+  <div style="background:linear-gradient(135deg,rgba(0,40,10,.6),rgba(0,20,5,.8));
+    border:1px solid rgba(0,200,100,.3);border-radius:10px;padding:10px 14px;width:min(480px,94vw)">
+    <div style="font-family:var(--nj-font-display);font-size:clamp(6px,1.2vw,9px);color:#00FF88;
+      letter-spacing:2px;margin-bottom:8px;text-shadow:0 0 10px rgba(0,255,100,.4)">
+      🌿 MODO FÁCIL (×2 → ×10)
+    </div>
+    <div id="lsEasyGrid" style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px"></div>
+  </div>
+
+  <!-- Hard section -->
+  <div style="background:linear-gradient(135deg,rgba(40,0,5,.6),rgba(20,0,3,.8));
+    border:1px solid rgba(255,60,60,.3);border-radius:10px;padding:10px 14px;width:min(480px,94vw)">
+    <div style="font-family:var(--nj-font-display);font-size:clamp(6px,1.2vw,9px);color:#FF6666;
+      letter-spacing:2px;margin-bottom:8px;text-shadow:0 0 10px rgba(255,60,60,.4)">
+      💀 SESIÓN 2 (×2 → ×11)
+    </div>
+    <div id="lsHardGrid" style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px"></div>
+  </div>
+
+  <div style="font-family:var(--nj-font-display);font-size:clamp(5px,.9vw,7px);color:rgba(150,200,255,.4);margin-top:6px">
+    ESC para cerrar
+  </div>
+</div>
+
+<script src="assets/environment/levels/nivel1/nubes.js"></script>
+<script src="assets/environment/platforms/islands/islas.js"></script>
+<script src="engine/juego-principal.js?v=4"></script>
+<script src="engine/fx-engine.js?v=2"></script>
+<script src="engine/luz-dinamica.js?v=1"></script>
+<script src="engine/mobile-fix.js?v=3"></script>
+<script src="assets/characters/sakura/manifest.js"></script>
+<script src="assets/characters/sakura_assets/sakura/manifest.js?v=sk2"></script>
+<script src="assets/characters/sakura_persp/manifest.js?v=1"></script>
+<script src="assets/characters/sakura_persp/eve.js?v=2"></script>
+<script src="assets/characters/kage/manifest.js"></script>
+<script src="assets/characters/antarez/manifest.js?v=an1"></script>
+<script src="engine/hero-pro.js?v=an2"></script>
+<script src="assets/characters/villain/manifest.js"></script>
+<script src="engine/villain-boss.js"></script>
+<script src="assets/nivel3/heroe/manifest.js?v=2"></script>
+<script src="engine/ui/mundos-registro.js?v=6"></script>
+<!-- Mejoras por carpetas (motores): core → escenario → ui. Se apagan desde 🧩 MEJORAS o con ?mods=0 -->
+<script>window.NJ_BUILD="2026-12-11-149a56c";</script>
+<script>/* Créditos: muestra la fecha de la versión publicada (NJ_BUILD la escribe el robot de Publicar versión) */
+(function(){var e=document.getElementById('creditVer'),m=/^(\d{4})-(\d{2})-(\d{2})/.exec(window.NJ_BUILD||'');if(e&&m)e.textContent=m[3]+'/'+m[2]+'/'+m[1];})();</script>
+<script src="engine/core/version.js?v=1"></script>
+<script src="engine/core/dispositivo.js?v=1"></script>
+<script src="engine/core/modulos.js?v=4"></script>
+<script src="engine/escenario/islas.js?v=4"></script>
+<script src="engine/escenario/fondos-tema.js?v=14"></script>
+<script src="engine/ui/poses-heroes.js?v=4"></script>
+<script src="engine/ui/resultados-heroes.js?v=3"></script>
+<script src="engine/nivel1/perfiles.js?v=2"></script>
+<script src="engine/core/precarga-niveles.js?v=1"></script>
+<script src="engine/ui/pantalla-movil.js?v=12"></script>
+<script src="engine/ui/hud-nuevo.js?v=an2"></script>
+<script src="engine/ui/controles-tactiles-extra.js?v=12"></script>
+<script src="engine/ui/barra-progreso.js?v=4"></script>
+<script src="engine/movimiento/caida-rapida.js?v=4"></script>
+<script src="engine/combate/racha.js?v=4"></script>
+<script src="engine/combate/jefe-cinematica.js?v=1"></script>
+<script src="engine/educativo/repaso-errores.js?v=4"></script>
+<script src="engine/poderes/iconos.js?v=6"></script>
+<script src="engine/poderes/meteorito.js?v=10"></script>
+<script src="engine/poderes/impacto-poderes.js?v=4"></script>
+<script src="engine/poderes/pista-reloj.js?v=4"></script>
+<script src="engine/secretos/flores-doradas.js?v=4"></script>
+<script src="engine/secretos/tuberia-secreta.js?v=4"></script>
+<script src="engine/ui/achievements.js?v=1"></script>
+<style id="arcade-ninja-evolved">
+/* ARCADE NINJA EVOLUCIONADO · DESIGN SYSTEM
+   Capa visual no invasiva: conserva canvas, arte, personajes y lógica del juego. */
+/* Variables --an-* → ahora son alias en engine/ui/tokens.css (única fuente de verdad) */
+html,body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,select,textarea{font-family:Inter,ui-sans-serif,system-ui,sans-serif}
+.scr{
+  background:radial-gradient(ellipse at 50% 0%,rgba(75,67,155,.38),transparent 55%),linear-gradient(145deg,#151b35 0%,#0c1226 100%)!important;
+  color:var(--an-text);padding:clamp(12px,2.5vw,28px);
+}
+#S0.scr,#S2.scr{background:transparent!important}
+#S2.scr{padding:0!important}   /* pantalla de juego: sin fondo ni relleno, si no tapa el canvas y solo se ve el HUD */
+.scr .card,.scr .lbcard{
+  background:linear-gradient(145deg,rgba(29,38,70,.96),rgba(15,22,45,.97))!important;
+  border:1px solid var(--an-line)!important;border-radius:var(--an-radius)!important;
+  box-shadow:var(--an-shadow)!important;backdrop-filter:blur(18px);
+  padding:clamp(18px,3vw,28px)!important;gap:14px!important;
+}
+.scr .card::before{height:2px;left:10%;right:10%;background:linear-gradient(90deg,transparent,var(--an-cyan),var(--an-violet),var(--an-gold),transparent);opacity:.8}
+.scr .ttl,.scr .bntitle,.pause-title,.ht-title,.pc-title{
+  font-family:var(--nj-font-display)!important;letter-spacing:.02em;
+}
+.scr .ttl{
+  font-size:clamp(15px,2.5vw,23px)!important;line-height:1.55;
+  filter:drop-shadow(0 3px 12px rgba(22,200,232,.2));
+}
+.scr .lbl,.scr .sl,.scr .ddesc,.scr .qctx,.scr .bnsub,.scr .bntip{
+  font-family:Inter,ui-sans-serif,sans-serif!important;color:var(--an-muted)!important;
+  font-size:clamp(11px,1.15vw,13px)!important;letter-spacing:.045em;line-height:1.5;
+}
+.scr .sv,.scr .dname,.scr .cname{font-family:Inter,ui-sans-serif,sans-serif!important;font-weight:800}
+.scr .srow{
+  background:rgba(8,14,31,.58)!important;border:1px solid var(--an-line)!important;
+  border-radius:12px!important;padding:11px 14px!important;min-height:46px;
+}
+.scr .sl{font-weight:700;color:#AAB5D0!important}
+.scr .sv{font-size:clamp(14px,1.6vw,18px)!important;color:var(--an-gold)!important}
+.scr .inp{
+  font-family:Inter,ui-sans-serif,sans-serif!important;font-size:16px!important;font-weight:600;
+  color:var(--an-text)!important;background:rgba(7,13,30,.8)!important;
+  border:1px solid var(--an-line-strong)!important;border-radius:12px!important;
+  min-height:48px;padding:12px 15px!important;
+}
+.scr .inp:focus{outline:3px solid rgba(22,200,232,.18)!important;border-color:var(--an-cyan)!important}
+.scr .dbtn,.scr .cbtn{
+  background:rgba(12,20,43,.78)!important;border:1px solid var(--an-line)!important;
+  border-radius:13px!important;padding:12px 10px!important;min-height:58px;
+  transition:transform .18s ease,border-color .18s ease,background .18s ease,box-shadow .18s ease;
+}
+.scr .dbtn:hover,.scr .cbtn:hover{transform:translateY(-2px);border-color:var(--an-cyan)!important;background:rgba(22,200,232,.09)!important}
+.scr .dbtn.on,.scr .cbtn.on{border-color:var(--an-gold)!important;background:rgba(255,194,71,.1)!important;box-shadow:0 0 0 3px rgba(255,194,71,.1)!important}
+.scr .dname{font-size:13px!important;color:var(--an-text)!important}
+.scr .ddesc{font-size:11px!important}
+.scr .pbtn{
+  font-family:Inter,ui-sans-serif,sans-serif!important;font-size:14px!important;font-weight:800;
+  letter-spacing:.035em!important;line-height:1.2;min-height:46px;padding:12px 16px!important;
+  color:#fff!important;background:linear-gradient(135deg,#187EAD,#2856B8)!important;
+  border:1px solid rgba(75,190,235,.65)!important;border-radius:12px!important;
+  box-shadow:0 5px 0 rgba(6,23,61,.8),0 8px 22px rgba(10,95,170,.2)!important;
+  transition:transform .16s ease,filter .16s ease,box-shadow .16s ease;
+}
+.scr .pbtn::before{display:none}
+.scr .pbtn:hover{transform:translateY(-2px);filter:brightness(1.12);box-shadow:0 7px 0 rgba(6,23,61,.8),0 12px 26px rgba(10,95,170,.28)!important}
+.scr .pbtn:active{transform:translateY(1px);box-shadow:0 2px 0 rgba(6,23,61,.8)!important}
+.scr .pbtn.gr{background:linear-gradient(135deg,#147C63,#159B78)!important;border-color:#46D6B0!important;box-shadow:0 5px 0 #074B3C,0 8px 22px rgba(20,170,125,.18)!important}
+.scr .pbtn.gh{background:rgba(255,255,255,.045)!important;border-color:var(--an-line)!important;color:#D7E0F5!important;box-shadow:none!important}
+.scr .brow{gap:10px;flex-wrap:wrap}
+.scr .brow>.pbtn{flex:1 1 130px}
+#S1 .lbcard,#S6 .lbcard{width:min(680px,96vw);max-height:90vh;overflow:auto}
+#S1 .lbcard>div:first-child>div:first-child,#S6 .lbcard>div:first-child>div:first-child{
+  font-family:var(--nj-font-display)!important;letter-spacing:0!important;
+  font-size:clamp(15px,2.7vw,25px)!important;
+}
+#levelSelectorModal{
+  background:rgba(8,12,28,.94)!important;backdrop-filter:blur(18px)!important;
+  font-family:Inter,ui-sans-serif,sans-serif!important;
+}
+#levelSelectorModal>div{
+  border-radius:14px!important;border-color:var(--an-line)!important;
+  box-shadow:0 10px 28px rgba(0,0,0,.25);
+}
+#qpanel{
+  background:linear-gradient(145deg,rgba(20,31,61,.97),rgba(10,18,39,.98))!important;
+  border:1px solid rgba(22,200,232,.72)!important;border-radius:18px!important;
+  box-shadow:0 14px 42px rgba(0,0,0,.42),0 0 24px rgba(22,200,232,.12)!important;
+  padding:12px 14px 14px!important;backdrop-filter:blur(14px);
+}
+#qpanel .qctx{font-family:Inter,ui-sans-serif,sans-serif!important;font-size:11px!important;font-weight:800;letter-spacing:.08em}
+#qexpr{font-family:Inter,ui-sans-serif,sans-serif!important;font-weight:900;letter-spacing:.02em!important;text-shadow:0 2px 16px rgba(22,200,232,.24)!important}
+#agrid button,.ans{
+  font-family:Inter,ui-sans-serif,sans-serif!important;font-weight:800!important;
+  border-radius:12px!important;
+}
+#pauseOverlay{background:rgba(7,11,25,.86)!important;backdrop-filter:blur(16px)}
+.pause-title{font-size:clamp(25px,5vw,44px)!important;color:var(--an-gold)!important;text-shadow:0 6px 24px rgba(255,194,71,.2)!important}
+.pause-sub{font-family:Inter,ui-sans-serif,sans-serif!important;font-size:14px!important;letter-spacing:.08em}
+#pauseBtn{font-family:Inter,ui-sans-serif,sans-serif!important;font-size:12px!important;font-weight:800;border-radius:10px;padding:8px 12px;border-color:var(--an-line-strong);background:rgba(15,25,49,.92)}
+#powerChooser{
+  background:linear-gradient(145deg,rgba(29,38,70,.98),rgba(12,19,41,.99))!important;
+  border:1px solid rgba(255,194,71,.65)!important;border-radius:18px!important;
+  box-shadow:0 20px 55px rgba(0,0,0,.5)!important;backdrop-filter:blur(18px);
+}
+.pc-title{font-family:Inter,ui-sans-serif,sans-serif!important;font-size:13px!important;font-weight:900;letter-spacing:.08em}
+.pc-btn{font-family:Inter,ui-sans-serif,sans-serif!important;border-radius:12px!important;border-width:1px!important}
+.pc-name{font-family:Inter,ui-sans-serif,sans-serif!important;font-size:12px!important;font-weight:800}
+.pc-desc{font-family:Inter,ui-sans-serif,sans-serif!important;font-size:10px!important;line-height:1.45}
+#lifeOffer{font-family:Inter,ui-sans-serif,sans-serif!important;background:linear-gradient(145deg,rgba(29,38,70,.98),rgba(12,19,41,.99))!important;border:1px solid rgba(255,194,71,.55)!important;border-radius:16px!important;box-shadow:var(--an-shadow)!important}
+.lo-title,.lo-q,.lo-b{font-family:Inter,ui-sans-serif,sans-serif!important}
+.lo-title{font-weight:900!important;font-size:12px!important}
+.lo-q{font-weight:900!important;font-size:20px!important}
+.lo-b{font-size:13px!important;font-weight:800;border-radius:10px!important}
+#miniLB{font-family:Inter,ui-sans-serif,sans-serif!important;background:rgba(17,25,49,.94)!important;border:1px solid var(--an-line)!important;border-radius:13px!important;box-shadow:var(--an-shadow)!important;backdrop-filter:blur(14px)}
+.mlb-title,.mlb-row,.mlb-rank,.mlb-name,.mlb-score{font-family:Inter,ui-sans-serif,sans-serif!important}
+.mlb-title{font-size:11px!important;font-weight:900;letter-spacing:.08em}
+.mlb-name{font-size:11px!important}.mlb-rank,.mlb-score{font-size:12px!important;font-weight:800}
+#tutorialModal{font-family:Inter,ui-sans-serif,sans-serif!important;background:rgba(7,11,25,.88)!important;backdrop-filter:blur(14px)!important}
+#tutorialModal>div{border-radius:18px!important}
+#hud{filter:drop-shadow(0 8px 18px rgba(0,0,0,.28))}
+#banner .bntitle{font-size:clamp(12px,2vw,18px)}
+#banner .bnsub,#banner .bntip{font-family:Inter,ui-sans-serif,sans-serif!important;letter-spacing:0!important}
+#banner .bntip{font-size:clamp(11px,1.3vw,14px)!important;line-height:1.7}
+#banner .bngo{font-family:Inter,ui-sans-serif,sans-serif!important;font-size:12px!important;font-weight:900;letter-spacing:.08em}
+#mctl .mbt,#mctl .mbedit{font-family:Inter,ui-sans-serif,sans-serif!important;touch-action:manipulation}
+button:focus-visible,[role="button"]:focus-visible{outline:3px solid var(--an-gold)!important;outline-offset:3px}
+@media(max-width:640px){
+  .scr{padding:10px}
+  .scr .card,.scr .lbcard{width:min(100%,520px)!important;max-height:92dvh!important;padding:16px!important;gap:11px!important;border-radius:16px!important}
+  .scr .ttl{font-size:clamp(14px,4vw,20px)!important}
+  .scr .brow{gap:8px}
+  .scr .brow>.pbtn{flex:1 1 42%;min-height:46px}
+  .scr .pbtn{font-size:13px!important}
+  .scr .srow{padding:9px 11px!important;min-height:42px}
+  #qpanel{top:54px;width:min(92vw,360px);padding:10px!important}
+  #miniLB{top:auto;bottom:8px;right:8px;min-width:145px;max-width:170px}
+  #powerChooser{bottom:calc(82px + env(safe-area-inset-bottom));width:min(94vw,520px)}
+}
+@media(max-height:560px) and (orientation:landscape){
+  .scr{padding:6px}
+  .scr .card,.scr .lbcard{max-height:96dvh!important;gap:8px!important;padding:12px!important}
+  .scr .ttl{font-size:14px!important}
+  .scr .srow{padding:6px 9px!important;min-height:34px}
+  .scr .pbtn{min-height:38px;padding:8px 12px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .scr .pbtn,.scr .dbtn,.scr .cbtn{transition:none!important}
+  /* Animaciones decorativas que se repiten sin parar: se detienen (el elemento queda quieto y visible).
+     No se tocan las de entrada con fill-mode forwards (intro) ni los textos flotantes de puntaje (.tfx),
+     que además dan información al jugador. */
+  .pbtn::before,#bootSplash i:after,.qmark,.hcard,.hcardGlow,.petal,.ember,.pickHeading,.pause-title,
+  .ht-fire,.bngo,#winExtra,#btnStart,#neonName{animation:none!important}
+  #S5 .ttl,#S5 [style*="animation"]{animation:none!important}
+}
+</style>
+
+<div id="n11Inicio" role="dialog" aria-label="Torneo Clásico">
+  <div class="k">MUNDO 11</div>
+  <h1>Torneo Clásico</h1>
+  <p>Tu partida original por fases y niveles: corre, salta y responde las tablas para llegar a la bandera y vencer al jefe final.</p>
+  <div class="info"><span class="chip" id="n11Quien">🥷 SAKURA EVE</span><span class="chip" id="n11Prog">✨ PARTIDA NUEVA</span></div>
+  <div class="fila">
+    <button class="pbtn" id="n11Jugar" type="button">▶ JUGAR</button>
+    <button class="pbtn sm gh" id="n11Nuevo" type="button" style="display:none">↺ EMPEZAR DE NUEVO</button>
+  </div>
+  <button class="sec" id="n11Volver" type="button">← Volver a los mundos</button>
+</div>
+<script id="n11-arranque">
+/* MUNDO 11 · Torneo Clásico: arranque propio. Lee ?heroe= y ?perfil= (igual que los demás mundos), guarda el avance en el perfil
+   y «inicio / volver» regresan al selector de mundos de index.html. */
+(function(){
+'use strict';
+var q=new URLSearchParams(location.search),PR=(q.get('perfil')||'').trim();
+var PID=/^[a-zA-Z0-9_-]{1,64}$/.test(PR)&&!/^(__proto__|constructor|prototype)$/.test(PR)?PR:'';
+function $(i){return document.getElementById(i);}
+function volver(){try{sessionStorage.setItem('ninja_abrir_mundos','1');}catch(e){}location.href='index.html?mundos=1';}
+var perfil=null;
+try{if(PID&&window.Perfiles){perfil=Perfiles.obtener(PID);if(perfil)Perfiles.elegir(PID);}}catch(e){perfil=null;}
+var kage=perfil?perfil.avatar==='kage':(q.get('heroe')==='kage'||q.get('heroe')==='antarez');
+var CH=kage?'kage':'sakura';
+var nombre=perfil&&perfil.nombre?String(perfil.nombre).toUpperCase():(kage?'ANTAREZ':'SAKURA EVE');
+var pr=perfil&&perfil.progreso?perfil.progreso:null, tiene=!!(pr&&((pr.nivel||0)>0||(pr.puntos||0)>0));
+/* el avance del perfil se guarda cada vez que el juego clásico guarda (igual que en el index) */
+var orig=window.saveG;
+window.saveG=function(){var r=typeof orig==='function'?orig.apply(this,arguments):undefined;
+  try{var a=window.Perfiles&&Perfiles.activo();if(a)Perfiles.actualizar(a.id,function(p){p.progreso={fase:GS.phase,nivel:GS.level,puntos:GS.totalScore||0};});}catch(e){}return r;};
+/* «inicio» del juego clásico = volver a los mundos (el menú del index no existe aquí) */
+var _showS=window.showS;
+window.showS=function(n){if(n===0){volver();return;}return _showS.apply(this,arguments);};
+function nivelJugable(f,n){f=f==='hard'?'hard':'easy';n=Math.max(0,Math.floor(Number(n))||0);var g=GS.phase;
+  try{var L=function(x){GS.phase=x;return curLevels().length;};var t=L(f);if(n>=t){if(f==='easy'){f='hard';n=0;t=L(f);}else n=t-1;}if(n>=t)n=Math.max(0,t-1);}catch(e){f='easy';n=0;}
+  GS.phase=g;return {fase:f,nivel:n};}
+function empezar(nuevo){
+  $('n11Inicio').classList.add('off');
+  try{selChar(CH);}catch(e){}
+  try{GS.char=CH;GS.name=nombre;}catch(e){}
+  if(!nuevo&&tiene){
+    try{var j=nivelJugable(pr.fase,pr.nivel);GS.phase=j.fase;GS.level=j.nivel;GS.totalScore=pr.puntos||0;startLevel(GS.level,GS.phase);return;}catch(e){}
+  }
+  try{
+    if(nuevo&&PID&&window.Perfiles)Perfiles.actualizar(PID,function(p){p.progreso={fase:'easy',nivel:0,puntos:0};});
+  }catch(e){}
+  var b=$('btnStart');if(b){b.click();try{GS.name=nombre;}catch(e){}}else startLevel(0,'easy');
+}
+$('n11Quien').textContent=(kage?'🥷 ':'🌸 ')+nombre;
+if(tiene){$('n11Prog').textContent='NIVEL '+((pr.nivel||0)+1)+' · '+(pr.puntos||0).toLocaleString()+' pts';$('n11Jugar').textContent='▶ CONTINUAR';$('n11Nuevo').style.display='';}
+$('n11Jugar').onclick=function(){try{uAC();}catch(e){}empezar(false);};
+$('n11Nuevo').onclick=function(){if(confirm('¿Empezar de nuevo desde el nivel 1? Se conserva tu nombre pero se borra el avance del torneo.')){try{uAC();}catch(e){}empezar(true);}};
+$('n11Volver').onclick=volver;
+window.Torneo11={volver:volver,empezar:empezar};
+})();
+</script>
+</body>
+</html>

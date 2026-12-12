@@ -111,16 +111,33 @@
     const s = S(), h = s.h;
     switch (t.t) {
       case 'carreta': {
-        t.movio = false; t.x0 = t.x0 === undefined ? t.x : t.x0;
+        t.movio = false; t.x0 = t.x0 === undefined ? t.x : t.x0; t.golpe = Math.max(0, (t.golpe || 0) - dt);
         if (t.est !== undefined) {
           const e = s.est[t.est]; if (e && !e.resuelta) {
             const pad = e.pads.find(p => Math.abs(p.x - t.x) < 46 && p.estado === 'listo');
             if (pad && !t.prev) { t.reposo = (t.reposo || 0) + dt; } else t.reposo = 0;
-            if (t.reposo > .9) { t.reposo = 0; if (pad.correcto) { pad.estado = 'bien'; core.resolver(e, true, pad.x, G - 60); } else { pad.estado = 'mal'; core.resolver(e, false, pad.x, G - 60); core.texto(pad.x, G - 120, 'La carreta vuelve…', '#ffb'); t.vuelve = true; setTimeout(() => { pad.estado = 'listo'; }, 900); } }
+            if (t.reposo > .9) { t.reposo = 0; if (pad.correcto) { pad.estado = 'bien'; core.resolver(e, true, pad.x, G - 60); } else { pad.estado = 'mal'; core.resolver(e, false, pad.x, G - 60); core.texto(pad.x, G - 120, 'La carreta vuelve.', '#ffb'); t.vuelve = true; setTimeout(() => { pad.estado = 'listo'; }, 900); } }
           }
         }
         if (t.vuelve) { t.x += (t.x0 - t.x) * Math.min(1, dt * 4); if (Math.abs(t.x - t.x0) < 3) { t.x = t.x0; t.vuelve = false; } }
-        t.prev = false; break;
+        // Destrucci\\'n de la carreta con la espada
+        if (t.golpe <= 0 && s.tajo && cruza(s.tajo, rect(t.x - t.w / 2, t.y - t.h, t.w, t.h))) {
+          t.roto = true; t.golpe = 1; core.chispas(t.x, t.y - t.h * .5, 15, '#d8c08a'); core.texto(t.x, t.y - t.h - 20, '¡DESTRUIDA!', '#ffe27a'); try { window.N1sfx && N1sfx.aterriza(1); } catch (e) {}
+          // Efectos de destrucci\\'on: particulas de madera
+          for (let i = 0; i < 12; i++) {
+            const ang = (Math.random() * Math.PI * 2);
+            const dist = 20 + Math.random() * 30;
+            t.debris || (t.debris = []); t.debris.push({ x: t.x + Math.cos(ang) * dist, y: t.y + Math.sin(ang) * dist, vx: (Math.random() - .5) * 40, vy: (Math.random() - .5) * 30 - 10, t: 1, tt: 0.5 + Math.random() * .5 });
+          }
+          t.min = t.x; t.max = t.x; // bloquea movimiento posterior
+        }
+        const hbC = rect(t.x - t.w / 2, t.y - t.h, t.w, t.h);
+        const sobre = h.x + h.w / 2 > hbC.x && h.x - h.w / 2 < hbC.x + hbC.w && h.y >= t.y - t.h - 12 && h.y <= t.y - t.h + 22;
+        if (sobre && Math.abs(h.vx) > 190) { const dir = h.vx > 0 ? 1 : -1; const nx = clamp(t.x + dir * 120 * dt, t.min, t.max); if (Math.abs(nx - t.x) > .2) { t.x = nx; t.movio = true; t.prev = true; core.cartaEmpujada = true; } }
+        if (t.golpe <= 0 && s.tajo && cruza(s.tajo, hbC)) { t.golpe = .25; const dir = h.dir || 1; t.x = clamp(t.x + dir * 26, t.min, t.max); t.movio = true; core.chispas(t.x, t.y - t.h * .5, 10, '#d8c08a'); core.texto(t.x, t.y - t.h - 16, 'MUEVE!', '#ffe27a'); try { window.N1sfx && N1sfx.aterriza(.35); } catch (e) {} }
+        if (sobre && !t._rider) { t._rider = true; core.texto(t.x, t.y - t.h - 28, 'EMPUJA O GOLPEA', '#d7f0c8'); }
+        if (!sobre) t._rider = false;
+        t.prev = t.movio; break;
       }
       case 'npc': break;
       case 'palanca': {

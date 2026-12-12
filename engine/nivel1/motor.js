@@ -224,7 +224,7 @@
     if (code === 'Space' || code === 'ArrowUp' || code === 'KeyW') S.h.buffer = S.movil ? .16 : .12;
     if (window.N1hab && !S.eligiendo) N1hab.pulsar(code);   // dash, gancho
     if (esF(code) && !S.fin && !S.pausa && !S.eligiendo) empezarApuntar();
-    if (code === 'KeyE' && !S.fin && !S.pausa && !S.eligiendo) N1elem.interactuar();
+    if (code === 'KeyE' && !S.fin && !S.pausa && !S.eligiendo) { if (window.N1amb && N1amb.interactuar && N1amb.interactuar()) return; N1elem.interactuar(); }
     if (S.apunta && (code === 'ArrowLeft' || code === 'KeyA')) cambiarObjetivo(-1);
     if (S.apunta && (code === 'ArrowRight' || code === 'KeyD')) cambiarObjetivo(1);
   }
@@ -729,6 +729,7 @@
   core.tilesBosque = tilesBosque;   // lo usa profundidad.js: las capas de bambú ilustradas se reutilizan en el parallax 2.5D
   function decorado(capa) {
     S.N.deco.forEach(d => {
+      if (d.roto) return;
       if (d.capa !== capa || d.x < S.cam - 300 || d.x > S.cam + W + 300) return; const q = DECO[d.tipo]; if (!q) return; const im = img[q[0]]; if (!im) return; const w = q[1], hh = im.height * w / im.width, x = d.x - S.cam;
       cx.globalAlpha = capa === 'frente' && Math.abs(d.x - S.h.x) < 170 ? .35 : 1;
       const T = !d.techo && window.N1amb ? N1amb.pose(d, hh) : null; if (T) { cx.save(); cx.translate(x, T.py); cx.rotate(T.rot); cx.scale(1, T.sy); cx.translate(-x, -T.py); }

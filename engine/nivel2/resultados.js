@@ -1,7 +1,7 @@
 /* engine/nivel2/resultados.js — pantalla de «Nivel superado» del Nivel 2 con el lenguaje visual de la intro 2026:
  * panel de cristal, medallones de estrella que se encienden una a una (con sonido ascendente), puntos que suben contando,
  * cinta de «NUEVO RÉCORD», trofeo del jefe y botones dorados. Respeta «reducir movimiento» (todo aparece de golpe).
- *   N2Resultados.mostrar(contenedor, datos)  →  datos: { jefe:{n,art}, estr, aci, err, punt, caidas, mejorAntes, premios:[url], gano,
+ *   N2Resultados.mostrar(contenedor, datos)  →  datos: { jefe:{n,art}, estr, aci, err, gemas, punt, caidas, mejorAntes, premios:[url], gano,
  *                                                         onRepetir, onNivel3, onSalir, sonido(freq, seg) }
  *   N2Resultados.html(datos)                 →  el HTML (función pura, se prueba con node). */
 (function (root, factory) {
@@ -56,7 +56,7 @@
       '<div class="n2r-stars" aria-label="' + estr + ' de 3 estrellas">' + st + '</div>' +
       '<div class="n2r-punt" data-puntos="' + (d.punt | 0) + '">' + (d.punt | 0) + '</div>' +
       (nuevoRecord(d) ? '<div class="n2r-rec" style="--d:' + dRec + '">¡NUEVO RÉCORD!</div>' : '') +
-      '<div class="n2r-fila"><span>Aciertos <b>' + (d.aci | 0) + '</b></span><span>Errores <b>' + (d.err | 0) + '</b></span>' +
+      '<div class="n2r-fila"><span>Aciertos <b>' + (d.aci | 0) + '</b></span><span>Errores <b>' + (d.err | 0) + '</b></span>' + (d.gemas > 0 ? '<span><img src="assets/nivel2/nuevo/gema_rubi.png" alt="" style="height:18px;vertical-align:-4px"> Gemas <b>' + (d.gemas | 0) + '</b></span>' : '') +
       (d.caidas ? '<span>Caídas <b>' + (d.caidas | 0) + '</b></span>' : '') + (!nuevoRecord(d) && d.mejorAntes ? '<span>Récord <b>' + (d.mejorAntes | 0) + '</b></span>' : '') + '</div>' +
       '<div class="n2r-btns" style="--d:' + (T.puntos0 + T.puntosDur).toFixed(2) + 's"><button class="n2r-btn" id="n2rRep">↻ REPETIR</button>' + (d.gano ? '<button class="n2r-btn" id="n2rN3">🏮 NIVEL 3</button>' : '') + '<button class="n2r-btn gh" id="n2rSal">VOLVER AL MENÚ</button></div></div>';
   }

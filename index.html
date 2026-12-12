@@ -12,7 +12,7 @@
 <meta name="format-detection" content="telephone=no">
 <meta name="color-scheme" content="dark">
 <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
-<script src="engine/core/webp-mapa.js?v=4ab67bc4"></script>
+<script src="engine/core/webp-mapa.js?v=f10cd4cf"></script>
 <script src="engine/core/webp.js?v=1"></script>
 <script src="engine/core/prioridad-carga.js?v=3"></script>
 <script src="engine/ui/portal-entrada.js?v=1"></script>
@@ -977,7 +977,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:var
 <script src="assets/intro-2026/datos/iconos-datos.js?v=2"></script>
 <script src="engine/ui/iconos-2026.js?v=3b"></script>
 <!-- Mejoras por carpetas (motores): core → escenario → ui. Se apagan desde 🧩 MEJORAS o con ?mods=0 -->
-<script>window.NJ_BUILD="2026-12-11-fcba1eb";</script>
+<script>window.NJ_BUILD="2026-12-12-19a8204";</script>
 <script>/* Créditos: muestra la fecha de la versión publicada (NJ_BUILD la escribe el robot de Publicar versión) */
 (function(){var e=document.getElementById('creditVer'),m=/^(\d{4})-(\d{2})-(\d{2})/.exec(window.NJ_BUILD||'');if(e&&m)e.textContent=m[3]+'/'+m[2]+'/'+m[1];})();</script>
 <script src="engine/core/version.js?v=1"></script>
@@ -1027,7 +1027,8 @@ button,input,select,textarea{font-family:Inter,ui-sans-serif,system-ui,sans-seri
   background:radial-gradient(ellipse at 50% 0%,rgba(75,67,155,.38),transparent 55%),linear-gradient(145deg,#151b35 0%,#0c1226 100%)!important;
   color:var(--an-text);padding:clamp(12px,2.5vw,28px);
 }
-#S0.scr{background:transparent!important}
+#S0.scr,#S2.scr{background:transparent!important}
+#S2.scr{padding:0!important}   /* pantalla de juego: sin fondo ni relleno, si no tapa el canvas y solo se ve el HUD */
 .scr .card,.scr .lbcard{
   background:linear-gradient(145deg,rgba(29,38,70,.96),rgba(15,22,45,.97))!important;
   border:1px solid var(--an-line)!important;border-radius:var(--an-radius)!important;

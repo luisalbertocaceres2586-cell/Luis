@@ -69,6 +69,7 @@
           this.input.on('pointerdown', this.abajo, this); this.input.on('pointermove', this.mueve, this); this.input.on('pointerup', this.arriba, this); this.input.on('pointerupoutside', this.arriba, this);
           this.preparaPantalla();
           this.mundoHecho = false; ctl.escena = this; ctl.listo = true; cb.listo && cb.listo();
+          this.time.delayedCall(2200, () => ctl.verificar && ctl.verificar());
           pend.splice(0).forEach(([m, a]) => this[m](a));
         }
 
@@ -341,10 +342,41 @@
         info() { return { estado: this.estadoJ, tiros: this.tirosCola ? this.tirosCola.slice() : [], usados: this.tirosUsados, ganada: !!this.ganada, tropiezos: this.tropiezos, puntos: this.M ? this.M.puntos : 0, caidas: this.M ? this.M.caidas.slice() : [], scrollX: this.cameras.main.scrollX }; }
       }
 
-      ctl.juego = new Phaser.Game({
-        type: Phaser.AUTO, parent: op.contenedor, backgroundColor: '#000000', transparent: false, width: VW, height: VH, render: { antialias: true, roundPixels: false, powerPreference: 'high-performance' },
-        scale: { mode: Phaser.Scale.NONE }, input: { activePointers: 2, touch: { capture: true } }, scene: [Escena], audio: { noAudio: true }
-      });
+      /* Si la GPU del celular no dibuja las imágenes con WebGL (pantalla negra con solo chispas), se pasa sola al modo Canvas y se recuerda.
+         ?render=canvas fuerza Canvas · ?render=webgl fuerza WebGL. */
+      const pref = () => { try { const q = new URLSearchParams(root.location.search).get('render'); if (q === 'canvas' || q === 'webgl') return q; return root.localStorage.getItem('n9_render') || ''; } catch (e) { return ''; } };
+      let usaCanvas = pref() === 'canvas';
+      const arrancar = () => {
+        ctl.listo = false; ctl.escena = null;
+        ctl.juego = new Phaser.Game({
+          type: usaCanvas ? Phaser.CANVAS : Phaser.AUTO, parent: op.contenedor, backgroundColor: '#000000', transparent: false, width: VW, height: VH, render: { antialias: true, roundPixels: false, powerPreference: 'high-performance' },
+          scale: { mode: Phaser.Scale.NONE }, input: { activePointers: 2, touch: { capture: true } }, scene: [Escena], audio: { noAudio: true }
+        });
+      };
+      const pasarACanvas = () => {
+        if (usaCanvas || !ctl.juego) return; usaCanvas = true;
+        try { root.localStorage.setItem('n9_render', 'canvas'); } catch (e) { }
+        try { ctl.juego.destroy(true); } catch (e) { }
+        ctl.juego = null;
+        try { const c = root.document.getElementById(op.contenedor); if (c) c.innerHTML = ''; } catch (e) { }
+        arrancar();
+      };
+      ctl.verificar = forzar => {   // mira la imagen ya dibujada: si está toda negra, WebGL no funciona en este aparato
+        try {
+          const g = ctl.juego; if (!g || usaCanvas || !g.renderer || g.renderer.type !== Phaser.WEBGL) return;
+          g.renderer.snapshotArea(0, 0, VW, VH, im => {
+            const go = () => {
+              try {
+                const c = root.document.createElement('canvas'); c.width = 32; c.height = 16; const x = c.getContext('2d'); x.drawImage(im, 0, 0, 32, 16);
+                const d = x.getImageData(0, 0, 32, 16).data; let t = 0; for (let i = 0; i < d.length; i += 4) t += d[i] + d[i + 1] + d[i + 2];
+                if (forzar || t / (512 * 3) < 6) pasarACanvas();
+              } catch (e) { }
+            };
+            if (im.complete && im.naturalWidth) go(); else im.onload = go;
+          });
+        } catch (e) { }
+      };
+      arrancar();
     }).catch(e => { try { op.cb && op.cb.error && op.cb.error(e); } catch (x) { } });
     return ctl;
   };

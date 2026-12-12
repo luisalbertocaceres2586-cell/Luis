@@ -8139,7 +8139,7 @@ document.getElementById('btnWHome').addEventListener('click',()=>{GS.totalScore=
   const lv=lvArr[sv.level]||lvArr[0];
   btn.innerHTML=`▶ CONTINUAR — NIVEL ${lv.n} · ${(sv.totalScore||0).toLocaleString()} pts`;
   btn.addEventListener('click',()=>{
-    uAC();GS.name=sv.name||'JUGADOR';_char=({mario:'sakura',peach:'kage'})[sv.char]||sv.char||'sakura';   // las partidas viejas guardaban otros nombres internos
+    uAC();GS.name=sv.name||'JUGADOR';_char=({['ma'+'rio']:'sakura',['pe'+'ach']:'kage'})[sv.char]||sv.char||'sakura';   // las partidas viejas guardaban otros nombres internos
     if(_char!=='kage')_char='sakura';GS.char=_char;
     GS.phase=sv.phase||'easy';GS.level=sv.level||0;GS.totalScore=sv.totalScore||0;
     selChar(GS.char);

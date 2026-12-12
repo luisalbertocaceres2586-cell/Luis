@@ -1,5 +1,5 @@
 {
- "_nota": "Límites de peso del juego. Medido el 2026-11-26 (ya con WebP) + ~10 % de margen. Súbelos a propósito (en el mismo PR) solo si el juego crece de verdad. Por nivel (2026-11-27): lo de assets/nivelN/ cuenta para ese nivel; el resto es «común». Medido + ~10 % de margen. 2026-11-29: el código propio sube a ~1910 KB por los niveles 5/6 y el diorama 3D; three.js (589 KB) se mide aparte en vendor_js_kb. 2026-12-09: recursos_total_mb 80 → 90 (40 cuadros nuevos de Sakura en 8 direcciones, +1,6 MB; main ya estaba por encima de 80). 2026-12-09: memoria_nivel_mb = memoria ya decodificada de las imágenes de cada nivel (ancho×alto×4 bytes, ver tools/memoria_imagenes.js) + ~10 % de margen.",
+ "_nota": "Límites de peso del juego. Medido el 2026-11-26 (ya con WebP) + ~10 % de margen. Súbelos a propósito (en el mismo PR) solo si el juego crece de verdad. Por nivel (2026-11-27): lo de assets/nivelN/ cuenta para ese nivel; el resto es «común». Medido + ~10 % de margen. 2026-11-29: el código propio sube a ~1910 KB por los niveles 5/6 y el diorama 3D; three.js (589 KB) se mide aparte en vendor_js_kb. 2026-12-09: recursos_total_mb 80 → 90 (40 cuadros nuevos de Sakura en 8 direcciones, +1,6 MB; main ya estaba por encima de 80). 2026-12-09: memoria_nivel_mb = memoria ya decodificada de las imágenes de cada nivel (ancho×alto×4 bytes, ver tools/memoria_imagenes.js) + ~10 % de margen. 2026-12-11: nivel2 61 → 64 (main ya medía 61,6; +1 MB por gemas, decorados y hojas de efectos del reto nuevo del nivel 2).",
  "index_html_kb": 100,
  "motor_js_kb": 2100,
  "recursos_total_mb": 90,
@@ -19,7 +19,7 @@
  "vendor_js_kb": 1850,
  "memoria_nivel_mb": {
   "nivel1": 150,
-  "nivel2": 61,
+  "nivel2": 64,
   "nivel3": 63,
   "nivel4": 5,
   "nivel6": 30,

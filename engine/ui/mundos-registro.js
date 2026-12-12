@@ -316,7 +316,7 @@
       id: 'clasico',
       nombre: 'Torneo Clásico',
       epico: 'El Gran Torneo',
-      nivel: 'CLÁSICO',
+      nivel: 'MUNDO 11',
       lema: 'Tu partida original por fases y niveles de tablas.',
       tablas: 'Todas las tablas', duracion: 'Libre', dificultad: 1,
       acento: '#ff7a4a', acento2: '#d4472a',
@@ -327,7 +327,8 @@
       demo: { tipo: 'lateral' },
       particulas: 'brasas',
       fueraDeProgreso: true,
-      progreso: p => ({ estado: p && p.progreso && (numero(p.progreso.nivel) > 0 || numero(p.progreso.puntos) > 0) ? 'en_curso' : 'nuevo', estrellas: 0 })
+      progreso: p => ({ estado: p && p.progreso && (numero(p.progreso.nivel) > 0 || numero(p.progreso.puntos) > 0) ? 'en_curso' : 'nuevo', estrellas: 0 }),
+      url: p => 'nivel11.html?' + qs(p)   // página propia (nivel11.html), no el index
     }
   ];
 

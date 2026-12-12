@@ -207,7 +207,7 @@
     aplicar(p); listo = true; cerrar();
     SelectorMundos.abrir({
       perfil: Perfiles.obtener(p.id),
-      lanzar: { senda: q => jugarNivel1(q), viaje: q => nivel2Nuevo(q), farolillos: q => nivel3Nuevo(q), clasico: q => continuar(q) },
+      lanzar: { senda: q => jugarNivel1(q), viaje: q => nivel2Nuevo(q), farolillos: q => nivel3Nuevo(q) },   // el Torneo Clásico (Mundo 11) se abre con su url: nivel11.html
       onCerrarSesion: () => {            // para que otra persona pueda jugar: el avance de cada perfil queda guardado
         if (cuentaNick() && window.Nube && Nube.abrir) { Nube.abrir(); return; }   // con cuenta: se cierra desde ☁️ Cuenta
         try { sessionStorage.removeItem('ninja_abrir_mundos'); } catch (e) {}

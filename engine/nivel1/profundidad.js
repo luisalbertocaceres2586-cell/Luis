@@ -280,7 +280,7 @@
       cx.save(); cx.translate(0, dsol);
       const sg = cx.createRadialGradient(sx, sy, 10, sx, sy, 190); sg.addColorStop(0, 'rgba(255,244,210,.95)'); sg.addColorStop(.3, 'rgba(255,236,190,.55)'); sg.addColorStop(1, 'rgba(255,220,170,0)');
       cx.globalAlpha = alfa; cx.fillStyle = sg; cx.fillRect(sx - 200, -10, 400, 400); cx.fillStyle = 'rgba(255,248,226,.96)'; cx.beginPath(); cx.arc(sx, sy, 50, 0, 7); cx.fill();
-      const nube = k.img.nube; if (nube) for (let i = 0; i < 4; i++) { const w = 280 + i * 60, x = ((i * 430 - (S.t * (8 + i * 3) + (S.vd || 0) * (5 + i * 2)) - S.cam * (.04 + i * .01)) % (W + 500) + (W + 500)) % (W + 500) - 250; cx.globalAlpha = alfa * .75; cx.drawImage(nube, x, 60 + i * 55, w, nube.height * w / nube.width); }
+      const nube = k.img.nube; if (nube) for (let i = 0; i < 5; i++) { const wv = k.viento ? k.viento(S.cam + 720, S.t) : .35; const w = 260 + i * 58, baseX = i * 430; const x = ((baseX - (S.t * (14 + i * 4 + wv * 18) + (S.vd || 0) * (7 + i * 2)) - S.cam * (.04 + i * .01)) % (W + 620) + (W + 620)) % (W + 620) - 320; const y = 52 + i * 48 + Math.sin(S.t * (.25 + i * .03) + i) * (3 + wv * 4); cx.globalAlpha = alfa * (.62 + (i % 2) * .08 + wv * .04); cx.drawImage(nube, x, y, w + wv * 8, nube.height * (w + wv * 8) / nube.width); }
       cx.restore();
       // Capas, de lo más lejano a lo más cercano
       if (calid > 1) { const tt = tTemplo(S), pb = panoTile('bambu'), ps = panoTile('sakura');   // panorama ilustrado: valle de bambú → pagodas y cerezos al entrar al Templo
