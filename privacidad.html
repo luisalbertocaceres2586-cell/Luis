@@ -32,7 +32,7 @@ raiz.textContent = '';
 function el(t, txt, cls){ var e = document.createElement(t); if (txt) e.textContent = txt; if (cls) e.className = cls; return e; }
 var h = el('h1', 'NINJA X: Guardianes de las Tablas — Política de privacidad y legal');
 raiz.appendChild(h);
-var enl = el('p'); var a = el('a', 'Eliminar mi cuenta y mis datos'); a.href = 'eliminar-cuenta.html'; enl.appendChild(a); raiz.appendChild(enl);
+var enl = el('p'); var a = el('a', 'Eliminar mi cuenta y mis datos'); a.href = 'eliminar-cuenta.html'; enl.appendChild(a); enl.appendChild(document.createTextNode(' · ')); var en = el('a', 'English version'); en.href = 'privacy-en.html'; enl.appendChild(en); raiz.appendChild(enl);
 if (!RESPONSABLE || !CONTACTO) raiz.appendChild(el('p', 'PENDIENTE: el responsable debe completar su nombre y su correo de contacto en privacidad.html (variables RESPONSABLE y CONTACTO).', 'aviso'));
 /* clavesVisibles:false = el servidor NO muestra las claves al administrador (CLAVES_VISIBLES='no', valor por defecto en Code.gs).
    Si algún día lo activas, cámbialo a true aquí o el aviso dirá algo falso. */

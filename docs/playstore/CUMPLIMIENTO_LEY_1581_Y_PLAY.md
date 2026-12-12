@@ -35,3 +35,27 @@ Revisión técnica, **no asesoría legal**. Estados: ✅ hecho · 🟡 lo debes 
 | AAB, target API, firma | 🟡 | Genera con Bubblewrap (`twa-manifest.json`). Usa Play App Signing y guarda el keystore con copia. |
 | Peso | 🟡 | `assets/` pesa ~570 MB. Quita `_originales` y `_previews` de lo que se sirve. |
 | Cuenta personal nueva | 🟡 | Probablemente exija prueba cerrada (12 testers, 14 días). Verifica en Play Console. |
+
+## C. Cambios de la versión 1.2 del aviso (11-dic-2026)
+
+| Cambio | Dónde |
+|---|---|
+| ✅ **Compuerta de adulto** (PIN que elige el adulto; lectura corta para crearlo o recuperarlo; bloqueo 5 min tras 5 fallos) antes de **crear cuenta, eliminarla, activar el ranking y abrir enlaces externos** | `engine/compuerta-adulto.js`, `engine/nube.js` |
+| ✅ **Ranking oculto por defecto** (cliente y servidor); solo un adulto lo activa. Recordatorio de seguridad en línea dentro del ranking | `engine/nube.js`, `servidor/Code.gs` |
+| ✅ **Borrado automático** de cuentas con 12 meses sin actividad y del registro de eventos de más de 12 meses (disparador semanal) | `servidor/Code.gs` |
+| ✅ **Política de retención** escrita en el aviso (sección 8) | `engine/legal.js`, `privacy-en.html` |
+| ✅ **Cero permisos / SDK**: el código no usa APIs que pidan permisos; `auditar_legal.py` lo vigila; guía para revisar el AAB | `tools/auditar_legal.py`, `PASOS_ANDROID.md` |
+| ✅ **Inglés**: aviso de privacidad y ficha de la tienda | `privacy-en.html`, `FICHA_TIENDA_EN.md` |
+
+### Pasos tuyos para que estos cambios funcionen
+1. Pegar el nuevo `servidor/Code.gs` en Apps Script y publicar **nueva versión**.
+2. Ejecutar **una vez** `activarBorradoAutomatico` (o el menú Ninja Admin → Seguridad y legal → «Activar borrado automático»). Google pedirá autorizar el permiso de disparadores.
+3. Si ya tenías cuentas, ejecutar **una vez** `ocultarTodosEnRanking` para sacarlas de los rankings hasta que un adulto las active.
+4. Completar `DOMICILIO` en `privacidad.html` y en `privacy-en.html`.
+5. En Play Console: declarar la función social (ranking con apodos, oculto por defecto, sin chat) en el cuestionario IARC y responder **No** a «ID de publicidad».
+6. Revisar el AAB con `bundletool` (ver `PASOS_ANDROID.md`, sección 5).
+
+### Límites que debes conocer
+- La compuerta es un **filtro razonable, no una barrera infalible**: el PIN vive en el dispositivo y la lectura corta la podría pasar un niño mayor. Play acepta un PIN de adulto como acción de adulto; si quieres algo más fuerte, pide un correo de un adulto para crear la cuenta.
+- La página web `eliminar-cuenta.html` no tiene compuerta: exige apodo y clave, y Play pide que exista esa URL.
+- El borrado automático usa la fecha en que el jugador guardó progreso por última vez.

@@ -232,7 +232,7 @@ const lista = d => Object.keys(JSON.parse(d.store.getItem('ninja_perfiles_v1') |
   await H.nube.ranking(); assert.strictEqual(srv.llamadas.filter(x => x === 'save').length, saves1 + 1);
   // iniciar sesión en otro dispositivo; cerrar sesión olvida los datos de la cuenta
   const I = dispositivo(srv, 320000); await I.nube.entrar('alumno_1', 'clave1');
-  await I.nube.salir(); assert.deepStrictEqual(I.nube.cuenta(), { ranking: true });
+  await I.nube.salir(); assert.deepStrictEqual(I.nube.cuenta(), { ranking: false });
   // sesión vencida: el ranking avisa
   srv.users['alumno_1'].tokens = [];
   assert.strictEqual((await G.nube.ranking()).error, 'sesion'); assert.deepStrictEqual(G.sesiones.pop(), [null, 'expirada']);

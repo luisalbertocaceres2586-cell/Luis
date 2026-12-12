@@ -20,7 +20,8 @@
 
 const SHEET = 'Users';
 const VERSION = '3.0';
-const VERSION_LEGAL = '1.1';   // sube este número cuando cambies el aviso de privacidad o los términos
+const MESES_INACTIVIDAD = 12;   // política de retención: una cuenta sin actividad durante este tiempo se elimina sola (debe coincidir con engine/legal.js)
+const VERSION_LEGAL = '1.2';   // sube este número cuando cambies el aviso de privacidad o los términos
 const HEADERS = ['nick', 'nickLower', 'salt', 'hash', 'token', 'progress', 'updated', 'rescueSalt', 'rescueHash', 'clase', 'puntaje', 'ocultoRanking', 'claveVisible', 'consentimiento'];
 const COL = { NICK: 1, LOWER: 2, SALT: 3, HASH: 4, TOKEN: 5, PROGRESS: 6, UPDATED: 7, RSALT: 8, RHASH: 9, CLASE: 10, PUNTAJE: 11, OCULTO: 12, CLAVE: 13, CONSENT: 14 };
 const NC = HEADERS.length;
@@ -481,14 +482,14 @@ function register(nick, pass, progress, clase, consentimiento) {
     const row = sh.getLastRow() + 1;
     if (row > sh.getMaxRows()) { sh.insertRowsAfter(sh.getMaxRows(), 50); formatoHoja_(sh); }
     sh.getRange(row, 1, 1, NC).setValues([[nick, nick.toLowerCase(), c.salt, c.hash, token, json, new Date(), r.salt, r.hash,
-      cl ? cl.codigo : '', puntajeDe_(perfilDe_(progress)), '', clavesVisibles_() ? pass : '', consent]]);
+      cl ? cl.codigo : '', puntajeDe_(perfilDe_(progress)), 'si', clavesVisibles_() ? pass : '', consent]]);   // 'si' = oculto del ranking por defecto: solo un adulto lo activa desde el juego
     try { CacheService.getScriptCache().put('row_' + nick.toLowerCase(), String(row), 21600); } catch (e) {}
     return { ok: true };
   });
   if (!res.ok) return res;
   registrar_('cuenta_creada', nick, (cl ? 'clase ' + cl.codigo + ' · ' : '') + 'autorización de adulto ' + consent);
   return { ok: true, token: token, progress: progress || {}, rescate: r.codigo, tieneRescate: true,
-           cuenta: { clase: cl ? { codigo: cl.codigo, nombre: cl.nombre } : null, ranking: true } };
+           cuenta: { clase: cl ? { codigo: cl.codigo, nombre: cl.nombre } : null, ranking: false } };   // nace oculta del ranking
 }
 
 function login(nick, pass) {
@@ -767,7 +768,8 @@ function onOpen() {
       .addItem('👁️ Claves visibles: activar / desactivar', 'adminAlternarClaves')
       .addItem('⚙️ Datos del responsable (aviso de privacidad)', 'adminDatosResponsable')
       .addItem('📄 Formato de autorización para familias', 'adminFormatoAutorizacion')
-      .addItem('📦 Exportar los datos de un usuario', 'adminExportarUsuario'))
+      .addItem('📦 Exportar los datos de un usuario', 'adminExportarUsuario')
+      .addItem('🕐 Activar borrado automático (12 meses sin actividad)', 'adminActivarBorradoAutomatico'))
     .addSubMenu(ui.createMenu('🛠️ Mantenimiento')
       .addItem('🩺 Probar el servidor y la velocidad', 'adminProbar')
       .addItem('🔧 Reparar hoja', 'adminReparar')
@@ -985,6 +987,63 @@ function adminBorrarUsuario() {
     registrar_('admin_usuario_borrado', u.nick, 'cuenta y progreso eliminados');
     SpreadsheetApp.getUi().alert('✅ Usuario "' + u.nick + '" eliminado.');
   });
+}
+
+/* ── 🕐 Política de retención: borrado automático por inactividad ──
+   · Cuenta sin actividad (última vez que guardó progreso) durante MESES_INACTIVIDAD meses → se elimina.
+   · Eventos del registro con más de ese tiempo → se eliminan (contienen apodos).
+   Se activa UNA vez con «activarBorradoAutomatico» (menú Ninja Admin > Seguridad y legal) y corre sola cada semana. */
+function limiteInactividad_(meses) { const d = new Date(); d.setMonth(d.getMonth() - meses); return d.getTime(); }
+function limpiarInactivas_(meses) {
+  const limite = limiteInactividad_(meses);
+  return conLock_(function () {
+    const sh = sheet(), last = sh.getLastRow();
+    if (last < 2) return 0;
+    const filas = sh.getRange(2, 1, last - 1, 7).getValues();
+    const borrar = [];
+    filas.forEach(function (f, i) { const t = f[6] instanceof Date ? f[6].getTime() : null; if (t !== null && t < limite) borrar.push(i + 2); });
+    borrar.sort(function (a, b) { return b - a; }).forEach(function (r) { sh.deleteRow(r); });
+    return borrar.length;
+  });
+}
+function limpiarRegistroViejo_(meses) {
+  const sh = hojaRegistro_(), last = sh.getLastRow();
+  if (last < 2) return 0;
+  const limite = limiteInactividad_(meses), fechas = sh.getRange(2, 1, last - 1, 1).getValues();
+  let k = 0;
+  while (k < fechas.length && fechas[k][0] instanceof Date && fechas[k][0].getTime() < limite) k++;
+  if (k) conLock_(function () { sh.deleteRows(2, k); });
+  return k;
+}
+// La ejecuta el disparador (sin pantalla). También puedes correrla a mano desde el editor.
+function borrarInactivasAutomatico() {
+  const cuentas = limpiarInactivas_(MESES_INACTIVIDAD), eventos = limpiarRegistroViejo_(MESES_INACTIVIDAD);
+  registrar_('borrado_automatico', '', cuentas + ' cuenta(s) sin actividad en ' + MESES_INACTIVIDAD + ' meses y ' + eventos + ' evento(s) antiguos eliminados');
+  return { cuentas: cuentas, eventos: eventos };
+}
+function activarBorradoAutomatico() {
+  ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === 'borrarInactivasAutomatico') ScriptApp.deleteTrigger(t); });
+  ScriptApp.newTrigger('borrarInactivasAutomatico').timeBased().onWeekDay(ScriptApp.WeekDay.MONDAY).atHour(3).create();
+  registrar_('admin_borrado_automatico', '', 'activado: cuentas sin actividad durante ' + MESES_INACTIVIDAD + ' meses se eliminan cada semana');
+}
+function desactivarBorradoAutomatico() {
+  ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === 'borrarInactivasAutomatico') ScriptApp.deleteTrigger(t); });
+}
+function adminActivarBorradoAutomatico() {
+  seguro_(function () {
+    const ui = SpreadsheetApp.getUi();
+    if (ui.alert('🕐 Borrado automático', 'Cada lunes se eliminarán las cuentas que lleven ' + MESES_INACTIVIDAD + ' meses sin actividad y los eventos del registro con más de ese tiempo. No se puede deshacer.\n\nEl aviso de privacidad del juego ya lo informa.\n\n¿Activarlo?', ui.ButtonSet.YES_NO) !== ui.Button.YES) return;
+    activarBorradoAutomatico();
+    ui.alert('✅ Activado. Para desactivarlo, ejecuta «desactivarBorradoAutomatico» desde el editor de Apps Script.');
+  });
+}
+/* Úsala UNA VEZ si ya tenías cuentas creadas antes del cambio: las oculta de los rankings (cada adulto puede volver a activarlo en el juego). */
+function ocultarTodosEnRanking() {
+  conLock_(function () {
+    const sh = sheet(), last = sh.getLastRow();
+    if (last >= 2) sh.getRange(2, COL.OCULTO, last - 1, 1).setValue('si');
+  });
+  registrar_('admin_ranking_oculto_a_todos', '', 'todas las cuentas se ocultaron del ranking');
 }
 
 /* ── 🧽 Borrar usuarios inactivos ── */
@@ -1602,7 +1661,8 @@ function ayudaUso() {
     '<li><b>🩺 Probar el servidor y la velocidad:</b> comprueba que todo funciona y mide cuánto tarda cada paso.</li>' +
     '<li><b>🔧 Reparar hoja:</b> crea la pestaña y los encabezados si faltan, arregla el formato, detecta apodos repetidos y recalcula el puntaje del ranking. Úsala después de actualizar el código o si editaste apodos a mano.</li>' +
     '<li><b>🔒 Cerrar TODAS las sesiones:</b> todos deben volver a entrar.</li>' +
-    '<li><b>🧽 Borrar inactivos:</b> elimina cuentas que llevan muchos días sin jugar (mínimo 30).</li></ul>' +
+    '<li><b>🧽 Borrar inactivos:</b> elimina cuentas que llevan muchos días sin jugar (mínimo 30).</li>' +
+    '<li><b>🕐 Borrado automático (Seguridad y legal):</b> cada lunes elimina las cuentas con 12 meses sin actividad. Es la política de retención que informa el aviso de privacidad.</li></ul>' +
     '<div class="aviso"><b>Consejo:</b> no escribas ni borres datos a mano en las columnas <code>salt</code>, <code>hash</code> y <code>token</code>. Para eso están las opciones del menú.</div>', 640);
 }
 
@@ -1645,7 +1705,7 @@ function ayudaPrivacidad() {
     '<p>El juego solo guarda en esta hoja:</p><ul><li>un <b>apodo</b> inventado,</li><li>la <b>clave</b>, cifrada con hash y sal' + (vis ? ' <b>y además en texto legible en la columna <code>claveVisible</code>, para que tú puedas ayudar</b> (el juego se lo informa a las familias y a los niños)' : ' (nadie puede leerla, ni tú)') + ',</li>' +
     '<li>el <b>progreso del juego</b> y la fecha de la última actualización,</li><li>el <b>código de clase</b> (si el niño se une a una),</li><li>la <b>constancia de autorización</b> de un adulto, con la fecha.</li></ul>' +
     '<p>No se piden nombres, correos, edades, teléfonos ni ubicación.</p>' +
-    '<p>Los <b>rankings</b> muestran solo el apodo y el puntaje. Cada jugador puede ocultarse desde ☁️ Cuenta > Ranking. Los reportes los ves solo tú, como dueño de la hoja.</p>' +
+    '<p>Los <b>rankings</b> muestran solo el apodo y el puntaje. Por defecto los jugadores NO aparecen: un adulto debe activarlo desde ☁️ Cuenta > Ranking (pide el PIN de adulto). Los reportes los ves solo tú, como dueño de la hoja.</p>' +
     '<ul><li>Si un niño usa su nombre real como apodo, cámbialo con <b>✏️ Cambiar apodo</b>.</li>' +
     '<li>Para borrar los datos de un niño (por ejemplo, a pedido de sus padres) usa <b>🗑️ Borrar usuario</b>. Para entregarle una copia, <b>📦 Exportar los datos de un usuario</b>.</li>' +
     '<li>No compartas esta hoja con nadie que no deba ver los datos: quien la abre ve apodos' + (vis ? ', claves' : '') + ' y progreso.</li></ul>' +

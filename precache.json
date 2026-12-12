@@ -1,11 +1,12 @@
 {
  "_nota": "Generado por tools/generar_precache.js (lo hace solo GitHub al publicar). No editar a mano.",
- "v": "7dacc3c49c",
+ "v": "acf5e43094",
  "mb": 93.5,
  "codigo": [
   "eliminar-cuenta.html",
   "engine/combate/jefe-cinematica.js",
   "engine/combate/racha.js",
+  "engine/compuerta-adulto.js",
   "engine/core/ajustes-controles.js",
   "engine/core/android-fix.js",
   "engine/core/audio-maestro.js",
@@ -174,7 +175,8 @@
   "offline.html",
   "portada3d.css",
   "portada3d.js",
-  "privacidad.html"
+  "privacidad.html",
+  "privacy-en.html"
  ],
  "activos": [
   "assets/characters/antarez/hono_01.webp",
@@ -3051,6 +3053,7 @@
    "codigo": [
     "engine/combate/jefe-cinematica.js",
     "engine/combate/racha.js",
+    "engine/compuerta-adulto.js",
     "engine/core/ajustes-controles.js",
     "engine/core/android-fix.js",
     "engine/core/audio-maestro.js",
@@ -3898,7 +3901,7 @@
     "assets/ui/hud/iconos/cabeza_ninja.webp",
     "assets/ui/sakura-lanza-chrome.gif"
    ],
-   "mb": 22.7
+   "mb": 22.8
   },
   "nivel1-3d": {
    "codigo": [
@@ -5245,7 +5248,8 @@
     "engine/nivel1/retos-paneles.js",
     "mundos.html",
     "offline.html",
-    "privacidad.html"
+    "privacidad.html",
+    "privacy-en.html"
    ],
    "activos": [
     "assets/characters/sakura_assets/sakura/frames/crouch_slide_dash/sakura_crouch_slide_dash_01.webp",

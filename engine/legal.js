@@ -23,7 +23,7 @@
     juego: 'NINJA X: Guardianes de las Tablas',
     responsable: 'Luis Alberto Avellaneda Cáceres',
     contacto: 'luis2586ac@gmail.com',
-    version: '1.1',                         // debe coincidir con VERSION_LEGAL de Code.gs
+    version: '1.2',                         // debe coincidir con VERSION_LEGAL de Code.gs
     actualizado: '11 de diciembre de 2026',
     anio: 2026,
     creditos: [
@@ -97,7 +97,7 @@
         ['h', '4. Para qué se usan'],
         ['ul', [
           'Guardar tu avance para que puedas seguir jugando desde otro dispositivo.',
-          'Mostrar rankings con tu apodo y tu puntaje.',
+          'Mostrar rankings con tu apodo y tu puntaje, solo si un adulto lo activa: por defecto, el apodo de los menores NO aparece en los rankings.',
           'Mantener el juego seguro (por ejemplo, anotar intentos fallidos de entrada).'
         ]],
         ['p', 'No vendemos tus datos, no los usamos para publicidad ni para crear perfiles comerciales.'],
@@ -110,9 +110,10 @@
         ]],
         ['p', 'Transmisión internacional: al usar los servidores de Google, los datos del juego (apodo, progreso y constancia de autorización) pueden almacenarse o procesarse fuera de Colombia, en países cuyo nivel de protección puede ser distinto. Al autorizar la cuenta, el adulto responsable autoriza expresamente esa transmisión. Google actúa solo como encargado: procesa los datos por cuenta del responsable y no los usa para sus propios fines publicitarios dentro de este juego.'],
         ['h', '7. Datos en tu dispositivo'],
+        ['p', 'Crear o eliminar una cuenta, activar el ranking y abrir enlaces a otros sitios requieren la confirmación de un adulto con un PIN que él mismo elige. Ese PIN se guarda solo en este dispositivo (cifrado con hash y sal) y no se envía a ningún servidor.'],
         ['p', 'El juego usa el almacenamiento de tu navegador para guardar tu avance y tu sesión. No usamos cookies de seguimiento ni de publicidad. Si usas un equipo compartido, al cerrar sesión puedes elegir borrar también el progreso de ese equipo.'],
         ['h', '8. Seguridad y conservación'],
-        ['p', 'La comunicación es cifrada y las claves se guardan cifradas. Ningún sistema es 100 % infalible, pero tomamos medidas razonables. Guardamos los datos mientras la cuenta exista; se borran cuando se solicita, y las cuentas que llevan mucho tiempo sin usarse pueden eliminarse.'],
+        ['p', 'La comunicación es cifrada y las claves se guardan cifradas. Ningún sistema es 100 % infalible, pero tomamos medidas razonables. Política de conservación: guardamos los datos solo mientras la cuenta exista y sean necesarios para el juego. Se borran cuando se solicita. Además, las cuentas que pasan 12 meses sin actividad se eliminan automáticamente, junto con su progreso, y el registro de eventos de seguridad se borra pasados 12 meses.'],
         ['h', '9. Tus derechos'],
         ['p', 'Tú, o tu padre, madre o representante legal, pueden en cualquier momento:'],
         ['ul', [

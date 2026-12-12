@@ -41,3 +41,17 @@ bubblewrap build        # genera app-release-bundle.aab y app-release-signed.apk
 3. Cuenta personal nueva: **prueba cerrada** con el mínimo de testers durante el periodo exigido (hoy 12 testers × 14 días;
    verifica el requisito vigente) y luego solicita acceso a producción.
 4. Cada actualización: sube `appVersionCode` (2, 3…) y vuelve a ejecutar `bubblewrap build`.
+
+## 5. Verificar que el AAB no pide permisos ni SDK (política de Familias)
+El juego no usa ubicación, cámara, micrófono, contactos, notificaciones ni Bluetooth (`python3 tools/auditar_legal.py` lo comprueba en el
+código web). Antes de subir el AAB confirma también el manifiesto compilado, porque algunas librerías añaden permisos sin avisar:
+```bash
+# https://github.com/google/bundletool/releases
+java -jar bundletool.jar dump manifest --bundle=app-release-bundle.aab | grep -i "uses-permission"
+```
+- Lo esperado: **ninguna línea**, o solo permisos propios de la plantilla de Bubblewrap.
+- Si aparece `com.google.android.gms.permission.AD_ID` (o cualquier otro): **no subas el AAB**. Una app dirigida solo a niños no debe
+  declarar AD_ID con API 33 o superior. Quita la librería que lo añade, o agrega en el manifiesto
+  `<uses-permission android:name="com.google.android.gms.permission.AD_ID" tools:node="remove"/>`.
+- En Play Console → Contenido de la app → **ID de publicidad**: responde «No».
+- No añadas SDK de anuncios, analítica ni reportes de fallos. Si algún día lo haces, deben estar aprobados para servicios infantiles.
