@@ -329,6 +329,32 @@
       fueraDeProgreso: true,
       progreso: p => ({ estado: p && p.progreso && (numero(p.progreso.nivel) > 0 || numero(p.progreso.puntos) > 0) ? 'en_curso' : 'nuevo', estrellas: 0 }),
       url: p => 'nivel11.html?' + qs(p)   // página propia (nivel11.html), no el index
+    },
+    {
+      id: 'aldea',
+      nombre: 'Defensa de la Aldea',
+      nivel: 'MUNDO 12',
+      lema: 'Resuelve operaciones para ganar Chi y coloca arqueros, muros, humo y truenos en 5 carriles. Frena a los Oni de papel y protege los farolillos. 8 subniveles y jefe final.',
+      tablas: 'Tablas 2–9 (multiplicar, factor que falta y dividir)',
+      duracion: '25–40 min',
+      dificultad: 2,
+      acento: '#e2452d', acento2: '#3fb68b',
+      cielo: ['#161a3a', '#e2682d'],
+      fases: [{ nombre: 'Puerta del Pueblo', far: EN + 'backgrounds/themes/montanas_night.png', suelo: ['#2f4b3c', '#0f1a14'] }],
+      flota: EN + 'backgrounds/themes/montanas_night.png',
+      props: [
+        { img: N1 + 'decorado/farol_templo.png', x: 10, h: 44, capa: 'cerca' },
+        { img: EN + 'props/objects/crate_c.png', x: 74, h: 30, capa: 'medio' }
+      ],
+      heroe: 'corre',
+      demo: { tipo: 'lateral' },
+      particulas: 'petalos',
+      progreso: p => {
+        const n = (p && p.nivel12) || {};
+        const est = n.completado ? 'completado' : (numero(n.completados) > 0 || numero(n.intentos) > 0 ? 'en_curso' : 'nuevo');
+        return { estado: est, estrellas: Math.min(3, Math.floor(numero(n.estrellas) / 8)), veces: numero(n.completados) };
+      },
+      url: p => 'nivel12.html?' + qs(p)
     }
   ];
 
