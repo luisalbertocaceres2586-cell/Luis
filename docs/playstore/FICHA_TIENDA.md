@@ -14,7 +14,8 @@
 > • Varios mundos y niveles con ambientes diferentes.
 > • Elige a tu héroe ninja y mejora tus habilidades.
 > • Funciona sin internet después de descargar el juego (botón «Sin internet» del menú).
-> • Cuenta opcional para guardar tu progreso en la nube. Puedes eliminarla cuando quieras.
+> • Cuenta opcional para guardar tu progreso en la nube: un adulto debe confirmarla con un PIN. Puedes eliminarla cuando quieras.
+> • El ranking viene desactivado y solo un adulto puede activarlo.
 > • Sin anuncios ni compras dentro del juego.
 >
 > Ideal para niñas y niños de primaria y para practicar en casa.
@@ -32,7 +33,7 @@ proporción 16:9) · No uses personajes ajenos ni textos como «#1» o «gratis�
 - **Público objetivo:** marca el rango real. Como es para niños de primaria, incluye menores de 13 → aplica la política de **Familias**.
 - **Anuncios:** «No contiene anuncios».
 - **Clasificación de contenido (cuestionario IARC):** violencia de fantasía leve (personajes ninja, sin sangre ni realismo);
-  sin lenguaje ofensivo, sin contenido sexual, sin apuestas, sin interacción libre entre usuarios (hay ranking con apodos: decláralo).
+  sin lenguaje ofensivo, sin contenido sexual, sin apuestas, sin interacción libre entre usuarios. **Declara la función social:** ranking con apodos, desactivado por defecto y activable solo por un adulto (PIN); no hay chat.
   Responde con la verdad: una respuesta falsa puede causar la suspensión de la app.
 - **App de noticias / salud / gobierno / financiera:** No.
 
@@ -47,9 +48,15 @@ proporción 16:9) · No uses personajes ajenos ni textos como «#1» o «gratis�
 | ¿El usuario puede pedir que se eliminen? | Sí: en el juego (Cuenta → Eliminar mi cuenta) y en `eliminar-cuenta.html`. |
 | Finalidad | Funcionalidad de la app (guardar progreso y ranking). No publicidad ni analítica. |
 | ¿Opcional? | Sí: se puede jugar sin cuenta. |
+| Retención | Las cuentas con 12 meses sin actividad se eliminan automáticamente. |
+| ID de publicidad | No se usa; el AAB no debe declarar AD_ID. |
 > El servidor usa Google Apps Script/Google Sheets. Si algún día añades anuncios, analítica o crash-reporting, actualiza este formulario.
 
 ## Declaraciones de la consola
 - **Acceso a la app:** no requiere credenciales para revisar (se puede jugar sin cuenta). Si lo prefieres, entrega una cuenta de prueba.
 - **Permisos Android:** ninguno extra (una TWA solo usa internet).
 - **Notas de la versión (1.0):** «Primera versión: aventura ninja para aprender las tablas de multiplicar.»
+
+
+## Ficha en inglés
+Ver `FICHA_TIENDA_EN.md` y la política en `privacy-en.html`.
