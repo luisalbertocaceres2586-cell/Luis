@@ -27,7 +27,7 @@
     g_topacio: NUEVO + 'gema_topacio.png', g_arco: NUEVO + 'gema_arcoiris.png', g_estrella: NUEVO + 'gema_estrella.png', orbe: NUEVO + 'orbe_misterioso.png',
     cofre: NUEVO + 'cofre_gemas.png', trofeo: NUEVO + 'trofeo.png',
     // Sakura de cuerpo completo sobre una alfombra sin jinete (la alfombra sale de alfombra_sakura_planeo_02, ver assets/nivel2/nuevo/)
-    alf_vacia: NUEVO + 'alfombra_sakura_vacia.png', sak_agacha: 'assets/characters/sakura/crouch_00.png', sak_sprint: 'assets/characters/sakura/sprint_00.png', sak_golpe: 'assets/characters/sakura/hurt_00.png',
+    alf_vacia: NUEVO + 'alfombra_sakura_vacia.png', sak_agacha: 'assets/characters/sakura_assets/sakura/frames_juego/crouch_slide_dash/sakura_crouch_slide_dash_01.png', sak_sprint: 'assets/characters/sakura_assets/sakura/frames_juego/run/sakura_run_03.png', sak_golpe: 'assets/characters/sakura_assets/sakura/frames_juego/hurt_death_win/sakura_hurt_death_win_01.png',
     x_estrella2: NUEVO + 'poder_estrella2x.png', x_rayo: NUEVO + 'poder_rayo.png', x_gato: NUEVO + 'poder_gato.png', x_orbe: NUEVO + 'orbe_misterioso.png',
     b_lava: NUEVO + 'bomba_lava.png', b_hielo: NUEVO + 'bomba_hielo.png', b_rayo: NUEVO + 'bomba_rayo.png', b_calavera: NUEVO + 'bomba_calavera.png',
     // efectos (hojas 3×2) y meteoro: assets/effects

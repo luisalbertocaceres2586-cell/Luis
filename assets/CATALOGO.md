@@ -88,13 +88,8 @@ Arte del Nivel 2, recortado por `tools/recortar_nivel2.py` desde las hojas guard
 | `nivel2/vehiculos/alfombra_sakura_planeo_*.png` ×2 | **Sakura en alfombra (planeo).** Sakura agachada sobre una alfombra mágica violeta con flecos dorados; 2 cuadros. | Zona de cielo (alfombra voladora). | 289×219 |
 | `nivel2/vehiculos/alfombra_sakura_sube.png` | **Sakura en alfombra (subiendo).** Alfombra inclinada hacia arriba. | Subir de carril en la zona de cielo. | 274×222 |
 | `nivel2/vehiculos/alfombra_sakura_baja.png` | **Sakura en alfombra (bajando).** Alfombra inclinada hacia abajo. | Bajar de carril en la zona de cielo. | 278×220 |
-| `nivel2/vehiculos/alfombra_kage_planeo_*.png` ×2 | **Kage en alfombra (planeo).** Kage sobre una alfombra azul con flecos dorados; 2 cuadros. | Zona de cielo (alfombra voladora). | 276×213 |
-| `nivel2/vehiculos/alfombra_kage_sube.png` | **Kage en alfombra (subiendo).** Alfombra azul inclinada hacia arriba. | Subir de carril en la zona de cielo. | 267×214 |
-| `nivel2/vehiculos/alfombra_kage_baja.png` | **Kage en alfombra (bajando).** Alfombra azul inclinada hacia abajo. | Bajar de carril en la zona de cielo. | 271×210 |
 | `nivel2/vehiculos/vagoneta_sakura_rueda_*.png` ×2 | **Sakura en vagoneta (rodar).** Vagoneta minera de madera con chispas en las ruedas; 2 cuadros. | Zona del cañón minero. | 238×222 |
 | `nivel2/vehiculos/vagoneta_sakura_salto.png` | **Sakura en vagoneta (salto).** Vagoneta en el aire con Sakura agarrada. | Salto en la zona del cañón minero. | 235×245 |
-| `nivel2/vehiculos/vagoneta_kage_rueda_*.png` ×2 | **Kage en vagoneta (rodar).** Vagoneta minera con Kage y chispas; 2 cuadros. | Zona del cañón minero. | 238×258 |
-| `nivel2/vehiculos/vagoneta_kage_salto.png` | **Kage en vagoneta (salto).** Vagoneta en el aire con Kage. | Salto en la zona del cañón minero. | 235×207 |
 
 ### Poderes
 
@@ -206,14 +201,10 @@ Arte del Nivel 2, recortado por `tools/recortar_nivel2.py` desde las hojas guard
 
 | Archivo | Qué es | Para qué sirve | Tamaño | Etiquetas | Nota |
 |---|---|---|---|---|---|
-| `ui/hud/retratos/sakura_radiante.png` | Sakura: ninja joven, pelo negro recogido con flor de cerezo rosa y mechas magenta, máscara negra y armadura oscura. Expresión "radiante", fondo amarillo con destellos. Recorte circular. | Vida llena (≥ 90 %): sonriente, confiado, con chispas. Se cambia solo según la barra de vida. También sirve para ranking, perfiles y diálogos. · Usado en: HUD nuevo (según la salud) | 256×256 | retrato, sakura, radiante, personaje, expresión, círculo |  |
-| `ui/hud/retratos/sakura_normal.png` | Sakura: ninja joven, pelo negro recogido con flor de cerezo rosa y mechas magenta, máscara negra y armadura oscura. Expresión "normal", fondo morado. Recorte circular. | Vida entre 50 % y 89 %: determinado, tranquilo. Se cambia solo según la barra de vida. También sirve para ranking, perfiles y diálogos. · Usado en: HUD nuevo (según la salud) | 256×256 | retrato, sakura, normal, personaje, expresión, círculo |  |
-| `ui/hud/retratos/sakura_herido.png` | Sakura: ninja joven, pelo negro recogido con flor de cerezo rosa y mechas magenta, máscara negra y armadura oscura. Expresión "herido", fondo rojo. Recorte circular. | Vida entre 25 % y 49 %: preocupado, con un rasguño. Se cambia solo según la barra de vida. También sirve para ranking, perfiles y diálogos. · Usado en: HUD nuevo (según la salud) | 256×256 | retrato, sakura, herido, personaje, expresión, círculo |  |
-| `ui/hud/retratos/sakura_agotado.png` | Sakura: ninja joven, pelo negro recogido con flor de cerezo rosa y mechas magenta, máscara negra y armadura oscura. Expresión "agotado", fondo azul. Recorte circular. | Vida menor a 25 %: ojos cerrados o casi, sudor, colores apagados. Se cambia solo según la barra de vida. También sirve para ranking, perfiles y diálogos. · Usado en: HUD nuevo (según la salud) | 256×256 | retrato, sakura, agotado, personaje, expresión, círculo |  |
-| `ui/hud/retratos/kage_radiante.png` | Kage: ninja joven, pelo negro de puntas, máscara negra, bufanda roja y armadura negra con detalles rojos. Expresión "radiante", fondo amarillo con destellos. Recorte circular. | Vida llena (≥ 90 %): sonriente, confiado, con chispas. Se cambia solo según la barra de vida. También sirve para ranking, perfiles y diálogos. · Usado en: HUD nuevo (según la salud) | 256×256 | retrato, kage, radiante, personaje, expresión, círculo |  |
-| `ui/hud/retratos/kage_normal.png` | Kage: ninja joven, pelo negro de puntas, máscara negra, bufanda roja y armadura negra con detalles rojos. Expresión "normal", fondo morado. Recorte circular. | Vida entre 50 % y 89 %: determinado, tranquilo. Se cambia solo según la barra de vida. También sirve para ranking, perfiles y diálogos. · Usado en: HUD nuevo (según la salud) | 256×256 | retrato, kage, normal, personaje, expresión, círculo |  |
-| `ui/hud/retratos/kage_herido.png` | Kage: ninja joven, pelo negro de puntas, máscara negra, bufanda roja y armadura negra con detalles rojos. Expresión "herido", fondo rojo. Recorte circular. | Vida entre 25 % y 49 %: preocupado, con un rasguño. Se cambia solo según la barra de vida. También sirve para ranking, perfiles y diálogos. · Usado en: HUD nuevo (según la salud) | 256×256 | retrato, kage, herido, personaje, expresión, círculo |  |
-| `ui/hud/retratos/kage_agotado.png` | Kage: ninja joven, pelo negro de puntas, máscara negra, bufanda roja y armadura negra con detalles rojos. Expresión "agotado", fondo azul. Recorte circular. | Vida menor a 25 %: ojos cerrados o casi, sudor, colores apagados. Se cambia solo según la barra de vida. También sirve para ranking, perfiles y diálogos. · Usado en: HUD nuevo (según la salud) | 256×256 | retrato, kage, agotado, personaje, expresión, círculo |  |
+| `ui/hud/retratos/sakura_radiante.png` | Sakura: kunoichi de pelo rosa/violeta con banda frontal y bufanda magenta (retrato circular provisional hecho con el arte de intro). Expresión "radiante", fondo amarillo con destellos. Recorte circular. | Vida llena (≥ 90 %): sonriente, confiado, con chispas. Se cambia solo según la barra de vida. También sirve para ranking, perfiles y diálogos. · Usado en: HUD nuevo (según la salud) | 256×256 | retrato, sakura, radiante, personaje, expresión, círculo |  |
+| `ui/hud/retratos/sakura_normal.png` | Sakura: kunoichi de pelo rosa/violeta con banda frontal y bufanda magenta (retrato circular provisional hecho con el arte de intro). Expresión "normal", fondo morado. Recorte circular. | Vida entre 50 % y 89 %: determinado, tranquilo. Se cambia solo según la barra de vida. También sirve para ranking, perfiles y diálogos. · Usado en: HUD nuevo (según la salud) | 256×256 | retrato, sakura, normal, personaje, expresión, círculo |  |
+| `ui/hud/retratos/sakura_herido.png` | Sakura: kunoichi de pelo rosa/violeta con banda frontal y bufanda magenta (retrato circular provisional hecho con el arte de intro). Expresión "herido", fondo rojo. Recorte circular. | Vida entre 25 % y 49 %: preocupado, con un rasguño. Se cambia solo según la barra de vida. También sirve para ranking, perfiles y diálogos. · Usado en: HUD nuevo (según la salud) | 256×256 | retrato, sakura, herido, personaje, expresión, círculo |  |
+| `ui/hud/retratos/sakura_agotado.png` | Sakura: kunoichi de pelo rosa/violeta con banda frontal y bufanda magenta (retrato circular provisional hecho con el arte de intro). Expresión "agotado", fondo azul. Recorte circular. | Vida menor a 25 %: ojos cerrados o casi, sudor, colores apagados. Se cambia solo según la barra de vida. También sirve para ranking, perfiles y diálogos. · Usado en: HUD nuevo (según la salud) | 256×256 | retrato, sakura, agotado, personaje, expresión, círculo |  |
 
 ## HUD · iconos
 
@@ -360,15 +351,12 @@ Islas `isla_101` a `isla_115` (hoja 1) e `isla_201` a `isla_215` (hoja 2). Cada 
 
 | Archivo | Qué es | Para qué sirve | Tamaño | Etiquetas | Nota |
 |---|---|---|---|---|---|
-| `characters/sakura/` | Carpeta con las animaciones de Sakura: idle (6), run (14), run2 (8), sprint (5), jump (4), atk (7), hurt (5), death (6), crouch, extra. manifest.js trae anclas y escalas. | Animación del héroe en el juego. · Usado en: Juego (hero-pro.js) | — | sakura, héroe, sprites, animación |  |
-| `characters/kage/` | Carpeta con las animaciones de Kage: idle (6), run (15), atk (6), hurt (6), death (6). manifest.js trae anclas y escalas. | Animación del héroe en el juego. · Usado en: Juego (hero-pro.js) | — | kage, héroe, sprites, animación |  |
 | `characters/villain/` | Jefe final: ciclo de caminar de 25 cuadros con manifest.js. | Jefe del juego. · Usado en: Juego (jefe final) | — | jefe, villano, sprites |  |
 
 ## Personajes · ilustraciones
 
 | Archivo | Qué es | Para qué sirve | Tamaño | Etiquetas | Nota |
 |---|---|---|---|---|---|
-| `ui/select/sakura_3.png` | Ilustración de cuerpo completo en pose de combate: select/sakura_1-3.png y select/kage_1-3.png. | Pantalla de elegir personaje (se elige con ?sel=1|2|3). · Usado en: Juego (selección de personaje) | 398×560 | sakura, kage, ilustración, selección |  |
 | `ui/intro/villain.png` | Ilustración del villano para la introducción (acto 2). | Introducción del juego. · Usado en: Juego (intro) | — | villano, intro, ilustración |  |
 
 
