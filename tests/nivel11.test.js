@@ -23,6 +23,10 @@ assert.ok(/#S2\.scr/.test(html), 'la pantalla de juego (#S2) es transparente: si
 const arranque = html.match(/<script id="n11-arranque">([\s\S]*?)<\/script>/)[1];
 assert.doesNotThrow(() => new Function(arranque), 'el arranque de nivel11.html debe ser JavaScript válido');
 
+// 3b) héroes del motor (sakura/kage) y SIN version.js/NJ_BUILD: version.js recarga con ?v= y borra ?heroe= y ?perfil= (el torneo perdía el jugador)
+assert.ok(/var CH=kage\?'kage':'sakura'/.test(html), 'usa los ids de héroe del motor');
+assert.ok(!/window\.NJ_BUILD\s*=/.test(html) && !html.includes('engine/core/version.js'), 'no lleva NJ_BUILD ni version.js (eso es del index)');
+
 // 4) está en el precache para que funcione sin internet
 assert.ok((p => p.codigo.concat(p.activos).includes('nivel11.html'))(JSON.parse(fs.readFileSync(path.join(raiz, 'precache.json'), 'utf8'))), 'nivel11.html está en precache.json');
 console.log('  ✓ Mundo 11 «Torneo Clásico» (nivel11.html) OK');
