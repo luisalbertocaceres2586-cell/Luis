@@ -54,7 +54,7 @@
   const estable = d => JSON.stringify(Object.keys(d || {}).sort().map(k => [k, d[k]]));
 
   const MENSAJES = {
-    nick_invalido: 'El apodo debe tener de 3 a 16 letras, números o _ (sin espacios).',
+    nick_invalido: 'El apodo debe tener de 3 a 16 letras, números o _ (sin espacios) y no puede contener palabras ofensivas.',
     clave_corta: 'La clave debe tener al menos ' + CLAVE_MIN + ' caracteres.',
     nick_en_uso: 'Ese apodo ya está en uso. Prueba con otro.',
     credenciales: 'Apodo o clave incorrectos.',

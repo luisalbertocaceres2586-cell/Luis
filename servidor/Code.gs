@@ -297,7 +297,18 @@ function puntajeDe_(p) {
 }
 
 /* ── utilidades ── */
-function validNick(n) { return /^[A-Za-z0-9_]{3,16}$/.test(n); }
+/* Primera capa de moderación para un juego de niños: el apodo se ve en los rankings.
+   Se compara por PALABRAS (separadas por _ o números) para no bloquear apodos sanos como «calculo» o «computadora». */
+const APODOS_PROHIBIDOS_ = ['puta','puto','putas','mierda','mrd','gonorrea','hijueputa','hdp','hp','malparido','marica','maricon','verga','pene','culo','sexo','sex','porn','porno','nazi','hitler','violador','pedofilo','cabron','pendejo','zorra','fuck','shit','bitch','dick','pussy','nigger','suicida'];
+const APODOS_PREFIJO_ = ['mierda','gonorrea','hijueputa','malparido','hitler','fuck','nigger'];
+function apodoOfensivo_(n) {
+  const llano = String(n).toLowerCase().replace(/0/g, 'o').replace(/1/g, 'i').replace(/3/g, 'e').replace(/4/g, 'a').replace(/5/g, 's').replace(/7/g, 't');
+  const partes = llano.split(/[_]+/).filter(Boolean).concat([llano.replace(/_/g, '')]);
+  return partes.some(function (p) {
+    return APODOS_PROHIBIDOS_.indexOf(p) !== -1 || APODOS_PREFIJO_.some(function (w) { return p.indexOf(w) === 0; });
+  });
+}
+function validNick(n) { return /^[A-Za-z0-9_]{3,16}$/.test(n) && !apodoOfensivo_(n); }
 function validPass(p) { return p.length >= 4 && p.length <= 100; }
 
 // Fila de un usuario. Recuerda en caché dónde estaba la última vez y solo lo comprueba (1 lectura) en vez de recorrer la columna.
