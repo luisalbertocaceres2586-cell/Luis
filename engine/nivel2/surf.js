@@ -157,7 +157,7 @@
       'zorro_run', 'zorro_idle', 'zorro_alerta', 'zorro_celebra', 'compuerta_neutral', 'compuerta_correcta', 'compuerta_incorrecta', 'compuerta_usada',
       'gota_agua', 'corazon_desierto', 'bandera_checkpoint', 'cactus_saguaro', 'cactus_barril', 'roca_grande', 'rocas_pequenas', 'rueda_carreta',
       'escorpion_walk', 'serpiente_slither', 'serpiente_alerta', 'buitre_vuelo', 'buitre_picada', 'buitre_huida',
-      'poder_escarabajo', 'poder_reloj', 'poder_iman', 'poder_comodin', 'poder_botas', 'poder_estrella', 'onigiri', 'pergamino', 'cofre_cerrado', 'cofre_entreabierto', 'cofre_abierto', 'cofre_oscuro_cerrado', 'cofre_oscuro_abierto',
+      'poder_escarabajo', 'poder_reloj', 'poder_iman', 'poder_comodin', 'poder_botas', 'poder_estrella', 'poder_flechas', 'plataforma_checkpoint', 'rastro_surf', 'onigiri', 'pergamino', 'cofre_cerrado', 'cofre_entreabierto', 'cofre_abierto', 'cofre_oscuro_cerrado', 'cofre_oscuro_abierto',
       'trampolin', 'cinta_transportadora', 'pinchos', 'sierra', 'canon', 'bola_fuego', 'oni_garrote_guardia', 'oni_garrote_ataque', 'piedra_agrietada', 'portal_piedra', 'bandera_meta', 'teletransporte',
       'trofeo_escorpion', 'isla_desierto', 'isla_cristal', 'isla_hielo', 'isla_hierba', 'isla_lava', 'enredadera', 'puente_colgante', 'puente_piedra', 'dragon_origami',
       'cristales_azules', 'vagoneta_oro', 'tambor_taiko', tablaId,
@@ -252,7 +252,7 @@
       const a = x0 + 160, b = x0 + largo - CONFIG.ZONA - 120;
       const libre = (x, l) => !S.obs.some(ob => ob.l === l && Math.abs(ob.x - x) < 150) && !S.drops.some(g => g.l === l && !g.ok && Math.abs(g.x - x) < 60);
       const lugar = tope => { for (let k = 0; k < 8; k++) { const x = RI(a, Math.max(a, tope || b)), l = RI(0, 2); if (libre(x, l)) return { x, l }; } return null; };
-      const PODERES = ['poder_escarabajo', 'poder_reloj', 'poder_iman', 'poder_comodin', 'poder_botas', 'poder_estrella'];
+      const PODERES = ['poder_escarabajo', 'poder_reloj', 'poder_iman', 'poder_comodin', 'poder_botas', 'poder_estrella', 'poder_flechas'];
       let p;
       if (Math.random() < .5 && (p = lugar())) S.pows.push({ x: p.x, l: p.l, tipo: pick(PODERES) });
       if (S.vidas < CONFIG.VIDAS && Math.random() < .5 && (p = lugar())) S.pows.push({ x: p.x, l: p.l, tipo: 'onigiri' });
@@ -272,6 +272,7 @@
       else if (p.tipo === 'poder_reloj') { S.lento = 6; msg('¡RELOJ! El tiempo va más lento', 2); pop('RELOJ', px, py, '#8fb8ff', 30); }
       else if (p.tipo === 'poder_iman') { S.iman = 8; msg('¡IMÁN! Atrae las gotas', 2); pop('IMÁN', px, py, '#ff9a9a', 30); }
       else if (p.tipo === 'poder_botas') { S.boost = 5; msg('¡BOTAS! Acelerón por 5 s', 2); pop('ACELERÓN', px, py, '#8dffb0', 30); }
+      else if (p.tipo === 'poder_flechas') { S.superSalto = 1; msg('¡SÚPER SALTO! Tu próximo salto llega más alto', 2.2); pop('SÚPER SALTO', px, py, '#8fe3ff', 28); }
       else if (p.tipo === 'poder_estrella') { S.inv = Math.max(S.inv, 4); msg('¡ESTRELLA! Invencible por 4 s', 2); pop('INVENCIBLE', px, py, '#ffe27a', 30); }
       else if (p.tipo === 'poder_comodin') { S.comodin = 1; msg('¡COMODÍN! Tacha una respuesta mala', 2.2); pop('COMODÍN', px, py, '#e9a8ff', 30); }
       else if (p.tipo === 'onigiri') { if (S.vidas < CONFIG.VIDAS) { S.vidas++; msg('¡ONIGIRI! +1 corazón', 1.8); pop('+1 ♥', px, py, '#ff6f8f', 34); } else { S.punt += 80; pop('+80', px, py, '#ffe27a', 30); } }
@@ -285,7 +286,7 @@
 
     function aplicarCheckpoint() {
       const c = S.cp;
-      S.obs = []; S.gates = []; S.drops = []; S.flags = []; S.buitre = null; S.proxB = 22; S.vuelos = []; S.pows = []; S.cofres = []; S.pads = []; S.balas = []; S.decor = []; S.lento = 0; S.iman = 0; S.comodin = 0;
+      S.obs = []; S.gates = []; S.drops = []; S.flags = []; S.buitre = null; S.proxB = 22; S.vuelos = []; S.pows = []; S.cofres = []; S.pads = []; S.balas = []; S.decor = []; S.lento = 0; S.iman = 0; S.comodin = 0; S.superSalto = 0;
       S.rondaGen = c.ronda; S.respondidas = c.ronda; S.punt = c.punt; S.fase = c.jefe ? 'jefe' : 'ruta'; S.jefe = c.jefe ? nuevoJefe() : null;
       xx('limpiar', S); S.zonas = [{ x: -1e9, amb: ambPorRonda(c.jefe ? 99 : c.ronda) }]; S.amb = S.zonas[0].amb; S.ambPrev = null; S.ambT = 0; S.ambGen = S.amb; S.vuelo = !!AMBS[S.amb].vuelo; S.puente = null; S.puenteT = 0; S.laneF = 1; S.hold = { up: 0, down: 0 };
       S.gen = S.d + 700; S.vidas = CONFIG.VIDAS; S.racha = 0; S.errSeg = 0; S.inv = 2.5; S.v = 140; S.lane = 1; S.ly = 1; S.fly = 1; S.z = 0; S.vz = 0; S.escudo = false; S.fade = 1; S.caido = 0; S.boost = 0;
@@ -493,7 +494,7 @@
       if (S.vuelo) { if (S.hold.up || S.hold.down) { S.laneF = clamp(S.laneF + (S.hold.down - S.hold.up) * 2.6 * dt, 0, 2); S.lane = Math.round(S.laneF); } else S.laneF += (S.lane - S.laneF) * Math.min(1, dt * 9); }
       S.ly += ((S.vuelo ? S.laneF : S.lane) - S.ly) * Math.min(1, dt * 11); S.fly += (S.ly - S.fly) * Math.min(1, dt * 5);
       if (S.inputs.salto) S.saltoBuf = .12; else if (S.saltoBuf > 0) S.saltoBuf -= dt;   // buffer: el toque justo antes de aterrizar no se pierde
-      if (S.saltoBuf > 0 && S.z === 0) { S.vz = VSALTO; S.saltoBuf = 0; beep(420, .08, 'triangle'); } S.inputs.salto = false;
+      if (S.saltoBuf > 0 && S.z === 0) { S.vz = VSALTO * (S.superSalto ? 1.25 : 1); S.superSalto = 0; S.saltoBuf = 0; beep(420, .08, 'triangle'); } S.inputs.salto = false;
       { S.vz -= (S.vz > 0 ? GR : GR_CAIDA) * dt; S.z = Math.max(0, S.z + S.vz * dt); const vzI = S.vz; if (S.z === 0 && S.vz < 0) S.vz = 0;
         if (window.FisicaVisual && !S.vuelo) { if (!S.fv) S.fv = FisicaVisual.nuevo(); const ev = FisicaVisual.paso(S.fv, dt, { suelo: S.z === 0, vy: -S.vz, vyImpacto: vzI, vx: 1, vmax: 1, vref: 800 });
           if (ev && ev.tipo === 'aterriza') { S.onda = { t0: S.t, f: ev.f }; chispas(X_H, laneY(S.d, S.ly) - 4, 4 + Math.round(8 * ev.f), ['#e8c890', '#d8b878'], 170, .5); if (ev.f > .45) beep(110, .09, 'triangle'); } else if (ev && ev.tipo === 'despega') chispas(X_H, laneY(S.d, S.ly) - 4, 3, ['#e8c890'], 110, .35); } } S.fz += (S.z - S.fz) * Math.min(1, dt * 7);
@@ -813,6 +814,7 @@
       S.flags.forEach(f => { const x = sx(f.x); if (x < -100 || x > W + 100 || l !== 1) return;
         if (f.tipo === 'portal') { spr('portal_piedra', 0, x, laneY(f.x, 1) + 10, 190, false, .95); return; }
         if (f.tipo === 'tunel') { spr('tunel_mina', 0, x, laneY(f.x, 1) + 52, 270, false, .98); return; }
+        spr('plataforma_checkpoint', 0, x, laneY(f.x, 1) + 40, 46, false, f.tomada ? .55 : .95);
         cx.fillStyle = 'rgba(255,226,122,' + (f.tomada ? .12 : .3) + ')'; cx.fillRect(x - 6, laneY(f.x, 0) - CARR, 12, CARR * 2 + 20);
         if (!spr('bandera_checkpoint', 0, x, laneY(f.x, 1) + 6, 120, false, f.tomada ? .65 : 1)) { cx.fillStyle = '#ff4d4d'; cx.fillRect(x, laneY(f.x, 1) - 100, 40, 26); cx.fillStyle = '#ddd'; cx.fillRect(x - 3, laneY(f.x, 1) - 100, 5, 100); }
         T(f.n < CONFIG.RONDAS ? 'CHECKPOINT' : 'JEFE', x, laneY(f.x, 1) - 126, 14, '#ffe27a', 'center', 4); });
@@ -837,7 +839,8 @@
       const ok = e === 'celebra' ? spr('zorro_celebra', 0, x, y + 4 - salto, 84 * ESC_H) : e === 'alerta' ? spr('zorro_alerta', 0, x, y + 4, 84 * ESC_H) : spr('zorro_run', S.t * 11, x, y + 3, 62 * ESC_H);
       if (!ok) { cx.fillStyle = '#f2a040'; cx.beginPath(); cx.ellipse(x, y - 20, 26, 16, 0, 0, 7); cx.fill(); }
     }
-    const tablaDib = () => (tablaId === 'tabla_clasica' && ARTE.tabla_arena) ? spr('tabla_arena', 0, 0, 30 * ESC_H, 50 * ESC_H) : spr(tablaId, 0, 0, 22 * ESC_H, 54 * ESC_H);
+    const tablaDib = () => { if (S.z <= 2 && S.fase !== 'puente') spr('rastro_surf', 0, -86 * ESC_H, 30 * ESC_H, 34 * ESC_H, false, .6); return tablaDib0(); };
+    const tablaDib0 = () => (tablaId === 'tabla_clasica' && ARTE.tabla_arena) ? spr('tabla_arena', 0, 0, 30 * ESC_H, 50 * ESC_H) : spr(tablaId, 0, 0, 22 * ESC_H, 54 * ESC_H);
     function dibujarSprite() {      // personaje corriendo sobre la tabla (vehículo "tabla")
       const a = S.inv > 1.1 && IMG.hurt ? 'hurt' : S.z > 6 && IMG.jump ? 'jump' : S.boost > 0 && IMG.sprint ? 'sprint' : 'run', fr = IMG[a];
       if (!fr || !fr.length) return false;

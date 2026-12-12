@@ -19149,17 +19149,6 @@
    "bonus"
   ]
  },
- "assets/banco-sin-usar/n2-poderes/poder_flechas_salto": {
-  "nombre": "Doble flecha de salto",
-  "descripcion": "Doble chevrón azul claro hacia arriba con estelas. Idea de súper salto; sin usar aún.",
-  "etiquetas": [
-   "nivel2",
-   "poder",
-   "salto",
-   "flechas",
-   "azul"
-  ]
- },
  "assets/banco-sin-usar/n2-poderes/poder_pocion_vida": {
   "nombre": "Poción verde de vida",
   "descripcion": "Frasco con líquido verde, cruz amarilla y remolino verde. Idea de curación; sin usar aún.",
@@ -19204,29 +19193,6 @@
    "suelo"
   ]
  },
- "assets/banco-sin-usar/n2-suelo/plataforma_checkpoint": {
-  "nombre": "Plataforma de checkpoint",
-  "descripcion": "Disco de piedra elíptico con anillo de runas turquesa y bandera dorada en el centro.",
-  "etiquetas": [
-   "nivel2",
-   "checkpoint",
-   "plataforma",
-   "bandera",
-   "suelo"
-  ]
- },
- "assets/banco-sin-usar/n2-suelo/rastro_surf": {
-  "nombre": "Rastro de surf en la arena",
-  "descripcion": "Estela curva de arena dorada con granos, apunta a la izquierda detrás del vehículo. Sin usar aún.",
-  "etiquetas": [
-   "nivel2",
-   "rastro",
-   "surf",
-   "arena",
-   "efecto",
-   "suelo"
-  ]
- },
  "assets/banco-sin-usar/n2-poderes/poder_escarabajo_viejo": {
   "nombre": "Escarabajo dorado alado (poder escudo, arte anterior)",
   "descripcion": "Escarabajo dorado con alas azul y dorado y gema azul en el centro. Icono anterior del poder de escudo del nivel 2; hoy el juego usa el escudo azul con estrella.",
@@ -19260,6 +19226,40 @@
    "iman",
    "gotas",
    "arte anterior"
+  ]
+ },
+ "assets/nivel2/poderes/poder_flechas_salto": {
+  "nombre": "Doble flecha de salto",
+  "descripcion": "Doble chevrón azul claro hacia arriba con estelas. Idea de súper salto; sin usar aún.",
+  "etiquetas": [
+   "nivel2",
+   "poder",
+   "salto",
+   "flechas",
+   "azul"
+  ]
+ },
+ "assets/nivel2/suelo/plataforma_checkpoint": {
+  "nombre": "Plataforma de checkpoint",
+  "descripcion": "Disco de piedra elíptico con anillo de runas turquesa y bandera dorada en el centro.",
+  "etiquetas": [
+   "nivel2",
+   "checkpoint",
+   "plataforma",
+   "bandera",
+   "suelo"
+  ]
+ },
+ "assets/nivel2/suelo/rastro_surf": {
+  "nombre": "Rastro de surf en la arena",
+  "descripcion": "Estela curva de arena dorada con granos, apunta a la izquierda detrás del vehículo. Sin usar aún.",
+  "etiquetas": [
+   "nivel2",
+   "rastro",
+   "surf",
+   "arena",
+   "efecto",
+   "suelo"
   ]
  }
 }
