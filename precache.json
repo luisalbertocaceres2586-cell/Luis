@@ -1,6 +1,6 @@
 {
  "_nota": "Generado por tools/generar_precache.js (lo hace solo GitHub al publicar). No editar a mano.",
- "v": "dec703086d",
+ "v": "59788fa534",
  "mb": 92.5,
  "codigo": [
   "eliminar-cuenta.html",
@@ -47,6 +47,7 @@
   "engine/nivel1/acertijos.js",
   "engine/nivel1/ambiente.js",
   "engine/nivel1/camara.js",
+  "engine/nivel1/cielo.js",
   "engine/nivel1/colgante.js",
   "engine/nivel1/detalles.js",
   "engine/nivel1/diorama3d.js",
@@ -4078,6 +4079,7 @@
     "engine/core/offline-mundos.js",
     "engine/nivel1/acertijos.js",
     "engine/nivel1/ambiente.js",
+    "engine/nivel1/cielo.js",
     "engine/nivel1/detalles.js",
     "engine/nivel1/director.js",
     "engine/nivel1/elementos.js",
@@ -4093,6 +4095,27 @@
     "nivel1.html"
    ],
    "activos": [
+    "assets/environment/sky/clouds/cloud_h02.webp",
+    "assets/environment/sky/clouds/cloud_h03.webp",
+    "assets/environment/sky/clouds/cloud_h04.webp",
+    "assets/environment/sky/clouds/cloud_h05.webp",
+    "assets/environment/sky/clouds/cloud_h06.webp",
+    "assets/environment/sky/clouds/cloud_h07.webp",
+    "assets/environment/sky/clouds/cloud_h08.webp",
+    "assets/environment/sky/clouds/cloud_h09.webp",
+    "assets/environment/sky/clouds/cloud_h10.webp",
+    "assets/environment/sky/clouds/cloud_h11.webp",
+    "assets/environment/sky/clouds/cloud_h12.webp",
+    "assets/environment/sky/clouds/cloud_i01.webp",
+    "assets/environment/sky/clouds/cloud_i02.webp",
+    "assets/environment/sky/clouds/cloud_i03.webp",
+    "assets/environment/sky/clouds/cloud_i04.webp",
+    "assets/environment/sky/clouds/cloud_i05.webp",
+    "assets/environment/sky/clouds/cloud_i06.webp",
+    "assets/environment/sky/clouds/cloud_i07.webp",
+    "assets/environment/sky/clouds_warm/cloud_warm_i01.webp",
+    "assets/environment/sky/clouds_warm/cloud_warm_i02.webp",
+    "assets/environment/sky/clouds_warm/cloud_warm_i03.webp",
     "assets/nivel1/animados/antorcha_llama_10.webp",
     "assets/nivel1/animados/kunai_sakura_fx.webp",
     "assets/nivel1/animados/shuriken_espiritual_8.webp",
@@ -4344,7 +4367,7 @@
     "assets/ui/habilidades/sello.webp",
     "assets/ui/habilidades/tecla.webp"
    ],
-   "mb": 14.6
+   "mb": 14.8
   },
   "nivel10": {
    "codigo": [
@@ -5456,13 +5479,6 @@
     "assets/environment/props/water/waterfall_rocks_b.webp",
     "assets/environment/props/water/waterfall_rocks_d.webp",
     "assets/environment/sky/clouds/cloud_group_h01.webp",
-    "assets/environment/sky/clouds/cloud_i01.webp",
-    "assets/environment/sky/clouds/cloud_i02.webp",
-    "assets/environment/sky/clouds/cloud_i03.webp",
-    "assets/environment/sky/clouds/cloud_i04.webp",
-    "assets/environment/sky/clouds/cloud_i05.webp",
-    "assets/environment/sky/clouds/cloud_i06.webp",
-    "assets/environment/sky/clouds/cloud_i07.webp",
     "assets/environment/sky/fx/fx_h02.webp",
     "assets/environment/sky/fx/fx_h07.webp",
     "assets/environment/sky/fx/lightning_h01.webp",
@@ -5595,7 +5611,7 @@
     "assets/ui/select/sakura_2.webp",
     "assets/ui/select/sakura_3.webp"
    ],
-   "mb": 20.3
+   "mb": 20.2
   }
  }
 }
