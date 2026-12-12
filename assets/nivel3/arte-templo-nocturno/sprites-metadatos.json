@@ -1,0 +1,2510 @@
+{
+ "_leeme": "Metadatos de assets/nivel3/arte-templo-nocturno (dic 2026). Los lee un humano o una herramienta; el banco usa LEEME.md.",
+ "sprites": [
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "plataformas/plataforma_isla_piedra_simple.png",
+   "grupo": "Nivel 3 · plataformas",
+   "nombre": "Isla flotante de piedra (simple)",
+   "descripcion": "Isla flotante de roca morada con losas de piedra, pasto y flores de cerezo en la superficie; base irregular con rocas sueltas cayendo.",
+   "uso": "Plataforma flotante o decorado de fondo para mundos de cielo; se puede repetir en alturas distintas.",
+   "etiquetas": [
+    "isla",
+    "flotante",
+    "piedra",
+    "plataforma",
+    "sakura"
+   ],
+   "tamano_px": [
+    307,
+    247
+   ],
+   "origen": "Generado con ChatGPT Image (diciembre 2026); hoja original en assets/_originales/nivel3/dic2026/"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "plataformas/plataforma_isla_piedra_doble.png",
+   "grupo": "Nivel 3 · plataformas",
+   "nombre": "Islas flotantes de piedra (dos niveles)",
+   "descripcion": "Dos islas de piedra superpuestas unidas por una columna rota, con pasto y pétalos; recuerdan a una escalera en el aire.",
+   "uso": "Plataforma de dos alturas para saltos escalonados, o decorado de cielo.",
+   "etiquetas": [
+    "isla",
+    "flotante",
+    "doble",
+    "piedra",
+    "plataforma"
+   ],
+   "tamano_px": [
+    289,
+    353
+   ],
+   "origen": "Generado con ChatGPT Image (diciembre 2026); hoja original en assets/_originales/nivel3/dic2026/"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "plataformas/plataforma_columna_estandarte.png",
+   "grupo": "Nivel 3 · plataformas",
+   "nombre": "Columna de roca con valla roja y estandarte",
+   "descripcion": "Pilar alto de roca con valla roja de cuerda en la cima y un estandarte morado con flor de cerezo colgando de un costado.",
+   "uso": "Torre o mirador de fondo; en Nivel 3 puede flanquear el camino como decorado alto.",
+   "etiquetas": [
+    "columna",
+    "roca",
+    "valla",
+    "estandarte",
+    "mirador"
+   ],
+   "tamano_px": [
+    276,
+    395
+   ],
+   "origen": "Generado con ChatGPT Image (diciembre 2026); hoja original en assets/_originales/nivel3/dic2026/"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "plataformas/plataforma_isla_arbol_farol.png",
+   "grupo": "Nivel 3 · plataformas",
+   "nombre": "Isla con cerezo y farol de piedra",
+   "descripcion": "Isla flotante con un cerezo en flor, un farol de piedra encendido y una valla roja; cuelga de ella roca angulosa.",
+   "uso": "Decorado de fondo muy vistoso para mundos nocturnos o de sakura; también plataforma del jefe.",
+   "etiquetas": [
+    "isla",
+    "cerezo",
+    "farol",
+    "valla",
+    "decorado"
+   ],
+   "tamano_px": [
+    313,
+    451
+   ],
+   "origen": "Generado con ChatGPT Image (diciembre 2026); hoja original en assets/_originales/nivel3/dic2026/"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "obstaculos/obstaculo_torii_cuerda_base.png",
+   "grupo": "Nivel 3 · obstaculos",
+   "nombre": "Torii con cuerda sagrada y base de piedra",
+   "descripcion": "Portal torii rojo de frente con soga dorada con borlas, pilares sobre bases de piedra con musgo y flores; apertura central libre.",
+   "uso": "Arco bajo para pasar deslizándose o decorado de entrada de zona. Sustituye con más volumen al torii plano de Nivel 3.",
+   "etiquetas": [
+    "torii",
+    "arco",
+    "cuerda",
+    "shimenawa",
+    "obstaculo",
+    "pasar-por-debajo"
+   ],
+   "tamano_px": [
+    303,
+    412
+   ],
+   "origen": "Generado con ChatGPT Image (diciembre 2026); hoja original en assets/_originales/nivel3/dic2026/"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "obstaculos/obstaculo_puerta_templo_escalera.png",
+   "grupo": "Nivel 3 · obstaculos",
+   "nombre": "Puerta de templo con escalera y faroles",
+   "descripcion": "Puerta de templo con tejado azul oscuro, pilares rojos, dos faroles encendidos y una escalera de madera que entra hacia el fondo (se ve profundidad).",
+   "uso": "Túnel o puerta que se atraviesa; da sensación de profundidad real. Sirve de entrada de zona o de obstáculo alto.",
+   "etiquetas": [
+    "puerta",
+    "templo",
+    "escalera",
+    "farol",
+    "tunel",
+    "profundidad"
+   ],
+   "tamano_px": [
+    357,
+    397
+   ],
+   "origen": "Generado con ChatGPT Image (diciembre 2026); hoja original en assets/_originales/nivel3/dic2026/"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "obstaculos/obstaculo_puente_arco_desde_abajo.png",
+   "grupo": "Nivel 3 · obstaculos",
+   "nombre": "Puente rojo visto desde abajo",
+   "descripcion": "Arco de puente rojo con barandilla y vigas de madera vistas desde abajo, con dos faroles colgando en los pilares; se ve su cara inferior.",
+   "uso": "Obstáculo alto para pasar POR DEBAJO de un puente con la perspectiva correcta (se ve el techo). Pensado para el estado «deslizarse».",
+   "etiquetas": [
+    "puente",
+    "arco",
+    "desde-abajo",
+    "techo",
+    "obstaculo",
+    "pasar-por-debajo"
+   ],
+   "tamano_px": [
+    298,
+    341
+   ],
+   "origen": "Generado con ChatGPT Image (diciembre 2026); hoja original en assets/_originales/nivel3/dic2026/"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "obstaculos/obstaculo_viga_colgante_farol.png",
+   "grupo": "Nivel 3 · obstaculos",
+   "nombre": "Viga roja colgante con farol",
+   "descripcion": "Viga roja con herrajes dorados colgada de dos cuerdas gruesas, con un farol encendido colgando debajo.",
+   "uso": "Viga que cuelga del cielo: hay que pasar por debajo. Sustituye a la viga plana de Nivel 3.",
+   "etiquetas": [
+    "viga",
+    "cuerda",
+    "farol",
+    "colgante",
+    "obstaculo"
+   ],
+   "tamano_px": [
+    291,
+    326
+   ],
+   "origen": "Generado con ChatGPT Image (diciembre 2026); hoja original en assets/_originales/nivel3/dic2026/"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "plataformas/plataforma_repisa_piedra_flores.png",
+   "grupo": "Nivel 3 · plataformas",
+   "nombre": "Repisa de roca con flores",
+   "descripcion": "Bloque ancho de roca morada con piedras apiladas, musgo y flores de cerezo arriba.",
+   "uso": "Borde de camino o acantilado visto de lado; sirve de suelo flotante largo.",
+   "etiquetas": [
+    "repisa",
+    "roca",
+    "acantilado",
+    "flores"
+   ],
+   "tamano_px": [
+    582,
+    231
+   ],
+   "origen": "Generado con ChatGPT Image (diciembre 2026); hoja original en assets/_originales/nivel3/dic2026/"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "plataformas/plataforma_repisa_cuerda_izquierda.png",
+   "grupo": "Nivel 3 · plataformas",
+   "nombre": "Repisa de roca con cuerda (borde izquierdo)",
+   "descripcion": "Pilar de roca que sobresale con postes de madera unidos por una soga, musgo y pétalos cayendo.",
+   "uso": "Extremo de un puente roto o plataforma con barandilla.",
+   "etiquetas": [
+    "repisa",
+    "cuerda",
+    "poste",
+    "roca",
+    "borde"
+   ],
+   "tamano_px": [
+    251,
+    223
+   ],
+   "origen": "Generado con ChatGPT Image (diciembre 2026); hoja original en assets/_originales/nivel3/dic2026/"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "plataformas/plataforma_repisa_cuerda_derecha.png",
+   "grupo": "Nivel 3 · plataformas",
+   "nombre": "Repisa de roca con cuerda (borde derecho)",
+   "descripcion": "Versión opuesta de la repisa con postes y soga, con la roca inclinada hacia el otro lado.",
+   "uso": "Otro extremo del puente roto, para enfrentar con la repisa izquierda.",
+   "etiquetas": [
+    "repisa",
+    "cuerda",
+    "poste",
+    "roca",
+    "borde"
+   ],
+   "tamano_px": [
+    254,
+    229
+   ],
+   "origen": "Generado con ChatGPT Image (diciembre 2026); hoja original en assets/_originales/nivel3/dic2026/"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "plataformas/plataforma_muelle_piedra_cerezo_farol.png",
+   "grupo": "Nivel 3 · plataformas",
+   "nombre": "Muelle de piedra con cerezo y farol",
+   "descripcion": "Largo muro de piedra con un cerezo en flor, valla roja y un farol de piedra encendido a un lado.",
+   "uso": "Borde largo de camino con decorado; vista lateral.",
+   "etiquetas": [
+    "muro",
+    "piedra",
+    "cerezo",
+    "farol",
+    "valla"
+   ],
+   "tamano_px": [
+    551,
+    273
+   ],
+   "origen": "Generado con ChatGPT Image (diciembre 2026); hoja original en assets/_originales/nivel3/dic2026/"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "plataformas/plataforma_puente_piedra_barandilla_roja.png",
+   "grupo": "Nivel 3 · plataformas",
+   "nombre": "Puente de piedra con barandilla roja",
+   "descripcion": "Tramo de puente de piedra con barandilla roja larga y farol de piedra en un extremo, arbustos de cerezo al fondo.",
+   "uso": "Puente lateral para fondos o decoración de aldea.",
+   "etiquetas": [
+    "puente",
+    "piedra",
+    "barandilla",
+    "farol"
+   ],
+   "tamano_px": [
+    617,
+    244
+   ],
+   "origen": "Generado con ChatGPT Image (diciembre 2026); hoja original en assets/_originales/nivel3/dic2026/"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "obstaculos/obstaculo_torii_cerezos_cuerda.png",
+   "grupo": "Nivel 3 · obstaculos",
+   "nombre": "Torii con cuerda entre cerezos",
+   "descripcion": "Torii rojo con soga y borlas doradas, cuatro faroles de piedra a sus pies y cerezos en flor detrás.",
+   "uso": "Entrada de zona o arco decorado; más ancho que el de pilares sueltos.",
+   "etiquetas": [
+    "torii",
+    "cerezo",
+    "cuerda",
+    "entrada"
+   ],
+   "tamano_px": [
+    585,
+    337
+   ],
+   "origen": "Generado con ChatGPT Image (diciembre 2026); hoja original en assets/_originales/nivel3/dic2026/"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "obstaculos/obstaculo_puerta_templo_techo.png",
+   "grupo": "Nivel 3 · obstaculos",
+   "nombre": "Puerta de templo con techo (frontal)",
+   "descripcion": "Tejado azul oscuro con adornos dorados sobre vigas rojas y dos faroles colgantes; arbolitos de cerezo a los costados.",
+   "uso": "Puerta baja o portal de zona; versión frontal sin escalera.",
+   "etiquetas": [
+    "puerta",
+    "templo",
+    "techo",
+    "faroles"
+   ],
+   "tamano_px": [
+    611,
+    325
+   ],
+   "origen": "Generado con ChatGPT Image (diciembre 2026); hoja original en assets/_originales/nivel3/dic2026/"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "obstaculos/obstaculo_viga_roja_estandartes.png",
+   "grupo": "Nivel 3 · obstaculos",
+   "nombre": "Pórtico bajo de madera roja con estandartes",
+   "descripcion": "Viga roja gruesa sobre dos pilares con refuerzos diagonales y dos estandartes blancos con flor de cerezo colgando.",
+   "uso": "Obstáculo alto (hay que agacharse o deslizarse): su abertura es clara y su forma se lee a distancia.",
+   "etiquetas": [
+    "viga",
+    "portico",
+    "estandarte",
+    "obstaculo",
+    "agacharse"
+   ],
+   "tamano_px": [
+    561,
+    210
+   ],
+   "origen": "Generado con ChatGPT Image (diciembre 2026); hoja original en assets/_originales/nivel3/dic2026/"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "plataformas/plataforma_puente_rojo_voladizo.png",
+   "grupo": "Nivel 3 · plataformas",
+   "nombre": "Puente rojo en voladizo con farol",
+   "descripcion": "Tramo de puente rojo que sale de una roca con cerezo, con soga de barandilla y un farol colgando por debajo.",
+   "uso": "Plataforma elevada o puente que se acerca; vista en ángulo (3/4).",
+   "etiquetas": [
+    "puente",
+    "voladizo",
+    "farol",
+    "roca"
+   ],
+   "tamano_px": [
+    566,
+    242
+   ],
+   "origen": "Generado con ChatGPT Image (diciembre 2026); hoja original en assets/_originales/nivel3/dic2026/"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "plataformas/plataforma_puente_tablones_arco_a.png",
+   "grupo": "Nivel 3 · plataformas",
+   "nombre": "Puente de tablones sobre arco de piedra (A)",
+   "descripcion": "Cubierta de madera con flores sobre un arco de piedra: sección lateral de un puente.",
+   "uso": "Puente lateral o modelo para tramos de puente en perspectiva.",
+   "etiquetas": [
+    "puente",
+    "tablones",
+    "arco",
+    "piedra",
+    "flores"
+   ],
+   "tamano_px": [
+    294,
+    166
+   ],
+   "origen": "Generado con ChatGPT Image (diciembre 2026); hoja original en assets/_originales/nivel3/dic2026/"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "plataformas/plataforma_puente_tablones_arco_b.png",
+   "grupo": "Nivel 3 · plataformas",
+   "nombre": "Puente de tablones sobre arco de piedra (B)",
+   "descripcion": "Variante del puente anterior con otros tablones y plantas.",
+   "uso": "Variación visual del puente A.",
+   "etiquetas": [
+    "puente",
+    "tablones",
+    "arco",
+    "piedra"
+   ],
+   "tamano_px": [
+    289,
+    159
+   ],
+   "origen": "Generado con ChatGPT Image (diciembre 2026); hoja original en assets/_originales/nivel3/dic2026/"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "plataformas/plataforma_borde_acantilado_tablones.png",
+   "grupo": "Nivel 3 · plataformas",
+   "nombre": "Borde de acantilado con tablones",
+   "descripcion": "Extremo de un camino de tablones sobre un acantilado de roca con flores rosadas y enredaderas.",
+   "uso": "Labio del hueco del puente roto visto en perspectiva (borde cercano o lejano).",
+   "etiquetas": [
+    "borde",
+    "acantilado",
+    "tablones",
+    "hueco",
+    "flores"
+   ],
+   "tamano_px": [
+    260,
+    194
+   ],
+   "origen": "Generado con ChatGPT Image (diciembre 2026); hoja original en assets/_originales/nivel3/dic2026/"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "fondos/fondo_escena_puente_atardecer.png",
+   "grupo": "Nivel 3 · fondos",
+   "nombre": "Puente al atardecer con torii lejano",
+   "descripcion": "Viñeta con camino de tablones sobre acantilado, cerezos y un torii lejano delante de una luna rosada.",
+   "uso": "Ilustración para pantalla de carga o final de nivel (incluye fondo propio).",
+   "etiquetas": [
+    "escena",
+    "atardecer",
+    "puente",
+    "torii",
+    "luna"
+   ],
+   "tamano_px": [
+    282,
+    281
+   ],
+   "origen": "Generado con ChatGPT Image (diciembre 2026); hoja original en assets/_originales/nivel3/dic2026/"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "obstaculos/obstaculo_torii_techo_faroles.png",
+   "grupo": "Nivel 3 · obstaculos",
+   "nombre": "Torii con techo y faroles",
+   "descripcion": "Torii rojo con tejado oscuro, emblema dorado y dos faroles encendidos, pilares sobre bases de piedra con plantas.",
+   "uso": "Portal de zona o arco de paso; versión ornamentada.",
+   "etiquetas": [
+    "torii",
+    "techo",
+    "faroles",
+    "emblema"
+   ],
+   "tamano_px": [
+    297,
+    308
+   ],
+   "origen": "Generado con ChatGPT Image (diciembre 2026); hoja original en assets/_originales/nivel3/dic2026/"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "obstaculos/obstaculo_dintel_torii_liso.png",
+   "grupo": "Nivel 3 · obstaculos",
+   "nombre": "Torii liso con emblema",
+   "descripcion": "Torii rojo sencillo con emblema hexagonal dorado y tejadillo negro, sin faroles.",
+   "uso": "Arco bajo limpio para el estado «deslizarse».",
+   "etiquetas": [
+    "torii",
+    "arco",
+    "emblema",
+    "liso"
+   ],
+   "tamano_px": [
+    291,
+    216
+   ],
+   "origen": "Generado con ChatGPT Image (diciembre 2026); hoja original en assets/_originales/nivel3/dic2026/"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "obstaculos/obstaculo_techo_arco_desde_abajo.png",
+   "grupo": "Nivel 3 · obstaculos",
+   "nombre": "Arco rojo visto desde abajo (techo del túnel)",
+   "descripcion": "Cara inferior de un arco de madera roja con vigas cruzadas y refuerzos de cuero, vista desde abajo en perspectiva.",
+   "uso": "Capa «techo» que se dibuja cuando el héroe pasa bajo un arco; da sensación de túnel.",
+   "etiquetas": [
+    "arco",
+    "techo",
+    "tunel",
+    "desde-abajo",
+    "vigas"
+   ],
+   "tamano_px": [
+    310,
+    230
+   ],
+   "origen": "Generado con ChatGPT Image (diciembre 2026); hoja original en assets/_originales/nivel3/dic2026/"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "obstaculos/obstaculo_viga_estandartes_colgantes.png",
+   "grupo": "Nivel 3 · obstaculos",
+   "nombre": "Viga con dos estandartes morados",
+   "descripcion": "Viga de madera con cuerdas anudadas de la que cuelgan dos estandartes morados con flor de cerezo y borde dorado.",
+   "uso": "Viga alta que obliga a pasar por debajo; recorrido de zona de aldea.",
+   "etiquetas": [
+    "viga",
+    "estandartes",
+    "morado",
+    "cuerda"
+   ],
+   "tamano_px": [
+    289,
+    225
+   ],
+   "origen": "Generado con ChatGPT Image (diciembre 2026); hoja original en assets/_originales/nivel3/dic2026/"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "decorado/decorado_pilar_farol_piedra.png",
+   "grupo": "Nivel 3 · decorado",
+   "nombre": "Pilar de piedra con farol y flores",
+   "descripcion": "Columna de piedra apilada con un farol encendido en lo alto y enredaderas con flores rosadas.",
+   "uso": "Decorado lateral alto a ambos lados del camino.",
+   "etiquetas": [
+    "pilar",
+    "farol",
+    "piedra",
+    "flores"
+   ],
+   "tamano_px": [
+    183,
+    318
+   ],
+   "origen": "Generado con ChatGPT Image (diciembre 2026); hoja original en assets/_originales/nivel3/dic2026/"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "decorado/decorado_farol_piedra_flores.png",
+   "grupo": "Nivel 3 · decorado",
+   "nombre": "Farol de piedra con flores",
+   "descripcion": "Farol de piedra con luz cálida, base con musgo y flores rosadas; forma más baja y ancha.",
+   "uso": "Decorado lateral cercano al camino.",
+   "etiquetas": [
+    "farol",
+    "piedra",
+    "flores",
+    "luz"
+   ],
+   "tamano_px": [
+    205,
+    288
+   ],
+   "origen": "Generado con ChatGPT Image (diciembre 2026); hoja original en assets/_originales/nivel3/dic2026/"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "plataformas/plataforma_puente_escalones_rojo.png",
+   "grupo": "Nivel 3 · plataformas",
+   "nombre": "Puente arqueado con escalones",
+   "descripcion": "Puente rojo con barandilla y escalones de madera entre bloques de piedra; visto de frente.",
+   "uso": "Subida de puente: obstáculo de salto o decorado de aldea.",
+   "etiquetas": [
+    "puente",
+    "escalones",
+    "rojo",
+    "barandilla"
+   ],
+   "tamano_px": [
+    325,
+    236
+   ],
+   "origen": "Generado con ChatGPT Image (diciembre 2026); hoja original en assets/_originales/nivel3/dic2026/"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "plataformas/plataforma_puente_arco_madera.png",
+   "grupo": "Nivel 3 · plataformas",
+   "nombre": "Puente de madera arqueado",
+   "descripcion": "Puente curvo de madera con barandilla roja, adornos en los postes y flores en las bases de piedra.",
+   "uso": "Puente decorativo clásico de aldea.",
+   "etiquetas": [
+    "puente",
+    "arco",
+    "madera",
+    "barandilla"
+   ],
+   "tamano_px": [
+    395,
+    242
+   ],
+   "origen": "Generado con ChatGPT Image (diciembre 2026); hoja original en assets/_originales/nivel3/dic2026/"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "decorado/decorado_farolillo_volador_a.png",
+   "grupo": "Nivel 3 · decorado",
+   "nombre": "Farolillo volador (A)",
+   "descripcion": "Farolillo de papel naranja encendido con cinta morada colgando; sin partículas.",
+   "uso": "Farolillos que flotan en el cielo (Aldea de Farolillos) o premio flotante.",
+   "etiquetas": [
+    "farolillo",
+    "volador",
+    "luz",
+    "cielo"
+   ],
+   "tamano_px": [
+    94,
+    183
+   ],
+   "origen": "Generado con ChatGPT Image (diciembre 2026); hoja original en assets/_originales/nivel3/dic2026/"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "decorado/decorado_farolillo_chispas_a.png",
+   "grupo": "Nivel 3 · decorado",
+   "nombre": "Farolillo con chispas (A)",
+   "descripcion": "Farolillo pequeño con brillo y chispas doradas alrededor.",
+   "uso": "Farolillo animable: alternar A-B-C da parpadeo mágico.",
+   "etiquetas": [
+    "farolillo",
+    "chispas",
+    "brillo",
+    "animable"
+   ],
+   "tamano_px": [
+    129,
+    177
+   ],
+   "origen": "Generado con ChatGPT Image (diciembre 2026); hoja original en assets/_originales/nivel3/dic2026/"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "decorado/decorado_farolillo_chispas_b.png",
+   "grupo": "Nivel 3 · decorado",
+   "nombre": "Farolillo con chispas (B)",
+   "descripcion": "Farolillo pequeño con brillo y chispas doradas alrededor.",
+   "uso": "Farolillo animable: alternar A-B-C da parpadeo mágico.",
+   "etiquetas": [
+    "farolillo",
+    "chispas",
+    "brillo",
+    "animable"
+   ],
+   "tamano_px": [
+    126,
+    174
+   ],
+   "origen": "Generado con ChatGPT Image (diciembre 2026); hoja original en assets/_originales/nivel3/dic2026/"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "decorado/decorado_farolillo_chispas_c.png",
+   "grupo": "Nivel 3 · decorado",
+   "nombre": "Farolillo con chispas (C)",
+   "descripcion": "Farolillo pequeño con brillo y chispas doradas alrededor.",
+   "uso": "Farolillo animable: alternar A-B-C da parpadeo mágico.",
+   "etiquetas": [
+    "farolillo",
+    "chispas",
+    "brillo",
+    "animable"
+   ],
+   "tamano_px": [
+    132,
+    178
+   ],
+   "origen": "Generado con ChatGPT Image (diciembre 2026); hoja original en assets/_originales/nivel3/dic2026/"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "decorado/decorado_farolillo_volador_chispas.png",
+   "grupo": "Nivel 3 · decorado",
+   "nombre": "Farolillo volador con chispas",
+   "descripcion": "Farolillo grande con chispas doradas cayendo a la derecha.",
+   "uso": "Farolillo especial, p. ej. al activar un poder.",
+   "etiquetas": [
+    "farolillo",
+    "chispas",
+    "poder"
+   ],
+   "tamano_px": [
+    96,
+    182
+   ],
+   "origen": "Generado con ChatGPT Image (diciembre 2026); hoja original en assets/_originales/nivel3/dic2026/"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "decorado/decorado_farolillo_volador_b.png",
+   "grupo": "Nivel 3 · decorado",
+   "nombre": "Farolillo volador (B)",
+   "descripcion": "Farolillo de papel naranja con la cinta ondeando hacia la derecha.",
+   "uso": "Variante del farolillo A para que no se repitan.",
+   "etiquetas": [
+    "farolillo",
+    "volador",
+    "luz"
+   ],
+   "tamano_px": [
+    113,
+    215
+   ],
+   "origen": "Generado con ChatGPT Image (diciembre 2026); hoja original en assets/_originales/nivel3/dic2026/"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "efectos/efecto_flores_cerezo.png",
+   "grupo": "Nivel 3 · efectos",
+   "nombre": "Dos flores de cerezo",
+   "descripcion": "Dos flores rosadas de cinco pétalos con estambres dorados.",
+   "uso": "Adorno, premio de racha o confeti de sakura.",
+   "etiquetas": [
+    "flor",
+    "cerezo",
+    "sakura",
+    "confeti"
+   ],
+   "tamano_px": [
+    174,
+    122
+   ],
+   "origen": "Generado con ChatGPT Image (diciembre 2026); hoja original en assets/_originales/nivel3/dic2026/"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "efectos/efecto_petalo_a.png",
+   "grupo": "Nivel 3 · efectos",
+   "nombre": "Pétalo de cerezo (A)",
+   "descripcion": "Pétalo rosado suelto con degradado y contorno morado.",
+   "uso": "Partícula de pétalos que cae o vuela con el viento.",
+   "etiquetas": [
+    "petalo",
+    "cerezo",
+    "particula"
+   ],
+   "tamano_px": [
+    44,
+    60
+   ],
+   "origen": "Generado con ChatGPT Image (diciembre 2026); hoja original en assets/_originales/nivel3/dic2026/"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "efectos/efecto_petalo_b.png",
+   "grupo": "Nivel 3 · efectos",
+   "nombre": "Pétalo de cerezo (B)",
+   "descripcion": "Pétalo rosado suelto con degradado y contorno morado.",
+   "uso": "Partícula de pétalos que cae o vuela con el viento.",
+   "etiquetas": [
+    "petalo",
+    "cerezo",
+    "particula"
+   ],
+   "tamano_px": [
+    47,
+    45
+   ],
+   "origen": "Generado con ChatGPT Image (diciembre 2026); hoja original en assets/_originales/nivel3/dic2026/"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "efectos/efecto_petalo_c.png",
+   "grupo": "Nivel 3 · efectos",
+   "nombre": "Pétalo de cerezo (C)",
+   "descripcion": "Pétalo rosado suelto con degradado y contorno morado.",
+   "uso": "Partícula de pétalos que cae o vuela con el viento.",
+   "etiquetas": [
+    "petalo",
+    "cerezo",
+    "particula"
+   ],
+   "tamano_px": [
+    53,
+    39
+   ],
+   "origen": "Generado con ChatGPT Image (diciembre 2026); hoja original en assets/_originales/nivel3/dic2026/"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "efectos/efecto_petalo_d.png",
+   "grupo": "Nivel 3 · efectos",
+   "nombre": "Pétalo de cerezo (D)",
+   "descripcion": "Pétalo rosado suelto con degradado y contorno morado.",
+   "uso": "Partícula de pétalos que cae o vuela con el viento.",
+   "etiquetas": [
+    "petalo",
+    "cerezo",
+    "particula"
+   ],
+   "tamano_px": [
+    42,
+    42
+   ],
+   "origen": "Generado con ChatGPT Image (diciembre 2026); hoja original en assets/_originales/nivel3/dic2026/"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "items/item_moneda_oro_giro_1.png",
+   "grupo": "Nivel 3 · items",
+   "nombre": "Moneda de oro girando (cuadro 1)",
+   "descripcion": "Moneda antigua de oro con agujero cuadrado, vista en distintos ángulos de giro (cuadro 1 de 5).",
+   "uso": "Animación de giro de moneda: usar los 5 cuadros en orden y repetir (ida y vuelta).",
+   "etiquetas": [
+    "moneda",
+    "oro",
+    "giro",
+    "animacion"
+   ],
+   "tamano_px": [
+    56,
+    90
+   ],
+   "origen": "Generado con ChatGPT Image (diciembre 2026); hoja original en assets/_originales/nivel3/dic2026/"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "items/item_moneda_oro_giro_2.png",
+   "grupo": "Nivel 3 · items",
+   "nombre": "Moneda de oro girando (cuadro 2)",
+   "descripcion": "Moneda antigua de oro con agujero cuadrado, vista en distintos ángulos de giro (cuadro 2 de 5).",
+   "uso": "Animación de giro de moneda: usar los 5 cuadros en orden y repetir (ida y vuelta).",
+   "etiquetas": [
+    "moneda",
+    "oro",
+    "giro",
+    "animacion"
+   ],
+   "tamano_px": [
+    60,
+    90
+   ],
+   "origen": "Generado con ChatGPT Image (diciembre 2026); hoja original en assets/_originales/nivel3/dic2026/"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "items/item_moneda_oro_giro_3.png",
+   "grupo": "Nivel 3 · items",
+   "nombre": "Moneda de oro girando (cuadro 3)",
+   "descripcion": "Moneda antigua de oro con agujero cuadrado, vista en distintos ángulos de giro (cuadro 3 de 5).",
+   "uso": "Animación de giro de moneda: usar los 5 cuadros en orden y repetir (ida y vuelta).",
+   "etiquetas": [
+    "moneda",
+    "oro",
+    "giro",
+    "animacion"
+   ],
+   "tamano_px": [
+    60,
+    90
+   ],
+   "origen": "Generado con ChatGPT Image (diciembre 2026); hoja original en assets/_originales/nivel3/dic2026/"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "items/item_moneda_oro_giro_4.png",
+   "grupo": "Nivel 3 · items",
+   "nombre": "Moneda de oro girando (cuadro 4)",
+   "descripcion": "Moneda antigua de oro con agujero cuadrado, vista en distintos ángulos de giro (cuadro 4 de 5).",
+   "uso": "Animación de giro de moneda: usar los 5 cuadros en orden y repetir (ida y vuelta).",
+   "etiquetas": [
+    "moneda",
+    "oro",
+    "giro",
+    "animacion"
+   ],
+   "tamano_px": [
+    67,
+    95
+   ],
+   "origen": "Generado con ChatGPT Image (diciembre 2026); hoja original en assets/_originales/nivel3/dic2026/"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "items/item_moneda_oro_giro_5.png",
+   "grupo": "Nivel 3 · items",
+   "nombre": "Moneda de oro girando (cuadro 5)",
+   "descripcion": "Moneda antigua de oro con agujero cuadrado, vista en distintos ángulos de giro (cuadro 5 de 5).",
+   "uso": "Animación de giro de moneda: usar los 5 cuadros en orden y repetir (ida y vuelta).",
+   "etiquetas": [
+    "moneda",
+    "oro",
+    "giro",
+    "animacion"
+   ],
+   "tamano_px": [
+    66,
+    94
+   ],
+   "origen": "Generado con ChatGPT Image (diciembre 2026); hoja original en assets/_originales/nivel3/dic2026/"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "items/item_insignia_estrella_violeta_a.png",
+   "grupo": "Nivel 3 · items",
+   "nombre": "Insignia estrella con gema violeta (A)",
+   "descripcion": "Insignia de estrella de ocho puntas dorada con gema morada en el centro.",
+   "uso": "Premio raro, medalla o coleccionable.",
+   "etiquetas": [
+    "insignia",
+    "estrella",
+    "gema",
+    "coleccionable"
+   ],
+   "tamano_px": [
+    85,
+    103
+   ],
+   "origen": "Generado con ChatGPT Image (diciembre 2026); hoja original en assets/_originales/nivel3/dic2026/"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "items/item_insignia_estrella_violeta_b.png",
+   "grupo": "Nivel 3 · items",
+   "nombre": "Insignia estrella con gema violeta (B)",
+   "descripcion": "Insignia de estrella dorada con gema morada, con el brillo girado.",
+   "uso": "Segundo cuadro del brillo de la insignia.",
+   "etiquetas": [
+    "insignia",
+    "estrella",
+    "gema"
+   ],
+   "tamano_px": [
+    89,
+    107
+   ],
+   "origen": "Generado con ChatGPT Image (diciembre 2026); hoja original en assets/_originales/nivel3/dic2026/"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "decorado/decorado_torii_farolillos_grande.png",
+   "grupo": "Nivel 3 · decorado",
+   "nombre": "Torii rojo con faroles encendidos",
+   "descripcion": "Torii rojo de techo azul con dos faroles encendidos en las vigas y bases oscuras.",
+   "uso": "Arco de entrada decorado; sustituye el portal de farolillos.",
+   "etiquetas": [
+    "torii",
+    "faroles",
+    "portal",
+    "entrada"
+   ],
+   "tamano_px": [
+    241,
+    201
+   ],
+   "origen": "Generado con ChatGPT Image (diciembre 2026); hoja original en assets/_originales/nivel3/dic2026/"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "decorado/decorado_torii_pequeno_brillo_1.png",
+   "grupo": "Nivel 3 · decorado",
+   "nombre": "Torii pequeño con brillo (1)",
+   "descripcion": "Torii pequeño con faroles; cada cuadro tiene un brillo distinto (cuadro 1 de 3).",
+   "uso": "Torii lejano animable al fondo del camino.",
+   "etiquetas": [
+    "torii",
+    "pequeno",
+    "brillo",
+    "animable"
+   ],
+   "tamano_px": [
+    215,
+    189
+   ],
+   "origen": "Generado con ChatGPT Image (diciembre 2026); hoja original en assets/_originales/nivel3/dic2026/"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "decorado/decorado_torii_pequeno_brillo_2.png",
+   "grupo": "Nivel 3 · decorado",
+   "nombre": "Torii pequeño con brillo (2)",
+   "descripcion": "Torii pequeño con faroles; cada cuadro tiene un brillo distinto (cuadro 2 de 3).",
+   "uso": "Torii lejano animable al fondo del camino.",
+   "etiquetas": [
+    "torii",
+    "pequeno",
+    "brillo",
+    "animable"
+   ],
+   "tamano_px": [
+    228,
+    189
+   ],
+   "origen": "Generado con ChatGPT Image (diciembre 2026); hoja original en assets/_originales/nivel3/dic2026/"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "decorado/decorado_torii_pequeno_brillo_3.png",
+   "grupo": "Nivel 3 · decorado",
+   "nombre": "Torii pequeño con brillo (3)",
+   "descripcion": "Torii pequeño con faroles; cada cuadro tiene un brillo distinto (cuadro 3 de 3).",
+   "uso": "Torii lejano animable al fondo del camino.",
+   "etiquetas": [
+    "torii",
+    "pequeno",
+    "brillo",
+    "animable"
+   ],
+   "tamano_px": [
+    232,
+    183
+   ],
+   "origen": "Generado con ChatGPT Image (diciembre 2026); hoja original en assets/_originales/nivel3/dic2026/"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "decorado/decorado_estandarte_morado_a.png",
+   "grupo": "Nivel 3 · decorado",
+   "nombre": "Estandarte morado con flor dorada (A)",
+   "descripcion": "Poste de madera con estandarte morado y flor de cerezo dorada, colgando recto.",
+   "uso": "Decorado de aldea o de entrada de zona.",
+   "etiquetas": [
+    "estandarte",
+    "bandera",
+    "morado",
+    "flor"
+   ],
+   "tamano_px": [
+    111,
+    209
+   ],
+   "origen": "Generado con ChatGPT Image (diciembre 2026); hoja original en assets/_originales/nivel3/dic2026/"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "decorado/decorado_estandarte_morado_b.png",
+   "grupo": "Nivel 3 · decorado",
+   "nombre": "Estandarte morado con flor dorada (B)",
+   "descripcion": "Mismo estandarte ondeando con el viento.",
+   "uso": "Alternar A y B para simular viento.",
+   "etiquetas": [
+    "estandarte",
+    "bandera",
+    "viento"
+   ],
+   "tamano_px": [
+    138,
+    199
+   ],
+   "origen": "Generado con ChatGPT Image (diciembre 2026); hoja original en assets/_originales/nivel3/dic2026/"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "efectos/efecto_destello_chispas.png",
+   "grupo": "Nivel 3 · efectos",
+   "nombre": "Destellos pequeños",
+   "descripcion": "Dos destellos dorados en forma de cuatro puntas.",
+   "uso": "Brillo para joyas, monedas o farolillos.",
+   "etiquetas": [
+    "destello",
+    "brillo",
+    "particula"
+   ],
+   "tamano_px": [
+    42,
+    42
+   ],
+   "origen": "Generado con ChatGPT Image (diciembre 2026); hoja original en assets/_originales/nivel3/dic2026/"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "efectos/efecto_remolino_dorado.png",
+   "grupo": "Nivel 3 · efectos",
+   "nombre": "Remolino dorado",
+   "descripcion": "Estela circular dorada con una moneda y destellos, en forma de espiral abierta.",
+   "uso": "Efecto al recoger un imán o tomar un poder.",
+   "etiquetas": [
+    "remolino",
+    "dorado",
+    "estela",
+    "poder"
+   ],
+   "tamano_px": [
+    202,
+    290
+   ],
+   "origen": "Generado con ChatGPT Image (diciembre 2026); hoja original en assets/_originales/nivel3/dic2026/"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "decorado/decorado_casa_templo_nocturna.png",
+   "grupo": "Nivel 3 · decorado",
+   "nombre": "Casa de templo con luces",
+   "descripcion": "Edificio japonés de dos pisos con tejados azul oscuro, ventanas encendidas, farolillos y un cerezo.",
+   "uso": "Edificio de fondo para la Aldea de Farolillos (ponerlo a los lados, escalado pequeño).",
+   "etiquetas": [
+    "casa",
+    "templo",
+    "aldea",
+    "ventanas"
+   ],
+   "tamano_px": [
+    328,
+    304
+   ],
+   "origen": "Generado con ChatGPT Image (diciembre 2026); hoja original en assets/_originales/nivel3/dic2026/"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "decorado/decorado_pagoda_corta.png",
+   "grupo": "Nivel 3 · decorado",
+   "nombre": "Pagoda baja de tres pisos",
+   "descripcion": "Pagoda pequeña de tres niveles con ventanas encendidas y base de piedra con arbustos.",
+   "uso": "Edificio de fondo.",
+   "etiquetas": [
+    "pagoda",
+    "templo",
+    "edificio"
+   ],
+   "tamano_px": [
+    230,
+    324
+   ],
+   "origen": "Generado con ChatGPT Image (diciembre 2026); hoja original en assets/_originales/nivel3/dic2026/"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "decorado/decorado_pagoda_alta.png",
+   "grupo": "Nivel 3 · decorado",
+   "nombre": "Pagoda alta de cinco pisos",
+   "descripcion": "Pagoda alta de cinco tejados con ventanas iluminadas y base de piedra con flores.",
+   "uso": "Edificio alto para el horizonte del camino.",
+   "etiquetas": [
+    "pagoda",
+    "torre",
+    "templo"
+   ],
+   "tamano_px": [
+    181,
+    320
+   ],
+   "origen": "Generado con ChatGPT Image (diciembre 2026); hoja original en assets/_originales/nivel3/dic2026/"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "decorado/decorado_farol_piedra_musgo.png",
+   "grupo": "Nivel 3 · decorado",
+   "nombre": "Farol de piedra con musgo",
+   "descripcion": "Farol de piedra con luz cálida, tejadillo azul y plantas en la base.",
+   "uso": "Farol lateral del camino (ya existe versión plana en environment/props/lights).",
+   "etiquetas": [
+    "farol",
+    "piedra",
+    "musgo",
+    "luz"
+   ],
+   "tamano_px": [
+    115,
+    242
+   ],
+   "origen": "Generado con ChatGPT Image (diciembre 2026); hoja original en assets/_originales/nivel3/dic2026/"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "decorado/decorado_estatua_jizo.png",
+   "grupo": "Nivel 3 · decorado",
+   "nombre": "Estatua jizo con bufanda roja",
+   "descripcion": "Estatua de piedra sonriente en oración con bufanda roja sobre una roca con musgo y flores.",
+   "uso": "Santuario pequeño de camino; decorado emotivo para mundos de templo.",
+   "etiquetas": [
+    "estatua",
+    "jizo",
+    "santuario",
+    "piedra"
+   ],
+   "tamano_px": [
+    193,
+    246
+   ],
+   "origen": "Generado con ChatGPT Image (diciembre 2026); hoja original en assets/_originales/nivel3/dic2026/"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "plataformas/plataforma_isla_cascada_templo.png",
+   "grupo": "Nivel 3 · plataformas",
+   "nombre": "Isla flotante con templo y cascada",
+   "descripcion": "Isla grande con templo, cerezos, cascada que cae a una nube y pequeñas islas alrededor.",
+   "uso": "Fondo lejano de cielo o ilustración de mundo.",
+   "etiquetas": [
+    "isla",
+    "cascada",
+    "templo",
+    "cielo",
+    "fondo"
+   ],
+   "tamano_px": [
+    418,
+    335
+   ],
+   "origen": "Generado con ChatGPT Image (diciembre 2026); hoja original en assets/_originales/nivel3/dic2026/"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "decorado/decorado_cristal_violeta.png",
+   "grupo": "Nivel 3 · decorado",
+   "nombre": "Racimo de cristal violeta",
+   "descripcion": "Cuatro cristales violeta brillantes sobre rocas oscuras.",
+   "uso": "Decorado de cueva o zona mágica; objeto coleccionable.",
+   "etiquetas": [
+    "cristal",
+    "violeta",
+    "roca",
+    "cueva"
+   ],
+   "tamano_px": [
+    198,
+    194
+   ],
+   "origen": "Generado con ChatGPT Image (diciembre 2026); hoja original en assets/_originales/nivel3/dic2026/"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "decorado/decorado_arbusto_flores.png",
+   "grupo": "Nivel 3 · decorado",
+   "nombre": "Arbusto con flores rosadas",
+   "descripcion": "Arbusto verde redondeado con flores rosadas y naranjas.",
+   "uso": "Relleno de bordes de camino.",
+   "etiquetas": [
+    "arbusto",
+    "flores",
+    "naturaleza"
+   ],
+   "tamano_px": [
+    179,
+    148
+   ],
+   "origen": "Generado con ChatGPT Image (diciembre 2026); hoja original en assets/_originales/nivel3/dic2026/"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "decorado/decorado_rocas_violetas_plantas.png",
+   "grupo": "Nivel 3 · decorado",
+   "nombre": "Rocas violetas con plantas",
+   "descripcion": "Grupo de rocas violetas con arbustos y plantitas.",
+   "uso": "Relleno de bordes y suelo.",
+   "etiquetas": [
+    "roca",
+    "violeta",
+    "plantas"
+   ],
+   "tamano_px": [
+    269,
+    173
+   ],
+   "origen": "Generado con ChatGPT Image (diciembre 2026); hoja original en assets/_originales/nivel3/dic2026/"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "decorado/decorado_farol_poste_doble.png",
+   "grupo": "Nivel 3 · decorado",
+   "nombre": "Poste con dos faroles",
+   "descripcion": "Poste de madera con tejadillo y dos faroles encendidos colgando, con arbusto a la base.",
+   "uso": "Farol alto al costado del camino.",
+   "etiquetas": [
+    "poste",
+    "faroles",
+    "luz"
+   ],
+   "tamano_px": [
+    156,
+    178
+   ],
+   "origen": "Generado con ChatGPT Image (diciembre 2026); hoja original en assets/_originales/nivel3/dic2026/"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "plataformas/plataforma_puente_arco_piedra.png",
+   "grupo": "Nivel 3 · plataformas",
+   "nombre": "Puente arqueado de piedra con barandilla roja",
+   "descripcion": "Puente corto de piedra con barandilla roja y arbustos; escalones en el centro.",
+   "uso": "Puente decorativo de aldea.",
+   "etiquetas": [
+    "puente",
+    "piedra",
+    "barandilla"
+   ],
+   "tamano_px": [
+    259,
+    156
+   ],
+   "origen": "Generado con ChatGPT Image (diciembre 2026); hoja original en assets/_originales/nivel3/dic2026/"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "plataformas/plataforma_losetas_piedra_x4.png",
+   "grupo": "Nivel 3 · plataformas",
+   "nombre": "Cuatro losetas de piedra con borde dorado",
+   "descripcion": "Cuatro losetas anchas de piedra violeta con líneas doradas, juntas en una tira; se pueden cortar o repetir para armar pasarelas.",
+   "uso": "Piezas para armar plataformas o un suelo de piedra.",
+   "etiquetas": [
+    "losetas",
+    "piedra",
+    "dorado",
+    "suelo",
+    "plataforma"
+   ],
+   "tamano_px": [
+    431,
+    114
+   ],
+   "origen": "Generado con ChatGPT Image (diciembre 2026); hoja original en assets/_originales/nivel3/dic2026/"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "efectos/efecto_polvo_estela_azul.png",
+   "grupo": "Nivel 3 · efectos de movimiento",
+   "nombre": "Polvo con estela azul",
+   "descripcion": "Nube blanco-azulada de polvo con una estela azul y rosa que sale hacia la derecha y pétalos pequeños.",
+   "uso": "Arranque o frenada de la patineta; aparece detrás del héroe al acelerar.",
+   "etiquetas": [
+    "polvo",
+    "estela",
+    "velocidad",
+    "patineta"
+   ],
+   "tamano_px": [
+    617,
+    227
+   ],
+   "origen": "Generado con ChatGPT Image (diciembre 2026); hoja original en assets/_originales/nivel3/dic2026/"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "efectos/efecto_polvo_roca_oro.png",
+   "grupo": "Nivel 3 · efectos de movimiento",
+   "nombre": "Polvo con rocas y rayos dorados",
+   "descripcion": "Nube de tierra marrón con trozos de roca y rayos dorados que salen al ras del suelo.",
+   "uso": "Aterrizaje fuerte o golpe contra una roca.",
+   "etiquetas": [
+    "polvo",
+    "roca",
+    "impacto",
+    "aterrizaje"
+   ],
+   "tamano_px": [
+    618,
+    235
+   ],
+   "origen": "Generado con ChatGPT Image (diciembre 2026); hoja original en assets/_originales/nivel3/dic2026/"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "efectos/efecto_humo_petalos.png",
+   "grupo": "Nivel 3 · efectos de movimiento",
+   "nombre": "Humo gris con pétalos",
+   "descripcion": "Nube de humo gris-lila con pétalos rosados arrastrados por el viento.",
+   "uso": "Deslizamiento: polvo que queda al frenar; también salida de un portal.",
+   "etiquetas": [
+    "humo",
+    "petalos",
+    "deslizar"
+   ],
+   "tamano_px": [
+    633,
+    242
+   ],
+   "origen": "Generado con ChatGPT Image (diciembre 2026); hoja original en assets/_originales/nivel3/dic2026/"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "efectos/efecto_onda_aterrizaje_cristal.png",
+   "grupo": "Nivel 3 · efectos de movimiento",
+   "nombre": "Onda de aterrizaje con cristales de luz",
+   "descripcion": "Estallido azul y blanco con anillo elíptico plano en el suelo, rocas pequeñas y destellos.",
+   "uso": "Aterrizaje perfecto o impacto de un salto largo; se dibuja aplastado en el suelo.",
+   "etiquetas": [
+    "onda",
+    "aterrizaje",
+    "impacto",
+    "anillo"
+   ],
+   "tamano_px": [
+    601,
+    280
+   ],
+   "origen": "Generado con ChatGPT Image (diciembre 2026); hoja original en assets/_originales/nivel3/dic2026/"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "efectos/efecto_flecha_velocidad_dash.png",
+   "grupo": "Nivel 3 · efectos de movimiento",
+   "nombre": "Flecha de velocidad (dash)",
+   "descripcion": "Flecha de chevrones rosa y azul con líneas de velocidad hacia atrás.",
+   "uso": "Dash ninja: se dibuja detrás del héroe apuntando hacia el horizonte.",
+   "etiquetas": [
+    "dash",
+    "flecha",
+    "velocidad",
+    "estela"
+   ],
+   "tamano_px": [
+    605,
+    218
+   ],
+   "origen": "Generado con ChatGPT Image (diciembre 2026); hoja original en assets/_originales/nivel3/dic2026/"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "efectos/efecto_estallido_tablones.png",
+   "grupo": "Nivel 3 · efectos de movimiento",
+   "nombre": "Estallido de tablones",
+   "descripcion": "Tablones y astillas de madera rojiza saliendo en abanico.",
+   "uso": "Cuando el héroe rompe un obstáculo de madera o cae un puente.",
+   "etiquetas": [
+    "tablones",
+    "astillas",
+    "madera",
+    "romper"
+   ],
+   "tamano_px": [
+    573,
+    254
+   ],
+   "origen": "Generado con ChatGPT Image (diciembre 2026); hoja original en assets/_originales/nivel3/dic2026/"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "efectos/efecto_llama_violeta_suelo.png",
+   "grupo": "Nivel 3 · efectos de movimiento",
+   "nombre": "Llama violeta en el suelo",
+   "descripcion": "Llama oscura violeta y morada con anillos de energía en el suelo y pétalos.",
+   "uso": "Resplandor del abismo, portal oscuro o zona maldita.",
+   "etiquetas": [
+    "llama",
+    "violeta",
+    "abismo",
+    "magia"
+   ],
+   "tamano_px": [
+    562,
+    274
+   ],
+   "origen": "Generado con ChatGPT Image (diciembre 2026); hoja original en assets/_originales/nivel3/dic2026/"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "efectos/efecto_cinta_bufanda_petalos.png",
+   "grupo": "Nivel 3 · efectos de movimiento",
+   "nombre": "Cintas de bufanda con pétalos",
+   "descripcion": "Dos cintas onduladas, carmesí y rosa, con flores de cerezo y pétalos.",
+   "uso": "Estela decorativa de bufanda/pelo al correr rápido o al celebrar.",
+   "etiquetas": [
+    "cinta",
+    "bufanda",
+    "petalos",
+    "estela"
+   ],
+   "tamano_px": [
+    610,
+    227
+   ],
+   "origen": "Generado con ChatGPT Image (diciembre 2026); hoja original en assets/_originales/nivel3/dic2026/"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "interfaz/interfaz_marca_aterrizaje_flor.png",
+   "grupo": "Nivel 3 · señales y ayudas",
+   "nombre": "Marca de aterrizaje con flor",
+   "descripcion": "Disco brillante en el suelo (anillos azul y rosa, flor de cerezo central, haces de luz y pétalos).",
+   "uso": "Marca que se proyecta en el suelo donde va a caer el héroe tras un salto; también sirve de portal pequeño.",
+   "etiquetas": [
+    "marca",
+    "aterrizaje",
+    "suelo",
+    "flor"
+   ],
+   "tamano_px": [
+    580,
+    312
+   ],
+   "origen": "Generado con ChatGPT Image (diciembre 2026); hoja original en assets/_originales/nivel3/dic2026/"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "interfaz/interfaz_senal_peligro_roca.png",
+   "grupo": "Nivel 3 · señales y ayudas",
+   "nombre": "Señal de peligro con rocas",
+   "descripcion": "Triángulo de advertencia rojo y amarillo con exclamación sobre rocas y base de rayas.",
+   "uso": "Aviso de obstáculo grande que se acerca (hueco o muro).",
+   "etiquetas": [
+    "peligro",
+    "advertencia",
+    "obstaculo"
+   ],
+   "tamano_px": [
+    552,
+    330
+   ],
+   "origen": "Generado con ChatGPT Image (diciembre 2026); hoja original en assets/_originales/nivel3/dic2026/"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "interfaz/interfaz_flecha_salto_piedra.png",
+   "grupo": "Nivel 3 · señales y ayudas",
+   "nombre": "Flecha de salto sobre losas",
+   "descripcion": "Flecha azul brillante hacia arriba con chevron, sobre losas de piedra y rayos azules.",
+   "uso": "Marca de suelo que enseña «salta aquí».",
+   "etiquetas": [
+    "flecha",
+    "salto",
+    "tutorial"
+   ],
+   "tamano_px": [
+    512,
+    269
+   ],
+   "origen": "Generado con ChatGPT Image (diciembre 2026); hoja original en assets/_originales/nivel3/dic2026/"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "interfaz/interfaz_senal_deslizar_silueta.png",
+   "grupo": "Nivel 3 · señales y ayudas",
+   "nombre": "Señal de deslizar con silueta",
+   "descripcion": "Silueta rosa de ninja agachada con chevron hacia abajo, sobre losas de piedra.",
+   "uso": "Marca de suelo que enseña «deslízate»; para arcos bajos.",
+   "etiquetas": [
+    "deslizar",
+    "agacharse",
+    "tutorial",
+    "silueta"
+   ],
+   "tamano_px": [
+    530,
+    256
+   ],
+   "origen": "Generado con ChatGPT Image (diciembre 2026); hoja original en assets/_originales/nivel3/dic2026/"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "interfaz/interfaz_halo_carril_libre.png",
+   "grupo": "Nivel 3 · señales y ayudas",
+   "nombre": "Halo de carril libre",
+   "descripcion": "Anillo turquesa brillante con cubitos de luz flotando sobre losas de piedra.",
+   "uso": "Resalta un carril seguro o el lugar donde cae la respuesta correcta.",
+   "etiquetas": [
+    "halo",
+    "carril",
+    "guia"
+   ],
+   "tamano_px": [
+    567,
+    227
+   ],
+   "origen": "Generado con ChatGPT Image (diciembre 2026); hoja original en assets/_originales/nivel3/dic2026/"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "interfaz/interfaz_icono_patineta.png",
+   "grupo": "Nivel 3 · señales y ayudas",
+   "nombre": "Icono de patineta",
+   "descripcion": "Placa naranja con una patineta negra de bordes amarillos y ruedas rosadas, con rayas de velocidad y flores de cerezo.",
+   "uso": "Indicador de modo patineta (HUD) mientras dura el poder.",
+   "etiquetas": [
+    "icono",
+    "patineta",
+    "hud",
+    "poder"
+   ],
+   "tamano_px": [
+    530,
+    225
+   ],
+   "origen": "Generado con ChatGPT Image (diciembre 2026); hoja original en assets/_originales/nivel3/dic2026/"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "interfaz/interfaz_icono_deslizar.png",
+   "grupo": "Nivel 3 · señales y ayudas",
+   "nombre": "Icono de deslizar",
+   "descripcion": "Placa con silueta de ninja deslizándose con rayas de velocidad y flores de cerezo.",
+   "uso": "Icono de la acción de deslizarse, para botones táctiles o tutorial.",
+   "etiquetas": [
+    "icono",
+    "deslizar",
+    "boton",
+    "tutorial"
+   ],
+   "tamano_px": [
+    532,
+    242
+   ],
+   "origen": "Generado con ChatGPT Image (diciembre 2026); hoja original en assets/_originales/nivel3/dic2026/"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "interfaz/interfaz_icono_salto.png",
+   "grupo": "Nivel 3 · señales y ayudas",
+   "nombre": "Icono de salto",
+   "descripcion": "Placa con silueta de ninja saltando con estallido de luz en el suelo y flores de cerezo.",
+   "uso": "Icono de la acción de saltar, para botones táctiles o tutorial.",
+   "etiquetas": [
+    "icono",
+    "salto",
+    "boton",
+    "tutorial"
+   ],
+   "tamano_px": [
+    532,
+    255
+   ],
+   "origen": "Generado con ChatGPT Image (diciembre 2026); hoja original en assets/_originales/nivel3/dic2026/"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "animados/animado_farol_piedra_1.png",
+   "grupo": "Nivel 3 · animados",
+   "nombre": "Farol de piedra encendiéndose (cuadro 1 de 8)",
+   "descripcion": "Farol de piedra con tejado azul que pasa de luz suave a un gran resplandor con chispas y destellos en espiral, y vuelve a la luz normal.",
+   "uso": "Animación de farol (8 cuadros, 8-10 fps, ida y vuelta). Cuadro 1 y 8 = reposo; 5 = brillo máximo. Para faroles laterales o un poder de luz.",
+   "etiquetas": [
+    "farol",
+    "animacion",
+    "resplandor",
+    "luz",
+    "piedra"
+   ],
+   "tamano_px": [
+    384,
+    404
+   ],
+   "origen": "Generado con ChatGPT Image (diciembre 2026); hoja original en assets/_originales/nivel3/dic2026/"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "animados/animado_farol_piedra_2.png",
+   "grupo": "Nivel 3 · animados",
+   "nombre": "Farol de piedra encendiéndose (cuadro 2 de 8)",
+   "descripcion": "Farol de piedra con tejado azul que pasa de luz suave a un gran resplandor con chispas y destellos en espiral, y vuelve a la luz normal.",
+   "uso": "Animación de farol (8 cuadros, 8-10 fps, ida y vuelta). Cuadro 1 y 8 = reposo; 5 = brillo máximo. Para faroles laterales o un poder de luz.",
+   "etiquetas": [
+    "farol",
+    "animacion",
+    "resplandor",
+    "luz",
+    "piedra"
+   ],
+   "tamano_px": [
+    384,
+    404
+   ],
+   "origen": "Generado con ChatGPT Image (diciembre 2026); hoja original en assets/_originales/nivel3/dic2026/"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "animados/animado_farol_piedra_3.png",
+   "grupo": "Nivel 3 · animados",
+   "nombre": "Farol de piedra encendiéndose (cuadro 3 de 8)",
+   "descripcion": "Farol de piedra con tejado azul que pasa de luz suave a un gran resplandor con chispas y destellos en espiral, y vuelve a la luz normal.",
+   "uso": "Animación de farol (8 cuadros, 8-10 fps, ida y vuelta). Cuadro 1 y 8 = reposo; 5 = brillo máximo. Para faroles laterales o un poder de luz.",
+   "etiquetas": [
+    "farol",
+    "animacion",
+    "resplandor",
+    "luz",
+    "piedra"
+   ],
+   "tamano_px": [
+    384,
+    404
+   ],
+   "origen": "Generado con ChatGPT Image (diciembre 2026); hoja original en assets/_originales/nivel3/dic2026/"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "animados/animado_farol_piedra_4.png",
+   "grupo": "Nivel 3 · animados",
+   "nombre": "Farol de piedra encendiéndose (cuadro 4 de 8)",
+   "descripcion": "Farol de piedra con tejado azul que pasa de luz suave a un gran resplandor con chispas y destellos en espiral, y vuelve a la luz normal.",
+   "uso": "Animación de farol (8 cuadros, 8-10 fps, ida y vuelta). Cuadro 1 y 8 = reposo; 5 = brillo máximo. Para faroles laterales o un poder de luz.",
+   "etiquetas": [
+    "farol",
+    "animacion",
+    "resplandor",
+    "luz",
+    "piedra"
+   ],
+   "tamano_px": [
+    384,
+    404
+   ],
+   "origen": "Generado con ChatGPT Image (diciembre 2026); hoja original en assets/_originales/nivel3/dic2026/"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "animados/animado_farol_piedra_5.png",
+   "grupo": "Nivel 3 · animados",
+   "nombre": "Farol de piedra encendiéndose (cuadro 5 de 8)",
+   "descripcion": "Farol de piedra con tejado azul que pasa de luz suave a un gran resplandor con chispas y destellos en espiral, y vuelve a la luz normal.",
+   "uso": "Animación de farol (8 cuadros, 8-10 fps, ida y vuelta). Cuadro 1 y 8 = reposo; 5 = brillo máximo. Para faroles laterales o un poder de luz.",
+   "etiquetas": [
+    "farol",
+    "animacion",
+    "resplandor",
+    "luz",
+    "piedra"
+   ],
+   "tamano_px": [
+    384,
+    404
+   ],
+   "origen": "Generado con ChatGPT Image (diciembre 2026); hoja original en assets/_originales/nivel3/dic2026/"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "animados/animado_farol_piedra_6.png",
+   "grupo": "Nivel 3 · animados",
+   "nombre": "Farol de piedra encendiéndose (cuadro 6 de 8)",
+   "descripcion": "Farol de piedra con tejado azul que pasa de luz suave a un gran resplandor con chispas y destellos en espiral, y vuelve a la luz normal.",
+   "uso": "Animación de farol (8 cuadros, 8-10 fps, ida y vuelta). Cuadro 1 y 8 = reposo; 5 = brillo máximo. Para faroles laterales o un poder de luz.",
+   "etiquetas": [
+    "farol",
+    "animacion",
+    "resplandor",
+    "luz",
+    "piedra"
+   ],
+   "tamano_px": [
+    384,
+    404
+   ],
+   "origen": "Generado con ChatGPT Image (diciembre 2026); hoja original en assets/_originales/nivel3/dic2026/"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "animados/animado_farol_piedra_7.png",
+   "grupo": "Nivel 3 · animados",
+   "nombre": "Farol de piedra encendiéndose (cuadro 7 de 8)",
+   "descripcion": "Farol de piedra con tejado azul que pasa de luz suave a un gran resplandor con chispas y destellos en espiral, y vuelve a la luz normal.",
+   "uso": "Animación de farol (8 cuadros, 8-10 fps, ida y vuelta). Cuadro 1 y 8 = reposo; 5 = brillo máximo. Para faroles laterales o un poder de luz.",
+   "etiquetas": [
+    "farol",
+    "animacion",
+    "resplandor",
+    "luz",
+    "piedra"
+   ],
+   "tamano_px": [
+    384,
+    404
+   ],
+   "origen": "Generado con ChatGPT Image (diciembre 2026); hoja original en assets/_originales/nivel3/dic2026/"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "animados/animado_farol_piedra_8.png",
+   "grupo": "Nivel 3 · animados",
+   "nombre": "Farol de piedra encendiéndose (cuadro 8 de 8)",
+   "descripcion": "Farol de piedra con tejado azul que pasa de luz suave a un gran resplandor con chispas y destellos en espiral, y vuelve a la luz normal.",
+   "uso": "Animación de farol (8 cuadros, 8-10 fps, ida y vuelta). Cuadro 1 y 8 = reposo; 5 = brillo máximo. Para faroles laterales o un poder de luz.",
+   "etiquetas": [
+    "farol",
+    "animacion",
+    "resplandor",
+    "luz",
+    "piedra"
+   ],
+   "tamano_px": [
+    384,
+    404
+   ],
+   "origen": "Generado con ChatGPT Image (diciembre 2026); hoja original en assets/_originales/nivel3/dic2026/"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "animados/animado_farol_gif1_luminoso_1.png",
+   "grupo": "Nivel 3 · animados",
+   "nombre": "Farol animado 1 · luminoso (cuadro 1 de 9)",
+   "descripcion": "Farol de piedra con tejado azul y luz que late suavemente. Extraído de un GIF de 9 cuadros a 180 ms.",
+   "uso": "Farol animado de 9 cuadros (≈5,5 fps), en bucle. GIF original en assets/_originales/nivel3/dic2026/.",
+   "etiquetas": [
+    "farol",
+    "animacion",
+    "gif",
+    "luz"
+   ],
+   "tamano_px": [
+    344,
+    328
+   ],
+   "origen": "GIF generado con IA (diciembre 2026), convertido a PNG por cuadros"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "animados/animado_farol_gif1_luminoso_2.png",
+   "grupo": "Nivel 3 · animados",
+   "nombre": "Farol animado 1 · luminoso (cuadro 2 de 9)",
+   "descripcion": "Farol de piedra con tejado azul y luz que late suavemente. Extraído de un GIF de 9 cuadros a 180 ms.",
+   "uso": "Farol animado de 9 cuadros (≈5,5 fps), en bucle. GIF original en assets/_originales/nivel3/dic2026/.",
+   "etiquetas": [
+    "farol",
+    "animacion",
+    "gif",
+    "luz"
+   ],
+   "tamano_px": [
+    344,
+    328
+   ],
+   "origen": "GIF generado con IA (diciembre 2026), convertido a PNG por cuadros"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "animados/animado_farol_gif1_luminoso_3.png",
+   "grupo": "Nivel 3 · animados",
+   "nombre": "Farol animado 1 · luminoso (cuadro 3 de 9)",
+   "descripcion": "Farol de piedra con tejado azul y luz que late suavemente. Extraído de un GIF de 9 cuadros a 180 ms.",
+   "uso": "Farol animado de 9 cuadros (≈5,5 fps), en bucle. GIF original en assets/_originales/nivel3/dic2026/.",
+   "etiquetas": [
+    "farol",
+    "animacion",
+    "gif",
+    "luz"
+   ],
+   "tamano_px": [
+    344,
+    328
+   ],
+   "origen": "GIF generado con IA (diciembre 2026), convertido a PNG por cuadros"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "animados/animado_farol_gif1_luminoso_4.png",
+   "grupo": "Nivel 3 · animados",
+   "nombre": "Farol animado 1 · luminoso (cuadro 4 de 9)",
+   "descripcion": "Farol de piedra con tejado azul y luz que late suavemente. Extraído de un GIF de 9 cuadros a 180 ms.",
+   "uso": "Farol animado de 9 cuadros (≈5,5 fps), en bucle. GIF original en assets/_originales/nivel3/dic2026/.",
+   "etiquetas": [
+    "farol",
+    "animacion",
+    "gif",
+    "luz"
+   ],
+   "tamano_px": [
+    344,
+    328
+   ],
+   "origen": "GIF generado con IA (diciembre 2026), convertido a PNG por cuadros"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "animados/animado_farol_gif1_luminoso_5.png",
+   "grupo": "Nivel 3 · animados",
+   "nombre": "Farol animado 1 · luminoso (cuadro 5 de 9)",
+   "descripcion": "Farol de piedra con tejado azul y luz que late suavemente. Extraído de un GIF de 9 cuadros a 180 ms.",
+   "uso": "Farol animado de 9 cuadros (≈5,5 fps), en bucle. GIF original en assets/_originales/nivel3/dic2026/.",
+   "etiquetas": [
+    "farol",
+    "animacion",
+    "gif",
+    "luz"
+   ],
+   "tamano_px": [
+    344,
+    328
+   ],
+   "origen": "GIF generado con IA (diciembre 2026), convertido a PNG por cuadros"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "animados/animado_farol_gif1_luminoso_6.png",
+   "grupo": "Nivel 3 · animados",
+   "nombre": "Farol animado 1 · luminoso (cuadro 6 de 9)",
+   "descripcion": "Farol de piedra con tejado azul y luz que late suavemente. Extraído de un GIF de 9 cuadros a 180 ms.",
+   "uso": "Farol animado de 9 cuadros (≈5,5 fps), en bucle. GIF original en assets/_originales/nivel3/dic2026/.",
+   "etiquetas": [
+    "farol",
+    "animacion",
+    "gif",
+    "luz"
+   ],
+   "tamano_px": [
+    344,
+    328
+   ],
+   "origen": "GIF generado con IA (diciembre 2026), convertido a PNG por cuadros"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "animados/animado_farol_gif1_luminoso_7.png",
+   "grupo": "Nivel 3 · animados",
+   "nombre": "Farol animado 1 · luminoso (cuadro 7 de 9)",
+   "descripcion": "Farol de piedra con tejado azul y luz que late suavemente. Extraído de un GIF de 9 cuadros a 180 ms.",
+   "uso": "Farol animado de 9 cuadros (≈5,5 fps), en bucle. GIF original en assets/_originales/nivel3/dic2026/.",
+   "etiquetas": [
+    "farol",
+    "animacion",
+    "gif",
+    "luz"
+   ],
+   "tamano_px": [
+    344,
+    328
+   ],
+   "origen": "GIF generado con IA (diciembre 2026), convertido a PNG por cuadros"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "animados/animado_farol_gif1_luminoso_8.png",
+   "grupo": "Nivel 3 · animados",
+   "nombre": "Farol animado 1 · luminoso (cuadro 8 de 9)",
+   "descripcion": "Farol de piedra con tejado azul y luz que late suavemente. Extraído de un GIF de 9 cuadros a 180 ms.",
+   "uso": "Farol animado de 9 cuadros (≈5,5 fps), en bucle. GIF original en assets/_originales/nivel3/dic2026/.",
+   "etiquetas": [
+    "farol",
+    "animacion",
+    "gif",
+    "luz"
+   ],
+   "tamano_px": [
+    344,
+    328
+   ],
+   "origen": "GIF generado con IA (diciembre 2026), convertido a PNG por cuadros"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "animados/animado_farol_gif1_luminoso_9.png",
+   "grupo": "Nivel 3 · animados",
+   "nombre": "Farol animado 1 · luminoso (cuadro 9 de 9)",
+   "descripcion": "Farol de piedra con tejado azul y luz que late suavemente. Extraído de un GIF de 9 cuadros a 180 ms.",
+   "uso": "Farol animado de 9 cuadros (≈5,5 fps), en bucle. GIF original en assets/_originales/nivel3/dic2026/.",
+   "etiquetas": [
+    "farol",
+    "animacion",
+    "gif",
+    "luz"
+   ],
+   "tamano_px": [
+    344,
+    328
+   ],
+   "origen": "GIF generado con IA (diciembre 2026), convertido a PNG por cuadros"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "animados/animado_farol_gif2_resplandor_1.png",
+   "grupo": "Nivel 3 · animados",
+   "nombre": "Farol animado 2 · resplandor (cuadro 1 de 9)",
+   "descripcion": "Farol de piedra cuyo resplandor naranja crece y baja. Extraído de un GIF de 9 cuadros a 180 ms.",
+   "uso": "Farol animado de 9 cuadros (≈5,5 fps), en bucle. GIF original en assets/_originales/nivel3/dic2026/.",
+   "etiquetas": [
+    "farol",
+    "animacion",
+    "gif",
+    "luz"
+   ],
+   "tamano_px": [
+    319,
+    332
+   ],
+   "origen": "GIF generado con IA (diciembre 2026), convertido a PNG por cuadros"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "animados/animado_farol_gif2_resplandor_2.png",
+   "grupo": "Nivel 3 · animados",
+   "nombre": "Farol animado 2 · resplandor (cuadro 2 de 9)",
+   "descripcion": "Farol de piedra cuyo resplandor naranja crece y baja. Extraído de un GIF de 9 cuadros a 180 ms.",
+   "uso": "Farol animado de 9 cuadros (≈5,5 fps), en bucle. GIF original en assets/_originales/nivel3/dic2026/.",
+   "etiquetas": [
+    "farol",
+    "animacion",
+    "gif",
+    "luz"
+   ],
+   "tamano_px": [
+    319,
+    332
+   ],
+   "origen": "GIF generado con IA (diciembre 2026), convertido a PNG por cuadros"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "animados/animado_farol_gif2_resplandor_3.png",
+   "grupo": "Nivel 3 · animados",
+   "nombre": "Farol animado 2 · resplandor (cuadro 3 de 9)",
+   "descripcion": "Farol de piedra cuyo resplandor naranja crece y baja. Extraído de un GIF de 9 cuadros a 180 ms.",
+   "uso": "Farol animado de 9 cuadros (≈5,5 fps), en bucle. GIF original en assets/_originales/nivel3/dic2026/.",
+   "etiquetas": [
+    "farol",
+    "animacion",
+    "gif",
+    "luz"
+   ],
+   "tamano_px": [
+    319,
+    332
+   ],
+   "origen": "GIF generado con IA (diciembre 2026), convertido a PNG por cuadros"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "animados/animado_farol_gif2_resplandor_4.png",
+   "grupo": "Nivel 3 · animados",
+   "nombre": "Farol animado 2 · resplandor (cuadro 4 de 9)",
+   "descripcion": "Farol de piedra cuyo resplandor naranja crece y baja. Extraído de un GIF de 9 cuadros a 180 ms.",
+   "uso": "Farol animado de 9 cuadros (≈5,5 fps), en bucle. GIF original en assets/_originales/nivel3/dic2026/.",
+   "etiquetas": [
+    "farol",
+    "animacion",
+    "gif",
+    "luz"
+   ],
+   "tamano_px": [
+    319,
+    332
+   ],
+   "origen": "GIF generado con IA (diciembre 2026), convertido a PNG por cuadros"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "animados/animado_farol_gif2_resplandor_5.png",
+   "grupo": "Nivel 3 · animados",
+   "nombre": "Farol animado 2 · resplandor (cuadro 5 de 9)",
+   "descripcion": "Farol de piedra cuyo resplandor naranja crece y baja. Extraído de un GIF de 9 cuadros a 180 ms.",
+   "uso": "Farol animado de 9 cuadros (≈5,5 fps), en bucle. GIF original en assets/_originales/nivel3/dic2026/.",
+   "etiquetas": [
+    "farol",
+    "animacion",
+    "gif",
+    "luz"
+   ],
+   "tamano_px": [
+    319,
+    332
+   ],
+   "origen": "GIF generado con IA (diciembre 2026), convertido a PNG por cuadros"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "animados/animado_farol_gif2_resplandor_6.png",
+   "grupo": "Nivel 3 · animados",
+   "nombre": "Farol animado 2 · resplandor (cuadro 6 de 9)",
+   "descripcion": "Farol de piedra cuyo resplandor naranja crece y baja. Extraído de un GIF de 9 cuadros a 180 ms.",
+   "uso": "Farol animado de 9 cuadros (≈5,5 fps), en bucle. GIF original en assets/_originales/nivel3/dic2026/.",
+   "etiquetas": [
+    "farol",
+    "animacion",
+    "gif",
+    "luz"
+   ],
+   "tamano_px": [
+    319,
+    332
+   ],
+   "origen": "GIF generado con IA (diciembre 2026), convertido a PNG por cuadros"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "animados/animado_farol_gif2_resplandor_7.png",
+   "grupo": "Nivel 3 · animados",
+   "nombre": "Farol animado 2 · resplandor (cuadro 7 de 9)",
+   "descripcion": "Farol de piedra cuyo resplandor naranja crece y baja. Extraído de un GIF de 9 cuadros a 180 ms.",
+   "uso": "Farol animado de 9 cuadros (≈5,5 fps), en bucle. GIF original en assets/_originales/nivel3/dic2026/.",
+   "etiquetas": [
+    "farol",
+    "animacion",
+    "gif",
+    "luz"
+   ],
+   "tamano_px": [
+    319,
+    332
+   ],
+   "origen": "GIF generado con IA (diciembre 2026), convertido a PNG por cuadros"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "animados/animado_farol_gif2_resplandor_8.png",
+   "grupo": "Nivel 3 · animados",
+   "nombre": "Farol animado 2 · resplandor (cuadro 8 de 9)",
+   "descripcion": "Farol de piedra cuyo resplandor naranja crece y baja. Extraído de un GIF de 9 cuadros a 180 ms.",
+   "uso": "Farol animado de 9 cuadros (≈5,5 fps), en bucle. GIF original en assets/_originales/nivel3/dic2026/.",
+   "etiquetas": [
+    "farol",
+    "animacion",
+    "gif",
+    "luz"
+   ],
+   "tamano_px": [
+    319,
+    332
+   ],
+   "origen": "GIF generado con IA (diciembre 2026), convertido a PNG por cuadros"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "animados/animado_farol_gif2_resplandor_9.png",
+   "grupo": "Nivel 3 · animados",
+   "nombre": "Farol animado 2 · resplandor (cuadro 9 de 9)",
+   "descripcion": "Farol de piedra cuyo resplandor naranja crece y baja. Extraído de un GIF de 9 cuadros a 180 ms.",
+   "uso": "Farol animado de 9 cuadros (≈5,5 fps), en bucle. GIF original en assets/_originales/nivel3/dic2026/.",
+   "etiquetas": [
+    "farol",
+    "animacion",
+    "gif",
+    "luz"
+   ],
+   "tamano_px": [
+    319,
+    332
+   ],
+   "origen": "GIF generado con IA (diciembre 2026), convertido a PNG por cuadros"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "animados/animado_farol_gif3_brillo_magico_1.png",
+   "grupo": "Nivel 3 · animados",
+   "nombre": "Farol animado 3 · brillo magico (cuadro 1 de 9)",
+   "descripcion": "Farol con brillo mágico: partículas doradas suben alrededor. Extraído de un GIF de 9 cuadros a 180 ms.",
+   "uso": "Farol animado de 9 cuadros (≈5,5 fps), en bucle. GIF original en assets/_originales/nivel3/dic2026/.",
+   "etiquetas": [
+    "farol",
+    "animacion",
+    "gif",
+    "luz"
+   ],
+   "tamano_px": [
+    326,
+    321
+   ],
+   "origen": "GIF generado con IA (diciembre 2026), convertido a PNG por cuadros"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "animados/animado_farol_gif3_brillo_magico_2.png",
+   "grupo": "Nivel 3 · animados",
+   "nombre": "Farol animado 3 · brillo magico (cuadro 2 de 9)",
+   "descripcion": "Farol con brillo mágico: partículas doradas suben alrededor. Extraído de un GIF de 9 cuadros a 180 ms.",
+   "uso": "Farol animado de 9 cuadros (≈5,5 fps), en bucle. GIF original en assets/_originales/nivel3/dic2026/.",
+   "etiquetas": [
+    "farol",
+    "animacion",
+    "gif",
+    "luz"
+   ],
+   "tamano_px": [
+    326,
+    321
+   ],
+   "origen": "GIF generado con IA (diciembre 2026), convertido a PNG por cuadros"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "animados/animado_farol_gif3_brillo_magico_3.png",
+   "grupo": "Nivel 3 · animados",
+   "nombre": "Farol animado 3 · brillo magico (cuadro 3 de 9)",
+   "descripcion": "Farol con brillo mágico: partículas doradas suben alrededor. Extraído de un GIF de 9 cuadros a 180 ms.",
+   "uso": "Farol animado de 9 cuadros (≈5,5 fps), en bucle. GIF original en assets/_originales/nivel3/dic2026/.",
+   "etiquetas": [
+    "farol",
+    "animacion",
+    "gif",
+    "luz"
+   ],
+   "tamano_px": [
+    326,
+    321
+   ],
+   "origen": "GIF generado con IA (diciembre 2026), convertido a PNG por cuadros"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "animados/animado_farol_gif3_brillo_magico_4.png",
+   "grupo": "Nivel 3 · animados",
+   "nombre": "Farol animado 3 · brillo magico (cuadro 4 de 9)",
+   "descripcion": "Farol con brillo mágico: partículas doradas suben alrededor. Extraído de un GIF de 9 cuadros a 180 ms.",
+   "uso": "Farol animado de 9 cuadros (≈5,5 fps), en bucle. GIF original en assets/_originales/nivel3/dic2026/.",
+   "etiquetas": [
+    "farol",
+    "animacion",
+    "gif",
+    "luz"
+   ],
+   "tamano_px": [
+    326,
+    321
+   ],
+   "origen": "GIF generado con IA (diciembre 2026), convertido a PNG por cuadros"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "animados/animado_farol_gif3_brillo_magico_5.png",
+   "grupo": "Nivel 3 · animados",
+   "nombre": "Farol animado 3 · brillo magico (cuadro 5 de 9)",
+   "descripcion": "Farol con brillo mágico: partículas doradas suben alrededor. Extraído de un GIF de 9 cuadros a 180 ms.",
+   "uso": "Farol animado de 9 cuadros (≈5,5 fps), en bucle. GIF original en assets/_originales/nivel3/dic2026/.",
+   "etiquetas": [
+    "farol",
+    "animacion",
+    "gif",
+    "luz"
+   ],
+   "tamano_px": [
+    326,
+    321
+   ],
+   "origen": "GIF generado con IA (diciembre 2026), convertido a PNG por cuadros"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "animados/animado_farol_gif3_brillo_magico_6.png",
+   "grupo": "Nivel 3 · animados",
+   "nombre": "Farol animado 3 · brillo magico (cuadro 6 de 9)",
+   "descripcion": "Farol con brillo mágico: partículas doradas suben alrededor. Extraído de un GIF de 9 cuadros a 180 ms.",
+   "uso": "Farol animado de 9 cuadros (≈5,5 fps), en bucle. GIF original en assets/_originales/nivel3/dic2026/.",
+   "etiquetas": [
+    "farol",
+    "animacion",
+    "gif",
+    "luz"
+   ],
+   "tamano_px": [
+    326,
+    321
+   ],
+   "origen": "GIF generado con IA (diciembre 2026), convertido a PNG por cuadros"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "animados/animado_farol_gif3_brillo_magico_7.png",
+   "grupo": "Nivel 3 · animados",
+   "nombre": "Farol animado 3 · brillo magico (cuadro 7 de 9)",
+   "descripcion": "Farol con brillo mágico: partículas doradas suben alrededor. Extraído de un GIF de 9 cuadros a 180 ms.",
+   "uso": "Farol animado de 9 cuadros (≈5,5 fps), en bucle. GIF original en assets/_originales/nivel3/dic2026/.",
+   "etiquetas": [
+    "farol",
+    "animacion",
+    "gif",
+    "luz"
+   ],
+   "tamano_px": [
+    326,
+    321
+   ],
+   "origen": "GIF generado con IA (diciembre 2026), convertido a PNG por cuadros"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "animados/animado_farol_gif3_brillo_magico_8.png",
+   "grupo": "Nivel 3 · animados",
+   "nombre": "Farol animado 3 · brillo magico (cuadro 8 de 9)",
+   "descripcion": "Farol con brillo mágico: partículas doradas suben alrededor. Extraído de un GIF de 9 cuadros a 180 ms.",
+   "uso": "Farol animado de 9 cuadros (≈5,5 fps), en bucle. GIF original en assets/_originales/nivel3/dic2026/.",
+   "etiquetas": [
+    "farol",
+    "animacion",
+    "gif",
+    "luz"
+   ],
+   "tamano_px": [
+    326,
+    321
+   ],
+   "origen": "GIF generado con IA (diciembre 2026), convertido a PNG por cuadros"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "animados/animado_farol_gif3_brillo_magico_9.png",
+   "grupo": "Nivel 3 · animados",
+   "nombre": "Farol animado 3 · brillo magico (cuadro 9 de 9)",
+   "descripcion": "Farol con brillo mágico: partículas doradas suben alrededor. Extraído de un GIF de 9 cuadros a 180 ms.",
+   "uso": "Farol animado de 9 cuadros (≈5,5 fps), en bucle. GIF original en assets/_originales/nivel3/dic2026/.",
+   "etiquetas": [
+    "farol",
+    "animacion",
+    "gif",
+    "luz"
+   ],
+   "tamano_px": [
+    326,
+    321
+   ],
+   "origen": "GIF generado con IA (diciembre 2026), convertido a PNG por cuadros"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "animados/animado_farol_gif4_magica_1.png",
+   "grupo": "Nivel 3 · animados",
+   "nombre": "Farol animado 4 · magica (cuadro 1 de 9)",
+   "descripcion": "Farol mágico con luz cálida y destellos que giran. Extraído de un GIF de 9 cuadros a 180 ms.",
+   "uso": "Farol animado de 9 cuadros (≈5,5 fps), en bucle. GIF original en assets/_originales/nivel3/dic2026/.",
+   "etiquetas": [
+    "farol",
+    "animacion",
+    "gif",
+    "luz"
+   ],
+   "tamano_px": [
+    278,
+    322
+   ],
+   "origen": "GIF generado con IA (diciembre 2026), convertido a PNG por cuadros"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "animados/animado_farol_gif4_magica_2.png",
+   "grupo": "Nivel 3 · animados",
+   "nombre": "Farol animado 4 · magica (cuadro 2 de 9)",
+   "descripcion": "Farol mágico con luz cálida y destellos que giran. Extraído de un GIF de 9 cuadros a 180 ms.",
+   "uso": "Farol animado de 9 cuadros (≈5,5 fps), en bucle. GIF original en assets/_originales/nivel3/dic2026/.",
+   "etiquetas": [
+    "farol",
+    "animacion",
+    "gif",
+    "luz"
+   ],
+   "tamano_px": [
+    278,
+    322
+   ],
+   "origen": "GIF generado con IA (diciembre 2026), convertido a PNG por cuadros"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "animados/animado_farol_gif4_magica_3.png",
+   "grupo": "Nivel 3 · animados",
+   "nombre": "Farol animado 4 · magica (cuadro 3 de 9)",
+   "descripcion": "Farol mágico con luz cálida y destellos que giran. Extraído de un GIF de 9 cuadros a 180 ms.",
+   "uso": "Farol animado de 9 cuadros (≈5,5 fps), en bucle. GIF original en assets/_originales/nivel3/dic2026/.",
+   "etiquetas": [
+    "farol",
+    "animacion",
+    "gif",
+    "luz"
+   ],
+   "tamano_px": [
+    278,
+    322
+   ],
+   "origen": "GIF generado con IA (diciembre 2026), convertido a PNG por cuadros"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "animados/animado_farol_gif4_magica_4.png",
+   "grupo": "Nivel 3 · animados",
+   "nombre": "Farol animado 4 · magica (cuadro 4 de 9)",
+   "descripcion": "Farol mágico con luz cálida y destellos que giran. Extraído de un GIF de 9 cuadros a 180 ms.",
+   "uso": "Farol animado de 9 cuadros (≈5,5 fps), en bucle. GIF original en assets/_originales/nivel3/dic2026/.",
+   "etiquetas": [
+    "farol",
+    "animacion",
+    "gif",
+    "luz"
+   ],
+   "tamano_px": [
+    278,
+    322
+   ],
+   "origen": "GIF generado con IA (diciembre 2026), convertido a PNG por cuadros"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "animados/animado_farol_gif4_magica_5.png",
+   "grupo": "Nivel 3 · animados",
+   "nombre": "Farol animado 4 · magica (cuadro 5 de 9)",
+   "descripcion": "Farol mágico con luz cálida y destellos que giran. Extraído de un GIF de 9 cuadros a 180 ms.",
+   "uso": "Farol animado de 9 cuadros (≈5,5 fps), en bucle. GIF original en assets/_originales/nivel3/dic2026/.",
+   "etiquetas": [
+    "farol",
+    "animacion",
+    "gif",
+    "luz"
+   ],
+   "tamano_px": [
+    278,
+    322
+   ],
+   "origen": "GIF generado con IA (diciembre 2026), convertido a PNG por cuadros"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "animados/animado_farol_gif4_magica_6.png",
+   "grupo": "Nivel 3 · animados",
+   "nombre": "Farol animado 4 · magica (cuadro 6 de 9)",
+   "descripcion": "Farol mágico con luz cálida y destellos que giran. Extraído de un GIF de 9 cuadros a 180 ms.",
+   "uso": "Farol animado de 9 cuadros (≈5,5 fps), en bucle. GIF original en assets/_originales/nivel3/dic2026/.",
+   "etiquetas": [
+    "farol",
+    "animacion",
+    "gif",
+    "luz"
+   ],
+   "tamano_px": [
+    278,
+    322
+   ],
+   "origen": "GIF generado con IA (diciembre 2026), convertido a PNG por cuadros"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "animados/animado_farol_gif4_magica_7.png",
+   "grupo": "Nivel 3 · animados",
+   "nombre": "Farol animado 4 · magica (cuadro 7 de 9)",
+   "descripcion": "Farol mágico con luz cálida y destellos que giran. Extraído de un GIF de 9 cuadros a 180 ms.",
+   "uso": "Farol animado de 9 cuadros (≈5,5 fps), en bucle. GIF original en assets/_originales/nivel3/dic2026/.",
+   "etiquetas": [
+    "farol",
+    "animacion",
+    "gif",
+    "luz"
+   ],
+   "tamano_px": [
+    278,
+    322
+   ],
+   "origen": "GIF generado con IA (diciembre 2026), convertido a PNG por cuadros"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "animados/animado_farol_gif4_magica_8.png",
+   "grupo": "Nivel 3 · animados",
+   "nombre": "Farol animado 4 · magica (cuadro 8 de 9)",
+   "descripcion": "Farol mágico con luz cálida y destellos que giran. Extraído de un GIF de 9 cuadros a 180 ms.",
+   "uso": "Farol animado de 9 cuadros (≈5,5 fps), en bucle. GIF original en assets/_originales/nivel3/dic2026/.",
+   "etiquetas": [
+    "farol",
+    "animacion",
+    "gif",
+    "luz"
+   ],
+   "tamano_px": [
+    278,
+    322
+   ],
+   "origen": "GIF generado con IA (diciembre 2026), convertido a PNG por cuadros"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "animados/animado_farol_gif4_magica_9.png",
+   "grupo": "Nivel 3 · animados",
+   "nombre": "Farol animado 4 · magica (cuadro 9 de 9)",
+   "descripcion": "Farol mágico con luz cálida y destellos que giran. Extraído de un GIF de 9 cuadros a 180 ms.",
+   "uso": "Farol animado de 9 cuadros (≈5,5 fps), en bucle. GIF original en assets/_originales/nivel3/dic2026/.",
+   "etiquetas": [
+    "farol",
+    "animacion",
+    "gif",
+    "luz"
+   ],
+   "tamano_px": [
+    278,
+    322
+   ],
+   "origen": "GIF generado con IA (diciembre 2026), convertido a PNG por cuadros"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "fondos/fondo_camino_faroles_a.png",
+   "grupo": "Nivel 3 · fondos",
+   "nombre": "Camino de piedra con faroles (A)",
+   "descripcion": "Camino de losas azules y naranjas en perspectiva hacia el horizonte, con faroles de piedra encendidos, arbustos y rocas violetas a los lados; el cielo es transparente.",
+   "uso": "Suelo y bordes de un camino con 3 carriles. Sirve de portada, de pista de un nivel nuevo, o como referencia de perspectiva para hacer losas y faroles laterales.",
+   "etiquetas": [
+    "camino",
+    "perspectiva",
+    "faroles",
+    "losas",
+    "pista"
+   ],
+   "tamano_px": [
+    1024,
+    1125
+   ],
+   "origen": "Generado con ChatGPT Image (diciembre 2026)"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "fondos/fondo_camino_faroles_b.png",
+   "grupo": "Nivel 3 · fondos",
+   "nombre": "Camino de piedra con faroles (B)",
+   "descripcion": "Camino largo y estrecho en perspectiva con 3 carriles marcados por líneas rosadas, faroles a ambos lados; cielo transparente.",
+   "uso": "Suelo y bordes de un camino con 3 carriles. Sirve de portada, de pista de un nivel nuevo, o como referencia de perspectiva para hacer losas y faroles laterales.",
+   "etiquetas": [
+    "camino",
+    "perspectiva",
+    "faroles",
+    "losas",
+    "pista"
+   ],
+   "tamano_px": [
+    941,
+    1432
+   ],
+   "origen": "Generado con ChatGPT Image (diciembre 2026)"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "fondos/fondo_camino_faroles_c.png",
+   "grupo": "Nivel 3 · fondos",
+   "nombre": "Camino de piedra con faroles (C)",
+   "descripcion": "Camino de losas en perspectiva más corto y con más arbustos y rocas laterales; borde rosa de piedra; fondo transparente.",
+   "uso": "Suelo y bordes de un camino con 3 carriles. Sirve de portada, de pista de un nivel nuevo, o como referencia de perspectiva para hacer losas y faroles laterales.",
+   "etiquetas": [
+    "camino",
+    "perspectiva",
+    "faroles",
+    "losas",
+    "pista"
+   ],
+   "tamano_px": [
+    1211,
+    1136
+   ],
+   "origen": "Generado con ChatGPT Image (diciembre 2026)"
+  },
+  {
+   "base": "nivel3/arte-templo-nocturno/",
+   "ruta": "fondos/fondo_escena_noche_puente_faroles.jpg",
+   "grupo": "Nivel 3 · fondos",
+   "nombre": "Escena nocturna: camino de piedra, faroles, torii y islas flotantes",
+   "descripcion": "Ilustración completa de noche con luna llena, farolillos en el cielo, pagodas en islas flotantes con cascada, cerezo, estandartes rojos y un camino de losas con faroles hacia un torii.",
+   "uso": "Fondo de pantalla de carga, portada de una zona nocturna o cielo de un nivel nuevo (no tiene transparencia).",
+   "etiquetas": [
+    "escena",
+    "noche",
+    "luna",
+    "faroles",
+    "torii",
+    "islas",
+    "camino"
+   ],
+   "tamano_px": [
+    1219,
+    1290
+   ],
+   "origen": "Generado con ChatGPT Image (diciembre 2026)"
+  }
+ ]
+}

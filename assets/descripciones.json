@@ -9232,7 +9232,7 @@
    "nivel3"
   ]
  },
- "assets/nivel3/heroe/sakura/roll_01": {
+ "assets/nivel3/heroe/sakura_variantes/roll_01": {
   "nombre": "Sakura de espaldas: rodar",
   "descripcion": "Animación de Sakura de espaldas rodando.",
   "etiquetas": [
@@ -9265,7 +9265,7 @@
    "nivel3"
   ]
  },
- "assets/nivel3/heroe/sakura/skate_01": {
+ "assets/nivel3/heroe/sakura_variantes/skate_01": {
   "nombre": "Sakura de espaldas: patineta",
   "descripcion": "Animación de Sakura de espaldas en patineta.",
   "etiquetas": [
