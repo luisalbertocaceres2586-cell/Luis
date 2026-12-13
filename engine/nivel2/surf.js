@@ -153,6 +153,10 @@
       cx.save(); cx.translate(x, y); if (ang) cx.rotate(ang); if (voltear) cx.scale(-1, 1); if (alfa != null) cx.globalAlpha = alfa;
       cx.drawImage(m, -w / 2, -alto, w, alto); cx.restore(); return true;
     }
+    // arte v2: cada vehículo trae su propia altura de dibujo («alto» en el manifiesto) y varios estados (golpe, victoria, aterriza, impulso…)
+    const altoV = (id, d) => ((ARTE[id] && ARTE[id].alto) || d) * ESC_H;
+    const vid = (tipo, e, resp) => ARTE[tipo + '_' + hero + '_' + e] ? tipo + '_' + hero + '_' + e : resp;
+    const estadoVeh = () => (S.t - (S.tGolpe == null ? -9 : S.tGolpe) < .5) ? 'golpe' : S.est === 'gano' ? 'victoria' : S.z > 8 ? 'salto' : (S.onda && S.t - S.onda.t0 < .28) ? 'aterriza' : S.boost > 0 ? 'impulso' : null;
     ['alfombra_' + hero + '_planeo', 'alfombra_' + hero + '_sube', 'alfombra_' + hero + '_baja', 'alfombra_' + hero + '_giro', 'alfombra_' + hero + '_impulso', 'tabla_arena', 'aviso_ataque', 'zona_respuesta', 'onda_aterrizaje', 'vagoneta_' + hero + '_rueda', 'vagoneta_' + hero + '_salto',
       'zorro_run', 'zorro_idle', 'zorro_alerta', 'zorro_celebra', 'compuerta_neutral', 'compuerta_correcta', 'compuerta_incorrecta', 'compuerta_usada',
       'gota_agua', 'corazon_desierto', 'bandera_checkpoint', 'cactus_saguaro', 'cactus_barril', 'roca_grande', 'rocas_pequenas', 'rueda_carreta',
@@ -164,7 +168,7 @@
       'deco_rocas_naranjas', 'deco_cactus_floridos', 'deco_palmera_cocos', 'deco_oasis_palmeras', 'deco_ruinas_arenisca', 'deco_bandera_morada', 'deco_cristales_azul_morado', 'deco_barril_caja_bolsa', 'deco_cofre_gemas', 'deco_cofre_dorado', 'deco_columna_enredadera', 'deco_arco_ruinas_morado', 'deco_carpa_bazar', 'deco_valla_bandera_roja', 'deco_muro_piedra_morada', 'fondo_obeliscos_ruinas', 'fondo_cavernas_cristales', 'fondo_techo_mina', 'fondo_banco_nubes', 'fondo_piramide_templo', 'piso_arena_fina', 'piso_arena_huellas', 'piso_baldosas_templo', 'piso_roca_cristal', 'piso_nube_solida',
       'fondo_mina', 'fondo_cielo', 'fondo_templo', 'riel_recto', 'palanca_verde', 'palanca_roja', 'tunel_mina', 'caballete_madera', 'anillo_neutro', 'anillo_ok', 'anillo_mal', 'nube_tormenta', 'nube_a', 'nube_b',
       'bloque_normal', 'bloque_activo', 'bloque_correcto', 'bloque_error', 'puente_losa', 'acantilado'
-    ].forEach(id => { const a = ARTE[id]; if (a) a.frames.forEach((_, i) => img(id, i)); });
+    ].concat(Object.keys(ARTE).filter(k => /^(alfombra|vagoneta|tabla)_/.test(k) && (k.indexOf('_' + hero + '_') > 0))).forEach(id => { const a = ARTE[id]; if (a) a.frames.forEach((_, i) => img(id, i)); });
     ['idle', 'aviso', 'ataque', 'golpe', 'derrota'].forEach(po => img('jefe_' + jefeActual().id + '_' + po, 0));   // sin parpadeos al atacar
 
     // ── utilidades de dibujo ──
@@ -449,7 +453,7 @@
     function daño() {
       if (S.inv > 0 || S.caido > 0 || xx('turbo', S)) return false;
       if (S.escudo) { S.escudo = false; S.inv = 1.2; S.shake = .15; pop('¡Escudo!', X_H, laneY(S.d, S.lane) - 150, '#6fd6ff', 30); chispas(X_H, laneY(S.d, S.lane) - 60, 20, ['#6fd6ff', '#fff'], 260, .7); beep(500, .12, 'triangle'); return false; }
-      S.vidas--; S.inv = 1.8; S.v = Math.min(S.v, 140); S.shake = .35; beep(150, .3, 'sawtooth');
+      S.vidas--; S.inv = 1.8; S.tGolpe = S.t; S.v = Math.min(S.v, 140); S.shake = .35; beep(150, .3, 'sawtooth');
       if (S.vidas <= 0) { S.caido = 2.3; S.caidas++; S.racha = 0; banner('¡SIN CORAZONES!', 'Volverás a la última bandera', 2.3, '#ff6b6b'); }
       return true;
     }
@@ -767,7 +771,7 @@
           cx.strokeStyle = col; cx.lineWidth = 6; cx.beginPath(); cx.moveTo(x - 36, y); cx.lineTo(x - 36, y - 90); cx.lineTo(x + 36, y - 90); cx.lineTo(x + 36, y); cx.stroke(); cx.fillStyle = col; cx.globalAlpha = .25; cx.fillRect(x - 34, y - 88, 68, 88); cx.globalAlpha = 1;
         }
         if (g.tach === l && !g.res) { cx.strokeStyle = '#ff5a5a'; cx.lineWidth = 6; cx.beginPath(); cx.moveTo(x - 24, y - 70); cx.lineTo(x + 24, y - 24); cx.moveTo(x + 24, y - 70); cx.lineTo(x - 24, y - 24); cx.stroke(); }
-        if (!g.res && g.ayuda && l === g.corr) T('▼', x, y - 118 + Math.sin(S.t * 7) * 6, 30, '#53e08a', 'center', 5);
+        if (!g.res && g.ayuda && l === g.corr && !xx('dibIco', cx, 'ui_flecha', x, y - 96 + Math.sin(S.t * 7) * 7, 58)) T('▼', x, y - 118 + Math.sin(S.t * 7) * 6, 30, '#53e08a', 'center', 5);
       });
     }
     // números de las puertas: se dibujan al final para que ningún arco los tape
@@ -853,8 +857,8 @@
     }
     function heroeEn(x, gy, z, ang, alfa) {     // el héroe parado/andando en cualquier punto (puente)
       const y = gy - z, vehA = vehAct(); cx.globalAlpha = .3; cx.fillStyle = '#000'; cx.beginPath(); cx.ellipse(x, gy + 5, 52 * ESC_H, 8 * ESC_H, 0, 0, 7); cx.fill(); cx.globalAlpha = 1;
-      if (vehA === 'vagoneta') return spr('vagoneta_' + hero + '_rueda', S.t * 12, x, y + 4, 138 * ESC_H, false, alfa, ang);
-      if (vehA === 'alfombra') return (hero === 'sakura' && xx('dibAlfombra', cx, S, x, y, ESC_H, alfa, ang, 'puente')) || spr('alfombra_' + hero + '_planeo', S.t * 5, x, y - 6 + Math.sin(S.t * 5) * 3, 122 * ESC_H, false, alfa, ang);
+      if (vehA === 'vagoneta') return spr('vagoneta_' + hero + '_rueda', S.t * 12, x, y + 4, altoV('vagoneta_' + hero + '_rueda', 138), false, alfa, ang);
+      if (vehA === 'alfombra') return spr('alfombra_' + hero + '_planeo', S.t * 5, x, y - 6 + Math.sin(S.t * 5) * 3, altoV('alfombra_' + hero + '_planeo', 122), false, alfa, ang);
       cx.save(); cx.translate(x, y); tablaDib(); const ok = dibujarSprite(); cx.restore(); return ok;
     }
     function heroe() {
@@ -866,12 +870,19 @@
       const parp = S.inv > 0 && Math.floor(S.t * 14) % 2, alfa = parp ? .4 : 1;
       let ok;
       const vehA = vehAct();
-      if (vehA === 'vagoneta') { const id = S.z > 8 ? 'vagoneta_' + hero + '_salto' : 'vagoneta_' + hero + '_rueda'; ok = spr(id, S.t * 12, x, y + 4, 138 * ESC_H, false, alfa, ang); }
-      else if (vehA === 'alfombra') { const bob = S.z === 0 ? Math.sin(S.t * 5) * 3 : 0, id = S.boost > 0 && ARTE['alfombra_' + hero + '_impulso'] ? 'alfombra_' + hero + '_impulso' : Math.abs(S.ly - (S.vuelo ? S.laneF : S.lane)) > .3 && ARTE['alfombra_' + hero + '_giro'] ? 'alfombra_' + hero + '_giro' : S.vz > 160 ? 'alfombra_' + hero + '_sube' : S.vz < -160 ? 'alfombra_' + hero + '_baja' : 'alfombra_' + hero + '_planeo'; ok = (hero === 'sakura' && xx('dibAlfombra', cx, S, x, y, ESC_H, alfa, ang, 'ruta')) || spr(id, S.t * 5, x, y - 6 + bob, 122 * ESC_H, false, alfa, ang); }
+      if (vehA === 'vagoneta') { const e = estadoVeh(), id = vid('vagoneta', e || (S.vz > 160 ? 'rampa' : 'rueda'), 'vagoneta_' + hero + (S.z > 8 ? '_salto' : '_rueda')); ok = spr(id, S.t * 12, x, y + 4, altoV(id, 138), false, alfa, ang); }
+      else if (vehA === 'alfombra') {
+        const bob = S.z === 0 ? Math.sin(S.t * 5) * 3 : 0, g0 = S.gates.find(g => !g.res && g.ayuda && g.x > S.d && g.x - S.d < 800), giro = Math.abs(S.ly - (S.vuelo ? S.laneF : S.lane)) > .3;
+        const e = estadoVeh() || (giro ? 'giro' : S.vz > 160 ? 'sube' : S.vz < -160 ? 'baja' : g0 ? 'senala' : 'planeo'), id = vid('alfombra', e === 'salto' ? (S.vz > 160 ? 'sube' : S.vz < -160 ? 'baja' : 'planeo') : e, 'alfombra_' + hero + '_planeo');
+        ok = spr(id, S.t * 5, x, y - 6 + bob, altoV(id, 122), false, alfa, ang);
+      }
       else {
         cx.save(); cx.globalAlpha = alfa; cx.translate(x, y); cx.rotate(ang * .8);
-        if (!tablaDib()) { cx.fillStyle = '#7a4a8c'; cx.beginPath(); cx.ellipse(0, 4, 40, 8, 0, 0, 7); cx.fill(); }
-        ok = dibujarSprite(); cx.restore();
+        const tsk = hero === 'sakura' && tablaId === 'tabla_clasica' && ARTE.tabla_sakura_suelo ? (S.z > 6 ? 'tabla_sakura_salto' : 'tabla_sakura_suelo') : null;
+        if (tsk) ok = spr(tsk, 0, 0, 10, altoV(tsk, 140), false, null, 0);
+        else { if (!tablaDib()) { cx.fillStyle = '#7a4a8c'; cx.beginPath(); cx.ellipse(0, 4, 40, 8, 0, 0, 7); cx.fill(); }
+          ok = dibujarSprite(); }
+        cx.restore();
       }
       if (!ok) { cx.save(); cx.globalAlpha = alfa; cx.fillStyle = '#7a4a8c'; cx.fillRect(x - 40, y - 8, 80, 8); cx.fillStyle = kage ? '#4aa3ff' : '#ff6fa8'; cx.fillRect(x - 10, y - 50, 20, 40); cx.fillStyle = '#f2d1ad'; cx.beginPath(); cx.arc(x, y - 60, 12, 0, 7); cx.fill(); cx.restore(); }
       if (S.mulV > 1.1 && S.fase === 'ruta') { cx.save(); cx.globalAlpha = Math.min(.7, (S.mulV - 1) * 1.6); cx.strokeStyle = '#fff'; cx.lineWidth = 2; for (let i = 0; i < 5; i++) { const ly = y - 20 - i * 17 + Math.sin(S.t * 30 + i) * 3, l0 = 70 + (i * 37) % 50; cx.beginPath(); cx.moveTo(x - 60 - l0, ly); cx.lineTo(x - 60, ly); cx.stroke(); } cx.restore(); }
@@ -953,7 +964,7 @@
           S.chips.push({ l, x: x0, y: cy - h / 2, w, h });
           cx.save(); cx.globalAlpha = g.tach === l ? .3 : act ? 1 : .8;
           if (act) { cx.shadowColor = COL[l]; cx.shadowBlur = 18; }
-          caja(x0, cy - h / 2, w, h, 14, act ? COL[l] : 'rgba(14,8,36,.82)', act ? '#fff' : COL[l], act ? 4 : 3); cx.shadowBlur = 0;
+          if (!xx('dibCartel', cx, x0, cy - h / 2, w, h, act, COL[l])) caja(x0, cy - h / 2, w, h, 14, act ? COL[l] : 'rgba(14,8,36,.82)', act ? '#fff' : COL[l], act ? 4 : 3); cx.shadowBlur = 0;
           T(String(g.q.ops[l]), x0 + w / 2, cy + (act ? 11 : 9), act ? 32 : 26, act ? '#2a1030' : '#fff', 'center');
           if (g.tach === l) { cx.strokeStyle = '#ff5a5a'; cx.lineWidth = 5; cx.beginPath(); cx.moveTo(x0 + 10, cy - 14); cx.lineTo(x0 + w - 10, cy + 14); cx.moveTo(x0 + w - 10, cy - 14); cx.lineTo(x0 + 10, cy + 14); cx.stroke(); }
           cx.restore();
@@ -1001,7 +1012,7 @@
       L.forEach((s, i) => T(s, x + 112, y + 28 + i * 24, i === 0 ? 19 : 16, i === 0 ? '#ffe27a' : '#fff', 'left', i === 0 ? 0 : 0));
       cx.restore();
       // flechas animadas en el paso de cambiar de carril
-      if (S.tut.paso === 1 && S.tut.ok <= 0) { const b = Math.sin(S.t * 6) * 6, yy = laneY(S.d, S.ly); T('▲', X_H + 130, yy - 80 + b, 34, COL[0], 'center', 5); T('▼', X_H + 130, yy - 8 - b, 34, COL[2], 'center', 5); }
+      if (S.tut.paso === 1 && S.tut.ok <= 0) { const b = Math.sin(S.t * 6) * 6, yy = laneY(S.d, S.ly); if (!(xx('dibIco', cx, 'ui_mano_arriba', X_H + 150, yy - 70 + b, 78) && xx('dibIco', cx, 'ui_mano_abajo', X_H + 150, yy + 36 - b, 78))) { T('▲', X_H + 130, yy - 80 + b, 34, COL[0], 'center', 5); T('▼', X_H + 130, yy - 8 - b, 34, COL[2], 'center', 5); } }
       if (S.tut.paso === 3) { cx.globalAlpha = .5 + .5 * Math.sin(S.t * 8); caja(10, 56, 196, 50, 14, null, '#6fd6ff', 3); cx.globalAlpha = 1; }
     }
     function bannerDib() {
@@ -1024,7 +1035,7 @@
         const url = id => ARTE[id] ? 'assets/nivel2/' + ARTE[id].frames[0].f : '', premio = [S.jefeInfo.id === 'escorpion' ? 'trofeo_escorpion' : 'cofre_abierto', 'bandera_meta'].filter(url);
         if (window.N2Resultados && gano) {      // pantalla nueva (panel de cristal, estrellas que se encienden, puntos que suben); si falla, queda el panel clásico de abajo
           try {
-            N2Resultados.mostrar(root, { gano, estr, aci: S.aci, err: S.err, punt: S.punt, caidas: S.caidas, mejorAntes, jefe: S.jefeInfo, gemas: (X && X.resumen(S).gemas) || 0, premios: premio.map(url), sonido: (f, d) => beep(f, d, 'triangle', .06),
+            N2Resultados.mostrar(root, { gano, estr, aci: S.aci, err: S.err, punt: S.punt, caidas: S.caidas, mejorAntes, jefe: S.jefeInfo, gemas: (X && X.resumen(S).gemas) || 0, premios: premio.map(url).concat(S.jefe ? ['assets/nivel2/recompensas/medalla_jefe.png'] : []), sonido: (f, d) => beep(f, d, 'triangle', .06),
               onRepetir: () => { const f = S.fallos; nuevo('ruta'); S.fallos = f; ult = 0; ombit.style.display = 'none'; }, onSalir: salir,
               onNivel3: () => { location.href = 'nivel3.html?' + new URLSearchParams({ heroe: o.heroe || 'sakura', perfil: (o.perfil && o.perfil.id) || '' }).toString(); } });
             return;
@@ -1061,6 +1072,7 @@
     if (touch) {
       /** @type {[string, string, () => void][]} */ ([['▲', 'right:14px;bottom:124px;width:76px;height:76px', () => { if (S.vuelo) S.hold.up = 1; else lane(S.lane - 1); }], ['▼', 'right:14px;bottom:40px;width:76px;height:76px', () => { if (S.vuelo) S.hold.down = 1; else lane(S.lane + 1); }], ['SALTAR', 'right:104px;bottom:40px;width:120px;height:76px', () => { if (S) S.inputs.salto = true; }]]).forEach(([t, pos, fn]) => {
         const b = document.createElement('button'); b.textContent = t; b.style.cssText = 'position:absolute;' + pos + ';border-radius:38px;border:2px solid #ffe27a;background:#ffffff26;color:#fff;font:bold 18px ' + FUENTE + ';touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none';
+        if (t === 'SALTAR') { const IM_B = 'assets/nivel2/interfaz/boton_saltar', fondo = p => 'transparent url(' + IM_B + p + '.png) center/contain no-repeat'; b.textContent = ''; b.ariaLabel = 'Saltar'; b.title = 'Saltar'; b.style.cssText += ';border:0;background:' + fondo('') + ';width:116px;height:94px;border-radius:0;bottom:34px'; b.addEventListener('pointerdown', () => { b.style.background = fondo('_presionado'); }); ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => b.addEventListener(ev, () => { b.style.background = fondo(''); })); }
         b.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); fn(); }); ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => b.addEventListener(ev, () => { if (S) { S.hold.up = 0; S.hold.down = 0; } })); root.appendChild(b);
       });
     }

@@ -20,14 +20,16 @@
 })(typeof window !== 'undefined' ? window : globalThis, function (root) {
   'use strict';
 
-  const NUEVO = 'assets/nivel2/nuevo/', FXD = 'assets/effects/', PR = 'assets/environment/props/', SK = 'assets/environment/sky/';
+  const UI = 'assets/nivel2/interfaz/', RW = 'assets/nivel2/recompensas/', NUEVO = 'assets/nivel2/nuevo/', FXD = 'assets/effects/', PR = 'assets/environment/props/', SK = 'assets/environment/sky/';
   const RUTAS = {
     // gemas, poderes, bombas (copias de 128 px de assets/nivel10, ver assets/nivel2/nuevo/)
     g_rubi: NUEVO + 'gema_rubi.png', g_cristal: NUEVO + 'gema_cristal.png', g_esmeralda: NUEVO + 'gema_esmeralda.png', g_amatista: NUEVO + 'gema_amatista.png',
     g_topacio: NUEVO + 'gema_topacio.png', g_arco: NUEVO + 'gema_arcoiris.png', g_estrella: NUEVO + 'gema_estrella.png', orbe: NUEVO + 'orbe_misterioso.png',
     cofre: NUEVO + 'cofre_gemas.png', trofeo: NUEVO + 'trofeo.png',
-    // Sakura de cuerpo completo sobre una alfombra sin jinete (la alfombra sale de alfombra_sakura_planeo_02, ver assets/nivel2/nuevo/)
-    alf_vacia: NUEVO + 'alfombra_sakura_vacia.png', sak_agacha: 'assets/characters/sakura_assets/sakura/frames_juego/crouch_slide_dash/sakura_crouch_slide_dash_01.png', sak_sprint: 'assets/characters/sakura_assets/sakura/frames_juego/run/sakura_run_03.png', sak_golpe: 'assets/characters/sakura_assets/sakura/frames_juego/hurt_death_win/sakura_hurt_death_win_01.png',
+    // interfaz táctil y recompensas del arte v2 (assets/nivel2/interfaz y assets/nivel2/recompensas)
+    ui_mano_arriba: UI + 'mano_desliza_arriba.png', ui_mano_abajo: UI + 'mano_desliza_abajo.png', ui_mano_toca: UI + 'mano_toca.png', ui_cartel: UI + 'cartel_carril.png', ui_cartel_sel: UI + 'cartel_carril_elegido.png',
+    ui_huella: UI + 'huella_zorrito.png', ui_flecha: UI + 'flecha_dorada.png', ui_burbuja: UI + 'burbuja_zorrito.png',
+    rw_orbe: RW + 'orbe_reto.png', rw_orbe_ok: RW + 'orbe_acertado.png', rw_orbe_mal: RW + 'orbe_fallado.png', rw_orbe_pista: RW + 'orbe_pista.png', rw_cofre: RW + 'cofre_gemas_cerrado.png', rw_cofre_abierto: RW + 'cofre_gemas_abierto.png', rw_prisma: RW + 'gema_prisma.png',
     x_estrella2: NUEVO + 'poder_estrella2x.png', x_rayo: NUEVO + 'poder_rayo.png', x_gato: NUEVO + 'poder_gato.png', x_orbe: NUEVO + 'orbe_misterioso.png',
     b_lava: NUEVO + 'bomba_lava.png', b_hielo: NUEVO + 'bomba_hielo.png', b_rayo: NUEVO + 'bomba_rayo.png', b_calavera: NUEVO + 'bomba_calavera.png',
     // efectos (hojas 3×2) y meteoro: assets/effects
@@ -43,7 +45,7 @@
     d_dragon: PR + 'structures/dragon_statue_d.png', f_rocas_b: PR + 'decor/rocks_low_e.png', f_rocas_p: PR + 'decor/rocks_flat_e.png', f_farolpeq: PR + 'lights/stone_lantern_small_e.png',
     f_nube1: SK + 'clouds/cloud_h02.png', f_nube2: SK + 'clouds/cloud_d01.png'
   };
-  const PRECARGA = ['alf_vacia', 'sak_agacha', 'sak_sprint', 'sak_golpe', 'g_rubi', 'g_cristal', 'g_esmeralda', 'g_amatista', 'g_topacio', 'g_arco', 'g_estrella', 'orbe', 'cofre', 'x_estrella2', 'x_rayo', 'x_gato', 'b_lava', 'b_hielo', 'b_rayo', 'b_calavera',
+  const PRECARGA = ['ui_mano_arriba', 'ui_mano_abajo', 'ui_cartel', 'ui_cartel_sel', 'ui_flecha', 'ui_huella', 'rw_orbe', 'rw_orbe_ok', 'rw_orbe_mal', 'rw_orbe_pista', 'rw_cofre', 'rw_cofre_abierto', 'rw_prisma', 'g_rubi', 'g_cristal', 'g_esmeralda', 'g_amatista', 'g_topacio', 'g_arco', 'g_estrella', 'orbe', 'cofre', 'x_estrella2', 'x_rayo', 'x_gato', 'b_lava', 'b_hielo', 'b_rayo', 'b_calavera',
     'exp_fuego', 'exp_magia', 'crater', 'humo', 'anillos', 'm_cab', 'm_est'];
   // decorado detrás del primer carril (clave, alto en px) y primer plano bajo el último carril
   const DECOR = {
@@ -126,7 +128,7 @@
     function abrirCofre(S) {
       const L = S.x; L.cofre = 0; L.cofreAnim = 2; const hx = X_H, hy = laneY(S.d, S.ly) - 120;
       if (S.vidas < api.cfg.VIDAS) { S.vidas++; api.msg('¡COFRE DE GEMAS! +1 corazón', 2.4); api.pop('+1 ♥', hx, hy - 30, '#ff6f8f', 36); } else { S.punt += 200; api.msg('¡COFRE DE GEMAS! +200', 2.4); api.pop('+200', hx, hy - 30, '#ffe27a', 36); }
-      lluvia(S, hx, hy, 18); enPantalla(S, hx, hy + 60, 'anillos', 230, { modo: 'lighter', dur: .7, centro: true });
+      lluvia(S, hx, hy, 18); enPantalla(S, hx, hy + 60, 'anillos', 230, { modo: 'lighter', dur: .7, centro: true }); L.cofreGrande = { t0: S.t, x: hx, y: hy };
       api.sonidoOk(); setTimeout(() => api.beep(1320, .25, 'triangle', .06), 220);
     }
 
@@ -291,6 +293,10 @@
     const hash = (a, b) => { let n = (Math.imul(a | 0, 374761393) + Math.imul(b | 0, 668265263)) | 0; n = Math.imul(n ^ (n >>> 13), 1274126177); return ((n ^ (n >>> 16)) >>> 0) / 4294967296; };
     function dibLane(cx, S, l, cam) {
       const L = S.x;
+      S.gates.forEach(g => {                                                              // rastro de huellas hacia la puerta correcta
+        if (g.res || !g.ayuda || g.corr !== l) return; const dx0 = g.x - S.d; if (dx0 > 1000 || dx0 < 160) return;
+        for (let i = 0; ; i++) { const wx = S.d + 150 + i * 85; if (wx > g.x - 95) break; const x = wx - cam, a = clampN(.25 + .75 * Math.max(0, Math.sin(S.t * 5 - i * .9)), 0, 1); dib(cx, 'ui_huella', x, laneY(wx, l) - 8 + (i % 2 ? 7 : -7), 26, { alfa: a * .9 }); }
+      });
       L.gemas.forEach(g => {
         if (g.l !== l || g.ok) return; const x = g.x - cam, y = laneY(g.x, l) - g.y; if (x < -30 || x > W + 30) return;
         const bob = Math.sin(S.t * 4 + g.ph) * 3; cx.save(); cx.globalAlpha = .25; cx.fillStyle = '#000'; cx.beginPath(); cx.ellipse(x, laneY(g.x, l) + 3, 11, 4, 0, 0, 7); cx.fill(); cx.restore();
@@ -300,11 +306,14 @@
       L.retos.forEach(r => {
         if (r.est === 'perdido') return; const dx = r.x - S.d, x = r.x - cam; if (x < -70 || x > W + 70) return;
         r.items.forEach(it => {
-          if (it.l !== l || it.est === 'mal' || it.est === 'humo') return; const y = laneY(r.x, l) - 46, bob = Math.sin(S.t * 3.4 + r.ph + l) * 4;
+          if (it.l !== l || it.est === 'humo') return; const mal = it.est === 'mal'; if (mal && S.t - (it.tMal || (it.tMal = S.t)) > .9) return;
+          const y = laneY(r.x, l) - 46, bob = mal ? 0 : Math.sin(S.t * 3.4 + r.ph + l) * 4;
           const pista = r.est === 'espera' && L.errReto >= api.cfg.PISTA_TRAS_ERRORES && it.ok;
-          cx.save(); cx.globalCompositeOperation = 'lighter'; const cc = pista ? '83,224,138' : '190,140,255', gr = cx.createRadialGradient(x, y + bob, 6, x, y + bob, 62); gr.addColorStop(0, 'rgba(' + cc + ',' + (.5 + .2 * Math.sin(S.t * 6 + l)) + ')'); gr.addColorStop(1, 'rgba(' + cc + ',0)'); cx.fillStyle = gr; cx.fillRect(x - 66, y + bob - 66, 132, 132); cx.restore();
-          if (r.est === 'ok' && !it.ok) return; dib(cx, 'orbe', x, y + bob + 32, 64, { alfa: dx < 40 && r.est !== 'espera' ? .5 : 1 });
-          const txt = String(it.v); api.T(txt, x, y + bob + 11, txt.length > 2 ? 22 : 26, '#fff', 'center', 6);
+          if (!mal) { cx.save(); cx.globalCompositeOperation = 'lighter'; const cc = pista ? '83,224,138' : '190,140,255', gr = cx.createRadialGradient(x, y + bob, 6, x, y + bob, 62); gr.addColorStop(0, 'rgba(' + cc + ',' + (.5 + .2 * Math.sin(S.t * 6 + l)) + ')'); gr.addColorStop(1, 'rgba(' + cc + ',0)'); cx.fillStyle = gr; cx.fillRect(x - 66, y + bob - 66, 132, 132); cx.restore(); }
+          if (r.est === 'ok' && !it.ok) return;
+          const k = mal ? 'rw_orbe_mal' : (r.est === 'ok' && it.ok) ? 'rw_orbe_ok' : pista ? 'rw_orbe_pista' : 'rw_orbe';
+          if (!dib(cx, k, x, y + bob + 36, 74, { alfa: mal ? clampN(1 - (S.t - it.tMal) / .9, 0, 1) : (dx < 40 && r.est !== 'espera' ? .6 : 1) })) dib(cx, 'orbe', x, y + bob + 32, 64);
+          if (!mal) { const txt = String(it.v); api.T(txt, x, y + bob + 13, txt.length > 2 ? 22 : 26, '#fff', 'center', 6); }
         });
       });
     }
@@ -318,6 +327,8 @@
         if (f.delay > 0) return; const kk = f.t / f.dur, fr = Math.min(5, Math.floor(kk * 6)), x = f.sx != null ? f.sx : f.wx - cam, y = f.sy != null ? f.sy : laneY(f.wx, f.l) + (f.dy || 0) + 8;
         hoja(cx, f.k, fr, x, y, f.ancho, { alfa: kk > .75 ? (1 - kk) * 4 : 1, modo: f.modo, centro: f.centro });
       });
+      // cofre de gemas abierto que sube y se desvanece al reclamar el premio
+      if (L.cofreGrande) { const k = (S.t - L.cofreGrande.t0) / 1.6; if (k >= 1) L.cofreGrande = null; else dib(cx, 'rw_cofre_abierto', L.cofreGrande.x, L.cofreGrande.y - 30 - k * 60, 84 + 14 * Math.sin(Math.min(1, k * 3) * 3.14), { alfa: k > .6 ? 1 - (k - .6) / .4 : 1 }); }
       // lluvia de gemas
       L.parts.forEach(p => dib(cx, p.k, p.x, p.y, p.w, { ang: p.rot, alfa: clampN(p.t * 2, 0, 1), centro: true }));
       // aura del turbo y de la estrella ×2 sobre el héroe
@@ -333,18 +344,12 @@
       if (!(S.x.turbo > 0)) return; const a = (S.x.turbo < 1 ? S.x.turbo : 1) * (.18 + .1 * Math.sin(S.t * 14));
       cx.save(); cx.globalCompositeOperation = 'lighter'; const g = cx.createRadialGradient(W / 2, H / 2, H * .45, W / 2, H / 2, W * .62); g.addColorStop(0, 'rgba(90,170,255,0)'); g.addColorStop(1, 'rgba(120,220,255,' + a * 2 + ')'); cx.fillStyle = g; cx.fillRect(0, 0, W, H); cx.restore();
     }
-    // Sakura de cuerpo completo AGACHADA SOBRE la alfombra (antes se veía solo medio cuerpo asomada detrás del borde).
-    // Se apoya en el centro de la superficie, la alfombra se inclina al subir/bajar y ondula un poco. Devuelve false si falta alguna imagen (surf.js usa entonces el dibujo de siempre).
-    function dibAlfombra(cx, S, x, y, esc, alfa, ang, modo) {
-      const car = img('alf_vacia'); if (!car) return false;
-      const pose = S.inv > 1.1 ? 'sak_golpe' : S.boost > 0 ? 'sak_sprint' : 'sak_agacha', sk = img(pose) || img('sak_agacha'); if (!sk) return false;
-      const cw = 168 * esc, ch = cw * car.naturalHeight / car.naturalWidth, bob = modo === 'ruta' && S.z !== 0 ? 0 : Math.sin(S.t * 5) * 3;
-      const tilt = (ang || 0) + (modo === 'ruta' ? clampN(-S.vz / 2400, -.15, .15) : 0), ond = 1 + .03 * Math.sin(S.t * 5);
-      const sh = (pose === 'sak_agacha' ? 104 : 112) * esc, sw = sk.naturalWidth * sh / sk.naturalHeight;
-      cx.save(); cx.translate(x, y - 6 + bob); cx.rotate(tilt); if (alfa != null) cx.globalAlpha = alfa;
-      cx.save(); cx.scale(1, ond); cx.drawImage(car, -cw / 2, -ch, cw, ch); cx.restore();                                   // alfombra
-      cx.drawImage(sk, -sw / 2 + 4 * esc, -ch * .46 + 3 * esc - sh + Math.sin(S.t * 5 + 1) * 1.2 * esc, sw, sh);            // Sakura, con los pies sobre la superficie
-      cx.restore(); return true;
+    /** icono de la interfaz (arte v2) centrado-abajo en (x,y), alto en px. Devuelve false si la imagen aún no cargó (surf.js usa entonces el texto de siempre) */
+    function dibIco(cx, k, x, y, alto, alfa) { return dib(cx, k, x, y, alto, { alfa: alfa == null ? null : alfa }); }
+    /** cartel de carril de madera (normal/elegido) con una gemita del color del carril a la izquierda; el número lo escribe surf.js */
+    function dibCartel(cx, x, y, w, h, activo, col) {
+      const m = img(activo ? 'ui_cartel_sel' : 'ui_cartel'); if (!m) return false;
+      cx.drawImage(m, x, y, w, h); cx.save(); cx.fillStyle = col; cx.strokeStyle = 'rgba(20,10,40,.9)'; cx.lineWidth = 2; cx.beginPath(); cx.arc(x + 14, y + h / 2, 5.5, 0, 7); cx.fill(); cx.stroke(); cx.restore(); return true;
     }
     function dibPoder(cx, S, pw, x, y) {
       const k = pw.tipo; if (!RUTAS[k]) return false; const pul = 1 + .06 * Math.sin(S.t * 5 + pw.x);
@@ -362,11 +367,11 @@
       bordeTurbo(cx, S);
       // contador de gemas y barra del cofre (derecha, bajo el nombre del mundo)
       const gx = W - 214, gy = 138, pul = 1 + L.pulso * .3;
-      dib(cx, 'g_rubi', gx, gy + 24, 26 * pul); api.T('×' + L.gTot, gx + 18, gy + 20, 20, '#fff', 'left', 4);
+      if (!dib(cx, 'rw_prisma', gx, gy + 26, 30 * pul)) dib(cx, 'g_rubi', gx, gy + 24, 26 * pul); api.T('×' + L.gTot, gx + 18, gy + 20, 20, '#fff', 'left', 4);
       const bx = W - 160, by = gy + 8, bw = 108, seg = bw / GEMAS_COFRE, lleno = L.cofre;
       api.caja(bx - 2, by - 2, bw + 4, 14, 7, 'rgba(10,6,30,.7)', lleno >= GEMAS_COFRE - 2 ? '#ffe27a' : '#9d7cff', 2);
       for (let i = 0; i < GEMAS_COFRE; i++) if (i < lleno) api.caja(bx + i * seg + 1, by, seg - 2, 10, 3, i >= GEMAS_COFRE - 2 ? '#ffe27a' : '#b08cff');
-      dib(cx, 'cofre', W - 34, gy + 30, (32 + (L.cofreAnim > 0 ? 8 * Math.sin(S.t * 18) : 0)));
+      if (!dib(cx, L.cofreAnim > 0 ? 'rw_cofre_abierto' : 'rw_cofre', W - 34, gy + 30, 36 + (L.cofreAnim > 0 ? 6 * Math.sin(S.t * 18) : 0))) dib(cx, 'cofre', W - 34, gy + 30, 32);
       // gemas que vuelan al contador
       L.vuelo.forEach(v => dib(cx, v.k, v.x, v.y + 12, 24 * (1 - .3 * Math.min(1, v.t)), { alfa: 1 }));
       // pastilla del reto relámpago
@@ -392,7 +397,7 @@
     }
     const resumen = S => (S && S.x ? { gemas: S.x.gTot, retosOk: S.x.retosOk, retosMal: S.x.retosMal } : { gemas: 0, retosOk: 0, retosMal: 0 });
 
-    return { nuevo: S => { S.x = nuevoEstado(S); }, limpiar, purgar, tipos, generar, actualizar, fxUpdate, chocar, recoger, dibObs, dibAlfombra, dibPoder, dibDecor, dibFg, dibLane, dibFx, hudIconos, hud, acierto, error, checkpoint, jefeGolpe, jefeAtaque, jefeFin, resumen, turbo: S => !!(S.x && S.x.turbo > 0), _img: img };
+    return { nuevo: S => { S.x = nuevoEstado(S); }, limpiar, purgar, tipos, generar, actualizar, fxUpdate, chocar, recoger, dibObs, dibIco, dibCartel, dibPoder, dibDecor, dibFg, dibLane, dibFx, hudIconos, hud, acierto, error, checkpoint, jefeGolpe, jefeAtaque, jefeFin, resumen, turbo: S => !!(S.x && S.x.turbo > 0), _img: img };
   }
 
   return { crear, opcionesReto, cuenta, cofreProgreso, RUTAS, DECOR, FG, GEMAS_COFRE, T_METEORO };
