@@ -168,6 +168,9 @@ def reducir(im, f):
 def guardar(im, ruta):
     os.makedirs(os.path.dirname(ruta), exist_ok=True); im.save(ruta, optimize=True)
 
+SUF = '_v2'   # los sprites de vehículos llevan este sufijo: así un navegador con la imagen vieja en caché nunca la mezcla con el manifiesto nuevo
+def arch(d): return d + SUF if d.startswith('nivel2/vehiculos/') else d
+
 def tabla_md(filas, cab=('Imagen', 'Qué es', 'Para qué usarla')):
     out = ['| ' + ' | '.join(cab) + ' |', '|' + '---|' * len(cab)]
     for f in filas: out.append('| ' + ' | '.join(str(x).replace('|', '/') for x in f) + ' |')
@@ -201,7 +204,7 @@ def escribir_docs(medidas):
         filas = [(f'`{nom(d)}.png` ({medidas[d][0]}×{medidas[d][1]})', nombre + '. ' + dd, uso) for h, i, d, f, nombre, dd, uso, t in USADOS if d.startswith('nivel2/' + carp + '/')]
         w(A('nivel2', carp, 'LEEME.md'), f'# {titulo}\n\n{intro}\n\n' + tabla_md(filas) + '\nCódigo: `engine/nivel2/extras.js` (RUTAS `ui_*` y `rw_*`) y `engine/nivel2/surf.js` (botón SALTAR, tutorial).\n')
     # vehículos
-    filas = [(f'`{nom(d)}.png` ({medidas[d][0]}×{medidas[d][1]})', nombre + '. ' + dd, uso) for h, i, d, f, nombre, dd, uso, t in USADOS if d.startswith('nivel2/vehiculos/')]
+    filas = [(f'`{nom(arch(d))}.png` ({medidas[d][0]}×{medidas[d][1]})', nombre + '. ' + dd, uso) for h, i, d, f, nombre, dd, uso, t in USADOS if d.startswith('nivel2/vehiculos/')]
     w(A('nivel2', 'vehiculos', 'LEEME.md'), '# Vehículos del Nivel 2 con Sakura (pelo rosa) y Antarez\n\nCada familia comparte lienzo (mismo tamaño en todos sus cuadros) con ancla **centro-abajo**; el manifiesto (`assets/nivel2/manifest.js`) trae `alto` = altura de dibujo recomendada (×`ESC_H`).\n'
       'Ids: `alfombra_<héroe>_<estado>`, `vagoneta_<héroe>_<estado>`, `tabla_sakura_<estado>`; el héroe `kage` del código usa los archivos de Antarez. Si falta un estado, el juego usa `planeo`/`rueda`.\n\n' + tabla_md(filas) +
       '\nEl arte anterior (Sakura asomada y Kage/Antarez de lienzo antiguo) está en `assets/banco-sin-usar/n2-vehiculos-v1/`.\n')
@@ -245,36 +248,40 @@ def main():
             im = reducir(im, ESC); W, Hh = lienzo[f]; lz = Image.new('RGBA', (W, Hh), (0, 0, 0, 0)); lz.paste(im, ((W - im.width) // 2, Hh - im.height), im); im = lz
         else:
             im = reducir(im, TOPE_UI / max(im.size)) if max(im.size) > TOPE_UI else im
-        guardar(im, A(dest + '.png')); medidas[dest] = im.size
-        desc[('assets/' + dest)] = {'nombre': nombre, 'descripcion': d, 'uso': uso, 'etiquetas': tags}
+        guardar(im, A(arch(dest) + '.png')); medidas[dest] = im.size
+        desc[('assets/' + arch(dest))] = {'nombre': nombre, 'descripcion': d, 'uso': uso, 'etiquetas': tags}
     # 2) arte sin usar a tamaño completo
     for h, i, dest, nombre, d, uso, tags in ARCH:
         guardar(cortes[h][i - 1], A(dest + '.png'))
         desc['assets/' + dest] = {'nombre': nombre, 'descripcion': d, 'uso': uso, 'etiquetas': ['nivel2'] + tags}
     # 3) vehículos del arte anterior → banco-sin-usar/n2-vehiculos-v1 (conservados, fuera de la memoria del nivel)
-    nuevos = {os.path.basename(d) for _, _, d, f, *_ in USADOS if f}
+    nuevos = {os.path.basename(arch(d)) for _, _, d, f, *_ in USADOS if f}
     viejo = A('banco-sin-usar', 'n2-vehiculos-v1'); vdir = A('nivel2', 'vehiculos')
     for fn in sorted(os.listdir(vdir)):
         base = re.sub(r'\.(png|webp)$', '', fn)
         if base in nuevos or not re.match(r'(alfombra|vagoneta)_(sakura|kage|antarez)_', base): continue
-        os.makedirs(viejo, exist_ok=True); shutil.move(os.path.join(vdir, fn), os.path.join(viejo, fn))
+        os.makedirs(viejo, exist_ok=True)
+        if os.path.exists(os.path.join(viejo, fn)): os.remove(os.path.join(vdir, fn))      # ya está el original; el de aquí era una salida vieja de esta herramienta
+        else: shutil.move(os.path.join(vdir, fn), os.path.join(viejo, fn))
         k0, k1 = 'assets/nivel2/vehiculos/' + base, 'assets/banco-sin-usar/n2-vehiculos-v1/' + base
         if k0 in desc: desc[k1] = desc.pop(k0)
     # 4) manifest.js
     mp = A('nivel2', 'manifest.js'); txt = open(mp, encoding='utf8').read(); cab = txt[:txt.index('window.NIVEL2_ARTE=')]
     M = json.loads(txt[txt.index('window.NIVEL2_ARTE=') + len('window.NIVEL2_ARTE='):].rstrip().rstrip(';'))
     for k in [k for k in M if re.match(r'(alfombra|vagoneta)_(sakura|kage|antarez)_', k) or k.startswith('tabla_sakura')]: del M[k]
-    def fr(ids): return [{'f': 'vehiculos/' + i + '.png', 'w': medidas[V + i][0], 'h': medidas[V + i][1]} for i in ids]
-    def alto(ids, ancho_obj):   # altura de dibujo para que el vehículo mida ≈ ancho_obj px de ancho en pantalla
-        w, h = medidas[V + ids[0]]; return round(ancho_obj * h / (.92 * w))
+    def fr(ids): return [{'f': 'vehiculos/' + i + SUF + '.png', 'w': medidas[V + i][0], 'h': medidas[V + i][1]} for i in ids]
+    ESC_H = 1.25                # el mismo ESC_H de surf.js
+    def alto(ids, alto_pantalla):   # «alto» del manifiesto (surf.js lo multiplica por ESC_H): el héroe+vehículo mide ≈ alto_pantalla px en pantalla
+        return round(alto_pantalla / ESC_H)
     def ent(clave, ids, ancho_obj, origen=None):
         M[clave] = {'carpeta': 'vehiculos', 'alto': alto(ids, ancho_obj), 'frames': fr(ids)}
-    for hero, arch, cart_w in (('sakura', 'sakura', 150), ('kage', 'antarez', 150), ('antarez', 'antarez', 150)):
-        p = f'alfombra_{arch}_'; vp = f'vagoneta_{arch}_'
-        ent(f'alfombra_{hero}_planeo', [p + 'planeo_00', p + 'planeo_01'], 175)
-        for e in ('sube', 'baja', 'impulso', 'golpe', 'victoria'): ent(f'alfombra_{hero}_{e}', [p + e], 175)
-        if arch == 'sakura':
-            for e in ('giro', 'aterriza', 'senala'): ent(f'alfombra_{hero}_{e}', [p + e], 175)
+    for hero, arq, cart_w in (('sakura', 'sakura', 160), ('kage', 'antarez', 140), ('antarez', 'antarez', 140)):
+        ALF_H = 150 if arq == 'sakura' else 135
+        p = f'alfombra_{arq}_'; vp = f'vagoneta_{arq}_'
+        ent(f'alfombra_{hero}_planeo', [p + 'planeo_00', p + 'planeo_01'], ALF_H)
+        for e in ('sube', 'baja', 'impulso', 'golpe', 'victoria'): ent(f'alfombra_{hero}_{e}', [p + e], ALF_H)
+        if arq == 'sakura':
+            for e in ('giro', 'aterriza', 'senala'): ent(f'alfombra_{hero}_{e}', [p + e], ALF_H)
             for e in ('aterriza', 'impulso', 'golpe', 'victoria', 'rampa'): ent(f'vagoneta_{hero}_{e}', [vp + e], cart_w)
             ent(f'tabla_{hero}_suelo', ['tabla_sakura_suelo'], 150); ent(f'tabla_{hero}_salto', ['tabla_sakura_salto'], 150)
         ent(f'vagoneta_{hero}_rueda', [vp + 'rueda_00', vp + 'rueda_01'], cart_w)

@@ -22477,5 +22477,447 @@
    "nivel2",
    "puerta"
   ]
+ },
+ "assets/nivel2/vehiculos/alfombra_sakura_planeo_00_v2": {
+  "nombre": "Sakura en alfombra: planeo A",
+  "descripcion": "Sakura, ninja chibi de pelo rosa con puntas moradas, banda plateada con hoja y bufanda rosa, a gatas ENCIMA de una alfombra mágica violeta con doble borde dorado, rombos turquesa y borlas doradas. Vuelo estable, mirada seria al frente, bufanda y coleta hacia atrás. Cuerpo completo visible encima (rodillas, piernas y manos apoyadas): nada la tapa ni la corta.",
+  "uso": "Vuelo normal en el mundo del cielo y en los puentes; cuadro 1 de 2 del planeo (alterna con planeo B). Reutilizable en cualquier mundo con alfombra voladora.",
+  "etiquetas": [
+   "nivel2",
+   "heroe",
+   "sakura",
+   "alfombra",
+   "vehiculo",
+   "planeo",
+   "animacion"
+  ]
+ },
+ "assets/nivel2/vehiculos/alfombra_sakura_planeo_01_v2": {
+  "nombre": "Sakura en alfombra: planeo B",
+  "descripcion": "Sakura, ninja chibi de pelo rosa con puntas moradas, banda plateada con hoja y bufanda rosa, a gatas sobre una alfombra mágica violeta con doble borde dorado, rombos turquesa y borlas doradas; la alfombra ondula (cola levantada, centro hundido) y el pelo y la bufanda están en otra fase. Cuadro alterno del planeo.",
+  "uso": "Cuadro 2 de 2 del planeo: alternar con planeo A unas 5 veces por segundo da la sensación de vuelo.",
+  "etiquetas": [
+   "nivel2",
+   "heroe",
+   "sakura",
+   "alfombra",
+   "vehiculo",
+   "planeo",
+   "animacion"
+  ]
+ },
+ "assets/nivel2/vehiculos/alfombra_sakura_sube_v2": {
+  "nombre": "Sakura en alfombra: subiendo",
+  "descripcion": "Sakura, ninja chibi de pelo rosa con puntas moradas, banda plateada con hoja y bufanda rosa sobre una alfombra violeta con la proa inclinada hacia arriba (≈15°); Sakura se inclina hacia delante, pelo y bufanda caen hacia atrás.",
+  "uso": "Al subir de carril o con velocidad vertical positiva (vz > 160) en la alfombra.",
+  "etiquetas": [
+   "nivel2",
+   "heroe",
+   "sakura",
+   "alfombra",
+   "vehiculo",
+   "sube",
+   "ascenso"
+  ]
+ },
+ "assets/nivel2/vehiculos/alfombra_sakura_baja_v2": {
+  "nombre": "Sakura en alfombra: bajando",
+  "descripcion": "Sakura, ninja chibi de pelo rosa con puntas moradas, banda plateada con hoja y bufanda rosa sobre una alfombra con la proa inclinada hacia abajo; boca abierta de sorpresa, pelo y bufanda se levantan.",
+  "uso": "Al bajar de carril o con velocidad vertical negativa (vz < -160).",
+  "etiquetas": [
+   "nivel2",
+   "heroe",
+   "sakura",
+   "alfombra",
+   "vehiculo",
+   "baja",
+   "descenso"
+  ]
+ },
+ "assets/nivel2/vehiculos/alfombra_sakura_giro_v2": {
+  "nombre": "Sakura en alfombra: cambio de carril",
+  "descripcion": "Sakura, ninja chibi de pelo rosa con puntas moradas, banda plateada con hoja y bufanda rosa sobre una alfombra ladeada (banking) agarrando el borde con una mano e inclinándose hacia el giro.",
+  "uso": "Mientras el vehículo cambia de carril (la posición visual aún no llegó al carril destino).",
+  "etiquetas": [
+   "nivel2",
+   "heroe",
+   "sakura",
+   "alfombra",
+   "vehiculo",
+   "giro",
+   "carril"
+  ]
+ },
+ "assets/nivel2/vehiculos/alfombra_sakura_impulso_v2": {
+  "nombre": "Sakura en alfombra: impulso",
+  "descripcion": "Sakura, ninja chibi de pelo rosa con puntas moradas, banda plateada con hoja y bufanda rosa pegada a la alfombra en postura aerodinámica, con estela dorada y celeste detrás y la bufanda tensa. Ojos decididos.",
+  "uso": "Con el turbo (S.boost > 0): acierto de puerta, flechas de salto, poder de velocidad.",
+  "etiquetas": [
+   "nivel2",
+   "heroe",
+   "sakura",
+   "alfombra",
+   "vehiculo",
+   "impulso",
+   "turbo",
+   "velocidad"
+  ]
+ },
+ "assets/nivel2/vehiculos/alfombra_sakura_golpe_v2": {
+  "nombre": "Sakura en alfombra: golpe",
+  "descripcion": "Sakura, ninja chibi de pelo rosa con puntas moradas, banda plateada con hoja y bufanda rosa sobre la alfombra con gesto de dolor (ojos cerrados, boca apretada), un destello blanco sobre la cabeza y las borlas sacudidas.",
+  "uso": "Instante del daño (S.inv recién activado). Reutilizable para cualquier golpe en vuelo.",
+  "etiquetas": [
+   "nivel2",
+   "heroe",
+   "sakura",
+   "alfombra",
+   "vehiculo",
+   "golpe",
+   "dano",
+   "reaccion"
+  ]
+ },
+ "assets/nivel2/vehiculos/alfombra_sakura_victoria_v2": {
+  "nombre": "Sakura en alfombra: victoria",
+  "descripcion": "Sakura, ninja chibi de pelo rosa con puntas moradas, banda plateada con hoja y bufanda rosa de rodillas en la alfombra con un puño en alto, sonrisa grande y pétalos de cerezo alrededor.",
+  "uso": "Final del nivel / jefe vencido / celebración de racha. Sirve también para pantallas de resultados.",
+  "etiquetas": [
+   "nivel2",
+   "heroe",
+   "sakura",
+   "alfombra",
+   "vehiculo",
+   "victoria",
+   "celebracion"
+  ]
+ },
+ "assets/nivel2/vehiculos/alfombra_sakura_aterriza_v2": {
+  "nombre": "Sakura en alfombra: aterrizaje",
+  "descripcion": "Sakura, ninja chibi de pelo rosa con puntas moradas, banda plateada con hoja y bufanda rosa agachada amortiguando mientras la alfombra se aplasta con una nube de polvo en las borlas.",
+  "uso": "Al tocar el suelo tras un salto (onda de aterrizaje).",
+  "etiquetas": [
+   "nivel2",
+   "heroe",
+   "sakura",
+   "alfombra",
+   "vehiculo",
+   "aterrizaje",
+   "squash"
+  ]
+ },
+ "assets/nivel2/vehiculos/alfombra_sakura_senala_v2": {
+  "nombre": "Sakura en alfombra: señala",
+  "descripcion": "Sakura, ninja chibi de pelo rosa con puntas moradas, banda plateada con hoja y bufanda rosa con una mano agarrada a la alfombra y la otra señalando hacia delante-abajo, sonriendo.",
+  "uso": "Tutorial y pistas: señala la puerta o el objeto correcto. Reutilizable en cualquier mundo.",
+  "etiquetas": [
+   "nivel2",
+   "heroe",
+   "sakura",
+   "alfombra",
+   "vehiculo",
+   "senala",
+   "tutorial",
+   "pista"
+  ]
+ },
+ "assets/nivel2/vehiculos/vagoneta_sakura_rueda_00_v2": {
+  "nombre": "Sakura en vagoneta: rodar A",
+  "descripcion": "Sakura, ninja chibi de pelo rosa con puntas moradas, banda plateada con hoja y bufanda rosa, asomada en una vagoneta de mina de madera con bandas de hierro azul-grisáceo y ruedas oscuras con cubo dorado sobre rieles, agarrada al borde con ambas manos; pelo y bufanda al viento.",
+  "uso": "Rodar normal en la mina de cristales; cuadro 1 de 2 (alterna con B).",
+  "etiquetas": [
+   "nivel2",
+   "heroe",
+   "sakura",
+   "vagoneta",
+   "vehiculo",
+   "mina",
+   "rodar",
+   "animacion"
+  ]
+ },
+ "assets/nivel2/vehiculos/vagoneta_sakura_rueda_01_v2": {
+  "nombre": "Sakura en vagoneta: rodar B",
+  "descripcion": "Sakura, ninja chibi de pelo rosa con puntas moradas, banda plateada con hoja y bufanda rosa en la vagoneta con las ruedas en otra fase y un leve traqueteo de la caja.",
+  "uso": "Cuadro 2 de 2 del rodar.",
+  "etiquetas": [
+   "nivel2",
+   "heroe",
+   "sakura",
+   "vagoneta",
+   "vehiculo",
+   "mina",
+   "rodar",
+   "animacion"
+  ]
+ },
+ "assets/nivel2/vehiculos/vagoneta_sakura_salto_v2": {
+  "nombre": "Sakura en vagoneta: salto",
+  "descripcion": "La vagoneta en el aire, ligeramente inclinada, con Sakura, ninja chibi de pelo rosa con puntas moradas, banda plateada con hoja y bufanda rosa gritando emocionada.",
+  "uso": "Mientras está en el aire (S.z > 8).",
+  "etiquetas": [
+   "nivel2",
+   "heroe",
+   "sakura",
+   "vagoneta",
+   "vehiculo",
+   "mina",
+   "salto"
+  ]
+ },
+ "assets/nivel2/vehiculos/vagoneta_sakura_aterriza_v2": {
+  "nombre": "Sakura en vagoneta: aterrizaje",
+  "descripcion": "La vagoneta aplastada al caer con chispas metálicas en las ruedas; Sakura, ninja chibi de pelo rosa con puntas moradas, banda plateada con hoja y bufanda rosa amortigua.",
+  "uso": "Primeros 0,25 s tras aterrizar.",
+  "etiquetas": [
+   "nivel2",
+   "heroe",
+   "sakura",
+   "vagoneta",
+   "vehiculo",
+   "mina",
+   "aterrizaje",
+   "chispas"
+  ]
+ },
+ "assets/nivel2/vehiculos/vagoneta_sakura_impulso_v2": {
+  "nombre": "Sakura en vagoneta: impulso",
+  "descripcion": "Sakura, ninja chibi de pelo rosa con puntas moradas, banda plateada con hoja y bufanda rosa inclinada hacia delante en la vagoneta mientras sale un chorro de chispas y llamas por detrás.",
+  "uso": "Con el turbo en la mina.",
+  "etiquetas": [
+   "nivel2",
+   "heroe",
+   "sakura",
+   "vagoneta",
+   "vehiculo",
+   "mina",
+   "impulso",
+   "turbo",
+   "fuego"
+  ]
+ },
+ "assets/nivel2/vehiculos/vagoneta_sakura_golpe_v2": {
+  "nombre": "Sakura en vagoneta: golpe",
+  "descripcion": "La vagoneta sacudida por un impacto, Sakura, ninja chibi de pelo rosa con puntas moradas, banda plateada con hoja y bufanda rosa con ojos cerrados y gesto de dolor, con destello blanco y piedritas.",
+  "uso": "Instante del daño.",
+  "etiquetas": [
+   "nivel2",
+   "heroe",
+   "sakura",
+   "vagoneta",
+   "vehiculo",
+   "mina",
+   "golpe",
+   "dano"
+  ]
+ },
+ "assets/nivel2/vehiculos/vagoneta_sakura_victoria_v2": {
+  "nombre": "Sakura en vagoneta: victoria",
+  "descripcion": "Sakura, ninja chibi de pelo rosa con puntas moradas, banda plateada con hoja y bufanda rosa de pie dentro de la vagoneta con un puño al aire, sonrisa y pétalos de cerezo.",
+  "uso": "Celebración / final del nivel.",
+  "etiquetas": [
+   "nivel2",
+   "heroe",
+   "sakura",
+   "vagoneta",
+   "vehiculo",
+   "mina",
+   "victoria",
+   "celebracion"
+  ]
+ },
+ "assets/nivel2/vehiculos/vagoneta_sakura_rampa_v2": {
+  "nombre": "Sakura en vagoneta: rampa",
+  "descripcion": "La vagoneta subiendo una pendiente (proa ≈20° hacia arriba) con Sakura, ninja chibi de pelo rosa con puntas moradas, banda plateada con hoja y bufanda rosa echada hacia atrás para compensar.",
+  "uso": "Rieles inclinados y rampas; también al subir de carril en la mina.",
+  "etiquetas": [
+   "nivel2",
+   "heroe",
+   "sakura",
+   "vagoneta",
+   "vehiculo",
+   "mina",
+   "rampa",
+   "pendiente"
+  ]
+ },
+ "assets/nivel2/vehiculos/tabla_sakura_suelo_v2": {
+  "nombre": "Sakura en tabla de arena: deslizando",
+  "descripcion": "Sakura, ninja chibi de pelo rosa con puntas moradas, banda plateada con hoja y bufanda rosa de pie en postura de surf lateral sobre una tabla de arena de madera clara con borde dorado, rodillas flexionadas, brazos abiertos y arena levantada detrás.",
+  "uso": "Modo tabla en las dunas, en el suelo. Cuerpo completo con la tabla.",
+  "etiquetas": [
+   "nivel2",
+   "heroe",
+   "sakura",
+   "tabla",
+   "vehiculo",
+   "desierto",
+   "suelo",
+   "surf"
+  ]
+ },
+ "assets/nivel2/vehiculos/tabla_sakura_salto_v2": {
+  "nombre": "Sakura en tabla de arena: salto",
+  "descripcion": "Sakura, ninja chibi de pelo rosa con puntas moradas, banda plateada con hoja y bufanda rosa en el aire sujetando la tabla de arena con una mano, pelo y bufanda al viento, sonrisa de emoción.",
+  "uso": "Modo tabla en las dunas, mientras salta.",
+  "etiquetas": [
+   "nivel2",
+   "heroe",
+   "sakura",
+   "tabla",
+   "vehiculo",
+   "desierto",
+   "salto"
+  ]
+ },
+ "assets/nivel2/vehiculos/alfombra_antarez_planeo_00_v2": {
+  "nombre": "Antarez en alfombra: planeo A",
+  "descripcion": "Antarez (antes Kage), ninja chibi de pelo plateado-azulado en puntas, banda plateada, ojos ámbar, bufanda roja y armadura plateada sobre ropa azul marino, agachado ENCIMA de una alfombra mágica azul real con borde dorado, rombos turquesa y borlas doradas, con las dos katanas cruzadas a la espalda. Vuelo estable, mirada seria. Cuerpo completo visible encima (rodillas, piernas y manos apoyadas): nada la tapa ni la corta.",
+  "uso": "Vuelo normal del héroe masculino (id «kage» en el código). Cuadro 1 de 2.",
+  "etiquetas": [
+   "nivel2",
+   "heroe",
+   "antarez",
+   "kage",
+   "alfombra",
+   "vehiculo",
+   "planeo",
+   "animacion"
+  ]
+ },
+ "assets/nivel2/vehiculos/alfombra_antarez_planeo_01_v2": {
+  "nombre": "Antarez en alfombra: planeo B",
+  "descripcion": "Antarez (antes Kage), ninja chibi de pelo plateado-azulado en puntas, banda plateada, ojos ámbar, bufanda roja y armadura plateada sobre ropa azul marino en la alfombra azul, bufanda ondeando con más fuerza (otra fase del planeo).",
+  "uso": "Cuadro 2 de 2 del planeo.",
+  "etiquetas": [
+   "nivel2",
+   "heroe",
+   "antarez",
+   "kage",
+   "alfombra",
+   "vehiculo",
+   "planeo",
+   "animacion"
+  ]
+ },
+ "assets/nivel2/vehiculos/alfombra_antarez_sube_v2": {
+  "nombre": "Antarez en alfombra: subiendo",
+  "descripcion": "Antarez (antes Kage), ninja chibi de pelo plateado-azulado en puntas, banda plateada, ojos ámbar, bufanda roja y armadura plateada sobre ropa azul marino en la alfombra con la proa hacia arriba, inclinado hacia delante y apoyando una rodilla.",
+  "uso": "Al subir de carril (vz > 160).",
+  "etiquetas": [
+   "nivel2",
+   "heroe",
+   "antarez",
+   "kage",
+   "alfombra",
+   "vehiculo",
+   "sube"
+  ]
+ },
+ "assets/nivel2/vehiculos/alfombra_antarez_baja_v2": {
+  "nombre": "Antarez en alfombra: bajando",
+  "descripcion": "Antarez (antes Kage), ninja chibi de pelo plateado-azulado en puntas, banda plateada, ojos ámbar, bufanda roja y armadura plateada sobre ropa azul marino en la alfombra con la proa hacia abajo, boca abierta, bufanda y pelo levantados.",
+  "uso": "Al bajar de carril (vz < -160).",
+  "etiquetas": [
+   "nivel2",
+   "heroe",
+   "antarez",
+   "kage",
+   "alfombra",
+   "vehiculo",
+   "baja"
+  ]
+ },
+ "assets/nivel2/vehiculos/alfombra_antarez_impulso_v2": {
+  "nombre": "Antarez en alfombra: impulso",
+  "descripcion": "Antarez (antes Kage), ninja chibi de pelo plateado-azulado en puntas, banda plateada, ojos ámbar, bufanda roja y armadura plateada sobre ropa azul marino pegado a la alfombra con estela de energía dorada y celeste detrás.",
+  "uso": "Con el turbo.",
+  "etiquetas": [
+   "nivel2",
+   "heroe",
+   "antarez",
+   "kage",
+   "alfombra",
+   "vehiculo",
+   "impulso",
+   "turbo"
+  ]
+ },
+ "assets/nivel2/vehiculos/alfombra_antarez_golpe_v2": {
+  "nombre": "Antarez en alfombra: golpe",
+  "descripcion": "Antarez (antes Kage), ninja chibi de pelo plateado-azulado en puntas, banda plateada, ojos ámbar, bufanda roja y armadura plateada sobre ropa azul marino con gesto de dolor y un destello blanco-azul junto a la cabeza.",
+  "uso": "Instante del daño.",
+  "etiquetas": [
+   "nivel2",
+   "heroe",
+   "antarez",
+   "kage",
+   "alfombra",
+   "vehiculo",
+   "golpe",
+   "dano"
+  ]
+ },
+ "assets/nivel2/vehiculos/alfombra_antarez_victoria_v2": {
+  "nombre": "Antarez en alfombra: victoria",
+  "descripcion": "Antarez (antes Kage), ninja chibi de pelo plateado-azulado en puntas, banda plateada, ojos ámbar, bufanda roja y armadura plateada sobre ropa azul marino de rodillas con un puño al aire, grito de alegría y destellos dorados.",
+  "uso": "Final del nivel / celebración.",
+  "etiquetas": [
+   "nivel2",
+   "heroe",
+   "antarez",
+   "kage",
+   "alfombra",
+   "vehiculo",
+   "victoria",
+   "celebracion"
+  ]
+ },
+ "assets/nivel2/vehiculos/vagoneta_antarez_rueda_00_v2": {
+  "nombre": "Antarez en vagoneta: rodar A",
+  "descripcion": "Antarez (antes Kage), ninja chibi de pelo plateado-azulado en puntas, banda plateada, ojos ámbar, bufanda roja y armadura plateada sobre ropa azul marino, asomado en una vagoneta de mina de madera con bandas de hierro azul-grisáceo y ruedas oscuras con cubo dorado, agarrado al borde; katanas a la espalda.",
+  "uso": "Rodar normal en la mina; cuadro 1 de 2.",
+  "etiquetas": [
+   "nivel2",
+   "heroe",
+   "antarez",
+   "kage",
+   "vagoneta",
+   "vehiculo",
+   "mina",
+   "rodar",
+   "animacion"
+  ]
+ },
+ "assets/nivel2/vehiculos/vagoneta_antarez_rueda_01_v2": {
+  "nombre": "Antarez en vagoneta: rodar B",
+  "descripcion": "Antarez (antes Kage), ninja chibi de pelo plateado-azulado en puntas, banda plateada, ojos ámbar, bufanda roja y armadura plateada sobre ropa azul marino en la vagoneta con las ruedas en otra fase.",
+  "uso": "Cuadro 2 de 2 del rodar.",
+  "etiquetas": [
+   "nivel2",
+   "heroe",
+   "antarez",
+   "kage",
+   "vagoneta",
+   "vehiculo",
+   "mina",
+   "rodar",
+   "animacion"
+  ]
+ },
+ "assets/nivel2/vehiculos/vagoneta_antarez_salto_v2": {
+  "nombre": "Antarez en vagoneta: salto",
+  "descripcion": "La vagoneta en el aire con piedritas saltando y Antarez (antes Kage), ninja chibi de pelo plateado-azulado en puntas, banda plateada, ojos ámbar, bufanda roja y armadura plateada sobre ropa azul marino gritando.",
+  "uso": "En el aire (S.z > 8).",
+  "etiquetas": [
+   "nivel2",
+   "heroe",
+   "antarez",
+   "kage",
+   "vagoneta",
+   "vehiculo",
+   "mina",
+   "salto"
+  ]
  }
 }
