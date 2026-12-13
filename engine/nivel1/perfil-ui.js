@@ -352,10 +352,16 @@
     const a = Perfiles.activo(); let c = document.getElementById('pfChip');
     if (!c) {
       const b = document.getElementById('btnStart'); if (!b || !b.parentNode) return;
-      c = el('div', { id: 'pfChip', onclick: () => { if (cuentaNick() && window.Nube && Nube.abrir) Nube.abrir(); else abrir('lista'); } }); b.parentNode.insertBefore(c, b);
+      c = el('div', { id: 'pfChip', onclick: () => { if (cuentaNick() && window.Nube && Nube.abrir) Nube.abrir(); else abrir('lista'); }, onkeydown: e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); c.click(); } } }); b.parentNode.insertBefore(c, b);
     }
     const nk = cuentaNick();
-    c.textContent = nk ? '👤 ' + nk.toUpperCase() + ' · CUENTA' : a ? '👤 ' + a.nombre.toUpperCase() + ' · CAMBIAR' : '👤 ¿QUIÉN JUEGA?';
+    // tarjeta del jugador: avatar + nombre (arriba) y acción (abajo). El texto completo queda en title/aria-label.
+    const nombre = nk ? nk.toUpperCase() : a ? a.nombre.toUpperCase() : '¿QUIÉN JUEGA?';
+    const accion = nk ? 'CUENTA' : a ? 'CAMBIAR' : 'ELIGE TU PERFIL';
+    c.textContent = '';
+    c.appendChild(el('span', { class: 'pf-av', 'aria-hidden': 'true' }));
+    const tx = el('span', { class: 'pf-tx' }); tx.appendChild(el('b', { text: nombre })); tx.appendChild(el('small', { text: accion })); c.appendChild(tx);
+    c.title = nombre + ' · ' + accion; c.setAttribute('role', 'button'); c.setAttribute('aria-label', c.title); c.tabIndex = 0;
   }
 
   function iniciar() {
