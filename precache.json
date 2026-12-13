@@ -1,7 +1,7 @@
 {
  "_nota": "Generado por tools/generar_precache.js (lo hace solo GitHub al publicar). No editar a mano.",
- "v": "41fbf00b2f",
- "mb": 96,
+ "v": "884a64ea87",
+ "mb": 94.6,
  "codigo": [
   "eliminar-cuenta.html",
   "engine/combate/jefe-cinematica.js",
@@ -297,17 +297,6 @@
   "assets/characters/antarez/run_22.webp",
   "assets/characters/antarez/run_23.webp",
   "assets/characters/antarez/run_24.webp",
-  "assets/characters/sakura/crouch_00.png",
-  "assets/characters/sakura/hurt_00.png",
-  "assets/characters/sakura/hurt_01.png",
-  "assets/characters/sakura/hurt_02.png",
-  "assets/characters/sakura/hurt_03.png",
-  "assets/characters/sakura/hurt_04.png",
-  "assets/characters/sakura/sprint_00.png",
-  "assets/characters/sakura/sprint_01.png",
-  "assets/characters/sakura/sprint_02.png",
-  "assets/characters/sakura/sprint_03.png",
-  "assets/characters/sakura/sprint_04.png",
   "assets/characters/sakura_assets/sakura/frames/crouch_slide_dash/sakura_crouch_slide_dash_01.webp",
   "assets/characters/sakura_assets/sakura/frames/crouch_slide_dash/sakura_crouch_slide_dash_02.webp",
   "assets/characters/sakura_assets/sakura/frames/crouch_slide_dash/sakura_crouch_slide_dash_03.webp",
@@ -2219,10 +2208,6 @@
   "assets/ui/hud/progreso/progreso_marco.webp",
   "assets/ui/hud/retratos/antarez_normal.webp",
   "assets/ui/hud/retratos/antarez_radiante.webp",
-  "assets/ui/hud/retratos/kage_agotado.webp",
-  "assets/ui/hud/retratos/kage_herido.webp",
-  "assets/ui/hud/retratos/kage_normal.webp",
-  "assets/ui/hud/retratos/kage_radiante.webp",
   "assets/ui/hud/retratos/sakura_agotado.webp",
   "assets/ui/hud/retratos/sakura_herido.webp",
   "assets/ui/hud/retratos/sakura_normal.webp",
@@ -2264,10 +2249,7 @@
   "assets/ui/sakura-lanza-chrome.gif",
   "assets/ui/select/antarez_1.webp",
   "assets/ui/select/antarez_2.webp",
-  "assets/ui/select/antarez_3.webp",
-  "assets/ui/select/sakura_1.webp",
-  "assets/ui/select/sakura_2.webp",
-  "assets/ui/select/sakura_3.webp"
+  "assets/ui/select/antarez_3.webp"
  ],
  "niveles": {
   "nivel1": [
@@ -3376,8 +3358,6 @@
     "assets/characters/antarez/run_22.webp",
     "assets/characters/antarez/run_23.webp",
     "assets/characters/antarez/run_24.webp",
-    "assets/characters/kage/manifest.js",
-    "assets/characters/sakura/manifest.js",
     "assets/characters/sakura_assets/sakura/frames/idle/sakura_idle_01.webp",
     "assets/characters/sakura_assets/sakura/frames/idle/sakura_idle_02.webp",
     "assets/characters/sakura_assets/sakura/frames/idle/sakura_idle_03.webp",
@@ -5379,17 +5359,6 @@
     "privacy-en.html"
    ],
    "activos": [
-    "assets/characters/sakura/crouch_00.png",
-    "assets/characters/sakura/hurt_00.png",
-    "assets/characters/sakura/hurt_01.png",
-    "assets/characters/sakura/hurt_02.png",
-    "assets/characters/sakura/hurt_03.png",
-    "assets/characters/sakura/hurt_04.png",
-    "assets/characters/sakura/sprint_00.png",
-    "assets/characters/sakura/sprint_01.png",
-    "assets/characters/sakura/sprint_02.png",
-    "assets/characters/sakura/sprint_03.png",
-    "assets/characters/sakura/sprint_04.png",
     "assets/characters/sakura_assets/sakura/frames/crouch_slide_dash/sakura_crouch_slide_dash_01.webp",
     "assets/characters/sakura_assets/sakura/frames/crouch_slide_dash/sakura_crouch_slide_dash_02.webp",
     "assets/characters/sakura_assets/sakura/frames/crouch_slide_dash/sakura_crouch_slide_dash_03.webp",
@@ -5817,10 +5786,6 @@
     "assets/ui/hud/progreso/progreso_marco.webp",
     "assets/ui/hud/retratos/antarez_normal.webp",
     "assets/ui/hud/retratos/antarez_radiante.webp",
-    "assets/ui/hud/retratos/kage_agotado.webp",
-    "assets/ui/hud/retratos/kage_herido.webp",
-    "assets/ui/hud/retratos/kage_normal.webp",
-    "assets/ui/hud/retratos/kage_radiante.webp",
     "assets/ui/hud/retratos/sakura_agotado.webp",
     "assets/ui/hud/retratos/sakura_herido.webp",
     "assets/ui/hud/retratos/sakura_normal.webp",
@@ -5860,12 +5825,9 @@
     "assets/ui/poderes/turbo.webp",
     "assets/ui/select/antarez_1.webp",
     "assets/ui/select/antarez_2.webp",
-    "assets/ui/select/antarez_3.webp",
-    "assets/ui/select/sakura_1.webp",
-    "assets/ui/select/sakura_2.webp",
-    "assets/ui/select/sakura_3.webp"
+    "assets/ui/select/antarez_3.webp"
    ],
-   "mb": 20.4
+   "mb": 19
   }
  }
 }

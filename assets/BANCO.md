@@ -3,11 +3,11 @@
 > GENERADO por `tools/generar_banco_arte.js` (`npm run banco`). Buscador visual: abre **`assets/banco.html`** en el navegador.
 > Desde el código de un nivel: `engine/core/banco-arte.js` → `BancoArte.buscar('fuego enemigo')`. Guía: `docs/BANCO_DE_ARTE.md`.
 
-**2189 entradas** (3270 imágenes, las animaciones cuentan como una serie) · **651** todavía sin usar en ningún nivel, listas para reutilizar · 177 hojas originales aparte.
+**2168 entradas** (3160 imágenes, las animaciones cuentan como una serie) · **638** todavía sin usar en ningún nivel, listas para reutilizar · 176 hojas originales aparte.
 
 | Nivel | cielo | decorado | efectos | embebidas | enemigos | fondos-escenario | interfaz | jefes | objetos-items | obstaculos-mecanismos | otros | personajes | plataformas-terreno | poderes | portada-intro | vehiculos |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| comun | 15 | 72 | 54 | 354 |  | 23 | 66 | 2 | 8 |  | 92 | 131 | 19 | 61 | 52 |  |
+| comun | 15 | 72 | 54 | 354 |  | 23 | 60 | 2 | 8 |  | 92 | 116 | 19 | 61 | 52 |  |
 | nivel1 | 1 | 27 |  |  | 26 | 29 |  | 2 | 18 | 96 |  | 9 | 21 |  |  |  |
 | nivel10 |  |  |  |  |  |  | 8 | 8 | 17 | 8 |  |  |  | 13 |  |  |
 | nivel12 |  |  |  |  |  |  |  |  |  |  | 22 |  |  |  |  |  |

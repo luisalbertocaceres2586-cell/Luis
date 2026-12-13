@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
-<script src="engine/core/webp-mapa.js?v=a74097eb"></script>
+<script src="engine/core/webp-mapa.js?v=02ba4405"></script>
 <script src="engine/core/webp.js?v=1"></script>
 <script src="engine/core/ios-comun.js?v=1"></script>
 <script src="engine/core/offline-mundos.js?v=1"></script>
@@ -8,6 +8,7 @@
 <script src="engine/core/audio-maestro.js?v=1"></script>
 <script src="assets/characters/sakura_assets/sakura/manifest.js"></script>
 <script src="assets/characters/sakura_persp/manifest.js"></script>
+<script src="assets/characters/antarez/manifest.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -127,7 +128,7 @@ if(PERSP){const IX={},CA={};for(const v in PM.views)IX[PM.views[v].file.replace(
  DIR={run:[ce,cde,null,cdf,cf,cdf,null,cde],flip:[0,0,0,0,0,1,0,1],sf:cu('salto_frente'),salto:G('espalda_salto'),
   vw:[G('vista_espalda'),G('vista_tres_cuartos_der_espalda'),null,G('vista_tres_cuartos_der_frente'),G('vista_frente'),G('vista_tres_cuartos_izq_frente'),null,G('vista_tres_cuartos_izq_espalda')]};}
 else if(NUEVA){HT.idle=cuadros(['idle']);HT.run=cuadros(['run']);HT.rise=cuadros(['jump_rise']);HT.fall=cuadros(['jump_fall']);HT.land=cuadros(['land']);HT.hurt=cuadros(['hurt']);}
-else{const K={idle:6,run:15};for(const s in K){HT[s]=[];for(let i=0;i<K[s];i++)HT[s].push({tex:ld('characters/kage/'+s+'_'+String(i).padStart(2,'0')+'.png')});}
+else{const AA=(window.ANTAREZ_MANIFEST||{}).animations||{},K={idle:(AA.idle||{}).frames||[],run:(AA.run||{}).frames||[]};for(const s in K){HT[s]=K[s].map(fr=>({tex:ld('characters/antarez/'+fr.file)}));}
  HT.rise=[HT.run[3],HT.run[3]];HT.fall=[HT.run[5],HT.run[5],HT.run[5]];HT.land=[HT.idle[0]];HT.hurt=[HT.idle[0]];}
 mgr.onError=u=>console.warn('No cargó',u);
 mgr.onProgress=(u,i,n)=>{if(go.disabled&&n)go.textContent='Cargando… '+Math.round(100*i/n)+'%';};
