@@ -30,7 +30,7 @@
 /* ninjas */
 #S0.c26 #m26 .m26-hero:nth-child(1){animation:c26hl .9s 1.05s cubic-bezier(.2,.8,.2,1) backwards}
 #S0.c26 #m26 .m26-hero:nth-child(2){animation:c26hr .9s 1.25s cubic-bezier(.2,.8,.2,1) backwards}
-#m26 .m26-hero .c26-puff{position:absolute;left:50%;bottom:calc(clamp(40px,7vh,64px) + var(--hh)*.08);height:calc(var(--hh)*.95);width:auto;translate:-50% 0;mix-blend-mode:screen;pointer-events:none;z-index:3;opacity:0;animation:c26puff 1.3s 1.05s ease-out both}
+#m26 .m26-hero .c26-puff{position:absolute;left:50%;bottom:calc(var(--info-h,clamp(66px,12.5vh,88px)) + var(--hh)*.08);height:calc(var(--hh)*.95);width:auto;translate:-50% 0;mix-blend-mode:screen;pointer-events:none;z-index:3;opacity:0;animation:c26puff 1.3s 1.05s ease-out both}
 #m26 .m26-hero:nth-child(2) .c26-puff{animation-delay:1.25s;mix-blend-mode:normal}
 /* botones */
 #S0.c26 #m26 .m26-bottom{animation:c26up .5s .45s cubic-bezier(.2,.8,.2,1) backwards}
