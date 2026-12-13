@@ -1,7 +1,7 @@
 {
  "_nota": "Generado por tools/generar_precache.js (lo hace solo GitHub al publicar). No editar a mano.",
- "v": "8e369463a0",
- "mb": 93.2,
+ "v": "ba8bb24e37",
+ "mb": 93.3,
  "codigo": [
   "eliminar-cuenta.html",
   "engine/combate/jefe-cinematica.js",
@@ -5759,7 +5759,7 @@
     "assets/ui/select/antarez_2.webp",
     "assets/ui/select/antarez_3.webp"
    ],
-   "mb": 18.5
+   "mb": 18.6
   }
  }
 }

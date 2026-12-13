@@ -26,7 +26,7 @@
 - Si dices «Sin anuncios ni compras», debe ser cierto el día que publiques.
 
 ## Gráficos
-Ícono 512×512 PNG (`assets/icons/icon-512.png`) · Imagen destacada 1024×500 · 4–8 capturas reales del juego (horizontal, mín. 320 px,
+Ícono 512×512 PNG (`assets/icons/icon-512.png`) · Imagen destacada 1024×500 (`docs/playstore/grafico/grafico-de-funciones-1024x500.png`, ya generada) · 4–8 capturas reales del juego (horizontal, mín. 320 px,
 proporción 16:9) · No uses personajes ajenos ni textos como «#1» o «gratis».
 
 ## Público objetivo y contenido

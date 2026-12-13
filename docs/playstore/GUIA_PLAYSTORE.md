@@ -19,12 +19,11 @@ Plantilla: `.well-known/assetlinks.json.plantilla` (poner package name y la huel
 Nota: GitHub Pages ignora carpetas que empiezan con punto salvo que exista un archivo `.nojekyll` en la raíz.
 
 ## 3. Derechos de autor
-- ✅ Eliminados los sprites tipo "Mario" (no se usaban en el código) y 2 ítems con emblema parecido a un anime famoso.
-- ✅ Créditos de Phaser (MIT) y three.js (MIT) añadidos a `engine/legal.js`.
-- 🔴 Falta confirmar el ORIGEN del resto del arte (`assets/`: personajes, fondos, niveles, UI). El propio proyecto indica que
-  no se pudo verificar. Si fue hecho con IA, con packs descargados o copiado de internet, debes poder demostrar que tienes
-  derecho a usarlo comercialmente (licencias, capturas de las condiciones de la herramienta, recibos).
-  Recomendación: crea `assets/CREDITOS.md` con "carpeta → autor/herramienta → licencia → enlace".
+- ✅ Eliminados los sprites de Mario, el tubo, las tortugas, los hongos, la estrella y los nombres internos `mario`/`peach` (ahora `sakura`/`kage`, con migración de partidas). Ver `AUDITORIA_DERECHOS.md`.
+- ✅ La prueba `tests/play-limpieza.test.js` falla si reaparece una marca ajena (Mario, Luigi, Pokémon, etc.) o una mención a colegios/docentes.
+- ⚠️ **Nombre del héroe «Sakura»:** las poses del menú muestran cabello **rosa**; con el nombre «Sakura» y el tema ninja, mucha gente lo asociará con un personaje de *Naruto*. Es un riesgo de reclamo, no una certeza. Recomendado: renombrar el héroe (visible) y/o cambiar el color del cabello en las poses.
+- ✅ Créditos de Phaser (MIT) y three.js (MIT) en `engine/legal.js` y `LICENCIAS_TERCEROS.md` (con el texto de la licencia MIT, que exige conservar el aviso).
+- 🟡 Falta la **prueba** del arte generado con IA: `assets/CREDITOS.md` declara el origen (ChatGPT/OpenAI, bajo tu dirección), pero debes guardar capturas de los términos de uso de OpenAI con fecha y tus prompts. Ojo: en varios países el material generado solo por IA no tiene protección de derecho de autor.
 - 🟡 No hay audio en el repositorio: si añades música/sonidos, acredítalos en `CONFIG.creditos` de `engine/legal.js`.
 - 🟡 Busca el nombre "NINJA X" en Play Store, en la SIC (Colombia) y en EUIPO/USPTO para evitar conflictos de marca.
 
@@ -42,9 +41,11 @@ El juego es educativo y para niños → Play lo trata como app dirigida a menore
 
 ## 5. Ficha de la tienda
 - ✅ Textos, formulario de datos y clasificación preparados en `FICHA_TIENDA.md`; pasos de compilación en `PASOS_ANDROID.md`.
-- 🟡 Ícono 512×512, imagen destacada 1024×500, mínimo 2 capturas (idealmente 4–8), título ≤ 30 caracteres, descripciones honestas.
+- ✅ Ícono 512×512 (`assets/icons/icon-512.png`) e imagen destacada 1024×500 (`docs/playstore/grafico/grafico-de-funciones-1024x500.png`, generada con arte del repo con `tools/generar_grafico_play.py`).
+- 🟡 Capturas: toma 4–8 **capturas reales** del juego en un celular (horizontal, 16:9). No las puedo generar yo desde aquí.
 - 🟡 Cuestionario de clasificación de contenido (violencia de fantasía ninja: responder con honestidad).
-- 🟡 Cuenta de desarrollador (25 USD) y, si es personal nueva, prueba cerrada con testers antes de producción (verifica el requisito vigente).
+- 🟡 Cuenta de desarrollador (25 USD). **Requisito vigente (verificado en diciembre de 2026):** si tu cuenta personal se creó después del 13 de noviembre de 2023, debes hacer una **prueba cerrada con al menos 12 testers que permanezcan inscritos 14 días seguidos** antes de pedir acceso a producción. La prueba interna y la abierta no cuentan. Cuenta con unas 3 semanas hasta publicar.
+- 🔴 **Nivel de API:** desde el 31 de agosto de 2026 las apps nuevas deben apuntar a **Android 16 (API 36)**. Verifica `targetSdkVersion` del proyecto que genere Bubblewrap (ver `PASOS_ANDROID.md`).
 
 ## 6. Seguridad
 - 🔴 Revoca el token de GitHub que compartiste en el chat y crea uno nuevo con el mínimo de permisos si lo necesitas.

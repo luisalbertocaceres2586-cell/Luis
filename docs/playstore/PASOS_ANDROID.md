@@ -23,6 +23,7 @@ cp /ruta/al/repo/docs/playstore/twa-manifest.json .     # edita packageId y host
 bubblewrap init --manifest=https://TU-DOMINIO/manifest.json
 bubblewrap build        # genera app-release-bundle.aab y app-release-signed.apk
 ```
+- **Nivel de API (obligatorio):** Google exige que las apps nuevas apunten a **Android 16 (API 36)** desde el 31 de agosto de 2026. Actualiza Bubblewrap (`npm i -g @bubblewrap/cli@latest`), y antes de subir abre `app/build.gradle` y confirma `targetSdkVersion 36` y `compileSdkVersion 36`; si ves un número menor, cámbialo y vuelve a compilar. Google rechaza el paquete si no cumple.
 - Guarda `android.keystore` y su contraseña en un lugar seguro y con copia. Si la pierdes no podrás actualizar tu app
   (con «Play App Signing» Google guarda la clave de distribución, pero igual conserva la tuya de subida).
 
@@ -38,8 +39,7 @@ bubblewrap build        # genera app-release-bundle.aab y app-release-signed.apk
 1. Play Console → crear app (Idioma: español · Juego · Gratis).
 2. Completa «Contenido de la app»: política de privacidad, anuncios, acceso, público objetivo, clasificación, seguridad de los
    datos, eliminación de cuenta (ver `FICHA_TIENDA.md`).
-3. Cuenta personal nueva: **prueba cerrada** con el mínimo de testers durante el periodo exigido (hoy 12 testers × 14 días;
-   verifica el requisito vigente) y luego solicita acceso a producción.
+3. Cuenta personal creada después del 13 de noviembre de 2023: **prueba cerrada** con al menos **12 testers inscritos 14 días seguidos** (la prueba interna y la abierta no cuentan); después solicita acceso a producción desde Play Console. Pide a tus testers que abran el juego varias veces: Google puede exigir más pruebas si hay poca actividad. Comprueba la regla vigente en Play Console antes de empezar.
 4. Cada actualización: sube `appVersionCode` (2, 3…) y vuelve a ejecutar `bubblewrap build`.
 
 ## 5. Verificar que el AAB no pide permisos ni SDK (política de Familias)
