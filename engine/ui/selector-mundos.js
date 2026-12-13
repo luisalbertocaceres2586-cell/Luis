@@ -17,6 +17,7 @@
   /** Solo se usa en el navegador (en Node las funciones que lo necesitan no se llaman). */
   const doc = /** @type {Document} */ (typeof document !== 'undefined' ? document : null);
   const VISTO_KEY = 'ninja_mundos_visto_v1';
+  const presentando = () => !!(root.SakuraPresentadora && root.SakuraPresentadora.abierta && root.SakuraPresentadora.abierta());
   const CSS_HREF = 'engine/ui/selector-mundos.css?v=14';
 
   const pad = (n, w) => String(n).padStart(w || 2, '0');
@@ -498,6 +499,7 @@
     });
 
     const onKey = e => {
+      if (presentando()) return;   // Sakura está hablando: sus teclas (Enter/Esc) las maneja ella
       if (!R || R.root !== rootEl) return;
       if (R.panel) { if (e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); cerrarPanel(); return; } if (e.key !== 'Tab') { e.stopImmediatePropagation(); if (e.key === 'Enter' || e.key === ' ') return; e.preventDefault(); } return; }
       e.stopImmediatePropagation(); if (R.lanzando) { e.preventDefault(); return; }
@@ -626,6 +628,7 @@
     prev.addEventListener('pointerleave', () => { tarjetas.forEach(t => { t.card.style.removeProperty('--tx'); t.card.style.removeProperty('--ty'); }); });
 
     const onKey = e => {
+      if (presentando()) return;   // Sakura está hablando: sus teclas (Enter/Esc) las maneja ella
       if (!R || R.root !== rootEl) return;
       if (R.panel) { if (e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); cerrarPanel(); return; } if (e.key !== 'Tab') { e.stopImmediatePropagation(); if (e.key === 'Enter' || e.key === ' ') return; e.preventDefault(); } return; }
       e.stopImmediatePropagation(); if (R.lanzando) { e.preventDefault(); return; }
@@ -796,6 +799,7 @@
     }
 
     const onKey = e => {
+      if (presentando()) return;   // Sakura está hablando: sus teclas (Enter/Esc) las maneja ella
       if (!R || R.root !== rootEl) return;
       if (R.panel) { if (e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); cerrarPanel(); return; } if (e.key !== 'Tab') { e.stopImmediatePropagation(); if (e.key === 'Enter' || e.key === ' ') return; e.preventDefault(); return; } return; }
       e.stopImmediatePropagation();   // el juego no debe reaccionar a teclas mientras el selector está abierto
@@ -820,7 +824,14 @@
 
     // ayuda para la primera visita de cada jugador
     const guiaKey = 'mw_guia_v1_' + pid; let vista = false; try { vista = root.localStorage.getItem(guiaKey) === '1'; } catch (e) {}
-    if (!vista && perfil && !reducido()) {
+    if (!vista && perfil && root.SakuraPresentadora && root.SakuraPresentadora.decir) {
+      // Sakura presentadora (engine/ui/presentadora.js): se marca como vista al terminar o al saltarla
+      const marcar = () => { try { root.localStorage.setItem(guiaKey, '1'); } catch (e) {} };
+      R.timers.push(root.setTimeout(() => {
+        if (!R || root.SakuraPresentadora.abierta()) return;
+        root.SakuraPresentadora.decir(root.SakuraPresentadora.guiones.mundos(perfil.nombre), { nombre: perfil.nombre, onfin: marcar });
+      }, 700));
+    } else if (!vista && perfil && !reducido()) {
       const objetivo = tarjetas[first >= 0 ? first : 0];
       const g = el('div', 'mw-guia', '👆 Toca un mundo para jugar.<br><small>¡Puedes elegir el que más te guste!</small>');
       objetivo.card.appendChild(g);

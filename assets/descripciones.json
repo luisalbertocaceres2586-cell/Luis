@@ -19261,5 +19261,1300 @@
    "dorado",
    "bonus"
   ]
+ },
+ "assets/characters/sakura_expresiones/base/sakura_base_01_neutral": {
+  "nombre": "Sakura · Neutral sonriente",
+  "descripcion": "Sakura Eve (pelo rosa con puntas violeta, banda ninja plateada, ropa rosa y morada con flor de cerezo). De pie, brazos a los lados y sonrisa tranquila. Pose de reposo para empezar cualquier escena. Serie «base»: Sakura de frente con ropa normal, 10 poses de conversación.",
+  "etiquetas": [
+   "sakura",
+   "sakura-eve",
+   "pelo-rosa",
+   "de-frente",
+   "expresiones",
+   "poses",
+   "reposo",
+   "sonrisa",
+   "base"
+  ],
+  "uso": "Pose de frente para diálogos y escenas · 240×464 px · PNG con WebP · boca cerrada · la boca se puede animar (sincronía de labios, ver presentadora.js)"
+ },
+ "assets/characters/sakura_expresiones/base/sakura_base_02_saluda": {
+  "nombre": "Sakura · Saluda",
+  "descripcion": "Sakura Eve (pelo rosa con puntas violeta, banda ninja plateada, ropa rosa y morada con flor de cerezo). Levanta la mano abierta para saludar, sonriendo con la boca abierta. Serie «base»: Sakura de frente con ropa normal, 10 poses de conversación.",
+  "etiquetas": [
+   "sakura",
+   "sakura-eve",
+   "pelo-rosa",
+   "de-frente",
+   "expresiones",
+   "poses",
+   "saludo",
+   "bienvenida",
+   "base"
+  ],
+  "uso": "Pose de frente para diálogos y escenas · 240×466 px · PNG con WebP · boca abierta (hablando)"
+ },
+ "assets/characters/sakura_expresiones/base/sakura_base_03_senala": {
+  "nombre": "Sakura · Señala al frente",
+  "descripcion": "Sakura Eve (pelo rosa con puntas violeta, banda ninja plateada, ropa rosa y morada con flor de cerezo). Apunta con el dedo hacia la cámara con gesto decidido; ideal para avisar o dar una orden. Serie «base»: Sakura de frente con ropa normal, 10 poses de conversación.",
+  "etiquetas": [
+   "sakura",
+   "sakura-eve",
+   "pelo-rosa",
+   "de-frente",
+   "expresiones",
+   "poses",
+   "señalar",
+   "aviso",
+   "tutorial",
+   "base"
+  ],
+  "uso": "Pose de frente para diálogos y escenas · 233×465 px · PNG con WebP · boca abierta (hablando)"
+ },
+ "assets/characters/sakura_expresiones/base/sakura_base_04_explica": {
+  "nombre": "Sakura · Explica con las palmas abiertas",
+  "descripcion": "Sakura Eve (pelo rosa con puntas violeta, banda ninja plateada, ropa rosa y morada con flor de cerezo). Abre ambas manos a los lados mientras habla, como explicando o preguntando qué hacer. Serie «base»: Sakura de frente con ropa normal, 10 poses de conversación.",
+  "etiquetas": [
+   "sakura",
+   "sakura-eve",
+   "pelo-rosa",
+   "de-frente",
+   "expresiones",
+   "poses",
+   "explicar",
+   "hablar",
+   "tutorial",
+   "base"
+  ],
+  "uso": "Pose de frente para diálogos y escenas · 269×465 px · PNG con WebP · boca abierta (hablando)"
+ },
+ "assets/characters/sakura_expresiones/base/sakura_base_05_piensa": {
+  "nombre": "Sakura · Piensa",
+  "descripcion": "Sakura Eve (pelo rosa con puntas violeta, banda ninja plateada, ropa rosa y morada con flor de cerezo). Mano en la barbilla y brazo cruzado, ceño dudoso y boca cerrada. Serie «base»: Sakura de frente con ropa normal, 10 poses de conversación.",
+  "etiquetas": [
+   "sakura",
+   "sakura-eve",
+   "pelo-rosa",
+   "de-frente",
+   "expresiones",
+   "poses",
+   "pensar",
+   "duda",
+   "pregunta",
+   "base"
+  ],
+  "uso": "Pose de frente para diálogos y escenas · 237×465 px · PNG con WebP · boca cerrada"
+ },
+ "assets/characters/sakura_expresiones/base/sakura_base_06_sorprendida": {
+  "nombre": "Sakura · Sorprendida",
+  "descripcion": "Sakura Eve (pelo rosa con puntas violeta, banda ninja plateada, ropa rosa y morada con flor de cerezo). Manos en las mejillas y boca en forma de O. Serie «base»: Sakura de frente con ropa normal, 10 poses de conversación.",
+  "etiquetas": [
+   "sakura",
+   "sakura-eve",
+   "pelo-rosa",
+   "de-frente",
+   "expresiones",
+   "poses",
+   "sorpresa",
+   "susto",
+   "base"
+  ],
+  "uso": "Pose de frente para diálogos y escenas · 244×474 px · PNG con WebP · boca abierta (hablando)"
+ },
+ "assets/characters/sakura_expresiones/base/sakura_base_07_saludo_nervioso": {
+  "nombre": "Sakura · Saludo nervioso",
+  "descripcion": "Sakura Eve (pelo rosa con puntas violeta, banda ninja plateada, ropa rosa y morada con flor de cerezo). Brazo levantado hacia la cabeza con una gota de sudor; sonríe con timidez. Serie «base»: Sakura de frente con ropa normal, 10 poses de conversación.",
+  "etiquetas": [
+   "sakura",
+   "sakura-eve",
+   "pelo-rosa",
+   "de-frente",
+   "expresiones",
+   "poses",
+   "nervios",
+   "sudor",
+   "timida",
+   "base"
+  ],
+  "uso": "Pose de frente para diálogos y escenas · 245×465 px · PNG con WebP · boca abierta (hablando)"
+ },
+ "assets/characters/sakura_expresiones/base/sakura_base_08_alegre": {
+  "nombre": "Sakura · Alegre",
+  "descripcion": "Sakura Eve (pelo rosa con puntas violeta, banda ninja plateada, ropa rosa y morada con flor de cerezo). Ojos cerrados, sonrisa enorme y puños cerrados de alegría. Serie «base»: Sakura de frente con ropa normal, 10 poses de conversación.",
+  "etiquetas": [
+   "sakura",
+   "sakura-eve",
+   "pelo-rosa",
+   "de-frente",
+   "expresiones",
+   "poses",
+   "alegria",
+   "celebrar",
+   "base"
+  ],
+  "uso": "Pose de frente para diálogos y escenas · 248×473 px · PNG con WebP · boca abierta (hablando)"
+ },
+ "assets/characters/sakura_expresiones/base/sakura_base_09_suplica": {
+  "nombre": "Sakura · Suplica",
+  "descripcion": "Sakura Eve (pelo rosa con puntas violeta, banda ninja plateada, ropa rosa y morada con flor de cerezo). Manos juntas frente al pecho, mirada de súplica o preocupación. Serie «base»: Sakura de frente con ropa normal, 10 poses de conversación.",
+  "etiquetas": [
+   "sakura",
+   "sakura-eve",
+   "pelo-rosa",
+   "de-frente",
+   "expresiones",
+   "poses",
+   "pedir",
+   "por-favor",
+   "preocupada",
+   "base"
+  ],
+  "uso": "Pose de frente para diálogos y escenas · 244×469 px · PNG con WebP · boca cerrada"
+ },
+ "assets/characters/sakura_expresiones/base/sakura_base_10_pulgar_guino": {
+  "nombre": "Sakura · Pulgar arriba y guiño",
+  "descripcion": "Sakura Eve (pelo rosa con puntas violeta, banda ninja plateada, ropa rosa y morada con flor de cerezo). Pulgar levantado, guiño y mano en la cadera; aprobación o ánimo. Serie «base»: Sakura de frente con ropa normal, 10 poses de conversación.",
+  "etiquetas": [
+   "sakura",
+   "sakura-eve",
+   "pelo-rosa",
+   "de-frente",
+   "expresiones",
+   "poses",
+   "aprobacion",
+   "animo",
+   "guino",
+   "base"
+  ],
+  "uso": "Pose de frente para diálogos y escenas · 246×466 px · PNG con WebP · boca abierta (hablando)"
+ },
+ "assets/characters/sakura_expresiones/combate/sakura_combate_01_guardia": {
+  "nombre": "Sakura · Guardia con los puños",
+  "descripcion": "Sakura Eve (pelo rosa con puntas violeta, banda ninja plateada, ropa rosa y morada con flor de cerezo). Postura de combate con las piernas abiertas y los puños frente al pecho, ceño serio. Serie «combate»: Sakura de frente en 10 poses de lucha.",
+  "etiquetas": [
+   "sakura",
+   "sakura-eve",
+   "pelo-rosa",
+   "de-frente",
+   "expresiones",
+   "poses",
+   "combate",
+   "guardia",
+   "combate"
+  ],
+  "uso": "Pose de frente para diálogos y escenas · 283×476 px · PNG con WebP · boca cerrada · la boca se puede animar (sincronía de labios, ver presentadora.js)"
+ },
+ "assets/characters/sakura_expresiones/combate/sakura_combate_02_espada_en_alto": {
+  "nombre": "Sakura · Espada en alto",
+  "descripcion": "Sakura Eve (pelo rosa con puntas violeta, banda ninja plateada, ropa rosa y morada con flor de cerezo). Levanta la espada con una mano y grita, lista para atacar. Serie «combate»: Sakura de frente en 10 poses de lucha.",
+  "etiquetas": [
+   "sakura",
+   "sakura-eve",
+   "pelo-rosa",
+   "de-frente",
+   "expresiones",
+   "poses",
+   "espada",
+   "ataque",
+   "combate"
+  ],
+  "uso": "Pose de frente para diálogos y escenas · 274×478 px · PNG con WebP · boca abierta (hablando)"
+ },
+ "assets/characters/sakura_expresiones/combate/sakura_combate_03_lanza_kunai": {
+  "nombre": "Sakura · Lanza un kunai",
+  "descripcion": "Sakura Eve (pelo rosa con puntas violeta, banda ninja plateada, ropa rosa y morada con flor de cerezo). Brazo extendido con un kunai grande apuntando a la cámara. Serie «combate»: Sakura de frente en 10 poses de lucha.",
+  "etiquetas": [
+   "sakura",
+   "sakura-eve",
+   "pelo-rosa",
+   "de-frente",
+   "expresiones",
+   "poses",
+   "kunai",
+   "ataque",
+   "proyectil",
+   "combate"
+  ],
+  "uso": "Pose de frente para diálogos y escenas · 277×492 px · PNG con WebP · boca abierta (hablando)"
+ },
+ "assets/characters/sakura_expresiones/combate/sakura_combate_04_rodillazo_punio": {
+  "nombre": "Sakura · Salto con rodilla y puño",
+  "descripcion": "Sakura Eve (pelo rosa con puntas violeta, banda ninja plateada, ropa rosa y morada con flor de cerezo). En el aire con una rodilla arriba y un puño atrás, a punto de golpear. Serie «combate»: Sakura de frente en 10 poses de lucha.",
+  "etiquetas": [
+   "sakura",
+   "sakura-eve",
+   "pelo-rosa",
+   "de-frente",
+   "expresiones",
+   "poses",
+   "salto",
+   "golpe",
+   "combate"
+  ],
+  "uso": "Pose de frente para diálogos y escenas · 253×461 px · PNG con WebP · boca abierta (hablando)"
+ },
+ "assets/characters/sakura_expresiones/combate/sakura_combate_05_agachada_petalos": {
+  "nombre": "Sakura · Agachada con pétalos",
+  "descripcion": "Sakura Eve (pelo rosa con puntas violeta, banda ninja plateada, ropa rosa y morada con flor de cerezo). En cuclillas con una mano en el suelo y pétalos de cerezo; mirada seria, para aparecer o prepararse. Serie «combate»: Sakura de frente en 10 poses de lucha.",
+  "etiquetas": [
+   "sakura",
+   "sakura-eve",
+   "pelo-rosa",
+   "de-frente",
+   "expresiones",
+   "poses",
+   "agachada",
+   "petalos",
+   "aparicion",
+   "listo",
+   "combate"
+  ],
+  "uso": "Pose de frente para diálogos y escenas · 292×429 px · PNG con WebP · boca cerrada"
+ },
+ "assets/characters/sakura_expresiones/combate/sakura_combate_06_carrera_golpe": {
+  "nombre": "Sakura · Carrera con puño",
+  "descripcion": "Sakura Eve (pelo rosa con puntas violeta, banda ninja plateada, ropa rosa y morada con flor de cerezo). Cuerpo ladeado corriendo con el puño atrás y expresión concentrada. Serie «combate»: Sakura de frente en 10 poses de lucha.",
+  "etiquetas": [
+   "sakura",
+   "sakura-eve",
+   "pelo-rosa",
+   "de-frente",
+   "expresiones",
+   "poses",
+   "correr",
+   "golpe",
+   "combate"
+  ],
+  "uso": "Pose de frente para diálogos y escenas · 276×482 px · PNG con WebP · boca abierta (hablando)"
+ },
+ "assets/characters/sakura_expresiones/combate/sakura_combate_07_bloqueo": {
+  "nombre": "Sakura · Bloqueo",
+  "descripcion": "Sakura Eve (pelo rosa con puntas violeta, banda ninja plateada, ropa rosa y morada con flor de cerezo). Brazos cruzados frente a la cara para defenderse de un golpe. Serie «combate»: Sakura de frente en 10 poses de lucha.",
+  "etiquetas": [
+   "sakura",
+   "sakura-eve",
+   "pelo-rosa",
+   "de-frente",
+   "expresiones",
+   "poses",
+   "defensa",
+   "bloqueo",
+   "escudo",
+   "combate"
+  ],
+  "uso": "Pose de frente para diálogos y escenas · 281×480 px · PNG con WebP · boca cerrada"
+ },
+ "assets/characters/sakura_expresiones/combate/sakura_combate_08_tajo_magico": {
+  "nombre": "Sakura · Tajo mágico violeta",
+  "descripcion": "Sakura Eve (pelo rosa con puntas violeta, banda ninja plateada, ropa rosa y morada con flor de cerezo). Espada cortando el aire con una estela de energía violeta. Serie «combate»: Sakura de frente en 10 poses de lucha.",
+  "etiquetas": [
+   "sakura",
+   "sakura-eve",
+   "pelo-rosa",
+   "de-frente",
+   "expresiones",
+   "poses",
+   "espada",
+   "magia",
+   "tajo",
+   "combate"
+  ],
+  "uso": "Pose de frente para diálogos y escenas · 354×484 px · PNG con WebP · boca cerrada"
+ },
+ "assets/characters/sakura_expresiones/combate/sakura_combate_09_grito_ataque": {
+  "nombre": "Sakura · Grito de ataque",
+  "descripcion": "Sakura Eve (pelo rosa con puntas violeta, banda ninja plateada, ropa rosa y morada con flor de cerezo). Ojos cerrados y gran grito con marcas de impacto violetas. Serie «combate»: Sakura de frente en 10 poses de lucha.",
+  "etiquetas": [
+   "sakura",
+   "sakura-eve",
+   "pelo-rosa",
+   "de-frente",
+   "expresiones",
+   "poses",
+   "grito",
+   "ataque",
+   "golpe",
+   "combate"
+  ],
+  "uso": "Pose de frente para diálogos y escenas · 283×481 px · PNG con WebP · boca abierta (hablando)"
+ },
+ "assets/characters/sakura_expresiones/combate/sakura_combate_10_victoria_punio": {
+  "nombre": "Sakura · Victoria con el puño en alto",
+  "descripcion": "Sakura Eve (pelo rosa con puntas violeta, banda ninja plateada, ropa rosa y morada con flor de cerezo). Puño al aire y risa con los ojos cerrados tras ganar. Serie «combate»: Sakura de frente en 10 poses de lucha.",
+  "etiquetas": [
+   "sakura",
+   "sakura-eve",
+   "pelo-rosa",
+   "de-frente",
+   "expresiones",
+   "poses",
+   "victoria",
+   "celebrar",
+   "combate"
+  ],
+  "uso": "Pose de frente para diálogos y escenas · 264×469 px · PNG con WebP · boca abierta (hablando)"
+ },
+ "assets/characters/sakura_expresiones/emociones/sakura_emociones_01_manos_cadera": {
+  "nombre": "Sakura · Manos en la cadera",
+  "descripcion": "Sakura Eve (pelo rosa con puntas violeta, banda ninja plateada, ropa rosa y morada con flor de cerezo). Sonríe segura con ambas manos en la cintura. Serie «emociones»: Sakura de frente con 10 emociones marcadas.",
+  "etiquetas": [
+   "sakura",
+   "sakura-eve",
+   "pelo-rosa",
+   "de-frente",
+   "expresiones",
+   "poses",
+   "seguridad",
+   "sonrisa",
+   "emociones"
+  ],
+  "uso": "Pose de frente para diálogos y escenas · 296×499 px · PNG con WebP · boca cerrada · la boca se puede animar (sincronía de labios, ver presentadora.js)"
+ },
+ "assets/characters/sakura_expresiones/emociones/sakura_emociones_02_paz_guino": {
+  "nombre": "Sakura · Paz y guiño",
+  "descripcion": "Sakura Eve (pelo rosa con puntas violeta, banda ninja plateada, ropa rosa y morada con flor de cerezo). Hace la V de la victoria con la mano y guiña un ojo. Serie «emociones»: Sakura de frente con 10 emociones marcadas.",
+  "etiquetas": [
+   "sakura",
+   "sakura-eve",
+   "pelo-rosa",
+   "de-frente",
+   "expresiones",
+   "poses",
+   "paz",
+   "guino",
+   "simpatica",
+   "emociones"
+  ],
+  "uso": "Pose de frente para diálogos y escenas · 302×498 px · PNG con WebP · boca abierta (hablando)"
+ },
+ "assets/characters/sakura_expresiones/emociones/sakura_emociones_03_enfadada": {
+  "nombre": "Sakura · Enfadada",
+  "descripcion": "Sakura Eve (pelo rosa con puntas violeta, banda ninja plateada, ropa rosa y morada con flor de cerezo). Ceño fruncido, puños cerrados y marca de enfado roja en el pelo. Serie «emociones»: Sakura de frente con 10 emociones marcadas.",
+  "etiquetas": [
+   "sakura",
+   "sakura-eve",
+   "pelo-rosa",
+   "de-frente",
+   "expresiones",
+   "poses",
+   "enfado",
+   "rabia",
+   "emociones"
+  ],
+  "uso": "Pose de frente para diálogos y escenas · 312×504 px · PNG con WebP · boca abierta (hablando)"
+ },
+ "assets/characters/sakura_expresiones/emociones/sakura_emociones_04_sonrojada": {
+  "nombre": "Sakura · Sonrojada",
+  "descripcion": "Sakura Eve (pelo rosa con puntas violeta, banda ninja plateada, ropa rosa y morada con flor de cerezo). Se tapa la boca con las manos, mejillas rojas y corazones rosas. Serie «emociones»: Sakura de frente con 10 emociones marcadas.",
+  "etiquetas": [
+   "sakura",
+   "sakura-eve",
+   "pelo-rosa",
+   "de-frente",
+   "expresiones",
+   "poses",
+   "verguenza",
+   "amor",
+   "corazones",
+   "emociones"
+  ],
+  "uso": "Pose de frente para diálogos y escenas · 283×514 px · PNG con WebP · boca cerrada"
+ },
+ "assets/characters/sakura_expresiones/emociones/sakura_emociones_05_triste_llorando": {
+  "nombre": "Sakura · Triste llorando",
+  "descripcion": "Sakura Eve (pelo rosa con puntas violeta, banda ninja plateada, ropa rosa y morada con flor de cerezo). Sentada abrazando las rodillas con lágrimas y un corazón roto. Serie «emociones»: Sakura de frente con 10 emociones marcadas.",
+  "etiquetas": [
+   "sakura",
+   "sakura-eve",
+   "pelo-rosa",
+   "de-frente",
+   "expresiones",
+   "poses",
+   "tristeza",
+   "llanto",
+   "derrota",
+   "emociones"
+  ],
+  "uso": "Pose de frente para diálogos y escenas · 297×447 px · PNG con WebP · boca cerrada"
+ },
+ "assets/characters/sakura_expresiones/emociones/sakura_emociones_06_asustada": {
+  "nombre": "Sakura · Asustada",
+  "descripcion": "Sakura Eve (pelo rosa con puntas violeta, banda ninja plateada, ropa rosa y morada con flor de cerezo). Manos en las mejillas, boca abierta y destellos amarillos de susto. Serie «emociones»: Sakura de frente con 10 emociones marcadas.",
+  "etiquetas": [
+   "sakura",
+   "sakura-eve",
+   "pelo-rosa",
+   "de-frente",
+   "expresiones",
+   "poses",
+   "susto",
+   "sorpresa",
+   "emociones"
+  ],
+  "uso": "Pose de frente para diálogos y escenas · 340×494 px · PNG con WebP · boca abierta (hablando)"
+ },
+ "assets/characters/sakura_expresiones/emociones/sakura_emociones_07_temblando": {
+  "nombre": "Sakura · Temblando de miedo",
+  "descripcion": "Sakura Eve (pelo rosa con puntas violeta, banda ninja plateada, ropa rosa y morada con flor de cerezo). Encogida abrazándose las rodillas con líneas azules de temblor. Serie «emociones»: Sakura de frente con 10 emociones marcadas.",
+  "etiquetas": [
+   "sakura",
+   "sakura-eve",
+   "pelo-rosa",
+   "de-frente",
+   "expresiones",
+   "poses",
+   "miedo",
+   "temblor",
+   "emociones"
+  ],
+  "uso": "Pose de frente para diálogos y escenas · 295×444 px · PNG con WebP · boca abierta (hablando)"
+ },
+ "assets/characters/sakura_expresiones/emociones/sakura_emociones_08_agachada_lista": {
+  "nombre": "Sakura · Agachada lista",
+  "descripcion": "Sakura Eve (pelo rosa con puntas violeta, banda ninja plateada, ropa rosa y morada con flor de cerezo). En cuclillas con una mano apoyada en el suelo, mirada seria hacia adelante. Serie «emociones»: Sakura de frente con 10 emociones marcadas.",
+  "etiquetas": [
+   "sakura",
+   "sakura-eve",
+   "pelo-rosa",
+   "de-frente",
+   "expresiones",
+   "poses",
+   "agachada",
+   "listo",
+   "concentrada",
+   "emociones"
+  ],
+  "uso": "Pose de frente para diálogos y escenas · 337×473 px · PNG con WebP · boca cerrada"
+ },
+ "assets/characters/sakura_expresiones/emociones/sakura_emociones_09_celebra_brazos_arriba": {
+  "nombre": "Sakura · Celebra con los brazos arriba",
+  "descripcion": "Sakura Eve (pelo rosa con puntas violeta, banda ninja plateada, ropa rosa y morada con flor de cerezo). Salta de alegría con los brazos en alto y destellos amarillos. Serie «emociones»: Sakura de frente con 10 emociones marcadas.",
+  "etiquetas": [
+   "sakura",
+   "sakura-eve",
+   "pelo-rosa",
+   "de-frente",
+   "expresiones",
+   "poses",
+   "alegria",
+   "celebrar",
+   "victoria",
+   "emociones"
+  ],
+  "uso": "Pose de frente para diálogos y escenas · 328×491 px · PNG con WebP · boca abierta (hablando)"
+ },
+ "assets/characters/sakura_expresiones/emociones/sakura_emociones_10_medita_petalos": {
+  "nombre": "Sakura · Medita entre pétalos",
+  "descripcion": "Sakura Eve (pelo rosa con puntas violeta, banda ninja plateada, ropa rosa y morada con flor de cerezo). Sentada con las piernas cruzadas, ojos cerrados y pétalos de cerezo flotando. Serie «emociones»: Sakura de frente con 10 emociones marcadas.",
+  "etiquetas": [
+   "sakura",
+   "sakura-eve",
+   "pelo-rosa",
+   "de-frente",
+   "expresiones",
+   "poses",
+   "calma",
+   "meditar",
+   "petalos",
+   "emociones"
+  ],
+  "uso": "Pose de frente para diálogos y escenas · 279×479 px · PNG con WebP · boca cerrada"
+ },
+ "assets/characters/sakura_expresiones/presentadora/sakura_presentadora_01_presenta_libro": {
+  "nombre": "Sakura · Presenta con un libro",
+  "descripcion": "Sakura Eve (pelo rosa con puntas violeta, banda ninja plateada, ropa rosa y morada con flor de cerezo). Extiende la mano abierta para presentar algo y sostiene un libro azul bajo el brazo. Serie «presentadora»: Sakura con libro, pizarra y gráficas, 10 poses para explicar.",
+  "etiquetas": [
+   "sakura",
+   "sakura-eve",
+   "pelo-rosa",
+   "de-frente",
+   "expresiones",
+   "poses",
+   "presentadora",
+   "libro",
+   "bienvenida",
+   "presentadora"
+  ],
+  "uso": "Pose de frente para diálogos y escenas · 301×485 px · PNG con WebP · boca abierta (hablando)"
+ },
+ "assets/characters/sakura_expresiones/presentadora/sakura_presentadora_02_pizarra": {
+  "nombre": "Sakura · Señala la pizarra",
+  "descripcion": "Sakura Eve (pelo rosa con puntas violeta, banda ninja plateada, ropa rosa y morada con flor de cerezo). Con un puntero señala una pizarra verde con un triángulo y un gráfico circular. Serie «presentadora»: Sakura con libro, pizarra y gráficas, 10 poses para explicar.",
+  "etiquetas": [
+   "sakura",
+   "sakura-eve",
+   "pelo-rosa",
+   "de-frente",
+   "expresiones",
+   "poses",
+   "presentadora",
+   "pizarra",
+   "explicar",
+   "lección",
+   "presentadora"
+  ],
+  "uso": "Pose de frente para diálogos y escenas · 372×481 px · PNG con WebP · boca abierta (hablando)"
+ },
+ "assets/characters/sakura_expresiones/presentadora/sakura_presentadora_03_gafas_lee": {
+  "nombre": "Sakura · Gafas y libro abierto",
+  "descripcion": "Sakura Eve (pelo rosa con puntas violeta, banda ninja plateada, ropa rosa y morada con flor de cerezo). Se ajusta unas gafas y lee un libro abierto con aire de profesora. Serie «presentadora»: Sakura con libro, pizarra y gráficas, 10 poses para explicar.",
+  "etiquetas": [
+   "sakura",
+   "sakura-eve",
+   "pelo-rosa",
+   "de-frente",
+   "expresiones",
+   "poses",
+   "presentadora",
+   "gafas",
+   "leer",
+   "presentadora"
+  ],
+  "uso": "Pose de frente para diálogos y escenas · 237×479 px · PNG con WebP · boca cerrada"
+ },
+ "assets/characters/sakura_expresiones/presentadora/sakura_presentadora_04_idea_bombilla": {
+  "nombre": "Sakura · Idea con bombilla",
+  "descripcion": "Sakura Eve (pelo rosa con puntas violeta, banda ninja plateada, ropa rosa y morada con flor de cerezo). Levanta un dedo con una bombilla encendida sobre la cabeza. Serie «presentadora»: Sakura con libro, pizarra y gráficas, 10 poses para explicar.",
+  "etiquetas": [
+   "sakura",
+   "sakura-eve",
+   "pelo-rosa",
+   "de-frente",
+   "expresiones",
+   "poses",
+   "idea",
+   "pista",
+   "consejo",
+   "presentadora"
+  ],
+  "uso": "Pose de frente para diálogos y escenas · 303×489 px · PNG con WebP · boca abierta (hablando)"
+ },
+ "assets/characters/sakura_expresiones/presentadora/sakura_presentadora_05_pulgar_estrella": {
+  "nombre": "Sakura · Pulgar arriba con estrella",
+  "descripcion": "Sakura Eve (pelo rosa con puntas violeta, banda ninja plateada, ropa rosa y morada con flor de cerezo). Guiña, levanta el pulgar y sostiene un libro; estrella dorada de aprobación. Serie «presentadora»: Sakura con libro, pizarra y gráficas, 10 poses para explicar.",
+  "etiquetas": [
+   "sakura",
+   "sakura-eve",
+   "pelo-rosa",
+   "de-frente",
+   "expresiones",
+   "poses",
+   "aprobacion",
+   "estrella",
+   "bien-hecho",
+   "presentadora"
+  ],
+  "uso": "Pose de frente para diálogos y escenas · 293×494 px · PNG con WebP · boca abierta (hablando)"
+ },
+ "assets/characters/sakura_expresiones/presentadora/sakura_presentadora_06_lee_puntero": {
+  "nombre": "Sakura · Lee con puntero",
+  "descripcion": "Sakura Eve (pelo rosa con puntas violeta, banda ninja plateada, ropa rosa y morada con flor de cerezo). Ojos cerrados, un libro en una mano y un puntero en la otra, recitando una lección. Serie «presentadora»: Sakura con libro, pizarra y gráficas, 10 poses para explicar.",
+  "etiquetas": [
+   "sakura",
+   "sakura-eve",
+   "pelo-rosa",
+   "de-frente",
+   "expresiones",
+   "poses",
+   "presentadora",
+   "leer",
+   "lección",
+   "presentadora"
+  ],
+  "uso": "Pose de frente para diálogos y escenas · 311×475 px · PNG con WebP · boca abierta (hablando)"
+ },
+ "assets/characters/sakura_expresiones/presentadora/sakura_presentadora_07_duda_interrogacion": {
+  "nombre": "Sakura · Duda con interrogación",
+  "descripcion": "Sakura Eve (pelo rosa con puntas violeta, banda ninja plateada, ropa rosa y morada con flor de cerezo). Mano en la barbilla y un signo de interrogación morado sobre la cabeza. Serie «presentadora»: Sakura con libro, pizarra y gráficas, 10 poses para explicar.",
+  "etiquetas": [
+   "sakura",
+   "sakura-eve",
+   "pelo-rosa",
+   "de-frente",
+   "expresiones",
+   "poses",
+   "duda",
+   "pregunta",
+   "acertijo",
+   "presentadora"
+  ],
+  "uso": "Pose de frente para diálogos y escenas · 289×482 px · PNG con WebP · boca abierta (hablando)"
+ },
+ "assets/characters/sakura_expresiones/presentadora/sakura_presentadora_08_celebra_salto": {
+  "nombre": "Sakura · Celebra saltando",
+  "descripcion": "Sakura Eve (pelo rosa con puntas violeta, banda ninja plateada, ropa rosa y morada con flor de cerezo). Salta con los puños en alto y destellos naranjas de emoción. Serie «presentadora»: Sakura con libro, pizarra y gráficas, 10 poses para explicar.",
+  "etiquetas": [
+   "sakura",
+   "sakura-eve",
+   "pelo-rosa",
+   "de-frente",
+   "expresiones",
+   "poses",
+   "celebrar",
+   "acierto",
+   "victoria",
+   "presentadora"
+  ],
+  "uso": "Pose de frente para diálogos y escenas · 292×463 px · PNG con WebP · boca abierta (hablando)"
+ },
+ "assets/characters/sakura_expresiones/presentadora/sakura_presentadora_09_muestra_grafica": {
+  "nombre": "Sakura · Muestra gráficas",
+  "descripcion": "Sakura Eve (pelo rosa con puntas violeta, banda ninja plateada, ropa rosa y morada con flor de cerezo). Señala un panel con barras de colores y un gráfico circular. Serie «presentadora»: Sakura con libro, pizarra y gráficas, 10 poses para explicar.",
+  "etiquetas": [
+   "sakura",
+   "sakura-eve",
+   "pelo-rosa",
+   "de-frente",
+   "expresiones",
+   "poses",
+   "presentadora",
+   "grafica",
+   "resultados",
+   "estadisticas",
+   "presentadora"
+  ],
+  "uso": "Pose de frente para diálogos y escenas · 319×482 px · PNG con WebP · boca abierta (hablando)"
+ },
+ "assets/characters/sakura_expresiones/presentadora/sakura_presentadora_10_medita_manos_juntas": {
+  "nombre": "Sakura · Medita con las manos juntas",
+  "descripcion": "Sakura Eve (pelo rosa con puntas violeta, banda ninja plateada, ropa rosa y morada con flor de cerezo). Sentada con las piernas cruzadas, ojos cerrados y manos juntas. Serie «presentadora»: Sakura con libro, pizarra y gráficas, 10 poses para explicar.",
+  "etiquetas": [
+   "sakura",
+   "sakura-eve",
+   "pelo-rosa",
+   "de-frente",
+   "expresiones",
+   "poses",
+   "calma",
+   "agradecer",
+   "pausa",
+   "presentadora"
+  ],
+  "uso": "Pose de frente para diálogos y escenas · 266×465 px · PNG con WebP · boca cerrada"
+ },
+ "assets/characters/sakura_expresiones/capa/sakura_capa_01_neutral": {
+  "nombre": "Sakura · Neutral con capa",
+  "descripcion": "Sakura Eve (pelo rosa con puntas violeta, banda ninja plateada, ropa rosa y morada con flor de cerezo). De pie con la capa magenta ondeando, sonrisa suave y manos junto al cuerpo. Serie «capa»: Sakura con capa magenta y ropa negra y rosa, 28 poses (emociones, combate, presentación, zorro, dormida y de espalda).",
+  "etiquetas": [
+   "sakura",
+   "sakura-eve",
+   "pelo-rosa",
+   "de-frente",
+   "expresiones",
+   "poses",
+   "capa",
+   "reposo",
+   "capa"
+  ],
+  "uso": "Pose de frente para diálogos y escenas · 203×308 px · PNG con WebP · boca cerrada"
+ },
+ "assets/characters/sakura_expresiones/capa/sakura_capa_02_manos_cadera": {
+  "nombre": "Sakura · Manos en la cadera con capa",
+  "descripcion": "Sakura Eve (pelo rosa con puntas violeta, banda ninja plateada, ropa rosa y morada con flor de cerezo). Pose segura con ambas manos en la cintura. Serie «capa»: Sakura con capa magenta y ropa negra y rosa, 28 poses (emociones, combate, presentación, zorro, dormida y de espalda).",
+  "etiquetas": [
+   "sakura",
+   "sakura-eve",
+   "pelo-rosa",
+   "de-frente",
+   "expresiones",
+   "poses",
+   "capa",
+   "seguridad",
+   "capa"
+  ],
+  "uso": "Pose de frente para diálogos y escenas · 200×307 px · PNG con WebP · boca cerrada"
+ },
+ "assets/characters/sakura_expresiones/capa/sakura_capa_03_paz_guino": {
+  "nombre": "Sakura · Paz y guiño con capa",
+  "descripcion": "Sakura Eve (pelo rosa con puntas violeta, banda ninja plateada, ropa rosa y morada con flor de cerezo). Hace la V con la mano y guiña un ojo. Serie «capa»: Sakura con capa magenta y ropa negra y rosa, 28 poses (emociones, combate, presentación, zorro, dormida y de espalda).",
+  "etiquetas": [
+   "sakura",
+   "sakura-eve",
+   "pelo-rosa",
+   "de-frente",
+   "expresiones",
+   "poses",
+   "capa",
+   "paz",
+   "guino",
+   "capa"
+  ],
+  "uso": "Pose de frente para diálogos y escenas · 213×303 px · PNG con WebP · boca abierta (hablando)"
+ },
+ "assets/characters/sakura_expresiones/capa/sakura_capa_04_presenta_mano": {
+  "nombre": "Sakura · Presenta con la mano extendida",
+  "descripcion": "Sakura Eve (pelo rosa con puntas violeta, banda ninja plateada, ropa rosa y morada con flor de cerezo). Extiende una mano para presentar y lleva un pequeño libro oscuro en la otra. Serie «capa»: Sakura con capa magenta y ropa negra y rosa, 28 poses (emociones, combate, presentación, zorro, dormida y de espalda).",
+  "etiquetas": [
+   "sakura",
+   "sakura-eve",
+   "pelo-rosa",
+   "de-frente",
+   "expresiones",
+   "poses",
+   "capa",
+   "presentadora",
+   "libro",
+   "capa"
+  ],
+  "uso": "Pose de frente para diálogos y escenas · 223×301 px · PNG con WebP · boca abierta (hablando)"
+ },
+ "assets/characters/sakura_expresiones/capa/sakura_capa_05_libro_orbe": {
+  "nombre": "Sakura · Libro con orbe mágico",
+  "descripcion": "Sakura Eve (pelo rosa con puntas violeta, banda ninja plateada, ropa rosa y morada con flor de cerezo). Sostiene un libro abierto del que sale un orbe de luz morada. Serie «capa»: Sakura con capa magenta y ropa negra y rosa, 28 poses (emociones, combate, presentación, zorro, dormida y de espalda).",
+  "etiquetas": [
+   "sakura",
+   "sakura-eve",
+   "pelo-rosa",
+   "de-frente",
+   "expresiones",
+   "poses",
+   "capa",
+   "libro",
+   "magia",
+   "capa"
+  ],
+  "uso": "Pose de frente para diálogos y escenas · 250×307 px · PNG con WebP · boca cerrada"
+ },
+ "assets/characters/sakura_expresiones/capa/sakura_capa_06_espada_salto": {
+  "nombre": "Sakura · Salto con espada",
+  "descripcion": "Sakura Eve (pelo rosa con puntas violeta, banda ninja plateada, ropa rosa y morada con flor de cerezo). Salta con una katana larga cruzada en diagonal. Serie «capa»: Sakura con capa magenta y ropa negra y rosa, 28 poses (emociones, combate, presentación, zorro, dormida y de espalda).",
+  "etiquetas": [
+   "sakura",
+   "sakura-eve",
+   "pelo-rosa",
+   "de-frente",
+   "expresiones",
+   "poses",
+   "capa",
+   "espada",
+   "salto",
+   "capa"
+  ],
+  "uso": "Pose de frente para diálogos y escenas · 210×307 px · PNG con WebP · boca abierta (hablando)"
+ },
+ "assets/characters/sakura_expresiones/capa/sakura_capa_07_patada_viento": {
+  "nombre": "Sakura · Patada con estela",
+  "descripcion": "Sakura Eve (pelo rosa con puntas violeta, banda ninja plateada, ropa rosa y morada con flor de cerezo). Patada voladora con destellos y estelas rosas de viento. Serie «capa»: Sakura con capa magenta y ropa negra y rosa, 28 poses (emociones, combate, presentación, zorro, dormida y de espalda).",
+  "etiquetas": [
+   "sakura",
+   "sakura-eve",
+   "pelo-rosa",
+   "de-frente",
+   "expresiones",
+   "poses",
+   "capa",
+   "patada",
+   "viento",
+   "capa"
+  ],
+  "uso": "Pose de frente para diálogos y escenas · 221×275 px · PNG con WebP · boca abierta (hablando)"
+ },
+ "assets/characters/sakura_expresiones/capa/sakura_capa_08_medita_sentada": {
+  "nombre": "Sakura · Medita sentada",
+  "descripcion": "Sakura Eve (pelo rosa con puntas violeta, banda ninja plateada, ropa rosa y morada con flor de cerezo). Sentada con las piernas cruzadas, ojos cerrados y una esfera oscura al lado. Serie «capa»: Sakura con capa magenta y ropa negra y rosa, 28 poses (emociones, combate, presentación, zorro, dormida y de espalda).",
+  "etiquetas": [
+   "sakura",
+   "sakura-eve",
+   "pelo-rosa",
+   "de-frente",
+   "expresiones",
+   "poses",
+   "capa",
+   "meditar",
+   "capa"
+  ],
+  "uso": "Pose de frente para diálogos y escenas · 214×249 px · PNG con WebP · boca cerrada"
+ },
+ "assets/characters/sakura_expresiones/capa/sakura_capa_09_piensa_arrodillada": {
+  "nombre": "Sakura · Piensa arrodillada",
+  "descripcion": "Sakura Eve (pelo rosa con puntas violeta, banda ninja plateada, ropa rosa y morada con flor de cerezo). Arrodillada con la mano en la barbilla y los ojos cerrados. Serie «capa»: Sakura con capa magenta y ropa negra y rosa, 28 poses (emociones, combate, presentación, zorro, dormida y de espalda).",
+  "etiquetas": [
+   "sakura",
+   "sakura-eve",
+   "pelo-rosa",
+   "de-frente",
+   "expresiones",
+   "poses",
+   "capa",
+   "pensar",
+   "capa"
+  ],
+  "uso": "Pose de frente para diálogos y escenas · 180×258 px · PNG con WebP · boca cerrada"
+ },
+ "assets/characters/sakura_expresiones/capa/sakura_capa_10_sorpresa_exclamacion": {
+  "nombre": "Sakura · Sorpresa con exclamaciones",
+  "descripcion": "Sakura Eve (pelo rosa con puntas violeta, banda ninja plateada, ropa rosa y morada con flor de cerezo). Arrodillada con la boca abierta y dos signos de exclamación amarillos. Serie «capa»: Sakura con capa magenta y ropa negra y rosa, 28 poses (emociones, combate, presentación, zorro, dormida y de espalda).",
+  "etiquetas": [
+   "sakura",
+   "sakura-eve",
+   "pelo-rosa",
+   "de-frente",
+   "expresiones",
+   "poses",
+   "capa",
+   "sorpresa",
+   "capa"
+  ],
+  "uso": "Pose de frente para diálogos y escenas · 198×271 px · PNG con WebP · boca abierta (hablando)"
+ },
+ "assets/characters/sakura_expresiones/capa/sakura_capa_11_alegre_brazos_arriba": {
+  "nombre": "Sakura · Alegre con los brazos arriba",
+  "descripcion": "Sakura Eve (pelo rosa con puntas violeta, banda ninja plateada, ropa rosa y morada con flor de cerezo). Arrodillada, ojos cerrados y los brazos levantados de alegría. Serie «capa»: Sakura con capa magenta y ropa negra y rosa, 28 poses (emociones, combate, presentación, zorro, dormida y de espalda).",
+  "etiquetas": [
+   "sakura",
+   "sakura-eve",
+   "pelo-rosa",
+   "de-frente",
+   "expresiones",
+   "poses",
+   "capa",
+   "alegria",
+   "celebrar",
+   "capa"
+  ],
+  "uso": "Pose de frente para diálogos y escenas · 198×256 px · PNG con WebP · boca abierta (hablando)"
+ },
+ "assets/characters/sakura_expresiones/capa/sakura_capa_12_llora": {
+  "nombre": "Sakura · Llora",
+  "descripcion": "Sakura Eve (pelo rosa con puntas violeta, banda ninja plateada, ropa rosa y morada con flor de cerezo). Se cubre la cara con las manos con lágrimas. Serie «capa»: Sakura con capa magenta y ropa negra y rosa, 28 poses (emociones, combate, presentación, zorro, dormida y de espalda).",
+  "etiquetas": [
+   "sakura",
+   "sakura-eve",
+   "pelo-rosa",
+   "de-frente",
+   "expresiones",
+   "poses",
+   "capa",
+   "tristeza",
+   "llanto",
+   "capa"
+  ],
+  "uso": "Pose de frente para diálogos y escenas · 161×250 px · PNG con WebP · boca cerrada"
+ },
+ "assets/characters/sakura_expresiones/capa/sakura_capa_13_sonrojada_corazon": {
+  "nombre": "Sakura · Sonrojada con corazón",
+  "descripcion": "Sakura Eve (pelo rosa con puntas violeta, banda ninja plateada, ropa rosa y morada con flor de cerezo). Mano en la boca, mejillas rojas y un corazón rosa. Serie «capa»: Sakura con capa magenta y ropa negra y rosa, 28 poses (emociones, combate, presentación, zorro, dormida y de espalda).",
+  "etiquetas": [
+   "sakura",
+   "sakura-eve",
+   "pelo-rosa",
+   "de-frente",
+   "expresiones",
+   "poses",
+   "capa",
+   "verguenza",
+   "amor",
+   "capa"
+  ],
+  "uso": "Pose de frente para diálogos y escenas · 165×271 px · PNG con WebP · boca cerrada"
+ },
+ "assets/characters/sakura_expresiones/capa/sakura_capa_14_furia_fuego": {
+  "nombre": "Sakura · Furia con fuego",
+  "descripcion": "Sakura Eve (pelo rosa con puntas violeta, banda ninja plateada, ropa rosa y morada con flor de cerezo). Ojos rojos, dientes apretados y llamas alrededor de los puños. Serie «capa»: Sakura con capa magenta y ropa negra y rosa, 28 poses (emociones, combate, presentación, zorro, dormida y de espalda).",
+  "etiquetas": [
+   "sakura",
+   "sakura-eve",
+   "pelo-rosa",
+   "de-frente",
+   "expresiones",
+   "poses",
+   "capa",
+   "furia",
+   "fuego",
+   "modo-berserker",
+   "capa"
+  ],
+  "uso": "Pose de frente para diálogos y escenas · 197×286 px · PNG con WebP · boca abierta (hablando)"
+ },
+ "assets/characters/sakura_expresiones/capa/sakura_capa_15_abrazada_rodillas": {
+  "nombre": "Sakura · Abrazada a las rodillas",
+  "descripcion": "Sakura Eve (pelo rosa con puntas violeta, banda ninja plateada, ropa rosa y morada con flor de cerezo). Esconde la cara entre las rodillas, encogida. Serie «capa»: Sakura con capa magenta y ropa negra y rosa, 28 poses (emociones, combate, presentación, zorro, dormida y de espalda).",
+  "etiquetas": [
+   "sakura",
+   "sakura-eve",
+   "pelo-rosa",
+   "de-frente",
+   "expresiones",
+   "poses",
+   "capa",
+   "tristeza",
+   "miedo",
+   "capa"
+  ],
+  "uso": "Pose de frente para diálogos y escenas · 157×243 px · PNG con WebP · boca cerrada"
+ },
+ "assets/characters/sakura_expresiones/capa/sakura_capa_16_deslizamiento_viento_azul": {
+  "nombre": "Sakura · Deslizamiento con viento azul",
+  "descripcion": "Sakura Eve (pelo rosa con puntas violeta, banda ninja plateada, ropa rosa y morada con flor de cerezo). Agachada y deslizándose con una estela de viento azul, mirada de reojo. Serie «capa»: Sakura con capa magenta y ropa negra y rosa, 28 poses (emociones, combate, presentación, zorro, dormida y de espalda).",
+  "etiquetas": [
+   "sakura",
+   "sakura-eve",
+   "pelo-rosa",
+   "de-frente",
+   "expresiones",
+   "poses",
+   "capa",
+   "dash",
+   "viento",
+   "deslizar",
+   "capa"
+  ],
+  "uso": "Pose de frente para diálogos y escenas · 217×225 px · PNG con WebP · boca cerrada"
+ },
+ "assets/characters/sakura_expresiones/capa/sakura_capa_17_tajo_rosa": {
+  "nombre": "Sakura · Gran tajo rosa",
+  "descripcion": "Sakura Eve (pelo rosa con puntas violeta, banda ninja plateada, ropa rosa y morada con flor de cerezo). En el aire con una enorme estela rosa de ataque. Serie «capa»: Sakura con capa magenta y ropa negra y rosa, 28 poses (emociones, combate, presentación, zorro, dormida y de espalda).",
+  "etiquetas": [
+   "sakura",
+   "sakura-eve",
+   "pelo-rosa",
+   "de-frente",
+   "expresiones",
+   "poses",
+   "capa",
+   "tajo",
+   "ataque",
+   "especial",
+   "capa"
+  ],
+  "uso": "Pose de frente para diálogos y escenas · 304×236 px · PNG con WebP · boca abierta (hablando)"
+ },
+ "assets/characters/sakura_expresiones/capa/sakura_capa_18_espada_aura_azul": {
+  "nombre": "Sakura · Espada con aura azul",
+  "descripcion": "Sakura Eve (pelo rosa con puntas violeta, banda ninja plateada, ropa rosa y morada con flor de cerezo). Agachada con la espada hacia atrás y un aura azul de energía. Serie «capa»: Sakura con capa magenta y ropa negra y rosa, 28 poses (emociones, combate, presentación, zorro, dormida y de espalda).",
+  "etiquetas": [
+   "sakura",
+   "sakura-eve",
+   "pelo-rosa",
+   "de-frente",
+   "expresiones",
+   "poses",
+   "capa",
+   "espada",
+   "aura",
+   "especial",
+   "capa"
+  ],
+  "uso": "Pose de frente para diálogos y escenas · 261×241 px · PNG con WebP · boca cerrada"
+ },
+ "assets/characters/sakura_expresiones/capa/sakura_capa_19_petalos": {
+  "nombre": "Sakura · Entre pétalos de cerezo",
+  "descripcion": "Sakura Eve (pelo rosa con puntas violeta, banda ninja plateada, ropa rosa y morada con flor de cerezo). Agachada y saltando rodeada de pétalos de cerezo. Serie «capa»: Sakura con capa magenta y ropa negra y rosa, 28 poses (emociones, combate, presentación, zorro, dormida y de espalda).",
+  "etiquetas": [
+   "sakura",
+   "sakura-eve",
+   "pelo-rosa",
+   "de-frente",
+   "expresiones",
+   "poses",
+   "capa",
+   "petalos",
+   "aparicion",
+   "capa"
+  ],
+  "uso": "Pose de frente para diálogos y escenas · 205×245 px · PNG con WebP · boca abierta (hablando)"
+ },
+ "assets/characters/sakura_expresiones/capa/sakura_capa_20_pergamino": {
+  "nombre": "Sakura · Muestra un pergamino",
+  "descripcion": "Sakura Eve (pelo rosa con puntas violeta, banda ninja plateada, ropa rosa y morada con flor de cerezo). Sostiene un pergamino con una flor de cerezo. Serie «capa»: Sakura con capa magenta y ropa negra y rosa, 28 poses (emociones, combate, presentación, zorro, dormida y de espalda).",
+  "etiquetas": [
+   "sakura",
+   "sakura-eve",
+   "pelo-rosa",
+   "de-frente",
+   "expresiones",
+   "poses",
+   "capa",
+   "pergamino",
+   "mision",
+   "presentadora",
+   "capa"
+  ],
+  "uso": "Pose de frente para diálogos y escenas · 237×246 px · PNG con WebP · boca cerrada"
+ },
+ "assets/characters/sakura_expresiones/capa/sakura_capa_21_mano_extendida": {
+  "nombre": "Sakura · Mano extendida",
+  "descripcion": "Sakura Eve (pelo rosa con puntas violeta, banda ninja plateada, ropa rosa y morada con flor de cerezo). Extiende la mano hacia la cámara, sonriendo, invitando a seguir. Serie «capa»: Sakura con capa magenta y ropa negra y rosa, 28 poses (emociones, combate, presentación, zorro, dormida y de espalda).",
+  "etiquetas": [
+   "sakura",
+   "sakura-eve",
+   "pelo-rosa",
+   "de-frente",
+   "expresiones",
+   "poses",
+   "capa",
+   "invitar",
+   "tutorial",
+   "capa"
+  ],
+  "uso": "Pose de frente para diálogos y escenas · 215×232 px · PNG con WebP · boca abierta (hablando)"
+ },
+ "assets/characters/sakura_expresiones/capa/sakura_capa_22_pizarra_blanca": {
+  "nombre": "Sakura · Señala la pantalla blanca",
+  "descripcion": "Sakura Eve (pelo rosa con puntas violeta, banda ninja plateada, ropa rosa y morada con flor de cerezo). Con un puntero señala una pantalla o pizarra blanca. Serie «capa»: Sakura con capa magenta y ropa negra y rosa, 28 poses (emociones, combate, presentación, zorro, dormida y de espalda).",
+  "etiquetas": [
+   "sakura",
+   "sakura-eve",
+   "pelo-rosa",
+   "de-frente",
+   "expresiones",
+   "poses",
+   "capa",
+   "presentadora",
+   "pizarra",
+   "capa"
+  ],
+  "uso": "Pose de frente para diálogos y escenas · 274×207 px · PNG con WebP · boca abierta (hablando)"
+ },
+ "assets/characters/sakura_expresiones/capa/sakura_capa_23_pulgar_destellos": {
+  "nombre": "Sakura · Pulgar arriba con destellos",
+  "descripcion": "Sakura Eve (pelo rosa con puntas violeta, banda ninja plateada, ropa rosa y morada con flor de cerezo). Pulgar levantado, guiño y destellos dorados. Serie «capa»: Sakura con capa magenta y ropa negra y rosa, 28 poses (emociones, combate, presentación, zorro, dormida y de espalda).",
+  "etiquetas": [
+   "sakura",
+   "sakura-eve",
+   "pelo-rosa",
+   "de-frente",
+   "expresiones",
+   "poses",
+   "capa",
+   "aprobacion",
+   "capa"
+  ],
+  "uso": "Pose de frente para diálogos y escenas · 184×198 px · PNG con WebP · boca abierta (hablando)"
+ },
+ "assets/characters/sakura_expresiones/capa/sakura_capa_24_duda_manos_boca": {
+  "nombre": "Sakura · Duda con interrogación",
+  "descripcion": "Sakura Eve (pelo rosa con puntas violeta, banda ninja plateada, ropa rosa y morada con flor de cerezo). Manos junto a la boca y un signo de interrogación morado. Serie «capa»: Sakura con capa magenta y ropa negra y rosa, 28 poses (emociones, combate, presentación, zorro, dormida y de espalda).",
+  "etiquetas": [
+   "sakura",
+   "sakura-eve",
+   "pelo-rosa",
+   "de-frente",
+   "expresiones",
+   "poses",
+   "capa",
+   "duda",
+   "pregunta",
+   "capa"
+  ],
+  "uso": "Pose de frente para diálogos y escenas · 158×186 px · PNG con WebP · boca cerrada"
+ },
+ "assets/characters/sakura_expresiones/capa/sakura_capa_25_abraza_zorro": {
+  "nombre": "Sakura · Abraza al zorrito",
+  "descripcion": "Sakura Eve (pelo rosa con puntas violeta, banda ninja plateada, ropa rosa y morada con flor de cerezo). Abraza a un zorro naranja sonriente; compañero del Nivel 2. Serie «capa»: Sakura con capa magenta y ropa negra y rosa, 28 poses (emociones, combate, presentación, zorro, dormida y de espalda).",
+  "etiquetas": [
+   "sakura",
+   "sakura-eve",
+   "pelo-rosa",
+   "de-frente",
+   "expresiones",
+   "poses",
+   "capa",
+   "zorro",
+   "companero",
+   "ternura",
+   "capa"
+  ],
+  "uso": "Pose de frente para diálogos y escenas · 205×191 px · PNG con WebP · boca cerrada"
+ },
+ "assets/characters/sakura_expresiones/capa/sakura_capa_26_dormida_zzz": {
+  "nombre": "Sakura · Dormida",
+  "descripcion": "Sakura Eve (pelo rosa con puntas violeta, banda ninja plateada, ropa rosa y morada con flor de cerezo). Tumbada de lado durmiendo con \"Zzz\" azules. Serie «capa»: Sakura con capa magenta y ropa negra y rosa, 28 poses (emociones, combate, presentación, zorro, dormida y de espalda).",
+  "etiquetas": [
+   "sakura",
+   "sakura-eve",
+   "pelo-rosa",
+   "de-frente",
+   "expresiones",
+   "poses",
+   "capa",
+   "dormir",
+   "descanso",
+   "pausa",
+   "capa"
+  ],
+  "uso": "Pose de frente para diálogos y escenas · 274×184 px · PNG con WebP · boca cerrada"
+ },
+ "assets/characters/sakura_expresiones/capa/sakura_capa_27_susto_exclamaciones": {
+  "nombre": "Sakura · Susto con exclamaciones",
+  "descripcion": "Sakura Eve (pelo rosa con puntas violeta, banda ninja plateada, ropa rosa y morada con flor de cerezo). Manos en las mejillas, boca abierta y dos exclamaciones amarillas. Serie «capa»: Sakura con capa magenta y ropa negra y rosa, 28 poses (emociones, combate, presentación, zorro, dormida y de espalda).",
+  "etiquetas": [
+   "sakura",
+   "sakura-eve",
+   "pelo-rosa",
+   "de-frente",
+   "expresiones",
+   "poses",
+   "capa",
+   "susto",
+   "sorpresa",
+   "capa"
+  ],
+  "uso": "Pose de frente para diálogos y escenas · 182×177 px · PNG con WebP · boca abierta (hablando)"
+ },
+ "assets/characters/sakura_expresiones/capa/sakura_capa_28_de_espalda": {
+  "nombre": "Sakura · Vista de espalda",
+  "descripcion": "Sakura Eve (pelo rosa con puntas violeta, banda ninja plateada, ropa rosa y morada con flor de cerezo). De pie, vista de espalda, con la coleta y la capa; útil para escenas de caminar o carril. Serie «capa»: Sakura con capa magenta y ropa negra y rosa, 28 poses (emociones, combate, presentación, zorro, dormida y de espalda).",
+  "etiquetas": [
+   "sakura",
+   "sakura-eve",
+   "pelo-rosa",
+   "de-frente",
+   "expresiones",
+   "poses",
+   "capa",
+   "espalda",
+   "correr",
+   "carril",
+   "capa"
+  ],
+  "uso": "Pose de frente para diálogos y escenas · 113×177 px · PNG con WebP · cara no visible"
+ },
+ "assets/characters/heroe_azul_expresiones/base/heroe_azul_base_01_neutral": {
+  "nombre": "Héroe azul · Neutral serio",
+  "descripcion": "Ninja de pelo azul con mechón rojo, banda ninja plateada con símbolo dorado, bufanda y capa rojas, armadura plateada, traje azul marino y dos katanas a la espalda. De pie, brazos a los lados, ceño serio, con dos katanas a la espalda. Pendiente de confirmar a qué personaje corresponde.",
+  "etiquetas": [
+   "heroe-azul",
+   "pelo-azul",
+   "de-frente",
+   "expresiones",
+   "poses",
+   "pendiente",
+   "reposo"
+  ],
+  "uso": "Pose de frente · 257×493 px · PNG con WebP"
+ },
+ "assets/characters/heroe_azul_expresiones/base/heroe_azul_base_02_saluda": {
+  "nombre": "Héroe azul · Saluda",
+  "descripcion": "Ninja de pelo azul con mechón rojo, banda ninja plateada con símbolo dorado, bufanda y capa rojas, armadura plateada, traje azul marino y dos katanas a la espalda. Levanta la mano abierta para saludar sonriendo. Pendiente de confirmar a qué personaje corresponde.",
+  "etiquetas": [
+   "heroe-azul",
+   "pelo-azul",
+   "de-frente",
+   "expresiones",
+   "poses",
+   "pendiente",
+   "saludo"
+  ],
+  "uso": "Pose de frente · 267×493 px · PNG con WebP"
+ },
+ "assets/characters/heroe_azul_expresiones/base/heroe_azul_base_03_senala": {
+  "nombre": "Héroe azul · Señala",
+  "descripcion": "Ninja de pelo azul con mechón rojo, banda ninja plateada con símbolo dorado, bufanda y capa rojas, armadura plateada, traje azul marino y dos katanas a la espalda. Apunta con el dedo al frente y sonríe. Pendiente de confirmar a qué personaje corresponde.",
+  "etiquetas": [
+   "heroe-azul",
+   "pelo-azul",
+   "de-frente",
+   "expresiones",
+   "poses",
+   "pendiente",
+   "señalar",
+   "aviso"
+  ],
+  "uso": "Pose de frente · 259×492 px · PNG con WebP"
+ },
+ "assets/characters/heroe_azul_expresiones/base/heroe_azul_base_04_invita": {
+  "nombre": "Héroe azul · Mano abierta",
+  "descripcion": "Ninja de pelo azul con mechón rojo, banda ninja plateada con símbolo dorado, bufanda y capa rojas, armadura plateada, traje azul marino y dos katanas a la espalda. Extiende una mano abierta, como invitando o explicando. Pendiente de confirmar a qué personaje corresponde.",
+  "etiquetas": [
+   "heroe-azul",
+   "pelo-azul",
+   "de-frente",
+   "expresiones",
+   "poses",
+   "pendiente",
+   "explicar",
+   "invitar"
+  ],
+  "uso": "Pose de frente · 250×490 px · PNG con WebP"
+ },
+ "assets/characters/heroe_azul_expresiones/base/heroe_azul_base_05_piensa": {
+  "nombre": "Héroe azul · Piensa",
+  "descripcion": "Ninja de pelo azul con mechón rojo, banda ninja plateada con símbolo dorado, bufanda y capa rojas, armadura plateada, traje azul marino y dos katanas a la espalda. Mano en la barbilla, mirada de reojo. Pendiente de confirmar a qué personaje corresponde.",
+  "etiquetas": [
+   "heroe-azul",
+   "pelo-azul",
+   "de-frente",
+   "expresiones",
+   "poses",
+   "pendiente",
+   "pensar",
+   "duda"
+  ],
+  "uso": "Pose de frente · 266×490 px · PNG con WebP"
+ },
+ "assets/characters/heroe_azul_expresiones/base/heroe_azul_base_06_sorprendido": {
+  "nombre": "Héroe azul · Sorprendido",
+  "descripcion": "Ninja de pelo azul con mechón rojo, banda ninja plateada con símbolo dorado, bufanda y capa rojas, armadura plateada, traje azul marino y dos katanas a la espalda. Manos abiertas a los lados y boca abierta de sorpresa. Pendiente de confirmar a qué personaje corresponde.",
+  "etiquetas": [
+   "heroe-azul",
+   "pelo-azul",
+   "de-frente",
+   "expresiones",
+   "poses",
+   "pendiente",
+   "sorpresa"
+  ],
+  "uso": "Pose de frente · 279×486 px · PNG con WebP"
+ },
+ "assets/characters/heroe_azul_expresiones/base/heroe_azul_base_07_saludo_nervioso": {
+  "nombre": "Héroe azul · Saludo nervioso",
+  "descripcion": "Ninja de pelo azul con mechón rojo, banda ninja plateada con símbolo dorado, bufanda y capa rojas, armadura plateada, traje azul marino y dos katanas a la espalda. Brazo levantado a la cabeza con una gota de sudor. Pendiente de confirmar a qué personaje corresponde.",
+  "etiquetas": [
+   "heroe-azul",
+   "pelo-azul",
+   "de-frente",
+   "expresiones",
+   "poses",
+   "pendiente",
+   "nervios",
+   "sudor"
+  ],
+  "uso": "Pose de frente · 267×487 px · PNG con WebP"
+ },
+ "assets/characters/heroe_azul_expresiones/base/heroe_azul_base_08_alegre_punio": {
+  "nombre": "Héroe azul · Alegre con el puño en alto",
+  "descripcion": "Ninja de pelo azul con mechón rojo, banda ninja plateada con símbolo dorado, bufanda y capa rojas, armadura plateada, traje azul marino y dos katanas a la espalda. Ojos cerrados, risa y puño levantado. Pendiente de confirmar a qué personaje corresponde.",
+  "etiquetas": [
+   "heroe-azul",
+   "pelo-azul",
+   "de-frente",
+   "expresiones",
+   "poses",
+   "pendiente",
+   "alegria",
+   "celebrar"
+  ],
+  "uso": "Pose de frente · 258×492 px · PNG con WebP"
+ },
+ "assets/characters/heroe_azul_expresiones/base/heroe_azul_base_09_brazos_cruzados": {
+  "nombre": "Héroe azul · Brazos cruzados",
+  "descripcion": "Ninja de pelo azul con mechón rojo, banda ninja plateada con símbolo dorado, bufanda y capa rojas, armadura plateada, traje azul marino y dos katanas a la espalda. Serio con los brazos cruzados y mirada de reojo. Pendiente de confirmar a qué personaje corresponde.",
+  "etiquetas": [
+   "heroe-azul",
+   "pelo-azul",
+   "de-frente",
+   "expresiones",
+   "poses",
+   "pendiente",
+   "serio",
+   "espera"
+  ],
+  "uso": "Pose de frente · 243×487 px · PNG con WebP"
+ },
+ "assets/characters/heroe_azul_expresiones/base/heroe_azul_base_10_pulgar_guino": {
+  "nombre": "Héroe azul · Pulgar arriba y guiño",
+  "descripcion": "Ninja de pelo azul con mechón rojo, banda ninja plateada con símbolo dorado, bufanda y capa rojas, armadura plateada, traje azul marino y dos katanas a la espalda. Pulgar levantado, guiño y mano en la cadera. Pendiente de confirmar a qué personaje corresponde.",
+  "etiquetas": [
+   "heroe-azul",
+   "pelo-azul",
+   "de-frente",
+   "expresiones",
+   "poses",
+   "pendiente",
+   "aprobacion",
+   "guino"
+  ],
+  "uso": "Pose de frente · 260×488 px · PNG con WebP"
  }
 }
