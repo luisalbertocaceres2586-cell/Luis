@@ -28,7 +28,7 @@
   function posicionar(start) {
     var w = start.offsetWidth, h = start.offsetHeight;
     if (!plaque || !w || !h) return;
-    var H = Math.round(h * 2.5);                       // alto del marco
+    var H = Math.round(h * 2);                       // alto del marco
     var cap = Math.round(110 * H / 183);               // ancho de los adornos de los extremos (proporción original)
     var W = Math.min(w + Math.round(cap * 1.1), window.innerWidth - 8);
     var left = Math.round(start.offsetLeft + w / 2 - W / 2);

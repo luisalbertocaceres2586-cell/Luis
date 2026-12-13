@@ -41,15 +41,23 @@ HEROES.forEach(h=>{
   h.el=b;b.addEventListener('click',()=>pick(h.id));
 });
 const bottom=mk('div','m26-bottom',root);
+/* tarjeta del jugador (cuenta): su propio sitio, fuera de la columna del botón JUGAR, para que el marco dorado nunca la tape */
+const cuenta=document.createElement('div');cuenta.className='m26-cuenta';cuenta.id='m26Cuenta';
+/* Computador/tablet horizontal: la tarjeta va en la esquina de la pantalla (fuera de #m26, que tiene perspective y rompería el position:fixed).
+   Celular y pantallas angostas: va sobre el botón JUGAR, dentro del flujo. Se recoloca si cambia el tamaño de la ventana. */
+const mqEsquina=window.matchMedia('(min-width:900px) and (min-height:521px)');
+function ubicarCuenta(){if(mqEsquina.matches){if(cuenta.parentNode!==S0)S0.appendChild(cuenta);}else if(cuenta.parentNode!==bottom)bottom.insertBefore(cuenta,bottom.firstChild);}
+ubicarCuenta();(mqEsquina.addEventListener?mqEsquina.addEventListener('change',ubicarCuenta):mqEsquina.addListener(ubicarCuenta));
 const play=mk('div','m26-play',bottom);play.id='m26Play';
 const dock=mk('div','m26-dock',bottom);
 
 /* botón JUGAR: se conserva el elemento (y sus eventos), solo cambia su cara */
 const start=document.getElementById('btnStart');
 if(start){start.removeAttribute('style');start.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg><span class="lb">JUGAR</span>';start.setAttribute('aria-label','Jugar');play.appendChild(start);}
-['btnCont','pfChip'].forEach(id=>{const e=document.getElementById(id);if(e)play.insertBefore(e,start||null);});
-/* si "¿Quién juega?" crea su ficha después, que quede junto al botón */
-new MutationObserver(()=>{const pf=document.getElementById('pfChip');if(pf&&start&&pf.parentNode!==play)play.insertBefore(pf,start);}).observe(S0,{childList:true,subtree:true});
+{const e=document.getElementById('btnCont');if(e)play.insertBefore(e,start||null);}
+{const e=document.getElementById('pfChip');if(e)cuenta.appendChild(e);}
+/* si "¿Quién juega?" crea su ficha después, que quede en la tarjeta del jugador */
+new MutationObserver(()=>{const pf=document.getElementById('pfChip');if(pf&&pf.parentNode!==cuenta)cuenta.appendChild(pf);}).observe(S0,{childList:true,subtree:true});
 
 /* dock de iconos con los botones originales (conservan sus eventos) */
 const DOCK=[['btnLb','🏆','Ranking'],['achievementsButton','🏅','Logros'],['[onclick="showReport()"]','📊','Reporte'],['btnMuteMenu','🔊','Sonido'],['[onclick="showS(5)"]','ℹ️','Créditos']];
