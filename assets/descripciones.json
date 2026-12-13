@@ -20556,5 +20556,353 @@
    "guino"
   ],
   "uso": "Pose de frente · 260×488 px · PNG con WebP"
+ },
+ "assets/characters/heroe_azul_expresiones/combate/heroe_azul_combate_01_espada_en_guardia": {
+  "nombre": "Héroe azul · Espada en guardia",
+  "descripcion": "Ninja de pelo lavanda-plateado en pinchos, ojos naranjas, banda ninja plateada, bufanda y capa rojas, armadura azul marino con detalles dorados y katana. Katana baja en diagonal a la derecha y mirada seria; pose de espera antes de atacar. Muy probablemente Antarez (pendiente de confirmar).",
+  "etiquetas": [
+   "heroe-azul",
+   "antarez-probable",
+   "pelo-plateado",
+   "espada",
+   "de-frente",
+   "combate",
+   "poses",
+   "guardia",
+   "espada"
+  ],
+  "uso": "Pose de combate de frente · 295×451 px · PNG con WebP · cerrada"
+ },
+ "assets/characters/heroe_azul_expresiones/combate/heroe_azul_combate_02_tajo_de_fuego": {
+  "nombre": "Héroe azul · Tajo de fuego",
+  "descripcion": "Ninja de pelo lavanda-plateado en pinchos, ojos naranjas, banda ninja plateada, bufanda y capa rojas, armadura azul marino con detalles dorados y katana. Grita con la katana envuelta en llamas naranjas, chispas alrededor. Muy probablemente Antarez (pendiente de confirmar).",
+  "etiquetas": [
+   "heroe-azul",
+   "antarez-probable",
+   "pelo-plateado",
+   "espada",
+   "de-frente",
+   "combate",
+   "poses",
+   "fuego",
+   "espada",
+   "elemento",
+   "ataque"
+  ],
+  "uso": "Pose de combate de frente · 290×449 px · PNG con WebP · abierta"
+ },
+ "assets/characters/heroe_azul_expresiones/combate/heroe_azul_combate_03_corte_ardiente": {
+  "nombre": "Héroe azul · Corte ardiente",
+  "descripcion": "Ninja de pelo lavanda-plateado en pinchos, ojos naranjas, banda ninja plateada, bufanda y capa rojas, armadura azul marino con detalles dorados y katana. Paso al frente con una enorme estela de fuego en un tajo horizontal. Muy probablemente Antarez (pendiente de confirmar).",
+  "etiquetas": [
+   "heroe-azul",
+   "antarez-probable",
+   "pelo-plateado",
+   "espada",
+   "de-frente",
+   "combate",
+   "poses",
+   "fuego",
+   "tajo",
+   "ataque-especial"
+  ],
+  "uso": "Pose de combate de frente · 295×455 px · PNG con WebP · abierta"
+ },
+ "assets/characters/heroe_azul_expresiones/combate/heroe_azul_combate_04_tajo_de_viento": {
+  "nombre": "Héroe azul · Tajo de viento",
+  "descripcion": "Ninja de pelo lavanda-plateado en pinchos, ojos naranjas, banda ninja plateada, bufanda y capa rojas, armadura azul marino con detalles dorados y katana. Remolino de viento verde con hojas girando alrededor de la espada. Muy probablemente Antarez (pendiente de confirmar).",
+  "etiquetas": [
+   "heroe-azul",
+   "antarez-probable",
+   "pelo-plateado",
+   "espada",
+   "de-frente",
+   "combate",
+   "poses",
+   "viento",
+   "espada",
+   "elemento",
+   "ataque"
+  ],
+  "uso": "Pose de combate de frente · 319×447 px · PNG con WebP · cerrada"
+ },
+ "assets/characters/heroe_azul_expresiones/combate/heroe_azul_combate_05_espada_relampago": {
+  "nombre": "Héroe azul · Espada relámpago",
+  "descripcion": "Ninja de pelo lavanda-plateado en pinchos, ojos naranjas, banda ninja plateada, bufanda y capa rojas, armadura azul marino con detalles dorados y katana. Katana cubierta de rayos azules; mirada seria y rayos que suben por el cuerpo. Muy probablemente Antarez (pendiente de confirmar).",
+  "etiquetas": [
+   "heroe-azul",
+   "antarez-probable",
+   "pelo-plateado",
+   "espada",
+   "de-frente",
+   "combate",
+   "poses",
+   "rayo",
+   "espada",
+   "elemento"
+  ],
+  "uso": "Pose de combate de frente · 267×448 px · PNG con WebP · cerrada"
+ },
+ "assets/characters/heroe_azul_expresiones/combate/heroe_azul_combate_06_corte_rayo": {
+  "nombre": "Héroe azul · Corte de rayo",
+  "descripcion": "Ninja de pelo lavanda-plateado en pinchos, ojos naranjas, banda ninja plateada, bufanda y capa rojas, armadura azul marino con detalles dorados y katana. Agachado con un gran tajo azul eléctrico que cruza la pantalla. Muy probablemente Antarez (pendiente de confirmar).",
+  "etiquetas": [
+   "heroe-azul",
+   "antarez-probable",
+   "pelo-plateado",
+   "espada",
+   "de-frente",
+   "combate",
+   "poses",
+   "rayo",
+   "tajo",
+   "ataque-especial"
+  ],
+  "uso": "Pose de combate de frente · 288×437 px · PNG con WebP · abierta"
+ },
+ "assets/characters/heroe_azul_expresiones/combate/heroe_azul_combate_07_salto_con_espada": {
+  "nombre": "Héroe azul · Salto con espada",
+  "descripcion": "Ninja de pelo lavanda-plateado en pinchos, ojos naranjas, banda ninja plateada, bufanda y capa rojas, armadura azul marino con detalles dorados y katana. Salta con la katana levantada hacia atrás y un puño adelantado. Muy probablemente Antarez (pendiente de confirmar).",
+  "etiquetas": [
+   "heroe-azul",
+   "antarez-probable",
+   "pelo-plateado",
+   "espada",
+   "de-frente",
+   "combate",
+   "poses",
+   "salto",
+   "espada",
+   "ataque"
+  ],
+  "uso": "Pose de combate de frente · 320×388 px · PNG con WebP · abierta"
+ },
+ "assets/characters/heroe_azul_expresiones/combate/heroe_azul_combate_08_carrera": {
+  "nombre": "Héroe azul · Carrera",
+  "descripcion": "Ninja de pelo lavanda-plateado en pinchos, ojos naranjas, banda ninja plateada, bufanda y capa rojas, armadura azul marino con detalles dorados y katana. Corre hacia la cámara con los puños cerrados y gritando. Muy probablemente Antarez (pendiente de confirmar).",
+  "etiquetas": [
+   "heroe-azul",
+   "antarez-probable",
+   "pelo-plateado",
+   "espada",
+   "de-frente",
+   "combate",
+   "poses",
+   "correr",
+   "carga"
+  ],
+  "uso": "Pose de combate de frente · 285×455 px · PNG con WebP · abierta"
+ },
+ "assets/characters/heroe_azul_expresiones/combate/heroe_azul_combate_09_espadas_cruzadas": {
+  "nombre": "Héroe azul · Espadas cruzadas",
+  "descripcion": "Ninja de pelo lavanda-plateado en pinchos, ojos naranjas, banda ninja plateada, bufanda y capa rojas, armadura azul marino con detalles dorados y katana. Cruza dos hojas frente al pecho en defensa; mirada seria. Muy probablemente Antarez (pendiente de confirmar).",
+  "etiquetas": [
+   "heroe-azul",
+   "antarez-probable",
+   "pelo-plateado",
+   "espada",
+   "de-frente",
+   "combate",
+   "poses",
+   "defensa",
+   "espada",
+   "bloqueo"
+  ],
+  "uso": "Pose de combate de frente · 298×445 px · PNG con WebP · cerrada"
+ },
+ "assets/characters/heroe_azul_expresiones/combate/heroe_azul_combate_10_victoria_punio": {
+  "nombre": "Héroe azul · Victoria con el puño en alto",
+  "descripcion": "Ninja de pelo lavanda-plateado en pinchos, ojos naranjas, banda ninja plateada, bufanda y capa rojas, armadura azul marino con detalles dorados y katana. Puño al aire, ojos cerrados y risa tras ganar. Muy probablemente Antarez (pendiente de confirmar).",
+  "etiquetas": [
+   "heroe-azul",
+   "antarez-probable",
+   "pelo-plateado",
+   "espada",
+   "de-frente",
+   "combate",
+   "poses",
+   "victoria",
+   "celebrar"
+  ],
+  "uso": "Pose de combate de frente · 269×457 px · PNG con WebP · abierta"
+ },
+ "assets/characters/villain_expresiones/base/mago_caos_01_neutral_libro": {
+  "nombre": "Mago del Caos chibi · Neutral con libro",
+  "descripcion": "Mago del Caos (versión chibi): capucha negra con cuernos dorados y gema morada, ojos naranjas brillantes, capa negra y morada con llamas, libro de hechizos. De pie con el libro de hechizos bajo el brazo; ojos naranjas brillando bajo la capucha y sonrisa de lado.",
+  "etiquetas": [
+   "mago-del-caos",
+   "villano",
+   "jefe",
+   "capucha",
+   "morado",
+   "de-frente",
+   "expresiones",
+   "poses",
+   "reposo",
+   "libro"
+  ],
+  "uso": "Pose de villano de frente para diálogos y jefe · 277×455 px · PNG con WebP · cerrada"
+ },
+ "assets/characters/villain_expresiones/base/mago_caos_02_rie_colmillos": {
+  "nombre": "Mago del Caos chibi · Ríe mostrando colmillos",
+  "descripcion": "Mago del Caos (versión chibi): capucha negra con cuernos dorados y gema morada, ojos naranjas brillantes, capa negra y morada con llamas, libro de hechizos. Mano abierta hacia delante y risa con colmillos; llamas moradas a los lados.",
+  "etiquetas": [
+   "mago-del-caos",
+   "villano",
+   "jefe",
+   "capucha",
+   "morado",
+   "de-frente",
+   "expresiones",
+   "poses",
+   "risa",
+   "burla",
+   "amenaza"
+  ],
+  "uso": "Pose de villano de frente para diálogos y jefe · 285×439 px · PNG con WebP · abierta"
+ },
+ "assets/characters/villain_expresiones/base/mago_caos_03_senala": {
+  "nombre": "Mago del Caos chibi · Señala al frente",
+  "descripcion": "Mago del Caos (versión chibi): capucha negra con cuernos dorados y gema morada, ojos naranjas brillantes, capa negra y morada con llamas, libro de hechizos. Señala con el dedo a la cámara, con llamas moradas y mirada amenazante.",
+  "etiquetas": [
+   "mago-del-caos",
+   "villano",
+   "jefe",
+   "capucha",
+   "morado",
+   "de-frente",
+   "expresiones",
+   "poses",
+   "señalar",
+   "amenaza",
+   "aviso"
+  ],
+  "uso": "Pose de villano de frente para diálogos y jefe · 282×448 px · PNG con WebP · cerrada"
+ },
+ "assets/characters/villain_expresiones/base/mago_caos_04_orbe_magico": {
+  "nombre": "Mago del Caos chibi · Orbe mágico",
+  "descripcion": "Mago del Caos (versión chibi): capucha negra con cuernos dorados y gema morada, ojos naranjas brillantes, capa negra y morada con llamas, libro de hechizos. Extiende la mano con un orbe rosa de energía y llamas moradas alrededor.",
+  "etiquetas": [
+   "mago-del-caos",
+   "villano",
+   "jefe",
+   "capucha",
+   "morado",
+   "de-frente",
+   "expresiones",
+   "poses",
+   "magia",
+   "ataque",
+   "orbe"
+  ],
+  "uso": "Pose de villano de frente para diálogos y jefe · 320×451 px · PNG con WebP · cerrada"
+ },
+ "assets/characters/villain_expresiones/base/mago_caos_05_lee_libro_llamas": {
+  "nombre": "Mago del Caos chibi · Lee el libro con llamas",
+  "descripcion": "Mago del Caos (versión chibi): capucha negra con cuernos dorados y gema morada, ojos naranjas brillantes, capa negra y morada con llamas, libro de hechizos. Lee un libro abierto mientras llamas moradas suben desde las páginas.",
+  "etiquetas": [
+   "mago-del-caos",
+   "villano",
+   "jefe",
+   "capucha",
+   "morado",
+   "de-frente",
+   "expresiones",
+   "poses",
+   "libro",
+   "hechizo",
+   "invocar"
+  ],
+  "uso": "Pose de villano de frente para diálogos y jefe · 255×445 px · PNG con WebP · cerrada"
+ },
+ "assets/characters/villain_expresiones/base/mago_caos_06_invoca_brazos_arriba": {
+  "nombre": "Mago del Caos chibi · Invoca con los brazos arriba",
+  "descripcion": "Mago del Caos (versión chibi): capucha negra con cuernos dorados y gema morada, ojos naranjas brillantes, capa negra y morada con llamas, libro de hechizos. Brazos alzados y grito; columnas de fuego morado a ambos lados.",
+  "etiquetas": [
+   "mago-del-caos",
+   "villano",
+   "jefe",
+   "capucha",
+   "morado",
+   "de-frente",
+   "expresiones",
+   "poses",
+   "invocar",
+   "poder",
+   "ataque-especial"
+  ],
+  "uso": "Pose de villano de frente para diálogos y jefe · 335×443 px · PNG con WebP · abierta"
+ },
+ "assets/characters/villain_expresiones/base/mago_caos_07_asustado": {
+  "nombre": "Mago del Caos chibi · Asustado",
+  "descripcion": "Mago del Caos (versión chibi): capucha negra con cuernos dorados y gema morada, ojos naranjas brillantes, capa negra y morada con llamas, libro de hechizos. Ojos amarillos muy abiertos y boca abierta, sujeta el libro contra el pecho.",
+  "etiquetas": [
+   "mago-del-caos",
+   "villano",
+   "jefe",
+   "capucha",
+   "morado",
+   "de-frente",
+   "expresiones",
+   "poses",
+   "susto",
+   "sorpresa",
+   "dano"
+  ],
+  "uso": "Pose de villano de frente para diálogos y jefe · 260×408 px · PNG con WebP · abierta"
+ },
+ "assets/characters/villain_expresiones/base/mago_caos_08_golpea_el_suelo": {
+  "nombre": "Mago del Caos chibi · Golpea el suelo",
+  "descripcion": "Mago del Caos (versión chibi): capucha negra con cuernos dorados y gema morada, ojos naranjas brillantes, capa negra y morada con llamas, libro de hechizos. Agachado con dientes apretados golpea el suelo y estalla energía morada.",
+  "etiquetas": [
+   "mago-del-caos",
+   "villano",
+   "jefe",
+   "capucha",
+   "morado",
+   "de-frente",
+   "expresiones",
+   "poses",
+   "golpe",
+   "onda",
+   "ataque"
+  ],
+  "uso": "Pose de villano de frente para diálogos y jefe · 302×400 px · PNG con WebP · cerrada"
+ },
+ "assets/characters/villain_expresiones/base/mago_caos_09_se_cubre_con_capa": {
+  "nombre": "Mago del Caos chibi · Se cubre con la capa",
+  "descripcion": "Mago del Caos (versión chibi): capucha negra con cuernos dorados y gema morada, ojos naranjas brillantes, capa negra y morada con llamas, libro de hechizos. Se envuelve en la capa y la capucha; solo asoman los ojos rojos.",
+  "etiquetas": [
+   "mago-del-caos",
+   "villano",
+   "jefe",
+   "capucha",
+   "morado",
+   "de-frente",
+   "expresiones",
+   "poses",
+   "defensa",
+   "capa",
+   "proteger"
+  ],
+  "uso": "Pose de villano de frente para diálogos y jefe · 289×427 px · PNG con WebP · cerrada"
+ },
+ "assets/characters/villain_expresiones/base/mago_caos_10_derrotado_con_libro": {
+  "nombre": "Mago del Caos chibi · Derrotado junto al libro",
+  "descripcion": "Mago del Caos (versión chibi): capucha negra con cuernos dorados y gema morada, ojos naranjas brillantes, capa negra y morada con llamas, libro de hechizos. Cae encogido bajo la capucha con el libro de hechizos a un lado.",
+  "etiquetas": [
+   "mago-del-caos",
+   "villano",
+   "jefe",
+   "capucha",
+   "morado",
+   "de-frente",
+   "expresiones",
+   "poses",
+   "derrota",
+   "caido",
+   "fin-de-jefe"
+  ],
+  "uso": "Pose de villano de frente para diálogos y jefe · 299×305 px · PNG con WebP · no-visible"
  }
 }

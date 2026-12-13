@@ -1,5 +1,5 @@
 {
- "descripcion": "Héroe de pelo azul con mechón rojo, bufanda roja, armadura plateada y dos katanas a la espalda, de frente (10 poses). Pendiente de confirmar a qué personaje corresponde.",
+ "descripcion": "Héroe de pelo azul/plateado con banda ninja, bufanda y capa rojas, armadura y dos katanas. \"poses\" = hoja base de 10 poses (pelo azul con mechón rojo); \"combate\" = 10 poses con espada y efectos de fuego, viento y rayo (pelo lavanda-plateado, ojos naranjas). Muy probablemente es Antarez; pendiente de confirmar.",
  "poses": [
   {
    "id": "azul_01",
@@ -127,6 +127,147 @@
    ],
    "ancho": 260,
    "alto": 488
+  }
+ ],
+ "combate": [
+  {
+   "id": "heroe_azul_combate_01",
+   "archivo": "combate/heroe_azul_combate_01_espada_en_guardia",
+   "nombre": "Espada en guardia",
+   "descripcion": "Katana baja en diagonal a la derecha y mirada seria; pose de espera antes de atacar.",
+   "boca": "cerrada",
+   "etiquetas": [
+    "guardia",
+    "espada"
+   ],
+   "ancho": 295,
+   "alto": 451
+  },
+  {
+   "id": "heroe_azul_combate_02",
+   "archivo": "combate/heroe_azul_combate_02_tajo_de_fuego",
+   "nombre": "Tajo de fuego",
+   "descripcion": "Grita con la katana envuelta en llamas naranjas, chispas alrededor.",
+   "boca": "abierta",
+   "etiquetas": [
+    "fuego",
+    "espada",
+    "elemento",
+    "ataque"
+   ],
+   "ancho": 290,
+   "alto": 449
+  },
+  {
+   "id": "heroe_azul_combate_03",
+   "archivo": "combate/heroe_azul_combate_03_corte_ardiente",
+   "nombre": "Corte ardiente",
+   "descripcion": "Paso al frente con una enorme estela de fuego en un tajo horizontal.",
+   "boca": "abierta",
+   "etiquetas": [
+    "fuego",
+    "tajo",
+    "ataque-especial"
+   ],
+   "ancho": 295,
+   "alto": 455
+  },
+  {
+   "id": "heroe_azul_combate_04",
+   "archivo": "combate/heroe_azul_combate_04_tajo_de_viento",
+   "nombre": "Tajo de viento",
+   "descripcion": "Remolino de viento verde con hojas girando alrededor de la espada.",
+   "boca": "cerrada",
+   "etiquetas": [
+    "viento",
+    "espada",
+    "elemento",
+    "ataque"
+   ],
+   "ancho": 319,
+   "alto": 447
+  },
+  {
+   "id": "heroe_azul_combate_05",
+   "archivo": "combate/heroe_azul_combate_05_espada_relampago",
+   "nombre": "Espada relámpago",
+   "descripcion": "Katana cubierta de rayos azules; mirada seria y rayos que suben por el cuerpo.",
+   "boca": "cerrada",
+   "etiquetas": [
+    "rayo",
+    "espada",
+    "elemento"
+   ],
+   "ancho": 267,
+   "alto": 448
+  },
+  {
+   "id": "heroe_azul_combate_06",
+   "archivo": "combate/heroe_azul_combate_06_corte_rayo",
+   "nombre": "Corte de rayo",
+   "descripcion": "Agachado con un gran tajo azul eléctrico que cruza la pantalla.",
+   "boca": "abierta",
+   "etiquetas": [
+    "rayo",
+    "tajo",
+    "ataque-especial"
+   ],
+   "ancho": 288,
+   "alto": 437
+  },
+  {
+   "id": "heroe_azul_combate_07",
+   "archivo": "combate/heroe_azul_combate_07_salto_con_espada",
+   "nombre": "Salto con espada",
+   "descripcion": "Salta con la katana levantada hacia atrás y un puño adelantado.",
+   "boca": "abierta",
+   "etiquetas": [
+    "salto",
+    "espada",
+    "ataque"
+   ],
+   "ancho": 320,
+   "alto": 388
+  },
+  {
+   "id": "heroe_azul_combate_08",
+   "archivo": "combate/heroe_azul_combate_08_carrera",
+   "nombre": "Carrera",
+   "descripcion": "Corre hacia la cámara con los puños cerrados y gritando.",
+   "boca": "abierta",
+   "etiquetas": [
+    "correr",
+    "carga"
+   ],
+   "ancho": 285,
+   "alto": 455
+  },
+  {
+   "id": "heroe_azul_combate_09",
+   "archivo": "combate/heroe_azul_combate_09_espadas_cruzadas",
+   "nombre": "Espadas cruzadas",
+   "descripcion": "Cruza dos hojas frente al pecho en defensa; mirada seria.",
+   "boca": "cerrada",
+   "etiquetas": [
+    "defensa",
+    "espada",
+    "bloqueo"
+   ],
+   "ancho": 298,
+   "alto": 445
+  },
+  {
+   "id": "heroe_azul_combate_10",
+   "archivo": "combate/heroe_azul_combate_10_victoria_punio",
+   "nombre": "Victoria con el puño en alto",
+   "descripcion": "Puño al aire, ojos cerrados y risa tras ganar.",
+   "boca": "abierta",
+   "etiquetas": [
+    "victoria",
+    "celebrar"
+   ],
+   "ancho": 269,
+   "alto": 457
   }
  ]
 }

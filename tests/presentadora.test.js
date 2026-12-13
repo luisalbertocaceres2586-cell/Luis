@@ -29,6 +29,16 @@ ok('el héroe azul (10 poses) está guardado con su lista', () => {
   assert.strictEqual(a.poses.length, 10);
   a.poses.forEach(p => assert.ok(fs.existsSync(path.join(raiz, 'assets/characters/heroe_azul_expresiones/' + p.archivo + '.webp'))));
 });
+ok('héroe azul (combate) y Mago del Caos chibi: 10 poses cada uno, con PNG, WebP y descripción', () => {
+  const d = JSON.parse(leer('assets/descripciones.json'));
+  const h = JSON.parse(leer('assets/characters/heroe_azul_expresiones/poses.json'));
+  const v = JSON.parse(leer('assets/characters/villain_expresiones/poses.json'));
+  assert.strictEqual(h.combate.length, 10); assert.strictEqual(v.poses.length, 10);
+  [['assets/characters/heroe_azul_expresiones/', h.combate], ['assets/characters/villain_expresiones/', v.poses]].forEach(([ruta, lista]) => lista.forEach(p => {
+    ['.png', '.webp'].forEach(e => assert.ok(fs.existsSync(path.join(raiz, ruta + p.archivo + e)), 'falta ' + p.archivo + e));
+    assert.ok(p.nombre && p.descripcion.length > 15, p.id); assert.ok(d[ruta + p.archivo], 'sin descripción en el banco: ' + p.id);
+  }));
+});
 ok('todas las poses están descritas en el banco (descripciones.json)', () => {
   const d = JSON.parse(leer('assets/descripciones.json'));
   todas.forEach(p => assert.ok(d[R + p.archivo] && d[R + p.archivo].descripcion.length > 40, p.id));
