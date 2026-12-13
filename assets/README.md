@@ -11,13 +11,12 @@ así que puedes agregar sprites sin hacerlo más pesado.
 ```
 assets/
 ├── characters/          Personajes animados (cada carpeta trae su manifest.js con anclas y grupos)
-│   ├── sakura/          carrera 14 · reposo · ataque · golpe · caída · sprint/salto/agachado (cuadros de carrera)
-│   ├── kage/            carrera 15 · reposo · ataque · golpe · caída
+│   ├── sakura_assets/   Sakura Eve (pelo rosa/violeta): 10 hojas × 10 cuadros + frames_juego
 │   └── villain/         Mago del Caos: caminata (25 cuadros) + portrait.png (ilustración grande)
 ├── ui/
-│   ├── hud/             HUD nuevo: marcos, barra de vida, retratos (2 héroes × 4 estados), iconos, animados, progreso, efectos del héroe, bordes de peligro (cada subcarpeta trae su LEEME.md)
+│   ├── hud/             HUD nuevo: marcos, barra de vida, retratos (Sakura y Antarez × 4 estados), iconos, animados, progreso, efectos del héroe, bordes de peligro (cada subcarpeta trae su LEEME.md)
 │   ├── poderes/         29 íconos de poderes (insignias de 256 px)
-│   ├── select/          retratos del selector de personajes (3 pares de arte: ?sel=1|2|3)
+│   ├── select/          retratos del selector de personajes (solo Antarez; el selector de Sakura se retiró)
 │   └── intro/           paneles opcionales de la intro (panel_1.jpg … panel_3.jpg)
 ├── effects/             efectos de impacto del meteorito: explosiones, anillos, grietas, cráter, humo, rocas, haz de luz (fuego · hielo · magia)
 ├── environment/         214 sprites de entornos + catalog.json / catalog.js

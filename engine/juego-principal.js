@@ -321,9 +321,9 @@ const _SPR_B64={
   'en_cloud_enemy':'assets/embebidas/97ed4d5029.png',
   'en_thunder_enemy':'assets/embebidas/9db606382b.png',
   // Criaturas nuevas (assets/nivel1/enemigos, enemigos_extra y nivel2/enemigos) en lugar de las anteriores
-  'en_buzzy':'assets/nivel1/enemigos_extra/escarabajo_cristal.png',
-  'en_koopa':'assets/nivel1/enemigos_extra/kappa.png',
-  'en_tubeGoomba':'assets/nivel1/enemigos/ninja_sombra.png',
+  'en_escarabajo':'assets/nivel1/enemigos_extra/escarabajo_cristal.png',
+  'en_kappa':'assets/nivel1/enemigos_extra/kappa.png',
+  'en_sombra':'assets/nivel1/enemigos/ninja_sombra.png',
   'en_rana':'assets/nivel1/enemigos_extra/rana_gigante.png',
   'en_serpiente':'assets/nivel1/enemigos_extra/serpiente_cueva.png',
   'en_zorro':'assets/nivel1/enemigos_extra/zorro_fuego.png',
@@ -349,9 +349,9 @@ const SPR={};
 for(const _k in _SPR_B64) SPR[_k]=_img(_SPR_B64[_k]);
 const EN3={ghost:SPR.en_ghost,skeleton:SPR.en_skeleton,robot:SPR.en_robot,ufo:SPR.en_ufo,fish:SPR.en_fish,
   jellyfish:SPR.en_jellyfish,snowball:SPR.en_snowball,fireling:SPR.en_fireling,cloud_enemy:SPR.en_cloud_enemy,
-  thunder_enemy:SPR.en_thunder_enemy,buzzy:SPR.en_buzzy,koopa:SPR.en_koopa,tubeGoomba:SPR.en_tubeGoomba,
+  thunder_enemy:SPR.en_thunder_enemy,escarabajo:SPR.en_escarabajo,kappa:SPR.en_kappa,sombra:SPR.en_sombra,
   rana:SPR.en_rana,serpiente:SPR.en_serpiente,zorro:SPR.en_zorro,tengu:SPR.en_tengu,guardia:SPR.en_guardia,escorpion:SPR.en_escorpion};
-const EN3_FACES_RIGHT={fish:true,koopa:true,rana:true,serpiente:true,tengu:true,escorpion:true};            // el resto mira de frente
+const EN3_FACES_RIGHT={fish:true,kappa:true,rana:true,serpiente:true,tengu:true,escorpion:true};            // el resto mira de frente
 const EN3_FLOAT={ghost:1,ufo:1,jellyfish:1,cloud_enemy:1,thunder_enemy:1,fireling:1,tengu:1};
 const BOSS_BY_GOAL={crypt:3,storm:4,galaxy:5,hell:6,throne:7};     // jefe normal=1, épico=2 como respaldo
 const _METEOR_SPR=['fx_comet_orange1','fx_comet_orange2','fx_comet_blue','fx_comet_purple1','fx_comet_purple2'];
@@ -709,7 +709,7 @@ const NJ = {
     vanish:false
   }
 };
-// ── AREA 1 ENEMY SPRITES (real art, replaces procedural goomba/koopa) ──
+// ── AREA 1 ENEMY SPRITES (arte propio) ──
 const _BE_mushroom='assets/embebidas/5c6c325d44.png';   // fantasma (antes: hongo)
 const _BE_snail='assets/embebidas/2000a9a47a.png';
 const _BE_bat='assets/embebidas/e407d1e4a9.png';
@@ -727,7 +727,6 @@ const EN1 = {
 // ── AREA 1 v2 — Japanese/ninja temple tileset (real art) ──
 const _BJ_njGround='assets/embebidas/f0c064a7f3.png';
 const _BJ_njPlatLong='assets/embebidas/4f23fb188a.png';
-const _BJ_njPipe='assets/embebidas/ccbe9cd4fc.png';
 const _BJ_njTorii='assets/embebidas/f9ea4eaacf.png';
 const _BJ_njLanternPost='assets/embebidas/a8485d88f5.png';
 const _BJ_njBamboo='assets/embebidas/2c1108f9d5.png';
@@ -818,7 +817,7 @@ const PRAIRIE_SKY = {
   dust: _img(_BP_dusteffect2),
 };
 const NINJA_TILES = {
-  ground:_img(_BJ_njGround), platLong:_img(_BJ_njPlatLong), pipe:_img(_BJ_njPipe),
+  ground:_img(_BJ_njGround), platLong:_img(_BJ_njPlatLong),
   torii:_img(_BJ_njTorii), lanternPost:_img(_BJ_njLanternPost), bamboo:_img(_BJ_njBamboo), cherryTree:_img(_BJ_njCherryTree),
 };
 // ── NIVEL 1 · cielo de amanecer con capas independientes — arte en assets/environment/levels/nivel1/ ──
@@ -910,7 +909,6 @@ const EN1B = {
 // ── AREA 2 — lava/volcanic ninja temple tileset (real art) ──
 const _BL_lvGround='assets/embebidas/2fa9d9a331.png';
 const _BL_lvPlatLong='assets/embebidas/86657afddb.png';
-const _BL_lvPipe='assets/embebidas/0243eed429.png';
 const _BL_lvTorii='assets/embebidas/e52470b48d.png';
 const _BL_lvDogStatue='assets/embebidas/49537eee88.png';
 const _BL_lvLanternPost='assets/embebidas/c1d2677c98.png';
@@ -918,7 +916,7 @@ const _BL_lvBamboo='assets/embebidas/e31f463995.png';
 const _BL_lvMapleTree='assets/embebidas/2ca33e9bd9.png';
 const _BL_lvSpikeTrap='assets/embebidas/df73f4e41d.png';
 const LAVA_TILES = {
-  ground:_img(_BL_lvGround), platLong:_img(_BL_lvPlatLong), pipe:_img(_BL_lvPipe),
+  ground:_img(_BL_lvGround), platLong:_img(_BL_lvPlatLong),
   torii:_img(_BL_lvTorii), dogStatue:_img(_BL_lvDogStatue), lanternPost:_img(_BL_lvLanternPost),
   bamboo:_img(_BL_lvBamboo), mapleTree:_img(_BL_lvMapleTree), spikeTrap:_img(_BL_lvSpikeTrap),
 };
@@ -951,11 +949,9 @@ const EN2B = {
   arana: { walk:_img(_BN2_arana_walk), dmg:_img(_BN2_arana_dmg), die:[_img(_BN2_arana_die1),_img(_BN2_arana_die2)] },
 };
 const SPD        = 4.5;    // base speed slightly higher for better feel
-const SPD_TOAD   = 5.2;
 const JUMP_SAKURA = -13.2;  // Sakura: highest jump
 const JUMP_KAGE = -11.4;  // Kage: shorter jump (compensation: dual shot + extra life)
 const JUMP       = -13.2;  // default alias
-const JUMP_LUIGI = -13.5;
 
 // ── WORLD ──
 const WORLD_W_BASE = 5600;
@@ -2323,9 +2319,9 @@ function getEnemyTypes(bg){
   const map={
     prairie:['ninja','dog','rat','crow','spirit'],
     night:['oni','babosa','arquero','samurai','arana'],
-    ice:['snowball','buzzy'],
+    ice:['snowball','escarabajo'],
     desert:['escorpion','serpiente'],
-    jungle:['rana','tubeGoomba'],
+    jungle:['rana','sombra'],
     water:['fish','jellyfish'],
     clouds:['cloud_enemy','tengu'],
     space:['robot','ufo'],
@@ -2337,7 +2333,7 @@ function getEnemyTypes(bg){
     hell:['fireling','skeleton'],
     boss:['skeleton','fireling'],
   };
-  return map[bg]||['tubeGoomba','koopa'];
+  return map[bg]||['sombra','kappa'];
 }
 
 // ── QUESTION ENGINE ──
@@ -3037,7 +3033,7 @@ function showPowerChooser(){
   const usedTypes=new Set();
   // Always include one "safe" option (life, shield, or magnet)
   const safePool=[
-    {type:'life',   emoji:'🍄',color:'#00FF88',desc:'+1 VIDA EXTRA',dur:0,category:'safe'},
+    {type:'life',   emoji:'💖',color:'#00FF88',desc:'+1 VIDA EXTRA',dur:0,category:'safe'},
     {type:'shield', emoji:'🛡️',color:'#88FF88',desc:'ESCUDO PROTECTOR 5s',dur:300,category:'safe'},
     {type:'magnet', emoji:'🧲',color:'#FFD700',desc:'IMÁN DE MONEDAS 15s',dur:900,category:'safe'},
     {type:'star',   emoji:'🔰',color:'#FFFF00',desc:'INVENCIBLE 6s',dur:360,category:'safe'},
@@ -3134,7 +3130,7 @@ function spawnSkyItem(){
   let item;
   if(pick==='life'){
     _skyBudget.life++;
-    item={type:'life',emoji:'🍄',color:'#00FF88',desc:'+1 VIDA'};
+    item={type:'life',emoji:'💖',color:'#00FF88',desc:'+1 VIDA'};
   } else if(pick==='star'){
     _skyBudget.star++;
     item={type:'star',emoji:'🔰',color:'#FFFF00',desc:'INVENCIBLE 6s!'};
@@ -3188,7 +3184,7 @@ function collectSkyItem(s,sx,sy){
     spawnTfx(sx,sy-40,'💨 '+desc,s.color,'clamp(12px,2.4vw,18px)');
   } else if(s.type==='life'){
     GS.lives=Math.min(GS.lives+1,8);
-    spawnTfx(sx,sy-40,'🍄 '+desc,s.color,'clamp(12px,2.4vw,18px)');
+    spawnTfx(sx,sy-40,'💖 '+desc,s.color,'clamp(12px,2.4vw,18px)');
     updHUD();
   } else if(s.type==='star'){
     P.starOn=true;P.starTimer=360;
@@ -5275,63 +5271,11 @@ function render(){
     CX.restore();
   });
 
-  // Pipes (themed)
+  // Entradas de enemigos (minas y pozos de piedra)
   pipes.forEach(pp=>{
     const px=pp.x-camX;
     if(px>W+60||px<-80)return;
-    const py=pp.y;
-    const bg=lv.bg;
-    if(nvDrawEntrada(pp,px,py,bg))return;   // arte nuevo: entradas de mina / pozo en lugar de tubos
-    if(bg==='prairie' && NINJA_TILES.pipe && NINJA_TILES.pipe.complete && NINJA_TILES.pipe.naturalWidth>0){
-      // ── AREA 1 — real mossy stone pipe art, 3-slice stretched to fit any pipe height ──
-      const img=NINJA_TILES.pipe;
-      const ar=img.naturalWidth/img.naturalHeight;
-      const capH=Math.min(40, img.naturalHeight*0.22); // top collar slice (source px)
-      const drawW=pp.w+10;
-      const dx=px-5;
-      CX.save();
-      CX.imageSmoothingEnabled=true;
-      // top collar (kept at native proportions)
-      const capDrawH=capH*(drawW/(img.naturalWidth));
-      CX.drawImage(img,0,0,img.naturalWidth,capH, dx,py,drawW,capDrawH);
-      // stretchy body fills the rest of the pipe's height
-      const bodyDrawY=py+capDrawH;
-      const bodyDrawH=Math.max(0,pp.h-capDrawH);
-      if(bodyDrawH>0){
-        CX.drawImage(img,0,capH,img.naturalWidth,img.naturalHeight-capH, dx,bodyDrawY,drawW,bodyDrawH);
-      }
-      CX.restore();
-      return;
-    }
-    if(bg==='night' && LAVA_TILES.pipe && LAVA_TILES.pipe.complete && LAVA_TILES.pipe.naturalWidth>0){
-      // ── AREA 2 — real lava pipe art, 3-slice stretched to fit any pipe height ──
-      const img=LAVA_TILES.pipe;
-      const capH=Math.min(40, img.naturalHeight*0.22);
-      const drawW=pp.w+10;
-      const dx=px-5;
-      CX.save();
-      CX.imageSmoothingEnabled=true;
-      const capDrawH=capH*(drawW/(img.naturalWidth));
-      CX.drawImage(img,0,0,img.naturalWidth,capH, dx,py,drawW,capDrawH);
-      const bodyDrawY=py+capDrawH;
-      const bodyDrawH=Math.max(0,pp.h-capDrawH);
-      if(bodyDrawH>0){
-        CX.drawImage(img,0,capH,img.naturalWidth,img.naturalHeight-capH, dx,bodyDrawY,drawW,bodyDrawH);
-      }
-      CX.restore();
-      return;
-    }
-    const pg=CX.createLinearGradient(px,0,px+pp.w,0);
-    const [c1,c2,c3]=bg==='desert'?['#A05010','#D08020','#804010']:
-                       bg==='jungle'?['#0A4400','#1A7800','#063300']:
-                       ['#1A6600','#3CB800','#0E4400'];
-    pg.addColorStop(0,c1);pg.addColorStop(.3,c2);pg.addColorStop(1,c3);
-    CX.fillStyle=pg;CX.fillRect(px+4,py,pp.w-8,pp.h);
-    const rg=CX.createLinearGradient(px,0,px+pp.w,0);
-    rg.addColorStop(0,c3);rg.addColorStop(.3,c2);rg.addColorStop(1,c1);
-    CX.fillStyle=rg;CX.fillRect(px,py,pp.w,18);
-    CX.fillStyle='rgba(255,255,255,.18)';CX.fillRect(px+6,py+2,8,pp.h-4);
-    CX.fillStyle='rgba(0,0,0,.35)';CX.fillRect(px+pp.w-10,py,6,pp.h);
+    nvDrawEntrada(pp,px,pp.y,lv.bg);
   });
 
   // BULLETS — always visible with glow + solid core
@@ -5836,6 +5780,7 @@ const NV_SUELO={   // [imagen, tinte opcional [r,g,b,alfa]]
 };
 const NV_ENTRADA={prairie:'nivel7/obstaculos/mina_intacta',jungle:'nivel7/obstaculos/cuenca_vacia',desert:'nivel7/obstaculos/mina_derrumbada',night:'nivel7/obstaculos/mina_cargada'};
 Object.keys(NV_SUELO).forEach(k=>nvImg(NV_SUELO[k][0]));Object.keys(NV_ENTRADA).forEach(k=>nvImg(NV_ENTRADA[k]));
+nvImg('nivel9/decorado/torii_rojo_negro');nvImg('nivel9/decorado/estandarte_sakura_mastil');   // metas
 const NV_TILES={};
 function nvTile(bg){
   const k=(bg in NV_SUELO)?bg:'castle'; if(NV_TILES[k]) return NV_TILES[k];
@@ -5846,7 +5791,13 @@ function nvTile(bg){
 }
 function nvDrawGround(pl,bg,px,py){
   const t=nvTile(bg);
-  if(!t){ const k=(bg in NV_SUELO)?bg:'castle', im0=nvImg(NV_SUELO[k][0]); return !im0.complete; }   // mientras carga no se dibuja el suelo viejo; si la imagen falla, se usa el de siempre
+  if(!t){
+    const k=(bg in NV_SUELO)?bg:'castle', im0=nvImg(NV_SUELO[k][0]);
+    if(!im0.complete) return true;   // mientras carga no se dibuja nada
+    const g=CX.createLinearGradient(0,py,0,py+pl.h);   // si la imagen falla: tierra lisa con pasto, sin ladrillos
+    g.addColorStop(0,'#4f7f2f'); g.addColorStop(.12,'#6b4a2f'); g.addColorStop(1,'#2a1d14');
+    CX.fillStyle=g; CX.fillRect(px,py,pl.w,pl.h); return true;
+  }
   const iw=t.naturalWidth||t.width, ih=t.naturalHeight||t.height, ex=Math.round(iw*.012), sw=iw-ex*2;
   const dh=Math.min(Math.max(pl.h,96),150), dw=dh*sw/ih, top=py-6, rest=pl.h+6-dh;
   CX.save(); CX.shadowBlur=0; CX.shadowColor='rgba(0,0,0,0)';
@@ -5860,7 +5811,11 @@ function nvDrawGround(pl,bg,px,py){
   CX.restore(); return true;
 }
 function nvDrawEntrada(pp,px,py,bg){
-  const im=nvImg(NV_ENTRADA[bg]||NV_ENTRADA.prairie); if(!im.complete) return true; if(!im.naturalWidth) return false;
+  const im=nvImg(NV_ENTRADA[bg]||NV_ENTRADA.prairie); if(!im.complete) return true;
+  if(!im.naturalWidth){   // respaldo neutro si la imagen no carga: bloque de roca
+    CX.save(); CX.fillStyle='#5a5568'; CX.strokeStyle='#2b2733'; CX.lineWidth=3;
+    CX.beginPath(); CX.roundRect(px+2,py+4,pp.w-4,pp.h-4,10); CX.fill(); CX.stroke(); CX.restore(); return true;
+  }
   const w=pp.w*2.0, h=w*im.naturalHeight/im.naturalWidth, bottom=py+pp.h+4;
   CX.save(); CX.shadowColor='rgba(0,0,0,.45)'; CX.shadowBlur=8; CX.drawImage(im,px+pp.w/2-w/2,bottom-h,w,h); CX.restore(); return true;
 }
@@ -6069,17 +6024,6 @@ function drawPlatform(pl,bg,platStyle){
     const gg=CX.createLinearGradient(0,py,0,py+STRIP);
     gg.addColorStop(0,gc[0]);gg.addColorStop(0.5,gc[1]);gg.addColorStop(1,gc[2]);
     CX.fillStyle=gg;CX.fillRect(px,py,pl.w,STRIP);
-    // Brick pattern only in the visible strip — horizontal lines
-    CX.strokeStyle='rgba(0,0,0,.18)';CX.lineWidth=1;
-    CX.beginPath();CX.moveTo(px,py+12);CX.lineTo(px+pl.w,py+12);CX.stroke();
-    CX.beginPath();CX.moveTo(px,py+22);CX.lineTo(px+pl.w,py+22);CX.stroke();
-    // Vertical brick dividers (staggered) only in strip
-    const sx0=Math.floor(px/48)*48;
-    for(let gx=sx0;gx<px+pl.w;gx+=48){
-      CX.beginPath();CX.moveTo(gx,py);CX.lineTo(gx,py+12);CX.stroke();
-      CX.beginPath();CX.moveTo(gx+24,py+12);CX.lineTo(gx+24,py+22);CX.stroke();
-      CX.beginPath();CX.moveTo(gx,py+22);CX.lineTo(gx,py+STRIP);CX.stroke();
-    }
     // Theme-specific top edge
     if(style==='grass'){
       // Rich multi-layer grass top
@@ -6705,7 +6649,7 @@ function drawEnemy(e,ex,ey,bg){
     CX.clip();
   }
   if(EN3[e.type]){
-    // ── SPRITES PNG de enemigos (fantasma, esqueleto, robot, ovni, pez, medusa, nieve, llama, nube, rayo, buzzy, koopa, tubo) ──
+    // ── SPRITES PNG de enemigos (fantasma, esqueleto, robot, ovni, pez, medusa, nieve, llama, nube, rayo, escarabajo, kappa, sombra, rana, serpiente, zorro, tengu, guardia, escorpión) ──
     const img=EN3[e.type];
     if(img && img.complete && img.naturalWidth>0){
       const ar=img.naturalWidth/img.naturalHeight;
@@ -6807,116 +6751,6 @@ function drawEnemy(e,ex,ey,bg){
       CX.drawImage(img,0,0,img.naturalWidth,img.naturalHeight,dx,dy,dw,dh);
       CX.imageSmoothingEnabled=prevSmooth;
     }
-  } else if(e.type==='tubeGoomba'){
-    // Original "Fungus Critter" — wide flat spotted cap + stubby round body,
-    // distinct silhouette from any known mushroom-enemy design.
-    const wk=Math.floor(t*.12)%2;
-    const squish=1+Math.sin(t*.14)*0.05; // idle breathing
-    const capW=e.w*.56, capH=e.h*.26;
-    const bodyCx=ex+e.w/2, capCy=ey+e.h*.32;
-    // Body (stubby, rounded)
-    const bg3=CX.createRadialGradient(bodyCx-6,ey+e.h*.62,4,bodyCx,ey+e.h*.6,e.w*.5);
-    bg3.addColorStop(0,'#8FD84A');bg3.addColorStop(.6,'#4E9A1E');bg3.addColorStop(1,'#2E6810');
-    CX.fillStyle=bg3;CX.beginPath();CX.ellipse(bodyCx,ey+e.h*.6,e.w*.42*squish,e.h*.34,0,0,Math.PI*2);CX.fill();
-    // Belly patch
-    CX.fillStyle='rgba(230,255,190,.55)';CX.beginPath();CX.ellipse(bodyCx,ey+e.h*.66,e.w*.2,e.h*.16,0,0,Math.PI*2);CX.fill();
-    // Flat mushroom cap (wide dome, not the classic rounded blob shape)
-    const capG=CX.createLinearGradient(bodyCx,capCy-capH,bodyCx,capCy+capH*.4);
-    capG.addColorStop(0,'#B8483C');capG.addColorStop(1,'#7A2418');
-    CX.fillStyle=capG;
-    CX.beginPath();CX.ellipse(bodyCx,capCy,capW,capH,0,Math.PI,0,true);CX.closePath();CX.fill();
-    // Cap rim shadow
-    CX.fillStyle='rgba(0,0,0,.25)';CX.beginPath();CX.ellipse(bodyCx,capCy,capW,capH*0.5,0,0,Math.PI);CX.fill();
-    // Spots on cap (original pattern — 3 cream spots)
-    CX.fillStyle='rgba(255,240,220,.85)';
-    [[-0.32,-0.35],[0.1,-0.55],[0.36,-0.22]].forEach(([ox,oy])=>{
-      CX.beginPath();CX.ellipse(bodyCx+ox*capW,capCy+oy*capH*2,capW*.13,capH*.4,0,0,Math.PI*2);CX.fill();
-    });
-    // Eyes (with occasional blink for life — original round-eye style)
-    const blink=(Math.floor(t*.05)%23===0);
-    CX.fillStyle='#FFF8E0';
-    if(!blink){
-      CX.beginPath();CX.ellipse(ex+e.w*.36,ey+e.h*.5,5.5,6.5,0,0,Math.PI*2);CX.fill();
-      CX.beginPath();CX.ellipse(ex+e.w*.62,ey+e.h*.5,5.5,6.5,0,0,Math.PI*2);CX.fill();
-      CX.fillStyle='#1A2A00';
-      CX.beginPath();CX.arc(ex+e.w*.37,ey+e.h*.51,2.6,0,Math.PI*2);CX.fill();
-      CX.beginPath();CX.arc(ex+e.w*.63,ey+e.h*.51,2.6,0,Math.PI*2);CX.fill();
-      CX.fillStyle='#FFF';
-      CX.beginPath();CX.arc(ex+e.w*.375,ey+e.h*.495,1,0,Math.PI*2);CX.fill();
-      CX.beginPath();CX.arc(ex+e.w*.635,ey+e.h*.495,1,0,Math.PI*2);CX.fill();
-    } else {
-      CX.strokeStyle='#1A2A00';CX.lineWidth=2;
-      CX.beginPath();CX.moveTo(ex+e.w*.31,ey+e.h*.5);CX.lineTo(ex+e.w*.41,ey+e.h*.5);CX.stroke();
-      CX.beginPath();CX.moveTo(ex+e.w*.57,ey+e.h*.5);CX.lineTo(ex+e.w*.67,ey+e.h*.5);CX.stroke();
-    }
-    // Tiny scurrying feet
-    const ff=wk?2.5:-2.5;
-    CX.fillStyle='#2E6810';
-    CX.beginPath();CX.ellipse(ex+e.w*.3,ey+e.h+ff*.4,7,4,0,0,Math.PI*2);CX.fill();
-    CX.beginPath();CX.ellipse(ex+e.w*.7,ey+e.h-ff*.4,7,4,0,0,Math.PI*2);CX.fill();
-
-  }else if(e.type==='buzzy'){
-    // Original "Crystal Carapace" — faceted gem-shell beetle with glowing core seams.
-    const bg2=CX.createLinearGradient(ex,ey,ex+e.w,ey+e.h);
-    bg2.addColorStop(0,'#5577DD');bg2.addColorStop(.4,'#2A3AA0');bg2.addColorStop(1,'#0A1250');
-    CX.fillStyle=bg2;CX.beginPath();CX.ellipse(ex+e.w/2,ey+e.h*.6,e.w*.48,e.h*.4,0,0,Math.PI*2);CX.fill();
-    // Faceted crystal panels (triangular facets, not a domed stripe pattern)
-    const ccx=ex+e.w/2,ccy=ey+e.h*.6;
-    CX.strokeStyle='rgba(140,180,255,.55)';CX.lineWidth=1.4;
-    const facets=[[0,-1],[0.85,-0.4],[0.85,0.4],[0,1],[-0.85,0.4],[-0.85,-0.4]];
-    facets.forEach(([fx,fy])=>{
-      CX.beginPath();CX.moveTo(ccx,ccy);CX.lineTo(ccx+fx*e.w*.42,ccy+fy*e.h*.34);CX.stroke();
-    });
-    CX.beginPath();CX.arc(ccx,ccy,e.w*.14,0,Math.PI*2);CX.stroke();
-    // Glowing core seam (pulses)
-    const glowP=0.5+Math.sin(t*.1)*.5;
-    CX.fillStyle=`rgba(150,220,255,${0.25+glowP*.35})`;
-    CX.beginPath();CX.arc(ccx,ccy,e.w*.1,0,Math.PI*2);CX.fill();
-    // Shell highlight
-    CX.fillStyle='rgba(200,215,255,.22)';CX.beginPath();CX.ellipse(ex+e.w*.36,ey+e.h*.42,e.w*.16,e.h*.12,-.4,0,Math.PI*2);CX.fill();
-    // Head — angular helm-like plate instead of a round dome
-    CX.fillStyle='#161638';
-    CX.beginPath();CX.moveTo(ex+e.w*.42,ey+e.h*.16);CX.lineTo(ex+e.w*.78,ey+e.h*.08);CX.lineTo(ex+e.w*.82,ey+e.h*.3);CX.lineTo(ex+e.w*.5,ey+e.h*.34);CX.closePath();CX.fill();
-    CX.fillStyle='#FF5555';CX.beginPath();CX.arc(ex+e.w*.68,ey+e.h*.17,4,0,Math.PI*2);CX.fill();
-    CX.fillStyle='#FFF';CX.beginPath();CX.arc(ex+e.w*.69,ey+e.h*.16,1.5,0,Math.PI*2);CX.fill();
-    // Feet
-    const fw2=Math.sin(t*.18)*3;
-    CX.fillStyle='#161638';CX.fillRect(ex+2,ey+e.h-fw2,14,8);CX.fillRect(ex+e.w-16,ey+e.h+fw2,14,8);
-
-  }else if(e.type==='koopa'){
-    // Original "Shellback Drake" — hexagon-tiled shell + small dragon head/snout,
-    // distinct from any turtle-style shelled-enemy silhouette.
-    const bob=Math.sin(t*.13)*2;
-    const cx0=ex+e.w*.44, cy0=ey+e.h*.58+bob;
-    const sg=CX.createRadialGradient(cx0-8,cy0-8,4,cx0,cy0,e.w*.5);
-    sg.addColorStop(0,'#D8E840');sg.addColorStop(.55,'#8AA400');sg.addColorStop(1,'#3A4A00');
-    CX.fillStyle=sg;CX.beginPath();CX.ellipse(cx0,cy0,e.w*.44,e.h*.37,0,0,Math.PI*2);CX.fill();
-    // Hexagon shell-plate pattern (original, not stripes)
-    CX.strokeStyle='rgba(50,60,0,.45)';CX.lineWidth=1.3;
-    const hexR=e.w*.11;
-    for(let row=-1;row<=1;row++){
-      for(let col=-1;col<=1;col++){
-        const hx=cx0+col*hexR*1.6+(row%2!==0?hexR*.8:0), hy=cy0+row*hexR*1.3;
-        if(Math.hypot(hx-cx0,hy-cy0)>e.w*.38)continue;
-        CX.beginPath();
-        for(let k=0;k<6;k++){const a=Math.PI/3*k-Math.PI/6;const px3=hx+Math.cos(a)*hexR*.55,py3=hy+Math.sin(a)*hexR*.55;k===0?CX.moveTo(px3,py3):CX.lineTo(px3,py3);}
-        CX.closePath();CX.stroke();
-      }
-    }
-    CX.fillStyle='rgba(255,255,255,.18)';CX.beginPath();CX.ellipse(cx0-e.w*.14,cy0-e.h*.16,e.w*.15,e.h*.1,-.4,0,Math.PI*2);CX.fill();
-    // Small dragon-ish head with snout + brow ridge
-    const headCx=ex+e.w*.68, headCy=ey+e.h*.24+bob*.5;
-    CX.fillStyle='#EEC24A';
-    CX.beginPath();CX.ellipse(headCx,headCy,e.w*.24,e.h*.19,0,0,Math.PI*2);CX.fill();
-    CX.beginPath();CX.ellipse(headCx+e.w*.16,headCy+e.h*.04,e.w*.1,e.h*.07,0,0,Math.PI*2);CX.fill(); // snout
-    // Brow ridge (dragon-like, not a turtle beak)
-    CX.fillStyle='#C89A2A';CX.beginPath();
-    CX.moveTo(headCx-e.w*.14,headCy-e.h*.12);CX.lineTo(headCx+e.w*.06,headCy-e.h*.2);CX.lineTo(headCx+e.w*.1,headCy-e.h*.08);CX.closePath();CX.fill();
-    CX.fillStyle='#2A1A00';CX.beginPath();CX.arc(headCx+e.w*.08,headCy-e.h*.02,3.6,0,Math.PI*2);CX.fill();
-    CX.fillStyle='#FFF';CX.beginPath();CX.arc(headCx+e.w*.095,headCy-e.h*.035,1.2,0,Math.PI*2);CX.fill();
-    const fw=Math.sin(t*.15)*3;
-    CX.fillStyle='#EEC24A';CX.fillRect(ex+2,ey+e.h-fw,12,8);CX.fillRect(ex+e.w-14,ey+e.h+fw,12,8);
-
   }else if(e.type==='ghost'){
     const pulse=0.7+Math.sin(t*.08)*.3;
     CX.globalAlpha=pulse*.85;
@@ -7046,23 +6880,13 @@ function drawEnemy(e,ex,ey,bg){
     if(Math.random()<0.4){CX.strokeStyle='rgba(200,220,255,.7)';CX.lineWidth=1.5;
       CX.beginPath();CX.moveTo(ex+e.w*.5,ey);CX.lineTo(ex+e.w*.5+rnd(-8,8),ey+10);CX.lineTo(ex+e.w*.5+rnd(-5,5),ey+20);CX.stroke();}
   }else{
-    // Regular goomba (fallback)
+    // Respaldo neutro (tipo sin sprite): sombra con ojos brillantes
     const wk=Math.floor(t*.12)%2;
-    const gg2=CX.createLinearGradient(ex,ey,ex,ey+e.h);
-    gg2.addColorStop(0,'#D06020');gg2.addColorStop(1,'#904010');
-    CX.fillStyle=gg2;CX.beginPath();CX.ellipse(ex+e.w/2,ey+e.h*.54,e.w*.5,e.h*.42,0,0,Math.PI*2);CX.fill();
-    CX.fillStyle='#E8A070';CX.beginPath();CX.ellipse(ex+e.w/2,ey+e.h*.3,e.w*.44,e.h*.3,0,0,Math.PI*2);CX.fill();
-    CX.fillStyle='#1A0800';CX.beginPath();CX.ellipse(ex+e.w*.3,ey+e.h*.22,4,5,0,0,Math.PI*2);CX.fill();
-    CX.beginPath();CX.ellipse(ex+e.w*.7,ey+e.h*.22,4,5,0,0,Math.PI*2);CX.fill();
-    CX.fillStyle='#FFF';CX.beginPath();CX.arc(ex+e.w*.32,ey+e.h*.2,1.5,0,Math.PI*2);CX.fill();
-    CX.beginPath();CX.arc(ex+e.w*.72,ey+e.h*.2,1.5,0,Math.PI*2);CX.fill();
-    CX.strokeStyle='#500';CX.lineWidth=2.5;
-    CX.beginPath();CX.moveTo(ex+4,ey+e.h*.14);CX.lineTo(ex+e.w*.38,ey+e.h*.18);CX.stroke();
-    CX.beginPath();CX.moveTo(ex+e.w*.62,ey+e.h*.18);CX.lineTo(ex+e.w-4,ey+e.h*.14);CX.stroke();
-    const ff=wk?2:-2;
-    CX.fillStyle='#1A0800';
-    CX.beginPath();CX.ellipse(ex+e.w*.28,ey+e.h+ff,8,5,0,0,Math.PI*2);CX.fill();
-    CX.beginPath();CX.ellipse(ex+e.w*.72,ey+e.h-ff,8,5,0,0,Math.PI*2);CX.fill();
+    CX.fillStyle='rgba(30,20,50,.9)';CX.beginPath();CX.ellipse(ex+e.w/2,ey+e.h*.58,e.w*.48,e.h*.42,0,0,Math.PI*2);CX.fill();
+    CX.fillStyle='#ffd24a';CX.beginPath();CX.ellipse(ex+e.w*.34,ey+e.h*.45,4,5,0,0,Math.PI*2);CX.fill();
+    CX.beginPath();CX.ellipse(ex+e.w*.66,ey+e.h*.45,4,5,0,0,Math.PI*2);CX.fill();
+    CX.fillStyle='rgba(30,20,50,.9)';CX.beginPath();CX.ellipse(ex+e.w*.3,ey+e.h+(wk?2:-2),8,4,0,0,Math.PI*2);CX.fill();
+    CX.beginPath();CX.ellipse(ex+e.w*.7,ey+e.h+(wk?-2:2),8,4,0,0,Math.PI*2);CX.fill();
   }
 
   // Close slide-in clip
@@ -7155,7 +6979,7 @@ function drawEnemy(e,ex,ey,bg){
 // Meta del nivel con arte nuevo (antes: asta con bandera)
 function nvDrawMeta(fx,GY,jefe,pulse,abierta){
   const im=nvImg(jefe?'nivel9/decorado/torii_rojo_negro':'nivel9/decorado/estandarte_sakura_mastil');
-  if(!im.complete||!im.naturalWidth) return false;
+  if(!im.complete||!im.naturalWidth) return true;   // sin imagen no se dibuja nada
   const h=jefe?215:235, w=h*im.naturalWidth/im.naturalHeight;
   CX.save();
   if(abierta){ CX.shadowColor='#FFD700'; CX.shadowBlur=18+pulse*14; }
@@ -7178,7 +7002,7 @@ function drawFlag(fx){
   } else if(gt==='crypt'||gt==='storm'||gt==='galaxy'||gt==='hell'||gt==='throne'){
     // Hard mode boss: draw boss + flag pole — boss is drawn in drawBoss()
     // Ominous dark-energy wisps rising from the arena floor, so it reads as
-    // a boss lair rather than a plain flagpole.
+    // a boss lair rather than a plain pole.
     for(let wi=0;wi<4;wi++){
       const wp=((t*.0004+wi*.27)%1);
       const wx=fx+Math.sin(t*.0015+wi*2)*24;
@@ -7188,36 +7012,16 @@ function drawFlag(fx){
       CX.restore();
     }
     const pH=190;
-    if(!nvDrawMeta(fx,GY,true,pulse,!!(GS.allQsDone||_ADMIN))){   // puerta torii nueva; si no carga, la bandera de siempre
-      CX.fillStyle='rgba(0,0,0,.22)';CX.fillRect(fx+6,GY-pH,4,pH+6);
-      const pg=CX.createLinearGradient(fx,0,fx+8,0);
-      pg.addColorStop(0,'#DDD');pg.addColorStop(.4,'#FFF');pg.addColorStop(1,'#888');
-      CX.fillStyle=pg;CX.fillRect(fx,GY-pH,8,pH+6);
-      const fc=(GS.allQsDone||_ADMIN)?'#FFD700':'#FF2244';
-      CX.fillStyle=fc;CX.shadowColor=fc;CX.shadowBlur=15+pulse*10;
-      CX.beginPath();CX.moveTo(fx+8,GY-pH);CX.lineTo(fx+55,GY-pH+18+wave);CX.lineTo(fx+8,GY-pH+36);CX.closePath();CX.fill();
-      if((GS.allQsDone||_ADMIN)){CX.font='16px serif';CX.textAlign='center';CX.fillText('💀',fx+28,GY-pH+27+wave/2);}
-
-    }
+    nvDrawMeta(fx,GY,true,pulse,!!(GS.allQsDone||_ADMIN));   // torii de la guarida del jefe
     oTxt((GS.allQsDone||_ADMIN)?'¡VENCISTE!':'BOSS',fx+4,GY-pH-12,'#FF4444',Math.floor(W*.011),'center',4,'rgba(0,0,0,.95)');
     // Draw boss if hard mode
     if(GS.phase==='hard')drawBoss(fx,GY);
     if(GS.phase==='hard')drawBossBullets();
     return;
   } else {
-    // Meta por defecto: estandarte de sakura (arte nuevo); si no carga, la bandera de siempre
+    // Meta por defecto: estandarte de sakura
     const pH=190;
-    if(!nvDrawMeta(fx,GY,false,pulse,!!(GS.allQsDone||_ADMIN))){
-      CX.fillStyle='rgba(0,0,0,.22)';CX.fillRect(fx+6,GY-pH,4,pH+6);
-      const pg=CX.createLinearGradient(fx,0,fx+8,0);
-      pg.addColorStop(0,'#DDD');pg.addColorStop(.4,'#FFF');pg.addColorStop(1,'#888');
-      CX.fillStyle=pg;CX.fillRect(fx,GY-pH,8,pH+6);
-      const wave2=Math.sin(t*.005)*5;
-      const fc2=(GS.allQsDone||_ADMIN)?'#FFD700':'#3CB800';
-      CX.fillStyle=fc2;CX.beginPath();CX.moveTo(fx+8,GY-pH);CX.lineTo(fx+55,GY-pH+18+wave2);CX.lineTo(fx+8,GY-pH+36);CX.closePath();CX.fill();
-      if((GS.allQsDone||_ADMIN)){CX.font='16px serif';CX.textAlign='center';CX.fillText('⭐',fx+28,GY-pH+27+wave2/2);}
-
-    }
+    nvDrawMeta(fx,GY,false,pulse,!!(GS.allQsDone||_ADMIN));
     oTxt('META',fx+4,GY-pH-12,'#FFFFFF',Math.floor(W*.011),'center',4,'rgba(0,0,0,.95)');
   }
   CX.shadowBlur=0;CX.restore();

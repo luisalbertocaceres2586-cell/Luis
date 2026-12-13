@@ -6,7 +6,7 @@ if(typeof NJX==='undefined')return;
 const _prev=window._drawNinjaX;
 const heroes=[
   {name:'Sakura Eve',kind:'pink',man:'SAKURA_EVE_MANIFEST',base:'assets/characters/sakura_assets/sakura/',off:/[?&]sakura=0/},
-  {name:'Antarez',kind:'black',man:'ANTAREZ_MANIFEST',fallback:'KAGE_MANIFEST',base:'assets/characters/kage/',off:/[?&](kage|antarez)=0/}
+  {name:'Antarez',kind:'black',man:'ANTAREZ_MANIFEST',base:'assets/characters/antarez/',off:/[?&](kage|antarez)=0/}
 ];
 const act={};
 function installLegacy(h,M,X){
@@ -116,7 +116,7 @@ function asegurar(kind){
   const h=heroes.find(x=>x.kind===kind);if(!h)return;
   instalados[kind]=1;
   if(h.off.test(location.search))return;
-  const M=window[h.man]||(h.fallback&&window[h.fallback]),X=NJX[h.kind];if(!M||!X)return;
+  const M=window[h.man],X=NJX[h.kind];if(!M||!X)return;
   if(M.animations)installSakura(h,M,X);else installLegacy(h,M,X);
 }
 if(/[?&]heroes=todos/.test(location.search))heroes.forEach(h=>asegurar(h.kind));
