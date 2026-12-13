@@ -40,6 +40,7 @@
 
   // ───────────────────────── imágenes (todas ya existen en el repositorio) ─────────────────────────
   const NA = 'assets/nivel3/arte/';
+  const NT = 'assets/nivel3/arte-templo-nocturno/';   // banco de arte nuevo (dic 2026): obstáculos con volumen, decorado, efectos y señales; ver su LEEME.md
   const P = 'assets/environment/props/';
   const ART = {
     bambu: [P + 'nature/bamboo_a.png', P + 'nature/bamboo_b.png', P + 'nature/bamboo_c.png', P + 'nature/bamboo_d.png'],
@@ -64,20 +65,20 @@
     coin: [1, 2, 3, 4].map(i => NA + 'monedas/coin_' + i + '.png'), coinRacha: NA + 'monedas/coin_racha.png', gema: NA + 'monedas/gema.png', shuriken: NA + 'monedas/shuriken.png', bolsa: NA + 'monedas/bolsa.png',
     pu_caja: NA + 'potenciadores/caja.png', pu_cajaAb: NA + 'potenciadores/caja_abierta.png', pu_cofre: NA + 'potenciadores/cofre.png', pu_cofreAb: NA + 'potenciadores/cofre_abierto.png',
     pu_iman: NA + 'potenciadores/iman.png', pu_escudo: NA + 'potenciadores/escudo.png', pu_vida: NA + 'potenciadores/corazon_alas.png', pu_reloj: NA + 'potenciadores/reloj.png',
-    ob_barril: NA + 'obstaculos/barril.png', ob_caja: NA + 'obstaculos/caja.png', ob_valla: NA + 'obstaculos/valla.png', ob_roca: NA + 'obstaculos/roca.png', ob_torii: NA + 'obstaculos/torii_bajo.png',
-    ob_viga: NA + 'obstaculos/viga.png', ob_tramp: NA + 'obstaculos/trampolin.png', ob_farol: NA + 'obstaculos/farol_roto.png',
+    ob_barril: NA + 'obstaculos/barril.png', ob_caja: NA + 'obstaculos/caja.png', ob_valla: NA + 'obstaculos/valla.png', ob_roca: NA + 'obstaculos/roca.png', ob_torii: NT + 'obstaculos/obstaculo_torii_cuerda_base.png', ob_puente: NT + 'obstaculos/obstaculo_puente_arco_desde_abajo.png',
+    ob_viga: NT + 'obstaculos/obstaculo_viga_colgante_farol.png', ob_tramp: NA + 'obstaculos/trampolin.png', ob_farol: NA + 'obstaculos/farol_roto.png',
     lv_barril: NA + 'mundos/lava/barril.png', lv_caja: NA + 'mundos/lava/caja.png', lv_valla: NA + 'mundos/lava/valla.png', lv_torii: NA + 'mundos/lava/torii.png',
     fx_vel: NA + 'efectos/velocidad.png', fx_polvo: NA + 'efectos/polvo.png', fx_dest: NA + 'efectos/destello.png', fx_burb: NA + 'efectos/burbuja.png', fx_remo: NA + 'efectos/remolino.png',
-    fx_estr: NA + 'efectos/estrellas.png', fx_iman: NA + 'efectos/iman.png', fx_choque: NA + 'efectos/choque.png',
+    fx_humo: NT + 'efectos/efecto_humo_petalos.png', fx_onda: NT + 'efectos/efecto_onda_aterrizaje_cristal.png', fx_estr: NA + 'efectos/estrellas.png', fx_iman: NA + 'efectos/iman.png', fx_choque: NA + 'efectos/choque.png',
     zo_run: [1, 2, 3, 4].map(i => NA + 'zorro/run_' + i + '.png'), zo_salto: NA + 'zorro/salto.png', zo_senala: NA + 'zorro/senala.png', zo_celebra: NA + 'zorro/celebra.png', zo_espera: NA + 'zorro/espera.png'
   });
   // Decorado de los costados con el arte propio de los niveles 1 y 2 (mismo estilo que el resto del juego)
   const D1 = 'assets/nivel1/decorado/', D2 = 'assets/nivel2/extras/', DL = NA + 'mundos/lights/';
   Object.assign(ART, {
-    bambuN: [D1 + 'bambu_primer_plano.png', D1 + 'bambu_roca.png', D1 + 'bambu_primer_plano.png', D1 + 'bambu_roca.png', D1 + 'estatua_kitsune.png', DL + 'farol_templo.png', D1 + 'santuario_jizo.png', DL + 'toro_piedra.png'],
-    aldeaN: [DL + 'farol_templo.png', D1 + 'estandarte_colgante.png', D1 + 'carreta_madera.png', D2 + 'tambor_taiko.png', DL + 'toro_piedra.png', D1 + 'pilar_rojo.png', D1 + 'estandarte_emblema.png', DL + 'farol_templo.png'],
+    bambuN: [D1 + 'bambu_primer_plano.png', D1 + 'bambu_roca.png', D1 + 'bambu_primer_plano.png', D1 + 'bambu_roca.png', D1 + 'estatua_kitsune.png', DL + 'farol_templo.png', D1 + 'santuario_jizo.png', DL + 'toro_piedra.png', NT + 'decorado/decorado_farol_piedra_flores.png', NT + 'decorado/decorado_estatua_jizo.png'],
+    aldeaN: [DL + 'farol_templo.png', D1 + 'estandarte_colgante.png', D1 + 'carreta_madera.png', D2 + 'tambor_taiko.png', DL + 'toro_piedra.png', D1 + 'pilar_rojo.png', D1 + 'estandarte_emblema.png', DL + 'farol_templo.png', NT + 'decorado/decorado_casa_templo_nocturna.png', NT + 'decorado/decorado_pagoda_corta.png', NT + 'decorado/decorado_estandarte_morado_a.png', NT + 'decorado/decorado_pilar_farol_piedra.png'],
     hieloN: [D2 + 'cristales_azules.png', D2 + 'cristales_azules.png', D2 + 'piedra_agrietada.png', D2 + 'cristales_azules.png', D1 + 'santuario_jizo.png', D1 + 'estatua_kitsune.png'],
-    truenoN: [D2 + 'tambor_taiko.png', D1 + 'pilar_rojo.png', D1 + 'estandarte_emblema.png', D2 + 'piedra_agrietada.png', DL + 'toro_piedra.png', D1 + 'estatua_kitsune.png', D1 + 'pilar_rojo.png', D2 + 'piedra_agrietada.png']
+    truenoN: [D2 + 'tambor_taiko.png', D1 + 'pilar_rojo.png', D1 + 'estandarte_emblema.png', D2 + 'piedra_agrietada.png', DL + 'toro_piedra.png', D1 + 'estatua_kitsune.png', D1 + 'pilar_rojo.png', D2 + 'piedra_agrietada.png', NT + 'decorado/decorado_cristal_violeta.png']
   });
   // v11 · parallax: islas flotantes y nubes reales del catálogo de entorno (se precargan con el resto del arte)
   const SKYC = 'assets/environment/sky/clouds/';
@@ -584,7 +585,7 @@
       if (a === 'izq') { if (S.tl > 0) S.cambio = { dir: -1, t: 0.3 }; S.tl = Math.max(0, S.tl - 1); }
       else if (a === 'der') { if (S.tl < 2) S.cambio = { dir: 1, t: 0.3 }; S.tl = Math.min(2, S.tl + 1); }
       else if (a === 'salta') { if (S.jh > S.base + 1) S.salBuf = 0.12; if (S.jh <= S.base + 1) { S.jv = S.skate > 0 ? 1060 : 900; S.jt = 0; S.slide = 0; sfx.salto(); S.sj = S.t; S.sq = null; despega(); } }
-      else if (a === 'baja') { if (S.jh > S.base + 1) S.jv = -1500; else if (S.sobre) { S.soltada = S.sobre; S.sobre = null; S.base = 0; S.jv = -250; S.jt = 0.3; sfx.desliza(); } else if (S.slide <= 0) { S.slide = 0.75; sfx.desliza(); } }
+      else if (a === 'baja') { if (S.jh > S.base + 1) S.jv = -1500; else if (S.sobre) { S.soltada = S.sobre; S.sobre = null; S.base = 0; S.jv = -250; S.jt = 0.3; sfx.desliza(); } else if (S.slide <= 0) { S.slide = 0.75; sfx.desliza(); fx('fx_humo', W / 2 + (S.px - 1) * LW, PY - 16, 0.55, 150, 240); } }
     }
 
     const AYUDA = {
@@ -785,7 +786,7 @@
       (S.ondas = S.ondas || []).push({ x: hx, y: PY + 2, t: 0, f: 0.4 });
     }
     function aterriza(vi) {
-      if (vi < 250) return; const f = clamp(vi / 1300, 0.25, 1), hx = W / 2 + (S.px - 1) * LW; S.sq = { t0: S.t, f }; S.bump = Math.max(S.bump || 0, f);
+      if (vi < 250) return; const f = clamp(vi / 1300, 0.25, 1), hx = W / 2 + (S.px - 1) * LW; S.sq = { t0: S.t, f }; S.bump = Math.max(S.bump || 0, f); if (f > 0.6) fx('fx_onda', hx, PY - (S.escal || 0) - 4, 0.5, 140, 340);
       for (let i = 0; i < 6 + Math.round(8 * f); i++) { const lado = i % 2 ? 1 : -1; S.polvo.push({ x: hx + lado * R(10, 30), y: PY - 2 - (S.escal || 0), vx: lado * R(70, 230) * (0.5 + f), vy: R(-110, -30), life: R(0.35, 0.65), t: 0, r: R(7, 13) }); }
       (S.ondas = S.ondas || []).push({ x: hx, y: PY + 2 - (S.escal || 0), t: 0, f }); if (vi > 500) sfx.aterriza(f);
     }
@@ -1159,7 +1160,7 @@
     const SKIN = {
       barril: { a: 'ob_barril', h: 120 }, caja: { a: 'ob_caja', h: 112 }, valla: { a: 'ob_valla', h: 104 }, roca: { a: 'ob_roca', h: 118 }, farol: { a: 'ob_farol', h: 92 },
       l_barril: { a: 'lv_barril', h: 120 }, l_caja: { a: 'lv_caja', h: 112 }, l_valla: { a: 'lv_valla', h: 106 },
-      torii: { a: 'ob_torii', h: 275 }, viga: { a: 'ob_viga', h: 190, cuelga: 118 }, l_torii: { a: 'lv_torii', h: 236 }, puerta: { proc: true }
+      torii: { a: 'ob_torii', h: 300 }, viga: { a: 'ob_viga', h: 250, cuelga: 118 }, l_torii: { a: 'lv_torii', h: 236 }, puerta: { a: 'ob_puente', h: 340 }
     }; // los de «agacharse» dejan un hueco libre de unos 150 px (la Sakura deslizándose mide ~110)
     // v12 · guardián de mundo: sprite de frente en medio de la pista; tiembla al recibir un golpe, se balancea si fallas y se rinde (o se aparta) al terminar
     function guardianDib(it, z) {
@@ -1430,13 +1431,20 @@
       else if (estado === 'win') {
         const L = fb('celebra'), seq = [0, 1, 2, 3, 4, 5, 4, 5, 4, 5, 4, 5]; f = L[seq[Math.min(seq.length - 1, Math.floor((S.t - (S.celeb != null ? S.celeb : S.alegreT)) / 0.2))]]; inclina = false;
       } else if (estado === 'vuelo' && fb('jump').length > 4) { f = fb('jump')[4]; inclina = true;
-      } else if (sk) { const L = fb('skate'); f = estado === 'jump' ? L[3] : estado === 'slide' ? L[5] : L[[0, 6, 4, 7][Math.floor(S.tAnim * 8) % 4]]; }
+      } else if (sk && fb('patin').length >= 12) {   // patineta de ESPALDA real (assets/nivel3/heroe/sakura/patin_*): 6 cuadros de crucero, 2 curvas, ollie en 3 fases y agachada
+        const L = fb('patin');
+        if (estado === 'jump') { const q = clamp(S.jt / 0.68, 0, 0.99); f = L[q < 0.18 ? 8 : q < 0.8 ? 9 : 10]; }
+        else if (estado === 'slide') f = L[11];
+        else if (S.cambio && S.cambio.t > 0) { f = L[S.cambio.dir < 0 ? 7 : 6]; inclina = false; }
+        else f = L[Math.floor(S.tAnim * 12) % 6];
+      }
+      else if (estado === 'run' && !clon && S.dash > 0 && fb('esquiva').length > 6) { f = fb('esquiva')[6]; }   // dash ninja: cuerpo lanzado hacia adelante
       else if (estado === 'run' && !clon && S.cambio && S.cambio.t > 0 && fb('carril').length >= 4) {
         const L = fb('carril'); f = L[[1, 2, 2, 3][Math.min(3, Math.floor((1 - S.cambio.t / 0.3) * 4))]]; mir = S.cambio.dir < 0; inclina = false; // las hojas se inclinan hacia la derecha; para la izquierda se voltean
       } else {
-        const L = fb(estado === 'hurt' ? 'hurt' : estado === 'slide' ? 'roll' : estado === 'jump' ? 'jump' : 'run'), n = L.length; let i;
+        const L = fb(estado === 'hurt' ? 'hurt' : estado === 'slide' ? 'esquiva' : estado === 'jump' ? 'jump' : 'run'), n = L.length; let i;
         if (estado === 'hurt') i = Math.floor(clamp((0.55 - S.hurt) / 0.55, 0, 0.99) * n);
-        else if (estado === 'slide') i = Math.floor(clamp((0.75 - S.slide) / 0.75, 0, 0.99) * n);
+        else if (estado === 'slide') i = [0, 1, 2, 2, 3][Math.floor(clamp((0.75 - S.slide) / 0.75, 0, 0.99) * 5)];   // entrar, ir bajo, mano al suelo, levantarse
         else if (estado === 'jump') i = Math.floor(clamp(S.jt / 0.68, 0, 0.99) * n);
         else i = Math.floor(S.tAnim * 10) % n;
         f = L[i];

@@ -23,7 +23,7 @@
     juego: 'NINJA X: Guardianes de las Tablas',
     responsable: 'Luis Alberto Avellaneda Cáceres',
     contacto: 'luis2586ac@gmail.com',
-    version: '1.1',                         // debe coincidir con VERSION_LEGAL de Code.gs
+    version: '1.2',                         // debe coincidir con VERSION_LEGAL de Code.gs
     actualizado: '11 de diciembre de 2026',
     anio: 2026,
     creditos: [
@@ -44,6 +44,8 @@
     return {
       responsable: CONFIG.responsable,
       contacto: CONFIG.contacto,
+      domicilio: String(cfg.domicilio || '').trim(),
+      telefono: String(cfg.telefono || '').trim(),
       clavesVisibles: cfg.clavesVisibles !== false          // si no se sabe, se informa lo más estricto: que sí se pueden ver
     };
   }
@@ -77,8 +79,10 @@
         ['p', 'Este aviso explica, en palabras sencillas, qué datos usa ' + J + ', para qué y cuáles son tus derechos. Se redactó teniendo en cuenta la Ley 1581 de 2012 y el Decreto 1377 de 2013 (compilado en el Decreto 1074 de 2015), sobre protección de datos personales en Colombia, y la Ley 1098 de 2006 (Código de la Infancia y la Adolescencia).'],
         ['h', '1. Quién es el responsable'],
         ['p', 'El responsable del tratamiento de los datos es ' + quien + '. ' + contacto],
+        ['p', (c.domicilio ? 'Domicilio: ' + c.domicilio + '. ' : '') + (c.telefono ? 'Teléfono: ' + c.telefono + '. ' : '') + 'Este juego se dirige a niños y niñas de primaria; por eso el tratamiento de sus datos se limita a lo mínimo necesario.'],
         ['h', '2. Qué NO pedimos'],
         ['p', 'No pedimos ni guardamos nombres reales, apellidos, documentos, correo, teléfono, dirección, fotos, voz, ubicación ni datos sensibles. Por favor, no los escribas en ningún lugar del juego: usa solo un apodo inventado.'],
+        ['p', 'Responder o dar datos es voluntario: puedes jugar sin crear cuenta y sin dar ningún dato.'],
         ['h', '3. Qué datos se guardan'],
         ['ul', [
           'Tu apodo (inventado, no tu nombre real).',
@@ -93,7 +97,7 @@
         ['h', '4. Para qué se usan'],
         ['ul', [
           'Guardar tu avance para que puedas seguir jugando desde otro dispositivo.',
-          'Mostrar rankings con tu apodo y tu puntaje.',
+          'Mostrar rankings con tu apodo y tu puntaje, solo si un adulto lo activa: por defecto, el apodo de los menores NO aparece en los rankings.',
           'Mantener el juego seguro (por ejemplo, anotar intentos fallidos de entrada).'
         ]],
         ['p', 'No vendemos tus datos, no los usamos para publicidad ni para crear perfiles comerciales.'],
@@ -104,10 +108,12 @@
           'Con Google, que presta la infraestructura (Google Sheets y Apps Script). Al usar sus servicios, Google puede recibir datos técnicos como tu dirección IP, según su propia política de privacidad. Sus servidores pueden estar fuera de Colombia.',
           'Con nadie más, salvo que una autoridad competente lo exija conforme a la ley.'
         ]],
+        ['p', 'Transmisión internacional: al usar los servidores de Google, los datos del juego (apodo, progreso y constancia de autorización) pueden almacenarse o procesarse fuera de Colombia, en países cuyo nivel de protección puede ser distinto. Al autorizar la cuenta, el adulto responsable autoriza expresamente esa transmisión. Google actúa solo como encargado: procesa los datos por cuenta del responsable y no los usa para sus propios fines publicitarios dentro de este juego.'],
         ['h', '7. Datos en tu dispositivo'],
+        ['p', 'Crear o eliminar una cuenta, activar el ranking y abrir enlaces a otros sitios requieren la confirmación de un adulto con un PIN que él mismo elige. Ese PIN se guarda solo en este dispositivo (cifrado con hash y sal) y no se envía a ningún servidor.'],
         ['p', 'El juego usa el almacenamiento de tu navegador para guardar tu avance y tu sesión. No usamos cookies de seguimiento ni de publicidad. Si usas un equipo compartido, al cerrar sesión puedes elegir borrar también el progreso de ese equipo.'],
         ['h', '8. Seguridad y conservación'],
-        ['p', 'La comunicación es cifrada y las claves se guardan cifradas. Ningún sistema es 100 % infalible, pero tomamos medidas razonables. Guardamos los datos mientras la cuenta exista; se borran cuando se solicita, y las cuentas que llevan mucho tiempo sin usarse pueden eliminarse.'],
+        ['p', 'La comunicación es cifrada y las claves se guardan cifradas. Ningún sistema es 100 % infalible, pero tomamos medidas razonables. Política de conservación: guardamos los datos solo mientras la cuenta exista y sean necesarios para el juego. Se borran cuando se solicita. Además, las cuentas que pasan 12 meses sin actividad se eliminan automáticamente, junto con su progreso, y el registro de eventos de seguridad se borra pasados 12 meses.'],
         ['h', '9. Tus derechos'],
         ['p', 'Tú, o tu padre, madre o representante legal, pueden en cualquier momento:'],
         ['ul', [
@@ -117,7 +123,15 @@
           'Presentar una queja ante la Superintendencia de Industria y Comercio (sic.gov.co), que es la autoridad de protección de datos en Colombia.'
         ]],
         ['p', contacto],
-        ['h', '10. Cambios'],
+        ['h', '10. Cómo ejercer tus derechos (consultas y reclamos)'],
+        ['ul', [
+          'Escribe al contacto indicado arriba con tu apodo y lo que necesitas (consultar, corregir, borrar o revocar la autorización). Si eres menor, escribe tu padre, madre o representante legal. Para proteger tu cuenta, podemos pedirte datos que confirmen que eres su titular.',
+          'Consultas: respondemos en máximo 10 días hábiles. Si necesitamos más tiempo, te avisamos el motivo y la nueva fecha, que no pasará de 5 días hábiles adicionales.',
+          'Reclamos (corrección, supresión o revocatoria): respondemos en máximo 15 días hábiles. Si necesitamos más tiempo, te avisamos y no pasará de 8 días hábiles adicionales.',
+          'Puedes eliminar la cuenta tú mismo, en cualquier momento, dentro del juego (Cuenta → Eliminar mi cuenta) o en la página de eliminación de cuenta.',
+          'Solo después de haber hecho la consulta o el reclamo ante el responsable puedes acudir a la Superintendencia de Industria y Comercio.'
+        ]],
+        ['h', '11. Cambios'],
         ['p', 'Si este aviso cambia, se publicará aquí con una nueva versión y fecha.'],
         pie
       ]

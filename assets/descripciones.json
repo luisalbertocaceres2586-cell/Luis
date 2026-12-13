@@ -6528,6 +6528,126 @@
    "ui"
   ]
  },
+ "assets/intro-2026/kage/kage_aparicion": {
+  "nombre": "Kage (arte antiguo) · Aparición",
+  "descripcion": "Ninja oscuro de pelo negro puntiagudo, ojos rojos, máscara negra, bufanda roja y armadura negra con detalles rojos, agachado con una mano en el suelo y polvo alrededor, como si acabara de aterrizar.",
+  "etiquetas": [
+   "kage",
+   "arte-antiguo",
+   "pendiente-de-reemplazo",
+   "pelo-negro",
+   "bufanda-roja",
+   "menu",
+   "intro-2026",
+   "personajes"
+  ],
+  "uso": "Pose del menú principal para el segundo héroe · PENDIENTE: reemplazar por poses de Antarez (pelo plateado) y borrar"
+ },
+ "assets/intro-2026/kage/kage_ataque": {
+  "nombre": "Kage (arte antiguo) · Ataque",
+  "descripcion": "Ninja oscuro de pelo negro puntiagudo, ojos rojos, máscara negra, bufanda roja y armadura negra con detalles rojos, lanzándose hacia adelante con el cuerpo inclinado y la bufanda roja ondeando.",
+  "etiquetas": [
+   "kage",
+   "arte-antiguo",
+   "pendiente-de-reemplazo",
+   "pelo-negro",
+   "bufanda-roja",
+   "menu",
+   "intro-2026",
+   "personajes"
+  ],
+  "uso": "Pose del menú principal para el segundo héroe · PENDIENTE: reemplazar por poses de Antarez (pelo plateado) y borrar"
+ },
+ "assets/intro-2026/kage/kage_idle": {
+  "nombre": "Kage (arte antiguo) · Reposo",
+  "descripcion": "Ninja oscuro de pelo negro puntiagudo, ojos rojos, máscara negra, bufanda roja y armadura negra con detalles rojos, de pie en guardia, brazos a los lados y bufanda roja larga.",
+  "etiquetas": [
+   "kage",
+   "arte-antiguo",
+   "pendiente-de-reemplazo",
+   "pelo-negro",
+   "bufanda-roja",
+   "menu",
+   "intro-2026",
+   "personajes"
+  ],
+  "uso": "Pose del menú principal para el segundo héroe · PENDIENTE: reemplazar por poses de Antarez (pelo plateado) y borrar"
+ },
+ "assets/intro-2026/kage/kage_ready": {
+  "nombre": "Kage (arte antiguo) · Listo",
+  "descripcion": "Ninja oscuro de pelo negro puntiagudo, ojos rojos, máscara negra, bufanda roja y armadura negra con detalles rojos, agachado en posición de combate con la mano apoyada, mirada fija.",
+  "etiquetas": [
+   "kage",
+   "arte-antiguo",
+   "pendiente-de-reemplazo",
+   "pelo-negro",
+   "bufanda-roja",
+   "menu",
+   "intro-2026",
+   "personajes"
+  ],
+  "uso": "Pose del menú principal para el segundo héroe · PENDIENTE: reemplazar por poses de Antarez (pelo plateado) y borrar"
+ },
+ "assets/intro-2026/kage/kage_salto": {
+  "nombre": "Kage (arte antiguo) · Salto",
+  "descripcion": "Ninja oscuro de pelo negro puntiagudo, ojos rojos, máscara negra, bufanda roja y armadura negra con detalles rojos, en el aire con el cuerpo girado, la capa y la bufanda rojas abiertas.",
+  "etiquetas": [
+   "kage",
+   "arte-antiguo",
+   "pendiente-de-reemplazo",
+   "pelo-negro",
+   "bufanda-roja",
+   "menu",
+   "intro-2026",
+   "personajes"
+  ],
+  "uso": "Pose del menú principal para el segundo héroe · PENDIENTE: reemplazar por poses de Antarez (pelo plateado) y borrar"
+ },
+ "assets/intro-2026/kage/kage_sombra": {
+  "nombre": "Kage (arte antiguo) · Sombra",
+  "descripcion": "Ninja oscuro de pelo negro puntiagudo, ojos rojos, máscara negra, bufanda roja y armadura negra con detalles rojos, envuelto en humo y ráfagas rojas oscuras, efecto de técnica de sombra.",
+  "etiquetas": [
+   "kage",
+   "arte-antiguo",
+   "pendiente-de-reemplazo",
+   "pelo-negro",
+   "bufanda-roja",
+   "menu",
+   "intro-2026",
+   "personajes"
+  ],
+  "uso": "Pose del menú principal para el segundo héroe · PENDIENTE: reemplazar por poses de Antarez (pelo plateado) y borrar"
+ },
+ "assets/intro-2026/kage/kage_teletransporte": {
+  "nombre": "Kage (arte antiguo) · Teletransporte",
+  "descripcion": "Ninja oscuro de pelo negro puntiagudo, ojos rojos, máscara negra, bufanda roja y armadura negra con detalles rojos, desintegrándose en humo morado y destellos, con líneas de glitch.",
+  "etiquetas": [
+   "kage",
+   "arte-antiguo",
+   "pendiente-de-reemplazo",
+   "pelo-negro",
+   "bufanda-roja",
+   "menu",
+   "intro-2026",
+   "personajes"
+  ],
+  "uso": "Pose del menú principal para el segundo héroe · PENDIENTE: reemplazar por poses de Antarez (pelo plateado) y borrar"
+ },
+ "assets/intro-2026/kage/kage_victoria": {
+  "nombre": "Kage (arte antiguo) · Victoria",
+  "descripcion": "Ninja oscuro de pelo negro puntiagudo, ojos rojos, máscara negra, bufanda roja y armadura negra con detalles rojos, de pie, con los brazos abiertos y la capa roja ondeando, en pose de triunfo.",
+  "etiquetas": [
+   "kage",
+   "arte-antiguo",
+   "pendiente-de-reemplazo",
+   "pelo-negro",
+   "bufanda-roja",
+   "menu",
+   "intro-2026",
+   "personajes"
+  ],
+  "uso": "Pose del menú principal para el segundo héroe · PENDIENTE: reemplazar por poses de Antarez (pelo plateado) y borrar"
+ },
  "assets/intro-2026/sakura/sakura_aparicion": {
   "nombre": "Sakura: aparición",
   "descripcion": "Sakura de pelo rosado agachada apareciendo entre pétalos.",
@@ -9014,7 +9134,7 @@
    "nivel3"
   ]
  },
- "assets/nivel3/heroe/sakura/roll_01": {
+ "assets/nivel3/heroe/sakura_variantes/roll_01": {
   "nombre": "Sakura de espaldas: rodar",
   "descripcion": "Animación de Sakura de espaldas rodando.",
   "etiquetas": [
@@ -9047,7 +9167,7 @@
    "nivel3"
   ]
  },
- "assets/nivel3/heroe/sakura/skate_01": {
+ "assets/nivel3/heroe/sakura_variantes/skate_01": {
   "nombre": "Sakura de espaldas: patineta",
   "descripcion": "Animación de Sakura de espaldas en patineta.",
   "etiquetas": [
@@ -18781,17 +18901,6 @@
    "bonus"
   ]
  },
- "assets/banco-sin-usar/n2-poderes/poder_flechas_salto": {
-  "nombre": "Doble flecha de salto",
-  "descripcion": "Doble chevrón azul claro hacia arriba con estelas. Idea de súper salto; sin usar aún.",
-  "etiquetas": [
-   "nivel2",
-   "poder",
-   "salto",
-   "flechas",
-   "azul"
-  ]
- },
  "assets/banco-sin-usar/n2-poderes/poder_pocion_vida": {
   "nombre": "Poción verde de vida",
   "descripcion": "Frasco con líquido verde, cruz amarilla y remolino verde. Idea de curación; sin usar aún.",
@@ -18836,29 +18945,6 @@
    "suelo"
   ]
  },
- "assets/banco-sin-usar/n2-suelo/plataforma_checkpoint": {
-  "nombre": "Plataforma de checkpoint",
-  "descripcion": "Disco de piedra elíptico con anillo de runas turquesa y bandera dorada en el centro.",
-  "etiquetas": [
-   "nivel2",
-   "checkpoint",
-   "plataforma",
-   "bandera",
-   "suelo"
-  ]
- },
- "assets/banco-sin-usar/n2-suelo/rastro_surf": {
-  "nombre": "Rastro de surf en la arena",
-  "descripcion": "Estela curva de arena dorada con granos, apunta a la izquierda detrás del vehículo. Sin usar aún.",
-  "etiquetas": [
-   "nivel2",
-   "rastro",
-   "surf",
-   "arena",
-   "efecto",
-   "suelo"
-  ]
- },
  "assets/banco-sin-usar/n2-poderes/poder_escarabajo_viejo": {
   "nombre": "Escarabajo dorado alado (poder escudo, arte anterior)",
   "descripcion": "Escarabajo dorado con alas azul y dorado y gema azul en el centro. Icono anterior del poder de escudo del nivel 2; hoy el juego usa el escudo azul con estrella.",
@@ -18894,6 +18980,51 @@
    "arte anterior"
   ]
  },
+ "assets/nivel2/poderes/poder_flechas_salto": {
+  "nombre": "Doble flecha de salto",
+  "descripcion": "Doble chevrón azul claro hacia arriba con estelas. Idea de súper salto; sin usar aún.",
+  "etiquetas": [
+   "nivel2",
+   "poder",
+   "salto",
+   "flechas",
+   "azul"
+  ]
+ },
+ "assets/nivel2/suelo/plataforma_checkpoint": {
+  "nombre": "Plataforma de checkpoint",
+  "descripcion": "Disco de piedra elíptico con anillo de runas turquesa y bandera dorada en el centro.",
+  "etiquetas": [
+   "nivel2",
+   "checkpoint",
+   "plataforma",
+   "bandera",
+   "suelo"
+  ]
+ },
+ "assets/nivel2/suelo/rastro_surf": {
+  "nombre": "Rastro de surf en la arena",
+  "descripcion": "Estela curva de arena dorada con granos, apunta a la izquierda detrás del vehículo. Sin usar aún.",
+  "etiquetas": [
+   "nivel2",
+   "rastro",
+   "surf",
+   "arena",
+   "efecto",
+   "suelo"
+  ]
+ },
+ "assets/nivel2/nuevo/poder_rayo": {
+  "nombre": "Poder rayo",
+  "descripcion": "Rayo amarillo con descargas eléctricas azules alrededor.",
+  "etiquetas": [
+   "poder",
+   "rayo",
+   "velocidad",
+   "nivel2"
+  ],
+  "uso": "Poder del Nivel 2 · 113×128 px"
+ },
  "assets/characters/sakura_assets/sakura/frames_juego/crouch_slide_dash/sakura_crouch_slide_dash_01": {
   "nombre": "Sakura Eve · Agachada, deslizamiento y dash (cuadro 1 de 10)",
   "descripcion": "Sakura Eve (pelo rosa con puntas violeta, banda frontal gris, bufanda magenta, katana a la espalda) agachada y lanzada hacia adelante, cuerpo bajo y brazo extendido. Primer cuadro de una serie de 10 en esta carpeta (sakura_crouch_slide_dash_01…10).",
@@ -18909,50 +19040,31 @@
   ],
   "uso": "Cuadros listos para el juego de Sakura Eve · PNG con WebP · pivote centro-inferior"
  },
- "assets/characters/sakura_assets/sakura/frames_juego/glide_fall/sakura_glide_fall_01": {
-  "nombre": "Sakura Eve · Planeo y caída (cuadro 1 de 10)",
-  "descripcion": "Sakura Eve en el aire con la bufanda ondeando hacia arriba, cuerpo estirado en caída o planeo. Primer cuadro de una serie de 10 en esta carpeta (sakura_glide_fall_01…10).",
+ "assets/icons/icon-maskable-192": {
+  "nombre": "Ícono de la app maskable 192px",
+  "descripcion": "Ícono instalable (PWA) con la silueta de una Sakura de pelo largo oscuro y flor sobre un fondo morado casi negro con resplandor magenta; deja margen seguro para que Android lo recorte en círculo o cuadrado.",
   "etiquetas": [
+   "icono",
+   "pwa",
+   "maskable",
    "sakura",
-   "sakura-eve",
-   "pelo-rosa",
-   "personaje",
-   "animacion",
-   "caida",
-   "frames_juego",
-   "personajes"
+   "morado",
+   "interfaz"
   ],
-  "uso": "Cuadros listos para el juego de Sakura Eve · PNG con WebP · pivote centro-inferior"
+  "uso": "Ícono de la aplicación instalada · 192×192 px · referenciado en manifest.json · OJO: muestra el diseño antiguo de Sakura (pelo oscuro)"
  },
- "assets/characters/sakura_assets/sakura/frames_juego/hurt_death_win/sakura_hurt_death_win_01": {
-  "nombre": "Sakura Eve · Golpe, derrota y victoria (cuadro 1 de 10)",
-  "descripcion": "Sakura Eve herida: cuerpo hacia atrás, ojos cerrados y estrella de impacto sobre la cabeza. Primer cuadro de una serie de 10 en esta carpeta (sakura_hurt_death_win_01…10).",
+ "assets/ui/abrir-chrome": {
+  "nombre": "Cartel «Abrir en Chrome»",
+  "descripcion": "Cartel de madera con el logo de Chrome y el texto «Abrir en Chrome»; sobre él, una ninja de pelo castaño con banda roja y flores de cerezo que sostiene un teléfono. Es una tercera versión de Sakura (pelo castaño).",
   "etiquetas": [
-   "sakura",
-   "sakura-eve",
-   "pelo-rosa",
-   "personaje",
-   "animacion",
-   "golpe",
-   "frames_juego",
-   "personajes"
+   "chrome",
+   "navegador",
+   "cartel",
+   "boton",
+   "interfaz",
+   "sakura-castana"
   ],
-  "uso": "Cuadros listos para el juego de Sakura Eve · PNG con WebP · pivote centro-inferior"
- },
- "assets/characters/sakura_assets/sakura/frames_juego/idle/sakura_idle_01": {
-  "nombre": "Sakura Eve · Reposo (cuadro 1 de 10)",
-  "descripcion": "Sakura Eve de pie, relajada, mirando a la derecha, con la coleta y la bufanda quietas. Primer cuadro de una serie de 10 en esta carpeta (sakura_idle_01…10).",
-  "etiquetas": [
-   "sakura",
-   "sakura-eve",
-   "pelo-rosa",
-   "personaje",
-   "animacion",
-   "reposo",
-   "frames_juego",
-   "personajes"
-  ],
-  "uso": "Cuadros listos para el juego de Sakura Eve · PNG con WebP · pivote centro-inferior"
+  "uso": "Aviso para abrir el juego en Chrome · 450×306 px · OJO: Sakura de pelo castaño, no es la de pelo rosa"
  },
  "assets/characters/sakura_assets/sakura/frames_juego/jump/sakura_jump_01": {
   "nombre": "Sakura Eve · Salto (cuadro 1 de 10)",
@@ -18964,36 +19076,6 @@
    "personaje",
    "animacion",
    "salto",
-   "frames_juego",
-   "personajes"
-  ],
-  "uso": "Cuadros listos para el juego de Sakura Eve · PNG con WebP · pivote centro-inferior"
- },
- "assets/characters/sakura_assets/sakura/frames_juego/melee/sakura_melee_01": {
-  "nombre": "Sakura Eve · Ataque cuerpo a cuerpo (cuadro 1 de 10)",
-  "descripcion": "Sakura Eve en ataque con arma: postura amplia y brazo adelantado (hoja de 10 cuadros). Primer cuadro de una serie de 10 en esta carpeta (sakura_melee_01…10).",
-  "etiquetas": [
-   "sakura",
-   "sakura-eve",
-   "pelo-rosa",
-   "personaje",
-   "animacion",
-   "ataque",
-   "frames_juego",
-   "personajes"
-  ],
-  "uso": "Cuadros listos para el juego de Sakura Eve · PNG con WebP · pivote centro-inferior"
- },
- "assets/characters/sakura_assets/sakura/frames_juego/run/sakura_run_01": {
-  "nombre": "Sakura Eve · Carrera (cuadro 1 de 10)",
-  "descripcion": "Sakura Eve corriendo hacia la derecha, torso inclinado y coleta hacia atrás. Primer cuadro de una serie de 10 en esta carpeta (sakura_run_01…10).",
-  "etiquetas": [
-   "sakura",
-   "sakura-eve",
-   "pelo-rosa",
-   "personaje",
-   "animacion",
-   "correr",
    "frames_juego",
    "personajes"
   ],
@@ -19014,48 +19096,74 @@
   ],
   "uso": "Cuadros listos para el juego de Sakura Eve · PNG con WebP · pivote centro-inferior"
  },
- "assets/characters/sakura_assets/sakura/frames_juego/walk/sakura_walk_01": {
-  "nombre": "Sakura Eve · Caminata (cuadro 1 de 10)",
-  "descripcion": "Sakura Eve caminando con paso tranquilo, katana visible en la espalda. Primer cuadro de una serie de 10 en esta carpeta (sakura_walk_01…10).",
+ "assets/nivel2/nuevo/trofeo": {
+  "nombre": "Trofeo dorado",
+  "descripcion": "Copa dorada con estrella central, base oscura y cintas rojas.",
   "etiquetas": [
-   "sakura",
-   "sakura-eve",
-   "pelo-rosa",
-   "personaje",
-   "animacion",
-   "caminar",
-   "frames_juego",
-   "personajes"
+   "trofeo",
+   "premio",
+   "meta",
+   "nivel2"
   ],
-  "uso": "Cuadros listos para el juego de Sakura Eve · PNG con WebP · pivote centro-inferior"
+  "uso": "Premio final del Nivel 2 · 121×128 px"
  },
- "assets/characters/sakura_assets/sakura/frames_juego/wall/sakura_wall_01": {
-  "nombre": "Sakura Eve · Pared (cuadro 1 de 10)",
-  "descripcion": "Sakura Eve agarrada o deslizándose por una pared, cuerpo pegado y de lado. Primer cuadro de una serie de 10 en esta carpeta (sakura_wall_01…10).",
+ "assets/nivel2/nuevo/poder_estrella2x": {
+  "nombre": "Poder estrella ×2",
+  "descripcion": "Estrella dorada con las letras 2X y cintas azules.",
   "etiquetas": [
-   "sakura",
-   "sakura-eve",
-   "pelo-rosa",
-   "personaje",
-   "animacion",
-   "pared",
-   "frames_juego",
-   "personajes"
+   "poder",
+   "puntos-dobles",
+   "estrella",
+   "nivel2"
   ],
-  "uso": "Cuadros listos para el juego de Sakura Eve · PNG con WebP · pivote centro-inferior"
+  "uso": "Poder de puntos dobles del Nivel 2 · 122×128 px"
  },
- "assets/icons/icon-maskable-192": {
-  "nombre": "Ícono de la app maskable 192px",
-  "descripcion": "Ícono instalable (PWA) con la silueta de una Sakura de pelo largo oscuro y flor sobre un fondo morado casi negro con resplandor magenta; deja margen seguro para que Android lo recorte en círculo o cuadrado.",
+ "assets/nivel2/nuevo/gema_topacio": {
+  "nombre": "Gema topacio",
+  "descripcion": "Gema amarillo-anaranjada facetada. Contorno oscuro grueso.",
   "etiquetas": [
-   "icono",
-   "pwa",
-   "maskable",
-   "sakura",
+   "gema",
+   "item",
+   "coleccionable",
+   "amarillo",
+   "nivel2"
+  ],
+  "uso": "Objeto recogible del Nivel 2 · ~115×128 px"
+ },
+ "assets/nivel2/nuevo/gema_amatista": {
+  "nombre": "Gema amatista",
+  "descripcion": "Cristal facetado morado. Contorno oscuro grueso.",
+  "etiquetas": [
+   "gema",
+   "item",
+   "coleccionable",
    "morado",
-   "interfaz"
+   "nivel2"
   ],
-  "uso": "Ícono de la aplicación instalada · 192×192 px · referenciado en manifest.json · OJO: muestra el diseño antiguo de Sakura (pelo oscuro)"
+  "uso": "Objeto recogible del Nivel 2 · ~115×128 px"
+ },
+ "assets/nivel2/nuevo/poder_gato": {
+  "nombre": "Poder gato de la suerte",
+  "descripcion": "Gato blanco maneki-neko sentado en cojín rojo, pata levantada y moneda dorada.",
+  "etiquetas": [
+   "poder",
+   "gato",
+   "suerte",
+   "nivel2"
+  ],
+  "uso": "Poder del Nivel 2 · 103×128 px"
+ },
+ "assets/nivel2/nuevo/bomba_calavera": {
+  "nombre": "Bomba calavera",
+  "descripcion": "Bomba negra clásica con calavera blanca y mecha encendida con chispa.",
+  "etiquetas": [
+   "bomba",
+   "obstaculo",
+   "peligro",
+   "calavera",
+   "nivel2"
+  ],
+  "uso": "Obstáculo/peligro del Nivel 2 · ~120×144 px"
  },
  "assets/icons/icon-maskable-512": {
   "nombre": "Ícono de la app maskable 512px",
@@ -19070,150 +19178,81 @@
   ],
   "uso": "Ícono de la aplicación instalada · 512×512 px · referenciado en manifest.json · OJO: muestra el diseño antiguo de Sakura (pelo oscuro)"
  },
- "assets/intro-2026/kage/kage_aparicion": {
-  "nombre": "Kage (arte antiguo) · Aparición",
-  "descripcion": "Ninja oscuro de pelo negro puntiagudo, ojos rojos, máscara negra, bufanda roja y armadura negra con detalles rojos, agachado con una mano en el suelo y polvo alrededor, como si acabara de aterrizar.",
+ "assets/nivel2/nuevo/orbe_misterioso": {
+  "nombre": "Orbe misterioso",
+  "descripcion": "Esfera azul-violeta con destellos dorados y un signo de interrogación amarillo.",
   "etiquetas": [
-   "kage",
-   "arte-antiguo",
-   "pendiente-de-reemplazo",
-   "pelo-negro",
-   "bufanda-roja",
-   "menu",
-   "intro-2026",
-   "personajes"
+   "orbe",
+   "misterio",
+   "item",
+   "nivel2"
   ],
-  "uso": "Pose del menú principal para el segundo héroe · PENDIENTE: reemplazar por poses de Antarez (pelo plateado) y borrar"
+  "uso": "Objeto sorpresa del Nivel 2 · 130×128 px"
  },
- "assets/intro-2026/kage/kage_ataque": {
-  "nombre": "Kage (arte antiguo) · Ataque",
-  "descripcion": "Ninja oscuro de pelo negro puntiagudo, ojos rojos, máscara negra, bufanda roja y armadura negra con detalles rojos, lanzándose hacia adelante con el cuerpo inclinado y la bufanda roja ondeando.",
+ "assets/nivel2/nuevo/gema_arcoiris": {
+  "nombre": "Gema arcoíris",
+  "descripcion": "Gema facetada con degradado multicolor. Contorno oscuro grueso.",
   "etiquetas": [
-   "kage",
-   "arte-antiguo",
-   "pendiente-de-reemplazo",
-   "pelo-negro",
-   "bufanda-roja",
-   "menu",
-   "intro-2026",
-   "personajes"
+   "gema",
+   "item",
+   "coleccionable",
+   "arcoiris",
+   "nivel2"
   ],
-  "uso": "Pose del menú principal para el segundo héroe · PENDIENTE: reemplazar por poses de Antarez (pelo plateado) y borrar"
+  "uso": "Objeto recogible del Nivel 2 · ~115×128 px"
  },
- "assets/intro-2026/kage/kage_idle": {
-  "nombre": "Kage (arte antiguo) · Reposo",
-  "descripcion": "Ninja oscuro de pelo negro puntiagudo, ojos rojos, máscara negra, bufanda roja y armadura negra con detalles rojos, de pie en guardia, brazos a los lados y bufanda roja larga.",
-  "etiquetas": [
-   "kage",
-   "arte-antiguo",
-   "pendiente-de-reemplazo",
-   "pelo-negro",
-   "bufanda-roja",
-   "menu",
-   "intro-2026",
-   "personajes"
-  ],
-  "uso": "Pose del menú principal para el segundo héroe · PENDIENTE: reemplazar por poses de Antarez (pelo plateado) y borrar"
- },
- "assets/intro-2026/kage/kage_ready": {
-  "nombre": "Kage (arte antiguo) · Listo",
-  "descripcion": "Ninja oscuro de pelo negro puntiagudo, ojos rojos, máscara negra, bufanda roja y armadura negra con detalles rojos, agachado en posición de combate con la mano apoyada, mirada fija.",
-  "etiquetas": [
-   "kage",
-   "arte-antiguo",
-   "pendiente-de-reemplazo",
-   "pelo-negro",
-   "bufanda-roja",
-   "menu",
-   "intro-2026",
-   "personajes"
-  ],
-  "uso": "Pose del menú principal para el segundo héroe · PENDIENTE: reemplazar por poses de Antarez (pelo plateado) y borrar"
- },
- "assets/intro-2026/kage/kage_salto": {
-  "nombre": "Kage (arte antiguo) · Salto",
-  "descripcion": "Ninja oscuro de pelo negro puntiagudo, ojos rojos, máscara negra, bufanda roja y armadura negra con detalles rojos, en el aire con el cuerpo girado, la capa y la bufanda rojas abiertas.",
-  "etiquetas": [
-   "kage",
-   "arte-antiguo",
-   "pendiente-de-reemplazo",
-   "pelo-negro",
-   "bufanda-roja",
-   "menu",
-   "intro-2026",
-   "personajes"
-  ],
-  "uso": "Pose del menú principal para el segundo héroe · PENDIENTE: reemplazar por poses de Antarez (pelo plateado) y borrar"
- },
- "assets/intro-2026/kage/kage_sombra": {
-  "nombre": "Kage (arte antiguo) · Sombra",
-  "descripcion": "Ninja oscuro de pelo negro puntiagudo, ojos rojos, máscara negra, bufanda roja y armadura negra con detalles rojos, envuelto en humo y ráfagas rojas oscuras, efecto de técnica de sombra.",
-  "etiquetas": [
-   "kage",
-   "arte-antiguo",
-   "pendiente-de-reemplazo",
-   "pelo-negro",
-   "bufanda-roja",
-   "menu",
-   "intro-2026",
-   "personajes"
-  ],
-  "uso": "Pose del menú principal para el segundo héroe · PENDIENTE: reemplazar por poses de Antarez (pelo plateado) y borrar"
- },
- "assets/intro-2026/kage/kage_teletransporte": {
-  "nombre": "Kage (arte antiguo) · Teletransporte",
-  "descripcion": "Ninja oscuro de pelo negro puntiagudo, ojos rojos, máscara negra, bufanda roja y armadura negra con detalles rojos, desintegrándose en humo morado y destellos, con líneas de glitch.",
-  "etiquetas": [
-   "kage",
-   "arte-antiguo",
-   "pendiente-de-reemplazo",
-   "pelo-negro",
-   "bufanda-roja",
-   "menu",
-   "intro-2026",
-   "personajes"
-  ],
-  "uso": "Pose del menú principal para el segundo héroe · PENDIENTE: reemplazar por poses de Antarez (pelo plateado) y borrar"
- },
- "assets/intro-2026/kage/kage_victoria": {
-  "nombre": "Kage (arte antiguo) · Victoria",
-  "descripcion": "Ninja oscuro de pelo negro puntiagudo, ojos rojos, máscara negra, bufanda roja y armadura negra con detalles rojos, de pie, con los brazos abiertos y la capa roja ondeando, en pose de triunfo.",
-  "etiquetas": [
-   "kage",
-   "arte-antiguo",
-   "pendiente-de-reemplazo",
-   "pelo-negro",
-   "bufanda-roja",
-   "menu",
-   "intro-2026",
-   "personajes"
-  ],
-  "uso": "Pose del menú principal para el segundo héroe · PENDIENTE: reemplazar por poses de Antarez (pelo plateado) y borrar"
- },
- "assets/nivel2/nuevo/alfombra_sakura_vacia": {
-  "nombre": "Alfombra voladora vacía",
-  "descripcion": "Alfombra mágica morada con borde dorado, rombos turquesa y borlas doradas en las puntas, sin jinete (se le superpone Sakura).",
-  "etiquetas": [
-   "alfombra",
-   "morado",
-   "dorado",
-   "vehiculo",
-   "nivel2",
-   "sakura"
-  ],
-  "uso": "Base del vehículo de Sakura en el Nivel 2 · 302×94 px"
- },
- "assets/nivel2/nuevo/bomba_calavera": {
-  "nombre": "Bomba calavera",
-  "descripcion": "Bomba negra clásica con calavera blanca y mecha encendida con chispa.",
+ "assets/nivel2/nuevo/bomba_rayo": {
+  "nombre": "Bomba de rayo",
+  "descripcion": "Bomba azul oscura con un rayo amarillo al centro y descargas eléctricas.",
   "etiquetas": [
    "bomba",
    "obstaculo",
    "peligro",
-   "calavera",
+   "rayo",
    "nivel2"
   ],
   "uso": "Obstáculo/peligro del Nivel 2 · ~120×144 px"
+ },
+ "assets/characters/sakura_assets/sakura/frames_juego/glide_fall/sakura_glide_fall_01": {
+  "nombre": "Sakura Eve · Planeo y caída (cuadro 1 de 10)",
+  "descripcion": "Sakura Eve en el aire con la bufanda ondeando hacia arriba, cuerpo estirado en caída o planeo. Primer cuadro de una serie de 10 en esta carpeta (sakura_glide_fall_01…10).",
+  "etiquetas": [
+   "sakura",
+   "sakura-eve",
+   "pelo-rosa",
+   "personaje",
+   "animacion",
+   "caida",
+   "frames_juego",
+   "personajes"
+  ],
+  "uso": "Cuadros listos para el juego de Sakura Eve · PNG con WebP · pivote centro-inferior"
+ },
+ "assets/ui/sakura-lanza-chrome": {
+  "nombre": "Sakura castaña lanzando (GIF)",
+  "descripcion": "Busto de una ninja de pelo castaño con banda frontal roja, flor de cerezo y bufanda roja, animada en GIF.",
+  "etiquetas": [
+   "sakura-castana",
+   "gif",
+   "chrome",
+   "interfaz"
+  ],
+  "uso": "Animación del aviso de Chrome · 384×512 px · OJO: diseño distinto al de Sakura Eve (pelo rosa)"
+ },
+ "assets/characters/sakura_assets/sakura/frames_juego/hurt_death_win/sakura_hurt_death_win_01": {
+  "nombre": "Sakura Eve · Golpe, derrota y victoria (cuadro 1 de 10)",
+  "descripcion": "Sakura Eve herida: cuerpo hacia atrás, ojos cerrados y estrella de impacto sobre la cabeza. Primer cuadro de una serie de 10 en esta carpeta (sakura_hurt_death_win_01…10).",
+  "etiquetas": [
+   "sakura",
+   "sakura-eve",
+   "pelo-rosa",
+   "personaje",
+   "animacion",
+   "golpe",
+   "frames_juego",
+   "personajes"
+  ],
+  "uso": "Cuadros listos para el juego de Sakura Eve · PNG con WebP · pivote centro-inferior"
  },
  "assets/nivel2/nuevo/bomba_hielo": {
   "nombre": "Bomba de hielo",
@@ -19239,53 +19278,48 @@
   ],
   "uso": "Obstáculo/peligro del Nivel 2 · ~120×144 px"
  },
- "assets/nivel2/nuevo/bomba_rayo": {
-  "nombre": "Bomba de rayo",
-  "descripcion": "Bomba azul oscura con un rayo amarillo al centro y descargas eléctricas.",
+ "assets/characters/sakura_assets/sakura/frames_juego/run/sakura_run_01": {
+  "nombre": "Sakura Eve · Carrera (cuadro 1 de 10)",
+  "descripcion": "Sakura Eve corriendo hacia la derecha, torso inclinado y coleta hacia atrás. Primer cuadro de una serie de 10 en esta carpeta (sakura_run_01…10).",
   "etiquetas": [
-   "bomba",
-   "obstaculo",
-   "peligro",
-   "rayo",
-   "nivel2"
+   "sakura",
+   "sakura-eve",
+   "pelo-rosa",
+   "personaje",
+   "animacion",
+   "correr",
+   "frames_juego",
+   "personajes"
   ],
-  "uso": "Obstáculo/peligro del Nivel 2 · ~120×144 px"
+  "uso": "Cuadros listos para el juego de Sakura Eve · PNG con WebP · pivote centro-inferior"
  },
- "assets/nivel2/nuevo/gema_amatista": {
-  "nombre": "Gema amatista",
-  "descripcion": "Cristal facetado morado. Contorno oscuro grueso.",
+ "assets/characters/sakura_assets/sakura/frames_juego/wall/sakura_wall_01": {
+  "nombre": "Sakura Eve · Pared (cuadro 1 de 10)",
+  "descripcion": "Sakura Eve agarrada o deslizándose por una pared, cuerpo pegado y de lado. Primer cuadro de una serie de 10 en esta carpeta (sakura_wall_01…10).",
   "etiquetas": [
-   "gema",
-   "item",
-   "coleccionable",
+   "sakura",
+   "sakura-eve",
+   "pelo-rosa",
+   "personaje",
+   "animacion",
+   "pared",
+   "frames_juego",
+   "personajes"
+  ],
+  "uso": "Cuadros listos para el juego de Sakura Eve · PNG con WebP · pivote centro-inferior"
+ },
+ "assets/nivel2/nuevo/alfombra_sakura_vacia": {
+  "nombre": "Alfombra voladora vacía",
+  "descripcion": "Alfombra mágica morada con borde dorado, rombos turquesa y borlas doradas en las puntas, sin jinete (se le superpone Sakura).",
+  "etiquetas": [
+   "alfombra",
    "morado",
-   "nivel2"
+   "dorado",
+   "vehiculo",
+   "nivel2",
+   "sakura"
   ],
-  "uso": "Objeto recogible del Nivel 2 · ~115×128 px"
- },
- "assets/nivel2/nuevo/gema_arcoiris": {
-  "nombre": "Gema arcoíris",
-  "descripcion": "Gema facetada con degradado multicolor. Contorno oscuro grueso.",
-  "etiquetas": [
-   "gema",
-   "item",
-   "coleccionable",
-   "arcoiris",
-   "nivel2"
-  ],
-  "uso": "Objeto recogible del Nivel 2 · ~115×128 px"
- },
- "assets/nivel2/nuevo/gema_cristal": {
-  "nombre": "Gema de cristal",
-  "descripcion": "Racimo de cristales azul claro. Contorno oscuro grueso.",
-  "etiquetas": [
-   "gema",
-   "item",
-   "coleccionable",
-   "azul",
-   "nivel2"
-  ],
-  "uso": "Objeto recogible del Nivel 2 · ~115×128 px"
+  "uso": "Base del vehículo de Sakura en el Nivel 2 · 302×94 px"
  },
  "assets/nivel2/nuevo/gema_esmeralda": {
   "nombre": "Gema esmeralda",
@@ -19299,6 +19333,21 @@
   ],
   "uso": "Objeto recogible del Nivel 2 · ~115×128 px"
  },
+ "assets/characters/sakura_assets/sakura/frames_juego/idle/sakura_idle_01": {
+  "nombre": "Sakura Eve · Reposo (cuadro 1 de 10)",
+  "descripcion": "Sakura Eve de pie, relajada, mirando a la derecha, con la coleta y la bufanda quietas. Primer cuadro de una serie de 10 en esta carpeta (sakura_idle_01…10).",
+  "etiquetas": [
+   "sakura",
+   "sakura-eve",
+   "pelo-rosa",
+   "personaje",
+   "animacion",
+   "reposo",
+   "frames_juego",
+   "personajes"
+  ],
+  "uso": "Cuadros listos para el juego de Sakura Eve · PNG con WebP · pivote centro-inferior"
+ },
  "assets/nivel2/nuevo/gema_estrella": {
   "nombre": "Gema estrella",
   "descripcion": "Estrella dorada de cinco puntas con facetas. Contorno oscuro grueso.",
@@ -19307,6 +19356,44 @@
    "item",
    "coleccionable",
    "dorado",
+   "nivel2"
+  ],
+  "uso": "Objeto recogible del Nivel 2 · ~115×128 px"
+ },
+ "assets/nivel2/nuevo/cofre_gemas": {
+  "nombre": "Cofre de gemas",
+  "descripcion": "Cofre de madera y oro, abierto y lleno de gemas azules brillantes.",
+  "etiquetas": [
+   "cofre",
+   "gemas",
+   "recompensa",
+   "nivel2"
+  ],
+  "uso": "Recompensa del Nivel 2 · 118×128 px"
+ },
+ "assets/characters/sakura_assets/sakura/frames_juego/melee/sakura_melee_01": {
+  "nombre": "Sakura Eve · Ataque cuerpo a cuerpo (cuadro 1 de 10)",
+  "descripcion": "Sakura Eve en ataque con arma: postura amplia y brazo adelantado (hoja de 10 cuadros). Primer cuadro de una serie de 10 en esta carpeta (sakura_melee_01…10).",
+  "etiquetas": [
+   "sakura",
+   "sakura-eve",
+   "pelo-rosa",
+   "personaje",
+   "animacion",
+   "ataque",
+   "frames_juego",
+   "personajes"
+  ],
+  "uso": "Cuadros listos para el juego de Sakura Eve · PNG con WebP · pivote centro-inferior"
+ },
+ "assets/nivel2/nuevo/gema_cristal": {
+  "nombre": "Gema de cristal",
+  "descripcion": "Racimo de cristales azul claro. Contorno oscuro grueso.",
+  "etiquetas": [
+   "gema",
+   "item",
+   "coleccionable",
+   "azul",
    "nivel2"
   ],
   "uso": "Objeto recogible del Nivel 2 · ~115×128 px"
@@ -19323,106 +19410,19 @@
   ],
   "uso": "Objeto recogible del Nivel 2 · ~115×128 px"
  },
- "assets/nivel2/nuevo/gema_topacio": {
-  "nombre": "Gema topacio",
-  "descripcion": "Gema amarillo-anaranjada facetada. Contorno oscuro grueso.",
+ "assets/characters/sakura_assets/sakura/frames_juego/walk/sakura_walk_01": {
+  "nombre": "Sakura Eve · Caminata (cuadro 1 de 10)",
+  "descripcion": "Sakura Eve caminando con paso tranquilo, katana visible en la espalda. Primer cuadro de una serie de 10 en esta carpeta (sakura_walk_01…10).",
   "etiquetas": [
-   "gema",
-   "item",
-   "coleccionable",
-   "amarillo",
-   "nivel2"
+   "sakura",
+   "sakura-eve",
+   "pelo-rosa",
+   "personaje",
+   "animacion",
+   "caminar",
+   "frames_juego",
+   "personajes"
   ],
-  "uso": "Objeto recogible del Nivel 2 · ~115×128 px"
- },
- "assets/nivel2/nuevo/cofre_gemas": {
-  "nombre": "Cofre de gemas",
-  "descripcion": "Cofre de madera y oro, abierto y lleno de gemas azules brillantes.",
-  "etiquetas": [
-   "cofre",
-   "gemas",
-   "recompensa",
-   "nivel2"
-  ],
-  "uso": "Recompensa del Nivel 2 · 118×128 px"
- },
- "assets/nivel2/nuevo/orbe_misterioso": {
-  "nombre": "Orbe misterioso",
-  "descripcion": "Esfera azul-violeta con destellos dorados y un signo de interrogación amarillo.",
-  "etiquetas": [
-   "orbe",
-   "misterio",
-   "item",
-   "nivel2"
-  ],
-  "uso": "Objeto sorpresa del Nivel 2 · 130×128 px"
- },
- "assets/nivel2/nuevo/poder_estrella2x": {
-  "nombre": "Poder estrella ×2",
-  "descripcion": "Estrella dorada con las letras 2X y cintas azules.",
-  "etiquetas": [
-   "poder",
-   "puntos-dobles",
-   "estrella",
-   "nivel2"
-  ],
-  "uso": "Poder de puntos dobles del Nivel 2 · 122×128 px"
- },
- "assets/nivel2/nuevo/poder_gato": {
-  "nombre": "Poder gato de la suerte",
-  "descripcion": "Gato blanco maneki-neko sentado en cojín rojo, pata levantada y moneda dorada.",
-  "etiquetas": [
-   "poder",
-   "gato",
-   "suerte",
-   "nivel2"
-  ],
-  "uso": "Poder del Nivel 2 · 103×128 px"
- },
- "assets/nivel2/nuevo/poder_rayo": {
-  "nombre": "Poder rayo",
-  "descripcion": "Rayo amarillo con descargas eléctricas azules alrededor.",
-  "etiquetas": [
-   "poder",
-   "rayo",
-   "velocidad",
-   "nivel2"
-  ],
-  "uso": "Poder del Nivel 2 · 113×128 px"
- },
- "assets/nivel2/nuevo/trofeo": {
-  "nombre": "Trofeo dorado",
-  "descripcion": "Copa dorada con estrella central, base oscura y cintas rojas.",
-  "etiquetas": [
-   "trofeo",
-   "premio",
-   "meta",
-   "nivel2"
-  ],
-  "uso": "Premio final del Nivel 2 · 121×128 px"
- },
- "assets/ui/abrir-chrome": {
-  "nombre": "Cartel «Abrir en Chrome»",
-  "descripcion": "Cartel de madera con el logo de Chrome y el texto «Abrir en Chrome»; sobre él, una ninja de pelo castaño con banda roja y flores de cerezo que sostiene un teléfono. Es una tercera versión de Sakura (pelo castaño).",
-  "etiquetas": [
-   "chrome",
-   "navegador",
-   "cartel",
-   "boton",
-   "interfaz",
-   "sakura-castana"
-  ],
-  "uso": "Aviso para abrir el juego en Chrome · 450×306 px · OJO: Sakura de pelo castaño, no es la de pelo rosa"
- },
- "assets/ui/sakura-lanza-chrome": {
-  "nombre": "Sakura castaña lanzando (GIF)",
-  "descripcion": "Busto de una ninja de pelo castaño con banda frontal roja, flor de cerezo y bufanda roja, animada en GIF.",
-  "etiquetas": [
-   "sakura-castana",
-   "gif",
-   "chrome",
-   "interfaz"
-  ],
-  "uso": "Animación del aviso de Chrome · 384×512 px · OJO: diseño distinto al de Sakura Eve (pelo rosa)"
+  "uso": "Cuadros listos para el juego de Sakura Eve · PNG con WebP · pivote centro-inferior"
  }
 }

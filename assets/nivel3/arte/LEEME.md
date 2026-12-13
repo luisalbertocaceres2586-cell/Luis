@@ -24,3 +24,5 @@ Decorado de los costados (Bambú, Aldea, Hielo y Trueno): se reutiliza el arte d
 - `obstaculos/puente_hueco` — tablones rotos del hueco del puente (se pinta por franjas para dar perspectiva).
 - `mundos/pano_*_loop.jpg` — los 6 panoramas SIN costura; el motor los desliza en bucle. Los `pano_*.jpg` originales quedan de respaldo.
 - Los farolillos de cristal del mundo de hielo se dibujan por código (`cristalOrbe`), no son imagen.
+
+> **Arte nuevo (diciembre 2026):** obstáculos con volumen, decorado, efectos, señales, faroles animados y caminos en [`../arte-templo-nocturno/LEEME.md`](../arte-templo-nocturno/LEEME.md); es un banco reutilizable para cualquier nivel.
