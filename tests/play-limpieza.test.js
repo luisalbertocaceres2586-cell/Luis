@@ -53,6 +53,21 @@ for (const f of distribuidos) {
 }
 assert.deepStrictEqual(escuela, [], 'menciones a colegio/docentes en el juego:\n  ' + escuela.slice(0, 10).join('\n  '));
 
+// 2b) el juego no carga nada de servidores de terceros (la política de privacidad dice que no hay terceros):
+//     solo se permite el servidor de cuentas de Google Apps Script, la propia página y espacios de nombres
+const PERMITIDOS = ['script.google.com', 'luisalbertocaceres2586-cell.github.io', 'www.w3.org', 'localhost', 'sitio'];
+const externos = [];
+for (const f of distribuidos) {
+  if (f.startsWith('assets/') || f === 'package-lock.json' || f === 'package.json') continue;
+  leer(f).split('\n').forEach((l, i) => {
+    if (l.length > 8000) return;
+    for (const m of l.matchAll(/https?:\/\/([A-Za-z0-9.-]+)/g)) {
+      if (!PERMITIDOS.includes(m[1])) externos.push(f + ':' + (i + 1) + '  ' + m[0]);
+    }
+  });
+}
+assert.deepStrictEqual(externos, [], 'el juego referencia servidores de terceros (revisa la política de privacidad y Seguridad de los datos):\n  ' + externos.slice(0, 10).join('\n  '));
+
 // 3) aviso legal ↔ servidor
 const legal = leer('engine/legal.js');
 const verLegal = (/version:\s*'([^']+)'/.exec(legal) || [])[1];
