@@ -320,7 +320,7 @@ const _SPR_B64={
   'en_fireling':'assets/embebidas/24d55c3c43.png',
   'en_cloud_enemy':'assets/embebidas/97ed4d5029.png',
   'en_thunder_enemy':'assets/embebidas/9db606382b.png',
-  // Criaturas nuevas (assets/nivel1/enemigos, enemigos_extra y nivel2/enemigos) en lugar de las de estilo Mario
+  // Criaturas nuevas (assets/nivel1/enemigos, enemigos_extra y nivel2/enemigos) en lugar de las anteriores
   'en_buzzy':'assets/nivel1/enemigos_extra/escarabajo_cristal.png',
   'en_koopa':'assets/nivel1/enemigos_extra/kappa.png',
   'en_tubeGoomba':'assets/nivel1/enemigos/ninja_sombra.png',
