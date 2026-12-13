@@ -595,17 +595,6 @@
   ],
   "clave_codigo": "_BN_dog_walk"
  },
- "assets/embebidas/0243eed429": {
-  "nombre": "Tubo de lava",
-  "descripcion": "Columna oscura con lava saliendo por arriba y abajo.",
-  "etiquetas": [
-   "tubo",
-   "columna",
-   "lava",
-   "obstaculo"
-  ],
-  "clave_codigo": "_BL_lvPipe"
- },
  "assets/embebidas/027715569e": {
   "nombre": "Portal 6 (agua) cerrado",
   "descripcion": "Remolino de agua en calma con corales.",
@@ -1819,16 +1808,6 @@
   ],
   "clave_codigo": "_BN2_arquero_die1"
  },
- "assets/embebidas/47910077c8": {
-  "nombre": "Plataforma de pasto",
-  "descripcion": "Plataforma corta de tierra con pasto.",
-  "etiquetas": [
-   "plataforma",
-   "pasto",
-   "tile"
-  ],
-  "clave_codigo": "_BT_platTile"
- },
  "assets/embebidas/47caf4a29e": {
   "nombre": "Sakura — salto 4/5",
   "descripcion": "Cuadro 4 de 5: Sakura saltando.",
@@ -2260,17 +2239,6 @@
   "clave_codigo": "en_ghost",
   "uso": "Sprite suelto reutilizable · 79×91 px · 5 KB"
  },
- "assets/embebidas/5c6e84b776": {
-  "nombre": "Moneda girando (1/6)",
-  "descripcion": "Cuadro 1 de 6 de una moneda dorada con estrella girando.",
-  "etiquetas": [
-   "moneda",
-   "dorado",
-   "cuadro",
-   "item"
-  ],
-  "clave_codigo": "coin_0"
- },
  "assets/embebidas/5d2f0334f0": {
   "nombre": "Estrella dorada",
   "descripcion": "Estrella dorada brillante (calificación de resultados).",
@@ -2631,16 +2599,6 @@
   ],
   "clave_codigo": "pink_run_10"
  },
- "assets/embebidas/79c8195f3b": {
-  "nombre": "Escarabajo de fuego",
-  "descripcion": "Escarabajo rojo con cuernos.",
-  "etiquetas": [
-   "enemigo",
-   "escarabajo",
-   "rojo"
-  ],
-  "clave_codigo": "en_buzzy"
- },
  "assets/embebidas/79d9d53152": {
   "nombre": "Sakura — herido 1/4",
   "descripcion": "Cuadro 1 de 4: Sakura recibiendo daño.",
@@ -2760,17 +2718,6 @@
   ],
   "clave_codigo": "storm2",
   "uso": "Sprite suelto reutilizable · 65×69 px · 3 KB"
- },
- "assets/embebidas/7d1bef9635": {
-  "nombre": "Moneda girando (5/6)",
-  "descripcion": "Cuadro 5 de 6 de una moneda dorada con estrella girando.",
-  "etiquetas": [
-   "moneda",
-   "dorado",
-   "cuadro",
-   "item"
-  ],
-  "clave_codigo": "coin_4"
  },
  "assets/embebidas/7de2393461": {
   "nombre": "Espíritu azul muriendo (1)",
@@ -3193,17 +3140,6 @@
   ],
   "clave_codigo": "black_run_1"
  },
- "assets/embebidas/a056d55692": {
-  "nombre": "Moneda girando (3/6)",
-  "descripcion": "Cuadro 3 de 6 de una moneda dorada con estrella girando.",
-  "etiquetas": [
-   "moneda",
-   "dorado",
-   "cuadro",
-   "item"
-  ],
-  "clave_codigo": "coin_2"
- },
  "assets/embebidas/a31181c78d": {
   "nombre": "Poder: lanzador",
   "descripcion": "Insignia naranja con pistola lanza-kunai.",
@@ -3229,17 +3165,6 @@
   ],
   "clave_codigo": "tower",
   "uso": "Sprite suelto reutilizable · 71×76 px · 4 KB"
- },
- "assets/embebidas/a340b48ff1": {
-  "nombre": "Moneda girando (6/6)",
-  "descripcion": "Cuadro 6 de 6 de una moneda dorada con estrella girando.",
-  "etiquetas": [
-   "moneda",
-   "dorado",
-   "cuadro",
-   "item"
-  ],
-  "clave_codigo": "coin_5"
  },
  "assets/embebidas/a45bd20b0f": {
   "nombre": "Poder: vida extra",
@@ -3272,17 +3197,6 @@
    "mundo"
   ],
   "clave_codigo": "portal_09_cerrado"
- },
- "assets/embebidas/a61fbeaa51": {
-  "nombre": "Moneda girando (2/6)",
-  "descripcion": "Cuadro 2 de 6 de una moneda dorada con estrella girando.",
-  "etiquetas": [
-   "moneda",
-   "dorado",
-   "cuadro",
-   "item"
-  ],
-  "clave_codigo": "coin_1"
  },
  "assets/embebidas/a8485d88f5": {
   "nombre": "Poste con farol",
@@ -3595,17 +3509,6 @@
   ],
   "clave_codigo": "portal_03_cerrado"
  },
- "assets/embebidas/b93a1381b0": {
-  "nombre": "Baldosa de tierra con pasto",
-  "descripcion": "Bloque cuadrado de tierra con pasto (estilo plataformas clásico).",
-  "etiquetas": [
-   "suelo",
-   "baldosa",
-   "pasto",
-   "tile"
-  ],
-  "clave_codigo": "_BT_groundTile"
- },
  "assets/embebidas/bb074fdc3c": {
   "nombre": "Ninja enemigo caminando",
   "descripcion": "Ninja enemigo rojo oscuro de sombrero cónico caminando.",
@@ -3864,17 +3767,6 @@
   ],
   "clave_codigo": "floorL_obsidian"
  },
- "assets/embebidas/c6216f8740": {
-  "nombre": "Moneda girando (4/6)",
-  "descripcion": "Cuadro 4 de 6 de una moneda dorada con estrella girando.",
-  "etiquetas": [
-   "moneda",
-   "dorado",
-   "cuadro",
-   "item"
-  ],
-  "clave_codigo": "coin_3"
- },
  "assets/embebidas/c743b2b72e": {
   "nombre": "Suelo de cristal",
   "descripcion": "Bloque de cristal azul. Sprite pequeño suelto, extraído de las páginas del juego y reutilizable en cualquier nivel.",
@@ -3975,16 +3867,6 @@
    "lava"
   ],
   "clave_codigo": "burnttree"
- },
- "assets/embebidas/ccbe9cd4fc": {
-  "nombre": "Tubo de piedra verde",
-  "descripcion": "Tubo/columna de piedra oscura con musgo verde.",
-  "etiquetas": [
-   "tubo",
-   "columna",
-   "obstaculo"
-  ],
-  "clave_codigo": "_BJ_njPipe"
  },
  "assets/embebidas/ce34ee6722": {
   "nombre": "Pétalo de cerezo 5",
