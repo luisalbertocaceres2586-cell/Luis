@@ -18889,30 +18889,6 @@
    "tablones"
   ]
  },
- "assets/banco-sin-usar/n2-poderes/poder_moneda_gema": {
-  "nombre": "Moneda dorada con gema (bonus de puntos)",
-  "descripcion": "Moneda dorada grande con un rombo naranja en el centro y remolinos de luz. Sin usar aún en el juego.",
-  "etiquetas": [
-   "nivel2",
-   "poder",
-   "moneda",
-   "puntos",
-   "dorado",
-   "bonus"
-  ]
- },
- "assets/banco-sin-usar/n2-poderes/poder_pocion_vida": {
-  "nombre": "Poción verde de vida",
-  "descripcion": "Frasco con líquido verde, cruz amarilla y remolino verde. Idea de curación; sin usar aún.",
-  "etiquetas": [
-   "nivel2",
-   "poder",
-   "pocion",
-   "vida",
-   "curacion",
-   "verde"
-  ]
- },
  "assets/banco-sin-usar/n2-suelo/flecha_carril": {
   "nombre": "Flecha de carril turquesa",
   "descripcion": "Chevrón turquesa con borde dorado tendido en el suelo apuntando a la derecha, achatado por la perspectiva.",
@@ -19424,5 +19400,29 @@
    "personajes"
   ],
   "uso": "Cuadros listos para el juego de Sakura Eve · PNG con WebP · pivote centro-inferior"
+ },
+ "assets/nivel2/poderes/poder_pocion_vida": {
+  "nombre": "Poción verde de vida",
+  "descripcion": "Frasco con líquido verde, cruz amarilla y remolino verde. Poder de curación: devuelve 1 corazón (nivel 2).",
+  "etiquetas": [
+   "nivel2",
+   "poder",
+   "pocion",
+   "vida",
+   "curacion",
+   "verde"
+  ]
+ },
+ "assets/nivel2/poderes/poder_moneda_gema": {
+  "nombre": "Moneda dorada con gema (bonus de puntos)",
+  "descripcion": "Moneda dorada grande con un rombo naranja en el centro y remolinos de luz. Poder de puntos: suma +300 (nivel 2).",
+  "etiquetas": [
+   "nivel2",
+   "poder",
+   "moneda",
+   "puntos",
+   "dorado",
+   "bonus"
+  ]
  }
 }

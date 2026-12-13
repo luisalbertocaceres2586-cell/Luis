@@ -3,7 +3,7 @@
 #m26 .m26-hero .j2-layer{position:absolute;left:0;right:0;bottom:0;top:0;pointer-events:none;overflow:visible}
 
 /* aura propia (aura_rosa / aura_violeta): visible mientras el ninja está elegido */
-.j2-aura{position:absolute;left:50%;bottom:calc(clamp(40px,7vh,64px) + 2%);width:150%;aspect-ratio:1;
+.j2-aura{position:absolute;left:50%;bottom:calc(var(--info-h,clamp(66px,12.5vh,88px)) + 2%);width:150%;aspect-ratio:1;
   transform:translateX(-50%) scale(.55);opacity:0;mix-blend-mode:screen;background:center/contain no-repeat;
   transition:opacity .45s ease,transform .6s cubic-bezier(.2,.9,.3,1.15);will-change:transform,opacity}
 .j2-aura.rosa{background-image:url("../../assets/intro-2026/efectos/aura_rosa.webp")}
@@ -17,8 +17,8 @@
 /* efectos de un solo uso (los crea heroe-escena-2026.js y los quita al terminar) */
 .j2-fx{position:absolute;left:50%;transform:translateX(-50%);background:center/contain no-repeat;opacity:0;pointer-events:none;will-change:transform,opacity}
 .j2-fx.destello{bottom:38%;width:62%;aspect-ratio:5/6;background-image:url("../../assets/logo-ninja-x/fx_destello.webp")}
-.j2-fx.onda{bottom:calc(clamp(40px,7vh,64px) - 8%);width:130%;aspect-ratio:6/7;background-image:url("../../assets/logo-ninja-x/fx_onda.webp");mix-blend-mode:screen}
-.j2-fx.vortice{bottom:calc(clamp(40px,7vh,64px) - 4%);width:84%;aspect-ratio:366/394;background-image:url("../../assets/intro-2026/efectos/vortice_viento.webp");mix-blend-mode:screen}
+.j2-fx.onda{bottom:calc(var(--info-h,clamp(66px,12.5vh,88px)) - 8%);width:130%;aspect-ratio:6/7;background-image:url("../../assets/logo-ninja-x/fx_onda.webp");mix-blend-mode:screen}
+.j2-fx.vortice{bottom:calc(var(--info-h,clamp(66px,12.5vh,88px)) - 4%);width:84%;aspect-ratio:366/394;background-image:url("../../assets/intro-2026/efectos/vortice_viento.webp");mix-blend-mode:screen}
 
 /* pequeño "pop" de la tarjeta (propiedad `scale`: no choca con los transform del menú) */
 #m26 .m26-hero.j2-pop{animation:j2pop .5s cubic-bezier(.2,.9,.3,1.3)}

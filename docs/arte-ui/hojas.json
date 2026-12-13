@@ -1,0 +1,12 @@
+{
+  "hoja1": {"modo": "normal", "tema": "MENÚ · botones y placas",
+    "nombres": ["boton_jugar_reposo","boton_jugar_brillo","boton_secundario","placa_jugador","bandeja_dock","placa_nombre_sakura","placa_nombre_antarez","placa_subtitulo","boton_cerrar","cinta_nuevo"]},
+  "hoja2": {"modo": "normal", "tema": "MENÚ · iconos redondos del dock y estados",
+    "nombres": ["icono_ranking_trofeo","icono_logros_medalla","icono_historia_pergamino","icono_sonido_activo","icono_sonido_silencio","icono_mas","icono_cuenta_nube","icono_progreso_grafico","gema_aviso","icono_bloqueado_candado"]},
+  "hoja3": {"modo": "normal", "tema": "SELECTOR DE PERSONAJE · tarjetas, emblemas y habilidades",
+    "nombres": ["marco_tarjeta_sakura","marco_tarjeta_antarez","marco_tarjeta_misterio","sello_elegido","flecha_seleccion","icono_viento","icono_velocidad","icono_katana","icono_potencia","boton_flecha_cambiar"]},
+  "hoja4": {"modo": "aditivo", "tema": "SELECTOR DE PERSONAJE · escenario de elección y efectos",
+    "nombres": ["plataforma_sakura","plataforma_antarez","aura_viento_sakura","aura_sombra_antarez","anillo_confirmacion","explosion_petalos","destello_estrellas","corte_katana","humo_sombra","haz_de_luz"]},
+  "hoja5": {"modo": "normal", "tema": "INTRO · carga, título y transición",
+    "nombres": ["barra_carga_marco","barra_carga_relleno","shuriken_carga","boton_tocar_comenzar","sello_listo","pergamino_subtitulo","esquina_cine","farol_flotante","cresta_titulo","boton_saltar"]}
+}
