@@ -1,7 +1,7 @@
 {
  "_nota": "Generado por tools/generar_precache.js (lo hace solo GitHub al publicar). No editar a mano.",
- "v": "a1c928c184",
- "mb": 95.5,
+ "v": "6fa6196ebe",
+ "mb": 95.9,
  "codigo": [
   "eliminar-cuenta.html",
   "engine/combate/jefe-cinematica.js",
@@ -1764,8 +1764,12 @@
   "assets/nivel3/arte-templo-nocturno/decorado/decorado_farol_piedra_flores.webp",
   "assets/nivel3/arte-templo-nocturno/decorado/decorado_pagoda_corta.webp",
   "assets/nivel3/arte-templo-nocturno/decorado/decorado_pilar_farol_piedra.webp",
+  "assets/nivel3/arte-templo-nocturno/efectos/efecto_estallido_tablones.webp",
+  "assets/nivel3/arte-templo-nocturno/efectos/efecto_flecha_velocidad_dash.webp",
   "assets/nivel3/arte-templo-nocturno/efectos/efecto_humo_petalos.webp",
   "assets/nivel3/arte-templo-nocturno/efectos/efecto_onda_aterrizaje_cristal.webp",
+  "assets/nivel3/arte-templo-nocturno/interfaz/interfaz_icono_patineta.webp",
+  "assets/nivel3/arte-templo-nocturno/interfaz/interfaz_marca_aterrizaje_flor.webp",
   "assets/nivel3/arte-templo-nocturno/obstaculos/obstaculo_puente_arco_desde_abajo.webp",
   "assets/nivel3/arte-templo-nocturno/obstaculos/obstaculo_torii_cuerda_base.webp",
   "assets/nivel3/arte-templo-nocturno/obstaculos/obstaculo_viga_colgante_farol.webp",
@@ -2718,8 +2722,12 @@
    "assets/nivel3/arte-templo-nocturno/decorado/decorado_farol_piedra_flores.webp",
    "assets/nivel3/arte-templo-nocturno/decorado/decorado_pagoda_corta.webp",
    "assets/nivel3/arte-templo-nocturno/decorado/decorado_pilar_farol_piedra.webp",
+   "assets/nivel3/arte-templo-nocturno/efectos/efecto_estallido_tablones.webp",
+   "assets/nivel3/arte-templo-nocturno/efectos/efecto_flecha_velocidad_dash.webp",
    "assets/nivel3/arte-templo-nocturno/efectos/efecto_humo_petalos.webp",
    "assets/nivel3/arte-templo-nocturno/efectos/efecto_onda_aterrizaje_cristal.webp",
+   "assets/nivel3/arte-templo-nocturno/interfaz/interfaz_icono_patineta.webp",
+   "assets/nivel3/arte-templo-nocturno/interfaz/interfaz_marca_aterrizaje_flor.webp",
    "assets/nivel3/arte-templo-nocturno/obstaculos/obstaculo_puente_arco_desde_abajo.webp",
    "assets/nivel3/arte-templo-nocturno/obstaculos/obstaculo_torii_cuerda_base.webp",
    "assets/nivel3/arte-templo-nocturno/obstaculos/obstaculo_viga_colgante_farol.webp",
@@ -4882,10 +4890,8 @@
     "assets/nivel1/decorado/estandarte_colgante.webp",
     "assets/nivel1/decorado/estandarte_emblema.webp",
     "assets/nivel1/decorado/estatua_kitsune.webp",
-    "assets/nivel1/decorado/farol_templo.webp",
     "assets/nivel1/decorado/pilar_rojo.webp",
     "assets/nivel1/decorado/santuario_jizo.webp",
-    "assets/nivel1/decorado/toro_piedra.webp",
     "assets/nivel2/extras/cristales_azules.webp",
     "assets/nivel2/extras/piedra_agrietada.webp",
     "assets/nivel2/extras/tambor_taiko.webp",
@@ -4896,8 +4902,12 @@
     "assets/nivel3/arte-templo-nocturno/decorado/decorado_farol_piedra_flores.webp",
     "assets/nivel3/arte-templo-nocturno/decorado/decorado_pagoda_corta.webp",
     "assets/nivel3/arte-templo-nocturno/decorado/decorado_pilar_farol_piedra.webp",
+    "assets/nivel3/arte-templo-nocturno/efectos/efecto_estallido_tablones.webp",
+    "assets/nivel3/arte-templo-nocturno/efectos/efecto_flecha_velocidad_dash.webp",
     "assets/nivel3/arte-templo-nocturno/efectos/efecto_humo_petalos.webp",
     "assets/nivel3/arte-templo-nocturno/efectos/efecto_onda_aterrizaje_cristal.webp",
+    "assets/nivel3/arte-templo-nocturno/interfaz/interfaz_icono_patineta.webp",
+    "assets/nivel3/arte-templo-nocturno/interfaz/interfaz_marca_aterrizaje_flor.webp",
     "assets/nivel3/arte-templo-nocturno/obstaculos/obstaculo_puente_arco_desde_abajo.webp",
     "assets/nivel3/arte-templo-nocturno/obstaculos/obstaculo_torii_cuerda_base.webp",
     "assets/nivel3/arte-templo-nocturno/obstaculos/obstaculo_viga_colgante_farol.webp",
@@ -4972,7 +4982,7 @@
     "assets/ui/hud/pantalla/esquina_roja_sup_izq.webp",
     "assets/ui/poderes/clone.webp"
    ],
-   "mb": 6.7
+   "mb": 7
   },
   "nivel4": {
    "codigo": [
