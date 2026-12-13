@@ -20653,5 +20653,141 @@
    "alternativa",
    "traje-negro"
   ]
+ },
+ "assets/nivel2/puertas/puerta_arco_neutral": {
+  "nombre": "Puerta arco de piedra neutral (3/4)",
+  "descripcion": "Arco de arenisca dorada con runas turquesa, gema amarilla, visto en perspectiva 3/4 (pilar izquierdo más ancho que el derecho) con una placa crema vacía colgada del dintel para el número. Puerta de respuesta de las Dunas y el Templo.",
+  "etiquetas": [
+   "nivel2",
+   "puerta",
+   "arco",
+   "piedra",
+   "neutral",
+   "respuesta"
+  ]
+ },
+ "assets/nivel2/puertas/puerta_arco_correcta": {
+  "nombre": "Puerta arco de piedra correcta (3/4)",
+  "descripcion": "Misma geometría del arco neutral con runas y gema verdes brillantes y placa verde suave. Se muestra en la respuesta correcta.",
+  "etiquetas": [
+   "nivel2",
+   "puerta",
+   "arco",
+   "correcta",
+   "verde"
+  ]
+ },
+ "assets/nivel2/puertas/puerta_arco_incorrecta": {
+  "nombre": "Puerta arco de piedra incorrecta (3/4)",
+  "descripcion": "Misma geometría del arco con runas y gema rojas incandescentes y placa rosada. Se muestra en la respuesta equivocada.",
+  "etiquetas": [
+   "nivel2",
+   "puerta",
+   "arco",
+   "incorrecta",
+   "rojo"
+  ]
+ },
+ "assets/nivel2/puertas/puerta_arco_usada": {
+  "nombre": "Puerta arco de piedra usada (3/4)",
+  "descripcion": "Misma geometría del arco en piedra gris violácea apagada con placa oscura. Las puertas que el jugador no eligió.",
+  "etiquetas": [
+   "nivel2",
+   "puerta",
+   "arco",
+   "usada",
+   "gris"
+  ]
+ },
+ "assets/nivel2/puertas/puerta_anillo_neutro": {
+  "nombre": "Puerta anillo celeste neutral (3/4)",
+  "descripcion": "Aro dorado grueso inclinado con membrana celeste y nubes en la base, con una placa vacía flotando arriba a la derecha. Puerta de respuesta de Islas en el Cielo.",
+  "etiquetas": [
+   "nivel2",
+   "puerta",
+   "anillo",
+   "cielo",
+   "neutral"
+  ]
+ },
+ "assets/nivel2/puertas/puerta_anillo_ok": {
+  "nombre": "Puerta anillo celeste correcta (3/4)",
+  "descripcion": "El aro dorado con membrana verde brillante, estrellitas y placa verde. Respuesta correcta en Islas en el Cielo.",
+  "etiquetas": [
+   "nivel2",
+   "puerta",
+   "anillo",
+   "cielo",
+   "correcta",
+   "verde"
+  ]
+ },
+ "assets/nivel2/puertas/puerta_anillo_mal": {
+  "nombre": "Puerta anillo celeste incorrecta (3/4)",
+  "descripcion": "El aro dorado con membrana roja y estrellitas, derivado del anillo verde cambiando el color. Respuesta equivocada en Islas en el Cielo.",
+  "etiquetas": [
+   "nivel2",
+   "puerta",
+   "anillo",
+   "cielo",
+   "incorrecta",
+   "rojo"
+  ]
+ },
+ "assets/nivel2/puertas/puerta_palanca_verde": {
+  "nombre": "Compuerta minera con palanca verde (3/4)",
+  "descripcion": "Marco de madera y hierro con remaches, cristal verde y palanca con bola verde, placa vacía colgada del dintel. Puerta de respuesta de la Mina de Cristales.",
+  "etiquetas": [
+   "nivel2",
+   "puerta",
+   "compuerta",
+   "palanca",
+   "mina",
+   "verde"
+  ]
+ },
+ "assets/nivel2/puertas/puerta_palanca_roja": {
+  "nombre": "Compuerta minera con palanca roja (3/4)",
+  "descripcion": "Misma compuerta con cristal rojo y palanca con bola roja. Respuesta equivocada o puerta no elegida en la mina.",
+  "etiquetas": [
+   "nivel2",
+   "puerta",
+   "compuerta",
+   "palanca",
+   "mina",
+   "rojo"
+  ]
+ },
+ "assets/banco-sin-usar/n2-compuertas-viejas/compuerta_neutral": {
+  "nombre": "compuerta_neutral",
+  "descripcion": "Puerta de respuesta anterior (vista de frente) del nivel 2. (arte anterior, reemplazado por las puertas en perspectiva 3/4)",
+  "etiquetas": [
+   "nivel2",
+   "puerta"
+  ]
+ },
+ "assets/banco-sin-usar/n2-compuertas-viejas/compuerta_correcta": {
+  "nombre": "compuerta_correcta",
+  "descripcion": "Puerta de respuesta anterior (vista de frente) del nivel 2. (arte anterior, reemplazado por las puertas en perspectiva 3/4)",
+  "etiquetas": [
+   "nivel2",
+   "puerta"
+  ]
+ },
+ "assets/banco-sin-usar/n2-compuertas-viejas/compuerta_incorrecta": {
+  "nombre": "compuerta_incorrecta",
+  "descripcion": "Puerta de respuesta anterior (vista de frente) del nivel 2. (arte anterior, reemplazado por las puertas en perspectiva 3/4)",
+  "etiquetas": [
+   "nivel2",
+   "puerta"
+  ]
+ },
+ "assets/banco-sin-usar/n2-compuertas-viejas/compuerta_usada": {
+  "nombre": "compuerta_usada",
+  "descripcion": "Puerta de respuesta anterior (vista de frente) del nivel 2. (arte anterior, reemplazado por las puertas en perspectiva 3/4)",
+  "etiquetas": [
+   "nivel2",
+   "puerta"
+  ]
  }
 }

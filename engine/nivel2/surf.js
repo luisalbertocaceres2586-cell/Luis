@@ -48,8 +48,11 @@
   };
   const ambPorRonda = r => r < 2 ? 'dunas' : r < 4 ? 'mina' : r < 6 ? 'cielo' : 'templo';
   const BAND = { dunas: ['#b9764f', '#cf8a58', '#e3a066'], mina: ['#141a4a', '#1a2260', '#222c78'], cielo: ['rgba(88,52,190,.55)', 'rgba(108,68,206,.5)', 'rgba(130,86,224,.45)'], templo: ['#7a4a3c', '#93593f', '#ad6c46'] };
-  const GATE = { mina: { compuerta_neutral: 'palanca_verde', compuerta_correcta: 'palanca_verde', compuerta_incorrecta: 'palanca_roja', compuerta_usada: 'palanca_roja' }, cielo: { compuerta_neutral: 'anillo_neutro', compuerta_correcta: 'anillo_ok', compuerta_incorrecta: 'anillo_mal', compuerta_usada: 'anillo_neutro' } };
-  const ga = (g, id) => (GATE[g.amb] && GATE[g.amb][id]) || id, gAlto = g => (g.amb === 'cielo' ? 128 : g.amb === 'mina' ? 104 : 98) * ESC_H;
+  const ARCO = p => ({ compuerta_neutral: p + '_neutral', compuerta_correcta: p + '_correcta', compuerta_incorrecta: p + '_incorrecta', compuerta_usada: p + '_usada' });
+  const GATE = { dunas: ARCO('puerta_arco'), templo: ARCO('puerta_arco'), mina: { compuerta_neutral: 'puerta_palanca_verde', compuerta_correcta: 'puerta_palanca_verde', compuerta_incorrecta: 'puerta_palanca_roja', compuerta_usada: 'puerta_palanca_roja' }, cielo: { compuerta_neutral: 'puerta_anillo_neutro', compuerta_correcta: 'puerta_anillo_ok', compuerta_incorrecta: 'puerta_anillo_mal', compuerta_usada: 'puerta_anillo_neutro' } };
+  // centro de la placa de cada puerta (fracción de la altura del sprite: dx desde el centro, dy desde la base) para escribir el número encima
+  const GPLACA = { dunas: [.057, .605], templo: [.057, .605], mina: [.064, .60], cielo: [.27, .87] };
+  const ga = (g, id) => (GATE[g.amb] && GATE[g.amb][id]) || id, gAlto = g => (g.amb === 'cielo' ? 128 : g.amb === 'mina' ? 112 : 112) * ESC_H;
   const DEC = { dunas: ['deco_rocas_naranjas', 'deco_cactus_floridos', 'deco_palmera_cocos', 'deco_oasis_palmeras', 'deco_ruinas_arenisca', 'deco_bandera_morada', 'vagoneta_oro', 'tambor_taiko', 'piedra_agrietada'], mina: ['deco_cristales_azul_morado', 'deco_cristales_azul_morado', 'deco_barril_caja_bolsa', 'deco_cofre_gemas', 'deco_cofre_dorado', 'vagoneta_oro', 'caballete_madera'], cielo: ['nube_a', 'nube_b', 'isla_hierba', 'isla_cristal'], templo: ['deco_columna_enredadera', 'deco_arco_ruinas_morado', 'deco_carpa_bazar', 'deco_valla_bandera_roja', 'deco_muro_piedra_morada', 'deco_bandera_morada', 'tambor_taiko', 'piedra_agrietada'] };
 
   const ESC_H = 1.25, ESC_O = 1.15;   // héroe+vehículo ×1.25 (antes ~122 px se veía pequeño) y obstáculos/puertas/adornos a su escala
@@ -158,7 +161,7 @@
     const vid = (tipo, e, resp) => ARTE[tipo + '_' + hero + '_' + e] ? tipo + '_' + hero + '_' + e : resp;
     const estadoVeh = () => (S.t - (S.tGolpe == null ? -9 : S.tGolpe) < .5) ? 'golpe' : S.est === 'gano' ? 'victoria' : S.z > 8 ? 'salto' : (S.onda && S.t - S.onda.t0 < .28) ? 'aterriza' : S.boost > 0 ? 'impulso' : null;
     ['alfombra_' + hero + '_planeo', 'alfombra_' + hero + '_sube', 'alfombra_' + hero + '_baja', 'alfombra_' + hero + '_giro', 'alfombra_' + hero + '_impulso', 'tabla_arena', 'aviso_ataque', 'zona_respuesta', 'onda_aterrizaje', 'vagoneta_' + hero + '_rueda', 'vagoneta_' + hero + '_salto',
-      'zorro_run', 'zorro_idle', 'zorro_alerta', 'zorro_celebra', 'compuerta_neutral', 'compuerta_correcta', 'compuerta_incorrecta', 'compuerta_usada',
+      'zorro_run', 'zorro_idle', 'zorro_alerta', 'zorro_celebra', 'puerta_arco_neutral', 'puerta_arco_correcta', 'puerta_arco_incorrecta', 'puerta_arco_usada', 'puerta_anillo_neutro', 'puerta_anillo_ok', 'puerta_anillo_mal', 'puerta_palanca_verde', 'puerta_palanca_roja',
       'gota_agua', 'corazon_desierto', 'bandera_checkpoint', 'cactus_saguaro', 'cactus_barril', 'roca_grande', 'rocas_pequenas', 'rueda_carreta',
       'escorpion_walk', 'serpiente_slither', 'serpiente_alerta', 'buitre_vuelo', 'buitre_picada', 'buitre_huida',
       'poder_escarabajo', 'poder_reloj', 'poder_iman', 'poder_comodin', 'poder_botas', 'poder_estrella', 'poder_flechas', 'poder_pocion', 'poder_moneda', 'plataforma_checkpoint', 'rastro_surf', 'onigiri', 'pergamino', 'cofre_cerrado', 'cofre_entreabierto', 'cofre_abierto', 'cofre_oscuro_cerrado', 'cofre_oscuro_abierto',
@@ -780,9 +783,9 @@
         const x = g.x - cam; if (x < -70 || x > W + 70) return;
         const dx = Math.abs(g.x - S.d), alfa = g.res ? 1 : clamp(dx / 110, .2, 1);
         for (let l = 0; l < 3; l++) {
-          const y = laneY(g.x, l) - 52 * ESC_H, mia = g.res && g.lane === l, corr = g.res && l === g.corr, txt = String(g.q.ops[l]);
+          const pl = GPLACA[g.amb] || GPLACA.dunas, ah = gAlto(g), nx = x + pl[0] * ah, ny = laneY(g.x, l) + 4 - pl[1] * ah, mia = g.res && g.lane === l, corr = g.res && l === g.corr, txt = String(g.q.ops[l]);
           const col = !g.res ? '#fff' : (mia ? (g.ok ? '#d6ffe4' : '#ffd0d0') : corr ? '#d6ffe4' : '#a79fc4');
-          cx.globalAlpha = alfa * (g.tach === l && !g.res ? .35 : 1); T(txt, x, y + 12, txt.length > 2 ? 30 : 36, col, 'center', 7); cx.globalAlpha = 1;
+          cx.globalAlpha = alfa * (g.tach === l && !g.res ? .35 : 1); T(txt, nx, ny + 9, txt.length > 2 ? 21 : 26, col, 'center', 6); cx.globalAlpha = 1;
         }
         // rótulo sobre la puerta más alta: así ninguna puerta ni número lo tapa; el color es el del carril donde vas
         if (!g.res && dx < 420 && g.x > S.d) T('TU RESPUESTA ▸ ' + String(g.q.ops[S.lane]), x, laneY(g.x, 0) - 136, 15, COL[S.lane], 'center', 4);
