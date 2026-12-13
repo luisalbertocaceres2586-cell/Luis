@@ -334,7 +334,7 @@
       id: 'aldea',
       nombre: 'Defensa de la Aldea',
       nivel: 'MUNDO 12',
-      lema: 'Resuelve operaciones para ganar Chi y coloca arqueros, muros, humo y truenos en 5 carriles. Frena a los Oni de papel y protege los farolillos. 8 subniveles y jefe final.',
+      lema: 'Resuelve operaciones para ganar Chi y coloca a Sakura (kunai) y Antarez (katana) en 5 carriles, con los poderes Humo de pétalos y Raiden. Frena a los Oni de papel y protege la aldea. 8 subniveles y jefe final.',
       tablas: 'Tablas 2–9 (multiplicar, factor que falta y dividir)',
       duracion: '25–40 min',
       dificultad: 2,
