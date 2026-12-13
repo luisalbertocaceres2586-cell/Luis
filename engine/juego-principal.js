@@ -1119,7 +1119,7 @@ function _activateGodMode(){
 }
 
 // ══════════════════════════════════════════════════════
-// 🟦 GEOMETRY DASH MODE — Level 7  ·  NUEVA DINÁMICA
+// 🟦 NINJA DASH MODE — Level 7  ·  NUEVA DINÁMICA
 // ══════════════════════════════════════════════════════
 // El cubo NUNCA se detiene. Las preguntas aparecen en un
 // HUD flotante arriba. La respuesta se elige pasando por
@@ -1538,7 +1538,7 @@ function gdRender(){
   CX.strokeStyle='#FFFFFF';CX.lineWidth=2.5;CX.strokeRect(-cs/2,-cs/2,cs,cs);
   CX.strokeStyle='rgba(255,255,255,.35)';CX.lineWidth=1;
   CX.beginPath();CX.moveTo(-cs/2,0);CX.lineTo(cs/2,0);CX.moveTo(0,-cs/2);CX.lineTo(0,cs/2);CX.stroke();
-  CX.fillStyle=(GS.char==='luigi'?'#006600':'#CC2200');
+  CX.fillStyle=(GS.char==='kage'?'#6B1FA0':'#FF2E92');   // cinta ninja con el color del héroe
   CX.fillRect(-8,-cs/2-7,16,7);CX.fillRect(-12,-cs/2-12,24,6);
   CX.restore();
 
@@ -4068,7 +4068,7 @@ function update(dt){
   // jump (base jumpForce goes up to -13.5) and so the super-jump powers
   // actually feel different from each other instead of all being clamped
   // down to the same value.
-  let maxAscend = -14.5;                 // headroom above the tallest base jump (Luigi -13.5)
+  let maxAscend = -14.5;                 // headroom above the tallest base jump (the highest base jump)
   if(P.superjump3x)      maxAscend = -27; // dramatic triple jump
   else if(P.superJump)   maxAscend = -19; // moderate super jump
   if(P.lowGrav)           maxAscend = Math.min(maxAscend,-18); // low-gravity float
@@ -8451,13 +8451,6 @@ console.log('★ MATES NINJA v10 — listo!');
     else ninjaSpriteIdle.addEventListener('load',drawSprite,{once:true});
   }
 })();
-
-// ── DRAW LUIGI PREVIEW on canvas (kept for compatibility but hidden) ──
-(function(){
-  const cv=document.getElementById('luigiPreview');
-  if(!cv)return;
-})();
-
 
 // ── DRAW MINI CHARS (reusable — used by the menu parade AND the cinematic intro) ──
 function drawMiniSakura(canvasId){
