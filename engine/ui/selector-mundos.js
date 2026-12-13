@@ -26,9 +26,9 @@
   const AN = 'assets/characters/antarez/';
   const HEROES = {
     sakura: { idle: rango(SK + 'idle/sakura_idle_', 1, 10, '.png'), run: rango(SK + 'run/sakura_run_', 1, 10, '.png'), idleFps: 6, runFps: 14,
-      alfombra: [0, 1].map(i => 'assets/nivel2/vehiculos/alfombra_sakura_planeo_0' + i + '.png') },
+      alfombra: [0, 1].map(i => 'assets/nivel2/vehiculos/alfombra_sakura_planeo_0' + i + '_v2.png') },
     kage: { idle: [AN + 'mov_01.png', AN + 'mov_02.png'], run: rango(AN + 'run_', 1, 24, '.png'), idleFps: 2.5, runFps: 26,
-      alfombra: [0, 1].map(i => 'assets/nivel2/vehiculos/alfombra_antarez_planeo_0' + i + '.png') }
+      alfombra: [0, 1].map(i => 'assets/nivel2/vehiculos/alfombra_antarez_planeo_0' + i + '_v2.png') }
   };
 
   let R = null;        // estado de la pantalla abierta

@@ -91,7 +91,8 @@
     h_insignia: UI + 'marcos/insignia_nivel.png', h_medallon: UI + 'marcos/medallon_marco.png'
   };
   const cache = {};
-  function IMG(src) { let i = cache[src]; if (!i) { i = new Image(); i.src = src; cache[src] = i; } return i; }
+  const IMG_VACIA = new Image();   // botones sin sprite (p. ej. «?»): no se pide ninguna URL
+  function IMG(src) { if (!src) return IMG_VACIA; let i = cache[src]; if (!i) { i = new Image(); i.src = src; cache[src] = i; } return i; }
   const listo = i => i && i.complete && i.naturalWidth > 0;
 
   // ───────────────────────── sonido sencillo ─────────────────────────
