@@ -40,7 +40,9 @@
 
   // ───────────────────────── imágenes (todas ya existen en el repositorio) ─────────────────────────
   const NA = 'assets/nivel3/arte/';
-  const NT = 'assets/nivel3/arte-templo-nocturno/';   // banco de arte nuevo (dic 2026): obstáculos con volumen, decorado, efectos y señales; ver su LEEME.md
+  const NT = 'assets/nivel3/arte-templo-nocturno/';
+  const FAROL_ANIM = []; for (let i = 1; i <= 8; i++) FAROL_ANIM.push(NT + 'animados/animado_farol_piedra_mini_' + i + '.png');   // farol de piedra que late (8 cuadros)
+  const esLuz = s => s.indexOf('/lights/') >= 0 || s.indexOf('farol') >= 0;   // decorado que da luz (halo en el suelo y brillo)   // banco de arte nuevo (dic 2026): obstáculos con volumen, decorado, efectos y señales; ver su LEEME.md
   const P = 'assets/environment/props/';
   const ART = {
     bambu: [P + 'nature/bamboo_a.png', P + 'nature/bamboo_b.png', P + 'nature/bamboo_c.png', P + 'nature/bamboo_d.png'],
@@ -69,16 +71,16 @@
     ob_viga: NT + 'obstaculos/obstaculo_viga_colgante_farol.png', ob_tramp: NA + 'obstaculos/trampolin.png', ob_farol: NA + 'obstaculos/farol_roto.png',
     lv_barril: NA + 'mundos/lava/barril.png', lv_caja: NA + 'mundos/lava/caja.png', lv_valla: NA + 'mundos/lava/valla.png', lv_torii: NA + 'mundos/lava/torii.png',
     fx_vel: NA + 'efectos/velocidad.png', fx_polvo: NA + 'efectos/polvo.png', fx_dest: NA + 'efectos/destello.png', fx_burb: NA + 'efectos/burbuja.png', fx_remo: NA + 'efectos/remolino.png',
-    fx_humo: NT + 'efectos/efecto_humo_petalos.png', fx_onda: NT + 'efectos/efecto_onda_aterrizaje_cristal.png', fx_estr: NA + 'efectos/estrellas.png', fx_iman: NA + 'efectos/iman.png', fx_choque: NA + 'efectos/choque.png',
+    hud_patin: NT + 'interfaz/interfaz_icono_patineta.png', marca_aterriza: NT + 'interfaz/interfaz_marca_aterrizaje_flor.png', fx_dash: NT + 'efectos/efecto_flecha_velocidad_dash.png', fx_tabl: NT + 'efectos/efecto_estallido_tablones.png', fx_humo: NT + 'efectos/efecto_humo_petalos.png', fx_onda: NT + 'efectos/efecto_onda_aterrizaje_cristal.png', fx_estr: NA + 'efectos/estrellas.png', fx_iman: NA + 'efectos/iman.png', fx_choque: NA + 'efectos/choque.png',
     zo_run: [1, 2, 3, 4].map(i => NA + 'zorro/run_' + i + '.png'), zo_salto: NA + 'zorro/salto.png', zo_senala: NA + 'zorro/senala.png', zo_celebra: NA + 'zorro/celebra.png', zo_espera: NA + 'zorro/espera.png'
   });
   // Decorado de los costados con el arte propio de los niveles 1 y 2 (mismo estilo que el resto del juego)
   const D1 = 'assets/nivel1/decorado/', D2 = 'assets/nivel2/extras/', DL = NA + 'mundos/lights/';
   Object.assign(ART, {
-    bambuN: [D1 + 'bambu_primer_plano.png', D1 + 'bambu_roca.png', D1 + 'bambu_primer_plano.png', D1 + 'bambu_roca.png', D1 + 'estatua_kitsune.png', DL + 'farol_templo.png', D1 + 'santuario_jizo.png', DL + 'toro_piedra.png', NT + 'decorado/decorado_farol_piedra_flores.png', NT + 'decorado/decorado_estatua_jizo.png'],
-    aldeaN: [DL + 'farol_templo.png', D1 + 'estandarte_colgante.png', D1 + 'carreta_madera.png', D2 + 'tambor_taiko.png', DL + 'toro_piedra.png', D1 + 'pilar_rojo.png', D1 + 'estandarte_emblema.png', DL + 'farol_templo.png', NT + 'decorado/decorado_casa_templo_nocturna.png', NT + 'decorado/decorado_pagoda_corta.png', NT + 'decorado/decorado_estandarte_morado_a.png', NT + 'decorado/decorado_pilar_farol_piedra.png'],
+    bambuN: [D1 + 'bambu_primer_plano.png', D1 + 'bambu_roca.png', D1 + 'bambu_primer_plano.png', D1 + 'bambu_roca.png', D1 + 'estatua_kitsune.png', FAROL_ANIM[0], D1 + 'santuario_jizo.png', NT + 'decorado/decorado_farol_piedra_flores.png', NT + 'decorado/decorado_farol_piedra_flores.png', NT + 'decorado/decorado_estatua_jizo.png'],
+    aldeaN: [FAROL_ANIM[0], D1 + 'estandarte_colgante.png', D1 + 'carreta_madera.png', D2 + 'tambor_taiko.png', NT + 'decorado/decorado_farol_piedra_flores.png', D1 + 'pilar_rojo.png', D1 + 'estandarte_emblema.png', FAROL_ANIM[0], NT + 'decorado/decorado_casa_templo_nocturna.png', NT + 'decorado/decorado_pagoda_corta.png', NT + 'decorado/decorado_estandarte_morado_a.png', NT + 'decorado/decorado_pilar_farol_piedra.png'],
     hieloN: [D2 + 'cristales_azules.png', D2 + 'cristales_azules.png', D2 + 'piedra_agrietada.png', D2 + 'cristales_azules.png', D1 + 'santuario_jizo.png', D1 + 'estatua_kitsune.png'],
-    truenoN: [D2 + 'tambor_taiko.png', D1 + 'pilar_rojo.png', D1 + 'estandarte_emblema.png', D2 + 'piedra_agrietada.png', DL + 'toro_piedra.png', D1 + 'estatua_kitsune.png', D1 + 'pilar_rojo.png', D2 + 'piedra_agrietada.png', NT + 'decorado/decorado_cristal_violeta.png']
+    truenoN: [D2 + 'tambor_taiko.png', D1 + 'pilar_rojo.png', D1 + 'estandarte_emblema.png', D2 + 'piedra_agrietada.png', NT + 'decorado/decorado_farol_piedra_flores.png', D1 + 'estatua_kitsune.png', D1 + 'pilar_rojo.png', D2 + 'piedra_agrietada.png', NT + 'decorado/decorado_cristal_violeta.png']
   });
   // v11 · parallax: islas flotantes y nubes reales del catálogo de entorno (se precargan con el resto del arte)
   const SKYC = 'assets/environment/sky/clouds/';
@@ -195,6 +197,7 @@
     // Sakura se dibuja DE ESPALDA (cuadros nuevos); Kage conserva los cuadros de lado hasta tener los suyos
     const HB = (heroe === 'sakura' && window.NIVEL3_SAKURA_ESPALDA) || null;
     const fb = n => (HB && HB.animations[n] && HB.animations[n].frames) || [];
+    FAROL_ANIM.forEach(f => IMG(f));
     if (HB) Object.keys(HB.animations).forEach(n => fb(n).forEach(f => IMG(HB.base + f.file)));
     const kHeroe = HB ? CFG.ALTURA_HEROE / HB.refH : (fr('run')[0] ? CFG.ALTURA_HEROE / fr('run')[0].h : 1);
 
@@ -564,7 +567,7 @@
     }
     function rompe(it, dash) {
       const x = W / 2 + (it.lane - 1) * LW, y = PY - 90; S.puntos += 5; S.monedas += dash ? 1 : 2; sfx.bien(2);
-      fx('fx_choque', x, y, 0.45, 90, 210); chispas(x, y, dash ? '#7fe9ff' : '#ff9ad5', 16); anillo(x, y, dash ? '#aef3ff' : '#ffb3e6', 0.8); toast(dash ? '⚡ ¡Atraviesas! +1 🪙' : '¡Crash! +2 🪙', dash ? '#7fe9ff' : '#ff9ad5', 0.7);
+      fx('fx_choque', x, y, 0.45, 90, 210); if (/caja|barril|valla/.test(it.skin || '')) fx('fx_tabl', x, y + 10, 0.55, 130, 270); chispas(x, y, dash ? '#7fe9ff' : '#ff9ad5', 16); anillo(x, y, dash ? '#aef3ff' : '#ffb3e6', 0.8); toast(dash ? '⚡ ¡Atraviesas! +1 🪙' : '¡Crash! +2 🪙', dash ? '#7fe9ff' : '#ff9ad5', 0.7);
     }
     function golpe() {
       if (S.inv > 0 || S.dash > 0) return;
@@ -1092,7 +1095,7 @@
     function charcos() {
       if (S.lite) return; ctx.save(); ctx.globalCompositeOperation = 'lighter';
       for (const d of S.deco) {
-        if (d.img.indexOf('/lights/') < 0) continue; const z = d.d - S.dist; if (z < -3 || z > 60) continue;
+        if (!esLuz(d.img)) continue; const z = d.d - S.dist; if (z < -3 || z > 60) continue;
         const p = pz(z), x = W / 2 + d.off * LW * p, y = yz(z), rad = 190 * p, fl = 0.85 + 0.15 * Math.sin(S.t * 9 + d.d);
         ctx.save(); ctx.translate(x - Math.sign(d.off) * rad * 0.35, y); ctx.scale(1, 0.3); const g = ctx.createRadialGradient(0, 0, 0, 0, 0, rad);
         g.addColorStop(0, 'rgba(255,190,100,' + (0.5 * fl * clamp((ZMAX - z) / 30, 0, 1)) + ')'); g.addColorStop(1, 'rgba(255,150,60,0)'); ctx.fillStyle = g; ctx.fillRect(-rad, -rad, rad * 2, rad * 2); ctx.restore();
@@ -1484,8 +1487,10 @@
       if (S.mult > 1 && !S.lite) brillo(hx, hy - 100, 130 + 22 * S.mult, '255,160,50', 0.14 + 0.05 * S.mult + 0.03 * Math.sin(S.t * 8));
       pintaZorro(hx);
       if (S.skate > 0 && HB) { const iv = IMG(ART.fx_vel); if (listo(iv)) { [-1, 1].forEach(sg => { ctx.save(); ctx.globalAlpha = 0.5 + 0.2 * Math.sin(S.t * 18 + sg); ctx.translate(hx + sg * 88, hy - 70); ctx.rotate(Math.PI / 2 * sg); const ww = 150, hh2 = ww * iv.naturalHeight / iv.naturalWidth; ctx.drawImage(iv, -ww / 2, -hh2 / 2, ww, hh2); ctx.restore(); }); } }
+      if (S.dash > 0 && !S.lite) { const id = IMG(ART.fx_dash); if (listo(id)) { const L = 260, Hh = L * id.naturalHeight / id.naturalWidth; ctx.save(); ctx.translate(hx, hy + 20); ctx.rotate(-Math.PI / 2); ctx.globalAlpha = 0.55 + 0.2 * Math.sin(S.t * 30); ctx.drawImage(id, -0.85 * L, -Hh / 2, L, Hh); ctx.restore(); } }   // dash: la flecha de velocidad sale detrás del héroe hacia el horizonte
       { // sombra en el suelo (se encoge y aclara con la altura) + estela al cambiar de carril
         const alt = clamp(S.jh / 260, 0, 1); if (S.vuelo <= 0) { const sa = 0.5 * (1 - 0.65 * alt), sr = 56 * (1 - 0.35 * alt); ctx.save(); ctx.translate(hx, PY + 4 - (S.escal || 0)); ctx.scale(1, 0.23); const gs = ctx.createRadialGradient(0, 0, 0, 0, 0, sr); gs.addColorStop(0, 'rgba(0,0,0,' + sa + ')'); gs.addColorStop(0.55, 'rgba(0,0,0,' + sa * 0.5 + ')'); gs.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = gs; ctx.beginPath(); ctx.arc(0, 0, sr, 0, 7); ctx.fill(); ctx.restore(); }   // sombra de contacto suave: centro más oscuro y borde difuso
+        { const al2 = clamp(S.jh / 260, 0, 1); if (al2 > 0.12 && S.vuelo <= 0 && !S.lite) { const im = IMG(ART.marca_aterriza); if (listo(im)) { const w = 120, h = w * im.naturalHeight / im.naturalWidth; ctx.save(); ctx.globalAlpha = 0.25 + 0.5 * al2; ctx.drawImage(im, hx - w / 2, PY + 10 - (S.escal || 0) - h, w, h); ctx.restore(); } } }   // marca de aterrizaje: se ve en el suelo dónde caerás
         if (!S.lite && Math.abs(S.tl - S.px) > 0.2 && S.celeb == null) for (let g = 2; g >= 1; g--) { const h = S.hist.find(e => e.t >= S.t - 0.05 * g) || S.hist[0]; if (h) pintaHeroe(W / 2 + (h.px - 1) * LW, hy, kHeroe, est, flip, 0.16 * (3 - g)); }
         let sx = 1, sy = 1, oy = 0;
         if (S.jh - S.base > 1 || S.vuelo > 0) { const st = S.vuelo > 0 ? 0 : clamp(Math.abs(S.jv) / 1200, 0, 1); sy = 1 + 0.16 * st; sx = 1 - 0.1 * st; if (S.sj != null && S.t - S.sj < 0.18) { const k = (S.t - S.sj) / 0.18; sy += 0.12 * (1 - k); sx -= 0.08 * (1 - k); } }
@@ -1616,7 +1621,7 @@
       // abajo: sombras y racha
       const ci = IMG(ART.clon); ctx.globalAlpha = S.dash > 0 ? 1 : 0.4; if (listo(ci)) ctx.drawImage(ci, 12, H - 66, 48, 48); ctx.globalAlpha = 1;
       ctx.textAlign = 'left'; ctx.font = '22px ' + FUENTE; ctx.lineWidth = 5; ctx.strokeStyle = 'rgba(10,5,30,.9)'; const t3 = 'Racha ' + S.racha + (S.racha >= 3 ? '  ✨ ×2 🪙' : ''); ctx.strokeText(t3, 68, H - 42); ctx.fillStyle = '#fff'; ctx.fillText(t3, 68, H - 42);
-      if (S.skate > 0) { const w = 150 * clamp(S.skate / 8, 0, 1); ctx.fillStyle = 'rgba(10,5,30,.72)'; rr(W - 196, H - 62, 176, 36, 18); ctx.fill(); ctx.fillStyle = (S.skate < 2 && Math.floor(S.t * 8) % 2) ? '#ff6a6a' : '#ff9ad5'; rr(W - 180, H - 53, Math.max(6, w), 18, 9); ctx.fill(); ctx.textAlign = 'left'; ctx.font = '26px serif'; ctx.fillStyle = '#fff'; ctx.fillText('🛹', W - 224, H - 42); }
+      if (S.skate > 0) { const w = 150 * clamp(S.skate / 8, 0, 1); ctx.fillStyle = 'rgba(10,5,30,.72)'; rr(W - 196, H - 62, 176, 36, 18); ctx.fill(); ctx.fillStyle = (S.skate < 2 && Math.floor(S.t * 8) % 2) ? '#ff6a6a' : '#ff9ad5'; rr(W - 180, H - 53, Math.max(6, w), 18, 9); ctx.fill(); const ip = IMG(ART.hud_patin); if (listo(ip)) ctx.drawImage(ip, W - 286, H - 63, 84, 36); else { ctx.textAlign = 'left'; ctx.font = '26px serif'; ctx.fillStyle = '#fff'; ctx.fillText('🛹', W - 224, H - 42); } }
       if (S.tiempo > 0) { ctx.fillStyle = 'rgba(90,160,255,' + (0.1 + 0.04 * Math.sin(S.t * 5)) * clamp(S.tiempo, 0, 1) + ')'; ctx.fillRect(0, 0, W, H); }
       { let yy = H - 112; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.font = '24px ' + FUENTE; ctx.lineWidth = 5; ctx.strokeStyle = 'rgba(10,5,30,.9)';
         [[null, S.dash, '#7fe9ff'], [ART.pu_iman, S.iman, '#e0c8ff'], [ART.pu_escudo, S.escudo, '#9ad7ff'], [ART.pu_reloj, S.tiempo || 0, '#9ad7ff']].forEach(c => { if (c[1] > 0) { const ic = c[0] ? IMG(c[0]) : null; if (!c[0]) { ctx.font = '30px serif'; ctx.fillText('⚡', 14, yy); ctx.font = '24px ' + FUENTE; } else if (listo(ic)) { const hh = 36, ww = hh * ic.naturalWidth / ic.naturalHeight; ctx.drawImage(ic, 12, yy - 20, ww, hh); } const tx = Math.ceil(c[1]) + ' s'; ctx.strokeText(tx, 54, yy); ctx.fillStyle = c[2]; ctx.fillText(tx, 54, yy); yy -= 42; } }); }
@@ -1660,7 +1665,7 @@
       if (window.NCam) NCam.n3.antes(ctx, S);
       fondoDib(ta, tb, f); cieloVivo(ta, tb, f); islasCapa(0, ta, tb, f); nubesDib(); islasCapa(1, ta, tb, f); nubesFrente(); auroraDib(); rayoDib(); camino(Tm); marcasCamino(ta, tb, f); charcos(); niebla(Tm);
       const cola = [];
-      S.deco.forEach(d => { const z = d.d - S.dist; cola.push({ z, f: () => { spr(IMG(d.img), d.off, z, d.h); if (d.img.indexOf('/lights/') >= 0 && !S.lite) { const p = pz(z); brillo(W / 2 + d.off * LW * p, yz(z) - d.h * p * 0.72, 70 * p + 4, '255,190,100', (0.55 + 0.15 * Math.sin(S.t * 9 + d.d)) * clamp((ZMAX - z) / 30, 0, 1)); } } }); });
+      S.deco.forEach(d => { const z = d.d - S.dist; cola.push({ z, f: () => { spr(IMG(d.img === FAROL_ANIM[0] ? FAROL_ANIM[Math.floor(S.t * 8 + d.d * 5) % 8] : d.img), d.off, z, d.h); if (esLuz(d.img) && !S.lite) { const p = pz(z); brillo(W / 2 + d.off * LW * p, yz(z) - d.h * p * 0.72, 70 * p + 4, '255,190,100', (0.55 + 0.15 * Math.sin(S.t * 9 + d.d)) * clamp((ZMAX - z) / 30, 0, 1)); } } }); });
       for (let k = Math.floor((S.dist - 3) / 8); k * 8 - S.dist < ZMAX; k++) { const d = k * 8, z = d - S.dist; if (z >= -3) cola.push({ z, f: () => postes(d) }); }
       S.items.forEach(it => { const z = it.d - S.dist; if (it.k === 'plat' || it.k === 'oro') { const zB = it.hasta - S.dist; if (zB > -3 && z < ZMAX) cola.push({ z: it.k === 'plat' ? Math.max(zB, 0.2) : zB, f: () => it.k === 'plat' ? platDib(it) : oroDib(it) }); return; } if (it.k === 'zona' || it.k === 'jefe') return; if (z > -4 && z < ZMAX) cola.push({ z: (it.k === 'obs' && it.tipo === 'bajo' && z < 0 && z > -1.2 && S.jh > altoObs(it) * 0.55) ? 0.0002 : (it.k === 'orb' && S.espera && S.celeb == null && z < 7) ? -0.0005 : z, f: () => it.k === 'orb' ? orbe(it, z) : it.k === 'coin' ? monedaDib(it, z) : it.k === 'caja' ? cajaDib(it, z) : it.k === 'tramp' ? trampDib(it, z) : it.k === 'vida' ? vidaDib(it, z) : it.k === 'cofre' ? cofreDib(it, z) : it.k === 'far' ? farDib(it, z) : it.k === 'guardian' ? guardianDib(it, z) : it.k === 'nube' ? nubeDib(it, z) : it.k === 'obs' ? obstaculo(it, z) : it.k === 'shu' ? shuDib(it, z) : it.k === 'viga' ? vigaDib(it, z) : it.k === 'pat' ? patDib(it, z) : (z < 0 ? portalDib(it, z, 'alto') : portalDib(it, z)) }); if (it.k === 'portal' && z < 0 && z > -4) cola.push({ z: 0.0001, f: () => portalDib(it, z, 'suelo') }); });
       if (S.jefeVis && !S.fin) cola.push({ z: 40, f: jefeDib });

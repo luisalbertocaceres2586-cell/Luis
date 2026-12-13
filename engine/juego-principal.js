@@ -96,22 +96,23 @@ setTimeout(_updateMuteButtons, 0);
 // anything the player already knows, one click ("SALTAR") skips it forever.
 const TUT_KEY='ninja_mult_tutorial_seen_v1';
 const TUT_STEPS=[
-  {icon:'🕹️', text:'← → o A / D para MOVERTE<br>↑ / W / ESPACIO para SALTAR'},
-  {icon:'⏫', text:'Mantén el salto presionado<br>para saltar MÁS ALTO'},
-  {icon:'⚔️', text:'F para DISPARAR<br>X para un disparo especial'},
-  {icon:'✖️', text:'¡Resuelve la tabla que aparece<br>para atacar al enemigo!'},
+  {icon:'🕹️', pose:'caer_1', text:'← → o A / D para MOVERTE<br>↑ / W / ESPACIO para SALTAR'},
+  {icon:'⏫', pose:'aterrizar', text:'Mantén el salto presionado<br>para saltar MÁS ALTO'},
+  {icon:'⚔️', pose:'girar_mundo', text:'F para DISPARAR<br>X para un disparo especial'},
+  {icon:'✖️', pose:'pensando', text:'¡Resuelve la tabla que aparece<br>para atacar al enemigo!'},
 ];
 // En teléfono/tableta (detectado solo) las instrucciones hablan de los botones en pantalla, no del teclado.
 const TUT_STEPS_M=[
-  {icon:'👆', text:'Usa los botones ◀ ▶ de la pantalla<br>para MOVERTE y ⬆ para SALTAR'},
-  {icon:'⏫', text:'Mantén ⬆ presionado<br>para saltar MÁS ALTO'},
-  {icon:'⚔️', text:'Toca los botones de ataque<br>para DISPARAR y usar tu poder'},
+  {icon:'👆', pose:'caer_1', text:'Usa los botones ◀ ▶ de la pantalla<br>para MOVERTE y ⬆ para SALTAR'},
+  {icon:'⏫', pose:'aterrizar', text:'Mantén ⬆ presionado<br>para saltar MÁS ALTO'},
+  {icon:'⚔️', pose:'girar_mundo', text:'Toca los botones de ataque<br>para DISPARAR y usar tu poder'},
   TUT_STEPS[3],
 ];
 let _tutIdx=0;
 function tutRender(){
   const s=((window.NinjaDevice&&NinjaDevice.esMovil())?TUT_STEPS_M:TUT_STEPS)[_tutIdx];
-  document.getElementById('tutStepIcon').textContent=s.icon;
+  // Sakura y Antarez (poses nuevas de assets/nivel4/heroe); si una imagen falla se muestra el emoji de siempre
+  document.getElementById('tutStepIcon').innerHTML=s.pose?['sakura','antarez'].map(h=>`<img src="assets/nivel4/heroe/${h}/${s.pose}.png" alt="" draggable="false" style="height:92px;margin:0 6px;filter:drop-shadow(0 6px 6px rgba(0,0,0,.55))" onerror="this.outerHTML='${s.icon}'">`).join(''):s.icon;
   document.getElementById('tutStepText').innerHTML=s.text;
   document.getElementById('tutDots').innerHTML=TUT_STEPS.map((_,i)=>
     `<div style="width:7px;height:7px;border-radius:50%;background:${i===_tutIdx?'#FFD700':'rgba(255,255,255,.25)'}"></div>`).join('');
@@ -319,9 +320,16 @@ const _SPR_B64={
   'en_fireling':'assets/embebidas/24d55c3c43.png',
   'en_cloud_enemy':'assets/embebidas/97ed4d5029.png',
   'en_thunder_enemy':'assets/embebidas/9db606382b.png',
-  'en_buzzy':'assets/embebidas/79c8195f3b.png',
-  'en_koopa':'assets/embebidas/278e40de43.png',
-  'en_tubeGoomba':'assets/embebidas/5c6c325d44.png',
+  // Criaturas nuevas (assets/nivel1/enemigos, enemigos_extra y nivel2/enemigos) en lugar de las de estilo Mario
+  'en_buzzy':'assets/nivel1/enemigos_extra/escarabajo_cristal.png',
+  'en_koopa':'assets/nivel1/enemigos_extra/kappa.png',
+  'en_tubeGoomba':'assets/nivel1/enemigos/ninja_sombra.png',
+  'en_rana':'assets/nivel1/enemigos_extra/rana_gigante.png',
+  'en_serpiente':'assets/nivel1/enemigos_extra/serpiente_cueva.png',
+  'en_zorro':'assets/nivel1/enemigos_extra/zorro_fuego.png',
+  'en_tengu':'assets/nivel1/enemigos/tengu_cuervo.png',
+  'en_guardia':'assets/nivel1/enemigos/guardia_piedra.png',
+  'en_escorpion':'assets/nivel2/enemigos/escorpion_walk_00.png',
   'fx_comet_orange1':'assets/embebidas/7b51d44abb.png',
   'fx_comet_orange2':'assets/embebidas/718acd57e2.png',
   'fx_comet_blue':'assets/embebidas/57e5edf8c5.png',
@@ -341,9 +349,10 @@ const SPR={};
 for(const _k in _SPR_B64) SPR[_k]=_img(_SPR_B64[_k]);
 const EN3={ghost:SPR.en_ghost,skeleton:SPR.en_skeleton,robot:SPR.en_robot,ufo:SPR.en_ufo,fish:SPR.en_fish,
   jellyfish:SPR.en_jellyfish,snowball:SPR.en_snowball,fireling:SPR.en_fireling,cloud_enemy:SPR.en_cloud_enemy,
-  thunder_enemy:SPR.en_thunder_enemy,buzzy:SPR.en_buzzy,koopa:SPR.en_koopa,tubeGoomba:SPR.en_tubeGoomba};
-const EN3_FACES_RIGHT={fish:true,buzzy:true,koopa:true};            // el resto mira de frente
-const EN3_FLOAT={ghost:1,ufo:1,jellyfish:1,cloud_enemy:1,thunder_enemy:1,fireling:1};
+  thunder_enemy:SPR.en_thunder_enemy,buzzy:SPR.en_buzzy,koopa:SPR.en_koopa,tubeGoomba:SPR.en_tubeGoomba,
+  rana:SPR.en_rana,serpiente:SPR.en_serpiente,zorro:SPR.en_zorro,tengu:SPR.en_tengu,guardia:SPR.en_guardia,escorpion:SPR.en_escorpion};
+const EN3_FACES_RIGHT={fish:true,koopa:true,rana:true,serpiente:true,tengu:true,escorpion:true};            // el resto mira de frente
+const EN3_FLOAT={ghost:1,ufo:1,jellyfish:1,cloud_enemy:1,thunder_enemy:1,fireling:1,tengu:1};
 const BOSS_BY_GOAL={crypt:3,storm:4,galaxy:5,hell:6,throne:7};     // jefe normal=1, épico=2 como respaldo
 const _METEOR_SPR=['fx_comet_orange1','fx_comet_orange2','fx_comet_blue','fx_comet_purple1','fx_comet_purple2'];
 // ── MODO ADMIN (solo para pruebas): escribir luis2319 en menos de 5 s abre los portales ──
@@ -388,12 +397,13 @@ const _SP2_B64={
   'impact_0':'assets/embebidas/5b08c2a74f.png',
   'impact_1':'assets/embebidas/28ef2bf019.png',
   'impact_2':'assets/embebidas/b1588d0d36.png',
-  'coin_0':'assets/embebidas/5c6e84b776.png',
-  'coin_1':'assets/embebidas/a61fbeaa51.png',
-  'coin_2':'assets/embebidas/a056d55692.png',
-  'coin_3':'assets/embebidas/c6216f8740.png',
-  'coin_4':'assets/embebidas/7d1bef9635.png',
-  'coin_5':'assets/embebidas/a340b48ff1.png',
+  // Monedas nuevas (assets/nivel3/arte/monedas): flor de cerezo girando, 4 vistas en ida y vuelta
+  'coin_0':'assets/nivel3/arte/monedas/coin_1.png',
+  'coin_1':'assets/nivel3/arte/monedas/coin_2.png',
+  'coin_2':'assets/nivel3/arte/monedas/coin_3.png',
+  'coin_3':'assets/nivel3/arte/monedas/coin_4.png',
+  'coin_4':'assets/nivel3/arte/monedas/coin_3.png',
+  'coin_5':'assets/nivel3/arte/monedas/coin_2.png',
 };
 const SP2={};
 for(const _k in _SP2_B64) SP2[_k]=_img(_SP2_B64[_k]);
@@ -422,7 +432,7 @@ function _drawCoinSpr(c,cx,cy){
   const n=6, idx=(((Math.floor(Date.now()/100+(c.t||0)*3))%n)+n)%n;
   const im=SP2['coin_'+idx]; if(!_spReady(im))return false;
   const mul=c.isHighCoin?1.9:(c.isSkyZone?1.5:(c.secret?1.8:1.0));
-  const S=(c.h*1.7*mul)/92;
+  const S=(c.h*1.7*mul)/190;   // las monedas nuevas miden ~200 px de alto
   const w=im.naturalWidth*S, h=im.naturalHeight*S;
   const mx=cx+c.w/2, my=cy+c.h/2;
   if(c.secret){ // aro pulsante barato (sin brillo)
@@ -501,33 +511,33 @@ function _platSpr(pl,style,px,py){
   return true;
 }
 // ── SPRITES PNG 4: decoración por temática (apoyada en el suelo, detrás de plataformas y jugador) ──
-const _SP4_B64={
-  'asteroid':'assets/embebidas/22ebe5c397.png',
-  'burnttree':'assets/embebidas/ccbb8fed05.png',
-  'bush1':'assets/embebidas/23f0269aa8.png',
-  'bush2':'assets/embebidas/f76b913d28.png',
-  'cactus':'assets/embebidas/e7c0425266.png',
-  'coral':'assets/embebidas/b79090c8c7.png',
-  'deadtree':'assets/embebidas/593c57ae8d.png',
-  'fern':'assets/embebidas/b6e8ff7022.png',
-  'icecrystal':'assets/embebidas/130a8032e1.png',
-  'lamp':'assets/embebidas/3c902bac74.png',
-  'lavaspire':'assets/embebidas/17b53a96ff.png',
-  'mushrooms':'assets/embebidas/5a4fea77bb.png',
-  'neonsign':'assets/embebidas/7f023e2032.png',
-  'palm':'assets/embebidas/747e721bb7.png',
-  'pine':'assets/embebidas/6c556bc858.png',
-  'pinkcrystal':'assets/embebidas/fe2055b6bf.png',
-  'planet':'assets/embebidas/8495603fc4.png',
+const _SP4_B64={   // decorado con arte nuevo de los mundos 2, 3, 4, 7 y 9 (storm1 y storm2 siguen siendo las nubes)
+  'asteroid':'assets/nivel4/decorado/roca_flotante.png',
+  'burnttree':'assets/nivel4/decorado/cerezo_marchito.png',
+  'bush1':'assets/nivel9/decorado/rocas_con_hierba.png',
+  'bush2':'assets/nivel9/decorado/tabla_roca_musgo.png',
+  'cactus':'assets/nivel2/obstaculos/cactus_saguaro.png',
+  'coral':'assets/nivel7/obstaculos/cuenca_agua_loto.png',
+  'deadtree':'assets/nivel4/decorado/cerezo_marchito.png',
+  'fern':'assets/nivel4/decorado/bambu_seco.png',
+  'icecrystal':'assets/nivel7/obstaculos/cristal_1_intacto.png',
+  'lamp':'assets/nivel9/decorado/estandarte_sakura_mastil.png',
+  'lavaspire':'assets/nivel2/obstaculos/roca_grande.png',
+  'mushrooms':'assets/nivel4/decorado/hongo_luminoso.png',
+  'neonsign':'assets/nivel3/arte/obstaculos/torii_bajo.png',
+  'palm':'assets/nivel9/decorado/cerezo_con_farol.png',
+  'pine':'assets/nivel7/obstaculos/cristal_2_fisurado.png',
+  'pinkcrystal':'assets/nivel7/obstaculos/cristal_1_intacto.png',
+  'planet':'assets/nivel4/decorado/roca_flotante.png',
   'storm1':'assets/embebidas/bcc73ba389.png',
   'storm2':'assets/embebidas/7d14dc304b.png',
-  'tombstone':'assets/embebidas/5167c8dbb3.png',
-  'torch':'assets/embebidas/56c67bc3cf.png',
-  'tower':'assets/embebidas/a31a34016b.png',
+  'tombstone':'assets/nivel4/decorado/kitsune_de_piedra.png',
+  'torch':'assets/nivel3/arte/obstaculos/farol_roto.png',
+  'tower':'assets/nivel9/decorado/torii_rojo_negro.png',
 };
 const SP4={};
 for(const _k in _SP4_B64) SP4[_k]=_img(_SP4_B64[_k]);
-const DECOR_H={tombstone:56,deadtree:100,cactus:84,palm:120,fern:52,coral:56,pine:100,icecrystal:78,lamp:105,neonsign:82,torch:96,
+const DECOR_H={tombstone:70,deadtree:100,cactus:84,palm:110,fern:48,coral:60,pine:84,icecrystal:84,lamp:118,neonsign:86,torch:60,
   planet:80,lavaspire:100,burnttree:96,pinkcrystal:74,bush1:56,bush2:44,mushrooms:52,asteroid:44,tower:120};
 const DECOR_BY_BG={
   night:['tombstone','deadtree','lamp'], ice:['pine','icecrystal','pine'], desert:['cactus','cactus','deadtree'],
@@ -2314,20 +2324,20 @@ function getEnemyTypes(bg){
     prairie:['ninja','dog','rat','crow','spirit'],
     night:['oni','babosa','arquero','samurai','arana'],
     ice:['snowball','buzzy'],
-    desert:['koopa','buzzy'],
-    jungle:['goomba','tubeGoomba'],
+    desert:['escorpion','serpiente'],
+    jungle:['rana','tubeGoomba'],
     water:['fish','jellyfish'],
-    clouds:['cloud_enemy','koopa'],
+    clouds:['cloud_enemy','tengu'],
     space:['robot','ufo'],
-    lava:['fireling','koopa'],
-    castle:['skeleton','koopa'],
+    lava:['fireling','zorro'],
+    castle:['skeleton','guardia'],
     crypt:['ghost','skeleton'],
-    storm:['thunder_enemy','koopa'],
+    storm:['thunder_enemy','tengu'],
     galaxy:['robot','ufo'],
     hell:['fireling','skeleton'],
     boss:['skeleton','fireling'],
   };
-  return map[bg]||['goomba','koopa'];
+  return map[bg]||['tubeGoomba','koopa'];
 }
 
 // ── QUESTION ENGINE ──
@@ -5271,6 +5281,7 @@ function render(){
     if(px>W+60||px<-80)return;
     const py=pp.y;
     const bg=lv.bg;
+    if(nvDrawEntrada(pp,px,py,bg))return;   // arte nuevo: entradas de mina / pozo en lugar de tubos
     if(bg==='prairie' && NINJA_TILES.pipe && NINJA_TILES.pipe.complete && NINJA_TILES.pipe.naturalWidth>0){
       // ── AREA 1 — real mossy stone pipe art, 3-slice stretched to fit any pipe height ──
       const img=NINJA_TILES.pipe;
@@ -5794,6 +5805,65 @@ function drawPrairieDecor(){
     CX.restore();
   });
 }
+// ── TORNEO CLÁSICO · ARTE NUEVO: suelo continuo, entradas de enemigos (antes tubos) ──
+// Las imágenes salen de los mundos nuevos (assets/nivel1, nivel7). El suelo es una franja de terreno con relieve, no una fila de cuadros.
+const NV_IMG={};
+function nvImg(r){
+  if(!NV_IMG[r]){
+    const i=_img('assets/'+r+'.png');
+    // si una imagen falla al cargar (red lenta o cortada), se reintenta una vez antes de volver al arte de respaldo
+    i.addEventListener('error',()=>{ if(!i._nvRetry){ i._nvRetry=1; setTimeout(()=>{ i.src='assets/'+r+'.png?r=1'; },500); } });
+    NV_IMG[r]=i;
+  }
+  return NV_IMG[r];
+}
+const NV_SUELO={   // [imagen, tinte opcional [r,g,b,alfa]]
+  prairie:['nivel1/terreno/suelo_bosque'],
+  jungle:['nivel1/terreno_extra/suelo_bosque_lajas'],
+  night:['nivel1/terreno/suelo_azotea'],
+  water:['nivel1/terreno/suelo_cueva'],
+  ice:['nivel1/terreno/suelo_cueva',[205,240,255,.42]],
+  desert:['nivel1/terreno/suelo_azotea',[255,160,50,.42]],
+  neon_city:['nivel1/terreno/alero_tejas',[190,60,255,.42]],
+  space:['nivel1/terreno/suelo_cueva',[150,90,255,.45]],
+  galaxy:['nivel1/terreno/suelo_cueva',[120,70,255,.5]],
+  lava:['nivel1/terreno/suelo_cueva',[255,90,20,.45]],
+  hell:['nivel1/terreno/suelo_azotea',[255,60,30,.45]],
+  crypt:['nivel1/terreno/suelo_cueva',[90,40,140,.5]],
+  storm:['nivel1/terreno/suelo_azotea',[90,140,220,.4]],
+  boss:['nivel1/terreno/suelo_azotea',[200,30,60,.45]],
+  castle:['nivel1/terreno/suelo_azotea'],
+};
+const NV_ENTRADA={prairie:'nivel7/obstaculos/mina_intacta',jungle:'nivel7/obstaculos/cuenca_vacia',desert:'nivel7/obstaculos/mina_derrumbada',night:'nivel7/obstaculos/mina_cargada'};
+Object.keys(NV_SUELO).forEach(k=>nvImg(NV_SUELO[k][0]));Object.keys(NV_ENTRADA).forEach(k=>nvImg(NV_ENTRADA[k]));
+const NV_TILES={};
+function nvTile(bg){
+  const k=(bg in NV_SUELO)?bg:'castle'; if(NV_TILES[k]) return NV_TILES[k];
+  const d=NV_SUELO[k], im=nvImg(d[0]); if(!im.complete||!im.naturalWidth) return null;
+  let c=im;
+  if(d[1]){ const cv=document.createElement('canvas'); cv.width=im.naturalWidth; cv.height=im.naturalHeight; const x=cv.getContext('2d'); x.drawImage(im,0,0); x.globalCompositeOperation='source-atop'; x.fillStyle='rgba('+d[1][0]+','+d[1][1]+','+d[1][2]+','+d[1][3]+')'; x.fillRect(0,0,cv.width,cv.height); c=cv; }
+  return NV_TILES[k]=c;
+}
+function nvDrawGround(pl,bg,px,py){
+  const t=nvTile(bg);
+  if(!t){ const k=(bg in NV_SUELO)?bg:'castle', im0=nvImg(NV_SUELO[k][0]); return !im0.complete; }   // mientras carga no se dibuja el suelo viejo; si la imagen falla, se usa el de siempre
+  const iw=t.naturalWidth||t.width, ih=t.naturalHeight||t.height, ex=Math.round(iw*.012), sw=iw-ex*2;
+  const dh=Math.min(Math.max(pl.h,96),150), dw=dh*sw/ih, top=py-6, rest=pl.h+6-dh;
+  CX.save(); CX.shadowBlur=0; CX.shadowColor='rgba(0,0,0,0)';
+  CX.beginPath(); CX.rect(px,py-16,pl.w,pl.h+16); CX.clip();
+  const x0=Math.floor(Math.max(pl.x,camX-dw)/dw)*dw, x1=Math.min(pl.x+pl.w,camX+W+dw);
+  for(let wx=x0;wx<x1;wx+=dw){
+    const sx=Math.round(wx-camX);
+    CX.drawImage(t,ex,0,sw,ih,sx,top,Math.ceil(dw)+1,dh);
+    if(rest>0) CX.drawImage(t,ex,ih*.8,sw,ih*.2,sx,top+dh-1,Math.ceil(dw)+1,rest+1);   // relleno hacia abajo con la parte baja del terreno
+  }
+  CX.restore(); return true;
+}
+function nvDrawEntrada(pp,px,py,bg){
+  const im=nvImg(NV_ENTRADA[bg]||NV_ENTRADA.prairie); if(!im.complete) return true; if(!im.naturalWidth) return false;
+  const w=pp.w*2.0, h=w*im.naturalHeight/im.naturalWidth, bottom=py+pp.h+4;
+  CX.save(); CX.shadowColor='rgba(0,0,0,.45)'; CX.shadowBlur=8; CX.drawImage(im,px+pp.w/2-w/2,bottom-h,w,h); CX.restore(); return true;
+}
 function drawPlatform(pl,bg,platStyle){
   const px=pl.x-camX,py=pl.y;
   if(px+pl.w<-50||px>W+50)return;
@@ -5846,6 +5916,7 @@ function drawPlatform(pl,bg,platStyle){
     CX.shadowBlur=8+mvPulse*6;
     CX.globalAlpha=1;
   }
+  if(pl.type==='ground' && nvDrawGround(pl,bg,px,py)){ if(pl.moving)CX.restore(); return; }   // suelo nuevo (sin filas de ladrillos)
   // ── AREA 1 — Japanese/ninja temple tileset (real art) ──
   if(bg==='prairie'){
     if(pl.type==='ground'){
@@ -7081,6 +7152,16 @@ function drawEnemy(e,ex,ey,bg){
   }
   CX.shadowBlur=0;CX.restore();
 }
+// Meta del nivel con arte nuevo (antes: asta con bandera)
+function nvDrawMeta(fx,GY,jefe,pulse,abierta){
+  const im=nvImg(jefe?'nivel9/decorado/torii_rojo_negro':'nivel9/decorado/estandarte_sakura_mastil');
+  if(!im.complete||!im.naturalWidth) return false;
+  const h=jefe?215:235, w=h*im.naturalWidth/im.naturalHeight;
+  CX.save();
+  if(abierta){ CX.shadowColor='#FFD700'; CX.shadowBlur=18+pulse*14; }
+  CX.drawImage(im,fx+4-w/2,GY-h+6,w,h);
+  CX.restore(); return true;
+}
 function drawFlag(fx){
   const GY=groundY(), t=Date.now(), lv=curLV();
   if(fx>W+100||fx<-100)return;
@@ -7107,30 +7188,36 @@ function drawFlag(fx){
       CX.restore();
     }
     const pH=190;
-    CX.fillStyle='rgba(0,0,0,.22)';CX.fillRect(fx+6,GY-pH,4,pH+6);
-    const pg=CX.createLinearGradient(fx,0,fx+8,0);
-    pg.addColorStop(0,'#DDD');pg.addColorStop(.4,'#FFF');pg.addColorStop(1,'#888');
-    CX.fillStyle=pg;CX.fillRect(fx,GY-pH,8,pH+6);
-    const fc=(GS.allQsDone||_ADMIN)?'#FFD700':'#FF2244';
-    CX.fillStyle=fc;CX.shadowColor=fc;CX.shadowBlur=15+pulse*10;
-    CX.beginPath();CX.moveTo(fx+8,GY-pH);CX.lineTo(fx+55,GY-pH+18+wave);CX.lineTo(fx+8,GY-pH+36);CX.closePath();CX.fill();
-    if((GS.allQsDone||_ADMIN)){CX.font='16px serif';CX.textAlign='center';CX.fillText('💀',fx+28,GY-pH+27+wave/2);}
+    if(!nvDrawMeta(fx,GY,true,pulse,!!(GS.allQsDone||_ADMIN))){   // puerta torii nueva; si no carga, la bandera de siempre
+      CX.fillStyle='rgba(0,0,0,.22)';CX.fillRect(fx+6,GY-pH,4,pH+6);
+      const pg=CX.createLinearGradient(fx,0,fx+8,0);
+      pg.addColorStop(0,'#DDD');pg.addColorStop(.4,'#FFF');pg.addColorStop(1,'#888');
+      CX.fillStyle=pg;CX.fillRect(fx,GY-pH,8,pH+6);
+      const fc=(GS.allQsDone||_ADMIN)?'#FFD700':'#FF2244';
+      CX.fillStyle=fc;CX.shadowColor=fc;CX.shadowBlur=15+pulse*10;
+      CX.beginPath();CX.moveTo(fx+8,GY-pH);CX.lineTo(fx+55,GY-pH+18+wave);CX.lineTo(fx+8,GY-pH+36);CX.closePath();CX.fill();
+      if((GS.allQsDone||_ADMIN)){CX.font='16px serif';CX.textAlign='center';CX.fillText('💀',fx+28,GY-pH+27+wave/2);}
+
+    }
     oTxt((GS.allQsDone||_ADMIN)?'¡VENCISTE!':'BOSS',fx+4,GY-pH-12,'#FF4444',Math.floor(W*.011),'center',4,'rgba(0,0,0,.95)');
     // Draw boss if hard mode
     if(GS.phase==='hard')drawBoss(fx,GY);
     if(GS.phase==='hard')drawBossBullets();
     return;
   } else {
-    // Default flag
+    // Meta por defecto: estandarte de sakura (arte nuevo); si no carga, la bandera de siempre
     const pH=190;
-    CX.fillStyle='rgba(0,0,0,.22)';CX.fillRect(fx+6,GY-pH,4,pH+6);
-    const pg=CX.createLinearGradient(fx,0,fx+8,0);
-    pg.addColorStop(0,'#DDD');pg.addColorStop(.4,'#FFF');pg.addColorStop(1,'#888');
-    CX.fillStyle=pg;CX.fillRect(fx,GY-pH,8,pH+6);
-    const wave2=Math.sin(t*.005)*5;
-    const fc2=(GS.allQsDone||_ADMIN)?'#FFD700':'#3CB800';
-    CX.fillStyle=fc2;CX.beginPath();CX.moveTo(fx+8,GY-pH);CX.lineTo(fx+55,GY-pH+18+wave2);CX.lineTo(fx+8,GY-pH+36);CX.closePath();CX.fill();
-    if((GS.allQsDone||_ADMIN)){CX.font='16px serif';CX.textAlign='center';CX.fillText('⭐',fx+28,GY-pH+27+wave2/2);}
+    if(!nvDrawMeta(fx,GY,false,pulse,!!(GS.allQsDone||_ADMIN))){
+      CX.fillStyle='rgba(0,0,0,.22)';CX.fillRect(fx+6,GY-pH,4,pH+6);
+      const pg=CX.createLinearGradient(fx,0,fx+8,0);
+      pg.addColorStop(0,'#DDD');pg.addColorStop(.4,'#FFF');pg.addColorStop(1,'#888');
+      CX.fillStyle=pg;CX.fillRect(fx,GY-pH,8,pH+6);
+      const wave2=Math.sin(t*.005)*5;
+      const fc2=(GS.allQsDone||_ADMIN)?'#FFD700':'#3CB800';
+      CX.fillStyle=fc2;CX.beginPath();CX.moveTo(fx+8,GY-pH);CX.lineTo(fx+55,GY-pH+18+wave2);CX.lineTo(fx+8,GY-pH+36);CX.closePath();CX.fill();
+      if((GS.allQsDone||_ADMIN)){CX.font='16px serif';CX.textAlign='center';CX.fillText('⭐',fx+28,GY-pH+27+wave2/2);}
+
+    }
     oTxt('META',fx+4,GY-pH-12,'#FFFFFF',Math.floor(W*.011),'center',4,'rgba(0,0,0,.95)');
   }
   CX.shadowBlur=0;CX.restore();
