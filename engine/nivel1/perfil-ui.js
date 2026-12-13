@@ -178,8 +178,8 @@
   function cargarNivel1() {
     if (window.Nivel1) return Promise.resolve();
     if (cargaN1) return cargaN1;
-    const lista = ['ruta', 'acertijos', 'mecanismos-logica', 'retos-logica', 'gen-nivel', 'colgante', 'sonidos', 'motor', 'profundidad', 'camara', 'perspectiva', 'elementos', 'puzzles', 'retos-ingenio', 'retos-paneles', 'mecanismos', 'ambiente', 'detalles', 'habilidades', 'director', 'guia'];   // MISMO orden que nivel1.html (tests/nivel1-carga.test.js lo vigila)
-    cargaN1 = lista.reduce((pr, n) => pr.then(() => new Promise((ok, mal) => { const s = document.createElement('script'); s.src = 'engine/nivel1/' + n + '.js?v=17'; s.onload = () => ok(); s.onerror = () => mal(new Error('No se pudo cargar ' + n)); document.head.appendChild(s); })), Promise.resolve());
+    const lista = ['ruta', 'acertijos', 'mecanismos-logica', 'retos-logica', 'gen-nivel', 'colgante', 'sonidos', 'motor', 'profundidad', 'cielo', 'camara', 'perspectiva', 'elementos', 'puzzles', 'retos-ingenio', 'retos-paneles', 'mecanismos', 'ambiente', 'vida', 'detalles', 'habilidades', 'director', 'guia'];   // MISMO orden que nivel1.html (tests/nivel1-carga.test.js lo vigila)
+    cargaN1 = lista.reduce((pr, n) => pr.then(() => new Promise((ok, mal) => { const s = document.createElement('script'); s.src = 'engine/nivel1/' + n + '.js?v=19'; s.onload = () => ok(); s.onerror = () => mal(new Error('No se pudo cargar ' + n)); document.head.appendChild(s); })), Promise.resolve());
     return cargaN1;
   }
   function nivel2Nuevo(p) {
@@ -352,10 +352,16 @@
     const a = Perfiles.activo(); let c = document.getElementById('pfChip');
     if (!c) {
       const b = document.getElementById('btnStart'); if (!b || !b.parentNode) return;
-      c = el('div', { id: 'pfChip', onclick: () => { if (cuentaNick() && window.Nube && Nube.abrir) Nube.abrir(); else abrir('lista'); } }); b.parentNode.insertBefore(c, b);
+      c = el('div', { id: 'pfChip', onclick: () => { if (cuentaNick() && window.Nube && Nube.abrir) Nube.abrir(); else abrir('lista'); }, onkeydown: e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); c.click(); } } }); b.parentNode.insertBefore(c, b);
     }
     const nk = cuentaNick();
-    c.textContent = nk ? '👤 ' + nk.toUpperCase() + ' · CUENTA' : a ? '👤 ' + a.nombre.toUpperCase() + ' · CAMBIAR' : '👤 ¿QUIÉN JUEGA?';
+    // tarjeta del jugador: avatar + nombre (arriba) y acción (abajo). El texto completo queda en title/aria-label.
+    const nombre = nk ? nk.toUpperCase() : a ? a.nombre.toUpperCase() : '¿QUIÉN JUEGA?';
+    const accion = nk ? 'CUENTA' : a ? 'CAMBIAR' : 'ELIGE TU PERFIL';
+    c.textContent = '';
+    c.appendChild(el('span', { class: 'pf-av', 'aria-hidden': 'true' }));
+    const tx = el('span', { class: 'pf-tx' }); tx.appendChild(el('b', { text: nombre })); tx.appendChild(el('small', { text: accion })); c.appendChild(tx);
+    c.title = nombre + ' · ' + accion; c.setAttribute('role', 'button'); c.setAttribute('aria-label', c.title); c.tabIndex = 0;
   }
 
   function iniciar() {

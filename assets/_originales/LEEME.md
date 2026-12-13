@@ -27,3 +27,4 @@ Ninguna se carga en el juego; todas sirven para volver a recortar. Antes estaban
 - `nivel9_hojas/` ← `assets/nivel9/_hojas/`
 - `antarez_fuentes/` ← `assets/characters/antarez_sprites_procesados/fuentes_originales/`
 - `sakura_persp/` ← `assets/characters/sakura_persp/_originales/` (la lee `tools/procesar_sakura_direcciones.py`)
+- `nivel2_hojas/` ← hojas de ChatGPT del nivel 2 (dic 2026): `hoja_fondo_lejano`, `hoja_decorado_a`, `hoja_decorado_b`, `hoja_piso`, `hoja_poderes` (8 sprites cada una, 2 columnas × 4 filas). De ahí salen `assets/nivel2/fondo/`, `decorado/`, `piso/` y `poderes/`; si hay que recortar de nuevo, usar estas hojas.

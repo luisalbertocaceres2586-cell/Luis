@@ -1,4 +1,4 @@
-/* engine/ui — El ninja elegido aparece en las pantallas de resultado del juego clásico (assets/intro-2026: sakura/, kage/, efectos/, auras/).
+/* engine/ui — El ninja elegido aparece en las pantallas de resultado del juego clásico (poses nuevas de assets/nivel4/heroe: Sakura y Antarez; efectos y auras de assets/intro-2026).
    · Nivel completado (S3): salta (pose salto) y aterriza celebrando (victoria) con su aura de color y un estallido.
    · Fin de la sesión (SWIN): los dos ninjas hacen su movimiento (giro / ataque), luego celebran junto a un anillo de poder.
    · Game over (S4): Sakura queda cabizbaja (idle, apagada); Antarez se desvanece en sombras con humo oscuro.
@@ -10,12 +10,15 @@
   const A = 'assets/intro-2026/';
   const CARP = { sakura: 'sakura', kage: 'kage' };
   const calm = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
-  const pose = (id, n) => A + CARP[id] + '/' + CARP[id] + '_' + n + '.webp';
+  const H4 = 'assets/nivel4/heroe/', HC = { sakura: 'sakura', kage: 'antarez' };   // héroes actualizados: el ninja "kage" del menú es Antarez
+  const NP = { aparicion: 'aterrizar', teletransporte: 'caer_1', victoria: 'celebrar_1', salto: 'caer_1', idle: 'pensando', ready: 'pensando', giro: 'girar_mundo', ataque: 'girar_mundo', viento: 'girar_mundo', meditacion: 'pensando', sombra: 'asustada' };   // pose de siempre → pose nueva
+  const celeb = () => Math.random() < .5 ? 'celebrar_1' : 'celebrar_2';
+  const pose = (id, n) => H4 + HC[id] + '/' + (n === 'victoria' ? celeb() : (NP[n] || n)) + '.png';
   const AURA = { sakura: 'efectos/aura_rosa.webp', kage: 'efectos/aura_violeta.webp' };
 
   const s = document.createElement('style'); s.id = 'rh-css';
   s.textContent =
-    '.rh{position:absolute;bottom:1%;height:min(54vh,430px);aspect-ratio:.82;z-index:-1;pointer-events:none}' +
+    '.rh[data-h=kage] .a{filter:hue-rotate(-55deg)}.rh{position:absolute;bottom:1%;height:min(46vh,360px);aspect-ratio:.72;z-index:-1;pointer-events:none}' +
     '.rh.izq{left:3%}.rh.der{right:3%}' +
     '.rh img{position:absolute;left:50%;max-width:none;translate:-50% 0;user-select:none}' +
     '.rh .p{bottom:0;height:100%;filter:drop-shadow(0 12px 18px rgba(0,0,0,.6))}' +
@@ -24,7 +27,7 @@
     '.rh .f.go{animation:rhBoom 1s ease-out both}' +
     '.rh .h{bottom:-2%;width:130%;mix-blend-mode:screen;opacity:.8;animation:rhSube 3.5s ease-in-out infinite}' +
     '.rh.salta .p{animation:rhSalto .7s cubic-bezier(.3,.7,.4,1) both}' +
-    '.rh.baja .p{filter:grayscale(.55) brightness(.75) drop-shadow(0 12px 18px rgba(0,0,0,.6));animation:rhBaja 4s ease-in-out infinite}' +
+    '.rh.baja .p{filter:saturate(.8) brightness(.88) drop-shadow(0 12px 18px rgba(0,0,0,.6));animation:rhBaja 4s ease-in-out infinite}' +
     '.rh.baja .a{display:none}' +
     '.rh.festeja .p{animation:rhFiesta 1.4s ease-in-out infinite}' +
     '@keyframes rhGira{to{rotate:360deg}}' +
@@ -39,7 +42,7 @@
 
   function nuevo(pant, id, lado, extra) {
     quitar(pant);
-    /** @type {any} */ const d = document.createElement('div'); d.className = 'rh ' + lado; d.setAttribute('aria-hidden', 'true'); if (extra) d.classList.add(extra);
+    /** @type {any} */ const d = document.createElement('div'); d.className = 'rh ' + lado; d.dataset.h = id; d.setAttribute('aria-hidden', 'true'); if (extra) d.classList.add(extra);
     d.innerHTML = '<img class="a" alt="" draggable="false" src="' + A + AURA[id] + '">' +
       '<img class="p" alt="" draggable="false" src="' + pose(id, 'ready') + '"><img class="f" alt="" draggable="false" src="' + A + 'efectos/explosion_magica.webp">';
     pant.insertBefore(d, pant.firstChild); return d;
@@ -59,15 +62,13 @@
     const id = heroe(), d = nuevo(pant, id, 'izq', calm ? '' : 'salta');
     poner(d, id, calm ? 'victoria' : 'salto');
     if (calm) return;
-    d.__t1 = setTimeout(() => { poner(d, id, 'victoria'); d.classList.remove('salta'); d.classList.add('festeja'); boom(d); }, 650);
+    d.__t1 = setTimeout(() => { poner(d, id, 'aparicion'); }, 420);   // aterriza agachado
+    d.__t2 = setTimeout(() => { poner(d, id, 'victoria'); d.classList.remove('salta'); d.classList.add('festeja'); boom(d); }, 700);
   }
   function derrota(pant) {
     const id = heroe(), d = nuevo(pant, id, 'izq', 'baja');
     d.querySelector('.a').remove();
-    if (id === 'kage') {
-      poner(d, id, 'sombra');
-      const h = new Image(); h.className = 'h'; h.alt = ''; h.src = A + 'auras/humo_oscuro.webp'; d.insertBefore(h, d.firstChild);
-    } else poner(d, id, 'idle');
+    poner(d, id, 'sombra');   // pose "asustada" para los dos
   }
   function sesionCompleta(pant) {
     const dl = nuevo(pant, 'sakura', 'izq', calm ? '' : 'festeja'), dr = nuevo2(pant, 'kage', 'der', calm ? '' : 'festeja');
@@ -79,7 +80,7 @@
     });
   }
   function nuevo2(pant, id, lado, extra) { // segundo héroe: no borra al primero
-    /** @type {any} */ const d = document.createElement('div'); d.className = 'rh ' + lado + (extra ? ' ' + extra : ''); d.setAttribute('aria-hidden', 'true');
+    /** @type {any} */ const d = document.createElement('div'); d.className = 'rh ' + lado + (extra ? ' ' + extra : ''); d.dataset.h = id; d.setAttribute('aria-hidden', 'true');
     d.innerHTML = '<img class="a" alt="" draggable="false" src="' + A + AURA[id] + '"><img class="p" alt="" draggable="false" src="' + pose(id, 'ready') + '"><img class="f" alt="" draggable="false" src="' + A + 'efectos/explosion_magica.webp">';
     pant.insertBefore(d, pant.firstChild); return d;
   }
@@ -96,6 +97,6 @@
   });
   /* para otras pantallas (niveles 2, 5, 6…): window.HeroeResultado.ganar(contenedor) / perder / festejar / quitar */
   window.HeroeResultado = { ganar: nivelCompleto, perder: derrota, festejar: sesionCompleta, quitar };
-  const TIENE = { sakura: ['salto', 'victoria', 'idle', 'giro'], kage: ['salto', 'victoria', 'sombra', 'idle', 'ataque'] };   // solo las poses que existen
+  const TIENE = { sakura: ['salto', 'aparicion', 'victoria', 'sombra', 'giro'], kage: ['salto', 'aparicion', 'victoria', 'sombra', 'giro'] };   // solo las poses que existen
   ['sakura', 'kage'].forEach(id => TIENE[id].forEach(n => { setTimeout(() => { const i = new Image(); i.src = pose(id, n); }, 4000); }));
 })();

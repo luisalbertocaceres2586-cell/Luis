@@ -26,7 +26,7 @@ html.mc26 body #m26 .m26-tg{text-shadow:0 1px 3px rgba(0,0,0,.95),0 0 10px rgba(
 html.fx-low.mc26 body #m26 .m26-nm{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(8,12,32,.86)}
 
 /* 5) Escenario: una luz suave en el piso, bajo los dos ninjas, para que "pisen" algo */
-html.mc26 body #m26 .m26-stage{background:radial-gradient(ellipse 62% 14% at 50% calc(100% - clamp(40px,7vh,64px) + 6px),rgba(255,236,200,.13),transparent 72%)}
+html.mc26 body #m26 .m26-stage{background:radial-gradient(ellipse 62% 14% at 50% calc(100% - var(--info-h,clamp(66px,12.5vh,88px)) + 6px),rgba(255,236,200,.13),transparent 72%)}
 
 /* 6) Botón JUGAR: un poco más grande y con más presencia en celular horizontal */
 @media(max-height:520px){
@@ -36,7 +36,7 @@ html.mc26 body #m26 .m26-stage{background:radial-gradient(ellipse 62% 14% at 50%
 
 @media(max-height:520px) and (max-width:720px){
   html.mc26 body #m26 #btnStart{min-width:176px}
-  html.mc26 body #m26 #pfChip{white-space:nowrap;padding:7px 10px!important}
+  html.mc26 body #S0 #pfChip{white-space:nowrap}
 }
 
 /* 7) Oscurece suavemente la parte baja para que botones y dock se lean sobre los cerezos */

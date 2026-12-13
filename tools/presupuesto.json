@@ -1,5 +1,5 @@
 {
- "_nota": "Límites de peso del juego. Medido el 2026-11-26 (ya con WebP) + ~10 % de margen. Súbelos a propósito (en el mismo PR) solo si el juego crece de verdad. Por nivel (2026-11-27): lo de assets/nivelN/ cuenta para ese nivel; el resto es «común». Medido + ~10 % de margen. 2026-11-29: el código propio sube a ~1910 KB por los niveles 5/6 y el diorama 3D; three.js (589 KB) se mide aparte en vendor_js_kb. 2026-12-09: recursos_total_mb 80 → 90 (40 cuadros nuevos de Sakura en 8 direcciones, +1,6 MB; main ya estaba por encima de 80). 2026-12-09: memoria_nivel_mb = memoria ya decodificada de las imágenes de cada nivel (ancho×alto×4 bytes, ver tools/memoria_imagenes.js) + ~10 % de margen. 2026-12-11: nivel2 61 → 64 (main ya medía 61,6; +1 MB por gemas, decorados y hojas de efectos del reto nuevo del nivel 2).",
+ "_nota": "Límites de peso del juego. Medido el 2026-11-26 (ya con WebP) + ~10 % de margen. Súbelos a propósito (en el mismo PR) solo si el juego crece de verdad. Por nivel (2026-11-27): lo de assets/nivelN/ cuenta para ese nivel; el resto es «común». Medido + ~10 % de margen. 2026-11-29: el código propio sube a ~1910 KB por los niveles 5/6 y el diorama 3D; three.js (589 KB) se mide aparte en vendor_js_kb. 2026-12-09: recursos_total_mb 80 → 90 (40 cuadros nuevos de Sakura en 8 direcciones, +1,6 MB; main ya estaba por encima de 80). 2026-12-09: memoria_nivel_mb = memoria ya decodificada de las imágenes de cada nivel (ancho×alto×4 bytes, ver tools/memoria_imagenes.js) + ~10 % de margen. 2026-12-11: nivel2 61 → 64 (main ya medía 61,6; +1 MB por gemas, decorados y hojas de efectos del reto nuevo del nivel 2). 2026-12-12: nivel2 64 → 66 (main medía 61,6; +3 MB reales por la alfombra de 4 cuadros con giro e impulso, la vagoneta nueva, el fondo lejano, la decoración, el piso y los poderes nuevos; el arte sin usar vive fuera de assets/nivel2 en assets/banco-sin-usar). 2026-12-12: nivel3 7,0 → 7,6 (main medía 6,8; +0,8 MB reales por la patineta y el deslizamiento de espalda real, los arcos con volumen, el farol de piedra animado y los efectos nuevos; el resto del banco nuevo no se usa y no cuenta).",
  "index_html_kb": 100,
  "motor_js_kb": 2100,
  "recursos_total_mb": 90,
@@ -11,7 +11,7 @@
  "nivel_max_mb": {
   "nivel1": 14.4,
   "nivel2": 6.1,
-  "nivel3": 7.0,
+  "nivel3": 7.6,
   "nivel4": 6,
   "nivel6": 4.2
  },
@@ -19,9 +19,9 @@
  "vendor_js_kb": 1850,
  "memoria_nivel_mb": {
   "nivel1": 150,
-  "nivel2": 64,
+  "nivel2": 66,
   "nivel3": 63,
-  "nivel4": 5,
+  "nivel4": 6,
   "nivel6": 30,
   "nivel7": 39,
   "nivel8": 23

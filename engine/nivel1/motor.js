@@ -151,7 +151,7 @@
     for (let i = 0; i < 26; i++) S.hojas.push({ x: Math.random() * W, y: Math.random() * H, v: 20 + Math.random() * 30, r: Math.random() * 6, s: 5 + Math.random() * 6 });
     oc = document.createElement('canvas'); oc.width = W + 120; oc.height = H + 700; ox = oc.getContext('2d');   // con margen: la cámara vertical desplaza el mundo
     if (S.movil) crearTactil();
-    if (window.N1amb) N1amb.reiniciar();
+    if (window.N1amb) N1amb.reiniciar(); if (window.N1vida) N1vida.reiniciar();
     if (window.N1hab) N1hab.iniciar(S, o);   // cada jugador usa los poderes que se ganó (se guardan en su perfil); ya no se regalan en el desierto
     if (window.N1dir && !nivel2) N1dir.iniciar(S, o);
     if (window.N1guia) { try { N1guia.iniciar(S); } catch (e) {} }   // guía visual de los primeros minutos (guia.js)
@@ -420,7 +420,7 @@
     });
     S.ckp.forEach(c => { if (!c.activo && Math.abs(h.x - c.x) < 70 && h.y >= G - 4) { c.activo = true; S.resp = { x: c.x, y: G }; S.seguro = { x: c.x, y: G }; h.vida = Math.min(S.vidaMax, h.vida + 2); S.luz = 250; S.aviso = { t: 2.2, s: 'PUNTO DE CONTROL · +2 ♥' }; chispas(c.x, G - 120, 24, '#ffd54a'); } });
 
-    N1elem.paso(dt, hb); estaciones(); if (window.N1amb) N1amb.paso(dt);
+    N1elem.paso(dt, hb); estaciones(); if (window.N1amb) N1amb.paso(dt); if (window.N1vida) N1vida.paso(dt);
 
     const cuevaX = N.cueva.x + 120, temploX = N.templo ? N.templo.x + 120 : 1e9, alC = S.nivel2 ? 0 : clamp((h.x - cuevaX) / 360, 0, 1) * (1 - clamp((h.x - temploX) / 360, 0, 1));   // el Templo está al aire libre: vuelve la luz
     S.mezcla += (alC - S.mezcla) * Math.min(1, dt * 3); S.osc = Math.max(S.mezcla, S.mod.noche);
@@ -661,7 +661,7 @@
     // sol con resplandor suave (antes: dos círculos duros que parecían un anillo)
     const sx = 880 - (S.cam * .02) % 2000, sg = cx.createRadialGradient(sx, 190, 10, sx, 190, 190); sg.addColorStop(0, 'rgba(255,244,210,.95)'); sg.addColorStop(.3, 'rgba(255,236,190,.55)'); sg.addColorStop(1, 'rgba(255,220,170,0)'); cx.fillStyle = sg; cx.fillRect(sx - 200, -10, 400, 400);
     cx.fillStyle = 'rgba(255,248,226,.96)'; cx.beginPath(); cx.arc(sx, 190, 50, 0, 7); cx.fill();
-    if (img.nube) for (let i = 0; i < 4; i++) { const w = 280 + i * 60, x = ((i * 430 - (S.t * (6 + i * 2) + (S.vd || 0) * (4 + i * 1.5) + (S.h.x || 0) * .02) - S.cam * (.03 + i * .008)) % (W + 500) + (W + 500)) % (W + 500) - 250; cx.globalAlpha = alpha * .75; cx.drawImage(img.nube, x, 60 + i * 55, w, img.nube.height * w / img.nube.width); }
+    if (img.nube) for (let i = 0; i < 4; i++) { const spread = i * 300, baseX = (S.t * .3 + spread) % W, speedMult = .5 + i * .15, x = ((baseX - S.cam * .015 + (S.vd || 0) * (2 + i)) % (W + 800) + (W + 800)) % (W + 800) - 400, y = 60 + i * 55 + (Math.sin(S.t * .15 + i * .3) * 8); const w = 280 + i * 60; cx.globalAlpha = alpha * .75; cx.drawImage(img.nube, x, y, w, img.nube.height * w / img.nube.width); }
     cx.globalAlpha = alpha;
     if (img.montanas) { const mw = 1400, mh = img.montanas.height * mw / img.montanas.width, off = -((S.cam * .12) % mw); for (let x = off; x < W; x += mw) cx.drawImage(img.montanas, x, G - mh + 30, mw, mh); }
     const T = tilesBosque(), fog = (y0, a) => { const f = cx.createLinearGradient(0, y0, 0, G + 30); f.addColorStop(0, 'rgba(255,236,214,0)'); f.addColorStop(1, 'rgba(255,236,214,' + a + ')'); cx.fillStyle = f; cx.fillRect(0, y0, W, G + 40 - y0); };
@@ -941,10 +941,11 @@
     if (window.N1dir && !S.nivel2) N1dir.fondo();
     if (!S.nivel2) decorado('atras'); suelos(); plataformas(); estacionesDibujo(); N1elem.dibujar('atras'); if (window.N1prof) N1prof.sombras(); if (window.N1persp) N1persp.suelo(cx); if (window.N1hab) N1hab.mundo();
     S.items.forEach(i => { if (i.tomado || i.x < S.cam - 60 || i.x > S.cam + W + 60) return; const im = { onigiri: img.onigiri, frasco: img.frasco, corazon: img.corazon, llave: img.llave }[i.tipo] || img.pergamino, w = { onigiri: 46, frasco: 46, corazon: 54, llave: 52 }[i.tipo] || 52; if (im) { const brilla = i.tipo === 'corazon' || i.tipo === 'llave'; if (brilla) { cx.save(); cx.shadowColor = '#ffe27a'; cx.shadowBlur = 14; } sprite(im, i.x - S.cam - w / 2, i.y - im.height * w / im.width / 2 + Math.sin(S.t * 3 + i.x) * 5, w, im.height * w / im.width); if (brilla) cx.restore(); } });
+    if (window.N1vida && !S.nivel2) { N1vida.cesped(false); N1vida.criaturas(); }   // césped de atrás, mariposas, pajaritos, polvo (vida.js)
     N1elem.dibujar('enemigos'); dibujarHeroe(); if (window.N1hab) N1hab.encima(); N1elem.dibujar('frente');
     S.kfx.forEach(dibujarKunaiFx);
     S.shur.forEach(s => { if (s.kunai && dibujarKunai(s)) return; const im = img.shuriken; if (!im) return; const fw = im.width / 8, f = Math.floor(S.t * 20) % 8; cx.drawImage(im, f * fw, 0, fw, im.height, s.x - S.cam - 40, s.y - 40, 80, 80 * im.height / fw); });
-    if (!S.nivel2) decorado('frente'); if (window.N1dir && !S.nivel2) N1dir.mundo();
+    if (!S.nivel2) decorado('frente'); if (window.N1vida && !S.nivel2) N1vida.cesped(true); if (window.N1dir && !S.nivel2) N1dir.mundo();
     S.part.forEach(p => { cx.globalAlpha = clamp(p.t * 2, 0, 1); cx.fillStyle = p.col; cx.fillRect(p.x - S.cam - p.r / 2, p.y - p.r / 2, p.r, p.r); }); cx.globalAlpha = 1;
     if (window.N1amb && !S.nivel2) { N1amb.dibujar(); N1amb.luces(); }
     if (!S.nivel2 && S.mezcla < .5) S.hojas.forEach(l => { cx.save(); cx.translate(l.x, l.y); cx.rotate(l.r); cx.fillStyle = 'rgba(120,200,90,.75)'; cx.beginPath(); cx.ellipse(0, 0, l.s, l.s * .35, 0, 0, 7); cx.fill(); cx.restore(); });

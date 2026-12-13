@@ -25,7 +25,7 @@ const ui={ButtonSet:{OK:'OK',OK_CANCEL:'OK_CANCEL',YES_NO:'YES_NO'},Button:{OK:'
  prompt(t,m){props.alerts.push([t,m]);const a=props.prompts.shift();return{getSelectedButton:()=>a===null?'CANCEL':'OK',getResponseText:()=>a||''}},
  createMenu(n){const m={n,items:[],addItem(l,f){this.items.push(f);return this},addSeparator(){return this},addSubMenu(s){this.items.push(...s.items);return this},addToUi(){props.menus=(props.menus||[]).concat(this)}};return m},
  showModalDialog(o,t){props.dialogs.push(t)}};
-const cache={};const propStore={};const lock={n:0,falla:false};
+const triggers=[];const cache={};const propStore={};const lock={n:0,falla:false};
 const ctx={Logger:{log:m=>(global.__log=(global.__log||[]).concat(m))},console:{log(){},error(){},warn(){}},Date,JSON,Math,String,Number,parseInt,Error,
  SpreadsheetApp:{getActiveSpreadsheet:()=>ss,getUi:()=>ui,getActiveSheet:()=>ss.sheets.Users},
  Utilities:{computeDigest:(a,s)=>Array.from(crypto.createHash('sha256').update(s,'utf8').digest()).map(b=>b>127?b-256:b),getUuid:()=>crypto.randomUUID(),
@@ -34,7 +34,7 @@ const ctx={Logger:{log:m=>(global.__log=(global.__log||[]).concat(m))},console:{
  PropertiesService:{getScriptProperties:()=>({getProperties:()=>Object.assign({},propStore),setProperty:(k,v)=>{propStore[k]=String(v)}})},
  CacheService:{getScriptCache:()=>({get:k=>cache[k]||null,put:(k,v)=>cache[k]=v,remove:k=>delete cache[k]})},
  ContentService:{createTextOutput:t=>({t,getContent(){return t},setMimeType(){return this}}),MimeType:{JSON:1}},
- Logger:{log:m=>(global.__log=(global.__log||[]).concat(m))},Session:{getScriptTimeZone:()=>'America/Bogota'},ScriptApp:{getService:()=>({getUrl:()=>'https://script.google.com/macros/s/X/exec'})},
+ Logger:{log:m=>(global.__log=(global.__log||[]).concat(m))},Session:{getScriptTimeZone:()=>'America/Bogota'},ScriptApp:{getService:()=>({getUrl:()=>'https://script.google.com/macros/s/X/exec'}),WeekDay:{MONDAY:1},getProjectTriggers:()=>triggers.slice(),deleteTrigger:t=>{const i=triggers.indexOf(t);if(i>=0)triggers.splice(i,1)},newTrigger:f=>{const t={getHandlerFunction:()=>f,timeBased(){return this},onWeekDay(){return this},atHour(){return this},create(){triggers.push(t);return t}};return t}},
  HtmlService:{createHtmlOutput:h=>({setWidth(){return this},setHeight(){return this}})}};
 propStore.EXIGIR_CONSENTIMIENTO='no';
 vm.createContext(ctx);vm.runInContext(fs.readFileSync(require('path').join(__dirname,'..','servidor','Code.gs'),'utf8'),ctx);
@@ -127,7 +127,7 @@ const run=(f)=>vm.runInContext(f+'()',ctx);
  // registrar con clase mala no crea la cuenta; con clase buena sí
  assert.strictEqual(reg('Ana_3A',{}, 'ZZZZZZ').error,'clase_invalida');assert.strictEqual(call({action:'check',nick:'Ana_3A'}).available,true);
  const rAna=reg('Ana_3A',{progreso:{fase:'easy',nivel:2,puntos:300}},codA.slice(0,3)+'-'+codA.slice(3));
- assert.ok(rAna.ok&&rAna.cuenta.clase.codigo===codA&&rAna.cuenta.clase.nombre==='3A Matemáticas'&&rAna.cuenta.ranking===true);
+ assert.ok(rAna.ok&&rAna.cuenta.clase.codigo===codA&&rAna.cuenta.clase.nombre==='3A Matemáticas'&&rAna.cuenta.ranking===false,'una cuenta nueva nace oculta del ranking');
  const shU=ss.sheets.Users; const filaAna=ctx.findRow('Ana_3A');
  assert.strictEqual(shU.get(filaAna,10),codA); assert.strictEqual(shU.get(filaAna,11),300+50+25,'puntaje = puntos + récord mundo 2 + récord mundo 3');
  assert.strictEqual(call({action:'login',nick:'ana_3a',pass:'abcd'}).cuenta.clase.codigo,codA);
@@ -138,6 +138,8 @@ const run=(f)=>vm.runInContext(f+'()',ctx);
  const rEva=reg('Eva_sola',{progreso:{fase:'easy',nivel:1,puntos:10}});              // 85, sin clase
  const rOcu=reg('Ocu_3A',{progreso:{fase:'easy',nivel:1,puntos:5000}},codA);         // 5075 pero se oculta
  assert.ok(call({action:'setranking',nick:'Ocu_3A',token:rOcu.token,visible:false}).cuenta.ranking===false);
+ // un adulto activa el ranking de los demás (en el juego pide el PIN de adulto)
+ [['Ana_3A',rAna],['Ben_3A',rBen],['Car_3A',rCar],['Dan_3B',rDan],['Eva_sola',rEva]].forEach(([n,r])=>assert.ok(call({action:'setranking',nick:n,token:r.token,visible:true}).cuenta.ranking===true));
  limpiaRk();
  let t=call({action:'top',nick:'Ana_3A',token:rAna.token,ambito:'todos'});
  assert.deepStrictEqual(t.top.map(x=>x.nick),['Dan_3B','Ana_3A','Ben_3A','Car_3A','Eva_sola'],'orden por puntaje; el oculto no aparece');
@@ -152,6 +154,22 @@ const run=(f)=>vm.runInContext(f+'()',ctx);
  assert.strictEqual(call({action:'top',nick:'Eva_sola',token:'falso',ambito:'todos'}).error,'sesion');
  assert.ok(call({action:'setranking',nick:'Ocu_3A',token:rOcu.token,visible:true}).cuenta.ranking);limpiaRk();
  assert.strictEqual(call({action:'top',nick:'Ana_3A',token:rAna.token,ambito:'todos'}).top[0].nick,'Ocu_3A');
+ // ===== retención: borrado automático por inactividad (12 meses) =====
+ {
+  assert.strictEqual(vm.runInContext('MESES_INACTIVIDAD',ctx),12);
+  const rViejo=reg('Viejo_x',{progreso:{fase:'easy',nivel:1,puntos:1}}), rNuevo=reg('Nuevo_x',{progreso:{fase:'easy',nivel:1,puntos:1}});
+  const hace=m=>{const d=new Date();d.setMonth(d.getMonth()-m);return d};
+  shU.set(ctx.findRow('Viejo_x'),7,hace(13)); shU.set(ctx.findRow('Nuevo_x'),7,hace(11));
+  const res=JSON.parse(JSON.stringify(run('borrarInactivasAutomatico')));
+  assert.ok(res.cuentas>=1,'borra la cuenta de 13 meses');
+  assert.strictEqual(call({action:'check',nick:'Viejo_x'}).available,true,'la cuenta inactiva ya no existe');
+  assert.strictEqual(call({action:'check',nick:'Nuevo_x'}).available,false,'la de 11 meses se conserva');
+  assert.ok(call({action:'login',nick:'Nuevo_x',pass:'abcd'}).ok);
+  // disparador semanal: se activa una sola vez aunque se llame dos veces
+  run('activarBorradoAutomatico'); run('activarBorradoAutomatico');
+  assert.strictEqual(triggers.filter(t=>t.getHandlerFunction()==='borrarInactivasAutomatico').length,1);
+  run('desactivarBorradoAutomatico'); assert.strictEqual(triggers.length,0);
+ }
  // guardar actualiza el puntaje (y por tanto el ranking)
  assert.ok(call({action:'save',nick:'Eva_sola',token:rEva.token,progress:prog('eva_sola',{progreso:{fase:'easy',nivel:3,puntos:2000}})}).ok);
  assert.strictEqual(shU.get(ctx.findRow('Eva_sola'),11),2075);

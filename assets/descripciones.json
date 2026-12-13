@@ -8447,69 +8447,87 @@
   ]
  },
  "assets/nivel2/vehiculos/alfombra_antarez_baja": {
-  "nombre": "Antarez en alfombra (bajando)",
-  "descripcion": "Antarez sobre alfombra voladora inclinada hacia abajo.",
+  "nombre": "Alfombra mágica con Antarez (pelo plateado, bufanda roja): baja",
+  "descripcion": "Antarez (pelo plateado, bufanda roja) sobre la alfombra mágica en descenso (punta abajo). Vista oblicua 3/4.",
   "etiquetas": [
-   "antarez",
+   "nivel2",
    "alfombra",
-   "vehiculo",
-   "bajar"
+   "vuelo",
+   "baja",
+   "antarez",
+   "vehiculo"
   ]
  },
  "assets/nivel2/vehiculos/alfombra_antarez_planeo_00": {
-  "nombre": "Antarez en alfombra (plano A)",
-  "descripcion": "Antarez sobre alfombra voladora.",
+  "nombre": "Alfombra mágica con Antarez (pelo plateado, bufanda roja): planeo 1/4",
+  "descripcion": "Cuadro 1 de 4 del ciclo de vuelo en bucle: Antarez (pelo plateado, bufanda roja) tumbado sobre una alfombra mágica azul con borlas doradas, vista oblicua 3/4, la alfombra ondula.",
   "etiquetas": [
-   "antarez",
+   "nivel2",
    "alfombra",
+   "vuelo",
+   "planeo",
+   "antarez",
    "vehiculo"
   ]
  },
  "assets/nivel2/vehiculos/alfombra_antarez_planeo_01": {
-  "nombre": "Antarez en alfombra (plano B)",
-  "descripcion": "Antarez sobre alfombra voladora.",
+  "nombre": "Alfombra mágica con Antarez (pelo plateado, bufanda roja): planeo 2/4",
+  "descripcion": "Cuadro 2 de 4 del ciclo de vuelo en bucle: Antarez (pelo plateado, bufanda roja) tumbado sobre una alfombra mágica azul con borlas doradas, vista oblicua 3/4, la alfombra ondula.",
   "etiquetas": [
-   "antarez",
+   "nivel2",
    "alfombra",
+   "vuelo",
+   "planeo",
+   "antarez",
    "vehiculo"
   ]
  },
  "assets/nivel2/vehiculos/alfombra_antarez_sube": {
-  "nombre": "Antarez en alfombra (subiendo)",
-  "descripcion": "Antarez sobre alfombra voladora inclinada hacia arriba.",
+  "nombre": "Alfombra mágica con Antarez (pelo plateado, bufanda roja): sube",
+  "descripcion": "Antarez (pelo plateado, bufanda roja) sobre la alfombra mágica en ascenso (punta arriba). Vista oblicua 3/4.",
   "etiquetas": [
-   "antarez",
+   "nivel2",
    "alfombra",
-   "vehiculo",
-   "subir"
+   "vuelo",
+   "sube",
+   "antarez",
+   "vehiculo"
   ]
  },
  "assets/nivel2/vehiculos/vagoneta_antarez_rueda_00": {
-  "nombre": "Antarez en vagoneta (rueda A)",
-  "descripcion": "Antarez en vagoneta de mina con chispas en las ruedas.",
+  "nombre": "Vagoneta minera con Antarez (pelo plateado, bufanda roja): rueda 00",
+  "descripcion": "Antarez (pelo plateado, bufanda roja) dentro de una vagoneta minera de madera y hierro vacía de carga, vista oblicua 3/4, ruedas girando.",
   "etiquetas": [
-   "antarez",
+   "nivel2",
    "vagoneta",
+   "mina",
+   "rueda_00",
+   "antarez",
    "vehiculo"
   ]
  },
  "assets/nivel2/vehiculos/vagoneta_antarez_rueda_01": {
-  "nombre": "Antarez en vagoneta (rueda B)",
-  "descripcion": "Antarez en vagoneta, segundo cuadro.",
+  "nombre": "Vagoneta minera con Antarez (pelo plateado, bufanda roja): rueda 01",
+  "descripcion": "Antarez (pelo plateado, bufanda roja) dentro de una vagoneta minera de madera y hierro vacía de carga, vista oblicua 3/4, ruedas girando.",
   "etiquetas": [
-   "antarez",
+   "nivel2",
    "vagoneta",
+   "mina",
+   "rueda_01",
+   "antarez",
    "vehiculo"
   ]
  },
  "assets/nivel2/vehiculos/vagoneta_antarez_salto": {
-  "nombre": "Antarez en vagoneta (salto)",
-  "descripcion": "Antarez en vagoneta saltando.",
+  "nombre": "Vagoneta minera con Antarez (pelo plateado, bufanda roja): salto",
+  "descripcion": "Antarez (pelo plateado, bufanda roja) dentro de una vagoneta minera de madera y hierro vacía de carga, vista oblicua 3/4, en el aire con chispas.",
   "etiquetas": [
-   "antarez",
+   "nivel2",
    "vagoneta",
-   "vehiculo",
-   "salto"
+   "mina",
+   "salto",
+   "antarez",
+   "vehiculo"
   ]
  },
  "assets/nivel3/arte/efectos/burbuja": {
@@ -9214,7 +9232,7 @@
    "nivel3"
   ]
  },
- "assets/nivel3/heroe/sakura/roll_01": {
+ "assets/nivel3/heroe/sakura_variantes/roll_01": {
   "nombre": "Sakura de espaldas: rodar",
   "descripcion": "Animación de Sakura de espaldas rodando.",
   "etiquetas": [
@@ -9247,7 +9265,7 @@
    "nivel3"
   ]
  },
- "assets/nivel3/heroe/sakura/skate_01": {
+ "assets/nivel3/heroe/sakura_variantes/skate_01": {
   "nombre": "Sakura de espaldas: patineta",
   "descripcion": "Animación de Sakura de espaldas en patineta.",
   "etiquetas": [
@@ -18317,6 +18335,931 @@
    "mundo1",
    "templo",
    "plataformas-terreno"
+  ]
+ },
+ "assets/nivel2/fondo/fondo_obeliscos_ruinas": {
+  "nombre": "Ruinas y obeliscos del desierto",
+  "descripcion": "Dos obeliscos altos con jeroglíficos y un arco de piedra rota entre rocas de arenisca, tono terracota. Silueta de horizonte para el desierto o el templo.",
+  "etiquetas": [
+   "nivel2",
+   "fondo",
+   "obelisco",
+   "ruinas",
+   "arco",
+   "desierto",
+   "templo"
+  ]
+ },
+ "assets/nivel2/fondo/fondo_cavernas_cristales": {
+  "nombre": "Caverna con cristales brillantes",
+  "descripcion": "Pared de roca oscura con grandes cristales cian y rosados que brillan, como fondo de la Mina de Cristales.",
+  "etiquetas": [
+   "nivel2",
+   "fondo",
+   "mina",
+   "cristales",
+   "caverna",
+   "cian",
+   "rosa"
+  ]
+ },
+ "assets/nivel2/fondo/fondo_piramide_templo": {
+  "nombre": "Pirámide del templo con antorchas",
+  "descripcion": "Pirámide escalonada de arenisca con puerta brillante y dos torres con antorchas encendidas a los lados. Horizonte del Templo del Faraón.",
+  "etiquetas": [
+   "nivel2",
+   "fondo",
+   "piramide",
+   "templo",
+   "faraon",
+   "antorcha"
+  ]
+ },
+ "assets/nivel2/fondo/fondo_banco_nubes": {
+  "nombre": "Banco de nubes rosa y lavanda",
+  "descripcion": "Nube grande en capas blancas, rosadas y lavanda con base plana. Para el cielo o para tapar el horizonte.",
+  "etiquetas": [
+   "nivel2",
+   "fondo",
+   "nube",
+   "cielo",
+   "rosa",
+   "lavanda"
+  ]
+ },
+ "assets/nivel2/fondo/fondo_techo_mina": {
+  "nombre": "Techo de cueva con estalactitas y cristales",
+  "descripcion": "Borde superior recto de roca marrón con estalactitas largas y cristales azules y morados colgando. Se pega arriba en la Mina de Cristales.",
+  "etiquetas": [
+   "nivel2",
+   "fondo",
+   "mina",
+   "techo",
+   "estalactita",
+   "cristales",
+   "cueva"
+  ]
+ },
+ "assets/nivel2/decorado/deco_rocas_naranjas": {
+  "nombre": "Rocas naranjas grandes con hierba",
+  "descripcion": "Formación de rocas facetadas naranjas y moradas con matas de hierba y arena en la base. Decoración junto a la pista del desierto.",
+  "etiquetas": [
+   "nivel2",
+   "decorado",
+   "roca",
+   "desierto",
+   "naranja"
+  ]
+ },
+ "assets/nivel2/decorado/deco_arco_ruinas_morado": {
+  "nombre": "Arco de ruinas morado con gema",
+  "descripcion": "Arco de piedra morada con dos pilares dorados con símbolos y una gema turquesa arriba, rodeado de arbustos. Ruina decorativa (no es puerta de respuesta).",
+  "etiquetas": [
+   "nivel2",
+   "decorado",
+   "arco",
+   "ruinas",
+   "morado",
+   "gema"
+  ]
+ },
+ "assets/nivel2/decorado/deco_cactus_floridos": {
+  "nombre": "Cactus con flores rosadas",
+  "descripcion": "Cactus verde de varios brazos con dos flores rosadas, sobre rocas moradas y arena.",
+  "etiquetas": [
+   "nivel2",
+   "decorado",
+   "cactus",
+   "desierto",
+   "flores"
+  ]
+ },
+ "assets/nivel2/decorado/deco_palmera_cocos": {
+  "nombre": "Palmera con cocos",
+  "descripcion": "Palmera de tronco curvo con hojas verdes y racimo de cocos naranjas, con hierba y piedras en la base.",
+  "etiquetas": [
+   "nivel2",
+   "decorado",
+   "palmera",
+   "desierto",
+   "oasis"
+  ]
+ },
+ "assets/nivel2/decorado/deco_cofre_gemas": {
+  "nombre": "Cofre abierto con monedas y gemas",
+  "descripcion": "Cofre de madera con herrajes, abierto y lleno de monedas, gemas azules y rosadas, con cristales y monedas alrededor.",
+  "etiquetas": [
+   "nivel2",
+   "decorado",
+   "cofre",
+   "tesoro",
+   "gemas",
+   "monedas"
+  ]
+ },
+ "assets/nivel2/decorado/deco_barril_caja_bolsa": {
+  "nombre": "Barril, caja y bolsa de monedas",
+  "descripcion": "Barril de madera con aros de hierro, caja con refuerzos y bolsa de monedas, sobre rocas.",
+  "etiquetas": [
+   "nivel2",
+   "decorado",
+   "barril",
+   "caja",
+   "bolsa",
+   "monedas",
+   "mina"
+  ]
+ },
+ "assets/nivel2/decorado/deco_muro_piedra_morada": {
+  "nombre": "Muro bajo de piedra morada",
+  "descripcion": "Muro bajo de bloques de piedra morada con hierba en los extremos.",
+  "etiquetas": [
+   "nivel2",
+   "decorado",
+   "muro",
+   "piedra",
+   "morado"
+  ]
+ },
+ "assets/nivel2/decorado/deco_valla_bandera_roja": {
+  "nombre": "Valla de madera con bandera roja",
+  "descripcion": "Valla de postes de madera atados con cuerda y una bandera roja con rombo dorado en el centro.",
+  "etiquetas": [
+   "nivel2",
+   "decorado",
+   "valla",
+   "madera",
+   "bandera",
+   "roja"
+  ]
+ },
+ "assets/nivel2/decorado/deco_ruinas_arenisca": {
+  "nombre": "Ruinas de arenisca con cactus",
+  "descripcion": "Ruina de bloques de arenisca naranja con relieves tallados, escalera y un cactus a un lado.",
+  "etiquetas": [
+   "nivel2",
+   "decorado",
+   "ruinas",
+   "arenisca",
+   "desierto",
+   "cactus"
+  ]
+ },
+ "assets/nivel2/decorado/deco_carpa_bazar": {
+  "nombre": "Carpa de bazar con vasijas",
+  "descripcion": "Carpa con telas rojas y crema, estandartes morados y vasijas de barro y cajas debajo. Puesto de mercader del desierto.",
+  "etiquetas": [
+   "nivel2",
+   "decorado",
+   "carpa",
+   "bazar",
+   "vasijas",
+   "mercader"
+  ]
+ },
+ "assets/nivel2/decorado/deco_cristales_azul_morado": {
+  "nombre": "Racimo de cristales azules y morados",
+  "descripcion": "Cristales grandes azules y morados sobre un montón de roca oscura, con cristales pequeños en la base.",
+  "etiquetas": [
+   "nivel2",
+   "decorado",
+   "cristales",
+   "mina",
+   "azul",
+   "morado"
+  ]
+ },
+ "assets/nivel2/decorado/deco_cofre_dorado": {
+  "nombre": "Cofre dorado lleno de monedas",
+  "descripcion": "Cofre dorado y morado con gema azul, abierto y colmado de monedas, con una bolsa morada y pilas de monedas.",
+  "etiquetas": [
+   "nivel2",
+   "decorado",
+   "cofre",
+   "dorado",
+   "tesoro",
+   "monedas"
+  ]
+ },
+ "assets/nivel2/decorado/deco_columna_enredadera": {
+  "nombre": "Columna rota con enredadera",
+  "descripcion": "Columna de arenisca rota con una enredadera verde, sobre piedras y hierba.",
+  "etiquetas": [
+   "nivel2",
+   "decorado",
+   "columna",
+   "ruinas",
+   "enredadera",
+   "templo"
+  ]
+ },
+ "assets/nivel2/decorado/deco_oasis_palmeras": {
+  "nombre": "Oasis con palmeras",
+  "descripcion": "Pequeño oasis de agua turquesa rodeado de rocas, hierba y dos palmeras.",
+  "etiquetas": [
+   "nivel2",
+   "decorado",
+   "oasis",
+   "palmeras",
+   "agua",
+   "desierto"
+  ]
+ },
+ "assets/nivel2/decorado/deco_bandera_morada": {
+  "nombre": "Bandera morada en poste dorado",
+  "descripcion": "Bandera morada con rombo dorado ondeando sobre un poste de madera con remate dorado, con hierba en la base.",
+  "etiquetas": [
+   "nivel2",
+   "decorado",
+   "bandera",
+   "morada",
+   "poste"
+  ]
+ },
+ "assets/nivel2/piso/piso_arena_fina": {
+  "nombre": "Suelo de arena fina de duna",
+  "descripcion": "Tramo de suelo visto en oblicuo: arena dorada con ondulaciones suaves y piedrecitas, borde frontal de arena compacta.",
+  "etiquetas": [
+   "nivel2",
+   "piso",
+   "suelo",
+   "arena",
+   "duna",
+   "carril"
+  ]
+ },
+ "assets/nivel2/piso/piso_arena_huellas": {
+  "nombre": "Suelo de arena con huellas",
+  "descripcion": "Tramo de suelo de arena más oscura con marcas de ruedas y pisadas, piedrecitas en el borde.",
+  "etiquetas": [
+   "nivel2",
+   "piso",
+   "suelo",
+   "arena",
+   "huellas",
+   "carril"
+  ]
+ },
+ "assets/nivel2/piso/piso_baldosas_templo": {
+  "nombre": "Suelo de baldosas del templo",
+  "descripcion": "Tramo de suelo de losas de arenisca con juntas y símbolos espirales dorados grabados.",
+  "etiquetas": [
+   "nivel2",
+   "piso",
+   "suelo",
+   "baldosas",
+   "templo",
+   "espiral"
+  ]
+ },
+ "assets/nivel2/piso/piso_roca_cristal": {
+  "nombre": "Suelo de roca de mina con cristales",
+  "descripcion": "Tramo de suelo de roca violeta con vetas luminosas cian y pequeños cristales.",
+  "etiquetas": [
+   "nivel2",
+   "piso",
+   "suelo",
+   "roca",
+   "mina",
+   "cristales"
+  ]
+ },
+ "assets/nivel2/piso/piso_nube_solida": {
+  "nombre": "Suelo de nube sólida",
+  "descripcion": "Tramo de suelo de nubes esponjosas blancas, rosadas y lavanda, con borde redondeado de nubes.",
+  "etiquetas": [
+   "nivel2",
+   "piso",
+   "suelo",
+   "nube",
+   "cielo"
+  ]
+ },
+ "assets/nivel2/poderes/poder_iman_azul": {
+  "nombre": "Imán con rayos azules",
+  "descripcion": "Imán rojo con puntas plateadas rodeado de rayos azules. Poder de atraer gotas.",
+  "etiquetas": [
+   "nivel2",
+   "poder",
+   "iman",
+   "atraer",
+   "azul",
+   "rayos"
+  ]
+ },
+ "assets/nivel2/poderes/poder_escudo_estrella": {
+  "nombre": "Escudo azul con estrella",
+  "descripcion": "Escudo azul con borde plateado y estrella blanca, con rayos de energía. Poder de protección.",
+  "etiquetas": [
+   "nivel2",
+   "poder",
+   "escudo",
+   "estrella",
+   "proteccion",
+   "azul"
+  ]
+ },
+ "assets/nivel2/poderes/poder_botas_aladas": {
+  "nombre": "Botas aladas con estela de polvo",
+  "descripcion": "Zapatilla roja con alas doradas, estela de velocidad y polvo. Poder de acelerón.",
+  "etiquetas": [
+   "nivel2",
+   "poder",
+   "botas",
+   "alas",
+   "velocidad",
+   "acelerar"
+  ]
+ },
+ "assets/nivel2/poderes/poder_cronometro": {
+  "nombre": "Cronómetro dorado",
+  "descripcion": "Cronómetro dorado con esfera azul clara y remolinos de luz. Poder de ir más lento.",
+  "etiquetas": [
+   "nivel2",
+   "poder",
+   "cronometro",
+   "tiempo",
+   "lento",
+   "dorado"
+  ]
+ },
+ "assets/nivel2/poderes/poder_estrella": {
+  "nombre": "Estrella dorada brillante",
+  "descripcion": "Estrella dorada con brillos y remolinos de luz. Poder de invencibilidad.",
+  "etiquetas": [
+   "nivel2",
+   "poder",
+   "estrella",
+   "invencible",
+   "dorado"
+  ]
+ },
+ "assets/nivel2/vehiculos/alfombra_sakura_planeo_00": {
+  "nombre": "Alfombra mágica con Sakura (pelo rosa): planeo 1/4",
+  "descripcion": "Cuadro 1 de 4 del ciclo de vuelo en bucle: Sakura (pelo rosa) tumbado sobre una alfombra mágica morada con borlas doradas, vista oblicua 3/4, la alfombra ondula.",
+  "etiquetas": [
+   "nivel2",
+   "alfombra",
+   "vuelo",
+   "planeo",
+   "sakura",
+   "vehiculo"
+  ]
+ },
+ "assets/nivel2/vehiculos/alfombra_sakura_planeo_01": {
+  "nombre": "Alfombra mágica con Sakura (pelo rosa): planeo 2/4",
+  "descripcion": "Cuadro 2 de 4 del ciclo de vuelo en bucle: Sakura (pelo rosa) tumbado sobre una alfombra mágica morada con borlas doradas, vista oblicua 3/4, la alfombra ondula.",
+  "etiquetas": [
+   "nivel2",
+   "alfombra",
+   "vuelo",
+   "planeo",
+   "sakura",
+   "vehiculo"
+  ]
+ },
+ "assets/nivel2/vehiculos/alfombra_sakura_planeo_02": {
+  "nombre": "Alfombra mágica con Sakura (pelo rosa): planeo 3/4",
+  "descripcion": "Cuadro 3 de 4 del ciclo de vuelo en bucle: Sakura (pelo rosa) tumbado sobre una alfombra mágica morada con borlas doradas, vista oblicua 3/4, la alfombra ondula.",
+  "etiquetas": [
+   "nivel2",
+   "alfombra",
+   "vuelo",
+   "planeo",
+   "sakura",
+   "vehiculo"
+  ]
+ },
+ "assets/nivel2/vehiculos/alfombra_sakura_planeo_03": {
+  "nombre": "Alfombra mágica con Sakura (pelo rosa): planeo 4/4",
+  "descripcion": "Cuadro 4 de 4 del ciclo de vuelo en bucle: Sakura (pelo rosa) tumbado sobre una alfombra mágica morada con borlas doradas, vista oblicua 3/4, la alfombra ondula.",
+  "etiquetas": [
+   "nivel2",
+   "alfombra",
+   "vuelo",
+   "planeo",
+   "sakura",
+   "vehiculo"
+  ]
+ },
+ "assets/nivel2/vehiculos/alfombra_sakura_sube": {
+  "nombre": "Alfombra mágica con Sakura (pelo rosa): sube",
+  "descripcion": "Sakura (pelo rosa) sobre la alfombra mágica en ascenso (punta arriba). Vista oblicua 3/4.",
+  "etiquetas": [
+   "nivel2",
+   "alfombra",
+   "vuelo",
+   "sube",
+   "sakura",
+   "vehiculo"
+  ]
+ },
+ "assets/nivel2/vehiculos/alfombra_sakura_baja": {
+  "nombre": "Alfombra mágica con Sakura (pelo rosa): baja",
+  "descripcion": "Sakura (pelo rosa) sobre la alfombra mágica en descenso (punta abajo). Vista oblicua 3/4.",
+  "etiquetas": [
+   "nivel2",
+   "alfombra",
+   "vuelo",
+   "baja",
+   "sakura",
+   "vehiculo"
+  ]
+ },
+ "assets/nivel2/vehiculos/alfombra_sakura_giro": {
+  "nombre": "Alfombra mágica con Sakura (pelo rosa): giro",
+  "descripcion": "Sakura (pelo rosa) sobre la alfombra mágica en cambio de carril (inclinada de lado). Vista oblicua 3/4.",
+  "etiquetas": [
+   "nivel2",
+   "alfombra",
+   "vuelo",
+   "giro",
+   "sakura",
+   "vehiculo"
+  ]
+ },
+ "assets/nivel2/vehiculos/alfombra_sakura_impulso": {
+  "nombre": "Alfombra mágica con Sakura (pelo rosa): impulso",
+  "descripcion": "Sakura (pelo rosa) sobre la alfombra mágica en impulso con estela dorada y líneas de velocidad. Vista oblicua 3/4.",
+  "etiquetas": [
+   "nivel2",
+   "alfombra",
+   "vuelo",
+   "impulso",
+   "sakura",
+   "vehiculo"
+  ]
+ },
+ "assets/nivel2/vehiculos/vagoneta_sakura_rueda_00": {
+  "nombre": "Vagoneta minera con Sakura (pelo rosa): rueda 00",
+  "descripcion": "Sakura (pelo rosa) dentro de una vagoneta minera de madera y hierro vacía de carga, vista oblicua 3/4, ruedas girando.",
+  "etiquetas": [
+   "nivel2",
+   "vagoneta",
+   "mina",
+   "rueda_00",
+   "sakura",
+   "vehiculo"
+  ]
+ },
+ "assets/nivel2/vehiculos/vagoneta_sakura_rueda_01": {
+  "nombre": "Vagoneta minera con Sakura (pelo rosa): rueda 01",
+  "descripcion": "Sakura (pelo rosa) dentro de una vagoneta minera de madera y hierro vacía de carga, vista oblicua 3/4, ruedas girando.",
+  "etiquetas": [
+   "nivel2",
+   "vagoneta",
+   "mina",
+   "rueda_01",
+   "sakura",
+   "vehiculo"
+  ]
+ },
+ "assets/nivel2/vehiculos/vagoneta_sakura_salto": {
+  "nombre": "Vagoneta minera con Sakura (pelo rosa): salto",
+  "descripcion": "Sakura (pelo rosa) dentro de una vagoneta minera de madera y hierro vacía de carga, vista oblicua 3/4, en el aire con chispas.",
+  "etiquetas": [
+   "nivel2",
+   "vagoneta",
+   "mina",
+   "salto",
+   "sakura",
+   "vehiculo"
+  ]
+ },
+ "assets/nivel2/vehiculos/alfombra_kage_planeo_00": {
+  "nombre": "Alfombra mágica con Kage (pelo negro, bufanda azul): planeo 1/4",
+  "descripcion": "Cuadro 1 de 4 del ciclo de vuelo en bucle: Kage (pelo negro, bufanda azul) tumbado sobre una alfombra mágica azul con borlas doradas, vista oblicua 3/4, la alfombra ondula.",
+  "etiquetas": [
+   "nivel2",
+   "alfombra",
+   "vuelo",
+   "planeo",
+   "kage",
+   "vehiculo"
+  ]
+ },
+ "assets/nivel2/vehiculos/alfombra_kage_planeo_01": {
+  "nombre": "Alfombra mágica con Kage (pelo negro, bufanda azul): planeo 2/4",
+  "descripcion": "Cuadro 2 de 4 del ciclo de vuelo en bucle: Kage (pelo negro, bufanda azul) tumbado sobre una alfombra mágica azul con borlas doradas, vista oblicua 3/4, la alfombra ondula.",
+  "etiquetas": [
+   "nivel2",
+   "alfombra",
+   "vuelo",
+   "planeo",
+   "kage",
+   "vehiculo"
+  ]
+ },
+ "assets/nivel2/vehiculos/alfombra_kage_planeo_02": {
+  "nombre": "Alfombra mágica con Kage (pelo negro, bufanda azul): planeo 3/4",
+  "descripcion": "Cuadro 3 de 4 del ciclo de vuelo en bucle: Kage (pelo negro, bufanda azul) tumbado sobre una alfombra mágica azul con borlas doradas, vista oblicua 3/4, la alfombra ondula.",
+  "etiquetas": [
+   "nivel2",
+   "alfombra",
+   "vuelo",
+   "planeo",
+   "kage",
+   "vehiculo"
+  ]
+ },
+ "assets/nivel2/vehiculos/alfombra_kage_planeo_03": {
+  "nombre": "Alfombra mágica con Kage (pelo negro, bufanda azul): planeo 4/4",
+  "descripcion": "Cuadro 4 de 4 del ciclo de vuelo en bucle: Kage (pelo negro, bufanda azul) tumbado sobre una alfombra mágica azul con borlas doradas, vista oblicua 3/4, la alfombra ondula.",
+  "etiquetas": [
+   "nivel2",
+   "alfombra",
+   "vuelo",
+   "planeo",
+   "kage",
+   "vehiculo"
+  ]
+ },
+ "assets/nivel2/vehiculos/alfombra_kage_sube": {
+  "nombre": "Alfombra mágica con Kage (pelo negro, bufanda azul): sube",
+  "descripcion": "Kage (pelo negro, bufanda azul) sobre la alfombra mágica en ascenso (punta arriba). Vista oblicua 3/4.",
+  "etiquetas": [
+   "nivel2",
+   "alfombra",
+   "vuelo",
+   "sube",
+   "kage",
+   "vehiculo"
+  ]
+ },
+ "assets/nivel2/vehiculos/alfombra_kage_baja": {
+  "nombre": "Alfombra mágica con Kage (pelo negro, bufanda azul): baja",
+  "descripcion": "Kage (pelo negro, bufanda azul) sobre la alfombra mágica en descenso (punta abajo). Vista oblicua 3/4.",
+  "etiquetas": [
+   "nivel2",
+   "alfombra",
+   "vuelo",
+   "baja",
+   "kage",
+   "vehiculo"
+  ]
+ },
+ "assets/nivel2/vehiculos/alfombra_kage_giro": {
+  "nombre": "Alfombra mágica con Kage (pelo negro, bufanda azul): giro",
+  "descripcion": "Kage (pelo negro, bufanda azul) sobre la alfombra mágica en cambio de carril (inclinada de lado). Vista oblicua 3/4.",
+  "etiquetas": [
+   "nivel2",
+   "alfombra",
+   "vuelo",
+   "giro",
+   "kage",
+   "vehiculo"
+  ]
+ },
+ "assets/nivel2/vehiculos/alfombra_kage_impulso": {
+  "nombre": "Alfombra mágica con Kage (pelo negro, bufanda azul): impulso",
+  "descripcion": "Kage (pelo negro, bufanda azul) sobre la alfombra mágica en impulso con estela dorada y líneas de velocidad. Vista oblicua 3/4.",
+  "etiquetas": [
+   "nivel2",
+   "alfombra",
+   "vuelo",
+   "impulso",
+   "kage",
+   "vehiculo"
+  ]
+ },
+ "assets/nivel2/vehiculos/vagoneta_kage_rueda_00": {
+  "nombre": "Vagoneta minera con Kage (pelo negro, bufanda azul): rueda 00",
+  "descripcion": "Kage (pelo negro, bufanda azul) dentro de una vagoneta minera de madera y hierro vacía de carga, vista oblicua 3/4, ruedas girando.",
+  "etiquetas": [
+   "nivel2",
+   "vagoneta",
+   "mina",
+   "rueda_00",
+   "kage",
+   "vehiculo"
+  ]
+ },
+ "assets/nivel2/vehiculos/vagoneta_kage_rueda_01": {
+  "nombre": "Vagoneta minera con Kage (pelo negro, bufanda azul): rueda 01",
+  "descripcion": "Kage (pelo negro, bufanda azul) dentro de una vagoneta minera de madera y hierro vacía de carga, vista oblicua 3/4, ruedas girando.",
+  "etiquetas": [
+   "nivel2",
+   "vagoneta",
+   "mina",
+   "rueda_01",
+   "kage",
+   "vehiculo"
+  ]
+ },
+ "assets/nivel2/vehiculos/vagoneta_kage_salto": {
+  "nombre": "Vagoneta minera con Kage (pelo negro, bufanda azul): salto",
+  "descripcion": "Kage (pelo negro, bufanda azul) dentro de una vagoneta minera de madera y hierro vacía de carga, vista oblicua 3/4, en el aire con chispas.",
+  "etiquetas": [
+   "nivel2",
+   "vagoneta",
+   "mina",
+   "salto",
+   "kage",
+   "vehiculo"
+  ]
+ },
+ "assets/nivel2/vehiculos/alfombra_antarez_planeo_02": {
+  "nombre": "Alfombra mágica con Antarez (pelo plateado, bufanda roja): planeo 3/4",
+  "descripcion": "Cuadro 3 de 4 del ciclo de vuelo en bucle: Antarez (pelo plateado, bufanda roja) tumbado sobre una alfombra mágica azul con borlas doradas, vista oblicua 3/4, la alfombra ondula.",
+  "etiquetas": [
+   "nivel2",
+   "alfombra",
+   "vuelo",
+   "planeo",
+   "antarez",
+   "vehiculo"
+  ]
+ },
+ "assets/nivel2/vehiculos/alfombra_antarez_planeo_03": {
+  "nombre": "Alfombra mágica con Antarez (pelo plateado, bufanda roja): planeo 4/4",
+  "descripcion": "Cuadro 4 de 4 del ciclo de vuelo en bucle: Antarez (pelo plateado, bufanda roja) tumbado sobre una alfombra mágica azul con borlas doradas, vista oblicua 3/4, la alfombra ondula.",
+  "etiquetas": [
+   "nivel2",
+   "alfombra",
+   "vuelo",
+   "planeo",
+   "antarez",
+   "vehiculo"
+  ]
+ },
+ "assets/nivel2/vehiculos/alfombra_antarez_giro": {
+  "nombre": "Alfombra mágica con Antarez (pelo plateado, bufanda roja): giro",
+  "descripcion": "Antarez (pelo plateado, bufanda roja) sobre la alfombra mágica en cambio de carril (inclinada de lado). Vista oblicua 3/4.",
+  "etiquetas": [
+   "nivel2",
+   "alfombra",
+   "vuelo",
+   "giro",
+   "antarez",
+   "vehiculo"
+  ]
+ },
+ "assets/nivel2/vehiculos/alfombra_antarez_impulso": {
+  "nombre": "Alfombra mágica con Antarez (pelo plateado, bufanda roja): impulso",
+  "descripcion": "Antarez (pelo plateado, bufanda roja) sobre la alfombra mágica en impulso con estela dorada y líneas de velocidad. Vista oblicua 3/4.",
+  "etiquetas": [
+   "nivel2",
+   "alfombra",
+   "vuelo",
+   "impulso",
+   "antarez",
+   "vehiculo"
+  ]
+ },
+ "assets/nivel2/tablas/tabla_arena": {
+  "nombre": "Tabla de surf de arena vista de lado",
+  "descripcion": "Tabla de madera clara con correa de cuero sobre una ola de arena, vista lateral oblicua 3/4. Reemplaza al óvalo visto desde arriba en la tabla clásica.",
+  "etiquetas": [
+   "nivel2",
+   "tabla",
+   "surf",
+   "arena",
+   "vehiculo"
+  ]
+ },
+ "assets/nivel2/suelo/zona_respuesta": {
+  "nombre": "Zona de respuesta con runas doradas",
+  "descripcion": "Banda plana de runas doradas con gemas turquesa en los extremos; se dibuja antes de cada puerta.",
+  "etiquetas": [
+   "nivel2",
+   "zona",
+   "respuesta",
+   "runas",
+   "suelo"
+  ]
+ },
+ "assets/nivel2/suelo/aviso_ataque": {
+  "nombre": "Aviso de ataque rojo",
+  "descripcion": "Banda plana roja y naranja con chevrones que avisa por qué carril llega un ataque.",
+  "etiquetas": [
+   "nivel2",
+   "aviso",
+   "ataque",
+   "peligro",
+   "suelo"
+  ]
+ },
+ "assets/nivel2/suelo/onda_aterrizaje": {
+  "nombre": "Onda de aterrizaje",
+  "descripcion": "Anillo elíptico de polvo dorado con granos que saltan; se muestra al caer de un salto.",
+  "etiquetas": [
+   "nivel2",
+   "aterrizaje",
+   "onda",
+   "polvo",
+   "efecto",
+   "suelo"
+  ]
+ },
+ "assets/banco-sin-usar/n2-fondo/fondo_dunas_luna": {
+  "nombre": "Dunas lejanas con luna llena",
+  "descripcion": "Cordillera de dunas doradas y violetas en tres filas que se solapan, con una luna llena pálida detrás. Capa de horizonte lejano del desierto; base plana para apoyarla en el horizonte.",
+  "etiquetas": [
+   "nivel2",
+   "fondo",
+   "duna",
+   "luna",
+   "desierto",
+   "horizonte",
+   "paralaje"
+  ]
+ },
+ "assets/banco-sin-usar/n2-fondo/fondo_islas_flotantes": {
+  "nombre": "Islas flotantes con cascada",
+  "descripcion": "Tres islas de roca con árboles a distintas alturas; la grande tiene un pequeño templo de columnas y una cascada. Fondo del mundo Islas en el Cielo.",
+  "etiquetas": [
+   "nivel2",
+   "fondo",
+   "cielo",
+   "isla",
+   "flotante",
+   "cascada",
+   "templo"
+  ]
+ },
+ "assets/banco-sin-usar/n2-fondo/fondo_luna_estrellas": {
+  "nombre": "Luna creciente y estrellas doradas",
+  "descripcion": "Luna creciente dorada y 12 estrellas de cuatro puntas de distintos tamaños, sin fondo. Cielo nocturno decorativo.",
+  "etiquetas": [
+   "nivel2",
+   "fondo",
+   "luna",
+   "estrellas",
+   "noche",
+   "dorado"
+  ]
+ },
+ "assets/banco-sin-usar/n2-decorado/deco_arco_roca_natural": {
+  "nombre": "Arco natural de roca",
+  "descripcion": "Arco natural de roca naranja y morada con hierba en la base.",
+  "etiquetas": [
+   "nivel2",
+   "decorado",
+   "arco",
+   "roca",
+   "natural",
+   "desierto"
+  ]
+ },
+ "assets/banco-sin-usar/n2-piso/piso_transicion_arena_piedra": {
+  "nombre": "Transición de arena a losas",
+  "descripcion": "Tramo cuya mitad izquierda es arena y la derecha losas de templo, con unión irregular.",
+  "etiquetas": [
+   "nivel2",
+   "piso",
+   "suelo",
+   "transicion",
+   "arena",
+   "baldosas"
+  ]
+ },
+ "assets/banco-sin-usar/n2-piso/piso_grieta_turquesa": {
+  "nombre": "Suelo agrietado con luz turquesa",
+  "descripcion": "Roca violeta agrietada con una grieta brillante turquesa y un cristal pequeño. Zona de peligro.",
+  "etiquetas": [
+   "nivel2",
+   "piso",
+   "suelo",
+   "grieta",
+   "peligro",
+   "turquesa"
+  ]
+ },
+ "assets/banco-sin-usar/n2-piso/piso_tablones_puente": {
+  "nombre": "Tablones de puente de madera",
+  "descripcion": "Tablones de madera con clavos y cuerdas en los lados, para puentes de múltiplos.",
+  "etiquetas": [
+   "nivel2",
+   "piso",
+   "suelo",
+   "puente",
+   "madera",
+   "tablones"
+  ]
+ },
+ "assets/banco-sin-usar/n2-suelo/flecha_carril": {
+  "nombre": "Flecha de carril turquesa",
+  "descripcion": "Chevrón turquesa con borde dorado tendido en el suelo apuntando a la derecha, achatado por la perspectiva.",
+  "etiquetas": [
+   "nivel2",
+   "flecha",
+   "carril",
+   "guia",
+   "suelo"
+  ]
+ },
+ "assets/banco-sin-usar/n2-suelo/baldosa_puente": {
+  "nombre": "Baldosa de puente de piedra",
+  "descripcion": "Losa de piedra con esquinas doradas y gemas turquesa, centro liso para escribir un número.",
+  "etiquetas": [
+   "nivel2",
+   "baldosa",
+   "puente",
+   "multiplos",
+   "suelo"
+  ]
+ },
+ "assets/banco-sin-usar/n2-suelo/riel_mina": {
+  "nombre": "Riel de mina",
+  "descripcion": "Tramo de riel de hierro con durmientes de madera en perspectiva oblicua.",
+  "etiquetas": [
+   "nivel2",
+   "riel",
+   "mina",
+   "suelo"
+  ]
+ },
+ "assets/banco-sin-usar/n2-poderes/poder_escarabajo_viejo": {
+  "nombre": "Escarabajo dorado alado (poder escudo, arte anterior)",
+  "descripcion": "Escarabajo dorado con alas azul y dorado y gema azul en el centro. Icono anterior del poder de escudo del nivel 2; hoy el juego usa el escudo azul con estrella.",
+  "etiquetas": [
+   "nivel2",
+   "poder",
+   "escarabajo",
+   "escudo",
+   "egipto",
+   "arte anterior"
+  ]
+ },
+ "assets/banco-sin-usar/n2-poderes/poder_reloj_viejo": {
+  "nombre": "Reloj de arena dorado (poder tiempo lento, arte anterior)",
+  "descripcion": "Reloj de arena con marco dorado y arena cayendo. Icono anterior del poder de ir más lento del nivel 2; hoy el juego usa el cronómetro dorado.",
+  "etiquetas": [
+   "nivel2",
+   "poder",
+   "reloj",
+   "tiempo",
+   "lento",
+   "arte anterior"
+  ]
+ },
+ "assets/banco-sin-usar/n2-poderes/poder_iman_viejo": {
+  "nombre": "Imán rojo con gotas (poder imán, arte anterior)",
+  "descripcion": "Imán rojo con puntas plateadas atrayendo tres gotas de agua. Icono anterior del poder imán del nivel 2; hoy el juego usa el imán con rayos azules.",
+  "etiquetas": [
+   "nivel2",
+   "poder",
+   "iman",
+   "gotas",
+   "arte anterior"
+  ]
+ },
+ "assets/nivel2/poderes/poder_flechas_salto": {
+  "nombre": "Doble flecha de salto",
+  "descripcion": "Doble chevrón azul claro hacia arriba con estelas. Idea de súper salto; sin usar aún.",
+  "etiquetas": [
+   "nivel2",
+   "poder",
+   "salto",
+   "flechas",
+   "azul"
+  ]
+ },
+ "assets/nivel2/suelo/plataforma_checkpoint": {
+  "nombre": "Plataforma de checkpoint",
+  "descripcion": "Disco de piedra elíptico con anillo de runas turquesa y bandera dorada en el centro.",
+  "etiquetas": [
+   "nivel2",
+   "checkpoint",
+   "plataforma",
+   "bandera",
+   "suelo"
+  ]
+ },
+ "assets/nivel2/suelo/rastro_surf": {
+  "nombre": "Rastro de surf en la arena",
+  "descripcion": "Estela curva de arena dorada con granos, apunta a la izquierda detrás del vehículo. Sin usar aún.",
+  "etiquetas": [
+   "nivel2",
+   "rastro",
+   "surf",
+   "arena",
+   "efecto",
+   "suelo"
+  ]
+ },
+ "assets/nivel2/poderes/poder_pocion_vida": {
+  "nombre": "Poción verde de vida",
+  "descripcion": "Frasco con líquido verde, cruz amarilla y remolino verde. Poder de curación: devuelve 1 corazón (nivel 2).",
+  "etiquetas": [
+   "nivel2",
+   "poder",
+   "pocion",
+   "vida",
+   "curacion",
+   "verde"
+  ]
+ },
+ "assets/nivel2/poderes/poder_moneda_gema": {
+  "nombre": "Moneda dorada con gema (bonus de puntos)",
+  "descripcion": "Moneda dorada grande con un rombo naranja en el centro y remolinos de luz. Poder de puntos: suma +300 (nivel 2).",
+  "etiquetas": [
+   "nivel2",
+   "poder",
+   "moneda",
+   "puntos",
+   "dorado",
+   "bonus"
   ]
  }
 }

@@ -50,7 +50,7 @@
   const BAND = { dunas: ['#b9764f', '#cf8a58', '#e3a066'], mina: ['#141a4a', '#1a2260', '#222c78'], cielo: ['rgba(88,52,190,.55)', 'rgba(108,68,206,.5)', 'rgba(130,86,224,.45)'], templo: ['#7a4a3c', '#93593f', '#ad6c46'] };
   const GATE = { mina: { compuerta_neutral: 'palanca_verde', compuerta_correcta: 'palanca_verde', compuerta_incorrecta: 'palanca_roja', compuerta_usada: 'palanca_roja' }, cielo: { compuerta_neutral: 'anillo_neutro', compuerta_correcta: 'anillo_ok', compuerta_incorrecta: 'anillo_mal', compuerta_usada: 'anillo_neutro' } };
   const ga = (g, id) => (GATE[g.amb] && GATE[g.amb][id]) || id, gAlto = g => (g.amb === 'cielo' ? 128 : g.amb === 'mina' ? 104 : 98) * ESC_H;
-  const DEC = { dunas: ['cristales_azules', 'vagoneta_oro', 'tambor_taiko', 'piedra_agrietada'], mina: ['cristales_azules', 'cristales_azules', 'vagoneta_oro', 'caballete_madera'], cielo: ['nube_a', 'nube_b', 'isla_hierba', 'isla_cristal'], templo: ['tambor_taiko', 'piedra_agrietada', 'tambor_taiko'] };
+  const DEC = { dunas: ['deco_rocas_naranjas', 'deco_cactus_floridos', 'deco_palmera_cocos', 'deco_oasis_palmeras', 'deco_ruinas_arenisca', 'deco_bandera_morada', 'vagoneta_oro', 'tambor_taiko', 'piedra_agrietada'], mina: ['deco_cristales_azul_morado', 'deco_cristales_azul_morado', 'deco_barril_caja_bolsa', 'deco_cofre_gemas', 'deco_cofre_dorado', 'vagoneta_oro', 'caballete_madera'], cielo: ['nube_a', 'nube_b', 'isla_hierba', 'isla_cristal'], templo: ['deco_columna_enredadera', 'deco_arco_ruinas_morado', 'deco_carpa_bazar', 'deco_valla_bandera_roja', 'deco_muro_piedra_morada', 'deco_bandera_morada', 'tambor_taiko', 'piedra_agrietada'] };
 
   const ESC_H = 1.25, ESC_O = 1.15;   // héroe+vehículo ×1.25 (antes ~122 px se veía pequeño) y obstáculos/puertas/adornos a su escala
   const W = 960, H = 540, CARR = 70, BASE_Y = 338, X_H = 250, GR = 1500, GR_CAIDA = 2000, VSALTO = 666;   // mismo salto de ~148 px, pero se sube más ágil y se cae más rápido (antes flotaba ~0,95 s; ahora ~0,83 s)
@@ -157,10 +157,11 @@
       'zorro_run', 'zorro_idle', 'zorro_alerta', 'zorro_celebra', 'compuerta_neutral', 'compuerta_correcta', 'compuerta_incorrecta', 'compuerta_usada',
       'gota_agua', 'corazon_desierto', 'bandera_checkpoint', 'cactus_saguaro', 'cactus_barril', 'roca_grande', 'rocas_pequenas', 'rueda_carreta',
       'escorpion_walk', 'serpiente_slither', 'serpiente_alerta', 'buitre_vuelo', 'buitre_picada', 'buitre_huida',
-      'poder_escarabajo', 'poder_reloj', 'poder_iman', 'poder_comodin', 'onigiri', 'pergamino', 'cofre_cerrado', 'cofre_entreabierto', 'cofre_abierto', 'cofre_oscuro_cerrado', 'cofre_oscuro_abierto',
+      'poder_escarabajo', 'poder_reloj', 'poder_iman', 'poder_comodin', 'poder_botas', 'poder_estrella', 'poder_flechas', 'poder_pocion', 'poder_moneda', 'plataforma_checkpoint', 'rastro_surf', 'onigiri', 'pergamino', 'cofre_cerrado', 'cofre_entreabierto', 'cofre_abierto', 'cofre_oscuro_cerrado', 'cofre_oscuro_abierto',
       'trampolin', 'cinta_transportadora', 'pinchos', 'sierra', 'canon', 'bola_fuego', 'oni_garrote_guardia', 'oni_garrote_ataque', 'piedra_agrietada', 'portal_piedra', 'bandera_meta', 'teletransporte',
       'trofeo_escorpion', 'isla_desierto', 'isla_cristal', 'isla_hielo', 'isla_hierba', 'isla_lava', 'enredadera', 'puente_colgante', 'puente_piedra', 'dragon_origami',
       'cristales_azules', 'vagoneta_oro', 'tambor_taiko', tablaId,
+      'deco_rocas_naranjas', 'deco_cactus_floridos', 'deco_palmera_cocos', 'deco_oasis_palmeras', 'deco_ruinas_arenisca', 'deco_bandera_morada', 'deco_cristales_azul_morado', 'deco_barril_caja_bolsa', 'deco_cofre_gemas', 'deco_cofre_dorado', 'deco_columna_enredadera', 'deco_arco_ruinas_morado', 'deco_carpa_bazar', 'deco_valla_bandera_roja', 'deco_muro_piedra_morada', 'fondo_obeliscos_ruinas', 'fondo_cavernas_cristales', 'fondo_techo_mina', 'fondo_banco_nubes', 'fondo_piramide_templo', 'piso_arena_fina', 'piso_arena_huellas', 'piso_baldosas_templo', 'piso_roca_cristal', 'piso_nube_solida',
       'fondo_mina', 'fondo_cielo', 'fondo_templo', 'riel_recto', 'palanca_verde', 'palanca_roja', 'tunel_mina', 'caballete_madera', 'anillo_neutro', 'anillo_ok', 'anillo_mal', 'nube_tormenta', 'nube_a', 'nube_b',
       'bloque_normal', 'bloque_activo', 'bloque_correcto', 'bloque_error', 'puente_losa', 'acantilado'
     ].forEach(id => { const a = ARTE[id]; if (a) a.frames.forEach((_, i) => img(id, i)); });
@@ -251,7 +252,7 @@
       const a = x0 + 160, b = x0 + largo - CONFIG.ZONA - 120;
       const libre = (x, l) => !S.obs.some(ob => ob.l === l && Math.abs(ob.x - x) < 150) && !S.drops.some(g => g.l === l && !g.ok && Math.abs(g.x - x) < 60);
       const lugar = tope => { for (let k = 0; k < 8; k++) { const x = RI(a, Math.max(a, tope || b)), l = RI(0, 2); if (libre(x, l)) return { x, l }; } return null; };
-      const PODERES = ['poder_escarabajo', 'poder_reloj', 'poder_iman', 'poder_comodin'];
+      const PODERES = ['poder_escarabajo', 'poder_reloj', 'poder_iman', 'poder_comodin', 'poder_botas', 'poder_estrella', 'poder_flechas', 'poder_pocion', 'poder_moneda'];
       let p;
       if (Math.random() < .5 && (p = lugar())) S.pows.push({ x: p.x, l: p.l, tipo: pick(PODERES) });
       if (S.vidas < CONFIG.VIDAS && Math.random() < .5 && (p = lugar())) S.pows.push({ x: p.x, l: p.l, tipo: 'onigiri' });
@@ -270,6 +271,11 @@
       if (p.tipo === 'poder_escarabajo') { S.escudo = true; msg('¡ESCARABAJO! Te protege de 1 golpe', 2); pop('ESCUDO', px, py, '#ffd35a', 30); }
       else if (p.tipo === 'poder_reloj') { S.lento = 6; msg('¡RELOJ! El tiempo va más lento', 2); pop('RELOJ', px, py, '#8fb8ff', 30); }
       else if (p.tipo === 'poder_iman') { S.iman = 8; msg('¡IMÁN! Atrae las gotas', 2); pop('IMÁN', px, py, '#ff9a9a', 30); }
+      else if (p.tipo === 'poder_botas') { S.boost = 5; msg('¡BOTAS! Acelerón por 5 s', 2); pop('ACELERÓN', px, py, '#8dffb0', 30); }
+      else if (p.tipo === 'poder_pocion') { if (S.vidas < CONFIG.VIDAS) { S.vidas++; msg('¡POCIÓN! +1 corazón', 1.8); pop('+1 ♥', px, py, '#ff6f8f', 34); } else { S.punt += 100; pop('+100', px, py, '#ffe27a', 30); } }
+      else if (p.tipo === 'poder_moneda') { S.punt += 300; msg('¡MONEDA! +300 puntos', 1.8); pop('+300', px, py, '#ffe27a', 34); }
+      else if (p.tipo === 'poder_flechas') { S.superSalto = 1; msg('¡SÚPER SALTO! Tu próximo salto llega más alto', 2.2); pop('SÚPER SALTO', px, py, '#8fe3ff', 28); }
+      else if (p.tipo === 'poder_estrella') { S.inv = Math.max(S.inv, 4); msg('¡ESTRELLA! Invencible por 4 s', 2); pop('INVENCIBLE', px, py, '#ffe27a', 30); }
       else if (p.tipo === 'poder_comodin') { S.comodin = 1; msg('¡COMODÍN! Tacha una respuesta mala', 2.2); pop('COMODÍN', px, py, '#e9a8ff', 30); }
       else if (p.tipo === 'onigiri') { if (S.vidas < CONFIG.VIDAS) { S.vidas++; msg('¡ONIGIRI! +1 corazón', 1.8); pop('+1 ♥', px, py, '#ff6f8f', 34); } else { S.punt += 80; pop('+80', px, py, '#ffe27a', 30); } }
       else { S.punt += 150; pop('+150', px, py, '#ffe27a', 30); }
@@ -282,7 +288,7 @@
 
     function aplicarCheckpoint() {
       const c = S.cp;
-      S.obs = []; S.gates = []; S.drops = []; S.flags = []; S.buitre = null; S.proxB = 22; S.vuelos = []; S.pows = []; S.cofres = []; S.pads = []; S.balas = []; S.decor = []; S.lento = 0; S.iman = 0; S.comodin = 0;
+      S.obs = []; S.gates = []; S.drops = []; S.flags = []; S.buitre = null; S.proxB = 22; S.vuelos = []; S.pows = []; S.cofres = []; S.pads = []; S.balas = []; S.decor = []; S.lento = 0; S.iman = 0; S.comodin = 0; S.superSalto = 0;
       S.rondaGen = c.ronda; S.respondidas = c.ronda; S.punt = c.punt; S.fase = c.jefe ? 'jefe' : 'ruta'; S.jefe = c.jefe ? nuevoJefe() : null;
       xx('limpiar', S); S.zonas = [{ x: -1e9, amb: ambPorRonda(c.jefe ? 99 : c.ronda) }]; S.amb = S.zonas[0].amb; S.ambPrev = null; S.ambT = 0; S.ambGen = S.amb; S.vuelo = !!AMBS[S.amb].vuelo; S.puente = null; S.puenteT = 0; S.laneF = 1; S.hold = { up: 0, down: 0 };
       S.gen = S.d + 700; S.vidas = CONFIG.VIDAS; S.racha = 0; S.errSeg = 0; S.inv = 2.5; S.v = 140; S.lane = 1; S.ly = 1; S.fly = 1; S.z = 0; S.vz = 0; S.escudo = false; S.fade = 1; S.caido = 0; S.boost = 0;
@@ -490,7 +496,7 @@
       if (S.vuelo) { if (S.hold.up || S.hold.down) { S.laneF = clamp(S.laneF + (S.hold.down - S.hold.up) * 2.6 * dt, 0, 2); S.lane = Math.round(S.laneF); } else S.laneF += (S.lane - S.laneF) * Math.min(1, dt * 9); }
       S.ly += ((S.vuelo ? S.laneF : S.lane) - S.ly) * Math.min(1, dt * 11); S.fly += (S.ly - S.fly) * Math.min(1, dt * 5);
       if (S.inputs.salto) S.saltoBuf = .12; else if (S.saltoBuf > 0) S.saltoBuf -= dt;   // buffer: el toque justo antes de aterrizar no se pierde
-      if (S.saltoBuf > 0 && S.z === 0) { S.vz = VSALTO; S.saltoBuf = 0; beep(420, .08, 'triangle'); } S.inputs.salto = false;
+      if (S.saltoBuf > 0 && S.z === 0) { S.vz = VSALTO * (S.superSalto ? 1.25 : 1); S.superSalto = 0; S.saltoBuf = 0; beep(420, .08, 'triangle'); } S.inputs.salto = false;
       { S.vz -= (S.vz > 0 ? GR : GR_CAIDA) * dt; S.z = Math.max(0, S.z + S.vz * dt); const vzI = S.vz; if (S.z === 0 && S.vz < 0) S.vz = 0;
         if (window.FisicaVisual && !S.vuelo) { if (!S.fv) S.fv = FisicaVisual.nuevo(); const ev = FisicaVisual.paso(S.fv, dt, { suelo: S.z === 0, vy: -S.vz, vyImpacto: vzI, vx: 1, vmax: 1, vref: 800 });
           if (ev && ev.tipo === 'aterriza') { S.onda = { t0: S.t, f: ev.f }; chispas(X_H, laneY(S.d, S.ly) - 4, 4 + Math.round(8 * ev.f), ['#e8c890', '#d8b878'], 170, .5); if (ev.f > .45) beep(110, .09, 'triangle'); } else if (ev && ev.tipo === 'despega') chispas(X_H, laneY(S.d, S.ly) - 4, 3, ['#e8c890'], 110, .35); } } S.fz += (S.z - S.fz) * Math.min(1, dt * 7);
@@ -618,8 +624,25 @@
         cx.fillStyle = '#3a2a63'; const pc = -cam * .08 % 700; for (let i = -1; i < 3; i++) { const px = pc + i * 700 + 300; cx.beginPath(); cx.moveTo(px - 70, 262); cx.lineTo(px, 182); cx.lineTo(px + 70, 262); cx.fill(); }
       }
       // neblina cálida en el horizonte: funde las montañas con la arena
+      capasLejanas('dunas', cam);
       const nb = cx.createLinearGradient(0, 215, 0, 300); nb.addColorStop(0, 'rgba(255,170,120,0)'); nb.addColorStop(1, 'rgba(255,170,120,.28)'); cx.fillStyle = nb; cx.fillRect(0, 215, W, 90);
       /** @type {any[][]} */ ([[.12, 266, '#8a4a5c', 70], [.28, 296, '#b2694f', 50]]).forEach(([p, b, c, a]) => { cx.fillStyle = c; cx.beginPath(); cx.moveTo(0, H); for (let x = 0; x <= W; x += 16) cx.lineTo(x, b + Math.sin((x + cam * p) / 230) * a * .5); cx.lineTo(W, H); cx.fill(); });
+    }
+    // capas lejanas del banco de arte (fondo_*): se repiten con paralaje lento; la base de cada una se apoya en el horizonte
+    function capa(id, ix, per, par, base, alto, alfa, cam) {
+      const m = img(id, 0); if (!m) return; const w = m.naturalWidth * alto / m.naturalHeight;
+      const x = ((ix - cam * par) % per + per) % per - per / 2 + w / 2; if (x + w / 2 < 0 || x - w / 2 > W) return;
+      spr(id, 0, x, base, alto, false, alfa);
+    }
+    function capasLejanas(amb, cam) {
+      if (amb === 'dunas') capa('fondo_obeliscos_ruinas', 300, 1500, .16, 262, 58, .8, cam);
+      else if (amb === 'mina') {
+        capa('fondo_cavernas_cristales', 200, 1100, .14, 262, 70, .85, cam);
+        const m = img('fondo_techo_mina', 0);
+        if (m) { const w = m.naturalWidth * 58 / m.naturalHeight, off = ((cam * .25) % (2 * w) + 2 * w) % (2 * w); for (let k = -1; (k - 1) * w - off < W; k++) { const x0 = k * w - off; cx.save(); if (k & 1) { cx.translate(x0 + w, 0); cx.scale(-1, 1); cx.drawImage(m, 0, 0, w, 58); } else cx.drawImage(m, x0, 0, w, 58); cx.restore(); } }
+      }
+      else if (amb === 'cielo') capa('fondo_banco_nubes', 400, 1300, .1, 262, 46, .75, cam);
+      else if (amb === 'templo') { capa('fondo_piramide_templo', 500, 1700, .1, 262, 92, .9, cam); capa('fondo_obeliscos_ruinas', 1250, 1700, .18, 262, 52, .8, cam); }
     }
     function fondoAmb(amb, cam) {
       if (amb === 'dunas') return fondoDunas(cam);
@@ -631,6 +654,7 @@
         cx.save(); if (k & 1) { cx.translate(x0 + w, 0); cx.scale(-1, 1); cx.drawImage(m, 0, 0, w, alto); } else cx.drawImage(m, x0, 0, w, alto); cx.restore();
       }
       if (amb === 'cielo') /** @type {any[][]} */ ([['nube_a', 0, 70, 52, .35], ['nube_b', 520, 150, 44, .5], ['nube_a', 1040, 215, 40, .65], ['nube_b', 1560, 105, 56, .4]]).forEach(([id, ix, iy, al, pp]) => { const per = 2100, x = ((ix - cam * pp) % per + per) % per - 260; spr(id, 0, x, iy + al + Math.sin(S.t * .6 + ix) * 4, al, false, .8); });
+      capasLejanas(amb, cam);
     }
     function fondo(cam) {
       if (S.ambT > 0 && S.ambPrev) { fondoAmb(S.ambPrev, cam); cx.globalAlpha = 1 - S.ambT; fondoAmb(S.amb, cam); cx.globalAlpha = 1; } else fondoAmb(S.amb, cam);
@@ -700,6 +724,16 @@
       cx.drawImage(vigC, 0, 0);
       const gr = GRADO[S.amb] || GRADO.dunas, g2 = cx.createLinearGradient(0, 0, 0, H); g2.addColorStop(0, gr[0]); g2.addColorStop(1, gr[1]);
       cx.save(); cx.globalCompositeOperation = 'soft-light'; cx.globalAlpha = .26; cx.fillStyle = g2; cx.fillRect(0, 0, W, H); cx.restore();
+    }
+    // suelo del banco de arte (piso_*): losas que siguen la pendiente de cada carril, sobre el color base de la banda
+    const PISO = { dunas: ['piso_arena_fina', 'piso_arena_huellas'], mina: ['piso_roca_cristal'], cielo: ['piso_nube_solida'], templo: ['piso_baldosas_templo'] };
+    function pisoLosas(l, cam) {
+      const ids = PISO[S.amb]; if (!ids) return; const m0 = img(ids[0], 0); if (!m0) return;
+      const al = CARR * 1.02, tw = m0.naturalWidth * al / m0.naturalHeight * .93;
+      for (let i = Math.floor(cam / tw) - 1; i * tw < cam + W + tw; i++) {
+        const wx = i * tw + tw / 2, id = ids[Math.floor(hashN(i, l + 3) * ids.length)], ang = Math.atan((laneY(wx + 10, l) - laneY(wx - 10, l)) / 20);
+        spr(id, 0, wx - cam, laneY(wx, l) + CARR / 2 + 2, al, false, S.amb === 'cielo' ? .7 : .92, ang);
+      }
     }
     function banda(l, cam) {
       const base = BAND[S.amb][l];
@@ -782,13 +816,14 @@
       S.flags.forEach(f => { const x = sx(f.x); if (x < -100 || x > W + 100 || l !== 1) return;
         if (f.tipo === 'portal') { spr('portal_piedra', 0, x, laneY(f.x, 1) + 10, 190, false, .95); return; }
         if (f.tipo === 'tunel') { spr('tunel_mina', 0, x, laneY(f.x, 1) + 52, 270, false, .98); return; }
+        spr('plataforma_checkpoint', 0, x, laneY(f.x, 1) + 40, 46, false, f.tomada ? .55 : .95);
         cx.fillStyle = 'rgba(255,226,122,' + (f.tomada ? .12 : .3) + ')'; cx.fillRect(x - 6, laneY(f.x, 0) - CARR, 12, CARR * 2 + 20);
         if (!spr('bandera_checkpoint', 0, x, laneY(f.x, 1) + 6, 120, false, f.tomada ? .65 : 1)) { cx.fillStyle = '#ff4d4d'; cx.fillRect(x, laneY(f.x, 1) - 100, 40, 26); cx.fillStyle = '#ddd'; cx.fillRect(x - 3, laneY(f.x, 1) - 100, 5, 100); }
         T(f.n < CONFIG.RONDAS ? 'CHECKPOINT' : 'JEFE', x, laneY(f.x, 1) - 126, 14, '#ffe27a', 'center', 4); });
       dibujarCompuertas(l, cam);
       S.pads.forEach(pd => { if (pd.l !== l) return; const x = sx(pd.x); if (x < -60 || x > W + 60) return; spr(pd.tipo, 0, x, sy(pd.x, 0) + 8, pd.tipo === 'trampolin' ? 44 - (pd.t > 0 ? 12 : 0) : 34, false, pd.ok && pd.tipo !== 'trampolin' ? .6 : null); });
       S.cofres.forEach(c => { if (c.l !== l) return; const x = sx(c.x); if (x < -60 || x > W + 60) return; spr(c.est === 0 ? (c.oscuro ? 'cofre_oscuro_cerrado' : 'cofre_cerrado') : c.est === 1 && !c.oscuro ? 'cofre_entreabierto' : (c.oscuro ? 'cofre_oscuro_abierto' : 'cofre_abierto'), 0, x, sy(c.x, 0) + 8, 56); });
-      S.pows.forEach(pw => { if (pw.l !== l || pw.ok) return; const x = sx(pw.x); if (x < -40 || x > W + 40) return; const yp = sy(pw.x, 40 + Math.sin(S.t * 4 + pw.x) * 5) + 22; if (!spr(pw.tipo, 0, x, yp, 44)) xx('dibPoder', cx, S, pw, x, yp); });
+      S.pows.forEach(pw => { if (pw.l !== l || pw.ok) return; const x = sx(pw.x); if (x < -40 || x > W + 40) return; const yp = sy(pw.x, 40 + Math.sin(S.t * 4 + pw.x) * 5) + 22; if (!spr(pw.tipo, 0, x, yp, 54)) xx('dibPoder', cx, S, pw, x, yp); });
       S.balas.forEach(b => { if (b.l !== l || b.hit) return; const x = sx(b.x); if (x < -40 || x > W + 40) return; spr('bola_fuego', 0, x, sy(b.x, 14) + 22, 46); });
       S.obs.forEach(ob => { if (ob.l !== l) return; const x = sx(ob.x), y = laneY(ob.x, l); if (x < -60 || x > W + 60) return; if (!obsSprite(ob, x, y)) obsFallback(ob, x, y); });
       S.drops.forEach(g => { if (g.l !== l || g.ok) return; const x = sx(g.x), y = laneY(g.x, l) - g.y; if (x < -20 || x > W + 20) return;
@@ -806,7 +841,8 @@
       const ok = e === 'celebra' ? spr('zorro_celebra', 0, x, y + 4 - salto, 84 * ESC_H) : e === 'alerta' ? spr('zorro_alerta', 0, x, y + 4, 84 * ESC_H) : spr('zorro_run', S.t * 11, x, y + 3, 62 * ESC_H);
       if (!ok) { cx.fillStyle = '#f2a040'; cx.beginPath(); cx.ellipse(x, y - 20, 26, 16, 0, 0, 7); cx.fill(); }
     }
-    const tablaDib = () => (tablaId === 'tabla_clasica' && ARTE.tabla_arena) ? spr('tabla_arena', 0, 0, 30 * ESC_H, 50 * ESC_H) : spr(tablaId, 0, 0, 22 * ESC_H, 54 * ESC_H);
+    const tablaDib = () => { if (S.z <= 2 && S.fase !== 'puente') spr('rastro_surf', 0, -86 * ESC_H, 30 * ESC_H, 34 * ESC_H, false, .6); return tablaDib0(); };
+    const tablaDib0 = () => (tablaId === 'tabla_clasica' && ARTE.tabla_arena) ? spr('tabla_arena', 0, 0, 30 * ESC_H, 50 * ESC_H) : spr(tablaId, 0, 0, 22 * ESC_H, 54 * ESC_H);
     function dibujarSprite() {      // personaje corriendo sobre la tabla (vehículo "tabla")
       const a = S.inv > 1.1 && IMG.hurt ? 'hurt' : S.z > 6 && IMG.jump ? 'jump' : S.boost > 0 && IMG.sprint ? 'sprint' : 'run', fr = IMG[a];
       if (!fr || !fr.length) return false;
@@ -881,7 +917,7 @@
       fondo(cam);
       viento.forEach(w => { const x = ((w.x - cam * .9 * w.s) % (W + 120) + (W + 120)) % (W + 120) - 60; cx.strokeStyle = 'rgba(255,230,190,.16)'; cx.lineWidth = 2; cx.beginPath(); cx.moveTo(x, w.y); cx.lineTo(x - w.l, w.y + 2); cx.stroke(); });
       if (S.jefe) jefeFondo(cam);
-      if (S.fase === 'puente') dibujarPuente(); else for (let l = 0; l < 3; l++) { banda(l, cam); texturaBanda(l, cam); if (l === 2) primerPlano(cam); if (S.amb === 'mina') rieles(l, cam); guias(l, cam); dibujarLane(l, cam); }
+      if (S.fase === 'puente') dibujarPuente(); else for (let l = 0; l < 3; l++) { banda(l, cam); pisoLosas(l, cam); texturaBanda(l, cam); if (l === 2) primerPlano(cam); if (S.amb === 'mina') rieles(l, cam); guias(l, cam); dibujarLane(l, cam); }
       if (S.fase !== 'puente') xx('dibFg', cx, S, cam);
       jefeRayos(cam); numerosPuertas(cam); dibujarBuitre(); xx('dibFx', cx, S, cam);
       S.fx.forEach(p => { cx.globalAlpha = clamp(p.t / p.t0, 0, 1); cx.fillStyle = p.c; cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 7); cx.fill(); }); cx.globalAlpha = 1;

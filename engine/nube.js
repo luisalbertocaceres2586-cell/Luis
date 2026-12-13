@@ -54,7 +54,7 @@
   const estable = d => JSON.stringify(Object.keys(d || {}).sort().map(k => [k, d[k]]));
 
   const MENSAJES = {
-    nick_invalido: 'El apodo debe tener de 3 a 16 letras, números o _ (sin espacios).',
+    nick_invalido: 'El apodo debe tener de 3 a 16 letras, números o _ (sin espacios) y no puede contener palabras ofensivas.',
     clave_corta: 'La clave debe tener al menos ' + CLAVE_MIN + ' caracteres.',
     nick_en_uso: 'Ese apodo ya está en uso. Prueba con otro.',
     credenciales: 'Apodo o clave incorrectos.',
@@ -107,12 +107,12 @@
 
     /* datos de la cuenta que manda el servidor (si aparece en los rankings) */
     function cuenta() {
-      try { const c = JSON.parse(store.getItem(K_CUENTA) || 'null'); if (c && typeof c === 'object') return { ranking: c.ranking !== false }; } catch (e) {}
-      return { ranking: true };
+      try { const c = JSON.parse(store.getItem(K_CUENTA) || 'null'); if (c && typeof c === 'object') return { ranking: c.ranking === true }; } catch (e) {}
+      return { ranking: false };
     }
     function guardarCuenta(c) {
       if (!c || typeof c !== 'object') return;
-      try { store.setItem(K_CUENTA, JSON.stringify({ ranking: c.ranking !== false })); } catch (e) {}
+      try { store.setItem(K_CUENTA, JSON.stringify({ ranking: c.ranking === true })); } catch (e) {}
     }
     const tieneProgreso = d => Object.keys(d || {}).some(k => !esPref(k));
     function snapshot(nick) { return { v: 1, ts: Number(store.getItem(K_TS)) || 0, datos: leerDatos(nick || nickActual()) }; }
@@ -216,14 +216,14 @@
       if (!Number(store.getItem(K_TS))) store.setItem(K_TS, String(ahora()));
       const snap = snapshot(nick);
       const r = await api('register', { nick, pass: clave, progress: snap, consentimiento: { aceptado: !!(consentimiento && consentimiento.aceptado), version: versionLegal() } });
-      if (r.ok) { ponerSesion({ nick, token: r.token }); guardarCuenta(r.cuenta || { ranking: true }); ultimoEnviado = ultimoVisto = estable(snap.datos); avisarSesion('entrar'); }
+      if (r.ok) { ponerSesion({ nick, token: r.token }); guardarCuenta(r.cuenta || { ranking: false }); ultimoEnviado = ultimoVisto = estable(snap.datos); avisarSesion('entrar'); }
       return r;
     }
     // Lo que sigue a un inicio de sesión correcto (con clave o con código de rescate)
     async function tras(nick, r) {
       if (r.nick && NICK_RE.test(String(r.nick))) nick = String(r.nick);   // el apodo tal como se registró (mayúsculas incluidas)
       ponerSesion({ nick, token: r.token });
-      guardarCuenta(r.cuenta || { ranking: true });
+      guardarCuenta(r.cuenta || { ranking: false });
       const nube = normalizar(r.progress), local = snapshot(nick);
       const nubeTiene = tieneProgreso(nube.datos), localTiene = tieneProgreso(local.datos);
       /** @type {any} */ let res;
@@ -501,6 +501,7 @@
       const campoClave = (ph, auto) => el('input', { type: 'password', autocomplete: auto, placeholder: ph });
       const enlaceLegal = () => el('button', { className: 'nb-link', type: 'button', style: 'font-size:12px;opacity:.8', textContent: '⚖️ Privacidad, términos y créditos', onclick: () => { if (window.Legal && window.Legal.abrir) window.Legal.abrir(); } });
       const numero = x => Number(x || 0).toLocaleString('es');
+      const adulto = (motivo) => (window.CompuertaAdulto && window.CompuertaAdulto.pedir ? window.CompuertaAdulto.pedir(motivo) : Promise.resolve(false));
       const msgDe = (e, ctx) => (ctx === 'actual' && e === 'credenciales') ? 'La clave actual no es correcta.' : mensajeDe(e);
 
       /* ── con sesión ── */
@@ -523,7 +524,7 @@
         put(el('button', { className: 'nb-go', type: 'button', textContent: '🏆 Ranking', onclick: () => pintar(() => vistaRanking()) }), ya,
           el('button', { className: 'nb-sec', type: 'button', textContent: '🔑 Cambiar clave', onclick: () => pintar(vistaCambiarClave) }),
           el('button', { className: 'nb-sec', type: 'button', textContent: '🆘 Código de rescate', onclick: () => pintar(vistaNuevoCodigo) }),
-          el('button', { className: 'nb-sec', type: 'button', textContent: '🗑️ Eliminar mi cuenta', onclick: () => pintar(vistaEliminarCuenta) }),
+          el('button', { className: 'nb-sec', type: 'button', textContent: '🗑️ Eliminar mi cuenta', onclick: async () => { if (await adulto('eliminar la cuenta')) pintar(vistaEliminarCuenta); } }),
           enlaceLegal(),
           el('button', { className: 'nb-sec', type: 'button', textContent: 'Cerrar sesión', onclick: async () => {
             await n.guardarYa(); await n.salir();
@@ -608,8 +609,11 @@
         cab('🏆 Ranking');
         const caja = el('div', { textContent: 'Cargando…', className: 'nb-msg mid' }), pie = el('p', { className: 'nb-msg mid' });
         const chk = el('input', { type: 'checkbox', checked: cu.ranking });
-        chk.addEventListener('change', async () => { chk.disabled = true; await n.verEnRanking(chk.checked); pintar(() => vistaRanking()); });
-        put(caja, pie, el('label', { className: 'nb-chk' }, [chk, 'Aparecer en los rankings (solo se ve tu apodo y tu puntaje)']),
+        chk.addEventListener('change', async () => {
+          if (chk.checked && !(await adulto('mostrar el apodo en los rankings'))) { chk.checked = false; return; }
+          chk.disabled = true; await n.verEnRanking(chk.checked); pintar(() => vistaRanking());
+        });
+        put(caja, pie, el('div', { className: 'nb-warn', textContent: '🛡️ Seguridad en línea: en el ranking solo se ve tu apodo y tu puntaje. Nunca escribas tu nombre real, tu colegio, tu dirección ni tu teléfono, y no hables con desconocidos. Si algo te hace sentir incómodo, díselo a un adulto.' }), el('label', { className: 'nb-chk' }, [chk, 'Aparecer en los rankings (solo se ve tu apodo y tu puntaje). Solo un adulto puede activarlo.']),
           el('button', { className: 'nb-link', type: 'button', textContent: '← Volver', onclick: () => pintar(vistaSesion) }));
         n.ranking().then(r => {
           if (!box.contains(caja)) return;                       // ya cambió de pantalla
@@ -624,7 +628,7 @@
             el('span', { className: 'n', textContent: f.nick }),
             el('span', { className: 's', textContent: numero(f.puntaje) + ' pts' })
           ])));
-          if (r.oculto) pie.textContent = '🙈 Estás oculto: no apareces en la lista. Activa la casilla de abajo para participar.';
+          if (r.oculto) pie.textContent = '🙈 Estás oculto: no apareces en la lista. Un adulto puede activar la casilla de abajo para participar.';
           else if (r.yo && r.yo.pos) pie.textContent = '📍 Tu posición: #' + r.yo.pos + ' de ' + r.total + ' · ' + numero(r.yo.puntaje) + ' puntos';
           else pie.textContent = 'Todavía no apareces en la lista: ¡juega para sumar puntos!';
         });
@@ -656,7 +660,7 @@
         put(el('p', { textContent: 'Crea un apodo y una clave para seguir jugando desde cualquier dispositivo. Tu apodo será tu nombre en el juego. No uses tu nombre real ni datos personales.' }));
         const tabs = el('div', { className: 'nb-tabs' }, [
           el('button', { type: 'button', textContent: 'Entrar', className: modo === 'entrar' ? 'on' : '', onclick: () => pintar(() => vistaEntrada('entrar')) }),
-          el('button', { type: 'button', textContent: 'Crear cuenta', className: modo === 'crear' ? 'on' : '', onclick: () => pintar(() => vistaEntrada('crear')) })
+          el('button', { type: 'button', textContent: 'Crear cuenta', className: modo === 'crear' ? 'on' : '', onclick: async () => { if (modo === 'crear' || await adulto('crear una cuenta')) pintar(() => vistaEntrada('crear')); } })
         ]);
         const nick = el('input', { type: 'text', maxLength: 16, autocapitalize: 'none', autocomplete: 'username', spellcheck: false, placeholder: 'Ej: ninja_veloz' });
         const clave = campoClave('Mínimo ' + CLAVE_MIN + ' caracteres', modo === 'crear' ? 'new-password' : 'current-password');
@@ -694,6 +698,7 @@
 
         const enviar = async () => {
           if (modo === 'crear' && !(chkAdulto && chkAdulto.checked)) { msg.className = 'nb-msg bad'; msg.textContent = 'Pídele a un adulto que lea el aviso de privacidad y marca la casilla para crear tu cuenta.'; return; }
+          if (modo === 'crear' && !(await adulto('crear una cuenta'))) { msg.className = 'nb-msg bad'; msg.textContent = 'Un adulto debe confirmar con su PIN para crear la cuenta.'; return; }
           msg.className = 'nb-msg mid'; msg.textContent = modo === 'crear' ? 'Creando tu cuenta…' : 'Entrando…'; go.disabled = true;
           const r = modo === 'crear' ? await n.registrar(nick.value, clave.value, { aceptado: true }) : await n.entrar(nick.value, clave.value);
           go.disabled = false;

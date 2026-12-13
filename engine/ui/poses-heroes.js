@@ -1,4 +1,4 @@
-/* engine/ui — Poses de los héroes en el menú principal (usa las ilustraciones de assets/intro-2026/sakura y /kage).
+/* engine/ui — Poses de los héroes en el menú principal (poses nuevas de assets/nivel4/heroe: Sakura y Antarez; efectos y auras de assets/intro-2026).
    · Al entrar al menú (termina la intro): cada ninja APARECE con su pose de aparición (Kage se teletransporta primero) y luego sigue su animación normal.
    · Al pulsar JUGAR: el ninja elegido celebra con su pose de VICTORIA un momento, justo antes del portal.
    · A los 30 s sin tocar nada el ninja elegido descansa (Sakura medita; assets/intro-2026/sakura/sakura_meditacion.webp).
@@ -31,7 +31,10 @@
   document.head.appendChild(s);
 
   const hero = id => S0.querySelector('.m26-hero[data-hero="' + id + '"]');
-  const url = (id, n) => A + CARPETA[id] + '/' + CARPETA[id] + '_' + n + '.webp';
+  const H4 = 'assets/nivel4/heroe/', HC = { sakura: 'sakura', kage: 'antarez' };   // héroes actualizados: el ninja "kage" del menú es Antarez
+  const NP = { aparicion: 'aterrizar', teletransporte: 'caer_1', victoria: 'celebrar_1', salto: 'caer_1', idle: 'pensando', ready: 'pensando', giro: 'girar_mundo', ataque: 'girar_mundo', viento: 'girar_mundo', meditacion: 'pensando', sombra: 'asustada' };   // pose de siempre → pose nueva
+  const celeb = () => Math.random() < .5 ? 'celebrar_1' : 'celebrar_2';
+  const url = (id, n) => H4 + HC[id] + '/' + (n === 'victoria' ? celeb() : (NP[n] || n)) + '.png';
   const PRE = { sakura: ['aparicion', 'victoria'], kage: ['aparicion', 'victoria', 'teletransporte'] };   // Sakura no tiene teletransporte
   ['sakura', 'kage'].forEach(id => PRE[id].forEach(n => { const i = new Image(); i.src = url(id, n); }));
 
@@ -39,7 +42,7 @@
     let img = b.querySelector('.ph-pose');
     if (!img) {
       img = new Image(); img.className = 'ph-pose'; img.alt = ''; img.draggable = false; b.appendChild(img);
-      img.onerror = () => { const id = b.dataset.hero; if (/meditacion/.test(img.src) && CARPETA[id]) img.src = url(id, 'idle'); };   // meditación sin archivo válido → pose normal
+      img.onerror = () => { const id = b.dataset.hero; if (HC[id] && !/pensando/.test(img.src)) img.src = url(id, 'idle'); };   // pose sin archivo válido → pose normal
     }
     return img;
   }
@@ -86,7 +89,7 @@
     /** @type {any} */
     let e = b.querySelector('.ph-fx');
     if (!e) { e = new Image(); e.className = 'ph-fx'; e.alt = ''; e.draggable = false; b.appendChild(e); }
-    e.src = A + ruta; e.classList.remove('go'); void e.offsetWidth; e.classList.add('go');
+    e.src = A + ruta; e.style.filter = id === 'kage' && /violeta|estela/.test(ruta) ? 'hue-rotate(-55deg)' : ''; e.classList.remove('go'); void e.offsetWidth; e.classList.add('go');
   }
   const LISTO = { sakura: ['aparicion', 'giro', 'viento'], kage: ['aparicion', 'ataque', 'salto'] };
   ['sakura', 'kage'].forEach(id => LISTO[id].forEach(n => { const i = new Image(); i.src = url(id, n); }));
