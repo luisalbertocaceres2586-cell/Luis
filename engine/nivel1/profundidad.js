@@ -275,12 +275,14 @@
       cx.globalAlpha = alfa;
       const g = cx.createLinearGradient(0, 0, 0, G + 40); g.addColorStop(0, sk[0]); g.addColorStop(.55, sk[1]); g.addColorStop(1, sk[2]); cx.fillStyle = g; cx.fillRect(-60, 0, W + 120, H);
       cx.fillStyle = sk[0]; cx.fillRect(-60, -520, W + 120, 521);   // cielo por encima de la pantalla: la cámara vertical lo deja ver al subir
+      const variante = (S.params && S.params.variante) || 'A'; if (window.N1cielo) N1cielo.velo(k, S, alfa, variante, sk[2]);   // estrellas del anochecer y velo cálido (cielo.js)
       // Sol con halo (los rayos nacen de aquí)
-      const sx = 880 - (S.cam * .02) % 2000, sy = 190, dsol = dyl(.3);
+      const so = window.N1cielo ? N1cielo.sol(S, W) : { sx: 880 - (S.cam * .02) % 2000, sy: 190, br: 1 }, sx = so.sx, sy = so.sy, dsol = dyl(.3);
       cx.save(); cx.translate(0, dsol);
-      const sg = cx.createRadialGradient(sx, sy, 10, sx, sy, 190); sg.addColorStop(0, 'rgba(255,244,210,.95)'); sg.addColorStop(.3, 'rgba(255,236,190,.55)'); sg.addColorStop(1, 'rgba(255,220,170,0)');
+      const sg = cx.createRadialGradient(sx, sy, 10, sx, sy, 190 * so.br); sg.addColorStop(0, 'rgba(255,244,210,.95)'); sg.addColorStop(.3, 'rgba(255,236,190,.55)'); sg.addColorStop(1, 'rgba(255,220,170,0)');
       cx.globalAlpha = alfa; cx.fillStyle = sg; cx.fillRect(sx - 200, -10, 400, 400); cx.fillStyle = 'rgba(255,248,226,.96)'; cx.beginPath(); cx.arc(sx, sy, 50, 0, 7); cx.fill();
-      const nube = k.img.nube; if (nube) for (let i = 0; i < 5; i++) { const wv = k.viento ? k.viento(S.cam + 720, S.t) : .35; const w = 260 + i * 58, baseX = i * 430; const x = ((baseX - (S.t * (14 + i * 4 + wv * 18) + (S.vd || 0) * (7 + i * 2)) - S.cam * (.04 + i * .01)) % (W + 620) + (W + 620)) % (W + 620) - 320; const y = 52 + i * 48 + Math.sin(S.t * (.25 + i * .03) + i) * (3 + wv * 4); cx.globalAlpha = alfa * (.62 + (i % 2) * .08 + wv * .04); cx.drawImage(nube, x, y, w + wv * 8, nube.height * (w + wv * 8) / nube.width); }
+      // Nubes: cielo.js (deriva siempre en un sentido, con capas y paralaje). Si aún no cargó, la nube de siempre —ya SIN el viento multiplicado por el tiempo, que las hacía ir y venir—.
+      if (!(window.N1cielo && N1cielo.nubes(k, S, alfa, sx, sy, variante, sk[2], calid))) { const nube = k.img.nube; if (nube) for (let i = 0; i < 5; i++) { const wv = k.viento ? k.viento(S.cam + 720, S.t) : .35; const w = 260 + i * 58, baseX = i * 430; const x = ((baseX - (S.t * (14 + i * 4) + (S.vd || 0) * (7 + i * 2)) - S.cam * (.04 + i * .01)) % (W + 620) + (W + 620)) % (W + 620) - 320; const y = 52 + i * 48; cx.globalAlpha = alfa * (.62 + (i % 2) * .08); cx.drawImage(nube, x, y, w, nube.height * w / nube.width); } }
       cx.restore();
       // Capas, de lo más lejano a lo más cercano
       if (calid > 1) { const tt = tTemplo(S), pb = panoTile('bambu'), ps = panoTile('sakura');   // panorama ilustrado: valle de bambú → pagodas y cerezos al entrar al Templo
