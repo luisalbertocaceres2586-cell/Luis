@@ -157,7 +157,7 @@
       'zorro_run', 'zorro_idle', 'zorro_alerta', 'zorro_celebra', 'compuerta_neutral', 'compuerta_correcta', 'compuerta_incorrecta', 'compuerta_usada',
       'gota_agua', 'corazon_desierto', 'bandera_checkpoint', 'cactus_saguaro', 'cactus_barril', 'roca_grande', 'rocas_pequenas', 'rueda_carreta',
       'escorpion_walk', 'serpiente_slither', 'serpiente_alerta', 'buitre_vuelo', 'buitre_picada', 'buitre_huida',
-      'poder_escarabajo', 'poder_reloj', 'poder_iman', 'poder_comodin', 'poder_botas', 'poder_estrella', 'poder_flechas', 'plataforma_checkpoint', 'rastro_surf', 'onigiri', 'pergamino', 'cofre_cerrado', 'cofre_entreabierto', 'cofre_abierto', 'cofre_oscuro_cerrado', 'cofre_oscuro_abierto',
+      'poder_escarabajo', 'poder_reloj', 'poder_iman', 'poder_comodin', 'poder_botas', 'poder_estrella', 'poder_flechas', 'poder_pocion', 'poder_moneda', 'plataforma_checkpoint', 'rastro_surf', 'onigiri', 'pergamino', 'cofre_cerrado', 'cofre_entreabierto', 'cofre_abierto', 'cofre_oscuro_cerrado', 'cofre_oscuro_abierto',
       'trampolin', 'cinta_transportadora', 'pinchos', 'sierra', 'canon', 'bola_fuego', 'oni_garrote_guardia', 'oni_garrote_ataque', 'piedra_agrietada', 'portal_piedra', 'bandera_meta', 'teletransporte',
       'trofeo_escorpion', 'isla_desierto', 'isla_cristal', 'isla_hielo', 'isla_hierba', 'isla_lava', 'enredadera', 'puente_colgante', 'puente_piedra', 'dragon_origami',
       'cristales_azules', 'vagoneta_oro', 'tambor_taiko', tablaId,
@@ -252,7 +252,7 @@
       const a = x0 + 160, b = x0 + largo - CONFIG.ZONA - 120;
       const libre = (x, l) => !S.obs.some(ob => ob.l === l && Math.abs(ob.x - x) < 150) && !S.drops.some(g => g.l === l && !g.ok && Math.abs(g.x - x) < 60);
       const lugar = tope => { for (let k = 0; k < 8; k++) { const x = RI(a, Math.max(a, tope || b)), l = RI(0, 2); if (libre(x, l)) return { x, l }; } return null; };
-      const PODERES = ['poder_escarabajo', 'poder_reloj', 'poder_iman', 'poder_comodin', 'poder_botas', 'poder_estrella', 'poder_flechas'];
+      const PODERES = ['poder_escarabajo', 'poder_reloj', 'poder_iman', 'poder_comodin', 'poder_botas', 'poder_estrella', 'poder_flechas', 'poder_pocion', 'poder_moneda'];
       let p;
       if (Math.random() < .5 && (p = lugar())) S.pows.push({ x: p.x, l: p.l, tipo: pick(PODERES) });
       if (S.vidas < CONFIG.VIDAS && Math.random() < .5 && (p = lugar())) S.pows.push({ x: p.x, l: p.l, tipo: 'onigiri' });
@@ -272,6 +272,8 @@
       else if (p.tipo === 'poder_reloj') { S.lento = 6; msg('¡RELOJ! El tiempo va más lento', 2); pop('RELOJ', px, py, '#8fb8ff', 30); }
       else if (p.tipo === 'poder_iman') { S.iman = 8; msg('¡IMÁN! Atrae las gotas', 2); pop('IMÁN', px, py, '#ff9a9a', 30); }
       else if (p.tipo === 'poder_botas') { S.boost = 5; msg('¡BOTAS! Acelerón por 5 s', 2); pop('ACELERÓN', px, py, '#8dffb0', 30); }
+      else if (p.tipo === 'poder_pocion') { if (S.vidas < CONFIG.VIDAS) { S.vidas++; msg('¡POCIÓN! +1 corazón', 1.8); pop('+1 ♥', px, py, '#ff6f8f', 34); } else { S.punt += 100; pop('+100', px, py, '#ffe27a', 30); } }
+      else if (p.tipo === 'poder_moneda') { S.punt += 300; msg('¡MONEDA! +300 puntos', 1.8); pop('+300', px, py, '#ffe27a', 34); }
       else if (p.tipo === 'poder_flechas') { S.superSalto = 1; msg('¡SÚPER SALTO! Tu próximo salto llega más alto', 2.2); pop('SÚPER SALTO', px, py, '#8fe3ff', 28); }
       else if (p.tipo === 'poder_estrella') { S.inv = Math.max(S.inv, 4); msg('¡ESTRELLA! Invencible por 4 s', 2); pop('INVENCIBLE', px, py, '#ffe27a', 30); }
       else if (p.tipo === 'poder_comodin') { S.comodin = 1; msg('¡COMODÍN! Tacha una respuesta mala', 2.2); pop('COMODÍN', px, py, '#e9a8ff', 30); }
