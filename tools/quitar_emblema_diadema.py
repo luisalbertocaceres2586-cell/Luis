@@ -18,6 +18,7 @@ Uso (desde la raíz del repo):
     python3 tools/quitar_emblema_diadema.py --aplicar  # modifica los PNG/WebP y regenera los WebP
 Requiere: Pillow, numpy, scipy.
 """
+import io
 import os
 import subprocess
 import sys
@@ -130,16 +131,18 @@ def principal():
                     nueva.save(ruta, optimize=True)
                     png_cambiados.append(rel)
                     w = ruta[:-4] + '.webp'
-                    if os.path.exists(w):
-                        os.remove(w)           # se vuelve a crear con convertir_webp.py
+                    if os.path.exists(w):      # reemplaza el WebP con peso parecido al que tenía
+                        viejo = os.path.getsize(w)
+                        for q in (94, 92, 90, 88, 85, 82, 80):
+                            buf = io.BytesIO(); nueva.save(buf, 'WEBP', quality=q, alpha_quality=100, method=4)
+                            if len(buf.getvalue()) <= viejo * 1.04:
+                                break
+                        open(w, 'wb').write(buf.getvalue())
                 else:
                     nueva.save(ruta, 'WEBP', lossless=True, quality=100, method=4)
     print('Imágenes revisadas:', revisadas, '· con placa y símbolo:', len(cambiadas))
     if APLICAR and png_cambiados:
-        lista = os.path.join(RAIZ, 'tools', '.emblema-lista.txt')
-        open(lista, 'w', encoding='utf8').write('\n'.join(png_cambiados) + '\n')
-        subprocess.run([sys.executable, os.path.join(RAIZ, 'tools', 'convertir_webp.py'), '--lista', lista], cwd=RAIZ, check=False)
-        os.remove(lista)
+        subprocess.run([sys.executable, os.path.join(RAIZ, 'tools', 'convertir_webp.py'), '--solo-mapa'], cwd=RAIZ, check=False)
     elif not APLICAR:
         for r in cambiadas[:15]:
             print('  ', r)

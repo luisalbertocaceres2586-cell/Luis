@@ -63,7 +63,7 @@
     ];
     const byId = {}; for (const q of PL) { byId[q.id] = q; q.bx = q.x; q.bz = q.z; q.btop = q.top; q.gone = false; q.open = false; q.cr = 0; q.gt = 0; q.fy = 0; setExt(q); }
     const at = (id, dx, dy, dz) => { const q = byId[id]; return { x: q.x + dx, y: q.top + dy, z: q.z + (dz || 0) }; };
-    const items = [];
+    /** @type {any[]} */ const items = [];
     const sc = (id, dx, dy, dz) => items.push(Object.assign({ type: 'scroll', on: 1 }, at(id, dx || 0, dy == null ? 1.5 : dy, dz)));
     const orb = (id, dx, dz) => items.push(Object.assign({ type: 'orb', on: 1 }, at(id, dx || 0, 1.8, dz)));
     const rice = (id, dx) => items.push(Object.assign({ type: 'rice', on: 1 }, at(id, dx || 0, 1.2)));

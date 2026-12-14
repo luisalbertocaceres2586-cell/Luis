@@ -609,6 +609,8 @@
     });
     ok.forEach(d => { if (d.tipo === 'cartel') d.msg = aviso(d.x) || 'Sigue el camino, aprendiz'; });
     N.deco = techos.concat(ok).sort((a, b) => a.x - b.x);
+    // los premios ocultos (12 % al crear el decorado) y los de tajo comparten la regla «a lo sumo uno cada ~1500 px»: se queda el primero de cada tramo
+    let ultPrem = -1e9; N.deco.forEach(d => { if (!d.premio) return; if (d.x - ultPrem >= 1500) ultPrem = d.x; else { delete d.premio; delete d.oculto; } });
     return { reservadas: R };
   }
 

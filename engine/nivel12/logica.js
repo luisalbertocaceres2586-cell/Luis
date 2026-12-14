@@ -2,7 +2,7 @@
    Cada respuesta correcta da Chi; el Chi se gasta en colocar defensores en 5 carriles. nivel12.html solo dibuja y pasa los toques. */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory();
-  else root.Nivel12Logica = factory();
+  else /** @type {any} */ (root).Nivel12Logica = factory();
 })(typeof globalThis !== 'undefined' ? globalThis : typeof self !== 'undefined' ? self : this, function () {
   'use strict';
   const COLS = 9, FILAS = 5, VIDAS = 3, CHI_ACIERTO = 2;
@@ -114,7 +114,7 @@
     const ev = [];
     if (P.estado !== 'jugando') return ev;
     dt = Math.min(dt, 0.1); P.t += dt;
-    while (P.cola.length && P.t >= P.cola[0].t) { const c = P.cola.shift(), s = ENE[c.tipo]; const hp = Math.round(s.hp * (c.tipo === 'jefe' ? 1 : 1 + 0.18 * P.idx)); P.enemigos.push({ id: P.uid++, tipo: c.tipo, fila: c.fila, x: COLS - 0.2, hp, hpMax: hp }); }
+    while (P.cola.length && P.t >= P.cola[0].t) { const c = P.cola.shift(), s = ENE[c.tipo]; const hp = Math.round(s.hp * (c.tipo === 'jefe' ? 1 : 1 + 0.18 * P.idx)); P.enemigos.push({ id: P.uid++, tipo: c.tipo, fila: c.fila, x: COLS - 0.2, hp, hpMax: hp }); ev.push({ t: 'sale', tipo: c.tipo, fila: c.fila }); }
     for (let f = 0; f < FILAS; f++) if (P.lentos[f] > 0) P.lentos[f] = Math.max(0, P.lentos[f] - dt);
     P.enemigos.forEach(e => {
       const s = ENE[e.tipo];
@@ -129,7 +129,7 @@
       if (d.tipo !== 'arquero') return;
       d.cd -= dt;
       if (d.cd > 0) return;
-      let blanco = null;
+      /** @type {any} */ let blanco = null;
       P.enemigos.forEach(e => { if (e.fila === d.fila && e.hp > 0 && e.x > d.col + 0.5 && (!blanco || e.x < blanco.x)) blanco = e; });
       if (blanco) { blanco.hp -= DEF.arquero.dano; blanco.hit = 0.25; d.cd = DEF.arquero.cd; ev.push({ t: 'flecha', id: d.id, fila: d.fila, x0: d.col + 1, x1: blanco.x }); }
     });

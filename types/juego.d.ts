@@ -17,11 +17,12 @@ declare global {
 
   interface ProgresoClasico { fase: string; nivel: number; puntos: number }
 
-  interface Nivel1Datos { intentos?: number; completados?: number; plan?: unknown; estado?: unknown; semilla?: unknown; retos?: unknown }
+  interface Nivel1Datos { intentos?: number; completados?: number; plan?: unknown; estado?: unknown; semilla?: unknown; retos?: unknown; extras?: any }
   interface Nivel2Datos { plan?: unknown; semilla?: unknown; intentos?: number; completados?: number; estrellas?: number; mejor?: number; tutorial?: boolean; fallos?: Record<string, number>; gemas?: number }
-  interface Nivel4Datos { intentos?: number; completado?: boolean; estrellas?: number; mejor?: number; salaMax?: number; fallos?: Record<string, number> }
+  interface Nivel4Datos { intentos?: number; completado?: boolean; estrellas?: number; mejor?: number; salaMax?: number; gemas?: Record<string, number>; fallos?: Record<string, number> }
   interface Nivel6Datos { intentos?: number; completados?: number }
   interface Nivel9Datos { intentos?: number; completados?: number; estrellas?: number; completado?: boolean; ultimo?: string; niveles?: Record<string, { e: number; m: number; v?: number }> }
+  interface Nivel12Datos { intentos?: number; completados?: number; estrellas?: number; completado?: boolean; ultimo?: string }
   interface Nivel10Datos { intentos?: number; completados?: number; estrellas?: number; completado?: boolean; ultimo?: string; niveles?: Record<string, { e: number; m: number; v?: number }> }
   interface Nivel8Datos { intentos?: number; completados?: number; estrellas?: number; completado?: boolean }
   interface Nivel7Datos { intentos?: number; completados?: number; estrellas?: number; completado?: boolean; ultimo?: string; niveles?: Record<string, { e: number; m: number; v?: number }> }
@@ -46,6 +47,7 @@ declare global {
     nivel8?: Nivel8Datos;
     nivel9?: Nivel9Datos;
     nivel10?: Nivel10Datos;
+    nivel12?: Nivel12Datos;
     maestria?: Maestria;
     racha?: Racha;
     mundos?: { ultimo?: string };
