@@ -28,8 +28,8 @@ const IM={bg:img('assets/embebidas/f6bc290b80.jpg'),logo:img('assets/logo-ninja-
   isl:img('assets/environment/backgrounds/scenery/floating_islands_sakura.png'),vil:img('assets/characters/villain/portrait.png'),
   boom:img('assets/effects/explosion_magia_a.png'),crack:img('assets/effects/fx_grieta_cielo_magia.png'),petal:img('assets/intro-premium/petalo_sakura.png')};
 const CLOUDS=['c01','d01','d02','d03'].map(n=>img('assets/environment/sky/clouds/cloud_'+n+'.png'));
-const EVE=window.SAKURA_EVE_MANIFEST||window.SAKURA_MANIFEST;
-const ebase=(EVE&&EVE.base)||'assets/characters/sakura/';
+const EVE=window.SAKURA_EVE_MANIFEST;
+const ebase=(EVE&&EVE.base)||'assets/characters/sakura_assets/sakura/';
 const KM=window.ANTAREZ_MANIFEST,kbase=(KM&&KM.base)||'assets/characters/antarez/',KA=n=>((KM&&KM.animations&&KM.animations[n]&&KM.animations[n].frames)||[]),slow=(l,k)=>[].concat(...l.map(f=>Array(k).fill(f)));
 const frames=(base,list)=>((list)||[]).map(f=>({img:img(base+f.file),ax:f.ax,ay:f.ay}));
 const SK=frames(ebase,EVE&&EVE.run),SKI=frames(ebase,EVE&&EVE.idle),SKA=frames(ebase,EVE&&EVE.atk);

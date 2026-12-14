@@ -128,7 +128,7 @@
   "ruta": "assets/ui/hud/retratos/sakura_radiante.png",
   "grupo": "HUD · retratos",
   "nombre": "Retrato de Sakura · radiante",
-  "descripcion": "Sakura: ninja joven, pelo negro recogido con flor de cerezo rosa y mechas magenta, máscara negra y armadura oscura. Expresión \"radiante\", fondo amarillo con destellos. Recorte circular.",
+  "descripcion": "Sakura: kunoichi de pelo rosa/violeta con banda frontal y bufanda magenta (retrato circular provisional hecho con el arte de intro). Expresión \"radiante\", fondo amarillo con destellos. Recorte circular.",
   "uso": "Vida llena (≥ 90 %): sonriente, confiado, con chispas. Se cambia solo según la barra de vida. También sirve para ranking, perfiles y diálogos.",
   "etiquetas": [
    "retrato",
@@ -149,7 +149,7 @@
   "ruta": "assets/ui/hud/retratos/sakura_normal.png",
   "grupo": "HUD · retratos",
   "nombre": "Retrato de Sakura · normal",
-  "descripcion": "Sakura: ninja joven, pelo negro recogido con flor de cerezo rosa y mechas magenta, máscara negra y armadura oscura. Expresión \"normal\", fondo morado. Recorte circular.",
+  "descripcion": "Sakura: kunoichi de pelo rosa/violeta con banda frontal y bufanda magenta (retrato circular provisional hecho con el arte de intro). Expresión \"normal\", fondo morado. Recorte circular.",
   "uso": "Vida entre 50 % y 89 %: determinado, tranquilo. Se cambia solo según la barra de vida. También sirve para ranking, perfiles y diálogos.",
   "etiquetas": [
    "retrato",
@@ -170,7 +170,7 @@
   "ruta": "assets/ui/hud/retratos/sakura_herido.png",
   "grupo": "HUD · retratos",
   "nombre": "Retrato de Sakura · herido",
-  "descripcion": "Sakura: ninja joven, pelo negro recogido con flor de cerezo rosa y mechas magenta, máscara negra y armadura oscura. Expresión \"herido\", fondo rojo. Recorte circular.",
+  "descripcion": "Sakura: kunoichi de pelo rosa/violeta con banda frontal y bufanda magenta (retrato circular provisional hecho con el arte de intro). Expresión \"herido\", fondo rojo. Recorte circular.",
   "uso": "Vida entre 25 % y 49 %: preocupado, con un rasguño. Se cambia solo según la barra de vida. También sirve para ranking, perfiles y diálogos.",
   "etiquetas": [
    "retrato",
@@ -191,95 +191,11 @@
   "ruta": "assets/ui/hud/retratos/sakura_agotado.png",
   "grupo": "HUD · retratos",
   "nombre": "Retrato de Sakura · agotado",
-  "descripcion": "Sakura: ninja joven, pelo negro recogido con flor de cerezo rosa y mechas magenta, máscara negra y armadura oscura. Expresión \"agotado\", fondo azul. Recorte circular.",
+  "descripcion": "Sakura: kunoichi de pelo rosa/violeta con banda frontal y bufanda magenta (retrato circular provisional hecho con el arte de intro). Expresión \"agotado\", fondo azul. Recorte circular.",
   "uso": "Vida menor a 25 %: ojos cerrados o casi, sudor, colores apagados. Se cambia solo según la barra de vida. También sirve para ranking, perfiles y diálogos.",
   "etiquetas": [
    "retrato",
    "sakura",
-   "agotado",
-   "personaje",
-   "expresión",
-   "círculo"
-  ],
-  "tamano_px": [
-   256,
-   256
-  ],
-  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
-  "usado_en": "HUD nuevo (según la salud)"
- },
- {
-  "ruta": "assets/ui/hud/retratos/kage_radiante.png",
-  "grupo": "HUD · retratos",
-  "nombre": "Retrato de Kage · radiante",
-  "descripcion": "Kage: ninja joven, pelo negro de puntas, máscara negra, bufanda roja y armadura negra con detalles rojos. Expresión \"radiante\", fondo amarillo con destellos. Recorte circular.",
-  "uso": "Vida llena (≥ 90 %): sonriente, confiado, con chispas. Se cambia solo según la barra de vida. También sirve para ranking, perfiles y diálogos.",
-  "etiquetas": [
-   "retrato",
-   "kage",
-   "radiante",
-   "personaje",
-   "expresión",
-   "círculo"
-  ],
-  "tamano_px": [
-   256,
-   256
-  ],
-  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
-  "usado_en": "HUD nuevo (según la salud)"
- },
- {
-  "ruta": "assets/ui/hud/retratos/kage_normal.png",
-  "grupo": "HUD · retratos",
-  "nombre": "Retrato de Kage · normal",
-  "descripcion": "Kage: ninja joven, pelo negro de puntas, máscara negra, bufanda roja y armadura negra con detalles rojos. Expresión \"normal\", fondo morado. Recorte circular.",
-  "uso": "Vida entre 50 % y 89 %: determinado, tranquilo. Se cambia solo según la barra de vida. También sirve para ranking, perfiles y diálogos.",
-  "etiquetas": [
-   "retrato",
-   "kage",
-   "normal",
-   "personaje",
-   "expresión",
-   "círculo"
-  ],
-  "tamano_px": [
-   256,
-   256
-  ],
-  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
-  "usado_en": "HUD nuevo (según la salud)"
- },
- {
-  "ruta": "assets/ui/hud/retratos/kage_herido.png",
-  "grupo": "HUD · retratos",
-  "nombre": "Retrato de Kage · herido",
-  "descripcion": "Kage: ninja joven, pelo negro de puntas, máscara negra, bufanda roja y armadura negra con detalles rojos. Expresión \"herido\", fondo rojo. Recorte circular.",
-  "uso": "Vida entre 25 % y 49 %: preocupado, con un rasguño. Se cambia solo según la barra de vida. También sirve para ranking, perfiles y diálogos.",
-  "etiquetas": [
-   "retrato",
-   "kage",
-   "herido",
-   "personaje",
-   "expresión",
-   "círculo"
-  ],
-  "tamano_px": [
-   256,
-   256
-  ],
-  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
-  "usado_en": "HUD nuevo (según la salud)"
- },
- {
-  "ruta": "assets/ui/hud/retratos/kage_agotado.png",
-  "grupo": "HUD · retratos",
-  "nombre": "Retrato de Kage · agotado",
-  "descripcion": "Kage: ninja joven, pelo negro de puntas, máscara negra, bufanda roja y armadura negra con detalles rojos. Expresión \"agotado\", fondo azul. Recorte circular.",
-  "uso": "Vida menor a 25 %: ojos cerrados o casi, sudor, colores apagados. Se cambia solo según la barra de vida. También sirve para ranking, perfiles y diálogos.",
-  "etiquetas": [
-   "retrato",
-   "kage",
    "agotado",
    "personaje",
    "expresión",
@@ -2645,25 +2561,6 @@
   "usado_en": "Juego (jefe final)"
  },
  {
-  "ruta": "assets/ui/select/sakura_3.png",
-  "grupo": "Personajes · ilustraciones",
-  "nombre": "Ilustración de selección (3 opciones por héroe)",
-  "descripcion": "Ilustración de cuerpo completo en pose de combate: select/sakura_1-3.png y select/kage_1-3.png.",
-  "uso": "Pantalla de elegir personaje (se elige con ?sel=1|2|3).",
-  "etiquetas": [
-   "sakura",
-   "kage",
-   "ilustración",
-   "selección"
-  ],
-  "tamano_px": [
-   398,
-   560
-  ],
-  "origen": "Entregado por el proyecto",
-  "usado_en": "Juego (selección de personaje)"
- },
- {
   "ruta": "assets/ui/intro/villain.png",
   "grupo": "Personajes · ilustraciones",
   "nombre": "Mago del Caos (intro)",
@@ -3132,42 +3029,6 @@
   "cuadros": 2
  },
  {
-  "ruta": "assets/nivel2/vehiculos/alfombra_kage_sube.png",
-  "grupo": "Nivel 2 · vehículos",
-  "nombre": "Kage en alfombra (subiendo)",
-  "descripcion": "Alfombra azul inclinada hacia arriba.",
-  "uso": "Subir de carril en la zona de cielo.",
-  "etiquetas": [
-   "héroe",
-   "kage",
-   "alfombra"
-  ],
-  "tamano_px": [
-   267,
-   214
-  ],
-  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
-  "usado_en": "engine/nivel2/surf.js"
- },
- {
-  "ruta": "assets/nivel2/vehiculos/alfombra_kage_baja.png",
-  "grupo": "Nivel 2 · vehículos",
-  "nombre": "Kage en alfombra (bajando)",
-  "descripcion": "Alfombra azul inclinada hacia abajo.",
-  "uso": "Bajar de carril en la zona de cielo.",
-  "etiquetas": [
-   "héroe",
-   "kage",
-   "alfombra"
-  ],
-  "tamano_px": [
-   271,
-   210
-  ],
-  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
-  "usado_en": "engine/nivel2/surf.js"
- },
- {
   "ruta": "assets/nivel2/vehiculos/vagoneta_sakura_rueda_*.png",
   "grupo": "Nivel 2 · vehículos",
   "nombre": "Sakura en vagoneta (rodar)",
@@ -3224,24 +3085,6 @@
   "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
   "usado_en": "engine/nivel2/surf.js",
   "cuadros": 2
- },
- {
-  "ruta": "assets/nivel2/vehiculos/vagoneta_kage_salto.png",
-  "grupo": "Nivel 2 · vehículos",
-  "nombre": "Kage en vagoneta (salto)",
-  "descripcion": "Vagoneta en el aire con Kage.",
-  "uso": "Salto en la zona del cañón minero.",
-  "etiquetas": [
-   "héroe",
-   "kage",
-   "vagoneta"
-  ],
-  "tamano_px": [
-   235,
-   207
-  ],
-  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
-  "usado_en": "engine/nivel2/surf.js"
  },
  {
   "ruta": "assets/nivel2/poderes/poder_escarabajo.png",

@@ -22,8 +22,8 @@
 .n2r-h{margin:6px 0 2px;font:400 clamp(24px,5.2vw,34px)/1.1 var(--nj-font-display,"Lilita One",system-ui,sans-serif);color:#ffe27a;text-shadow:0 3px 0 #7a4a00,0 0 18px rgba(255,200,60,.45);animation:n2rUp .5s .2s ease-out both}
 .n2r-sub{margin:0 0 6px;color:#b8e8ff;font-size:14px;letter-spacing:.06em;animation:n2rUp .5s .3s ease-out both}
 .n2r-stars{display:flex;justify-content:center;gap:6px;margin:4px 0}
-.n2r-st{width:62px;height:62px;background:url(${IMG}icono_estrella.webp) center/contain no-repeat;filter:grayscale(1) brightness(.6) opacity(.4)}
-.n2r-st.on{filter:drop-shadow(0 0 12px rgba(255,200,60,.85));animation:n2rPop .55s cubic-bezier(.2,1.7,.4,1) both;animation-delay:var(--d,0s)}
+.n2r-st{width:62px;height:62px;background:url(assets/nivel2/recompensas/estrella_apagada.png) center/contain no-repeat,url(${IMG}icono_estrella.webp) center/contain no-repeat;opacity:.85}
+.n2r-st.on{background:url(assets/nivel2/recompensas/estrella_llena.png) center/contain no-repeat,url(${IMG}icono_estrella.webp) center/contain no-repeat;opacity:1;filter:drop-shadow(0 0 12px rgba(255,200,60,.85));animation:n2rPop .55s cubic-bezier(.2,1.7,.4,1) both;animation-delay:var(--d,0s)}
 .n2r-punt{font:400 clamp(34px,8vw,46px)/1 var(--nj-font-display,"Lilita One",system-ui,sans-serif);color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.5);margin:6px 0 2px}
 .n2r-rec{display:inline-block;margin:2px 0 6px;padding:3px 14px;border-radius:99px;background:linear-gradient(#ffd45a,#ff9d2e);color:#3a1d00;font-weight:900;font-size:13px;letter-spacing:.08em;animation:n2rRib .6s var(--d,2s) cubic-bezier(.2,1.6,.4,1) both}
 .n2r-fila{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:8px 0}

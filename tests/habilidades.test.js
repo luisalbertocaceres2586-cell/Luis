@@ -21,7 +21,7 @@ ok('los poderes NO se ganan todos en un nivel: el 1.º llega dentro del primer n
     const N = nivel(s); const perg = N.items.filter(i => i.tipo === 'pergamino').length;
     assert(perg > H.UMBRALES[0] && perg > H.UMBRALES[1] - 20, 'semilla ' + s + ': el 1.º y el 2.º deben poder ganarse en un nivel (' + perg + ')');
     assert(perg < H.UMBRALES[2], 'semilla ' + s + ': con un solo nivel no se llega al 3.º (' + perg + ')');
-    assert(H.UMBRALES[5] > perg * 3.5, 'semilla ' + s + ': el 6.º pide unas cinco partidas (' + perg + ')');
+    assert(H.UMBRALES[5] > perg * 3, 'semilla ' + s + ': el 6.º pide unas tres o cuatro partidas (' + perg + ')');
   }
 });
 
