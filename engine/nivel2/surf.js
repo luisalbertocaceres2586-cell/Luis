@@ -554,7 +554,7 @@
       S.ambPrev = S.amb; S.amb = a; S.ambT = 1; S.vuelo = !!AMBS[a].vuelo; S.laneF = S.ly; S.lane = clamp(Math.round(S.ly), 0, 2);
       if (S.fase === 'tut' || S.t < .5) return;
       S.fade = .55; sonidoOk(); if (window.N2Escenas) N2Escenas.zona(S, a);
-      banner(AMBS[a].n, a === 'cielo' ? '¡Vuelo libre! Mantén ▲ ▼ o arrastra el dedo' : a === 'mina' ? 'Tu vagoneta va sobre rieles · tira de la palanca correcta' : a === 'templo' ? 'El jefe te espera al final' : '', 3.2, '#8fe9ff');
+      banner(AMBS[a].n, a === 'cielo' ? '¡Vuelo libre! Mantén ▲ ▼ o arrastra el dedo' : a === 'mina' ? 'Tu vagoneta va sobre rieles · tira de la palanca correcta' : a === 'templo' ? 'El jefe te espera al final' : '', 3.2, '#8fe9ff'); if (S.banner && AMBS[a].fondo) { S.banner.mundo = AMBS[a].fondo; S.banner.veh = AMBS[a].veh || vehAct(); }
     }
     function fxUpdate(dt) {
       xx('fxUpdate', S, dt);
@@ -1028,6 +1028,7 @@
       cx.save(); cx.globalAlpha = clamp(k, 0, 1); const gr = cx.createLinearGradient(0, 0, W, 0); gr.addColorStop(0, 'rgba(10,6,30,0)'); gr.addColorStop(.2, 'rgba(10,6,30,.82)'); gr.addColorStop(.8, 'rgba(10,6,30,.82)'); gr.addColorStop(1, 'rgba(10,6,30,0)');
       cx.fillStyle = gr; cx.fillRect(0, y - 52, W, 112);
       if (b.s === 'CHECKPOINT') spr('bandera_checkpoint', 0, W / 2 - 190, y + 48, 96);
+      if (b.mundo) { xx('dibMundo', cx, S, b.mundo, W / 2 - 450, y - 42, 176, 98); const vi = b.veh === 'vagoneta' ? 'vagoneta_' + hero + '_rueda' : (b.veh === 'tabla' && hero === 'sakura' && ARTE.tabla_sakura_suelo) ? 'tabla_sakura_suelo' : 'alfombra_' + hero + '_planeo'; spr(vi, S.t * 5, W / 2 + 380, y + 52, altoV(vi, 122) * .62); }
       T(b.s, W / 2, y + 12, 46, b.col, 'center', 8); if (b.sub) T(b.sub, W / 2, y + 46, 20, '#fff', 'center', 4); cx.restore();
     }
 
@@ -1126,7 +1127,7 @@
     // modo: 'tut' (por defecto la primera vez), 'ruta' (sin tutorial) o 'continuar' (desde el último checkpoint)
     const hechoTut = leer(KTUT) || (o.perfil && o.perfil.nivel2 && o.perfil.nivel2.tutorial);
     if (o.debug || /[?&]debug/.test(location.search)) { window.__n2 = () => S; window.__n2puente = puenteTapIdx; }   // ganchos de prueba
-    if (window.N2Extras) { try { X = window.N2Extras.crear({ W, H, X_H, CARR, laneY, clamp, R, RI, pick, daño, msg, pop, chispas, beep, sonidoOk, hecho, pregunta, siguienteGate, T, caja, veh: () => vehAct(), hero, cfg: CONFIG }); } catch (e) { X = null; } }
+    if (window.N2Extras) { try { X = window.N2Extras.crear({ W, H, X_H, CARR, laneY, clamp, R, RI, pick, daño, msg, pop, chispas, beep, sonidoOk, hecho, pregunta, siguienteGate, T, caja, veh: () => vehAct(), hero, arteImg: id => img(id, 0), cfg: CONFIG }); } catch (e) { X = null; } }
     nuevo(o.modo || (hechoTut || o.directo ? 'ruta' : 'tut')); raf = requestAnimationFrame(bucle);
   }
 
