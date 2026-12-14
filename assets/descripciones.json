@@ -22919,5 +22919,198 @@
    "mina",
    "salto"
   ]
+ },
+ "assets/characters/sakura_nivel1/frames/antorcha_idle/antorcha_idle_01": {
+  "nombre": "Sakura (Nivel 1): reposo con antorcha",
+  "descripcion": "Sakura quieta de perfil sosteniendo la antorcha encendida; respira, la cola y la bufanda se mecen y la llama cambia de forma en cada cuadro. Hoja de 10 cuadros, de perfil mirando a la derecha.",
+  "etiquetas": [
+   "sakura",
+   "heroe",
+   "nivel1",
+   "antorcha",
+   "reposo",
+   "idle",
+   "fuego",
+   "cueva",
+   "noche"
+  ],
+  "uso": "Se dibuja en lugar de Sakura normal cuando hay oscuridad (antorcha en mano)."
+ },
+ "assets/characters/sakura_nivel1/frames/antorcha_caminar/antorcha_caminar_01": {
+  "nombre": "Sakura (Nivel 1): caminar con antorcha",
+  "descripcion": "Ciclo de caminata de 10 cuadros con la antorcha en la mano delantera; la llama se inclina hacia atrás y sube y baja con cada paso. Hoja de 10 cuadros, de perfil mirando a la derecha.",
+  "etiquetas": [
+   "sakura",
+   "heroe",
+   "nivel1",
+   "antorcha",
+   "caminar",
+   "walk",
+   "fuego"
+  ],
+  "uso": "Se dibuja en lugar de Sakura normal cuando hay oscuridad (antorcha en mano)."
+ },
+ "assets/characters/sakura_nivel1/frames/antorcha_trote/antorcha_trote_01": {
+  "nombre": "Sakura (Nivel 1): trote con antorcha",
+  "descripcion": "Trote ligero entre caminar y correr, con rodillas altas y la antorcha estable; útil para velocidades medias. Hoja de 10 cuadros, de perfil mirando a la derecha.",
+  "etiquetas": [
+   "sakura",
+   "heroe",
+   "nivel1",
+   "antorcha",
+   "trote",
+   "correr",
+   "fuego"
+  ],
+  "uso": "Se dibuja en lugar de Sakura normal cuando hay oscuridad (antorcha en mano)."
+ },
+ "assets/characters/sakura_nivel1/frames/antorcha_correr/antorcha_correr_01": {
+  "nombre": "Sakura (Nivel 1): correr con antorcha",
+  "descripcion": "Carrera con el torso inclinado y la antorcha firme al frente; la llama se estira hacia atrás con brasas. Hoja de 10 cuadros, de perfil mirando a la derecha.",
+  "etiquetas": [
+   "sakura",
+   "heroe",
+   "nivel1",
+   "antorcha",
+   "correr",
+   "run",
+   "fuego",
+   "velocidad"
+  ],
+  "uso": "Se dibuja en lugar de Sakura normal cuando hay oscuridad (antorcha en mano)."
+ },
+ "assets/characters/sakura_nivel1/frames/antorcha_salto/antorcha_salto_01": {
+  "nombre": "Sakura (Nivel 1): salto con antorcha",
+  "descripcion": "Salto completo con la antorcha en la mano: preparación, impulso, ascenso, cima, caída y aterrizaje; la llama se aplasta al subir y se estira al caer. Hoja de 10 cuadros, de perfil mirando a la derecha.",
+  "etiquetas": [
+   "sakura",
+   "heroe",
+   "nivel1",
+   "antorcha",
+   "salto",
+   "jump",
+   "aire",
+   "fuego"
+  ],
+  "uso": "Se dibuja en lugar de Sakura normal cuando hay oscuridad (antorcha en mano)."
+ },
+ "assets/characters/sakura_nivel1/frames/antorcha_ataque/antorcha_ataque_01": {
+  "nombre": "Sakura (Nivel 1): ataque con la antorcha",
+  "descripcion": "Sakura agita la antorcha como arma: prepara el golpe, barre el aire con un arco de fuego y recupera la postura. Hoja de 10 cuadros, de perfil mirando a la derecha.",
+  "etiquetas": [
+   "sakura",
+   "heroe",
+   "nivel1",
+   "antorcha",
+   "ataque",
+   "fuego",
+   "tajo",
+   "combate"
+  ],
+  "uso": "Se dibuja en lugar de Sakura normal cuando hay oscuridad (antorcha en mano)."
+ },
+ "assets/characters/sakura_nivel1/frames/antorcha_recoger/antorcha_recoger_01": {
+  "nombre": "Sakura (Nivel 1): recoger y encender la antorcha",
+  "descripcion": "Sakura recoge una antorcha apagada del suelo, la levanta, la enciende y la sostiene en alto; después la suelta. Los cuadros con la antorcha apagada sirven para el momento de encenderla. Hoja de 10 cuadros, de perfil mirando a la derecha.",
+  "etiquetas": [
+   "sakura",
+   "heroe",
+   "nivel1",
+   "antorcha",
+   "recoger",
+   "encender",
+   "apagada",
+   "item"
+  ],
+  "uso": "Se dibuja en lugar de Sakura normal cuando hay oscuridad (antorcha en mano)."
+ },
+ "assets/characters/sakura_nivel1/frames/antorcha_acciones/antorcha_acciones_01": {
+  "nombre": "Sakura (Nivel 1): acciones con la antorcha",
+  "descripcion": "Acciones de iluminar: agachada acercando la llama al suelo, antorcha al cielo, al frente, junto a la cara, al suelo, guardada a la espalda y lanzada. Hoja de 10 cuadros, de perfil mirando a la derecha.",
+  "etiquetas": [
+   "sakura",
+   "heroe",
+   "nivel1",
+   "antorcha",
+   "iluminar",
+   "examinar",
+   "cueva",
+   "acertijo"
+  ],
+  "uso": "Se dibuja en lugar de Sakura normal cuando hay oscuridad (antorcha en mano)."
+ },
+ "assets/characters/sakura_nivel1/frames/empujar_ciclo/empujar_ciclo_01": {
+  "nombre": "Sakura (Nivel 1): empujar la carreta (ciclo)",
+  "descripcion": "Ciclo de empuje con las palmas abiertas al frente, cuerpo inclinado y pasos pesados; se dibuja sin carreta, pegada a ella en el juego. Hoja de 10 cuadros, de perfil mirando a la derecha.",
+  "etiquetas": [
+   "sakura",
+   "heroe",
+   "nivel1",
+   "empujar",
+   "carreta",
+   "esfuerzo",
+   "peso"
+  ],
+  "uso": "Se dibuja cuando Sakura empuja una carreta."
+ },
+ "assets/characters/sakura_nivel1/frames/empujar_transicion/empujar_transicion_01": {
+  "nombre": "Sakura (Nivel 1): empujar la carreta (inicio, esfuerzo y fin)",
+  "descripcion": "Cuadros sueltos del empuje: acercarse, apoyar las manos, esfuerzo fuerte con los ojos cerrados, soltar y recuperar el aliento. Hoja de 10 cuadros, de perfil mirando a la derecha.",
+  "etiquetas": [
+   "sakura",
+   "heroe",
+   "nivel1",
+   "empujar",
+   "carreta",
+   "esfuerzo",
+   "transicion"
+  ],
+  "uso": "Se dibuja cuando Sakura empuja una carreta."
+ },
+ "assets/characters/sakura_nivel1/frames/reaccion_dano/reaccion_dano_01": {
+  "nombre": "Sakura (Nivel 1): reacción al golpe",
+  "descripcion": "Secuencia completa de daño sin sangre: sorpresa, golpe, salir despedida, caer, quedar aturdida en el suelo, levantarse y volver a la guardia. Hoja de 10 cuadros, de perfil mirando a la derecha.",
+  "etiquetas": [
+   "sakura",
+   "heroe",
+   "nivel1",
+   "dano",
+   "golpe",
+   "caida",
+   "aturdida",
+   "levantarse"
+  ],
+  "uso": "Reacciones y emociones según lo que pasa en el nivel (susto, aburrimiento, alegría, enfado, daño)."
+ },
+ "assets/characters/sakura_nivel1/frames/movimientos_extra/movimientos_extra_01": {
+  "nombre": "Sakura (Nivel 1): movimientos extra",
+  "descripcion": "Agachada, avance agachada, salto con golpe, patada voladora, patada alta, voltereta, aterrizaje en cuclillas, arrodillada y guardia con grito. Hoja de 10 cuadros, de perfil mirando a la derecha.",
+  "etiquetas": [
+   "sakura",
+   "heroe",
+   "nivel1",
+   "agachar",
+   "patada",
+   "voltereta",
+   "combate",
+   "movimiento"
+  ],
+  "uso": "Reacciones y emociones según lo que pasa en el nivel (susto, aburrimiento, alegría, enfado, daño)."
+ },
+ "assets/characters/sakura_nivel1/frames/emociones/emociones_01": {
+  "nombre": "Sakura (Nivel 1): emociones y reacciones",
+  "descripcion": "Sakura expresiva de perfil: observa agachada, ríe, brinca, mira asombrada hacia arriba, trota atenta, se asusta, piensa, celebra, saluda y cierra los ojos con orgullo. Hoja de 10 cuadros, de perfil mirando a la derecha.",
+  "etiquetas": [
+   "sakura",
+   "heroe",
+   "nivel1",
+   "emocion",
+   "susto",
+   "piensa",
+   "celebra",
+   "saluda",
+   "sorpresa"
+  ],
+  "uso": "Reacciones y emociones según lo que pasa en el nivel (susto, aburrimiento, alegría, enfado, daño)."
  }
 }
