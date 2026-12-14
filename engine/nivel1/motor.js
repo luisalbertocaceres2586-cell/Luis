@@ -151,7 +151,7 @@
     for (let i = 0; i < 26; i++) S.hojas.push({ x: Math.random() * W, y: Math.random() * H, v: 20 + Math.random() * 30, r: Math.random() * 6, s: 5 + Math.random() * 6 });
     oc = document.createElement('canvas'); oc.width = W + 120; oc.height = H + 700; ox = oc.getContext('2d');   // con margen: la cámara vertical desplaza el mundo
     if (S.movil) crearTactil();
-    if (window.N1amb) N1amb.reiniciar(); if (window.N1vida) N1vida.reiniciar();
+    if (window.N1amb) N1amb.reiniciar(); if (window.N1vida) N1vida.reiniciar(); if (window.N1atm) N1atm.reiniciar();
     if (window.N1hab) N1hab.iniciar(S, o);   // cada jugador usa los poderes que se ganó (se guardan en su perfil); ya no se regalan en el desierto
     if (window.N1dir && !nivel2) N1dir.iniciar(S, o);
     if (window.N1guia) { try { N1guia.iniciar(S); } catch (e) {} }   // guía visual de los primeros minutos (guia.js)
@@ -421,7 +421,7 @@
     });
     S.ckp.forEach(c => { if (!c.activo && Math.abs(h.x - c.x) < 70 && h.y >= G - 4) { c.activo = true; S.resp = { x: c.x, y: G }; S.seguro = { x: c.x, y: G }; h.vida = Math.min(S.vidaMax, h.vida + 2); S.luz = 250; S.aviso = { t: 2.2, s: 'PUNTO DE CONTROL · +2 ♥' }; chispas(c.x, G - 120, 24, '#ffd54a'); } });
 
-    N1elem.paso(dt, hb); estaciones(); if (window.N1amb) N1amb.paso(dt); if (window.N1vida) N1vida.paso(dt); if (window.N1exp) { try { N1exp.paso(S, dt); } catch (e) {} }
+    N1elem.paso(dt, hb); estaciones(); if (window.N1amb) N1amb.paso(dt); if (window.N1vida) N1vida.paso(dt); if (window.N1atm) { try { N1atm.paso(dt); } catch (e) {} } if (window.N1exp) { try { N1exp.paso(S, dt); } catch (e) {} }
 
     const cuevaX = N.cueva.x + 120, temploX = N.templo ? N.templo.x + 120 : 1e9, alC = S.nivel2 ? 0 : clamp((h.x - cuevaX) / 360, 0, 1) * (1 - clamp((h.x - temploX) / 360, 0, 1));   // el Templo está al aire libre: vuelve la luz
     S.mezcla += (alC - S.mezcla) * Math.min(1, dt * 3); S.osc = Math.max(S.mezcla, S.mod.noche);
@@ -975,7 +975,7 @@
     if (!S.nivel2 && S.mezcla < .5) S.hojas.forEach(l => { cx.save(); cx.translate(l.x, l.y); cx.rotate(l.r); cx.fillStyle = 'rgba(120,200,90,.75)'; cx.beginPath(); cx.ellipse(0, 0, l.s, l.s * .35, 0, 0, 7); cx.fill(); cx.restore(); });
     if (window.N1prof) N1prof.frente();   // primer plano desenfocado (pasa por delante del héroe)
     if (window.N1cam) N1cam.luces(cx);    // luces aditivas (camara.js)
-    oscuridad(); if (window.N1dir && !S.nivel2) N1dir.encima();
+    oscuridad(); if (window.N1atm && !S.nivel2) { try { N1atm.encima(); } catch (e) {} } if (window.N1dir && !S.nivel2) N1dir.encima();
     S.textos.forEach(t => { cx.globalAlpha = clamp(t.t * 2, 0, 1); etiqueta(t.s, t.x - S.cam, t.y, 22, t.col); }); cx.globalAlpha = 1;
     const v = cx.createRadialGradient(W / 2, H / 2, H * .45, W / 2, H / 2, H * .95); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(10,0,30,.45)'); cx.fillStyle = v; cx.fillRect(-60, -420, W + 120, H + 700);
     if (S.osc > .15) etiquetasAcertijos();
