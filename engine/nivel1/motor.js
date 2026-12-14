@@ -711,7 +711,7 @@
       cx.restore();
     });
   }
-  const DECO = { torioRoto: ['torioRoto', 250], farolFlot: ['farolFlot', 90], pergRunas: ['pergRunas', 150], rocaFlot: ['rocaFlot', 160], hongoLum: ['hongoLum', 120], faroA: ['faroA', 120], faroB: ['faroB', 95], faroC: ['faroC', 100], faroD: ['faroD', 100], brasero: ['brasero', 110], farolColg: ['farolColg', 70], pilarNoche: ['pilarNoche', 90],
+  const DECO = { torioRoto: ['torioRoto', 250], farolFlot: ['farolFlot', 90], pergRunas: ['pergRunas', 150], rocaFlot: ['rocaFlot', 160], hongoLum: ['hongoLum', 120], farolTemplo: ['farolTemplo', 104], faroA: ['faroA', 120], faroB: ['faroB', 95], faroC: ['faroC', 100], faroD: ['faroD', 100], brasero: ['brasero', 110], farolColg: ['farolColg', 70], pilarNoche: ['pilarNoche', 90],
     bambu: ['bambuDeco', 130], toro: ['toro', 110], kitsune: ['kitsune', 110], estandarte: ['estandarte', 100], cristal: ['cristal', 110], hongo: ['hongo', 100], cerezo: ['cerezo', 330], pino: ['pino', 250], rocas: ['rocasMusgo', 180], valla: ['valla', 210], fuente: ['fuente', 150], farolitos: ['farolitos', 190], cartel: ['cartel', 115], helechos: ['helechos', 200],
     columna: ['columna', 140], hongoGigante: ['hongoGigante', 150], floresLuz: ['floresLuz', 120], altar: ['altar', 130], arco: ['arco', 270], paredMineral: ['paredMineral', 150], cristalesTecho: ['cristalesTecho', 150], raices: ['raices', 170] };
   // flotan a cierta altura sobre el suelo: [altura, vaivén]
@@ -730,7 +730,7 @@
   function decorado(capa) {
     S.N.deco.forEach(d => {
       if (d.roto) return;
-      if (d.capa !== capa || d.x < S.cam - 300 || d.x > S.cam + W + 300) return; const q = DECO[d.tipo]; if (!q) return; const im = img[q[0]]; if (!im) return; const w = q[1], hh = im.height * w / im.width, x = d.x - S.cam;
+      if (d.capa !== capa || d.x < S.cam - 300 || d.x > S.cam + W + 300) return; if (window.N1des && N1des.dibujarDeco(d, d.x - S.cam, capa)) return; const q = DECO[d.tipo]; if (!q) return; const im = img[q[0]]; if (!im) return; const w = q[1], hh = im.height * w / im.width, x = d.x - S.cam;
       cx.globalAlpha = capa === 'frente' && Math.abs(d.x - S.h.x) < 170 ? .35 : 1;
       const T = !d.techo && window.N1amb ? N1amb.pose(d, hh) : null; if (T) { cx.save(); cx.translate(x, T.py); cx.rotate(T.rot); cx.scale(1, T.sy); cx.translate(-x, -T.py); }
       if (d.techo) sprite(im, x - w / 2, -4, w, hh);

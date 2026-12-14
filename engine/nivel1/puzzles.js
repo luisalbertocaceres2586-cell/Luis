@@ -92,6 +92,7 @@
     // cajas: se levantan sobre las placas, caen si no hay suelo, se rompen y reaparecen
     Q.cajas.forEach(c => {
       if (c.x0 === undefined) { c.x0 = c.x; c.lift = 0; c.cy = 0; c.vy = 0; c.a = 1; c.sinApoyo = 0; c.estado = 'ok'; }
+      if (window.N1des && N1des.cajaPaso(c, dt, s)) return;   // espada: se daña y se rompe (E la repara)
       if (c.estado === 'cae') { c.vy += 1700 * dt; c.cy += c.vy * dt; c.rot = (c.rot || 0) + dt * 4 * (c.dirCae || 1); if (c.cy > 300) { c.estado = 'rota'; c.rt = 1.3; fx('fx_humo', c.x, G + 40, 190, .9, { add: false, s0: .5, s1: 1.2 }); s.shake = .15; } return; }
       if (c.estado === 'rota') { c.rt -= dt; if (c.rt <= 0) { c.estado = 'ok'; c.x = c.x0; c.cy = 0; c.vy = 0; c.rot = 0; c.lift = 0; c.a = 0; c.sinApoyo = 0; fx('fx_aterriza', c.x, G, 170, .6, { add: false, s0: .5, s1: 1 }); } return; }
       c.a = Math.min(1, c.a + dt * 3);
@@ -169,7 +170,7 @@
   };
 
   P.alReaparecer = function () {   // las cajas caídas vuelven a su sitio; lo resuelto se queda resuelto
-    const s = S(); if (!s || !s.N._p) return; s.N._p.cajas.forEach(c => { if (c.estado === 'cae' || c.estado === 'rota') { c.estado = 'ok'; c.x = c.x0; c.cy = 0; c.vy = 0; c.rot = 0; c.lift = 0; c.sinApoyo = 0; } });
+    const s = S(); if (!s || !s.N._p) return; s.N._p.cajas.forEach(c => { if (window.N1des) N1des.cajaReset(c); if (c.estado === 'cae' || c.estado === 'rota') { c.estado = 'ok'; c.x = c.x0; c.cy = 0; c.vy = 0; c.rot = 0; c.lift = 0; c.sinApoyo = 0; } });
   };
 
   // ---------- empujar cajas / pararse encima ----------
@@ -212,6 +213,7 @@
     void ho; void hn;
   }
   function dibujarCaja(c, s) {
+    if (window.N1des && N1des.dibujarCaja(c, s)) return;
     if (c.estado === 'rota') { const a = clamp(c.rt, 0, 1); dib('caja_rota', c.x - s.cam, G + 4, 120, { a }); return; }
     const x = c.x - s.cam, n = c.peso >= 2 ? 'caja_piedra' : 'caja_madera', m = im[n]; if (!m) return;
     const w = c.w + 18, hh = m.height * w / m.width, y = G - c.lift + (c.cy || 0) + 4, cc = cx();

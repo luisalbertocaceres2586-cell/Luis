@@ -22,13 +22,13 @@
     farolitos: { amp: .09, imp: 1.0, piv: 'colgar', par: 'chispa', viento: .16 }, estandarte: { amp: .08, imp: 1.0, piv: 'colgar', par: 'chispa', viento: .35 },
     cartel: { amp: .05, imp: 1.0, piv: 'base', par: 'hoja', viento: 0 }, valla: { amp: .012, imp: .8, piv: 'base', par: 'hoja', viento: 0 },
     rocas: { amp: 0, imp: .8, piv: 'base', par: 'chispa', viento: 0 }, toro: { amp: 0, imp: .8, piv: 'base', par: 'chispa', viento: 0 },
-    kitsune: { amp: 0, imp: .8, piv: 'base', par: 'chispa', viento: 0 }, fuente: { amp: 0, imp: .8, piv: 'base', par: 'agua', viento: 0 }
+    farolTemplo: { amp: .012, imp: .8, piv: 'base', par: 'chispa', viento: 0 }, kitsune: { amp: 0, imp: .8, piv: 'base', par: 'chispa', viento: 0 }, fuente: { amp: 0, imp: .8, piv: 'base', par: 'agua', viento: 0 }
   };
   const COL = { hoja: ['#8fd14f', '#5fae3a', '#a6d13f'], petalo: ['#ff8fb8', '#ffc2d8', '#ffe1ec'], luci: ['#b5f23d', '#e8ff7a'], agua: ['#8fe3ff', '#c9f3ff', '#5ccbf0'], chispa: ['#ffe27a', '#fff3b8', '#ffd54a'] };
   let petalos = [];
   const BRILLA = { cristal: .5, hongo: .45, hongoGigante: .6, floresLuz: .5, cristalesTecho: .5 };   // decorados luminosos de la cueva (altura relativa del brillo)
 
-  function dim(d) { const q = core.DECO && core.DECO[d.tipo]; if (!q) return null; const im = img[q[0]]; if (!im) return null; const w = q[1]; return { w, hh: im.height * w / im.width }; }
+  function dim(d) { const z = window.N1des && N1des.dim(d); if (z) return z; const q = core.DECO && core.DECO[d.tipo]; if (!q) return null; const im = img[q[0]]; if (!im) return null; const w = q[1]; return { w, hh: im.height * w / im.width }; }
   function caja(d, t) { const m = dim(d); if (!m) return null; return rect(d.x - m.w * .4, (d.techo ? 0 : G + 4 - m.hh), m.w * .8, m.hh); }
   function soltar(tipo, x, y, n, vx) {
     const cols = COL[tipo] || COL.hoja;
@@ -42,7 +42,12 @@
     for (let k = 0; k < n; k++) s.items.push({ x: d.x + (k - (n - 1) / 2) * 48, y: G - 74 - (k % 2) * 22, tipo: 'pergamino', tomado: false });
     core.texto(d.x, top - 10, 'TESORO!', '#ffe27a'); s.aviso = { t: 1.6, s: 'SECRETO ENCONTRADO' }; try { window.N1sfx && N1sfx.nota(12); } catch (e) {}
   }
+  function premioRotura(d) {   // lo que suelta un decorado rompible al quedar destruido del todo
+    const s = S(); if (!s) return; if (d.drop || d.premio) { abrir(d); d.abierto = true; } else if (Math.random() < .55) s.items.push({ x: d.x, y: G - 70, tipo: 'pergamino', tomado: false });
+  }
+  A.premioRotura = premioRotura;
   function romperDecor(d, fuerte) {
+    if (d.des && window.N1des) { N1des.golpeDeco(d, 1); return; }   // vallas, carteles y faroles: se rompen poco a poco (destruccion.js)
     const s = S(); if (!s || d.roto) return; d.roto = true; const m = dim(d); const y = G - (m ? m.hh * .45 : 50);
     core.chispas(d.x, y, fuerte ? 18 : 10, '#d8c08a'); core.chispas(d.x, y - 10, 8, '#8fd14f'); core.texto(d.x, y - 40, fuerte ? 'CRASH!' : 'TOC!', '#ffe27a');
     s.shake = Math.max(s.shake || 0, fuerte ? .08 : .03);
@@ -138,8 +143,9 @@
       if (e.golpe <= 0 && tj && cruza(tj, caja(d))) {     // un tajo
         e.golpe = .42; e.v += (h.dir > 0 ? 1 : -1) * 3.8 * m.imp; soltar(m.par, d.x, G - dm.hh * .55, m.par === 'luci' ? 12 : 14, h.dir);
         if (m.par === 'chispa') core.chispas(d.x, G - dm.hh * .5, 7, '#cfd6ff'); if (m.par === 'agua') core.chispas(d.x, G - dm.hh * .45, 8, '#8fe3ff');
+        if (window.N1des) N1des.golpeDeco(d, h.dir);
         if (d.premio && !d.abierto) abrir(d);
-        if (d.rompible && !d.roto) romperDecor(d, true);
+        if (d.rompible && !d.roto && !d.des) romperDecor(d, true);
         if (d.oculto && !d.abierto) abrir(d);
       }
       if (!d.roto && (d.rompible || d.oculto) && s.shur) s.shur.forEach(q => { if (q.golpe || q.obj) return; const b = rect(q.x - 16, q.y - 16, 32, 32); if (cruza(b, caja(d))) { q.golpe = true; q.t = 0; if (d.oculto && !d.abierto) abrir(d); if (d.rompible) romperDecor(d, false); else { e.v += (q.vx > 0 ? 1 : -1) * 2.2; soltar(m.par, d.x, G - dm.hh * .5, 6, q.vx > 0 ? 1 : -1); } } });
