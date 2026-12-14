@@ -23288,5 +23288,112 @@
    "grieta",
    "turquesa"
   ]
+ },
+ "assets/characters/sakura_nivel1/frames/antorcha_dash_a/antorcha_dash_a_01": {
+  "nombre": "Sakura (Nivel 1): dash, deslizar y kunai con antorcha (a)",
+  "descripcion": "Sakura con la antorcha encendida: agachada, impulso, dash con estela de fuego, frenado con polvo, deslizamiento por el suelo y lanzamiento de kunai. Hoja de 10 cuadros, de perfil mirando a la derecha.",
+  "etiquetas": [
+   "sakura",
+   "heroe",
+   "nivel1",
+   "antorcha",
+   "dash",
+   "deslizar",
+   "kunai",
+   "agachada"
+  ],
+  "uso": "Se dibuja en lugar de Sakura normal cuando hay oscuridad (antorcha en mano)."
+ },
+ "assets/characters/sakura_nivel1/frames/antorcha_dash_b/antorcha_dash_b_01": {
+  "nombre": "Sakura (Nivel 1): dash, deslizar y kunai con antorcha (b)",
+  "descripcion": "Segunda versión de la hoja anterior, con pequeñas variaciones de pose; sirve para alternar y que el movimiento no se vea repetido. Hoja de 10 cuadros, de perfil mirando a la derecha.",
+  "etiquetas": [
+   "sakura",
+   "heroe",
+   "nivel1",
+   "antorcha",
+   "dash",
+   "deslizar",
+   "kunai",
+   "agachada"
+  ],
+  "uso": "Se dibuja en lugar de Sakura normal cuando hay oscuridad (antorcha en mano)."
+ },
+ "assets/characters/sakura_nivel1/frames/antorcha_aire_a/antorcha_aire_a_01": {
+  "nombre": "Sakura (Nivel 1): salto y planeo con antorcha (a)",
+  "descripcion": "Despegue sobre una pierna, ascenso con la rodilla arriba y la antorcha en alto, y planeo con los brazos abiertos. Hoja de 10 cuadros, de perfil mirando a la derecha.",
+  "etiquetas": [
+   "sakura",
+   "heroe",
+   "nivel1",
+   "antorcha",
+   "salto",
+   "planeo",
+   "aire"
+  ],
+  "uso": "Se dibuja en lugar de Sakura normal cuando hay oscuridad (antorcha en mano)."
+ },
+ "assets/characters/sakura_nivel1/frames/antorcha_aire_pared/antorcha_aire_pared_01": {
+  "nombre": "Sakura (Nivel 1): pared y planeo con antorcha",
+  "descripcion": "Alcanza algo arriba, sube con la antorcha en alto, se agarra de un poste o pared (cuadro 6) y planea con los brazos abiertos. Hoja de 10 cuadros, de perfil mirando a la derecha.",
+  "etiquetas": [
+   "sakura",
+   "heroe",
+   "nivel1",
+   "antorcha",
+   "pared",
+   "poste",
+   "planeo",
+   "aire"
+  ],
+  "uso": "Se dibuja en lugar de Sakura normal cuando hay oscuridad (antorcha en mano)."
+ },
+ "assets/characters/sakura_nivel1/frames/antorcha_aire_b/antorcha_aire_b_01": {
+  "nombre": "Sakura (Nivel 1): salto largo y aterrizaje con antorcha (b)",
+  "descripcion": "Despegue, ascenso, brazos abiertos en el aire, descenso y aterrizaje en cuclillas con la antorcha en alto. Hoja de 10 cuadros, de perfil mirando a la derecha.",
+  "etiquetas": [
+   "sakura",
+   "heroe",
+   "nivel1",
+   "antorcha",
+   "salto",
+   "aterrizaje",
+   "aire"
+  ],
+  "uso": "Se dibuja en lugar de Sakura normal cuando hay oscuridad (antorcha en mano)."
+ },
+ "assets/characters/sakura_nivel1/frames/sentada/sentada_01": {
+  "nombre": "Sakura (Nivel 1): sentada, aburrida y dormida",
+  "descripcion": "Sakura se sienta abrazando las rodillas, cruza las piernas, apoya la mejilla en la mano, bosteza, cabecea, se acuesta a dormir y se levanta. Hoja de 10 cuadros, de perfil mirando a la derecha.",
+  "etiquetas": [
+   "sakura",
+   "heroe",
+   "nivel1",
+   "sentada",
+   "aburrida",
+   "dormir",
+   "bostezo",
+   "levantarse",
+   "descanso"
+  ],
+  "uso": "Reacciones y emociones según lo que pasa en el nivel (susto, aburrimiento, alegría, enfado, daño)."
+ },
+ "assets/characters/sakura_nivel1/frames/camara/camara_01": {
+  "nombre": "Sakura (Nivel 1): expresiones mirando a la cámara",
+  "descripcion": "Sakura de frente, muy expresiva: brava señalando, detente, regaño con el dedo, pensativa, brazos cruzados enojada, risa, encogida de hombros, susto con las manos en las mejillas, triste y preocupada, y enojada otra vez. Hoja de 10 cuadros, de frente.",
+  "etiquetas": [
+   "sakura",
+   "heroe",
+   "nivel1",
+   "frente",
+   "enojada",
+   "molesta",
+   "risa",
+   "susto",
+   "triste",
+   "pensativa",
+   "camara"
+  ],
+  "uso": "Reacciones y emociones según lo que pasa en el nivel (susto, aburrimiento, alegría, enfado, daño)."
  }
 }

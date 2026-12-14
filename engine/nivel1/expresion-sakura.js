@@ -4,9 +4,10 @@
  *   · ANTORCHA  (cuando hay oscuridad, S.osc > .2): idle, caminar, trotar, correr, saltar, atacar con fuego. La llama VIVE en el dibujo
  *     (10 formas distintas por animación) y el motor le suma un resplandor que parpadea y una luz propia en la oscuridad.
  *   · EMPUJE    (h.empuja): se apoya en la carreta, empuja con esfuerzo, se atasca y suelta.
- *   · EXPRESIONES: alegría al acertar, enfado al fallar (más fuerte si falla seguido), susto ante abismos y pinchos, sorpresa ante un enemigo,
- *     saludo a los maestros, pensar ante un reto, observar el estanque, aburrimiento si no se toca nada (mira arriba → piensa → se agacha → se
- *     arrodilla con «zZ»), cansancio con poca vida, aterrizaje fuerte, daño y derrota.
+ *   · EXPRESIONES: alegría al acertar, enfado al fallar (si falla seguido se vuelve hacia la cámara: brava, regaña, cruza los brazos, se rinde),
+ *     susto ante abismos y pinchos, sorpresa ante un enemigo, saludo a los maestros, pensar ante un reto, observar el estanque, cansancio con poca vida,
+ *     aterrizaje fuerte, daño y derrota. Sin tocar nada: mira arriba → piensa → se encoge de hombros → se sienta → se aburre → bosteza → cabecea →
+ *     se duerme 💤; al volver el jugador se levanta, se vuelve hacia la cámara y se enoja (1,6 s sin mover: congelada()).
  *
  * motor.js solo llama a N1exp.iniciar / paso / elegir / emote. Si algo falla (manifiesto, imágenes), elegir() devuelve null y el motor
  * dibuja a Sakura de siempre: nada se rompe. Se carga por grupos y solo cuando hace falta (antorcha cerca de la cueva, empuje cerca de una
@@ -23,14 +24,16 @@
 
   const BASE = 'assets/characters/sakura_nivel1/';
   const GRUPOS = {
-    antorcha: ['antorcha_idle', 'antorcha_caminar', 'antorcha_trote', 'antorcha_correr', 'antorcha_salto', 'antorcha_ataque', 'antorcha_recoger', 'antorcha_acciones'],
+    antorcha: ['antorcha_idle', 'antorcha_caminar', 'antorcha_trote', 'antorcha_correr', 'antorcha_salto', 'antorcha_ataque', 'antorcha_recoger', 'antorcha_acciones', 'antorcha_dash_a', 'antorcha_dash_b', 'antorcha_aire_a', 'antorcha_aire_pared', 'antorcha_aire_b'],
     empuje: ['empujar_ciclo', 'empujar_transicion'],
-    expresion: ['reaccion_dano', 'movimientos_extra', 'emociones']
+    expresion: ['reaccion_dano', 'movimientos_extra', 'emociones', 'sentada', 'camara']
   };
   const CALMA_VX = 40;       // por debajo de esta velocidad se considera «quieta»
   const PRIO = { aburre: 0, ctx: 1, evento: 2, fuerte: 3 };
+  // aburrimiento (segundos quieta): 5 mira arriba · 9 piensa · 12 se encoge de hombros · 14,5 se sienta · 18 · 23 mejilla en la mano · 27 bosteza · 31 cabecea · 37 duerme
+  const T_SENTADA = 14.5, T_DUERME = 37, T_DESPIERTA = 1.6;
 
-  let MAN = null, TAB = null, ex = null, S0 = null, apagado = false;
+  let MAN = null, TAB = null, ex = null, S0 = null, apagado = false, escuchando = false;
 
   // ------------------------------------------------------------------ utilidades puras
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -45,7 +48,7 @@
     return {
       t0: 0, ti: 0, cuenta: 0, nombrePrev: '', nombreT: 0, seq: null, emote: null,
       ac: 0, er: 0, racha: 0, ultErr: -99, perg: 0, ckp: 0, enc: 0, vida: null, vyMax: 0, enAire: false, empPrev: false, empIni: -99, empFin: -99,
-      hurtPrev: false, oscPrev: 0, teniaAntorcha: false, ceremonia: false, saludados: {}, vioEnemigo: false, ctx: '', ctxT: -9, cargaT: -9, cargados: {}
+      hurtPrev: false, oscPrev: 0, congelaHasta: 0, entrada: false, teniaAntorcha: false, ceremonia: false, saludados: {}, vioEnemigo: false, ctx: '', ctxT: -9, cargaT: -9, cargados: {}
     };
   }
 
@@ -65,17 +68,30 @@
     const E = ex, h = S.h, N = S.N || {};
     const calma = h.suelo && Math.abs(h.vx) < CALMA_VX && !(h.atk > 0) && !(h.kunaiT > 0) && !(h.aturdido > 0) && !(h.muerto > 0) && !h.empuja;
     // —— tiempo sin hacer nada (aburrimiento)
+    const tiAnt = E.ti;
     if (calma && !S.fin) E.ti += dt; else E.ti = 0;
+    if ((E.ctx === 'enemigo' || E.ctx === 'pincho' || E.ctx === 'abismo') && E.ti > 4) E.ti = 4;          // ante un peligro no se sienta ni se duerme
+    // —— volvió el jugador: si estaba sentada se levanta; si dormía, se levanta, se vuelve hacia la cámara y se enoja (el juego la deja quieta un momento)
+    if (tiAnt >= T_SENTADA && (E.ti === 0 || E.entrada) && !S.fin) {
+      if (tiAnt >= T_DUERME) {
+        E.congelaHasta = S.t + T_DESPIERTA;
+        jugar(E, S, [['sentada', 'apoya_manos_levantarse'], ['sentada', 'se_levanta'], ['camara', 'brava_senala'], ['camara', 'brazos_cruzados']], T_DESPIERTA / 4, PRIO.fuerte, '💢', false);
+      } else jugar(E, S, [['sentada', 'se_levanta']], .32, PRIO.evento, null, false);
+      E.ti = 0;
+    }
+    E.entrada = false;
     // —— aterrizaje fuerte
     if (!h.suelo) { E.enAire = true; E.vyMax = Math.max(E.vyMax, h.vy); }
     else if (E.enAire) { E.enAire = false; if (E.vyMax > 1000 && Math.abs(h.vx) < 150) jugar(E, S, [['movimientos_extra', 'aterriza_cuclillas']], .34, PRIO.evento, null, false); E.vyMax = 0; }
     // —— acierto / error
-    if (S.aciertos > E.ac) { E.ac = S.aciertos; E.racha = 0; jugar(E, S, conAntorcha(S, [['emociones', E.ac % 2 ? 'celebra' : 'rie_puno'], ['emociones', 'celebra']], [['antorcha_acciones', 'alza_al_cielo'], ['antorcha_acciones', 'mira_arriba_alza']]), .55, PRIO.fuerte, '✨', false); }
+    if (S.aciertos > E.ac) { E.ac = S.aciertos; E.racha = 0; jugar(E, S, conAntorcha(S, E.ac % 3 === 0 ? [['camara', 'rie_ojos_cerrados'], ['emociones', 'celebra']] : [['emociones', E.ac % 2 ? 'celebra' : 'rie_puno'], ['emociones', 'celebra']], [['antorcha_acciones', 'alza_al_cielo'], ['antorcha_acciones', 'mira_arriba_alza']]), .55, PRIO.fuerte, '✨', false); }
     if (S.errores > E.er) {
       E.er = S.errores; E.racha = (S.t - E.ultErr < 25) ? E.racha + 1 : 1; E.ultErr = S.t;
-      if (E.racha === 1) jugar(E, S, conAntorcha(S, [['movimientos_extra', 'guardia_grito']], [['antorcha_acciones', 'examina_cerca']]), .95, PRIO.fuerte, '💢', false);                         // molesta
-      else if (E.racha === 2) { jugar(E, S, conAntorcha(S, [['movimientos_extra', 'guardia_grito'], ['emociones', 'ojos_cerrados'], ['movimientos_extra', 'guardia_grito']], [['antorcha_acciones', 'examina_cerca'], ['antorcha_acciones', 'ilumina_suelo'], ['antorcha_acciones', 'examina_cerca']]), .6, PRIO.fuerte, '💢', false); }   // brava
-      else jugar(E, S, conAntorcha(S, [['movimientos_extra', 'arrodillada'], ['movimientos_extra', 'arrodillada']], [['antorcha_acciones', 'agachada_ilumina_suelo'], ['antorcha_acciones', 'ilumina_suelo']]), .9, PRIO.fuerte, '💧', false);                                              // desanimada
+      // 1.er fallo: molesta (de perfil) · 2.º seguido: brava, señala a la cámara · 3.º: regaña y cruza los brazos · 4.º+: se rinde, triste
+      if (E.racha === 1) jugar(E, S, conAntorcha(S, [['movimientos_extra', 'guardia_grito']], [['antorcha_acciones', 'examina_cerca']]), .95, PRIO.fuerte, '💢', false);
+      else if (E.racha === 2) jugar(E, S, conAntorcha(S, [['camara', 'brava_senala'], ['camara', 'brava_senala_2'], ['movimientos_extra', 'guardia_grito']], [['antorcha_acciones', 'examina_cerca'], ['antorcha_acciones', 'ilumina_suelo'], ['antorcha_acciones', 'examina_cerca']]), .5, PRIO.fuerte, '💢', false);
+      else if (E.racha === 3) jugar(E, S, conAntorcha(S, [['camara', 'regana_dedo'], ['camara', 'brazos_cruzados'], ['camara', 'brazos_cruzados']], [['antorcha_acciones', 'examina_cerca'], ['antorcha_acciones', 'ilumina_suelo']]), .5, PRIO.fuerte, '💢', false);
+      else jugar(E, S, conAntorcha(S, [['camara', 'triste_preocupada'], ['camara', 'triste_preocupada'], ['movimientos_extra', 'arrodillada']], [['antorcha_acciones', 'agachada_ilumina_suelo'], ['antorcha_acciones', 'ilumina_suelo']]), .8, PRIO.fuerte, '💧', false);
     }
     // —— pergaminos y puntos de control
     if ((S.pergaminos || 0) > E.perg) { E.perg = S.pergaminos; jugar(E, S, conAntorcha(S, [['emociones', 'rie_puno']], [['antorcha_acciones', 'alza_al_cielo']]), .7, PRIO.evento, '✨', false); }
@@ -83,7 +99,7 @@
     if (nck > E.ckp) { E.ckp = nck; jugar(E, S, conAntorcha(S, [['emociones', 'saluda'], ['emociones', 'celebra']], [['antorcha_acciones', 'alza_al_cielo']]), .6, PRIO.evento, '♥', false); }
     // —— daño: al terminar, se recompone
     const herida = h.aturdido > 0;
-    if (E.hurtPrev && !herida && !(h.muerto > 0) && h.suelo) jugar(E, S, [['reaccion_dano', 'se_endereza'], ['reaccion_dano', 'guardia']], .35, PRIO.evento, null, true);
+    if (E.hurtPrev && !herida && !(h.muerto > 0) && h.suelo) jugar(E, S, [['camara', 'susto_manos_mejillas'], ['reaccion_dano', 'se_endereza'], ['reaccion_dano', 'guardia']], .3, PRIO.evento, null, true);
     if (herida && !E.hurtPrev) ponerEmote(E, S, '❗', .9);
     E.hurtPrev = herida;
     // —— antorcha: aparece / se guarda con el cambio de luz
@@ -138,14 +154,14 @@
   function decidir(S, h, name, progress) {
     const E = ex; if (!E) return null;
     const t = S.t, calma = Math.abs(h.vx) < CALMA_VX;
-    const pose = (hoja, nombre, extra) => { const i = idx(hoja, nombre); return i < 0 ? null : Object.assign({ hoja, i, llama: hoja.indexOf('antorcha') === 0 }, extra); };
+    const pose = (hoja, nombre, extra) => { const i = idx(hoja, nombre); return i < 0 ? null : Object.assign({ hoja, i, llama: hoja.indexOf('antorcha') === 0, frontal: hoja === 'camara' }, extra); };
     const porProg = (hoja, nombres) => { const k = clamp(Math.floor(clamp(progress === undefined ? 0 : progress, 0, .9999) * nombres.length), 0, nombres.length - 1); return pose(hoja, nombres[k]); };
     const antorcha = S.osc > .2;
 
     // 1) estados fuertes
     if (name === 'death') return porProg('reaccion_dano', ['recibe_golpe', 'despedida', 'en_el_aire', 'cae', 'aturdida_suelo']);
     if (name === 'hurt') return porProg('reaccion_dano', ['recibe_golpe', 'despedida']);
-    if (name === 'win') return pose('emociones', ['celebra', 'rie_puno', 'celebra', 'saluda'][Math.floor(t * 4) % 4]);
+    if (name === 'win') { const k = Math.floor(t * 3) % 4; return k === 2 ? pose('camara', 'rie_ojos_cerrados') : pose('emociones', ['celebra', 'rie_puno', '', 'saluda'][k]); }
     if (name === 'idle' || name === 'walk' || name === 'run') {
       // 2) empujando la carreta
       if (h.empuja && h.suelo) {
@@ -170,10 +186,20 @@
       }
       if (name === 'walk') return fv < 120 ? { hoja: 'antorcha_caminar', i: ciclo(10, 12, t), llama: true } : { hoja: 'antorcha_trote', i: ciclo(10, 14, t), llama: true };
       if (name === 'run') return { hoja: 'antorcha_correr', i: ciclo(10, 16, t), llama: true };
-      if (name === 'jump_rise') { const dt = t - E.nombreT; return { hoja: 'antorcha_salto', i: dt < .07 ? 2 : h.vy < -420 ? 3 : h.vy < -180 ? 4 : 5, llama: true }; }
-      if (name === 'jump_fall') return { hoja: 'antorcha_salto', i: h.vy < 150 ? 5 : 6, llama: true };
-      if (name === 'fall') return { hoja: 'antorcha_salto', i: 7, llama: true };
-      if (name === 'land') return { hoja: 'antorcha_salto', i: t - E.nombreT < .09 ? 8 : 9, llama: true };
+      // salto y caída: las hojas A/B dan más cuadros y se ve más fluido
+      if (name === 'jump_rise') { const dt = t - E.nombreT; return { hoja: 'antorcha_aire_a', i: dt < .07 ? 0 : h.vy < -420 ? 2 : h.vy < -180 ? 3 : 4, llama: true }; }
+      if (name === 'jump_fall') return h.vy < 150 ? { hoja: 'antorcha_aire_b', i: 4, llama: true } : { hoja: 'antorcha_aire_b', i: h.vy < 350 ? 5 : 6, llama: true };
+      if (name === 'fall') return { hoja: 'antorcha_aire_b', i: 7, llama: true };
+      if (name === 'land') return { hoja: 'antorcha_aire_b', i: t - E.nombreT < .09 ? 8 : 9, llama: true };
+      // planeo, pared y poste
+      if (name === 'glide_start') return { hoja: 'antorcha_aire_a', i: 5, llama: true };
+      if (name === 'glide') return { hoja: 'antorcha_aire_pared', i: 6 + ciclo(4, 8, t), llama: true };
+      if (name === 'wall_grab' || name === 'wall_slide' || name === 'wall_climb') return { hoja: 'antorcha_aire_pared', i: 5, llama: true };
+      if (name === 'wall_jump') return { hoja: 'antorcha_aire_a', i: 1, llama: true };
+      // dash, deslizar y kunai
+      if (name === 'slide') return h.suelo ? { hoja: 'antorcha_dash_a', i: (progress || 0) < .6 ? 6 : 7, llama: true } : { hoja: 'antorcha_dash_a', i: (progress || 0) < .5 ? 2 : 3, llama: true };
+      if (name === 'dash') return { hoja: 'antorcha_dash_a', i: 4, llama: true };
+      if (name === 'kunai') return { hoja: 'antorcha_dash_b', i: (progress || 0) < .5 ? 8 : 9, llama: true };
       if (name === 'melee') { const k = clamp(Math.floor(clamp(progress === undefined ? 0 : progress, 0, .9999) * 10), 0, 9); return { hoja: 'antorcha_ataque', i: k, llama: true, sinArco: true }; }
       return null;
     }
@@ -186,11 +212,18 @@
       if (E.ctx === 'enemigo') return pose('reaccion_dano', 'guardia');
       if (E.ctx === 'estanque' && E.ti > .8) return pose('emociones', 'observa_agachada');
       if (E.ctx === 'reto' && E.ti > 2) return pose('emociones', 'piensa');
-      if (E.ti > 5) {
-        if (E.ti < 9) return pose('emociones', 'mira_arriba');
-        if (E.ti < 13) return pose('emociones', 'piensa');
-        if (E.ti < 18) return pose('emociones', 'observa_agachada');
-        return pose('movimientos_extra', Math.floor(t * 1.2) % 2 ? 'agachada_quieta' : 'arrodillada');
+      if (E.ctx === 'reto' && E.ti > 6) return pose('camara', 'mano_barbilla');
+      const ti = E.ti;
+      if (ti > 5) {
+        if (ti < 9) return pose('emociones', 'mira_arriba');
+        if (ti < 12) return pose('emociones', 'piensa');
+        if (ti < 14.5) return pose('camara', 'encoge_hombros');
+        if (ti < 18) return pose('sentada', 'sienta_abraza');
+        if (ti < 23) return pose('sentada', 'sentada_neutral');
+        if (ti < 27) return pose('sentada', 'aburrida_mano_mejilla');
+        if (ti < 31) return pose('sentada', 'bosteza');
+        if (ti < T_DUERME) return pose('sentada', Math.floor(t * .8) % 2 ? 'dormita_cabeza_baja' : 'cabecea');
+        return pose('sentada', 'durmiendo_acostada');
       }
     }
     return null;
@@ -202,8 +235,9 @@
     if (E.emote && E.emote.hasta > S.t) return E.emote;
     const h = S.h, antorcha = S.osc > .2;
     if (h.suelo && Math.abs(h.vx) < CALMA_VX) {
-      if (E.ti > 20) return { txt: '💤', ini: 0 };
-      if (E.ti > 9 && E.ti < 13 && !antorcha) return { txt: '…', ini: 0 };
+      if (E.ti > 31 && !antorcha) return { txt: '💤', ini: 0 };
+      if (E.ti > 20 && E.ti <= 31 && !antorcha) return { txt: '…', ini: 0 };
+      if (E.ti > 12 && E.ti < 14.5 && !antorcha) return { txt: '…', ini: 0 };
       if (E.ctx === 'abismo' || E.ctx === 'pincho') return { txt: '❗', ini: 0 };
       if (E.ctx === 'reto' && E.ti > 2) return { txt: '❓', ini: 0 };
       if (E.ctx === 'estanque' && E.ti > .8) return { txt: '💧', ini: 0 };
@@ -234,10 +268,15 @@
     if (!ex || !TAB || apagado) return null;
     if (name !== ex.nombrePrev) { ex.nombrePrev = name; ex.nombreT = S.t; }
     const d = decidir(S, h, name, progress); if (!d) return null;
+    if (d.frontal && Math.abs(h.vx) > CALMA_VX * 2) return null;       // de frente solo si está parada: corriendo se vería rara
     if (!hojaLista(d.hoja)) return null;
     const f = TAB[d.hoja][d.i]; if (!f) return null;
-    return { im: f.im, w: f.w, h: f.h, ax: f.ax, ay: f.ay, llama: d.llama ? f.llama || null : null, sinArco: !!d.sinArco, hoja: d.hoja, nombre: f.nombre };
+    return { im: f.im, w: f.w, h: f.h, ax: f.ax, ay: f.ay, llama: d.llama ? f.llama || null : null, sinArco: !!d.sinArco, frontal: !!d.frontal, hoja: d.hoja, nombre: f.nombre };
   }
+
+  /** true mientras Sakura se despierta enojada: el motor ignora izquierda/derecha/salto ese momento (1,6 s). */
+  function congelada(S) { return !!ex && !!S && S.t < ex.congelaHasta; }
+  function alEntrar() { if (ex) ex.entrada = true; }
 
   // ------------------------------------------------------------------ arranque
   function cargarManifiesto(cb) {
@@ -252,6 +291,7 @@
     apagado = typeof location !== 'undefined' && /[?&]expresion=0/.test(location.search);
     if (apagado || !S || S.heroeId === 'kage') return;     // Antarez (kage) usa su propio arte
     ex = nuevoEstado(); ex.t0 = S.t || 0;
+    if (typeof addEventListener === 'function' && !escuchando) { escuchando = true; ['keydown', 'pointerdown', 'touchstart'].forEach(function (k) { addEventListener(k, alEntrar, { capture: true, passive: true }); }); }
     const listo = m => { if (!ex || S0 !== S) return; MAN = m; crearTabla(); };
     if (opciones && opciones.manifiesto) { listo(opciones.manifiesto); return; }
     cargarManifiesto(listo);
@@ -267,7 +307,7 @@
   }
 
   return {
-    GRUPOS, iniciar, paso, decidir, elegir, pedir, emoteActual, dibujarEmote, contexto, nuevoEstado,
+    GRUPOS, iniciar, paso, decidir, elegir, pedir, emoteActual, dibujarEmote, contexto, nuevoEstado, congelada,
     _estado: () => ex, _poner: (m, e) => { MAN = m; ex = e || nuevoEstado(); if (m) crearTabla(); }, _tabla: () => TAB, _jugar: jugar
   };
 });

@@ -218,7 +218,9 @@
 
   // ============ entrada ============
   const CTRL = ['Space', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'KeyA', 'KeyD', 'KeyW', 'KeyF', 'KeyC', 'KeyJ', 'KeyK', 'KeyZ', 'KeyX', 'ShiftLeft', 'ShiftRight', 'KeyV', 'KeyL', 'KeyG', 'KeyE'];
-  const izq = () => keys.ArrowLeft || keys.KeyA, der = () => keys.ArrowRight || keys.KeyD, salto = () => keys.Space || keys.ArrowUp || keys.KeyW;
+  /* Sakura despertando enojada (expresion-sakura.js): ~1,6 s quieta, sin moverse ni saltar */
+  const quieta = () => !!(window.N1exp && N1exp.congelada(S));
+  const izq = () => !quieta() && (keys.ArrowLeft || keys.KeyA), der = () => !quieta() && (keys.ArrowRight || keys.KeyD), salto = () => !quieta() && (keys.Space || keys.ArrowUp || keys.KeyW);
   const esF = c => c === 'KeyF' || c === 'KeyK' || c === 'KeyX';
   function pulsar(code) {
     if (!S) return;
@@ -868,7 +870,7 @@
     if (window.N1hab) N1hab.sprite = { im: ov.im, ax, ay, w, hh };
     if (h.inv > 0 && Math.floor(S.t * 20) % 2) return;
     { const al = alturaSombra(h); if (!(window.N1prof && N1prof.sombraHeroe(h, al, ESC_HEROE))) { cx.fillStyle = 'rgba(0,0,0,' + (.25 * (1 - .5 * al)) + ')'; cx.beginPath(); cx.ellipse(h.x - S.cam, (h.pisando ? h.y : G) + 4, 30 * ESC_HEROE * (1 - .3 * al), 7 * ESC_HEROE * (1 - .3 * al), 0, 0, 7); cx.fill(); } }
-    cx.save(); cx.translate(h.x - S.cam, h.y + groundOffset); if (h.incl) cx.rotate(h.incl); { const T = fvTransform(h); if (T) { cx.translate(0, T.oy); cx.rotate(T.rot); cx.scale(T.sx, T.sy); } } if (h.dir < 0) cx.scale(-1, 1);
+    cx.save(); cx.translate(h.x - S.cam, h.y + groundOffset); if (h.incl) cx.rotate(h.incl); { const T = fvTransform(h); if (T) { cx.translate(0, T.oy); cx.rotate(T.rot); cx.scale(T.sx, T.sy); } } if (h.dir < 0 && !ov.frontal) cx.scale(-1, 1);   // los cuadros de frente (cámara) no se voltean
     cx.drawImage(ov.im, -ax, -ay, w, hh);
     if (ov.llama) {
       const lx = ov.llama.x * s, ly = ov.llama.y * s, fl = .82 + .12 * Math.sin(S.t * 23 + 1) + .08 * Math.sin(S.t * 37 + 2) + .06 * Math.sin(S.t * 11), R = (70 + ov.llama.r * s * 3) * fl, noche = .35 + .65 * Math.min(1, S.osc * 1.6);

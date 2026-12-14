@@ -10,7 +10,7 @@ import os
 REPO=os.path.abspath(os.path.join(os.path.dirname(__file__),'..'))+'/'
 ORIG=REPO+'assets/_originales/sakura_nivel1/'
 # orden de subida -> hoja
-HOJAS=[(n,n,g) for n,g in [('antorcha_idle','antorcha'),('antorcha_caminar','antorcha'),('antorcha_correr','antorcha'),('antorcha_salto','antorcha'),('antorcha_trote','antorcha'),('antorcha_ataque','antorcha'),('antorcha_recoger','antorcha'),('empujar_ciclo','empuje'),('empujar_transicion','empuje'),('reaccion_dano','expresion'),('movimientos_extra','expresion'),('emociones','expresion'),('antorcha_acciones','antorcha')]]
+HOJAS=[(n,n,g) for n,g in [('antorcha_idle','antorcha'),('antorcha_caminar','antorcha'),('antorcha_correr','antorcha'),('antorcha_salto','antorcha'),('antorcha_trote','antorcha'),('antorcha_ataque','antorcha'),('antorcha_recoger','antorcha'),('empujar_ciclo','empuje'),('empujar_transicion','empuje'),('reaccion_dano','expresion'),('movimientos_extra','expresion'),('emociones','expresion'),('antorcha_acciones','antorcha'),('antorcha_dash_a','antorcha'),('antorcha_dash_b','antorcha'),('antorcha_aire_a','antorcha'),('antorcha_aire_pared','antorcha'),('antorcha_aire_b','antorcha'),('sentada','expresion'),('camara','expresion')]]
 def rgb_pink(a):
     r,g,b=[a[...,i].astype(float)/255 for i in range(3)]
     mx=np.maximum(np.maximum(r,g),b); mn=np.minimum(np.minimum(r,g),b)
@@ -21,6 +21,41 @@ def rgb_fuego(a):
     r,g,b=[a[...,i].astype(int) for i in range(3)]
     return (r>215)&(g>110)&(b<130)&(g>0.38*r)&(a[...,3]>200)
 
+def _por_componentes(sub, a_sub, W):
+    """Intenta separar los 5 personajes de una fila por componentes conectados (los trozos sueltos: pies, chispas, llamas se unen al personaje más cercano).
+    Devuelve 5 recortes o None si los personajes se tocan entre sí."""
+    lab, n = ndi.label(ndi.binary_dilation(sub, iterations=5))
+    if n < 5: return None
+    info = []
+    for i in range(1, n + 1):
+        ys, xs = np.where((lab == i) & sub)
+        if len(xs) < 20: continue
+        info.append(dict(i=i, n=len(xs), x0=xs.min(), x1=xs.max(), y0=ys.min(), y1=ys.max(), cx=(xs.min() + xs.max()) / 2))
+    mayores = sorted(info, key=lambda d: -d['n'])[:5]
+    if len(mayores) < 5 or min(d['n'] for d in mayores) < 0.25 * max(d['n'] for d in mayores): return None
+    mayores.sort(key=lambda d: d['cx'])
+    # cada personaje debe caer en su columna esperada
+    for c, d in enumerate(mayores):
+        if int(d['cx'] // (W / 5)) != c: return None
+    grupos = [[d['i']] for d in mayores]
+    ids_may = {d['i'] for d in mayores}
+    for d in info:
+        if d['i'] in ids_may: continue
+        mejor, dist = None, 1e9
+        for c, m in enumerate(mayores):
+            dx = max(m['x0'] - d['x1'], d['x0'] - m['x1'], 0); dy = max(m['y0'] - d['y1'], d['y0'] - m['y1'], 0)
+            dd = (dx * dx + dy * dy) ** .5
+            if dd < dist: mejor, dist = c, dd
+        if dist < 160: grupos[mejor].append(d['i'])
+    out = []
+    for g in grupos:
+        keep = np.isin(lab, g) & sub
+        ys, xs = np.where(keep)
+        ya, yb, xa, xb = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
+        fr = a_sub[ya:yb, xa:xb].copy(); fr[~keep[ya:yb, xa:xb]] = 0
+        out.append(fr)
+    return out
+
 def cortar(im):
     a=np.array(im); m=a[...,3]>20
     H,W=m.shape
@@ -30,6 +65,9 @@ def cortar(im):
     frames=[]
     for (y0,y1) in bandas:
         sub=m[y0:y1]
+        comp=_por_componentes(sub,a[y0:y1],W)
+        if comp is not None:
+            frames.extend(comp); continue
         col=sub.sum(0).astype(float)
         cortes=[0]
         for k in range(1,5):
@@ -42,7 +80,6 @@ def cortar(im):
             mm=sub[:,xa:xb]
             lab,n=ndi.label(ndi.binary_dilation(mm,iterations=6))
             if n==0 or mm.sum()<200: frames.append(None); continue
-            # descartar motas sueltas minúsculas (< 0.3 % del mayor)
             tam=[(lab==i).sum() for i in range(1,n+1)]; mayor=max(tam)
             keep=np.zeros_like(mm)
             for i,t in enumerate(tam,1):
@@ -100,6 +137,27 @@ META={
 'emociones':dict(grupo='expresion',fps=8,loop=False,titulo='Emociones y reacciones',
   desc='Sakura expresiva de perfil: observa agachada, ríe, brinca, mira asombrada hacia arriba, trota atenta, se asusta, piensa, celebra, saluda y cierra los ojos con orgullo.',
   frames=['observa_agachada','rie_puno','brinca','mira_arriba','trota_atenta','susto','piensa','celebra','saluda','ojos_cerrados'],etq=['emocion','susto','piensa','celebra','saluda','sorpresa']),
+'antorcha_dash_a':dict(grupo='antorcha',fps=14,loop=False,titulo='Dash, deslizar y kunai con antorcha (A)',
+  desc='Sakura con la antorcha encendida: agachada, impulso, dash con estela de fuego, frenado con polvo, deslizamiento por el suelo y lanzamiento de kunai.',
+  frames=['agachada_quieta', 'agachada_avanza', 'impulso', 'salto_dash', 'dash_estela', 'frena_polvo', 'desliza_suelo', 'sale_agachada', 'lanza_kunai', 'recupera_kunai'],etq=['antorcha', 'dash', 'deslizar', 'kunai', 'agachada']),
+'antorcha_dash_b':dict(grupo='antorcha',fps=14,loop=False,titulo='Dash, deslizar y kunai con antorcha (B)',
+  desc='Segunda versión de la hoja anterior, con pequeñas variaciones de pose; sirve para alternar y que el movimiento no se vea repetido.',
+  frames=['agachada_quieta', 'agachada_avanza', 'impulso', 'salto_dash', 'dash_estela', 'frena_polvo', 'desliza_suelo', 'sale_agachada', 'lanza_kunai', 'recupera_kunai'],etq=['antorcha', 'dash', 'deslizar', 'kunai', 'agachada']),
+'antorcha_aire_a':dict(grupo='antorcha',fps=12,loop=False,titulo='Salto y planeo con antorcha (A)',
+  desc='Despegue sobre una pierna, ascenso con la rodilla arriba y la antorcha en alto, y planeo con los brazos abiertos.',
+  frames=['despega', 'sube_1', 'sube_2', 'sube_3', 'sube_4', 'planea_1', 'planea_2', 'planea_3', 'planea_4', 'planea_5'],etq=['antorcha', 'salto', 'planeo', 'aire']),
+'antorcha_aire_pared':dict(grupo='antorcha',fps=12,loop=False,titulo='Pared y planeo con antorcha',
+  desc='Alcanza algo arriba, sube con la antorcha en alto, se agarra de un poste o pared (cuadro 6) y planea con los brazos abiertos.',
+  frames=['alcanza_arriba', 'sube_a', 'sube_b', 'sube_c', 'sube_d', 'agarra_poste', 'planea_a', 'planea_b', 'planea_c', 'planea_d'],etq=['antorcha', 'pared', 'poste', 'planeo', 'aire']),
+'antorcha_aire_b':dict(grupo='antorcha',fps=12,loop=False,titulo='Salto largo y aterrizaje con antorcha (B)',
+  desc='Despegue, ascenso, brazos abiertos en el aire, descenso y aterrizaje en cuclillas con la antorcha en alto.',
+  frames=['despega_pierna', 'rodilla_alta', 'sube', 'sube_alto', 'abre_brazos', 'baja_1', 'baja_2', 'baja_3', 'aterriza_1', 'aterriza_2'],etq=['antorcha', 'salto', 'aterrizaje', 'aire']),
+'sentada':dict(grupo='expresion',fps=6,loop=False,titulo='Sentada, aburrida y dormida',
+  desc='Sakura se sienta abrazando las rodillas, cruza las piernas, apoya la mejilla en la mano, bosteza, cabecea, se acuesta a dormir y se levanta.',
+  frames=['sienta_abraza', 'sentada_neutral', 'aburrida_mano_mejilla', 'bosteza', 'durmiendo_acostada', 'abraza_rodillas', 'dormita_cabeza_baja', 'cabecea', 'apoya_manos_levantarse', 'se_levanta'],etq=['sentada', 'aburrida', 'dormir', 'bostezo', 'levantarse', 'descanso']),
+'camara':dict(grupo='expresion',fps=6,loop=False,titulo='Expresiones mirando a la cámara',
+  desc='Sakura de frente, muy expresiva: brava señalando, detente, regaño con el dedo, pensativa, brazos cruzados enojada, risa, encogida de hombros, susto con las manos en las mejillas, triste y preocupada, y enojada otra vez.',
+  frames=['brava_senala', 'detente', 'regana_dedo', 'mano_barbilla', 'brazos_cruzados', 'rie_ojos_cerrados', 'encoge_hombros', 'susto_manos_mejillas', 'triste_preocupada', 'brava_senala_2'],etq=['frente', 'enojada', 'molesta', 'risa', 'susto', 'triste', 'pensativa', 'camara']),
 }
 
 crudo={}
@@ -157,3 +215,16 @@ for n,fr in crudo.items():
     man[n]=dict(grupo=m['grupo'],titulo=m['titulo'],descripcion=m['desc'],fps=m['fps'],loop=m['loop'],etiquetas=m['etq'],escala_aplicada=round(s,3),frames=lista)
 
 print('ok',sum(len(v['frames']) for v in man.values()))
+
+# ---- manifiesto y descripciones del banco de arte
+orden=[n for _,n,_ in HOJAS]
+out={'personaje':'Sakura Eve','descripcion':'Sakura del Nivel 1. Hojas de perfil (mira a la DERECHA) y una de frente (camara). Geometría w/h/ax/ay en píxeles del cuadro completo (frames/); frames_juego/ son la mitad de tamaño con la misma geometría. ax,ay = punto de los pies. llama = centro de la llama respecto de los pies (dx,dy) y radio r.','facing':'right','pivot':'feet','juego':{'carpeta':'frames_juego/','res':0.5},'hojas':{k:man[k] for k in orden}}
+json.dump(out,open(base+'manifest.json','w'),ensure_ascii=False,indent=1)
+open(base+'manifest.js','w',encoding='utf8').write('/* GENERADO por tools/procesar_sakura_nivel1.py desde manifest.json. Sakura del Nivel 1: antorcha, empuje, expresiones. */\nwindow.SAKURA_NIVEL1='+json.dumps(out,ensure_ascii=False,separators=(',',':'))+';\n')
+dp=REPO+'assets/descripciones.json'; d=json.load(open(dp,encoding='utf8'))
+USO={'antorcha':'Se dibuja en lugar de Sakura normal cuando hay oscuridad (antorcha en mano).','empuje':'Se dibuja cuando Sakura empuja una carreta.','expresion':'Reacciones y emociones según lo que pasa en el nivel (susto, aburrimiento, alegría, enfado, daño).'}
+for k in orden:
+    h=man[k]
+    d['assets/characters/sakura_nivel1/frames/%s/%s_01'%(k,k)]={'nombre':'Sakura (Nivel 1): '+h['titulo'].lower(),'descripcion':h['descripcion']+' Hoja de 10 cuadros'+(', de frente.' if k=='camara' else ', de perfil mirando a la derecha.'),'etiquetas':['sakura','heroe','nivel1']+h['etiquetas'],'uso':USO[h['grupo']]}
+json.dump(d,open(dp,'w',encoding='utf8'),ensure_ascii=False,indent=1)
+print('manifiesto y descripciones listos:',len(orden),'hojas')

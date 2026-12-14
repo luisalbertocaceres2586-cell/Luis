@@ -1,6 +1,6 @@
 {
  "personaje": "Sakura Eve",
- "descripcion": "Sakura de perfil (mira a la DERECHA) para el Nivel 1: con antorcha, empujando la carreta y con reacciones/emociones. Geometría w/h/ax/ay en píxeles del cuadro completo (frames/); frames_juego/ son la mitad de tamaño con la misma geometría. ax,ay = punto de los pies. llama = centro de la llama respecto de los pies (dx,dy) y radio r.",
+ "descripcion": "Sakura del Nivel 1. Hojas de perfil (mira a la DERECHA) y una de frente (camara). Geometría w/h/ax/ay en píxeles del cuadro completo (frames/); frames_juego/ son la mitad de tamaño con la misma geometría. ax,ay = punto de los pies. llama = centro de la llama respecto de los pies (dx,dy) y radio r.",
  "facing": "right",
  "pivot": "feet",
  "juego": {
@@ -225,14 +225,14 @@
     {
      "file": "frames/antorcha_caminar/antorcha_caminar_05.png",
      "nombre": "contacto_2",
-     "w": 250,
+     "w": 254,
      "h": 454,
-     "ax": 128.3,
+     "ax": 132.1,
      "ay": 450.0,
      "llama": {
       "x": 96.8,
-      "y": -374.0,
-      "r": 28.4
+      "y": -374.1,
+      "r": 28.5
      }
     },
     {
@@ -298,152 +298,6 @@
       "x": 91.8,
       "y": -375.6,
       "r": 28.1
-     }
-    }
-   ]
-  },
-  "antorcha_trote": {
-   "grupo": "antorcha",
-   "titulo": "Trote con antorcha",
-   "descripcion": "Trote ligero entre caminar y correr, con rodillas altas y la antorcha estable; útil para velocidades medias.",
-   "fps": 14,
-   "loop": true,
-   "etiquetas": [
-    "antorcha",
-    "trote",
-    "correr",
-    "fuego"
-   ],
-   "escala_aplicada": 0.926,
-   "frames": [
-    {
-     "file": "frames/antorcha_trote/antorcha_trote_01.png",
-     "nombre": "trote_1",
-     "w": 297,
-     "h": 466,
-     "ax": 124.3,
-     "ay": 463.0,
-     "llama": {
-      "x": 136.5,
-      "y": -376.9,
-      "r": 35.6
-     }
-    },
-    {
-     "file": "frames/antorcha_trote/antorcha_trote_02.png",
-     "nombre": "trote_2",
-     "w": 293,
-     "h": 467,
-     "ax": 144.2,
-     "ay": 464.0,
-     "llama": {
-      "x": 111.9,
-      "y": -366.3,
-      "r": 29.9
-     }
-    },
-    {
-     "file": "frames/antorcha_trote/antorcha_trote_03.png",
-     "nombre": "trote_3",
-     "w": 290,
-     "h": 467,
-     "ax": 122.1,
-     "ay": 464.0,
-     "llama": {
-      "x": 131.0,
-      "y": -375.4,
-      "r": 34.2
-     }
-    },
-    {
-     "file": "frames/antorcha_trote/antorcha_trote_04.png",
-     "nombre": "trote_4",
-     "w": 290,
-     "h": 466,
-     "ax": 142.6,
-     "ay": 463.0,
-     "llama": {
-      "x": 112.4,
-      "y": -378.6,
-      "r": 34.8
-     }
-    },
-    {
-     "file": "frames/antorcha_trote/antorcha_trote_05.png",
-     "nombre": "trote_5",
-     "w": 257,
-     "h": 469,
-     "ax": 127.4,
-     "ay": 466.0,
-     "llama": {
-      "x": 102.5,
-      "y": -384.2,
-      "r": 30.4
-     }
-    },
-    {
-     "file": "frames/antorcha_trote/antorcha_trote_06.png",
-     "nombre": "trote_6",
-     "w": 297,
-     "h": 458,
-     "ax": 148.7,
-     "ay": 455.0,
-     "llama": {
-      "x": 107.9,
-      "y": -368.4,
-      "r": 38.1
-     }
-    },
-    {
-     "file": "frames/antorcha_trote/antorcha_trote_07.png",
-     "nombre": "trote_7",
-     "w": 282,
-     "h": 454,
-     "ax": 141.2,
-     "ay": 451.0,
-     "llama": {
-      "x": 102.1,
-      "y": -372.2,
-      "r": 33.5
-     }
-    },
-    {
-     "file": "frames/antorcha_trote/antorcha_trote_08.png",
-     "nombre": "trote_8",
-     "w": 285,
-     "h": 452,
-     "ax": 144.2,
-     "ay": 449.0,
-     "llama": {
-      "x": 104.5,
-      "y": -373.3,
-      "r": 34.9
-     }
-    },
-    {
-     "file": "frames/antorcha_trote/antorcha_trote_09.png",
-     "nombre": "trote_9",
-     "w": 286,
-     "h": 454,
-     "ax": 140.6,
-     "ay": 451.0,
-     "llama": {
-      "x": 108.9,
-      "y": -373.4,
-      "r": 35.0
-     }
-    },
-    {
-     "file": "frames/antorcha_trote/antorcha_trote_10.png",
-     "nombre": "trote_10",
-     "w": 257,
-     "h": 459,
-     "ax": 128.0,
-     "ay": 456.0,
-     "llama": {
-      "x": 98.1,
-      "y": -369.4,
-      "r": 30.1
      }
     }
    ]
@@ -742,6 +596,152 @@
     }
    ]
   },
+  "antorcha_trote": {
+   "grupo": "antorcha",
+   "titulo": "Trote con antorcha",
+   "descripcion": "Trote ligero entre caminar y correr, con rodillas altas y la antorcha estable; útil para velocidades medias.",
+   "fps": 14,
+   "loop": true,
+   "etiquetas": [
+    "antorcha",
+    "trote",
+    "correr",
+    "fuego"
+   ],
+   "escala_aplicada": 0.926,
+   "frames": [
+    {
+     "file": "frames/antorcha_trote/antorcha_trote_01.png",
+     "nombre": "trote_1",
+     "w": 297,
+     "h": 466,
+     "ax": 124.3,
+     "ay": 463.0,
+     "llama": {
+      "x": 136.5,
+      "y": -376.9,
+      "r": 35.6
+     }
+    },
+    {
+     "file": "frames/antorcha_trote/antorcha_trote_02.png",
+     "nombre": "trote_2",
+     "w": 293,
+     "h": 467,
+     "ax": 144.2,
+     "ay": 464.0,
+     "llama": {
+      "x": 111.9,
+      "y": -366.3,
+      "r": 29.9
+     }
+    },
+    {
+     "file": "frames/antorcha_trote/antorcha_trote_03.png",
+     "nombre": "trote_3",
+     "w": 291,
+     "h": 467,
+     "ax": 123.1,
+     "ay": 464.0,
+     "llama": {
+      "x": 130.9,
+      "y": -375.4,
+      "r": 34.2
+     }
+    },
+    {
+     "file": "frames/antorcha_trote/antorcha_trote_04.png",
+     "nombre": "trote_4",
+     "w": 290,
+     "h": 466,
+     "ax": 142.6,
+     "ay": 463.0,
+     "llama": {
+      "x": 112.4,
+      "y": -378.6,
+      "r": 34.8
+     }
+    },
+    {
+     "file": "frames/antorcha_trote/antorcha_trote_05.png",
+     "nombre": "trote_5",
+     "w": 257,
+     "h": 469,
+     "ax": 127.4,
+     "ay": 466.0,
+     "llama": {
+      "x": 102.5,
+      "y": -384.2,
+      "r": 30.4
+     }
+    },
+    {
+     "file": "frames/antorcha_trote/antorcha_trote_06.png",
+     "nombre": "trote_6",
+     "w": 297,
+     "h": 458,
+     "ax": 148.7,
+     "ay": 455.0,
+     "llama": {
+      "x": 107.9,
+      "y": -368.4,
+      "r": 38.1
+     }
+    },
+    {
+     "file": "frames/antorcha_trote/antorcha_trote_07.png",
+     "nombre": "trote_7",
+     "w": 282,
+     "h": 454,
+     "ax": 141.2,
+     "ay": 451.0,
+     "llama": {
+      "x": 102.1,
+      "y": -372.2,
+      "r": 33.5
+     }
+    },
+    {
+     "file": "frames/antorcha_trote/antorcha_trote_08.png",
+     "nombre": "trote_8",
+     "w": 285,
+     "h": 452,
+     "ax": 144.2,
+     "ay": 449.0,
+     "llama": {
+      "x": 104.5,
+      "y": -373.3,
+      "r": 34.9
+     }
+    },
+    {
+     "file": "frames/antorcha_trote/antorcha_trote_09.png",
+     "nombre": "trote_9",
+     "w": 286,
+     "h": 454,
+     "ax": 140.6,
+     "ay": 451.0,
+     "llama": {
+      "x": 108.9,
+      "y": -373.4,
+      "r": 35.0
+     }
+    },
+    {
+     "file": "frames/antorcha_trote/antorcha_trote_10.png",
+     "nombre": "trote_10",
+     "w": 257,
+     "h": 459,
+     "ax": 128.0,
+     "ay": 456.0,
+     "llama": {
+      "x": 98.1,
+      "y": -369.4,
+      "r": 30.1
+     }
+    }
+   ]
+  },
   "antorcha_ataque": {
    "grupo": "antorcha",
    "titulo": "Ataque con la antorcha",
@@ -1001,148 +1001,6 @@
     }
    ]
   },
-  "antorcha_acciones": {
-   "grupo": "antorcha",
-   "titulo": "Acciones con la antorcha",
-   "descripcion": "Acciones de iluminar: agachada acercando la llama al suelo, antorcha al cielo, al frente, junto a la cara, al suelo, guardada a la espalda y lanzada.",
-   "fps": 8,
-   "loop": false,
-   "etiquetas": [
-    "antorcha",
-    "iluminar",
-    "examinar",
-    "cueva",
-    "acertijo"
-   ],
-   "escala_aplicada": 0.9,
-   "frames": [
-    {
-     "file": "frames/antorcha_acciones/antorcha_acciones_01.png",
-     "nombre": "agachada_ilumina_suelo",
-     "w": 272,
-     "h": 334,
-     "ax": 143.8,
-     "ay": 331.0,
-     "llama": {
-      "x": 86.4,
-      "y": -72.6,
-      "r": 38.6
-     }
-    },
-    {
-     "file": "frames/antorcha_acciones/antorcha_acciones_02.png",
-     "nombre": "levanta",
-     "w": 262,
-     "h": 373,
-     "ax": 99.7,
-     "ay": 370.0,
-     "llama": {
-      "x": 118.6,
-      "y": -301.3,
-      "r": 41.7
-     }
-    },
-    {
-     "file": "frames/antorcha_acciones/antorcha_acciones_03.png",
-     "nombre": "alza_al_cielo",
-     "w": 291,
-     "h": 446,
-     "ax": 155.1,
-     "ay": 443.0,
-     "llama": {
-      "x": 86.6,
-      "y": -383.9,
-      "r": 48.4
-     }
-    },
-    {
-     "file": "frames/antorcha_acciones/antorcha_acciones_04.png",
-     "nombre": "ilumina_al_frente",
-     "w": 287,
-     "h": 354,
-     "ax": 143.2,
-     "ay": 351.0,
-     "llama": {
-      "x": 100.4,
-      "y": -273.5,
-      "r": 49.3
-     }
-    },
-    {
-     "file": "frames/antorcha_acciones/antorcha_acciones_05.png",
-     "nombre": "agachada_prende",
-     "w": 246,
-     "h": 334,
-     "ax": 130.3,
-     "ay": 331.0,
-     "llama": {
-      "x": 73.8,
-      "y": -38.6,
-      "r": 37.0
-     }
-    },
-    {
-     "file": "frames/antorcha_acciones/antorcha_acciones_06.png",
-     "nombre": "mira_arriba_alza",
-     "w": 252,
-     "h": 448,
-     "ax": 154.6,
-     "ay": 445.0,
-     "llama": {
-      "x": 39.6,
-      "y": -383.6,
-      "r": 49.7
-     }
-    },
-    {
-     "file": "frames/antorcha_acciones/antorcha_acciones_07.png",
-     "nombre": "examina_cerca",
-     "w": 276,
-     "h": 398,
-     "ax": 160.0,
-     "ay": 395.0,
-     "llama": {
-      "x": 67.6,
-      "y": -287.7,
-      "r": 41.8
-     }
-    },
-    {
-     "file": "frames/antorcha_acciones/antorcha_acciones_08.png",
-     "nombre": "ilumina_suelo",
-     "w": 274,
-     "h": 373,
-     "ax": 132.1,
-     "ay": 370.0,
-     "llama": {
-      "x": 95.1,
-      "y": -141.8,
-      "r": 38.0
-     }
-    },
-    {
-     "file": "frames/antorcha_acciones/antorcha_acciones_09.png",
-     "nombre": "guarda_espalda",
-     "w": 254,
-     "h": 399,
-     "ax": 153.9,
-     "ay": 396.0
-    },
-    {
-     "file": "frames/antorcha_acciones/antorcha_acciones_10.png",
-     "nombre": "suelta_lanza",
-     "w": 262,
-     "h": 417,
-     "ax": 147.1,
-     "ay": 414.0,
-     "llama": {
-      "x": 73.0,
-      "y": -87.2,
-      "r": 37.3
-     }
-    }
-   ]
-  },
   "empujar_ciclo": {
    "grupo": "empuje",
    "titulo": "Empujar la carreta (ciclo)",
@@ -1176,7 +1034,7 @@
     {
      "file": "frames/empujar_ciclo/empujar_ciclo_03.png",
      "nombre": "empuja_3",
-     "w": 277,
+     "w": 278,
      "h": 445,
      "ax": 107.5,
      "ay": 442.0
@@ -1280,17 +1138,17 @@
     {
      "file": "frames/empujar_transicion/empujar_transicion_04.png",
      "nombre": "esfuerzo_fuerte",
-     "w": 278,
+     "w": 279,
      "h": 434,
-     "ax": 90.3,
+     "ax": 80.9,
      "ay": 431.0
     },
     {
      "file": "frames/empujar_transicion/empujar_transicion_05.png",
      "nombre": "esfuerzo_maximo",
-     "w": 241,
+     "w": 251,
      "h": 432,
-     "ax": 72.2,
+     "ax": 79.0,
      "ay": 429.0
     },
     {
@@ -1369,25 +1227,25 @@
     {
      "file": "frames/reaccion_dano/reaccion_dano_03.png",
      "nombre": "despedida",
-     "w": 348,
+     "w": 358,
      "h": 459,
-     "ax": 270.6,
+     "ax": 274.0,
      "ay": 455.0
     },
     {
      "file": "frames/reaccion_dano/reaccion_dano_04.png",
      "nombre": "en_el_aire",
-     "w": 289,
+     "w": 296,
      "h": 397,
-     "ax": 224.7,
+     "ax": 231.8,
      "ay": 394.0
     },
     {
      "file": "frames/reaccion_dano/reaccion_dano_05.png",
      "nombre": "cae",
-     "w": 322,
+     "w": 330,
      "h": 310,
-     "ax": 142.0,
+     "ax": 150.1,
      "ay": 306.0
     },
     {
@@ -1548,25 +1406,25 @@
     {
      "file": "frames/emociones/emociones_01.png",
      "nombre": "observa_agachada",
-     "w": 285,
+     "w": 284,
      "h": 382,
-     "ax": 148.5,
+     "ax": 148.0,
      "ay": 379.0
     },
     {
      "file": "frames/emociones/emociones_02.png",
      "nombre": "rie_puno",
-     "w": 295,
+     "w": 297,
      "h": 448,
-     "ax": 161.9,
+     "ax": 162.0,
      "ay": 445.0
     },
     {
      "file": "frames/emociones/emociones_03.png",
      "nombre": "brinca",
-     "w": 283,
+     "w": 293,
      "h": 371,
-     "ax": 61.1,
+     "ax": 71.7,
      "ay": 368.0
     },
     {
@@ -1581,9 +1439,9 @@
      "file": "frames/emociones/emociones_05.png",
      "nombre": "trota_atenta",
      "w": 246,
-     "h": 426,
+     "h": 425,
      "ax": 65.2,
-     "ay": 422.0
+     "ay": 421.0
     },
     {
      "file": "frames/emociones/emociones_06.png",
@@ -1624,6 +1482,1079 @@
      "h": 442,
      "ax": 143.6,
      "ay": 439.0
+    }
+   ]
+  },
+  "antorcha_acciones": {
+   "grupo": "antorcha",
+   "titulo": "Acciones con la antorcha",
+   "descripcion": "Acciones de iluminar: agachada acercando la llama al suelo, antorcha al cielo, al frente, junto a la cara, al suelo, guardada a la espalda y lanzada.",
+   "fps": 8,
+   "loop": false,
+   "etiquetas": [
+    "antorcha",
+    "iluminar",
+    "examinar",
+    "cueva",
+    "acertijo"
+   ],
+   "escala_aplicada": 0.9,
+   "frames": [
+    {
+     "file": "frames/antorcha_acciones/antorcha_acciones_01.png",
+     "nombre": "agachada_ilumina_suelo",
+     "w": 272,
+     "h": 334,
+     "ax": 143.8,
+     "ay": 331.0,
+     "llama": {
+      "x": 86.4,
+      "y": -72.6,
+      "r": 38.6
+     }
+    },
+    {
+     "file": "frames/antorcha_acciones/antorcha_acciones_02.png",
+     "nombre": "levanta",
+     "w": 262,
+     "h": 373,
+     "ax": 99.7,
+     "ay": 370.0,
+     "llama": {
+      "x": 118.6,
+      "y": -301.3,
+      "r": 41.7
+     }
+    },
+    {
+     "file": "frames/antorcha_acciones/antorcha_acciones_03.png",
+     "nombre": "alza_al_cielo",
+     "w": 291,
+     "h": 446,
+     "ax": 155.1,
+     "ay": 443.0,
+     "llama": {
+      "x": 86.6,
+      "y": -383.9,
+      "r": 48.4
+     }
+    },
+    {
+     "file": "frames/antorcha_acciones/antorcha_acciones_04.png",
+     "nombre": "ilumina_al_frente",
+     "w": 287,
+     "h": 354,
+     "ax": 143.2,
+     "ay": 351.0,
+     "llama": {
+      "x": 100.4,
+      "y": -273.5,
+      "r": 49.3
+     }
+    },
+    {
+     "file": "frames/antorcha_acciones/antorcha_acciones_05.png",
+     "nombre": "agachada_prende",
+     "w": 246,
+     "h": 334,
+     "ax": 130.3,
+     "ay": 331.0,
+     "llama": {
+      "x": 73.8,
+      "y": -38.6,
+      "r": 37.0
+     }
+    },
+    {
+     "file": "frames/antorcha_acciones/antorcha_acciones_06.png",
+     "nombre": "mira_arriba_alza",
+     "w": 252,
+     "h": 448,
+     "ax": 154.6,
+     "ay": 445.0,
+     "llama": {
+      "x": 39.6,
+      "y": -383.6,
+      "r": 49.7
+     }
+    },
+    {
+     "file": "frames/antorcha_acciones/antorcha_acciones_07.png",
+     "nombre": "examina_cerca",
+     "w": 276,
+     "h": 398,
+     "ax": 160.0,
+     "ay": 395.0,
+     "llama": {
+      "x": 67.6,
+      "y": -287.7,
+      "r": 41.8
+     }
+    },
+    {
+     "file": "frames/antorcha_acciones/antorcha_acciones_08.png",
+     "nombre": "ilumina_suelo",
+     "w": 274,
+     "h": 373,
+     "ax": 132.1,
+     "ay": 370.0,
+     "llama": {
+      "x": 95.1,
+      "y": -141.8,
+      "r": 38.0
+     }
+    },
+    {
+     "file": "frames/antorcha_acciones/antorcha_acciones_09.png",
+     "nombre": "guarda_espalda",
+     "w": 254,
+     "h": 399,
+     "ax": 153.9,
+     "ay": 396.0
+    },
+    {
+     "file": "frames/antorcha_acciones/antorcha_acciones_10.png",
+     "nombre": "suelta_lanza",
+     "w": 262,
+     "h": 417,
+     "ax": 147.1,
+     "ay": 414.0,
+     "llama": {
+      "x": 73.0,
+      "y": -87.2,
+      "r": 37.3
+     }
+    }
+   ]
+  },
+  "antorcha_dash_a": {
+   "grupo": "antorcha",
+   "titulo": "Dash, deslizar y kunai con antorcha (A)",
+   "descripcion": "Sakura con la antorcha encendida: agachada, impulso, dash con estela de fuego, frenado con polvo, deslizamiento por el suelo y lanzamiento de kunai.",
+   "fps": 14,
+   "loop": false,
+   "etiquetas": [
+    "antorcha",
+    "dash",
+    "deslizar",
+    "kunai",
+    "agachada"
+   ],
+   "escala_aplicada": 1.056,
+   "frames": [
+    {
+     "file": "frames/antorcha_dash_a/antorcha_dash_a_01.png",
+     "nombre": "agachada_quieta",
+     "w": 318,
+     "h": 356,
+     "ax": 135.3,
+     "ay": 353.0,
+     "llama": {
+      "x": 134.5,
+      "y": -183.3,
+      "r": 42.8
+     }
+    },
+    {
+     "file": "frames/antorcha_dash_a/antorcha_dash_a_02.png",
+     "nombre": "agachada_avanza",
+     "w": 297,
+     "h": 363,
+     "ax": 53.3,
+     "ay": 360.0,
+     "llama": {
+      "x": 189.8,
+      "y": -171.9,
+      "r": 36.8
+     }
+    },
+    {
+     "file": "frames/antorcha_dash_a/antorcha_dash_a_03.png",
+     "nombre": "impulso",
+     "w": 314,
+     "h": 385,
+     "ax": 32.7,
+     "ay": 382.0,
+     "llama": {
+      "x": 234.4,
+      "y": -242.8,
+      "r": 39.2
+     }
+    },
+    {
+     "file": "frames/antorcha_dash_a/antorcha_dash_a_04.png",
+     "nombre": "salto_dash",
+     "w": 300,
+     "h": 397,
+     "ax": 26.3,
+     "ay": 393.0,
+     "llama": {
+      "x": 237.3,
+      "y": -321.3,
+      "r": 41.1
+     }
+    },
+    {
+     "file": "frames/antorcha_dash_a/antorcha_dash_a_05.png",
+     "nombre": "dash_estela",
+     "w": 350,
+     "h": 363,
+     "ax": 27.7,
+     "ay": 359.0,
+     "llama": {
+      "x": 161.7,
+      "y": -290.0,
+      "r": 88.2
+     }
+    },
+    {
+     "file": "frames/antorcha_dash_a/antorcha_dash_a_06.png",
+     "nombre": "frena_polvo",
+     "w": 322,
+     "h": 351,
+     "ax": 94.8,
+     "ay": 348.0,
+     "llama": {
+      "x": 183.4,
+      "y": -254.4,
+      "r": 45.5
+     }
+    },
+    {
+     "file": "frames/antorcha_dash_a/antorcha_dash_a_07.png",
+     "nombre": "desliza_suelo",
+     "w": 372,
+     "h": 379,
+     "ax": 172.1,
+     "ay": 376.0,
+     "llama": {
+      "x": 76.2,
+      "y": -282.8,
+      "r": 45.7
+     }
+    },
+    {
+     "file": "frames/antorcha_dash_a/antorcha_dash_a_08.png",
+     "nombre": "sale_agachada",
+     "w": 282,
+     "h": 426,
+     "ax": 136.2,
+     "ay": 423.0,
+     "llama": {
+      "x": 106.9,
+      "y": -317.0,
+      "r": 46.2
+     }
+    },
+    {
+     "file": "frames/antorcha_dash_a/antorcha_dash_a_09.png",
+     "nombre": "lanza_kunai",
+     "w": 333,
+     "h": 386,
+     "ax": 144.0,
+     "ay": 383.0,
+     "llama": {
+      "x": -97.8,
+      "y": -253.2,
+      "r": 47.4
+     }
+    },
+    {
+     "file": "frames/antorcha_dash_a/antorcha_dash_a_10.png",
+     "nombre": "recupera_kunai",
+     "w": 303,
+     "h": 435,
+     "ax": 137.5,
+     "ay": 432.0,
+     "llama": {
+      "x": 124.3,
+      "y": -334.1,
+      "r": 43.7
+     }
+    }
+   ]
+  },
+  "antorcha_dash_b": {
+   "grupo": "antorcha",
+   "titulo": "Dash, deslizar y kunai con antorcha (B)",
+   "descripcion": "Segunda versión de la hoja anterior, con pequeñas variaciones de pose; sirve para alternar y que el movimiento no se vea repetido.",
+   "fps": 14,
+   "loop": false,
+   "etiquetas": [
+    "antorcha",
+    "dash",
+    "deslizar",
+    "kunai",
+    "agachada"
+   ],
+   "escala_aplicada": 1.083,
+   "frames": [
+    {
+     "file": "frames/antorcha_dash_b/antorcha_dash_b_01.png",
+     "nombre": "agachada_quieta",
+     "w": 327,
+     "h": 358,
+     "ax": 134.5,
+     "ay": 355.0,
+     "llama": {
+      "x": 140.6,
+      "y": -159.1,
+      "r": 37.4
+     }
+    },
+    {
+     "file": "frames/antorcha_dash_b/antorcha_dash_b_02.png",
+     "nombre": "agachada_avanza",
+     "w": 315,
+     "h": 372,
+     "ax": 48.2,
+     "ay": 369.0,
+     "llama": {
+      "x": 213.9,
+      "y": -196.9,
+      "r": 37.7
+     }
+    },
+    {
+     "file": "frames/antorcha_dash_b/antorcha_dash_b_03.png",
+     "nombre": "impulso",
+     "w": 320,
+     "h": 376,
+     "ax": 31.3,
+     "ay": 373.0,
+     "llama": {
+      "x": 244.2,
+      "y": -214.6,
+      "r": 34.8
+     }
+    },
+    {
+     "file": "frames/antorcha_dash_b/antorcha_dash_b_04.png",
+     "nombre": "salto_dash",
+     "w": 305,
+     "h": 402,
+     "ax": 28.6,
+     "ay": 399.0,
+     "llama": {
+      "x": 231.8,
+      "y": -314.5,
+      "r": 37.8
+     }
+    },
+    {
+     "file": "frames/antorcha_dash_b/antorcha_dash_b_05.png",
+     "nombre": "dash_estela",
+     "w": 346,
+     "h": 316,
+     "ax": 107.3,
+     "ay": 313.0,
+     "llama": {
+      "x": -49.7,
+      "y": -239.4,
+      "r": 52.0
+     }
+    },
+    {
+     "file": "frames/antorcha_dash_b/antorcha_dash_b_06.png",
+     "nombre": "frena_polvo",
+     "w": 349,
+     "h": 326,
+     "ax": 131.7,
+     "ay": 323.0,
+     "llama": {
+      "x": 173.4,
+      "y": -172.6,
+      "r": 40.3
+     }
+    },
+    {
+     "file": "frames/antorcha_dash_b/antorcha_dash_b_07.png",
+     "nombre": "desliza_suelo",
+     "w": 310,
+     "h": 425,
+     "ax": 144.8,
+     "ay": 422.0,
+     "llama": {
+      "x": 111.9,
+      "y": -324.8,
+      "r": 48.5
+     }
+    },
+    {
+     "file": "frames/antorcha_dash_b/antorcha_dash_b_08.png",
+     "nombre": "sale_agachada",
+     "w": 331,
+     "h": 431,
+     "ax": 125.8,
+     "ay": 428.0,
+     "llama": {
+      "x": 162.4,
+      "y": -323.9,
+      "r": 43.9
+     }
+    },
+    {
+     "file": "frames/antorcha_dash_b/antorcha_dash_b_09.png",
+     "nombre": "lanza_kunai",
+     "w": 334,
+     "h": 426,
+     "ax": 157.9,
+     "ay": 423.0,
+     "llama": {
+      "x": -109.9,
+      "y": -264.9,
+      "r": 40.7
+     }
+    },
+    {
+     "file": "frames/antorcha_dash_b/antorcha_dash_b_10.png",
+     "nombre": "recupera_kunai",
+     "w": 324,
+     "h": 486,
+     "ax": 157.8,
+     "ay": 483.0,
+     "llama": {
+      "x": 121.3,
+      "y": -383.9,
+      "r": 47.3
+     }
+    }
+   ]
+  },
+  "antorcha_aire_a": {
+   "grupo": "antorcha",
+   "titulo": "Salto y planeo con antorcha (A)",
+   "descripcion": "Despegue sobre una pierna, ascenso con la rodilla arriba y la antorcha en alto, y planeo con los brazos abiertos.",
+   "fps": 12,
+   "loop": false,
+   "etiquetas": [
+    "antorcha",
+    "salto",
+    "planeo",
+    "aire"
+   ],
+   "escala_aplicada": 1.03,
+   "frames": [
+    {
+     "file": "frames/antorcha_aire_a/antorcha_aire_a_01.png",
+     "nombre": "despega",
+     "w": 316,
+     "h": 454,
+     "ax": 183.9,
+     "ay": 450.0,
+     "llama": {
+      "x": 86.3,
+      "y": -327.4,
+      "r": 34.8
+     }
+    },
+    {
+     "file": "frames/antorcha_aire_a/antorcha_aire_a_02.png",
+     "nombre": "sube_1",
+     "w": 285,
+     "h": 494,
+     "ax": 206.6,
+     "ay": 491.0,
+     "llama": {
+      "x": 37.2,
+      "y": -419.5,
+      "r": 36.4
+     }
+    },
+    {
+     "file": "frames/antorcha_aire_a/antorcha_aire_a_03.png",
+     "nombre": "sube_2",
+     "w": 266,
+     "h": 504,
+     "ax": 196.0,
+     "ay": 500.0,
+     "llama": {
+      "x": 22.3,
+      "y": -406.4,
+      "r": 39.9
+     }
+    },
+    {
+     "file": "frames/antorcha_aire_a/antorcha_aire_a_04.png",
+     "nombre": "sube_3",
+     "w": 264,
+     "h": 491,
+     "ax": 205.0,
+     "ay": 488.0,
+     "llama": {
+      "x": 3.1,
+      "y": -414.4,
+      "r": 39.4
+     }
+    },
+    {
+     "file": "frames/antorcha_aire_a/antorcha_aire_a_05.png",
+     "nombre": "sube_4",
+     "w": 264,
+     "h": 512,
+     "ax": 157.0,
+     "ay": 508.0,
+     "llama": {
+      "x": 63.5,
+      "y": -424.2,
+      "r": 35.3
+     }
+    },
+    {
+     "file": "frames/antorcha_aire_a/antorcha_aire_a_06.png",
+     "nombre": "planea_1",
+     "w": 332,
+     "h": 432,
+     "ax": 78.6,
+     "ay": 429.0,
+     "llama": {
+      "x": 217.8,
+      "y": -325.8,
+      "r": 36.7
+     }
+    },
+    {
+     "file": "frames/antorcha_aire_a/antorcha_aire_a_07.png",
+     "nombre": "planea_2",
+     "w": 300,
+     "h": 457,
+     "ax": 79.6,
+     "ay": 454.0,
+     "llama": {
+      "x": 176.4,
+      "y": -381.1,
+      "r": 36.2
+     }
+    },
+    {
+     "file": "frames/antorcha_aire_a/antorcha_aire_a_08.png",
+     "nombre": "planea_3",
+     "w": 259,
+     "h": 475,
+     "ax": 83.6,
+     "ay": 471.0,
+     "llama": {
+      "x": 135.3,
+      "y": -405.4,
+      "r": 35.2
+     }
+    },
+    {
+     "file": "frames/antorcha_aire_a/antorcha_aire_a_09.png",
+     "nombre": "planea_4",
+     "w": 298,
+     "h": 436,
+     "ax": 67.3,
+     "ay": 433.0,
+     "llama": {
+      "x": 187.6,
+      "y": -360.3,
+      "r": 35.0
+     }
+    },
+    {
+     "file": "frames/antorcha_aire_a/antorcha_aire_a_10.png",
+     "nombre": "planea_5",
+     "w": 310,
+     "h": 405,
+     "ax": 88.5,
+     "ay": 402.0,
+     "llama": {
+      "x": 180.2,
+      "y": -324.9,
+      "r": 34.4
+     }
+    }
+   ]
+  },
+  "antorcha_aire_pared": {
+   "grupo": "antorcha",
+   "titulo": "Pared y planeo con antorcha",
+   "descripcion": "Alcanza algo arriba, sube con la antorcha en alto, se agarra de un poste o pared (cuadro 6) y planea con los brazos abiertos.",
+   "fps": 12,
+   "loop": false,
+   "etiquetas": [
+    "antorcha",
+    "pared",
+    "poste",
+    "planeo",
+    "aire"
+   ],
+   "escala_aplicada": 1.097,
+   "frames": [
+    {
+     "file": "frames/antorcha_aire_pared/antorcha_aire_pared_01.png",
+     "nombre": "alcanza_arriba",
+     "w": 292,
+     "h": 449,
+     "ax": 161.4,
+     "ay": 446.0,
+     "llama": {
+      "x": -117.1,
+      "y": -352.8,
+      "r": 48.9
+     }
+    },
+    {
+     "file": "frames/antorcha_aire_pared/antorcha_aire_pared_02.png",
+     "nombre": "sube_a",
+     "w": 270,
+     "h": 527,
+     "ax": 172.2,
+     "ay": 524.0,
+     "llama": {
+      "x": 38.1,
+      "y": -445.9,
+      "r": 43.8
+     }
+    },
+    {
+     "file": "frames/antorcha_aire_pared/antorcha_aire_pared_03.png",
+     "nombre": "sube_b",
+     "w": 265,
+     "h": 529,
+     "ax": 119.0,
+     "ay": 526.0,
+     "llama": {
+      "x": 100.9,
+      "y": -433.9,
+      "r": 44.9
+     }
+    },
+    {
+     "file": "frames/antorcha_aire_pared/antorcha_aire_pared_04.png",
+     "nombre": "sube_c",
+     "w": 302,
+     "h": 531,
+     "ax": 75.4,
+     "ay": 528.0,
+     "llama": {
+      "x": 177.0,
+      "y": -452.8,
+      "r": 41.1
+     }
+    },
+    {
+     "file": "frames/antorcha_aire_pared/antorcha_aire_pared_05.png",
+     "nombre": "sube_d",
+     "w": 307,
+     "h": 489,
+     "ax": 34.0,
+     "ay": 486.0,
+     "llama": {
+      "x": 222.7,
+      "y": -409.1,
+      "r": 42.0
+     }
+    },
+    {
+     "file": "frames/antorcha_aire_pared/antorcha_aire_pared_06.png",
+     "nombre": "agarra_poste",
+     "w": 294,
+     "h": 490,
+     "ax": 53.1,
+     "ay": 487.0,
+     "llama": {
+      "x": 183.1,
+      "y": -405.7,
+      "r": 44.7
+     }
+    },
+    {
+     "file": "frames/antorcha_aire_pared/antorcha_aire_pared_07.png",
+     "nombre": "planea_a",
+     "w": 307,
+     "h": 493,
+     "ax": 83.4,
+     "ay": 490.0,
+     "llama": {
+      "x": 171.1,
+      "y": -403.3,
+      "r": 44.0
+     }
+    },
+    {
+     "file": "frames/antorcha_aire_pared/antorcha_aire_pared_08.png",
+     "nombre": "planea_b",
+     "w": 271,
+     "h": 505,
+     "ax": 72.4,
+     "ay": 502.0,
+     "llama": {
+      "x": 149.5,
+      "y": -425.6,
+      "r": 41.3
+     }
+    },
+    {
+     "file": "frames/antorcha_aire_pared/antorcha_aire_pared_09.png",
+     "nombre": "planea_c",
+     "w": 300,
+     "h": 472,
+     "ax": 46.6,
+     "ay": 469.0,
+     "llama": {
+      "x": 206.5,
+      "y": -397.0,
+      "r": 43.6
+     }
+    },
+    {
+     "file": "frames/antorcha_aire_pared/antorcha_aire_pared_10.png",
+     "nombre": "planea_d",
+     "w": 350,
+     "h": 359,
+     "ax": 54.0,
+     "ay": 356.0,
+     "llama": {
+      "x": 253.4,
+      "y": -280.6,
+      "r": 43.6
+     }
+    }
+   ]
+  },
+  "antorcha_aire_b": {
+   "grupo": "antorcha",
+   "titulo": "Salto largo y aterrizaje con antorcha (B)",
+   "descripcion": "Despegue, ascenso, brazos abiertos en el aire, descenso y aterrizaje en cuclillas con la antorcha en alto.",
+   "fps": 12,
+   "loop": false,
+   "etiquetas": [
+    "antorcha",
+    "salto",
+    "aterrizaje",
+    "aire"
+   ],
+   "escala_aplicada": 1.085,
+   "frames": [
+    {
+     "file": "frames/antorcha_aire_b/antorcha_aire_b_01.png",
+     "nombre": "despega_pierna",
+     "w": 313,
+     "h": 481,
+     "ax": 115.4,
+     "ay": 478.0,
+     "llama": {
+      "x": 154.2,
+      "y": -381.7,
+      "r": 41.0
+     }
+    },
+    {
+     "file": "frames/antorcha_aire_b/antorcha_aire_b_02.png",
+     "nombre": "rodilla_alta",
+     "w": 288,
+     "h": 532,
+     "ax": 167.5,
+     "ay": 529.0,
+     "llama": {
+      "x": 77.7,
+      "y": -463.5,
+      "r": 31.6
+     }
+    },
+    {
+     "file": "frames/antorcha_aire_b/antorcha_aire_b_03.png",
+     "nombre": "sube",
+     "w": 292,
+     "h": 512,
+     "ax": 136.1,
+     "ay": 509.0,
+     "llama": {
+      "x": 114.9,
+      "y": -441.7,
+      "r": 35.1
+     }
+    },
+    {
+     "file": "frames/antorcha_aire_b/antorcha_aire_b_04.png",
+     "nombre": "sube_alto",
+     "w": 293,
+     "h": 481,
+     "ax": 64.2,
+     "ay": 478.0,
+     "llama": {
+      "x": 158.2,
+      "y": -419.5,
+      "r": 35.8
+     }
+    },
+    {
+     "file": "frames/antorcha_aire_b/antorcha_aire_b_05.png",
+     "nombre": "abre_brazos",
+     "w": 343,
+     "h": 516,
+     "ax": 61.2,
+     "ay": 512.0,
+     "llama": {
+      "x": 239.9,
+      "y": -427.8,
+      "r": 39.7
+     }
+    },
+    {
+     "file": "frames/antorcha_aire_b/antorcha_aire_b_06.png",
+     "nombre": "baja_1",
+     "w": 329,
+     "h": 500,
+     "ax": 67.0,
+     "ay": 496.0,
+     "llama": {
+      "x": 217.0,
+      "y": -432.1,
+      "r": 39.0
+     }
+    },
+    {
+     "file": "frames/antorcha_aire_b/antorcha_aire_b_07.png",
+     "nombre": "baja_2",
+     "w": 324,
+     "h": 472,
+     "ax": 59.5,
+     "ay": 469.0,
+     "llama": {
+      "x": 223.9,
+      "y": -394.2,
+      "r": 41.0
+     }
+    },
+    {
+     "file": "frames/antorcha_aire_b/antorcha_aire_b_08.png",
+     "nombre": "baja_3",
+     "w": 325,
+     "h": 420,
+     "ax": 67.3,
+     "ay": 417.0,
+     "llama": {
+      "x": 201.7,
+      "y": -338.0,
+      "r": 44.9
+     }
+    },
+    {
+     "file": "frames/antorcha_aire_b/antorcha_aire_b_09.png",
+     "nombre": "aterriza_1",
+     "w": 309,
+     "h": 506,
+     "ax": 125.0,
+     "ay": 503.0,
+     "llama": {
+      "x": 123.0,
+      "y": -430.6,
+      "r": 42.8
+     }
+    },
+    {
+     "file": "frames/antorcha_aire_b/antorcha_aire_b_10.png",
+     "nombre": "aterriza_2",
+     "w": 302,
+     "h": 417,
+     "ax": 146.9,
+     "ay": 414.0,
+     "llama": {
+      "x": 112.7,
+      "y": -333.0,
+      "r": 40.7
+     }
+    }
+   ]
+  },
+  "sentada": {
+   "grupo": "expresion",
+   "titulo": "Sentada, aburrida y dormida",
+   "descripcion": "Sakura se sienta abrazando las rodillas, cruza las piernas, apoya la mejilla en la mano, bosteza, cabecea, se acuesta a dormir y se levanta.",
+   "fps": 6,
+   "loop": false,
+   "etiquetas": [
+    "sentada",
+    "aburrida",
+    "dormir",
+    "bostezo",
+    "levantarse",
+    "descanso"
+   ],
+   "escala_aplicada": 1.039,
+   "frames": [
+    {
+     "file": "frames/sentada/sentada_01.png",
+     "nombre": "sienta_abraza",
+     "w": 317,
+     "h": 409,
+     "ax": 194.6,
+     "ay": 406.0
+    },
+    {
+     "file": "frames/sentada/sentada_02.png",
+     "nombre": "sentada_neutral",
+     "w": 298,
+     "h": 404,
+     "ax": 184.5,
+     "ay": 401.0
+    },
+    {
+     "file": "frames/sentada/sentada_03.png",
+     "nombre": "aburrida_mano_mejilla",
+     "w": 287,
+     "h": 399,
+     "ax": 177.5,
+     "ay": 395.0
+    },
+    {
+     "file": "frames/sentada/sentada_04.png",
+     "nombre": "bosteza",
+     "w": 290,
+     "h": 405,
+     "ax": 174.7,
+     "ay": 402.0
+    },
+    {
+     "file": "frames/sentada/sentada_05.png",
+     "nombre": "durmiendo_acostada",
+     "w": 358,
+     "h": 314,
+     "ax": 158.8,
+     "ay": 310.0
+    },
+    {
+     "file": "frames/sentada/sentada_06.png",
+     "nombre": "abraza_rodillas",
+     "w": 356,
+     "h": 410,
+     "ax": 204.1,
+     "ay": 407.0
+    },
+    {
+     "file": "frames/sentada/sentada_07.png",
+     "nombre": "dormita_cabeza_baja",
+     "w": 290,
+     "h": 418,
+     "ax": 172.9,
+     "ay": 415.0
+    },
+    {
+     "file": "frames/sentada/sentada_08.png",
+     "nombre": "cabecea",
+     "w": 314,
+     "h": 400,
+     "ax": 162.0,
+     "ay": 397.0
+    },
+    {
+     "file": "frames/sentada/sentada_09.png",
+     "nombre": "apoya_manos_levantarse",
+     "w": 310,
+     "h": 409,
+     "ax": 165.9,
+     "ay": 405.0
+    },
+    {
+     "file": "frames/sentada/sentada_10.png",
+     "nombre": "se_levanta",
+     "w": 303,
+     "h": 496,
+     "ax": 160.5,
+     "ay": 493.0
+    }
+   ]
+  },
+  "camara": {
+   "grupo": "expresion",
+   "titulo": "Expresiones mirando a la cámara",
+   "descripcion": "Sakura de frente, muy expresiva: brava señalando, detente, regaño con el dedo, pensativa, brazos cruzados enojada, risa, encogida de hombros, susto con las manos en las mejillas, triste y preocupada, y enojada otra vez.",
+   "fps": 6,
+   "loop": false,
+   "etiquetas": [
+    "frente",
+    "enojada",
+    "molesta",
+    "risa",
+    "susto",
+    "triste",
+    "pensativa",
+    "camara"
+   ],
+   "escala_aplicada": 0.877,
+   "frames": [
+    {
+     "file": "frames/camara/camara_01.png",
+     "nombre": "brava_senala",
+     "w": 261,
+     "h": 445,
+     "ax": 166.0,
+     "ay": 442.0
+    },
+    {
+     "file": "frames/camara/camara_02.png",
+     "nombre": "detente",
+     "w": 236,
+     "h": 449,
+     "ax": 146.0,
+     "ay": 445.0
+    },
+    {
+     "file": "frames/camara/camara_03.png",
+     "nombre": "regana_dedo",
+     "w": 244,
+     "h": 451,
+     "ax": 147.3,
+     "ay": 448.0
+    },
+    {
+     "file": "frames/camara/camara_04.png",
+     "nombre": "mano_barbilla",
+     "w": 237,
+     "h": 447,
+     "ax": 149.3,
+     "ay": 444.0
+    },
+    {
+     "file": "frames/camara/camara_05.png",
+     "nombre": "brazos_cruzados",
+     "w": 233,
+     "h": 454,
+     "ax": 155.9,
+     "ay": 451.0
+    },
+    {
+     "file": "frames/camara/camara_06.png",
+     "nombre": "rie_ojos_cerrados",
+     "w": 253,
+     "h": 441,
+     "ax": 160.4,
+     "ay": 438.0
+    },
+    {
+     "file": "frames/camara/camara_07.png",
+     "nombre": "encoge_hombros",
+     "w": 283,
+     "h": 443,
+     "ax": 167.9,
+     "ay": 440.0
+    },
+    {
+     "file": "frames/camara/camara_08.png",
+     "nombre": "susto_manos_mejillas",
+     "w": 238,
+     "h": 453,
+     "ax": 154.5,
+     "ay": 450.0
+    },
+    {
+     "file": "frames/camara/camara_09.png",
+     "nombre": "triste_preocupada",
+     "w": 226,
+     "h": 436,
+     "ax": 129.9,
+     "ay": 433.0
+    },
+    {
+     "file": "frames/camara/camara_10.png",
+     "nombre": "brava_senala_2",
+     "w": 237,
+     "h": 443,
+     "ax": 148.8,
+     "ay": 440.0
     }
    ]
   }
