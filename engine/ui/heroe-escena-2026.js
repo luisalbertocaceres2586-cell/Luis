@@ -155,7 +155,7 @@
   var iv = setInterval(function () {
     intentos++;
     var listo = !!document.querySelector('#m26 .m26-hero');
-    if (listo) { Object.keys(PERFIL).forEach(capaDe); Object.keys(PERFIL).forEach(function (k) { luz(PERFIL[k].color); }); if (enganchar()) { clearInterval(iv); (window.requestIdleCallback || setTimeout)(precargar, 300); } }
+    if (listo) { Object.keys(PERFIL).forEach(capaDe); Object.keys(PERFIL).forEach(function (k) { luz(PERFIL[k].color); }); if (enganchar()) { clearInterval(iv); if (window.requestIdleCallback) window.requestIdleCallback(precargar, { timeout: 3000 }); else setTimeout(precargar, 300);   /* en Chrome el 2.º argumento de requestIdleCallback es un objeto, no un número: daba TypeError */ } }
     if (intentos > 80) clearInterval(iv);
   }, 250);
 })();

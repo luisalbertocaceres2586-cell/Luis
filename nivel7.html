@@ -805,8 +805,8 @@ cv.addEventListener('pointerup',soltar);cv.addEventListener('pointercancel',()=>
 window.addEventListener('keydown',e=>{if(e.key==='Escape'&&jugando){e.preventDefault();abrirPausa();}});
 
 /* ======================== HUD ======================== */
-function iconoMeta(o){
- if(o.k==='gema')return SRC.gema[o.t];if(o.k==='perg')return SRC.perg;if(o.k==='hielos')return FX.hielo;if(o.k==='especiales')return FX.bomba;if(o.k==='cascada')return FX.combo;if(o.k==='piedras')return NIV.zona===1?FX.cr1:NIV.zona===3?SRC.piedra:FX.rocaM;if(o.k==='losas')return FX.cuencaA;return o.k==='puntos'?FX.shu:SRC.estL;
+function iconoMeta(o,zn){const zz=zn!=null?zn:(NIV?NIV.zona:0);/* zn: la intro del nivel se abre antes de empezar y NIV aún es null */
+ if(o.k==='gema')return SRC.gema[o.t];if(o.k==='perg')return SRC.perg;if(o.k==='hielos')return FX.hielo;if(o.k==='especiales')return FX.bomba;if(o.k==='cascada')return FX.combo;if(o.k==='piedras')return zz===1?FX.cr1:zz===3?SRC.piedra:FX.rocaM;if(o.k==='losas')return FX.cuencaA;return o.k==='puntos'?FX.shu:SRC.estL;
 }
 function etiquetaMeta(p,i,conNum){
  if(p.k==='puntos')return{t:'Puntos',s:fmt(p.actual)+' / '+fmt(p.meta)};
@@ -909,7 +909,7 @@ function textoIntroMeta(o){
 }
 function intro(id){
  const n=NV.obtener(id),z=NV.ZONAS[n.zona];
- const metas=n.obj.map(o=>{const i=iconoMeta(o);return'<div class="meta"><img alt="" src="'+i+'"><span class="t"><span>'+textoIntroMeta(o)+'</span></span></div>';}).join('');
+ const metas=n.obj.map(o=>{const i=iconoMeta(o,n.zona);return'<div class="meta"><img alt="" src="'+i+'"><span class="t"><span>'+textoIntroMeta(o)+'</span></span></div>';}).join('');
  const v=modal('<div class="tarj"><h2>'+n.id+' · '+n.nombre+'</h2><p class="sub">'+z.nombre+' · <b>'+n.movs+'</b> movimientos</p><div class="metaslista">'+metas+'</div>'
   +'<div class="dial"><img alt="Sakura" src="'+SRC.retS+'pensando.png"><div class="glo"><b>Sakura:</b> '+n.dialogo.sakura+'</div></div>'
   +'<div class="dial der"><img alt="Antarez" src="'+SRC.retA+'celebrar_1.png"><div class="glo"><b>Antarez:</b> '+n.dialogo.antarez+'</div></div>'
