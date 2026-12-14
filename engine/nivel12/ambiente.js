@@ -2,7 +2,7 @@
    Son un reemplazo vistoso hasta que lleguen las hojas de arte 4 y 5; el dibujo no toca la lógica del juego. */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory();
-  else root.Nivel12Ambiente = factory();
+  else /** @type {any} */ (root).Nivel12Ambiente = factory();
 })(typeof globalThis !== 'undefined' ? globalThis : typeof self !== 'undefined' ? self : this, function () {
   'use strict';
   const AMB = [

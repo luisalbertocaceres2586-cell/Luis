@@ -1710,7 +1710,7 @@
       document.getElementById('go').onclick = () => { intentarPantallaCompleta(); try { ac() && ac().resume && ac().resume(); } catch (e) {} pantalla(''); S.corriendo = true; ponBanner(0, PREGS[0].T, 3); vigilarGiro(); tutoIni(); };
     }
     // ───────────── mini-tutorial no invasivo: aparece al empezar, no detiene el juego, se avanza haciendo el gesto y se puede omitir ─────────────
-    let TUTO = null;
+    /** @type {any} */ let TUTO = null;
     const tutoBox = document.createElement('div'); tutoBox.id = 'tuto'; marco.appendChild(tutoBox);
     function tutoPasos() {
       const t = tactil();
