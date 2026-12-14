@@ -1,7 +1,7 @@
 {
  "_nota": "Generado por tools/generar_precache.js (lo hace solo GitHub al publicar). No editar a mano.",
- "v": "20d89d8dc1",
- "mb": 95.3,
+ "v": "441560f247",
+ "mb": 94.9,
  "codigo": [
   "eliminar-cuenta.html",
   "engine/combate/jefe-cinematica.js",
@@ -1767,7 +1767,7 @@
   "assets/nivel2/vehiculos/vagoneta_antarez_salto_v2.webp",
   "assets/nivel2/vehiculos/vagoneta_sakura_aterriza_v2.webp",
   "assets/nivel2/vehiculos/vagoneta_sakura_golpe_v2.webp",
-  "assets/nivel2/vehiculos/vagoneta_sakura_impulso_v2.png",
+  "assets/nivel2/vehiculos/vagoneta_sakura_impulso_v2.webp",
   "assets/nivel2/vehiculos/vagoneta_sakura_rampa_v2.webp",
   "assets/nivel2/vehiculos/vagoneta_sakura_rueda_00_v2.webp",
   "assets/nivel2/vehiculos/vagoneta_sakura_rueda_01_v2.webp",
@@ -2737,7 +2737,7 @@
    "assets/nivel2/vehiculos/vagoneta_antarez_salto_v2.webp",
    "assets/nivel2/vehiculos/vagoneta_sakura_aterriza_v2.webp",
    "assets/nivel2/vehiculos/vagoneta_sakura_golpe_v2.webp",
-   "assets/nivel2/vehiculos/vagoneta_sakura_impulso_v2.png",
+   "assets/nivel2/vehiculos/vagoneta_sakura_impulso_v2.webp",
    "assets/nivel2/vehiculos/vagoneta_sakura_rampa_v2.webp",
    "assets/nivel2/vehiculos/vagoneta_sakura_rueda_00_v2.webp",
    "assets/nivel2/vehiculos/vagoneta_sakura_rueda_01_v2.webp",
@@ -4020,7 +4020,7 @@
     "assets/ui/hud/iconos/cabeza_ninja.webp",
     "assets/ui/sakura-lanza-chrome.gif"
    ],
-   "mb": 24.6
+   "mb": 24.4
   },
   "nivel1-3d": {
    "codigo": [
@@ -4631,7 +4631,7 @@
     "assets/nivel7/ui/estrellas/estrella_oro.webp",
     "assets/nivel7/ui/hud/corazon.webp"
    ],
-   "mb": 4.9
+   "mb": 4.8
   },
   "nivel11": {
    "codigo": [
@@ -4938,14 +4938,14 @@
     "assets/nivel2/vehiculos/vagoneta_antarez_salto_v2.webp",
     "assets/nivel2/vehiculos/vagoneta_sakura_aterriza_v2.webp",
     "assets/nivel2/vehiculos/vagoneta_sakura_golpe_v2.webp",
-    "assets/nivel2/vehiculos/vagoneta_sakura_impulso_v2.png",
+    "assets/nivel2/vehiculos/vagoneta_sakura_impulso_v2.webp",
     "assets/nivel2/vehiculos/vagoneta_sakura_rampa_v2.webp",
     "assets/nivel2/vehiculos/vagoneta_sakura_rueda_00_v2.webp",
     "assets/nivel2/vehiculos/vagoneta_sakura_rueda_01_v2.webp",
     "assets/nivel2/vehiculos/vagoneta_sakura_salto_v2.webp",
     "assets/nivel2/vehiculos/vagoneta_sakura_victoria_v2.webp"
    ],
-   "mb": 10.9
+   "mb": 10.6
   },
   "nivel3": {
    "codigo": [
@@ -5129,7 +5129,7 @@
     "assets/ui/hud/marcos/insignia_nivel.webp",
     "assets/ui/hud/marcos/medallon_marco.webp"
    ],
-   "mb": 1.5
+   "mb": 1.4
   },
   "nivel5-3d": {
    "codigo": [
@@ -5405,7 +5405,7 @@
     "assets/nivel4/heroe/sakura/celebrar_2.webp",
     "assets/nivel4/heroe/sakura/pensando.webp"
    ],
-   "mb": 0.6
+   "mb": 0.5
   },
   "resto": {
    "codigo": [
@@ -5878,7 +5878,7 @@
     "assets/ui/select/antarez_2.webp",
     "assets/ui/select/antarez_3.webp"
    ],
-   "mb": 18.5
+   "mb": 18.7
   }
  }
 }
