@@ -1,0 +1,13 @@
+{
+ "carreta_a": {"hoja": "carreta_a.png"},
+ "carreta_b": {"hoja": "carreta_b.png"},
+ "caja_madera": {"hoja": "caja_madera.png"},
+ "valla_aspa": {"hoja": "valla_aspa.png"},
+ "valla_bambu": {"hoja": "valla_bambu.png", "quitar_cuadros": true},
+ "farol_templo_a": {"hoja": "farol_templo_a.png"},
+ "farol_templo_b": {"hoja": "farol_templo_b.png"},
+ "farol_templo_flor": {"hoja": "farol_templo_flor.png"},
+ "farol_papel_colgante": {"hoja": "farol_papel_colgante.png"},
+ "cartel_flecha_a": {"hoja": "cartel_flecha_a.png"},
+ "cartel_flecha_b": {"hoja": "cartel_flecha_b.png"}
+}
