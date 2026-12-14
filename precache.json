@@ -1,6 +1,6 @@
 {
  "_nota": "Generado por tools/generar_precache.js (lo hace solo GitHub al publicar). No editar a mano.",
- "v": "20d89d8dc1",
+ "v": "7667772b03",
  "mb": 95.3,
  "codigo": [
   "eliminar-cuenta.html",
@@ -72,6 +72,7 @@
   "engine/nivel1/ruta.js",
   "engine/nivel1/sonidos.js",
   "engine/nivel1/vida.js",
+  "engine/nivel12/ambiente.js",
   "engine/nivel12/logica.js",
   "engine/nivel2/escenas.js",
   "engine/nivel2/extras.js",
@@ -4658,11 +4659,12 @@
    "codigo": [
     "engine/core/ios-comun.js",
     "engine/core/offline-mundos.js",
+    "engine/nivel12/ambiente.js",
     "engine/nivel12/logica.js",
     "nivel12.html"
    ],
    "activos": [],
-   "mb": 0
+   "mb": 0.1
   },
   "nivel2": {
    "codigo": [
