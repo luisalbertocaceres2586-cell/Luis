@@ -114,7 +114,7 @@
     const ev = [];
     if (P.estado !== 'jugando') return ev;
     dt = Math.min(dt, 0.1); P.t += dt;
-    while (P.cola.length && P.t >= P.cola[0].t) { const c = P.cola.shift(), s = ENE[c.tipo]; const hp = Math.round(s.hp * (c.tipo === 'jefe' ? 1 : 1 + 0.18 * P.idx)); P.enemigos.push({ id: P.uid++, tipo: c.tipo, fila: c.fila, x: COLS - 0.2, hp, hpMax: hp }); }
+    while (P.cola.length && P.t >= P.cola[0].t) { const c = P.cola.shift(), s = ENE[c.tipo]; const hp = Math.round(s.hp * (c.tipo === 'jefe' ? 1 : 1 + 0.18 * P.idx)); P.enemigos.push({ id: P.uid++, tipo: c.tipo, fila: c.fila, x: COLS - 0.2, hp, hpMax: hp }); ev.push({ t: 'sale', tipo: c.tipo, fila: c.fila }); }
     for (let f = 0; f < FILAS; f++) if (P.lentos[f] > 0) P.lentos[f] = Math.max(0, P.lentos[f] - dt);
     P.enemigos.forEach(e => {
       const s = ENE[e.tipo];
