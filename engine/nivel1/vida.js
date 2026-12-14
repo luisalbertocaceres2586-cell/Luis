@@ -47,7 +47,7 @@
     if (asusta) { const fx = m.x - (dc < dh && ctx.cur ? ctx.cur.x : ctx.hx), fy = m.y - (dc < dh && ctx.cur ? ctx.cur.y : ctx.hy - 50), n = Math.hypot(fx, fy) || 1; ax += fx / n * 520; ay += fy / n * 520 - 120; }
     m.espera -= dt;
     if (!asusta && m.espera <= 0 && ctx.flores && ctx.flores.length) {              // ¿una flor cerca para posarse?
-      let mejor = null, md = 1e9; ctx.flores.forEach(f => { const d = Math.hypot(f.x - m.x, f.y - m.y), dh2 = Math.abs(f.x - ctx.hx); if (d < md && d < 260 && dh2 > 130) { md = d; mejor = f; } });
+      /** @type {any} */ let mejor = null; let md = 1e9; ctx.flores.forEach(f => { const d = Math.hypot(f.x - m.x, f.y - m.y), dh2 = Math.abs(f.x - ctx.hx); if (d < md && d < 260 && dh2 > 130) { md = d; mejor = f; } });
       if (mejor) { m.flor = mejor; const dx = mejor.x - m.x, dy = mejor.y - m.y, n = Math.hypot(dx, dy) || 1; ax += dx / n * 160; ay += dy / n * 160; if (md < 9) { m.estado = 'posada'; m.x = mejor.x; m.y = mejor.y; m.vx = m.vy = 0; m.espera = 3 + rnd() * 4; return m; } } else m.espera = 2;
     }
     m.vx += ax * dt; m.vy += ay * dt; m.vx *= 1 - 1.4 * dt; m.vy *= 1 - 1.4 * dt;

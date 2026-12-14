@@ -24,5 +24,5 @@ assert.ok(/h \* 2\)/.test(leer('engine/ui/jugar-2026.js')), 'el marco dorado deb
 
 // 5) las versiones de los archivos tocados se subieron (si no, los jugadores verían el CSS viejo en caché)
 const idx = leer('index.html');
-['menu-2026.css?v=5', 'menu-2026.js?v=an5', 'perfil-ui.js?v=23', 'portada-pro.css?v=2', 'jugar-2026.js?v=2'].forEach(x => assert.ok(idx.includes(x), 'index.html sin ' + x));
+['menu-2026.css?v=6', 'menu-2026.js?v=an6', 'perfil-ui.js?v=23', 'portada-pro.css?v=3', 'jugar-2026.js?v=2'].forEach(x => assert.ok(idx.includes(x), 'index.html sin ' + x));
 console.log('menu-cuenta: OK');

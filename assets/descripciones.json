@@ -18365,7 +18365,7 @@
  },
  "assets/nivel2/piso/piso_arena_fina": {
   "nombre": "Suelo de arena fina de duna",
-  "descripcion": "Tramo de suelo visto en oblicuo: arena dorada con ondulaciones suaves y piedrecitas, borde frontal de arena compacta.",
+  "descripcion": "Tramo de suelo visto en oblicuo: arena dorada con ondulaciones suaves y piedrecitas, borde frontal de arena compacta. Versión 2 de la hoja de piso (bordes más limpios).",
   "etiquetas": [
    "nivel2",
    "piso",
@@ -18377,7 +18377,7 @@
  },
  "assets/nivel2/piso/piso_arena_huellas": {
   "nombre": "Suelo de arena con huellas",
-  "descripcion": "Tramo de suelo de arena más oscura con marcas de ruedas y pisadas, piedrecitas en el borde.",
+  "descripcion": "Tramo de suelo de arena más oscura con marcas de ruedas y pisadas, piedrecitas en el borde. Versión 2 de la hoja de piso (bordes más limpios).",
   "etiquetas": [
    "nivel2",
    "piso",
@@ -18389,7 +18389,7 @@
  },
  "assets/nivel2/piso/piso_baldosas_templo": {
   "nombre": "Suelo de baldosas del templo",
-  "descripcion": "Tramo de suelo de losas de arenisca con juntas y símbolos espirales dorados grabados.",
+  "descripcion": "Tramo de suelo de losas de arenisca con juntas y símbolos espirales dorados grabados. Versión 2 de la hoja de piso (bordes más limpios).",
   "etiquetas": [
    "nivel2",
    "piso",
@@ -18401,7 +18401,7 @@
  },
  "assets/nivel2/piso/piso_roca_cristal": {
   "nombre": "Suelo de roca de mina con cristales",
-  "descripcion": "Tramo de suelo de roca violeta con vetas luminosas cian y pequeños cristales.",
+  "descripcion": "Tramo de suelo de roca violeta con vetas luminosas cian y pequeños cristales. Versión 2 de la hoja de piso (bordes más limpios).",
   "etiquetas": [
    "nivel2",
    "piso",
@@ -18413,37 +18413,13 @@
  },
  "assets/nivel2/piso/piso_nube_solida": {
   "nombre": "Suelo de nube sólida",
-  "descripcion": "Tramo de suelo de nubes esponjosas blancas, rosadas y lavanda, con borde redondeado de nubes.",
+  "descripcion": "Tramo de suelo de nubes esponjosas blancas, rosadas y lavanda, con borde redondeado de nubes. Versión 2 de la hoja de piso (bordes más limpios).",
   "etiquetas": [
    "nivel2",
    "piso",
    "suelo",
    "nube",
    "cielo"
-  ]
- },
- "assets/nivel2/poderes/poder_iman_azul": {
-  "nombre": "Imán con rayos azules",
-  "descripcion": "Imán rojo con puntas plateadas rodeado de rayos azules. Poder de atraer gotas.",
-  "etiquetas": [
-   "nivel2",
-   "poder",
-   "iman",
-   "atraer",
-   "azul",
-   "rayos"
-  ]
- },
- "assets/nivel2/poderes/poder_escudo_estrella": {
-  "nombre": "Escudo azul con estrella",
-  "descripcion": "Escudo azul con borde plateado y estrella blanca, con rayos de energía. Poder de protección.",
-  "etiquetas": [
-   "nivel2",
-   "poder",
-   "escudo",
-   "estrella",
-   "proteccion",
-   "azul"
   ]
  },
  "assets/nivel2/poderes/poder_botas_aladas": {
@@ -18780,42 +18756,6 @@
    "desierto"
   ]
  },
- "assets/banco-sin-usar/n2-piso/piso_transicion_arena_piedra": {
-  "nombre": "Transición de arena a losas",
-  "descripcion": "Tramo cuya mitad izquierda es arena y la derecha losas de templo, con unión irregular.",
-  "etiquetas": [
-   "nivel2",
-   "piso",
-   "suelo",
-   "transicion",
-   "arena",
-   "baldosas"
-  ]
- },
- "assets/banco-sin-usar/n2-piso/piso_grieta_turquesa": {
-  "nombre": "Suelo agrietado con luz turquesa",
-  "descripcion": "Roca violeta agrietada con una grieta brillante turquesa y un cristal pequeño. Zona de peligro.",
-  "etiquetas": [
-   "nivel2",
-   "piso",
-   "suelo",
-   "grieta",
-   "peligro",
-   "turquesa"
-  ]
- },
- "assets/banco-sin-usar/n2-piso/piso_tablones_puente": {
-  "nombre": "Tablones de puente de madera",
-  "descripcion": "Tablones de madera con clavos y cuerdas en los lados, para puentes de múltiplos.",
-  "etiquetas": [
-   "nivel2",
-   "piso",
-   "suelo",
-   "puente",
-   "madera",
-   "tablones"
-  ]
- },
  "assets/banco-sin-usar/n2-suelo/flecha_carril": {
   "nombre": "Flecha de carril turquesa",
   "descripcion": "Chevrón turquesa con borde dorado tendido en el suelo apuntando a la derecha, achatado por la perspectiva.",
@@ -18915,30 +18855,6 @@
    "arena",
    "efecto",
    "suelo"
-  ]
- },
- "assets/nivel2/poderes/poder_pocion_vida": {
-  "nombre": "Poción verde de vida",
-  "descripcion": "Frasco con líquido verde, cruz amarilla y remolino verde. Poder de curación: devuelve 1 corazón (nivel 2).",
-  "etiquetas": [
-   "nivel2",
-   "poder",
-   "pocion",
-   "vida",
-   "curacion",
-   "verde"
-  ]
- },
- "assets/nivel2/poderes/poder_moneda_gema": {
-  "nombre": "Moneda dorada con gema (bonus de puntos)",
-  "descripcion": "Moneda dorada grande con un rombo naranja en el centro y remolinos de luz. Poder de puntos: suma +300 (nivel 2).",
-  "etiquetas": [
-   "nivel2",
-   "poder",
-   "moneda",
-   "puntos",
-   "dorado",
-   "bonus"
   ]
  },
  "assets/characters/sakura_expresiones/base/sakura_base_01_neutral": {
@@ -23112,5 +23028,265 @@
    "sorpresa"
   ],
   "uso": "Reacciones y emociones según lo que pasa en el nivel (susto, aburrimiento, alegría, enfado, daño)."
+ },
+ "assets/nivel2/piso/piso_tablones_puente": {
+  "nombre": "Tablones de puente de madera",
+  "descripcion": "Puente de tablones de madera con cuerdas y postes en los extremos, visto en oblicuo. Se usa en la fase del puente de múltiplos del nivel 2: se arma con cada bloque correcto. Versión 2.",
+  "etiquetas": [
+   "nivel2",
+   "piso",
+   "suelo",
+   "puente",
+   "madera",
+   "tablones"
+  ]
+ },
+ "assets/banco-sin-usar/n2-piso/piso_transicion_arena_piedra": {
+  "nombre": "Transición de arena a losas",
+  "descripcion": "Tramo cuya mitad izquierda es arena y la derecha losas del templo con espirales doradas. Versión 2, sin usar aún.",
+  "etiquetas": [
+   "nivel2",
+   "piso",
+   "suelo",
+   "transicion",
+   "arena",
+   "baldosas"
+  ]
+ },
+ "assets/banco-sin-usar/n2-piso/piso_grieta_turquesa": {
+  "nombre": "Suelo agrietado con luz turquesa",
+  "descripcion": "Roca rosada agrietada con una grieta brillante turquesa. Zona de peligro. Versión 2, sin usar aún.",
+  "etiquetas": [
+   "nivel2",
+   "piso",
+   "suelo",
+   "grieta",
+   "peligro",
+   "turquesa"
+  ]
+ },
+ "assets/banco-sin-usar/n2-poderes/poder_moneda_gema": {
+  "nombre": "Moneda dorada con gema (bonus de puntos)",
+  "descripcion": "Moneda dorada grande con un rombo naranja en el centro y remolinos de luz. Poder de puntos: suma +300 (nivel 2). (arte anterior, reemplazado por la versión nueva)",
+  "etiquetas": [
+   "nivel2",
+   "poder",
+   "moneda",
+   "puntos",
+   "dorado",
+   "bonus"
+  ]
+ },
+ "assets/nivel2/poderes/poder_moneda_estrella": {
+  "nombre": "Moneda de oro con estrella",
+  "descripcion": "Moneda dorada grande con una estrella en relieve. Poder de puntos: suma +300 (nivel 2).",
+  "etiquetas": [
+   "nivel2",
+   "poder",
+   "moneda",
+   "puntos",
+   "estrella"
+  ]
+ },
+ "assets/banco-sin-usar/n2-poderes/poder_pocion_vida": {
+  "nombre": "Poción verde de vida",
+  "descripcion": "Frasco con líquido verde, cruz amarilla y remolino verde. Poder de curación: devuelve 1 corazón (nivel 2). (arte anterior, reemplazado por la versión nueva)",
+  "etiquetas": [
+   "nivel2",
+   "poder",
+   "pocion",
+   "vida",
+   "curacion",
+   "verde"
+  ]
+ },
+ "assets/nivel2/poderes/poder_pocion_burbujas": {
+  "nombre": "Poción verde con burbujas y hoja",
+  "descripcion": "Frasco redondo con líquido verde burbujeante, corcho y una etiqueta con hoja. Poder de curación: devuelve 1 corazón (nivel 2).",
+  "etiquetas": [
+   "nivel2",
+   "poder",
+   "pocion",
+   "vida",
+   "curacion",
+   "verde"
+  ]
+ },
+ "assets/banco-sin-usar/n2-poderes/poder_escudo_estrella": {
+  "nombre": "Escudo azul con estrella",
+  "descripcion": "Escudo azul con borde plateado y estrella blanca, con rayos de energía. Poder de protección. (arte anterior, reemplazado por la versión nueva)",
+  "etiquetas": [
+   "nivel2",
+   "poder",
+   "escudo",
+   "estrella",
+   "proteccion",
+   "azul"
+  ]
+ },
+ "assets/nivel2/poderes/poder_escudo_metal": {
+  "nombre": "Escudo de metal azul con estrella",
+  "descripcion": "Escudo plateado con remaches, interior azul y estrella dorada. Poder de escudo: protege de 1 golpe (nivel 2).",
+  "etiquetas": [
+   "nivel2",
+   "poder",
+   "escudo",
+   "proteccion",
+   "estrella"
+  ]
+ },
+ "assets/banco-sin-usar/n2-poderes/poder_iman_azul": {
+  "nombre": "Imán con rayos azules",
+  "descripcion": "Imán rojo con puntas plateadas rodeado de rayos azules. Poder de atraer gotas. (arte anterior, reemplazado por la versión nueva)",
+  "etiquetas": [
+   "nivel2",
+   "poder",
+   "iman",
+   "atraer",
+   "azul",
+   "rayos"
+  ]
+ },
+ "assets/nivel2/poderes/poder_iman_rojo_azul": {
+  "nombre": "Imán rojo y azul",
+  "descripcion": "Imán de herradura mitad rojo y mitad azul con puntas plateadas. Poder de atraer gotas (nivel 2).",
+  "etiquetas": [
+   "nivel2",
+   "poder",
+   "iman",
+   "atraer",
+   "rojo",
+   "azul"
+  ]
+ },
+ "assets/banco-sin-usar/n2-items/item_diamante_azul": {
+  "nombre": "Diamante azul",
+  "descripcion": "Diamante azul brillante tallado, de frente. Gema o premio; sin usar aún.",
+  "etiquetas": [
+   "nivel2",
+   "item",
+   "diamante",
+   "gema",
+   "azul"
+  ]
+ },
+ "assets/banco-sin-usar/n2-items/item_corazon_rojo": {
+  "nombre": "Corazón rojo brillante",
+  "descripcion": "Corazón rojo con brillo y contorno oscuro. Vida o curación; sin usar aún.",
+  "etiquetas": [
+   "nivel2",
+   "item",
+   "corazon",
+   "vida",
+   "rojo"
+  ]
+ },
+ "assets/banco-sin-usar/n2-items/item_cofre_tesoro_dorado": {
+  "nombre": "Cofre del tesoro dorado abierto",
+  "descripcion": "Cofre de madera con herrajes dorados, abierto y lleno de monedas. Sin usar aún.",
+  "etiquetas": [
+   "nivel2",
+   "item",
+   "cofre",
+   "tesoro",
+   "monedas"
+  ]
+ },
+ "assets/banco-sin-usar/n2-items/item_llave_dorada": {
+  "nombre": "Llave dorada con gema azul",
+  "descripcion": "Llave dorada con cabeza de trébol y una gema azul. Sin usar aún.",
+  "etiquetas": [
+   "nivel2",
+   "item",
+   "llave",
+   "dorada",
+   "gema"
+  ]
+ },
+ "assets/nivel2/obstaculos/roca_grande": {
+  "nombre": "Roca grande morada",
+  "descripcion": "Roca morada facetada con hierba seca y arena en la base, vista oblicua 3/4. Obstáculo grande del desierto. Versión 2 (hoja de obstáculos del nivel 2); la usan también otros niveles.",
+  "etiquetas": [
+   "nivel2",
+   "obstaculo",
+   "roca",
+   "morada",
+   "desierto"
+  ]
+ },
+ "assets/nivel2/obstaculos/rocas_pequenas": {
+  "nombre": "Rocas pequeñas moradas",
+  "descripcion": "Grupo de tres rocas moradas con hierba seca sobre una huella elíptica. Obstáculo bajo del desierto. Versión 2 (hoja de obstáculos del nivel 2); la usan también otros niveles.",
+  "etiquetas": [
+   "nivel2",
+   "obstaculo",
+   "rocas",
+   "morada"
+  ]
+ },
+ "assets/nivel2/obstaculos/cactus_barril": {
+  "nombre": "Cactus barril con flores",
+  "descripcion": "Cactus redondo verde con costillas, espinas doradas en estrella y dos flores rosadas. Obstáculo. Versión 2 (hoja de obstáculos del nivel 2); la usan también otros niveles.",
+  "etiquetas": [
+   "nivel2",
+   "obstaculo",
+   "cactus",
+   "barril",
+   "flores"
+  ]
+ },
+ "assets/nivel2/obstaculos/cactus_saguaro": {
+  "nombre": "Cactus saguaro",
+  "descripcion": "Cactus alto verde de dos brazos con espinas doradas, sobre tierra con piedras. Obstáculo alto. Versión 2 (hoja de obstáculos del nivel 2); la usan también otros niveles.",
+  "etiquetas": [
+   "nivel2",
+   "obstaculo",
+   "cactus",
+   "saguaro"
+  ]
+ },
+ "assets/nivel2/obstaculos/rueda_carreta": {
+  "nombre": "Rueda de carreta",
+  "descripcion": "Rueda de madera con aro y refuerzos de hierro, de pie sobre arena, vista 3/4 con su grosor. Obstáculo. Versión 2 (hoja de obstáculos del nivel 2); la usan también otros niveles.",
+  "etiquetas": [
+   "nivel2",
+   "obstaculo",
+   "rueda",
+   "carreta",
+   "madera"
+  ]
+ },
+ "assets/nivel2/extras/pinchos": {
+  "nombre": "Pinchos de piedra",
+  "descripcion": "Cinco pinchos de piedra grises con puntas naranjas sobre una placa de roca. Obstáculo que hiere. Versión 2 (hoja de obstáculos del nivel 2); la usan también otros niveles.",
+  "etiquetas": [
+   "nivel2",
+   "obstaculo",
+   "pinchos",
+   "peligro",
+   "piedra"
+  ]
+ },
+ "assets/nivel2/extras/trampolin": {
+  "nombre": "Trampolín de resorte",
+  "descripcion": "Plataforma con rayas amarillas y negras, flecha dorada hacia arriba y resorte grueso, vista 3/4. Almohadilla de salto. Versión 2 (hoja de obstáculos del nivel 2); la usan también otros niveles.",
+  "etiquetas": [
+   "nivel2",
+   "trampolin",
+   "resorte",
+   "salto",
+   "almohadilla"
+  ]
+ },
+ "assets/nivel2/extras/piedra_agrietada": {
+  "nombre": "Piedra agrietada con luz turquesa",
+  "descripcion": "Bloque de roca marrón con grietas luminosas turquesa y hierba seca en la base. Obstáculo. Versión 2 (hoja de obstáculos del nivel 2); la usan también otros niveles.",
+  "etiquetas": [
+   "nivel2",
+   "obstaculo",
+   "piedra",
+   "grieta",
+   "turquesa"
+  ]
  }
 }

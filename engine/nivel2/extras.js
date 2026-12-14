@@ -29,7 +29,7 @@
     // interfaz táctil y recompensas del arte v2 (assets/nivel2/interfaz y assets/nivel2/recompensas)
     ui_mano_arriba: UI + 'mano_desliza_arriba.png', ui_mano_abajo: UI + 'mano_desliza_abajo.png', ui_mano_toca: UI + 'mano_toca.png', ui_cartel: UI + 'cartel_carril.png', ui_cartel_sel: UI + 'cartel_carril_elegido.png',
     ui_huella: UI + 'huella_zorrito.png', ui_flecha: UI + 'flecha_dorada.png', ui_burbuja: UI + 'burbuja_zorrito.png',
-    rw_orbe: RW + 'orbe_reto.png', rw_orbe_ok: RW + 'orbe_acertado.png', rw_orbe_mal: RW + 'orbe_fallado.png', rw_orbe_pista: RW + 'orbe_pista.png', rw_cofre: RW + 'cofre_gemas_cerrado.png', rw_cofre_abierto: RW + 'cofre_gemas_abierto.png', rw_prisma: RW + 'gema_prisma.png',
+    rw_orbe: RW + 'orbe_reto.png', rw_orbe_ok: RW + 'orbe_acertado.png', rw_orbe_mal: RW + 'orbe_fallado.png', rw_orbe_pista: RW + 'orbe_pista.png', rw_cofre: RW + 'cofre_gemas_cerrado.png', rw_cofre_abierto: RW + 'cofre_gemas_abierto.png', rw_prisma: RW + 'gema_prisma.png', rw_estrella: RW + 'estrella_llena.png', rw_estrella_off: RW + 'estrella_apagada.png',
     x_estrella2: NUEVO + 'poder_estrella2x.png', x_rayo: NUEVO + 'poder_rayo.png', x_gato: NUEVO + 'poder_gato.png', x_orbe: NUEVO + 'orbe_misterioso.png',
     b_lava: NUEVO + 'bomba_lava.png', b_hielo: NUEVO + 'bomba_hielo.png', b_rayo: NUEVO + 'bomba_rayo.png', b_calavera: NUEVO + 'bomba_calavera.png',
     // efectos (hojas 3×2) y meteoro: assets/effects
@@ -45,7 +45,7 @@
     d_dragon: PR + 'structures/dragon_statue_d.png', f_rocas_b: PR + 'decor/rocks_low_e.png', f_rocas_p: PR + 'decor/rocks_flat_e.png', f_farolpeq: PR + 'lights/stone_lantern_small_e.png',
     f_nube1: SK + 'clouds/cloud_h02.png', f_nube2: SK + 'clouds/cloud_d01.png'
   };
-  const PRECARGA = ['ui_mano_arriba', 'ui_mano_abajo', 'ui_cartel', 'ui_cartel_sel', 'ui_flecha', 'ui_huella', 'rw_orbe', 'rw_orbe_ok', 'rw_orbe_mal', 'rw_orbe_pista', 'rw_cofre', 'rw_cofre_abierto', 'rw_prisma', 'g_rubi', 'g_cristal', 'g_esmeralda', 'g_amatista', 'g_topacio', 'g_arco', 'g_estrella', 'orbe', 'cofre', 'x_estrella2', 'x_rayo', 'x_gato', 'b_lava', 'b_hielo', 'b_rayo', 'b_calavera',
+  const PRECARGA = ['ui_mano_arriba', 'ui_mano_abajo', 'ui_cartel', 'ui_cartel_sel', 'ui_flecha', 'ui_huella', 'rw_orbe', 'rw_orbe_ok', 'rw_orbe_mal', 'rw_orbe_pista', 'rw_cofre', 'rw_cofre_abierto', 'rw_prisma', 'rw_estrella', 'rw_estrella_off', 'g_rubi', 'g_cristal', 'g_esmeralda', 'g_amatista', 'g_topacio', 'g_arco', 'g_estrella', 'orbe', 'cofre', 'x_estrella2', 'x_rayo', 'x_gato', 'b_lava', 'b_hielo', 'b_rayo', 'b_calavera',
     'exp_fuego', 'exp_magia', 'crater', 'humo', 'anillos', 'm_cab', 'm_est'];
   // decorado detrás del primer carril (clave, alto en px) y primer plano bajo el último carril
   const DECOR = {
@@ -335,6 +335,8 @@
       L.parts.forEach(p => dib(cx, p.k, p.x, p.y, p.w, { ang: p.rot, alfa: clampN(p.t * 2, 0, 1), centro: true }));
       // aura del turbo y de la estrella ×2 sobre el héroe
       const hx = X_H, hy = laneY(S.d, S.ly) - S.z - 56;
+      { const luz = { dunas: '150,180,255', mina: '110,170,255', cielo: '255,170,220', templo: '255,180,90' }[S.amb] || '255,255,255', gl = cx.createRadialGradient(hx, hy, 8, hx, hy, 105);   // luz del mundo sobre el héroe
+        cx.save(); cx.globalCompositeOperation = 'lighter'; gl.addColorStop(0, 'rgba(' + luz + ',.13)'); gl.addColorStop(1, 'rgba(' + luz + ',0)'); cx.fillStyle = gl; cx.fillRect(hx - 110, hy - 110, 220, 220); cx.restore(); }
       if (L.turbo > 0) {
         const a = L.turbo < 1 ? L.turbo : 1; cx.save(); cx.globalCompositeOperation = 'lighter'; const gr = cx.createRadialGradient(hx, hy, 10, hx, hy, 105); gr.addColorStop(0, 'rgba(140,230,255,' + (.28 * a) + ')'); gr.addColorStop(.7, 'rgba(90,170,255,' + (.2 * a) + ')'); gr.addColorStop(1, 'rgba(90,170,255,0)'); cx.fillStyle = gr; cx.fillRect(hx - 110, hy - 110, 220, 220);
         cx.strokeStyle = 'rgba(200,245,255,' + (.8 * a) + ')'; cx.lineWidth = 2.4; cx.lineCap = 'round';
@@ -359,6 +361,14 @@
       if (!dib(cx, 'ui_burbuja', x, y + bob, 46)) return false;
       dib(cx, 'ui_huella', x - 3, y + bob - 12, 17, { alfa: a }); return true;
     }
+    /** tarjeta con la imagen del mundo al que se entra (se ve en el aviso de cambio de mundo); usa la imagen de fondo que el juego ya cargó */
+    function dibMundo(cx, S, fondoId, x, y, w, h) {
+      const m = api.arteImg && api.arteImg(fondoId); if (!m || !m.naturalWidth) return false;
+      const r = Math.max(w / m.naturalWidth, h / m.naturalHeight), sw = w / r, sh = h / r;
+      cx.save(); cx.beginPath(); if (cx.roundRect) cx.roundRect(x, y, w, h, 14); else cx.rect(x, y, w, h); cx.clip();
+      cx.drawImage(m, (m.naturalWidth - sw) / 2, (m.naturalHeight - sh) / 2, sw, sh, x, y, w, h); cx.restore();
+      cx.save(); cx.strokeStyle = '#ffe27a'; cx.lineWidth = 4; cx.beginPath(); if (cx.roundRect) cx.roundRect(x, y, w, h, 14); else cx.rect(x, y, w, h); cx.stroke(); cx.restore(); return true;
+    }
     function dibPoder(cx, S, pw, x, y) {
       const k = pw.tipo; if (!RUTAS[k]) return false; const pul = 1 + .06 * Math.sin(S.t * 5 + pw.x);
       cx.save(); cx.globalCompositeOperation = 'lighter'; const gr = cx.createRadialGradient(x, y - 24, 4, x, y - 24, 40); gr.addColorStop(0, 'rgba(255,240,170,.5)'); gr.addColorStop(1, 'rgba(255,240,170,0)'); cx.fillStyle = gr; cx.fillRect(x - 42, y - 66, 84, 84); cx.restore();
@@ -382,6 +392,10 @@
       if (!dib(cx, L.cofreAnim > 0 ? 'rw_cofre_abierto' : 'rw_cofre', W - 34, gy + 30, 36 + (L.cofreAnim > 0 ? 6 * Math.sin(S.t * 18) : 0))) dib(cx, 'cofre', W - 34, gy + 30, 32);
       // gemas que vuelan al contador
       L.vuelo.forEach(v => dib(cx, v.k, v.x, v.y + 12, 24 * (1 - .3 * Math.min(1, v.t)), { alfa: 1 }));
+      // racha: estrellas del arte v2 (llenas = aciertos seguidos, hasta 5); la última rebota cuando sube
+      const rc = clampN(S.racha || 0, 0, 5);
+      if (rc !== L.rachaVista) { if (rc > (L.rachaVista || 0)) L.rachaT = S.t; L.rachaVista = rc; }
+      if (rc > 0) for (let i = 0; i < 5; i++) { const sube = i === rc - 1 ? Math.max(0, 1 - (S.t - (L.rachaT || -9)) * 3) : 0; dib(cx, i < rc ? 'rw_estrella' : 'rw_estrella_off', 146 + i * 21, 108 - sube * 7, 19 + sube * 7, { alfa: i < rc ? 1 : .35 }); }
       // pastilla del reto relámpago
       const r = retoActivo(S);
       if (r) {
@@ -405,7 +419,7 @@
     }
     const resumen = S => (S && S.x ? { gemas: S.x.gTot, retosOk: S.x.retosOk, retosMal: S.x.retosMal } : { gemas: 0, retosOk: 0, retosMal: 0 });
 
-    return { nuevo: S => { S.x = nuevoEstado(S); }, limpiar, purgar, tipos, generar, actualizar, fxUpdate, chocar, recoger, dibObs, dibIco, dibCartel, dibBurbuja, dibPoder, dibDecor, dibFg, dibLane, dibFx, hudIconos, hud, acierto, error, checkpoint, jefeGolpe, jefeAtaque, jefeFin, resumen, turbo: S => !!(S.x && S.x.turbo > 0), _img: img };
+    return { nuevo: S => { S.x = nuevoEstado(S); }, limpiar, purgar, tipos, generar, actualizar, fxUpdate, chocar, recoger, dibObs, dibIco, dibCartel, dibBurbuja, dibMundo, dibPoder, dibDecor, dibFg, dibLane, dibFx, hudIconos, hud, acierto, error, checkpoint, jefeGolpe, jefeAtaque, jefeFin, resumen, turbo: S => !!(S.x && S.x.turbo > 0), _img: img };
   }
 
   return { crear, opcionesReto, cuenta, cofreProgreso, RUTAS, DECOR, FG, GEMAS_COFRE, T_METEORO };
