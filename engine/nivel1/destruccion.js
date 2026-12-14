@@ -40,13 +40,13 @@
     const k = col.join(','); if (GL[k]) return GL[k]; const n = 128, c = document.createElement('canvas'); c.width = c.height = n; const x = c.getContext('2d'), g = x.createRadialGradient(n / 2, n / 2, 0, n / 2, n / 2, n / 2);
     g.addColorStop(0, 'rgba(' + k + ',.95)'); g.addColorStop(.25, 'rgba(' + k + ',.45)'); g.addColorStop(.6, 'rgba(' + k + ',.12)'); g.addColorStop(1, 'rgba(' + k + ',0)'); x.fillStyle = g; x.fillRect(0, 0, n, n); return GL[k] = c;
   }
-  const lento = () => !!(window.N1prof && window.N1prof._estado && window.N1prof._estado().lento);
+  const fxq = () => { const q = window.NinjaCalidad; return q && typeof q.fx === 'number' ? q.fx : 1; };   // calidad del equipo (0.3–1)
 
   // ================= astillas (trozos que saltan, caen, rebotan y se desvanecen) =================
   const MAT = { madera: ['#8a5226', '#b8743a', '#d79a52', '#5e3718'], piedra: ['#8c8f94', '#6b6e73', '#a9ada8'], papel: ['#ff9c3a', '#ffd27a', '#e0561f'], hoja: ['#7fc241', '#4f9a2d', '#a6d13f'], metal: ['#4a4d57', '#2f3138'], teja: ['#26356b', '#1b2650'], cuerda: ['#c9a25a', '#a8803f'] };
   let PART = [];
   function astillas(x, y, n, mats, dir, fuerza) {
-    if (lento()) n = Math.ceil(n / 2);
+    n = Math.max(3, Math.ceil(n * fxq()));
     for (let i = 0; i < n && PART.length < 150; i++) {
       const m = mats[i % mats.length], cols = MAT[m], grande = m === 'piedra' || m === 'teja', f = fuerza || 1;
       PART.push({ x: x + (Math.random() - .5) * 46, y: y + (Math.random() - .5) * 34, vx: (dir || 0) * (60 + Math.random() * 170) * f + (Math.random() - .5) * 150, vy: -(110 + Math.random() * 280) * f, r: Math.random() * 6, vr: (Math.random() - .5) * 15,

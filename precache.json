@@ -1,6 +1,6 @@
 {
  "_nota": "Generado por tools/generar_precache.js (lo hace solo GitHub al publicar). No editar a mano.",
- "v": "16e5642160",
+ "v": "76c0992b6e",
  "mb": 105,
  "codigo": [
   "eliminar-cuenta.html",
@@ -47,6 +47,7 @@
   "engine/movimiento/caida-rapida.js",
   "engine/nivel1/acertijos.js",
   "engine/nivel1/ambiente.js",
+  "engine/nivel1/atmosfera.js",
   "engine/nivel1/camara.js",
   "engine/nivel1/cielo.js",
   "engine/nivel1/colgante.js",
@@ -4779,6 +4780,7 @@
     "engine/core/offline-mundos.js",
     "engine/nivel1/acertijos.js",
     "engine/nivel1/ambiente.js",
+    "engine/nivel1/atmosfera.js",
     "engine/nivel1/camara.js",
     "engine/nivel1/cielo.js",
     "engine/nivel1/colgante.js",
