@@ -39,4 +39,9 @@ assert.ok(L.crearPartida(7, 1).cola.some(c => c.tipo === 'jefe')); assert.strict
 // Integración: la tarjeta está en el registro y la página existe.
 const R = require('../engine/ui/mundos-registro.js'), m = R.obtener('aldea');
 assert.ok(m && m.url({}).startsWith('nivel12.html')); assert.ok(fs.existsSync(path.join(__dirname, '..', 'nivel12.html')));
+// Ambientes: uno por subnivel, con los mismos nombres, y el módulo se carga sin navegador.
+const Amb = require('../engine/nivel12/ambiente.js');
+assert.strictEqual(Amb.AMB.length, L.NIVELES.length);
+Amb.AMB.forEach((a, i) => { assert.strictEqual(a.nombre, L.NIVELES[i].nombre); assert.ok(a.cielo.length === 2 && a.suelo.length === 2 && a.hor && a.patron && a.part); });
+assert.strictEqual(new Set(Amb.AMB.map(a => a.patron)).size, 8);
 console.log('nivel12: OK');
