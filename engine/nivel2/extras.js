@@ -260,6 +260,8 @@
       });
       // meteoros y bombas
       S.obs.forEach(ob => { if (ob.tipo === 'met') actualizarMeteoro(S, ob, dt); else if (ob.tipo === 'bom' && ob.x - S.d < 900) una(S, 'bom', '💣 ¡Bombas! Salta o cambia de carril: explotan al tocarlas', 2.8); });
+      // alfombra: estela suave de destellos detrás (el color depende del héroe)
+      if (!reducido && api.veh && api.veh() === 'alfombra' && Math.random() < dt * 14) S.fx.push({ x: X_H - 52 + R(-6, 6), y: laneY(S.d, S.ly) - S.z - R(6, 34), vx: -R(60, 150), vy: R(-26, 10), t: R(.35, .7), t0: .7, c: pick(api.hero === 'sakura' ? ['#ff9ad6', '#d9a8ff', '#fff'] : ['#9fd8ff', '#ffe27a', '#fff']), r: R(1.2, 2.6) });
       // turbo: estela eléctrica
       if (L.turbo > 0 && Math.random() < dt * 40) S.fx.push({ x: X_H - 30 + R(-10, 10), y: laneY(S.d, S.ly) - S.z - R(10, 90), vx: -R(120, 320), vy: R(-60, 60), t: R(.25, .5), t0: .5, c: pick(['#8fe9ff', '#fff', '#5aa8ff']), r: R(1.5, 3.5) });
       // estrella ×2: lo ganado en este cuadro cuenta doble
@@ -351,6 +353,12 @@
       const m = img(activo ? 'ui_cartel_sel' : 'ui_cartel'); if (!m) return false;
       cx.drawImage(m, x, y, w, h); cx.save(); cx.fillStyle = col; cx.strokeStyle = 'rgba(20,10,40,.9)'; cx.lineWidth = 2; cx.beginPath(); cx.arc(x + 14, y + h / 2, 5.5, 0, 7); cx.fill(); cx.stroke(); cx.restore(); return true;
     }
+    /** burbuja de Zorrito con una huella: aparece sobre él mientras hay una pista activa (sin texto) */
+    function dibBurbuja(cx, S, x, y) {
+      const bob = Math.sin(S.t * 4) * 3, a = .8 + .2 * Math.sin(S.t * 6);
+      if (!dib(cx, 'ui_burbuja', x, y + bob, 46)) return false;
+      dib(cx, 'ui_huella', x - 3, y + bob - 12, 17, { alfa: a }); return true;
+    }
     function dibPoder(cx, S, pw, x, y) {
       const k = pw.tipo; if (!RUTAS[k]) return false; const pul = 1 + .06 * Math.sin(S.t * 5 + pw.x);
       cx.save(); cx.globalCompositeOperation = 'lighter'; const gr = cx.createRadialGradient(x, y - 24, 4, x, y - 24, 40); gr.addColorStop(0, 'rgba(255,240,170,.5)'); gr.addColorStop(1, 'rgba(255,240,170,0)'); cx.fillStyle = gr; cx.fillRect(x - 42, y - 66, 84, 84); cx.restore();
@@ -397,7 +405,7 @@
     }
     const resumen = S => (S && S.x ? { gemas: S.x.gTot, retosOk: S.x.retosOk, retosMal: S.x.retosMal } : { gemas: 0, retosOk: 0, retosMal: 0 });
 
-    return { nuevo: S => { S.x = nuevoEstado(S); }, limpiar, purgar, tipos, generar, actualizar, fxUpdate, chocar, recoger, dibObs, dibIco, dibCartel, dibPoder, dibDecor, dibFg, dibLane, dibFx, hudIconos, hud, acierto, error, checkpoint, jefeGolpe, jefeAtaque, jefeFin, resumen, turbo: S => !!(S.x && S.x.turbo > 0), _img: img };
+    return { nuevo: S => { S.x = nuevoEstado(S); }, limpiar, purgar, tipos, generar, actualizar, fxUpdate, chocar, recoger, dibObs, dibIco, dibCartel, dibBurbuja, dibPoder, dibDecor, dibFg, dibLane, dibFx, hudIconos, hud, acierto, error, checkpoint, jefeGolpe, jefeAtaque, jefeFin, resumen, turbo: S => !!(S.x && S.x.turbo > 0), _img: img };
   }
 
   return { crear, opcionesReto, cuenta, cofreProgreso, RUTAS, DECOR, FG, GEMAS_COFRE, T_METEORO };
