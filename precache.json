@@ -1,7 +1,7 @@
 {
  "_nota": "Generado por tools/generar_precache.js (lo hace solo GitHub al publicar). No editar a mano.",
- "v": "8202baaf5b",
- "mb": 105,
+ "v": "c03233b936",
+ "mb": 105.1,
  "codigo": [
   "eliminar-cuenta.html",
   "engine/combate/jefe-cinematica.js",
@@ -1968,6 +1968,7 @@
   "assets/nivel2/piso/piso_baldosas_templo.png",
   "assets/nivel2/piso/piso_nube_solida.webp",
   "assets/nivel2/piso/piso_roca_cristal.webp",
+  "assets/nivel2/piso/piso_tablones_puente.webp",
   "assets/nivel2/poderes/poder_botas_aladas.png",
   "assets/nivel2/poderes/poder_comodin.webp",
   "assets/nivel2/poderes/poder_cronometro.png",
@@ -3069,6 +3070,7 @@
    "assets/nivel2/piso/piso_baldosas_templo.png",
    "assets/nivel2/piso/piso_nube_solida.webp",
    "assets/nivel2/piso/piso_roca_cristal.webp",
+   "assets/nivel2/piso/piso_tablones_puente.webp",
    "assets/nivel2/poderes/poder_botas_aladas.png",
    "assets/nivel2/poderes/poder_comodin.webp",
    "assets/nivel2/poderes/poder_cronometro.png",
@@ -5564,6 +5566,7 @@
     "assets/nivel2/piso/piso_baldosas_templo.png",
     "assets/nivel2/piso/piso_nube_solida.webp",
     "assets/nivel2/piso/piso_roca_cristal.webp",
+    "assets/nivel2/piso/piso_tablones_puente.webp",
     "assets/nivel2/poderes/poder_botas_aladas.png",
     "assets/nivel2/poderes/poder_comodin.webp",
     "assets/nivel2/poderes/poder_cronometro.png",
@@ -5635,7 +5638,7 @@
     "assets/nivel2/vehiculos/vagoneta_sakura_salto_v2.webp",
     "assets/nivel2/vehiculos/vagoneta_sakura_victoria_v2.webp"
    ],
-   "mb": 10.9
+   "mb": 11
   },
   "nivel3": {
    "codigo": [

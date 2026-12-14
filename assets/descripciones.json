@@ -18804,18 +18804,6 @@
    "turquesa"
   ]
  },
- "assets/banco-sin-usar/n2-piso/piso_tablones_puente": {
-  "nombre": "Tablones de puente de madera",
-  "descripcion": "Tablones de madera con clavos y cuerdas en los lados, para puentes de múltiplos.",
-  "etiquetas": [
-   "nivel2",
-   "piso",
-   "suelo",
-   "puente",
-   "madera",
-   "tablones"
-  ]
- },
  "assets/banco-sin-usar/n2-suelo/flecha_carril": {
   "nombre": "Flecha de carril turquesa",
   "descripcion": "Chevrón turquesa con borde dorado tendido en el suelo apuntando a la derecha, achatado por la perspectiva.",
@@ -23112,5 +23100,17 @@
    "sorpresa"
   ],
   "uso": "Reacciones y emociones según lo que pasa en el nivel (susto, aburrimiento, alegría, enfado, daño)."
+ },
+ "assets/nivel2/piso/piso_tablones_puente": {
+  "nombre": "Tablones de puente de madera",
+  "descripcion": "Tablones de madera con clavos y cuerdas en los lados, para puentes de múltiplos. Se usa en la fase del puente de múltiplos del nivel 2: el puente se arma con cada bloque correcto.",
+  "etiquetas": [
+   "nivel2",
+   "piso",
+   "suelo",
+   "puente",
+   "madera",
+   "tablones"
+  ]
  }
 }
