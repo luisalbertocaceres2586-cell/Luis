@@ -57,7 +57,7 @@
   };
   Object.assign(ART, {   // v12 · guardianes de mundo (de frente) y tablones rotos del puente
     guard: [NA + 'guardianes/g0_panda.png', NA + 'guardianes/g1_cerezo.png', NA + 'guardianes/g2_farolillo.png', NA + 'guardianes/g3_dragon.png', NA + 'guardianes/g4_golem.png', NA + 'guardianes/g5_raijin.png'],
-    hueco: NA + 'obstaculos/puente_hueco.png' });
+  });
   const GNOMBRE = ['Panda del Bambú', 'Espíritu del Cerezo', 'Gran Farolillo', 'Dragón de Lava', 'Golem de Cristal', 'Raijin del Trueno'];
   const UI0 = 'assets/ui/hud/';
   Object.assign(ART, { medallon: UI0 + 'marcos/medallon_marco.png', insignia: UI0 + 'marcos/insignia_nivel.png', barra: UI0 + 'extras/barra_ornamental_azul_dorada.png', moneda: UI0 + 'animados/moneda_girando.png', clon: 'assets/ui/poderes/clone.png',
@@ -1186,16 +1186,36 @@
     }
     // v12 · hueco del puente: un tramo del camino que falta (se ve el abismo con un brillo del color del mundo). Se salta con ↑.
     function huecoDib(it, z) {
+      // Hueco del puente dibujado en perspectiva real (sin sprite plano): abismo en trapecio, pared vertical del borde lejano
+      // (se ve porque la cámara mira desde atrás y arriba) y tablones rotos en los dos labios, más grandes cuanto más cerca.
       const zA = Math.max(it.d - 2.1 - S.dist, -3), zB = Math.min(it.d + 2.1 - S.dist, ZMAX - 1); if (zB <= zA || zB < -3) return;
-      const im = IMG(ART.hueco), a = clamp((ZMAX - z) / 26, 0, 1), bor = TEMAS[S.mundo].rb, N = 14, cx = it.lane - 1;
-      if (listo(im)) {   // el sprite se corta en franjas horizontales: la lejana (arriba del dibujo) es más angosta → efecto de perspectiva
-        ctx.save(); ctx.globalAlpha = a; const sh = im.naturalHeight / N;
-        for (let k = 0; k < N; k++) {
-          const zf = zB - (zB - zA) * k / N, zn = zB - (zB - zA) * (k + 1) / N, pf = pz(zf), pn = pz(zn), y0 = yz(zf), y1 = yz(zn), pm = (pf + pn) / 2, wd = LW * 1.13 * pm;
-          ctx.drawImage(im, 0, k * sh, im.naturalWidth, sh + 0.5, W / 2 + cx * LW * pm - wd / 2, y0, wd, y1 - y0 + 1.2);
+      const a = clamp((ZMAX - z) / 26, 0, 1), bor = TEMAS[S.mundo].rb, cx = it.lane - 1;
+      const pN = pz(zA), pF = pz(zB), yN = yz(zA), yF = yz(zB), wN = LW * 1.13 * pN, wF = LW * 1.13 * pF, xN = W / 2 + cx * LW * pN, xF = W / 2 + cx * LW * pF;
+      const rd = k => { const x = Math.sin(it.d * 12.9898 + k * 78.233) * 43758.5453; return x - Math.floor(x); };
+      ctx.save(); ctx.globalAlpha = a;
+      // 1) abismo: trapecio que se oscurece hacia el fondo
+      const ga = ctx.createLinearGradient(0, yF, 0, yN); ga.addColorStop(0, '#34165a'); ga.addColorStop(0.5, '#13072b'); ga.addColorStop(1, '#05010c');
+      ctx.fillStyle = ga; ctx.beginPath(); ctx.moveTo(xN - wN / 2, yN); ctx.lineTo(xF - wF / 2, yF); ctx.lineTo(xF + wF / 2, yF); ctx.lineTo(xN + wN / 2, yN); ctx.closePath(); ctx.fill();
+      // 2) pared vertical del borde de enfrente (cara de los tablones y vigas rotas que caen al vacío)
+      const hF = Math.min((yN - yF) * 0.85, 110 * pF + 14), gw = ctx.createLinearGradient(0, yF, 0, yF + hF);
+      gw.addColorStop(0, '#8a5630'); gw.addColorStop(0.3, '#55311c'); gw.addColorStop(1, 'rgba(19,7,43,0)');
+      ctx.fillStyle = gw; ctx.fillRect(xF - wF / 2, yF, wF, hF);
+      ctx.strokeStyle = 'rgba(14,5,24,.6)'; ctx.lineWidth = Math.max(1, 2.2 * pF);
+      for (let k = 1; k < 6; k++) { const xx = xF - wF / 2 + wF * k / 6; ctx.beginPath(); ctx.moveTo(xx, yF); ctx.lineTo(xx, yF + hF * (0.45 + 0.45 * rd(k))); ctx.stroke(); }
+      // 3) tablones colgando de la pared y una cuerda suelta
+      ctx.fillStyle = '#7b4a26'; for (let k = 0; k < 3; k++) { const xx = xF - wF / 2 + wF * (0.18 + 0.32 * k + 0.08 * rd(k + 9)), l = hF * (0.4 + 0.4 * rd(k + 3)), ww = wF * 0.07; ctx.save(); ctx.translate(xx, yF + 2 * pF); ctx.rotate((rd(k + 5) - 0.5) * 0.3); ctx.fillRect(-ww / 2, 0, ww, l); ctx.restore(); }
+      // 4) labios: extremos de tablones irregulares que entran al hueco (lejano hacia abajo, cercano hacia arriba)
+      const NT = 7;
+      for (let lado = 0; lado < 2; lado++) {
+        const y0 = lado ? yN : yF, x0 = lado ? xN : xF, w0 = lado ? wN : wF, p0 = lado ? pN : pF, dir = lado ? -1 : 1;
+        for (let k = 0; k < NT; k++) {
+          const l = (5 + 15 * rd(k + (lado ? 40 : 0))) * p0, bx = x0 - w0 / 2 + w0 * k / NT, bw = w0 / NT - Math.max(1, 1.4 * p0);
+          ctx.fillStyle = '#b97a3e'; ctx.fillRect(bx, Math.min(y0, y0 + dir * l), bw, Math.abs(l));
+          ctx.fillStyle = '#e0a45e'; ctx.fillRect(bx, Math.min(y0, y0 + dir * l), bw, Math.max(1, 2.2 * p0));
+          ctx.strokeStyle = 'rgba(30,12,12,.7)'; ctx.lineWidth = Math.max(1, 1.5 * p0); ctx.strokeRect(bx, Math.min(y0, y0 + dir * l), bw, Math.abs(l));
         }
-        ctx.restore();
       }
+      ctx.restore();
       const zc = Math.max(it.d - S.dist, 0.5), pc = pz(zc);
       brillo(W / 2 + cx * LW * pc, yz(zc), 60 * pc + 6, rgb(bor).slice(4, -1), 0.3 * a * (0.8 + 0.2 * Math.sin(S.t * 5)));
       if (z < 40 && z > 2) { const pz2 = pz(z); ctx.fillStyle = '#ffe27a'; ctx.font = '' + Math.round(40 * pz2) + 'px ' + FUENTE; ctx.textAlign = 'center'; ctx.fillText('⬆', W / 2 + cx * LW * pz2, yz(z) - 70 * pz2); }
