@@ -1,6 +1,6 @@
 {
  "_nota": "Generado por tools/generar_precache.js (lo hace solo GitHub al publicar). No editar a mano.",
- "v": "66e8398ccc",
+ "v": "acab132ae7",
  "mb": 105,
  "codigo": [
   "eliminar-cuenta.html",
@@ -3591,8 +3591,6 @@
     "engine/ui/abrir-chrome.js",
     "engine/ui/achievements.js",
     "engine/ui/barra-progreso.js",
-    "engine/ui/cambio-2026.css",
-    "engine/ui/cambio-2026.js",
     "engine/ui/carga-2026.css",
     "engine/ui/carga-2026.js",
     "engine/ui/controles-tactiles-extra.js",
@@ -6076,6 +6074,8 @@
     "engine/core/banco-arte.js",
     "engine/nivel1/diorama3d.js",
     "engine/nivel1/extras.js",
+    "engine/ui/cambio-2026.css",
+    "engine/ui/cambio-2026.js",
     "mundos.html",
     "offline.html",
     "privacidad.html",
