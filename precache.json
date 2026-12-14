@@ -1,6 +1,6 @@
 {
  "_nota": "Generado por tools/generar_precache.js (lo hace solo GitHub al publicar). No editar a mano.",
- "v": "76a3c9f967",
+ "v": "8202baaf5b",
  "mb": 105,
  "codigo": [
   "eliminar-cuenta.html",
@@ -5306,13 +5306,42 @@
     "assets/nivel1/decorado/torii_activo.webp",
     "assets/nivel1/decorado_extra/cerezo_sakura.webp",
     "assets/nivel1/decorado_extra/rocas_musgo.webp",
+    "assets/nivel1/enemigos/espiritu_fuego_fatuo.webp",
+    "assets/nivel1/enemigos/sombra_perseguidora.webp",
+    "assets/nivel1/enemigos_extra/ninja_lancero.webp",
+    "assets/nivel1/enemigos_extra/samurai_fantasma.webp",
     "assets/nivel1/terreno/kunai_trampa.webp",
     "assets/nivel1/terreno/plataforma_bambu.webp",
     "assets/nivel1/terreno/plataforma_piedra_toro.webp",
+    "assets/nivel1/terreno/suelo_azotea.webp",
     "assets/nivel1/terreno/suelo_bosque.webp",
-    "assets/nivel1/terreno_extra/tronco_caido.webp"
+    "assets/nivel1/terreno/suelo_cueva.webp",
+    "assets/nivel1/terreno_extra/suelo_bosque_lajas.webp",
+    "assets/nivel1/terreno_extra/suelo_otonal.webp",
+    "assets/nivel1/terreno_extra/tronco_caido.webp",
+    "assets/nivel10/interfaz/interfaz_estrella_brillo.webp",
+    "assets/nivel10/interfaz/interfaz_medalla_diana.webp",
+    "assets/nivel10/interfaz/interfaz_trofeo_dorado.webp",
+    "assets/nivel10/items/item_gato_maneki_neko.webp",
+    "assets/nivel10/poderes/poder_rayo_azul.webp",
+    "assets/nivel10/poderes/poder_v2_rayo_dorado.webp",
+    "assets/nivel3/arte/efectos/destello.webp",
+    "assets/nivel4/heroe/antarez/asustada.webp",
+    "assets/nivel4/heroe/antarez/celebrar_1.webp",
+    "assets/nivel4/heroe/antarez/celebrar_2.webp",
+    "assets/nivel4/heroe/sakura/asustada.webp",
+    "assets/nivel4/heroe/sakura/celebrar_1.webp",
+    "assets/nivel4/heroe/sakura/celebrar_2.webp",
+    "assets/nivel7/camino/farol_amarillo.webp",
+    "assets/nivel7/camino/farol_azul.webp",
+    "assets/nivel7/camino/farol_rosa.webp",
+    "assets/nivel7/especiales/flor_cerezo.webp",
+    "assets/nivel7/feedback/fuegos_artificiales.webp",
+    "assets/nivel7/ui/carteles/cinta_combo_roja.webp",
+    "assets/nivel7/ui/efectos/destello_dorado_a.webp",
+    "assets/nivel7/ui/estrellas/estrella_oro.webp"
    ],
-   "mb": 0.7
+   "mb": 2.6
   },
   "nivel12": {
    "codigo": [
