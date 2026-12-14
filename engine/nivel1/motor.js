@@ -155,6 +155,7 @@
     if (window.N1hab) N1hab.iniciar(S, o);   // cada jugador usa los poderes que se ganó (se guardan en su perfil); ya no se regalan en el desierto
     if (window.N1dir && !nivel2) N1dir.iniciar(S, o);
     if (window.N1guia) { try { N1guia.iniciar(S); } catch (e) {} }   // guía visual de los primeros minutos (guia.js)
+    if (window.N1exp) { try { N1exp.iniciar(S); } catch (e) {} }   // Sakura con antorcha, empuje y expresiones (expresion-sakura.js); si falla, se dibuja la Sakura de siempre
     window.addEventListener('keydown', onKey, true); window.addEventListener('keyup', onKeyUp, true); window.addEventListener('resize', ajustar);
     cv.addEventListener('pointerdown', onPointer);
     ajustar(); last = performance.now(); acc = 0; raf = requestAnimationFrame(bucle);
@@ -420,7 +421,7 @@
     });
     S.ckp.forEach(c => { if (!c.activo && Math.abs(h.x - c.x) < 70 && h.y >= G - 4) { c.activo = true; S.resp = { x: c.x, y: G }; S.seguro = { x: c.x, y: G }; h.vida = Math.min(S.vidaMax, h.vida + 2); S.luz = 250; S.aviso = { t: 2.2, s: 'PUNTO DE CONTROL · +2 ♥' }; chispas(c.x, G - 120, 24, '#ffd54a'); } });
 
-    N1elem.paso(dt, hb); estaciones(); if (window.N1amb) N1amb.paso(dt); if (window.N1vida) N1vida.paso(dt);
+    N1elem.paso(dt, hb); estaciones(); if (window.N1amb) N1amb.paso(dt); if (window.N1vida) N1vida.paso(dt); if (window.N1exp) { try { N1exp.paso(S, dt); } catch (e) {} }
 
     const cuevaX = N.cueva.x + 120, temploX = N.templo ? N.templo.x + 120 : 1e9, alC = S.nivel2 ? 0 : clamp((h.x - cuevaX) / 360, 0, 1) * (1 - clamp((h.x - temploX) / 360, 0, 1));   // el Templo está al aire libre: vuelve la luz
     S.mezcla += (alC - S.mezcla) * Math.min(1, dt * 3); S.osc = Math.max(S.mezcla, S.mod.noche);
@@ -841,6 +842,7 @@
     else if (Math.abs(h.vx) > 40) { st.gliding = false; name = Math.abs(h.vx) < 200 ? 'walk' : 'run'; }
     else { st.gliding = false; name = 'idle'; }
 
+    if (window.N1exp) { let ov = null; try { ov = N1exp.elegir(S, h, name, progress, now); } catch (e) { ov = null; } if (ov) { dibujarCuadroExp(ov, st, name); return; } }   // antorcha / empuje / expresión
     const anim = M.animations[name] || M.animations.idle; if (!anim || !anim.frames.length) return;
     if (st.name !== name) { st.name = name; st.start = now; }
     const count = anim.frames.length;
@@ -858,6 +860,27 @@
     cx.restore();
     if (h.atk > 0 && !h.tajoAbajo) { const p = 1 - h.atk / .28; cx.save(); cx.translate(h.x - S.cam, h.y - 60 * ESC_HEROE); cx.scale(h.dir, 1); cx.globalAlpha = Math.sin(p * Math.PI) * .9; cx.strokeStyle = '#fff6c2'; cx.lineWidth = 9 * ESC_HEROE; cx.lineCap = 'round'; cx.beginPath(); cx.arc(10 * ESC_HEROE, 0, 86 * ESC_HEROE, -1.1 + p * .9, .35 + p * .9); cx.stroke(); cx.strokeStyle = '#ffc93c'; cx.lineWidth = 4; cx.stroke(); cx.restore(); }
   }
+  /* Dibuja un cuadro de Sakura del arte del Nivel 1 (antorcha, empuje, expresiones; ver expresion-sakura.js). Mismo tamaño, sombra y peso visual que
+     el resto de Sakura. Si el cuadro lleva llama, le suma un resplandor cálido que parpadea y una luz propia en la oscuridad (S.lx/S.ly/S.lT). */
+  function dibujarCuadroExp(ov, st, name) {
+    const h = S.h, s = S.alto * 1.155, w = ov.w * s, hh = ov.h * s, ax = ov.ax * s, ay = ov.ay * s, groundOffset = h.suelo ? 4 : 0;
+    st.name = name;
+    if (window.N1hab) N1hab.sprite = { im: ov.im, ax, ay, w, hh };
+    if (h.inv > 0 && Math.floor(S.t * 20) % 2) return;
+    { const al = alturaSombra(h); if (!(window.N1prof && N1prof.sombraHeroe(h, al, ESC_HEROE))) { cx.fillStyle = 'rgba(0,0,0,' + (.25 * (1 - .5 * al)) + ')'; cx.beginPath(); cx.ellipse(h.x - S.cam, (h.pisando ? h.y : G) + 4, 30 * ESC_HEROE * (1 - .3 * al), 7 * ESC_HEROE * (1 - .3 * al), 0, 0, 7); cx.fill(); } }
+    cx.save(); cx.translate(h.x - S.cam, h.y + groundOffset); if (h.incl) cx.rotate(h.incl); { const T = fvTransform(h); if (T) { cx.translate(0, T.oy); cx.rotate(T.rot); cx.scale(T.sx, T.sy); } } if (h.dir < 0) cx.scale(-1, 1);
+    cx.drawImage(ov.im, -ax, -ay, w, hh);
+    if (ov.llama) {
+      const lx = ov.llama.x * s, ly = ov.llama.y * s, fl = .82 + .12 * Math.sin(S.t * 23 + 1) + .08 * Math.sin(S.t * 37 + 2) + .06 * Math.sin(S.t * 11), R = (70 + ov.llama.r * s * 3) * fl, noche = .35 + .65 * Math.min(1, S.osc * 1.6);
+      cx.globalCompositeOperation = 'lighter';
+      const g = cx.createRadialGradient(lx, ly, 0, lx, ly, R); g.addColorStop(0, 'rgba(255,196,96,' + (.5 * noche * fl) + ')'); g.addColorStop(.35, 'rgba(255,128,36,' + (.2 * noche * fl) + ')'); g.addColorStop(1, 'rgba(255,90,0,0)');
+      cx.fillStyle = g; cx.fillRect(lx - R, ly - R, R * 2, R * 2); cx.globalCompositeOperation = 'source-over';
+      S.lx = h.x + (h.dir < 0 ? -lx : lx); S.ly = h.y + groundOffset + ly; S.lT = S.t;
+    }
+    cx.restore();
+    if (h.atk > 0 && !h.tajoAbajo && !ov.sinArco) { const p = 1 - h.atk / .28; cx.save(); cx.translate(h.x - S.cam, h.y - 60 * ESC_HEROE); cx.scale(h.dir, 1); cx.globalAlpha = Math.sin(p * Math.PI) * .9; cx.strokeStyle = '#fff6c2'; cx.lineWidth = 9 * ESC_HEROE; cx.lineCap = 'round'; cx.beginPath(); cx.arc(10 * ESC_HEROE, 0, 86 * ESC_HEROE, -1.1 + p * .9, .35 + p * .9); cx.stroke(); cx.strokeStyle = '#ffc93c'; cx.lineWidth = 4; cx.stroke(); cx.restore(); }
+  }
+  function emoteExp() { if (window.N1exp && S && S.h && !(S.h.inv > 0 && Math.floor(S.t * 20) % 2)) { try { N1exp.dibujarEmote(cx, S, S.h, ESC_HEROE); } catch (e) {} } }
   const alturaSombra = h => Math.max(0, Math.min(1, ((h.pisando ? h.y : G) - h.y) / 220));
   // peso visual (estirar/aplastar/inclinar); se omite en las habilidades que ya tienen su propia pose (pared, dash, planeo, gancho)
   function fvTransform(h) {
@@ -868,7 +891,7 @@
   function dibujarHeroe() {
     if (window.N1hab) N1hab.estelas();
     const h = S.h, M = S.M; let set = 'idle', fps = 8, idx = 0;
-    if (M.animations && (S.heroeId === 'sakura' || S.heroeId === 'kage')) { dibujarSakuraEve(); return; }
+    if (M.animations && (S.heroeId === 'sakura' || S.heroeId === 'kage')) { dibujarSakuraEve(); emoteExp(); return; }
     if (h.muerto > 0) set = 'death'; else if (h.aturdido > 0) set = 'hurt'; else if (h.atk > 0) set = 'atk'; else if (!h.suelo) set = 'jump'; else if (Math.abs(h.vx) > 40) { set = 'run'; fps = 26; }
     const arr = M[set] || M.idle;
     if (set === 'atk') idx = Math.min(arr.length - 1, Math.floor((1 - h.atk / .28) * arr.length)); else if (set === 'jump') idx = h.vy < -300 ? 0 : h.vy < -60 ? 1 : h.vy < 260 ? Math.min(2, arr.length - 1) : arr.length - 1;
@@ -919,6 +942,7 @@
   function luces() {
     const L = [], h = S.h, fl = 1 + Math.sin(S.t * 13) * .04 + Math.sin(S.t * 31) * .03;
     L.push({ x: h.x, y: h.y - 70, r: S.luz * fl });
+    if (S.lT !== undefined && S.t - S.lT < .15) L.push({ x: S.lx, y: S.ly, r: S.luz * .6 * fl });   // la llama de la antorcha alumbra donde está dibujada (expresion-sakura.js)
     S.ckp.forEach(c => { if (c.zona === 'cueva' && Math.abs(c.x - h.x) < 900) L.push({ x: c.x, y: G - 100, r: c.activo ? 290 : 110 }); });
     const LZ = { cristal: 125, hongo: 105, hongoGigante: 135, floresLuz: 120, altar: 200, cristalesTecho: 135 }; S.N.deco.forEach(d => { if (d.zona === 'cueva' && LZ[d.tipo] && Math.abs(d.x - h.x) < 800) L.push({ x: d.x, y: d.techo ? 110 : d.tipo === 'altar' ? G - 90 : G - 50, r: LZ[d.tipo] }); });
     S.items.forEach(i => { if (!i.tomado && (i.tipo === 'frasco' || i.tipo === 'llave' || i.tipo === 'corazon') && Math.abs(i.x - h.x) < 800) L.push({ x: i.x, y: i.y, r: 110 }); });

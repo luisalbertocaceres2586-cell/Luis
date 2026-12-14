@@ -7,12 +7,12 @@
   'use strict';
   const COLS = 9, FILAS = 5, VIDAS = 3, CHI_ACIERTO = 2;
 
-  /** Defensores: costo en Chi, vida, cadencia (s). `inst` = efecto inmediato, no ocupa casilla. */
+  /** Defensores: Sakura (lanza kunai), Antarez (guardián de katana), Humo de pétalos y Raiden (poderes). `inst` = efecto inmediato, no ocupa casilla. */
   const DEF = {
-    arquero: { nombre: 'Arquero', costo: 1, hp: 3, cd: 1.3, dano: 1, info: 'Dispara por su carril' },
-    muro:    { nombre: 'Muro', costo: 1, hp: 10, info: 'Frena a los Oni' },
-    humo:    { nombre: 'Humo', costo: 2, inst: true, seg: 6, info: 'Ralentiza todo el carril' },
-    trueno:  { nombre: 'Trueno', costo: 3, inst: true, dano: 4, info: 'Golpea todo el carril' }
+    arquero: { nombre: 'Sakura', costo: 1, hp: 3, cd: 1.3, dano: 1, info: 'Lanza kunai por su carril' },
+    antarez: { nombre: 'Antarez', costo: 2, hp: 10, cd: 1, dano: 1, info: 'Bloquea y corta con su katana' },
+    humo:    { nombre: 'Humo de pétalos', costo: 2, inst: true, seg: 6, info: 'Ralentiza todo el carril' },
+    trueno:  { nombre: 'Raiden', costo: 3, inst: true, dano: 4, info: 'Golpea todo el carril' }
   };
   /** Enemigos: vida, velocidad (casillas/s), daño por segundo a lo que bloquea. */
   const ENE = {
@@ -94,7 +94,7 @@
     if (d.inst) {
       P.chi -= d.costo;
       if (tipo === 'humo') P.lentos[fila] = d.seg;
-      else P.enemigos.forEach(e => { if (e.fila === fila) e.hp -= d.dano; });
+      else P.enemigos.forEach(e => { if (e.fila === fila) { e.hp -= d.dano; e.hit = 0.25; } });
       limpiar(P);
       return { ok: true, inst: true };
     }
@@ -106,7 +106,7 @@
   }
 
   function limpiar(P, ev) {
-    P.enemigos = P.enemigos.filter(e => { if (e.hp > 0) return true; P.matados++; P.puntos += 100; if (ev) ev.push({ t: 'kill', fila: e.fila, x: e.x }); return false; });
+    P.enemigos = P.enemigos.filter(e => { if (e.hp > 0) return true; P.matados++; P.puntos += 100; if (ev) ev.push({ t: 'kill', fila: e.fila, x: e.x, tipo: e.tipo }); return false; });
   }
 
   /** Avanza dt segundos. Devuelve eventos para dibujar: flecha, kill, fuga, golpe. */
@@ -114,12 +114,13 @@
     const ev = [];
     if (P.estado !== 'jugando') return ev;
     dt = Math.min(dt, 0.1); P.t += dt;
-    while (P.cola.length && P.t >= P.cola[0].t) { const c = P.cola.shift(), s = ENE[c.tipo]; const hp = Math.round(s.hp * (c.tipo === 'jefe' ? 1 : 1 + 0.18 * P.idx)); P.enemigos.push({ id: P.uid++, tipo: c.tipo, fila: c.fila, x: COLS - 0.2, hp, hpMax: hp }); }
+    while (P.cola.length && P.t >= P.cola[0].t) { const c = P.cola.shift(), s = ENE[c.tipo]; const hp = Math.round(s.hp * (c.tipo === 'jefe' ? 1 : 1 + 0.18 * P.idx)); P.enemigos.push({ id: P.uid++, tipo: c.tipo, fila: c.fila, x: COLS - 0.2, hp, hpMax: hp }); ev.push({ t: 'sale', tipo: c.tipo, fila: c.fila }); }
     for (let f = 0; f < FILAS; f++) if (P.lentos[f] > 0) P.lentos[f] = Math.max(0, P.lentos[f] - dt);
     P.enemigos.forEach(e => {
       const s = ENE[e.tipo];
+      e.atk = Math.max(0, (e.atk || 0) - dt); e.hit = Math.max(0, (e.hit || 0) - dt);   // temporizadores de pose (atacando / golpeado)
       const b = P.defensores.find(d => d.fila === e.fila && e.x <= d.col + 1.0 && e.x > d.col + 0.2);
-      if (b) { b.hp -= s.dps * dt; ev.push({ t: 'golpe', fila: e.fila, x: e.x }); }
+      if (b) { b.hp -= s.dps * dt; e.atk = 0.25; ev.push({ t: 'golpe', fila: e.fila, x: e.x }); }
       else e.x -= s.v * dt * (P.lentos[e.fila] > 0 ? 0.5 : 1);
       if (e.x <= 0) { e.hp = 0; e.fuga = true; }
     });
@@ -130,7 +131,14 @@
       if (d.cd > 0) return;
       let blanco = null;
       P.enemigos.forEach(e => { if (e.fila === d.fila && e.hp > 0 && e.x > d.col + 0.5 && (!blanco || e.x < blanco.x)) blanco = e; });
-      if (blanco) { blanco.hp -= DEF.arquero.dano; d.cd = DEF.arquero.cd; ev.push({ t: 'flecha', fila: d.fila, x0: d.col + 1, x1: blanco.x }); }
+      if (blanco) { blanco.hp -= DEF.arquero.dano; blanco.hit = 0.25; d.cd = DEF.arquero.cd; ev.push({ t: 'flecha', id: d.id, fila: d.fila, x0: d.col + 1, x1: blanco.x }); }
+    });
+    P.defensores.forEach(d => {   // Antarez: corta al enemigo que bloquea
+      if (d.tipo !== 'antarez') return;
+      d.cd -= dt;
+      if (d.cd > 0) return;
+      const b = P.enemigos.find(e => e.fila === d.fila && e.hp > 0 && e.x <= d.col + 1.0 && e.x > d.col + 0.2);
+      if (b) { b.hp -= DEF.antarez.dano; b.hit = 0.25; d.cd = DEF.antarez.cd; ev.push({ t: 'tajo', id: d.id, fila: d.fila, x: b.x }); }
     });
     P.enemigos.forEach(e => { if (e.fuga && e.hp <= 0) { P.vidas--; ev.push({ t: 'fuga', fila: e.fila }); } });
     P.enemigos = P.enemigos.filter(e => !(e.fuga && e.hp <= 0));

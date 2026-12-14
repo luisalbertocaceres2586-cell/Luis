@@ -56,7 +56,7 @@ ok('el héroe se asusta (pose «asustada») al lado de pinchos y no se asusta le
   const p = pin[0]; E.hero.x = V.hx = p[0] + (p[0] > 0 ? -1 : 1); E.hero.y = V.hy = p[1]; V.ultimaAccion = reloj / 1000; imagenes.length = 0; cuadros(4); assert.ok(imagenes.some(s => /asustada/.test(s)), 'al lado de unos pinchos sí');
 });
 ok('los sonidos usan capas, ruido y eco, y la música ambiente arranca por zona y calla con M', () => {
-  const J = empieza(1); const o0 = audio.osc, r0 = audio.ruido; cuadros(80);
+  const J = empieza(1); const o0 = audio.osc, r0 = audio.ruido; cuadros(400);   // 400 y no 80: la melodía tiene silencios al azar y con 80 cuadros a veces no programaba ninguna nota
   assert.ok(audio.osc > o0, 'la música programa notas'); const pl = L.plan(J.estado(), 400000); const o1 = audio.osc; pl.sol.slice(0, 3).forEach(a => { J.accion(a); cuadros(40); });
   assert.ok(audio.osc > o1 && audio.ruido > r0, 'los pasos y giros suenan con tono + ruido'); tecla('m'); cuadros(5); const o2 = audio.osc; cuadros(200); assert.strictEqual(audio.osc, o2, 'en silencio no se crea nada');
   tecla('m'); cuadros(120); assert.ok(audio.osc > o2, 'al reactivar el sonido vuelve la música');

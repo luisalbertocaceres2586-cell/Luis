@@ -599,12 +599,18 @@
     });
     // objetos que reaccionan (se mecen al pasar y al tajo); algunos esconden un premio (a lo sumo uno cada ~1500 px)
     let ultPremio = -1e9;
-    ok.forEach(d => {
-      d.w = ANCHO[d.tipo];
+    ok.forEach(d => { d.w = ANCHO[d.tipo]; });
+    // los premios se reparten recorriendo el decorado de izquierda a derecha: así la separación de ~1500 px es real
+    // (antes se recorría en el orden en que se creó el arreglo y podían quedar dos premios casi pegados)
+    ok.slice().sort((p, q) => p.x - q.x).forEach(d => {
+      // los premios «ocultos» que ya traía el decorado también respetan la separación (si quedan muy juntos, pierden el premio)
+      if (d.premio) { if (d.x - ultPremio > 1500) ultPremio = d.x; else { delete d.premio; delete d.oculto; } return; }
       if (d.zona === 'bosque' && PREMIABLE[d.tipo] && d.x - ultPremio > 1500 && d.x > 900 && rng.chance(.85)) { d.premio = PREMIABLE[d.tipo]; ultPremio = d.x; }
-      if (d.tipo === 'cartel') d.msg = aviso(d.x) || 'Sigue el camino, aprendiz';
     });
+    ok.forEach(d => { if (d.tipo === 'cartel') d.msg = aviso(d.x) || 'Sigue el camino, aprendiz'; });
     N.deco = techos.concat(ok).sort((a, b) => a.x - b.x);
+    // los premios ocultos (12 % al crear el decorado) y los de tajo comparten la regla «a lo sumo uno cada ~1500 px»: se queda el primero de cada tramo
+    let ultPrem = -1e9; N.deco.forEach(d => { if (!d.premio) return; if (d.x - ultPrem >= 1500) ultPrem = d.x; else { delete d.premio; delete d.oculto; } });
     return { reservadas: R };
   }
 

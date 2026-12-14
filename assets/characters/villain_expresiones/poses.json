@@ -1,0 +1,144 @@
+{
+ "descripcion": "Mago del Caos en versión chibi, de frente (10 poses): capucha negra con cuernos dorados y gema morada, ojos naranjas brillantes, capa con llamas moradas y libro de hechizos. Es el mismo villano de assets/characters/villain.",
+ "poses": [
+  {
+   "id": "mago_caos_01",
+   "archivo": "base/mago_caos_01_neutral_libro",
+   "nombre": "Neutral con libro",
+   "descripcion": "De pie con el libro de hechizos bajo el brazo; ojos naranjas brillando bajo la capucha y sonrisa de lado.",
+   "boca": "cerrada",
+   "etiquetas": [
+    "reposo",
+    "libro"
+   ],
+   "ancho": 277,
+   "alto": 455
+  },
+  {
+   "id": "mago_caos_02",
+   "archivo": "base/mago_caos_02_rie_colmillos",
+   "nombre": "Ríe mostrando colmillos",
+   "descripcion": "Mano abierta hacia delante y risa con colmillos; llamas moradas a los lados.",
+   "boca": "abierta",
+   "etiquetas": [
+    "risa",
+    "burla",
+    "amenaza"
+   ],
+   "ancho": 285,
+   "alto": 439
+  },
+  {
+   "id": "mago_caos_03",
+   "archivo": "base/mago_caos_03_senala",
+   "nombre": "Señala al frente",
+   "descripcion": "Señala con el dedo a la cámara, con llamas moradas y mirada amenazante.",
+   "boca": "cerrada",
+   "etiquetas": [
+    "señalar",
+    "amenaza",
+    "aviso"
+   ],
+   "ancho": 282,
+   "alto": 448
+  },
+  {
+   "id": "mago_caos_04",
+   "archivo": "base/mago_caos_04_orbe_magico",
+   "nombre": "Orbe mágico",
+   "descripcion": "Extiende la mano con un orbe rosa de energía y llamas moradas alrededor.",
+   "boca": "cerrada",
+   "etiquetas": [
+    "magia",
+    "ataque",
+    "orbe"
+   ],
+   "ancho": 320,
+   "alto": 451
+  },
+  {
+   "id": "mago_caos_05",
+   "archivo": "base/mago_caos_05_lee_libro_llamas",
+   "nombre": "Lee el libro con llamas",
+   "descripcion": "Lee un libro abierto mientras llamas moradas suben desde las páginas.",
+   "boca": "cerrada",
+   "etiquetas": [
+    "libro",
+    "hechizo",
+    "invocar"
+   ],
+   "ancho": 255,
+   "alto": 445
+  },
+  {
+   "id": "mago_caos_06",
+   "archivo": "base/mago_caos_06_invoca_brazos_arriba",
+   "nombre": "Invoca con los brazos arriba",
+   "descripcion": "Brazos alzados y grito; columnas de fuego morado a ambos lados.",
+   "boca": "abierta",
+   "etiquetas": [
+    "invocar",
+    "poder",
+    "ataque-especial"
+   ],
+   "ancho": 335,
+   "alto": 443
+  },
+  {
+   "id": "mago_caos_07",
+   "archivo": "base/mago_caos_07_asustado",
+   "nombre": "Asustado",
+   "descripcion": "Ojos amarillos muy abiertos y boca abierta, sujeta el libro contra el pecho.",
+   "boca": "abierta",
+   "etiquetas": [
+    "susto",
+    "sorpresa",
+    "dano"
+   ],
+   "ancho": 260,
+   "alto": 408
+  },
+  {
+   "id": "mago_caos_08",
+   "archivo": "base/mago_caos_08_golpea_el_suelo",
+   "nombre": "Golpea el suelo",
+   "descripcion": "Agachado con dientes apretados golpea el suelo y estalla energía morada.",
+   "boca": "cerrada",
+   "etiquetas": [
+    "golpe",
+    "onda",
+    "ataque"
+   ],
+   "ancho": 302,
+   "alto": 400
+  },
+  {
+   "id": "mago_caos_09",
+   "archivo": "base/mago_caos_09_se_cubre_con_capa",
+   "nombre": "Se cubre con la capa",
+   "descripcion": "Se envuelve en la capa y la capucha; solo asoman los ojos rojos.",
+   "boca": "cerrada",
+   "etiquetas": [
+    "defensa",
+    "capa",
+    "proteger"
+   ],
+   "ancho": 289,
+   "alto": 427
+  },
+  {
+   "id": "mago_caos_10",
+   "archivo": "base/mago_caos_10_derrotado_con_libro",
+   "nombre": "Derrotado junto al libro",
+   "descripcion": "Cae encogido bajo la capucha con el libro de hechizos a un lado.",
+   "boca": "no-visible",
+   "etiquetas": [
+    "derrota",
+    "caido",
+    "fin-de-jefe"
+   ],
+   "ancho": 299,
+   "alto": 305
+  }
+ ]
+}

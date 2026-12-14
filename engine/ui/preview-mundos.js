@@ -32,9 +32,9 @@
   const HEROES = {
     sakura: { run: seq(SK + 'run/sakura_run_', 1, 10, '.png'), jump: seq(SK + 'jump/sakura_jump_', 1, 10, '.png'),
       slide: seq(SK + 'crouch_slide_dash/sakura_crouch_slide_dash_', 1, 10, '.png'), melee: seq(SK + 'melee/sakura_melee_', 1, 10, '.png'), special: seq(SK + 'special/sakura_special_', 1, 10, '.png'),
-      alf: [0, 1].map(i => N2 + 'vehiculos/alfombra_sakura_planeo_0' + i + '.png'), sube: N2 + 'vehiculos/alfombra_sakura_sube.png', baja: N2 + 'vehiculos/alfombra_sakura_baja.png' },
+      alf: [0, 1].map(i => N2 + 'vehiculos/alfombra_sakura_planeo_0' + i + '_v2.png'), sube: N2 + 'vehiculos/alfombra_sakura_sube_v2.png', baja: N2 + 'vehiculos/alfombra_sakura_baja_v2.png' },
     kage: { run: seq(AN + 'run_', 1, 24, '.png'), jump: seq(AN + 'jump_', 1, 24, '.png'), slide: null, melee: seq(AN + 'kunai_', 1, 20, '.png'), special: seq(AN + 'kunai_', 1, 20, '.png'),
-      alf: [0, 1].map(i => N2 + 'vehiculos/alfombra_kage_planeo_0' + i + '.png'), sube: N2 + 'vehiculos/alfombra_kage_sube.png', baja: N2 + 'vehiculos/alfombra_kage_baja.png' }
+      alf: [0, 1].map(i => N2 + 'vehiculos/alfombra_antarez_planeo_0' + i + '_v2.png'), sube: N2 + 'vehiculos/alfombra_antarez_sube_v2.png', baja: N2 + 'vehiculos/alfombra_antarez_baja_v2.png' }
   };
   const man3 = () => root.NIVEL3_SAKURA_ESPALDA || null;
 

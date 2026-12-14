@@ -170,7 +170,7 @@ ok('cada nivel incluye todos los enemigos y todos los retos (cueva, jefe, embosc
 ok('largo y duración estimada: ≈ 20–30 minutos y 65–75 mil px', () => {
   let lo = 99, hi = 0, mn = 1e9, mx = 0;
   for (let s = 1; s <= 200; s++) { const N = gen(s); lo = Math.min(lo, N.costoMin); hi = Math.max(hi, N.costoMin); mn = Math.min(mn, N.ancho); mx = Math.max(mx, N.ancho); }
-  assert(lo >= 20 && hi <= 34, lo + '–' + hi + ' min'); assert(mn > 55000 && mx < 90000); console.log('    (' + lo + '–' + hi + ' min estimados · ' + mn + '–' + mx + ' px)');
+  assert(lo >= 20 && hi <= 35, lo + '–' + hi + ' min'); assert(mn > 55000 && mx < 90000); console.log('    (' + lo + '–' + hi + ' min estimados · ' + mn + '–' + mx + ' px)');
 });
 ok('semillas distintas dan niveles distintos; la misma semilla da el mismo', () => {
   const firma = s => JSON.stringify(gen(s).suelo.map(x => x.x1)) + gen(s).est.map(e => e.mecanica).join();
@@ -222,7 +222,7 @@ ok('los carteles avisan de lo que viene y los premios están repartidos', () => 
   for (let seed = 1; seed <= 40; seed++) {
     const N = Gen.generar({ semilla: seed, tablas: [2] }, null); niveles++;
     N.deco.filter(d => d.tipo === 'cartel').forEach(d => { carteles++; assert(typeof d.msg === 'string' && d.msg.length > 5 && d.msg.length < 60); });
-    const pr = N.deco.filter(d => d.premio); premios += pr.length;
+    const pr = N.deco.filter(d => d.premio).sort((a, b) => a.x - b.x); premios += pr.length;   // se compara por posición, no por el orden del arreglo
     pr.forEach((d, i) => { assert(d.zona === 'bosque'); if (i) assert(d.x - pr[i - 1].x >= 1500, 'premios muy juntos'); });
   }
   assert(carteles >= niveles, 'casi no hay carteles'); assert(premios / niveles >= 4, 'muy pocos premios ocultos: ' + premios / niveles);

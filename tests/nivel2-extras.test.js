@@ -89,8 +89,14 @@ ok('puente y checkpoint: el estado de extras se limpia sin errores',()=>{
   const E=nuevo({});let puentes=0;jugar(E,40000,S=>{if(S.fase==='puente')puentes++;return S.est==='gano';});assert(puentes>0);
   const E2=entorno(true);E2.ctx.localStorage.setItem('n2_anon_cp',JSON.stringify({ronda:4,punt:300,jefe:false}));E2.ctx.localStorage.setItem('n2_anon_tut','1');E2.ctx.Nivel2.iniciar({debug:true,modo:'continuar',heroe:'sakura'});jugar(E2,2000);assert(isFinite(E2.S().d));});
 ok('la pantalla de resultados muestra las gemas',()=>{const R=require(path.join(root,'engine/nivel2/resultados.js'));assert(/Gemas/.test(R.html({gano:true,estr:3,aci:8,err:0,punt:900,gemas:14,jefe:{n:'X',art:'AL'},premios:[]})));assert(!/Gemas/.test(R.html({gano:true,estr:3,aci:8,err:0,punt:900,jefe:{n:'X',art:'AL'},premios:[]})));});
-ok('Sakura se dibuja de cuerpo completo sobre la alfombra (y Antarez/otros usan el dibujo de siempre)',()=>{
-  const E=nuevo({vehiculo:'alfombra'});jugar(E,40);let llamadas=0;const X=E.ctx.N2Extras;assert(fs.existsSync(path.join(root,Extras.RUTAS.alf_vacia)),'falta la alfombra sin jinete');
-  ['sak_agacha','sak_sprint','sak_golpe'].forEach(k=>assert(fs.existsSync(path.join(root,Extras.RUTAS[k])),k));
-  assert.strictEqual(E.S().x !== undefined,true);});
+ok('arte v2: Sakura/Antarez (alfombra, vagoneta, tabla), interfaz y recompensas existen y el manifiesto los declara con «alto»',()=>{
+  const ctx={window:{}};vm.createContext(ctx);vm.runInContext(fs.readFileSync(path.join(root,'assets/nivel2/manifest.js'),'utf8'),ctx);const A=ctx.window.NIVEL2_ARTE;
+  ['sakura','kage','antarez'].forEach(h=>['planeo','sube','baja','impulso','golpe','victoria'].forEach(e=>{const m=A['alfombra_'+h+'_'+e];assert(m&&m.alto>0,h+' '+e);m.frames.forEach(f=>assert(fs.existsSync(path.join(root,'assets/nivel2',f.f)),f.f));}));
+  ['sakura','kage','antarez'].forEach(h=>['rueda','salto'].forEach(e=>assert(A['vagoneta_'+h+'_'+e])));
+  ['aterriza','senala','giro'].forEach(e=>assert(A['alfombra_sakura_'+e],e));['aterriza','impulso','golpe','victoria','rampa'].forEach(e=>assert(A['vagoneta_sakura_'+e],e));assert(A.tabla_sakura_suelo&&A.tabla_sakura_salto);
+  assert(!A.alfombra_kage_giro,'Antarez no tiene cuadro de giro: usa sube/baja/planeo');
+  const f=Extras.RUTAS;['ui_mano_arriba','ui_mano_abajo','ui_cartel','ui_cartel_sel','ui_flecha','ui_huella','rw_orbe','rw_orbe_ok','rw_orbe_mal','rw_orbe_pista','rw_cofre','rw_cofre_abierto','rw_prisma'].forEach(k=>assert(f[k]&&fs.existsSync(path.join(root,f[k])),k));
+  ['assets/nivel2/interfaz/boton_saltar.png','assets/nivel2/interfaz/boton_saltar_presionado.png','assets/nivel2/recompensas/medalla_jefe.png','assets/nivel2/recompensas/estrella_llena.png','assets/nivel2/recompensas/estrella_apagada.png'].forEach(r=>assert(fs.existsSync(path.join(root,r)),r));});
+ok('las poses nuevas se eligen según el estado (golpe, victoria, aterriza, impulso, señala) sin errores en 3 vehículos × 2 héroes',()=>{
+  ['alfombra','vagoneta','tabla'].forEach(v=>['sakura','kage'].forEach(h=>{const E=nuevo({vehiculo:v,heroe:h});jugar(E,300);const S=E.S();S.tGolpe=S.t;E.frame();S.est='play';S.boost=1;E.frame();S.onda={t0:S.t,f:1};E.frame();}));});
 console.log('  '+pasadas+' pruebas OK');
