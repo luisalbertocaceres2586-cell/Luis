@@ -157,7 +157,8 @@
       cx.drawImage(m, -w / 2, -alto, w, alto); cx.restore(); return true;
     }
     // arte v2: cada vehículo trae su propia altura de dibujo («alto» en el manifiesto) y varios estados (golpe, victoria, aterriza, impulso…)
-    const altoV = (id, d) => ((ARTE[id] && ARTE[id].alto) || d) * ESC_H;
+    const pkL = l => .9 + .1 * clamp(l, 0, 2);          // perspectiva por carril: 0.90 (atrás) … 1.10 (al frente)
+    const altoV = (id, d) => ((ARTE[id] && ARTE[id].alto) || d) * ESC_H * pkL(S.ly);
     const vid = (tipo, e, resp) => ARTE[tipo + '_' + hero + '_' + e] ? tipo + '_' + hero + '_' + e : resp;
     const estadoVeh = () => (S.t - (S.tGolpe == null ? -9 : S.tGolpe) < .5) ? 'golpe' : S.est === 'gano' ? 'victoria' : S.z > 8 ? 'salto' : (S.onda && S.t - S.onda.t0 < .28) ? 'aterriza' : S.boost > 0 ? 'impulso' : null;
     ['alfombra_' + hero + '_planeo', 'alfombra_' + hero + '_sube', 'alfombra_' + hero + '_baja', 'alfombra_' + hero + '_giro', 'alfombra_' + hero + '_impulso', 'tabla_arena', 'aviso_ataque', 'zona_respuesta', 'onda_aterrizaje', 'vagoneta_' + hero + '_rueda', 'vagoneta_' + hero + '_salto',
@@ -843,9 +844,11 @@
 
     function zorro() {
       const x = X_H - 125, wy = S.d - 125, y = laneY(wy, S.fly) - S.fz, e = S.zorro.t > 0 ? S.zorro.est : '';
-      cx.globalAlpha = .3; cx.fillStyle = '#000'; cx.beginPath(); cx.ellipse(x, laneY(wy, S.fly) + 4, 30 * ESC_H, 6 * ESC_H, 0, 0, 7); cx.fill(); cx.globalAlpha = 1;
+      const pz = pkL(S.fly);
+      cx.globalAlpha = .3; cx.fillStyle = '#000'; cx.beginPath(); cx.ellipse(x, laneY(wy, S.fly) + 4, 30 * ESC_H * pz, 6 * ESC_H * pz, 0, 0, 7); cx.fill(); cx.globalAlpha = 1;
       const salto = e === 'celebra' ? Math.abs(Math.sin(S.t * 9)) * 14 : 0;
-      const ok = e === 'celebra' ? spr('zorro_celebra', 0, x, y + 4 - salto, 84 * ESC_H) : e === 'alerta' ? spr('zorro_alerta', 0, x, y + 4, 84 * ESC_H) : spr('zorro_run', S.t * 11, x, y + 3, 62 * ESC_H);
+      const ok = e === 'celebra' ? spr('zorro_celebra', 0, x, y + 4 - salto, 84 * ESC_H * pz) : e === 'alerta' ? spr('zorro_alerta', 0, x, y + 4, 84 * ESC_H * pz) : spr('zorro_run', S.t * 11, x, y + 3, 62 * ESC_H * pz);
+      if (S.gates.some(g => !g.res && g.ayuda && g.x > S.d && g.x - S.d < 900)) xx('dibBurbuja', cx, S, x + 22, y - 70 * pz);
       if (!ok) { cx.fillStyle = '#f2a040'; cx.beginPath(); cx.ellipse(x, y - 20, 26, 16, 0, 0, 7); cx.fill(); }
     }
     const tablaDib = () => { if (S.z <= 2 && S.fase !== 'puente') spr('rastro_surf', 0, -86 * ESC_H, 30 * ESC_H, 34 * ESC_H, false, .6); return tablaDib0(); };
@@ -866,7 +869,9 @@
     }
     function heroe() {
       const x = X_H, gy = laneY(S.d, S.ly), y = gy - S.z, ang = Math.atan((hY(S.d + 10) - hY(S.d - 10)) / 20) * .7;
-      cx.globalAlpha = clamp(.38 - S.z / 380, .08, .38); cx.fillStyle = '#000'; cx.beginPath(); cx.ellipse(x, gy + 5, 58 * ESC_H * (1 - clamp(S.z / 420, 0, .3)), 9 * ESC_H * (1 - clamp(S.z / 420, 0, .3)), 0, 0, 7); cx.fill(); cx.globalAlpha = 1;
+      { const k = pkL(S.ly) * ESC_H * (1 - clamp(S.z / 420, 0, .3)), a0 = clamp(.38 - S.z / 380, .08, .38); cx.fillStyle = '#000';
+        cx.globalAlpha = a0 * .45; cx.beginPath(); cx.ellipse(x - 4, gy + 5, 56 * k, 10.5 * k, 0, 0, 7); cx.fill();      // penumbra
+        cx.globalAlpha = a0; cx.beginPath(); cx.ellipse(x - 4, gy + 5, 40 * k, 7 * k, 0, 0, 7); cx.fill(); cx.globalAlpha = 1; }   // núcleo
       if (S.onda && S.t - S.onda.t0 < .45) { const ed = S.t - S.onda.t0; spr('onda_aterrizaje', 0, x, gy + 12, (36 + ed * 110) * (.6 + .6 * S.onda.f) * ESC_H, false, 1 - ed / .45); }
       const fvT = (window.FisicaVisual && S.fv && !S.vuelo) ? FisicaVisual.transformar(S.fv, { suelo: S.z === 0, vy: -S.vz, vx: 1, vmax: 1, vref: 800, bob: 0, amp: .8 }) : null;
       cx.save(); if (fvT) { cx.translate(x, y); cx.scale(fvT.sx, fvT.sy); cx.translate(-x, -y); }
@@ -1038,7 +1043,7 @@
         const url = id => ARTE[id] ? 'assets/nivel2/' + ARTE[id].frames[0].f : '', premio = [S.jefeInfo.id === 'escorpion' ? 'trofeo_escorpion' : 'cofre_abierto', 'bandera_meta'].filter(url);
         if (window.N2Resultados && gano) {      // pantalla nueva (panel de cristal, estrellas que se encienden, puntos que suben); si falla, queda el panel clásico de abajo
           try {
-            N2Resultados.mostrar(root, { gano, estr, aci: S.aci, err: S.err, punt: S.punt, caidas: S.caidas, mejorAntes, jefe: S.jefeInfo, gemas: (X && X.resumen(S).gemas) || 0, premios: premio.map(url).concat(S.jefe ? ['assets/nivel2/recompensas/medalla_jefe.png'] : []), sonido: (f, d) => beep(f, d, 'triangle', .06),
+            N2Resultados.mostrar(root, { gano, estr, aci: S.aci, err: S.err, punt: S.punt, caidas: S.caidas, mejorAntes, jefe: S.jefeInfo, gemas: (X && X.resumen(S).gemas) || 0, premios: (ARTE['alfombra_' + hero + '_victoria'] ? ['assets/nivel2/' + ARTE['alfombra_' + hero + '_victoria'].frames[0].f] : []).concat(premio.map(url)).concat(S.jefe ? ['assets/nivel2/recompensas/medalla_jefe.png'] : []), sonido: (f, d) => beep(f, d, 'triangle', .06),
               onRepetir: () => { const f = S.fallos; nuevo('ruta'); S.fallos = f; ult = 0; ombit.style.display = 'none'; }, onSalir: salir,
               onNivel3: () => { location.href = 'nivel3.html?' + new URLSearchParams({ heroe: o.heroe || 'sakura', perfil: (o.perfil && o.perfil.id) || '' }).toString(); } });
             return;
@@ -1121,7 +1126,7 @@
     // modo: 'tut' (por defecto la primera vez), 'ruta' (sin tutorial) o 'continuar' (desde el último checkpoint)
     const hechoTut = leer(KTUT) || (o.perfil && o.perfil.nivel2 && o.perfil.nivel2.tutorial);
     if (o.debug || /[?&]debug/.test(location.search)) { window.__n2 = () => S; window.__n2puente = puenteTapIdx; }   // ganchos de prueba
-    if (window.N2Extras) { try { X = window.N2Extras.crear({ W, H, X_H, CARR, laneY, clamp, R, RI, pick, daño, msg, pop, chispas, beep, sonidoOk, hecho, pregunta, siguienteGate, T, caja, cfg: CONFIG }); } catch (e) { X = null; } }
+    if (window.N2Extras) { try { X = window.N2Extras.crear({ W, H, X_H, CARR, laneY, clamp, R, RI, pick, daño, msg, pop, chispas, beep, sonidoOk, hecho, pregunta, siguienteGate, T, caja, veh: () => vehAct(), hero, cfg: CONFIG }); } catch (e) { X = null; } }
     nuevo(o.modo || (hechoTut || o.directo ? 'ruta' : 'tut')); raf = requestAnimationFrame(bucle);
   }
 
