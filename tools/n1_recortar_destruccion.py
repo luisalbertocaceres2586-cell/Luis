@@ -73,8 +73,10 @@ def cuadros(im):
 
 def main():
     cfg = json.load(open(os.path.join(HOJAS, 'hojas.json'), encoding='utf-8'))
-    man = {}
+    solo = [x for x in sys.argv[1:] if not x.startswith('--')]   # opcional: ids a recortar (si no, todos)
+    ruta_c = os.path.join(BASE, '_cuadros.json'); man = json.load(open(ruta_c)) if solo and os.path.exists(ruta_c) else {}
     for oid, d in cfg.items():
+        if solo and oid not in solo: continue
         im = Image.open(os.path.join(HOJAS, d['hoja'])).convert('RGBA')
         if d.get('quitar_cuadros'): im = quitar_cuadros(im)
         im = limpiar(im); cs = cuadros(im); carp = os.path.join(BASE, oid); os.makedirs(carp, exist_ok=True)
@@ -117,7 +119,7 @@ META = {
  'cartel_flecha_b': dict(nombre='Cartel flecha con cuerda y hiedra (B)', tipo='decorado', golpes=5, ancho=108, mec='cartel',
    desc='Poste con flecha de madera atada con cuerda gruesa e hiedra enrollada; base de piedras con musgo.',
    uso='Nivel 1: decorado «cartel» (variante B).'),
- 'farol_templo_a': dict(nombre='Farol de templo de tejas azules', tipo='farol', golpes=6, ancho=104, mec='farol', luz=[255, 190, 90],
+ 'farol_templo_a': dict(usado='Sí · estatuas «kitsune» sin premio se vuelven faroles', nombre='Farol de templo de tejas azules', tipo='farol', golpes=6, ancho=104, mec='farol', luz=[255, 190, 90],
    desc='Farol de poste con tejadillo de tejas azul oscuro y remate dorado, caja de luz con paneles de papel encendidos y base de piedras con musgo.',
    uso='Nivel 1: farol del templo (luz real que se apaga al romperse). Senderos de templo, jardines, noche.'),
  'farol_templo_b': dict(nombre='Farol de templo de tejas azules (luz intensa)', tipo='farol', golpes=6, ancho=104, mec='farol', luz=[255, 190, 90],
@@ -126,6 +128,33 @@ META = {
  'farol_templo_flor': dict(nombre='Farol de templo con flor de cerezo', tipo='farol', golpes=6, ancho=104, mec='farol', luz=[255, 170, 80],
    desc='Farol de madera con tejadillo oscuro y un emblema de flor de cerezo rojo en el papel; base de piedra con musgo.',
    uso='Nivel 1 (zona de templo) y niveles de Sakura.'),
+ 'toro_piedra_a': dict(nombre='Toro de piedra con musgo (A)', tipo='farol', golpes=7, ancho=112, mec='toro', mats='piedra', luz=[255, 200, 95], usado='Sí · decorado «toro» (conserva su premio)',
+   desc='Linterna alta de piedra gris (toro japonés): techo ancho de lajas con musgo y bola arriba, caja de luz con ventanitas naranjas, cuerpo hexagonal y base de rocas con musgo y pasto.',
+   uso='Nivel 1: decorado «toro» (templo y bosque). Jardines, senderos y templos de cualquier nivel.'),
+ 'toro_piedra_b': dict(nombre='Toro de piedra con musgo (B)', tipo='farol', golpes=7, ancho=112, mec='toro', mats='piedra', luz=[255, 200, 95], usado='Sí · decorado «toro»',
+   desc='Variante con más musgo: techo de lajas grandes, bola arriba, ventanas de luz cálida, columna con grietas y base de piedras cubiertas de musgo.',
+   uso='Nivel 1: decorado «toro» (variante B).'),
+ 'toro_piedra_c': dict(nombre='Toro de piedra desgastado (C)', tipo='farol', golpes=7, ancho=112, mec='toro', mats='piedra', luz=[255, 200, 95], usado='Sí · decorado «toro»',
+   desc='Variante de piedra clara y agrietada, techo bajo con musgo, bola arriba y caja de luz de seis cristales con llama viva.',
+   uso='Nivel 1: decorado «toro» (variante C).'),
+ 'toro_piedra_d': dict(nombre='Toro de piedra de pedestal en discos (D)', tipo='farol', golpes=7, ancho=112, mec='toro', mats='piedra', luz=[255, 200, 95], usado='Sí · decorado «toro»',
+   desc='Linterna con la columna hecha de discos de piedra apilados, techo con musgo, bola arriba y cuatro cristales de luz; base de piedras redondas con pasto.',
+   uso='Nivel 1: decorado «toro» (variante D).'),
+ 'farol_piedra': dict(nombre='Farol de piedra gris oscuro', tipo='farol', golpes=7, ancho=100, mats='piedra', luz=[255, 185, 90], usado='Sí · se suma a los faroles de templo del decorado (las estatuas «kitsune» sin premio)',
+   desc='Farol pequeño de piedra gris oscura sin musgo: techo de pagoda con bola, ventana de dos cristales encendidos, cuerpo escalonado y base de tierra con pasto.',
+   uso='Nivel 1 (zona de templo) y cualquier jardín. Es el mismo farol de los retos de ingenio, ahora rompible.'),
+ 'bambu_macolla_a': dict(nombre='Macolla de bambú con roca (A)', tipo='decorado', golpes=6, ancho=130, mec='bambu', mats='bambu', usado='Sí · decorado «bambu»',
+   desc='Cuatro o cinco tallos de bambú verde con hojas anchas, una roca grande al frente y piedritas con pasto. Se corta en diagonal: caen trozos con nudos y vuelan hojas.',
+   uso='Nivel 1: decorado «bambu» (bosque). Cualquier nivel de bambú.'),
+ 'bambu_macolla_b': dict(nombre='Macolla de bambú sobre rocas con musgo (B)', tipo='decorado', golpes=6, ancho=130, mec='bambu', mats='bambu', usado='Sí · decorado «bambu»',
+   desc='Tallos gruesos con nudos dorados y hojas, sobre un montón de rocas con musgo. Los cortes dejan ver el interior hueco y claro del bambú.',
+   uso='Nivel 1: decorado «bambu» (variante B).'),
+ 'reja_bambu': dict(nombre='Reja de bambú con sello dorado', tipo='muro', golpes=9, ancho=130, usado='No (guardada): en el Nivel 1 la reja es un muro de acertijo y romperla con la espada se saltaría el reto',
+   desc='Seis postes de bambú con la punta afilada, atados por tres amarres de cuerda roja con un sello dorado en rombo, sobre una base de piedra con musgo.',
+   uso='Niveles donde una puerta o muro se rompa de verdad (no de acertijo), o como animación al abrirse una reja.'),
+ 'campana_templo': dict(nombre='Campana de templo de bronce', tipo='objeto', golpes=9, ancho=175, usado='No (guardada): en el Nivel 1 la campana es un reto («golpéala 3 veces») y los puntos de control de la cueva',
+   desc='Campana de bronce con relieves y botones, colgada de una viga de madera atada con cuerda entre dos postes sobre bases de piedra con musgo; mazo apoyado al lado.',
+   uso='Dojos, templos y cuevas de otros niveles; finales donde la campana cae y se parte.'),
  'farol_papel_colgante': dict(nombre='Farol de papel colgante con flor de cerezo', tipo='farol_colgante', golpes=5, ancho=90,
    desc='Farol de papel naranja con flor de cerezo y borla roja que cuelga de un brazo de madera atado con cuerda; se rasga, se desarma y cae.',
    uso='Guardado para otros niveles (posadas, cuevas con faroles, aldeas). No se usa aún en el Nivel 1.')
@@ -183,21 +212,49 @@ def capas_carrera(oid, d, frames):
         out[k] = dict(rueda=dict(x=bx0, y=by0, cx=cx_ - bx0, cy=cy_ - by0, rx=rx, ry=ry, w=disco.width, h=disco.height), farol=lf)
     return out
 
+
+USADO_ANT = {'carreta_a': 'Sí · carreta (50 %)', 'carreta_b': 'Sí · carreta (50 %)', 'caja_madera': 'Sí · cajas de madera de los retos', 'valla_aspa': 'Sí · decorado «valla»', 'valla_bambu': 'Sí · decorado «valla»',
+             'cartel_flecha_a': 'Sí · decorado «cartel»', 'cartel_flecha_b': 'Sí · decorado «cartel»', 'farol_templo_b': 'Sí · ídem', 'farol_templo_flor': 'Sí · ídem', 'farol_papel_colgante': 'No (guardado para otros niveles)'}
+
+def escribir_leeme(objs):
+    L = ["# Objetos que se destruyen poco a poco (Nivel 1)\n",
+    "Cada objeto tiene **10 fotogramas**: el 01 es el objeto entero y el 10 son los restos finales. Cada golpe de espada avanza uno o varios cuadros (según los golpes que aguante), lanza astillas, sacude el objeto y suena la madera. Los recortes salen de hojas de sprites de 5 columnas × 2 filas hechas con ChatGPT (originales en `_hojas_originales/`).\n",
+    "## Cómo se usan en el juego\n",
+    "- `engine/nivel1/destruccion.js` (módulo `N1des`) lee `engine/nivel1/destruccion-datos.js` y dibuja el cuadro que toca. Si algo no carga, el motor dibuja los sprites de siempre.",
+    "- **Carreta**: se desliza con cada golpe, la rueda (radios y buje) **gira de verdad** según lo que avanza, el cuerpo se balancea, el farol cuelga como péndulo y **alumbra** (titila y se apaga al romperse). Desde el 4.º golpe la rueda se rompe y se atasca; al 9.º no queda nada. Si hace falta para seguir (muro, acertijo de empujar), se repara con **E** (en el celular, el botón 💬).",
+    "- **Cajas de madera** de los retos: 5 golpes; se reparan con E.",
+    "- **Decorados** (vallas, carteles, faroles y toros de piedra, bambúes): se rompen y desaparecen (no se reparan). El **toro** conserva su premio: lo suelta el primer golpe. Los faroles y toros alumbran y su luz se apaga al romperse.",
+    "- Cada cuadro trae su **ancla** (`ax`,`ay`: centro y base del cuerpo) para que los 10 queden pegados al mismo suelo aunque cada recorte mida distinto, y su **luz** (`luz`: centro y tamaño del brillo) para dibujar el resplandor.",
+    "- Las carretas tienen además capas listas para animar (`*_base`, `*_rueda`, `*_farol`) en los cuadros 1–4 (la carreta oscura también en el 5): cuerpo sin rueda ni farol, disco de la rueda y farol suelto.\n",
+    "## Inventario\n", "| Id | Qué es | Golpes | ¿Se usa en el Nivel 1? |", "|---|---|---|---|"]
+    for k, v in objs.items(): L.append("| `%s` | **%s**. %s | %d | %s |" % (k, v['nombre'], v['desc'], v['golpes'], v.get('usado') or USADO_ANT.get(k, 'Sí')))
+    L += ["\n### Dónde reutilizarlos\n"] + ["- **%s** (`%s/`): %s" % (v['nombre'], k, v['uso']) for k, v in objs.items()]
+    L += ["\n## Archivos\n", "- `<id>/<id>_01.png … _10.png` (+ `.webp`): los 10 cuadros recortados, con transparencia real.", "- `<id>/<id>_NN_base|_rueda|_farol.png`: capas de la carreta.",
+          "- `destruccion.json`: datos legibles (nombre, descripción, uso, golpes, cuadros, anclas, luces). `engine/nivel1/destruccion-datos.js` es la copia que lee el juego.",
+          "- `_hojas_originales/`: las hojas tal como las generó ChatGPT (+ `hojas.json` con cómo recortarlas). Si una hoja trae el fondo de cuadros dibujado, el recorte se lo quita.",
+          "- `_referencia/`: los dos GIF de referencia de la carreta (movimiento y destrucción), sin usar en el juego.\n",
+          "## Regenerar o agregar un objeto\n", "1. Pon la hoja (5×2, fondo transparente) en `_hojas_originales/` y agrégala a `hojas.json`; agrega su ficha (`META`) en `tools/n1_recortar_destruccion.py`.",
+          "2. `python3 tools/n1_recortar_destruccion.py <id>` (recorta solo ese objeto; sin id, todos) y luego `python3 tools/n1_recortar_destruccion.py --meta` (datos, luces, capas y este archivo).",
+          "3. `python3 tools/convertir_webp.py --solo-mapa` y `node tools/generar_precache.js`.\n"]
+    open(os.path.join(BASE, 'LEEME.md'), 'w', encoding='utf-8').write('\n'.join(L) + '\n')
+
 def meta():
     cuadros_ = json.load(open(os.path.join(BASE, '_cuadros.json')))
     res = {'_nota': 'Generado por tools/n1_recortar_destruccion.py --meta. No editar a mano.', 'ruta': 'assets/nivel1/destruccion/', 'objetos': {}}
     for oid, d in META.items():
         fr = cuadros_[oid]; C = os.path.join(BASE, oid)
         for k, f in enumerate(fr):
-            f['luz'] = luz_de(Image.open(os.path.join(C, f['f'] + '.png')).convert('RGBA'), d.get('farol_caja') if (d.get('farol') and k < 5) else None)
+            f['luz'] = luz_de(Image.open(os.path.join(C, f['f'] + '.png')).convert('RGBA'), d.get('farol_caja') if (d.get('farol') and k < 5) else None) if (d.get('luz') or d.get('farol')) else None
         o = {kk: vv for kk, vv in d.items() if kk not in ('rueda',)}; o['frames'] = fr
         if d.get('rueda'): o['capas'] = capas_carrera(oid, d, fr)
         res['objetos'][oid] = o; print(oid, 'ok')
     json.dump(res, open(os.path.join(BASE, 'destruccion.json'), 'w'), indent=1, ensure_ascii=False)
+    escribir_leeme(res['objetos'])
     # datos para el juego: con los nombres de archivo completos (la herramienta de caché sin internet los encuentra al leer este archivo)
     js = {}
     for oid, o in res['objetos'].items():
-        q = {k: v for k, v in o.items() if k not in ('frames', 'capas', 'desc', 'uso', 'nombre')}
+        if str(o.get('usado') or USADO_ANT.get(oid, 'Sí')).startswith('No'): continue   # guardados para otros niveles: no se descargan en el celular
+        q = {k: v for k, v in o.items() if k not in ('frames', 'capas', 'desc', 'uso', 'nombre', 'usado')}
         q['base'] = res['ruta'] + oid + '/'
         q['frames'] = [dict(f=f['f'] + '.png', w=f['w'], h=f['h'], ax=f['ax'], ay=f['ay'], luz=f['luz']) for f in o['frames']]
         if 'capas' in o:

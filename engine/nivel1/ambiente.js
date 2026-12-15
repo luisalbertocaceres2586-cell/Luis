@@ -105,7 +105,7 @@
       } else if (BRILLA[d.tipo] && window.N1det) {   // cristales, hongos y flores de luz: brillo que respira (detalles.js)
         const m = dim(d), q = core.DECO[d.tipo], im = q && img[q[0]]; if (!m || !im) return; ini();
         N1det.brillo(cx, im, d.x - cam, d.techo ? m.hh * .45 : G + 4 - m.hh * BRILLA[d.tipo], m.w * .7, s.t, d.x * .013, vis);
-      } else if (d.tipo === 'toro') {
+      } else if (d.tipo === 'toro' && !d.des) {   // con destruccion.js el toro trae su propia luz (que se apaga al romperse)
         const m = dim(d); if (!m) return; ini(); luz(cx, glow(255, 205, 95), d.x - cam - m.w * .015, G + 4 - m.hh + m.hh * .386, 105, .55 * vis, d.x * .013, !lento);
       }
     });

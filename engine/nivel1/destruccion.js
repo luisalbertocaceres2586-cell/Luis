@@ -43,7 +43,7 @@
   const fxq = () => { const q = window.NinjaCalidad; return q && typeof q.fx === 'number' ? q.fx : 1; };   // calidad del equipo (0.3–1)
 
   // ================= astillas (trozos que saltan, caen, rebotan y se desvanecen) =================
-  const MAT = { madera: ['#8a5226', '#b8743a', '#d79a52', '#5e3718'], piedra: ['#8c8f94', '#6b6e73', '#a9ada8'], papel: ['#ff9c3a', '#ffd27a', '#e0561f'], hoja: ['#7fc241', '#4f9a2d', '#a6d13f'], metal: ['#4a4d57', '#2f3138'], teja: ['#26356b', '#1b2650'], cuerda: ['#c9a25a', '#a8803f'] };
+  const MAT = { madera: ['#8a5226', '#b8743a', '#d79a52', '#5e3718'], piedra: ['#8c8f94', '#6b6e73', '#a9ada8'], papel: ['#ff9c3a', '#ffd27a', '#e0561f'], hoja: ['#7fc241', '#4f9a2d', '#a6d13f'], metal: ['#4a4d57', '#2f3138'], teja: ['#26356b', '#1b2650'], cuerda: ['#c9a25a', '#a8803f'], bambu: ['#7fb83a', '#5a9a28', '#d8d27a'] };
   let PART = [];
   function astillas(x, y, n, mats, dir, fuerza) {
     n = Math.max(3, Math.ceil(n * fxq()));
@@ -53,7 +53,8 @@
         w: (grande ? 6 : 5) + Math.random() * (grande ? 8 : 12), h: 3 + Math.random() * (grande ? 6 : 3.5), c: cols[(Math.random() * cols.length) | 0], t: 1.7 + Math.random() * 1.3 });
     }
   }
-  const MATS = { carreta: ['madera', 'madera', 'madera', 'metal', 'cuerda'], caja: ['madera', 'madera', 'madera', 'metal', 'cuerda'], valla: ['madera', 'madera', 'madera', 'hoja', 'piedra'], cartel: ['madera', 'madera', 'hoja', 'hoja', 'madera'], farol: ['madera', 'teja', 'papel', 'papel', 'madera'], farol_colgante: ['papel', 'madera', 'papel'] };
+  const MATS = { carreta: ['madera', 'madera', 'madera', 'metal', 'cuerda'], caja: ['madera', 'madera', 'madera', 'metal', 'cuerda'], valla: ['madera', 'madera', 'madera', 'hoja', 'piedra'], cartel: ['madera', 'madera', 'hoja', 'hoja', 'madera'], farol: ['madera', 'teja', 'papel', 'papel', 'madera'], farol_colgante: ['papel', 'madera', 'papel'], piedra: ['piedra', 'piedra', 'piedra', 'hoja', 'piedra'], bambu: ['bambu', 'bambu', 'hoja', 'hoja', 'piedra'] };
+  const matsDe = (o, d) => MATS[o.mats] || (o.tipo === 'farol' ? MATS.farol : (d.tipo === 'cartel' ? MATS.cartel : MATS.valla));
 
   D.paso = function (dt) {
     PART.forEach(p => {
@@ -185,13 +186,16 @@
   function repararCaja(c) { const e = c.des; if (!e || e.rep > 0) return; e.repFrom = e.vis = 9; e.rep = REP_T; e.oculta = false; e.a = 1; core.texto(c.x, G - 120, 'REPARANDO...', '#ffe27a'); sfx('reparar'); }
 
   // ---------- DECORADOS (vallas, carteles y faroles de templo) ----------
+  const FAROLES = ['farol_templo_a', 'farol_templo_b', 'farol_templo_flor', 'farol_piedra'], TOROS = ['toro_piedra_a', 'toro_piedra_b', 'toro_piedra_c', 'toro_piedra_d'];
   function adaptar(d) {
     if (d._adap === undefined) {
       d._adap = false; let oid = null; const hh = hash(d.x);
       if (d.tipo === 'valla') oid = hh < .5 ? 'valla_aspa' : 'valla_bambu';
       else if (d.tipo === 'cartel') oid = hh < .5 ? 'cartel_flecha_a' : 'cartel_flecha_b';
-      else if (d.tipo === 'kitsune' && !d.premio && !d.oculto && !d.rompible && hash(d.x * 1.7 + 3) < .65) { d.tipo = 'farolTemplo'; oid = ['farol_templo_a', 'farol_templo_b', 'farol_templo_flor'][Math.floor(hash(d.x * 2.3) * 3) % 3]; }
-      else if (d.tipo === 'farolTemplo') oid = ['farol_templo_a', 'farol_templo_b', 'farol_templo_flor'][Math.floor(hash(d.x * 2.3) * 3) % 3];
+      else if (d.tipo === 'kitsune' && !d.premio && !d.oculto && !d.rompible && hash(d.x * 1.7 + 3) < .65) { d.tipo = 'farolTemplo'; oid = FAROLES[Math.floor(hash(d.x * 2.3) * FAROLES.length) % FAROLES.length]; }
+      else if (d.tipo === 'farolTemplo') oid = FAROLES[Math.floor(hash(d.x * 2.3) * FAROLES.length) % FAROLES.length];
+      else if (d.tipo === 'toro') oid = TOROS[Math.floor(hash(d.x * 1.3 + 7) * TOROS.length) % TOROS.length];   // conserva su premio: lo abre el primer golpe (ambiente.js)
+      else if (d.tipo === 'bambu') oid = hash(d.x * .9 + 2) < .5 ? 'bambu_macolla_a' : 'bambu_macolla_b';
       if (oid && DATA[oid]) { d.des = nuevo(oid); d._adap = true; }
     }
     if (!d._adap) return null; const s = S(); if (s && Math.abs(d.x - s.cam - W / 2) < 1900) pedir(d.des.oid); return d.des;
@@ -201,8 +205,8 @@
   D.golpeDeco = function (d, dir) {
     const e = d.des; if (!e || e.idx >= 9 || d.roto) return; const o = DATA[e.oid], s = S(); const hh = D.dim(d).hh;
     e.hits++; const antes = e.idx; e.idx = idxPara(o, e.hits); e.sh = 1;
-    astillas(d.x, G - hh * .5, 7 + (e.idx - antes) * 3, MATS[o.tipo === 'farol' ? 'farol' : (d.tipo === 'cartel' ? 'cartel' : 'valla')], dir, .95); sfx('madera', e.idx / 9); s.shake = Math.max(s.shake || 0, .025);
-    if (e.idx >= 9) { e.t9 = s.t; if (d.rompible && window.N1amb && N1amb.premioRotura) N1amb.premioRotura(d); sfx('crash'); astillas(d.x, G - 24, 14, MATS[o.tipo === 'farol' ? 'farol' : (d.tipo === 'cartel' ? 'cartel' : 'valla')], dir, 1.2); s.shake = Math.max(s.shake || 0, .07); core.chispas(d.x, G - 30, 12, '#d8c08a'); }
+    astillas(d.x, G - hh * .5, 7 + (e.idx - antes) * 3, matsDe(o, d), dir, .95); sfx('madera', e.idx / 9); s.shake = Math.max(s.shake || 0, .025);
+    if (e.idx >= 9) { e.t9 = s.t; if (d.rompible && window.N1amb && N1amb.premioRotura) N1amb.premioRotura(d); sfx('crash'); astillas(d.x, G - 24, 14, matsDe(o, d), dir, 1.2); s.shake = Math.max(s.shake || 0, .07); core.chispas(d.x, G - 30, 12, '#d8c08a'); }
   };
   D.dibujarDeco = function (d, sx, capa) {
     const e = adaptar(d); if (!e) return false; const o = DATA[e.oid], s = S(), cx = core.cx;
