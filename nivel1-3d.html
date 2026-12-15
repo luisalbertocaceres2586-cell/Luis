@@ -142,7 +142,7 @@ function loop(now){requestAnimationFrame(loop);const dt=Math.min(.033,(now-last)
  // frame del héroe
  let set='idle',fr=Math.floor(t*8)%6;
  if(!p.ground){set='jump';fr=p.vy>3?0:p.vy>0?1:p.vy>-4?2:3;}else if(Math.abs(p.vx)>1){set='run';fr=Math.floor(t*(10+Math.abs(p.vx)*1.2))%14;}
- const tx=HT[set][fr];hero.material.map=tx;p.sq*=Math.pow(.001,dt);
+ const arr=HT[set]; const tx=arr[fr%arr.length];   /* el ciclo de correr pedía 14 cuadros y solo hay 10: undefined → se caía el bucle */hero.material.map=tx;p.sq*=Math.pow(.001,dt);
  const HH=2.3,h=HH*(tx.image?tx.image.height/230:1),w=h*ar(tx);
  hero.scale.set(w*p.dir*(1+p.sq*.5),h*(1-p.sq),1);hero.position.set(p.x,p.y+.05+h*(1-p.sq)/2,.9);
  let gy=-14;for(const q of P)if(p.x+.4>q[0]&&p.x-.4<q[1]&&q[2]<=p.y+.05&&q[2]>gy)gy=q[2];
