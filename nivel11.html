@@ -102,7 +102,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;borde
 <div id="ini" class="vel oculto"><div class="card">
   <div class="k">MUNDO 11</div><h1>Torneo Clásico</h1>
   <p>Corre por la senda del bosque, salta a las plataformas de bambú y toca el pergamino con la respuesta correcta para abrir cada puerta sello.</p>
-  <div class="chips"><span class="chip" id="iQuien">🌸 SAKURA EVE</span><span class="chip" id="iProg">✨ PARTIDA NUEVA</span></div>
+  <div class="chips"><span class="chip" id="iQuien">🌸 SUMIRE EVE</span><span class="chip" id="iProg">✨ PARTIDA NUEVA</span></div>
   <div class="fila"><button class="btn" id="iJugar" type="button">▶ JUGAR</button><button class="btn g" id="iNuevo" type="button">↺ DE NUEVO</button></div>
   <button class="lnk" id="iVolver" type="button">← Volver a los mundos</button>
 </div></div>
@@ -129,7 +129,7 @@ const PR=(q.get('perfil')||'').trim(),PID=/^[a-zA-Z0-9_-]{1,64}$/.test(PR)&&!/^(
 function volver(){try{sessionStorage.setItem('ninja_abrir_mundos','1');}catch(e){}location.href='index.html?mundos=1';}
 let perfil=null;try{if(PID&&window.Perfiles){perfil=Perfiles.obtener(PID);if(perfil)Perfiles.elegir(PID);}}catch(e){perfil=null;}
 const kage=perfil?perfil.avatar==='kage':(q.get('heroe')==='kage'||q.get('heroe')==='antarez');
-const nombre=perfil&&perfil.nombre?String(perfil.nombre).toUpperCase():(kage?'ANTAREZ':'SAKURA EVE');
+const nombre=perfil&&perfil.nombre?String(perfil.nombre).toUpperCase():(kage?'ANTAREZ':'SUMIRE EVE');
 const W=1280,H=720,GY=590,START=700,SP=1500;
 
 /* ================= niveles: 10 fáciles (tablas 2…10 y mezcla) + 5 difíciles ================= */

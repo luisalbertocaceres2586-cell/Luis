@@ -135,14 +135,14 @@ function step(dt){
  if(p.vy<=0)for(const q of P)if(p.x+.4>q[0]&&p.x-.4<q[1]&&oy>=q[2]-.05&&p.y<=q[2]){p.y=q[2];p.vy=0;p.ground=true;safe={x:Math.max(q[0]+1.5,Math.min(p.x,q[1]-1.5)),y:q[2]};if(!was)p.sq=.3;break;}
  if(p.y<-14){p.x=safe.x;p.y=safe.y+.5;p.vx=p.vy=0;}
  coins.forEach(c=>{if(c.userData.on&&Math.hypot(c.position.x-p.x,c.position.y-(p.y+1))<1.1){c.userData.on=0;c.visible=false;score++;document.getElementById('c').textContent=score;}});
- if(!done&&p.x>129){done=true;const i=document.getElementById('ini');document.getElementById('msg').textContent='¡Nivel completado! Pergaminos: '+score+' de '+coins.length;i.querySelector('h1').innerHTML='¡Lo lograste,<br>Sakura!';go.textContent='Seguir explorando';i.style.display='flex';}
+ if(!done&&p.x>129){done=true;const i=document.getElementById('ini');document.getElementById('msg').textContent='¡Nivel completado! Pergaminos: '+score+' de '+coins.length;i.querySelector('h1').innerHTML='¡Lo lograste,<br>Sumire!';go.textContent='Seguir explorando';i.style.display='flex';}
 }
 let last=performance.now();
 function loop(now){requestAnimationFrame(loop);const dt=Math.min(.033,(now-last)/1000);last=now;t+=dt;if(run)step(dt);
  // frame del héroe
  let set='idle',fr=Math.floor(t*8)%6;
  if(!p.ground){set='jump';fr=p.vy>3?0:p.vy>0?1:p.vy>-4?2:3;}else if(Math.abs(p.vx)>1){set='run';fr=Math.floor(t*(10+Math.abs(p.vx)*1.2))%14;}
- const tx=HT[set][fr];hero.material.map=tx;p.sq*=Math.pow(.001,dt);
+ const arr=HT[set]; const tx=arr[fr%arr.length];   /* el ciclo de correr pedía 14 cuadros y solo hay 10: undefined → se caía el bucle */hero.material.map=tx;p.sq*=Math.pow(.001,dt);
  const HH=2.3,h=HH*(tx.image?tx.image.height/230:1),w=h*ar(tx);
  hero.scale.set(w*p.dir*(1+p.sq*.5),h*(1-p.sq),1);hero.position.set(p.x,p.y+.05+h*(1-p.sq)/2,.9);
  let gy=-14;for(const q of P)if(p.x+.4>q[0]&&p.x-.4<q[1]&&q[2]<=p.y+.05&&q[2]>gy)gy=q[2];

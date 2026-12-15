@@ -97,7 +97,7 @@
     const hm = sakura ? 'SAKURA_EVE_MANIFEST' : 'ANTAREZ_MANIFEST';
     const manifestPath = sakura ? 'assets/characters/sakura_assets/sakura/manifest.js' : 'assets/characters/antarez/manifest.js?v=an2';
     if (!window[hm]) await cargarScript(manifestPath);
-    if (sakura && persp()) { try { if (!window.SAKURA_PERSP_MANIFEST) await cargarScript('assets/characters/sakura_persp/manifest.js?v=1'); await cargarScript('assets/characters/sakura_persp/eve.js?v=2'); } catch (e) { } }   // Sakura con las hojas nuevas (?persp=1)
+    if (sakura && persp()) { try { if (!window.SAKURA_PERSP_MANIFEST) await cargarScript('assets/characters/sakura_persp/manifest.js?v=1'); await cargarScript('assets/characters/sakura_persp/eve.js?v=2'); } catch (e) { } }   // Sumire con las hojas nuevas (?persp=1)
     let M = window[hm]; if (!M) throw new Error('No se encontró el manifest de ' + heroe);
     if (!sakura) M = adaptarAntarez(M);
     const base = M.base || 'assets/characters/' + (sakura ? heroe : 'antarez') + '/';
@@ -155,7 +155,7 @@
     if (window.N1hab) N1hab.iniciar(S, o);   // cada jugador usa los poderes que se ganó (se guardan en su perfil); ya no se regalan en el desierto
     if (window.N1dir && !nivel2) N1dir.iniciar(S, o);
     if (window.N1guia) { try { N1guia.iniciar(S); } catch (e) {} }   // guía visual de los primeros minutos (guia.js)
-    if (window.N1exp) { try { N1exp.iniciar(S); } catch (e) {} }   // Sakura con antorcha, empuje y expresiones (expresion-sakura.js); si falla, se dibuja la Sakura de siempre
+    if (window.N1exp) { try { N1exp.iniciar(S); } catch (e) {} }   // Sumire con antorcha, empuje y expresiones (expresion-sakura.js); si falla, se dibuja la Sumire de siempre
     window.addEventListener('keydown', onKey, true); window.addEventListener('keyup', onKeyUp, true); window.addEventListener('resize', ajustar);
     cv.addEventListener('pointerdown', onPointer);
     ajustar(); last = performance.now(); acc = 0; raf = requestAnimationFrame(bucle);
@@ -863,7 +863,7 @@
     if (h.atk > 0 && !h.tajoAbajo) { const p = 1 - h.atk / .28; cx.save(); cx.translate(h.x - S.cam, h.y - 60 * ESC_HEROE); cx.scale(h.dir, 1); cx.globalAlpha = Math.sin(p * Math.PI) * .9; cx.strokeStyle = '#fff6c2'; cx.lineWidth = 9 * ESC_HEROE; cx.lineCap = 'round'; cx.beginPath(); cx.arc(10 * ESC_HEROE, 0, 86 * ESC_HEROE, -1.1 + p * .9, .35 + p * .9); cx.stroke(); cx.strokeStyle = '#ffc93c'; cx.lineWidth = 4; cx.stroke(); cx.restore(); }
   }
   /* Dibuja un cuadro de Sakura del arte del Nivel 1 (antorcha, empuje, expresiones; ver expresion-sakura.js). Mismo tamaño, sombra y peso visual que
-     el resto de Sakura. Si el cuadro lleva llama, le suma un resplandor cálido que parpadea y una luz propia en la oscuridad (S.lx/S.ly/S.lT). */
+     el resto de Sumire. Si el cuadro lleva llama, le suma un resplandor cálido que parpadea y una luz propia en la oscuridad (S.lx/S.ly/S.lT). */
   function dibujarCuadroExp(ov, st, name) {
     const h = S.h, s = S.alto * 1.155, w = ov.w * s, hh = ov.h * s, ax = ov.ax * s, ay = ov.ay * s, groundOffset = h.suelo ? 4 : 0;
     st.name = name;
@@ -1001,6 +1001,8 @@
     if (S.osc > .3) { caja(W - 220, 58, 200, 26, 8, 'rgba(10,4,30,.55)', 'rgba(255,150,40,.6)'); cx.fillStyle = '#ff9a3a'; cx.fillRect(W - 214, 64, 188 * clamp((S.luz - 100) / 160, 0, 1), 14); cx.font = '12px sans-serif'; cx.fillStyle = '#fff'; cx.fillText('🔥 LUZ', W - 170, 72); }
     const px = 20 + (W - 40) * clamp(h.x / S.N.ancho, 0, 1); cx.fillStyle = 'rgba(255,255,255,.2)'; cx.fillRect(20, H - 16, W - 40, 5); cx.fillStyle = '#ffc93c'; cx.fillRect(20, H - 16, px - 20, 5);
     S.est.forEach(e => { cx.fillStyle = e.resuelta ? '#7dff9a' : '#fff'; cx.fillRect(20 + (W - 40) * (e.x0 + e.ancho / 2) / S.N.ancho - 2, H - 20, 4, 13); }); cx.fillStyle = '#c84'; cx.fillRect(20 + (W - 40) * S.N.cueva.x / S.N.ancho - 2, H - 22, 4, 17); cx.fillStyle = '#fff'; cx.beginPath(); cx.arc(px, H - 13, 8, 0, 7); cx.fill();
+    /* columna izquierda del HUD: debajo de pergaminos, barra de poder e iconos de poderes; las cajas de gemas, retos y secretos se apilan desde S.hudY (antes se pisaban) */
+    S.hudY = S.hab ? (S.hab.orden.length ? 176 : 124) : 98;
     N1elem.hud(cx, caja);
     if (window.N1hab) N1hab.hud(cx, caja);
     if (window.N1dir) N1dir.hud(cx, caja);

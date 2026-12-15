@@ -34,7 +34,7 @@
   const SAKURA_Z = ['vista_frente', 'vista_espalda', 'vista_lado_der', 'vista_lado_izq', 'vista_tres_cuartos_der_frente', 'vista_tres_cuartos_izq_frente', 'vista_tres_cuartos_der_espalda', 'vista_tres_cuartos_izq_espalda',
     'espalda_correr_a', 'espalda_correr_b', 'frente_correr_a', 'frente_correr_b', 'run_lado_01', 'run_lado_02', 'run_lado_03', 'run_lado_04', 'run_lado_05', 'run_lado_06', 'run_lado_07', 'run_lado_08'];
   const im = {}; let cargando = false, cargandoSakura = false;
-  function cargarSakuraZ() {   // los 20 cuadros de Sakura en 8 direcciones; sus anclas (pies) salen del manifest de assets/characters/sakura_persp
+  function cargarSakuraZ() {   // los 20 cuadros de Sumire en 8 direcciones; sus anclas (pies) salen del manifest de assets/characters/sakura_persp
     if (cargandoSakura) return; const PM = window.SAKURA_PERSP_MANIFEST;
     if (!PM) { if (typeof document === 'undefined') return; cargandoSakura = true; const sc = document.createElement('script'); sc.src = 'assets/characters/sakura_persp/manifest.js'; sc.onload = () => { cargandoSakura = false; if (window.SAKURA_PERSP_MANIFEST) cargarSakuraZ(); }; sc.onerror = () => console.warn('[retos] falta el manifest de Sakura'); document.head.appendChild(sc); return; }
     cargandoSakura = true; const ix = {}; Object.keys(PM.views).forEach(v => { ix[PM.views[v].file.replace('.png', '')] = PM.views[v]; });
@@ -407,8 +407,9 @@
     const hechos = rs.filter(r => r.resuelto).length;
     if (!hechos && !rs.some(r => Math.abs(r.x - s.h.x) < 2600)) return; const todos = hechos === rs.length;
     const est = estrellasTotal(), rg = R.rangoEstrellas(est, rs.length), wc = 198 + (rg ? 34 : 0);
-    caja(20, 144, wc, 34, 10, 'rgba(10,4,30,.55)', todos ? '#7dff9a' : 'rgba(255,201,60,.6)');
-    c.save(); c.font = 'bold 17px Lilita One,Inter,sans-serif'; c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillStyle = todos ? '#7dff9a' : '#ffe27a'; c.fillText('🧩 Retos ' + hechos + '/' + rs.length + '  ⭐ ' + est, 34, 162); c.restore();
-    if (rg && im['insignia_' + rg]) { const m = im['insignia_' + rg], h = 38, w = m.width * h / m.height; c.drawImage(m, 20 + wc - w - 6, 142, w, h); }
+    const y0 = s.hudY !== undefined ? s.hudY : 144; s.hudY = y0 + 40;   // apilado del HUD izquierdo
+    caja(20, y0, wc, 34, 10, 'rgba(10,4,30,.55)', todos ? '#7dff9a' : 'rgba(255,201,60,.6)');
+    c.save(); c.font = 'bold 17px Lilita One,Inter,sans-serif'; c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillStyle = todos ? '#7dff9a' : '#ffe27a'; c.fillText('🧩 Retos ' + hechos + '/' + rs.length + '  ⭐ ' + est, 34, y0 + 18); c.restore();
+    if (rg && im['insignia_' + rg]) { const m = im['insignia_' + rg], h = 38, w = m.width * h / m.height; c.drawImage(m, 20 + wc - w - 6, y0 - 2, w, h); }
   };
 })();

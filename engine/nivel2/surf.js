@@ -275,6 +275,7 @@
     }
     function recoger(p) {
       p.ok = true; beep(900, .08, 'sine'); const px = X_H, py = laneY(S.d, S.lane) - 150;
+      { const COLP = { poder_botas: ['#8dffb0', '#fff'], poder_estrella: ['#ffe27a', '#fff'], poder_escarabajo: ['#6fd6ff', '#fff'], poder_reloj: ['#8fb8ff', '#fff'], poder_iman: ['#ff6f6f', '#6fa8ff'], poder_pocion: ['#8dff7a', '#fff'], poder_moneda: ['#ffe27a', '#ffb02e'], poder_flechas: ['#7fd8ff', '#fff'], poder_comodin: ['#d7a8ff', '#fff'] }[p.tipo]; if (COLP) { chispas(px, py + 70, 22, COLP, 260, .7); S.onda2 = { t0: S.t, x: px, y: py + 70, c: COLP[0] }; } }
       if (xx('recoger', S, p, px, py)) return;
       if (p.tipo === 'poder_escarabajo') { S.escudo = true; msg('¡ESCARABAJO! Te protege de 1 golpe', 2); pop('ESCUDO', px, py, '#ffd35a', 30); }
       else if (p.tipo === 'poder_reloj') { S.lento = 6; msg('¡RELOJ! El tiempo va más lento', 2); pop('RELOJ', px, py, '#8fb8ff', 30); }
@@ -514,6 +515,7 @@
         if (window.FisicaVisual && !S.vuelo) { if (!S.fv) S.fv = FisicaVisual.nuevo(); const ev = FisicaVisual.paso(S.fv, dt, { suelo: S.z === 0, vy: -S.vz, vyImpacto: vzI, vx: 1, vmax: 1, vref: 800 });
           if (ev && ev.tipo === 'aterriza') { S.onda = { t0: S.t, f: ev.f }; chispas(X_H, laneY(S.d, S.ly) - 4, 4 + Math.round(8 * ev.f), ['#e8c890', '#d8b878'], 170, .5); if (ev.f > .45) beep(110, .09, 'triangle'); } else if (ev && ev.tipo === 'despega') chispas(X_H, laneY(S.d, S.ly) - 4, 3, ['#e8c890'], 110, .35); } } S.fz += (S.z - S.fz) * Math.min(1, dt * 7);
       const mvObj = S.fase === 'ruta' && S.est === 'play' ? (S.hold.fre ? .55 : S.hold.acc ? 1.45 : 1) : 1;
+      if (S.boost > 0 && Math.random() < dt * 34) chispas(X_H - 54, laneY(S.d, S.ly) - 26, 1, ['#8dffb0', '#fff', '#ffe27a'], 70, .45);
       S.mulV += (mvObj - S.mulV) * Math.min(1, dt * 5);
       S.v += (velObjetivo() * S.mulV - S.v) * Math.min(1, dt * 2.5); S.d += S.v * dt;
       if (S.hold.fre && S.mulV < .85 && S.z <= 2 && Math.random() < dt * 38) S.fx.push({ x: X_H - 30, y: laneY(S.d, S.ly) + R(-2, 6), vx: R(-40, 20) + 40, vy: R(-60, -15), t: .4, t0: .4, c: '#e8c890', r: R(2.2, 4.2) });
@@ -900,7 +902,7 @@
       if (S.onda && S.t - S.onda.t0 < .45) { const ed = S.t - S.onda.t0; spr('onda_aterrizaje', 0, x, gy + 12, (36 + ed * 110) * (.6 + .6 * S.onda.f) * ESC_H, false, 1 - ed / .45); }
       const fvT = (window.FisicaVisual && S.fv && !S.vuelo) ? FisicaVisual.transformar(S.fv, { suelo: S.z === 0, vy: -S.vz, vx: 1, vmax: 1, vref: 800, bob: 0, amp: .8 }) : null;
       cx.save(); if (fvT) { cx.translate(x, y); cx.scale(fvT.sx, fvT.sy); cx.translate(-x, -y); }
-      const parp = S.inv > 0 && Math.floor(S.t * 14) % 2, alfa = parp ? .4 : 1;
+      const parp = S.inv > 0 && !(S.estrella > 0) && Math.floor(S.t * 14) % 2, alfa = parp ? .4 : 1;
       let ok;
       const vehA = vehAct();
       if (vehA === 'vagoneta') { const e = estadoVeh(), id = vid('vagoneta', e || (S.vz > 160 ? 'rampa' : 'rueda'), 'vagoneta_' + hero + (S.z > 8 ? '_salto' : '_rueda')); ok = spr(id, S.t * 12, x, y + 4, altoV(id, 138), false, alfa, angT); }
@@ -911,7 +913,7 @@
       }
       else {
         cx.save(); cx.globalAlpha = alfa; cx.translate(x, y); cx.rotate(angT * .8);
-        const tsk = hero === 'sakura' && ARTE.tabla_sakura_suelo ? (S.z > 6 ? 'tabla_sakura_salto' : 'tabla_sakura_suelo') : null;   // Sakura rosa trae su tabla en el dibujo (el arte de la Sakura de pelo negro ya no existe)
+        const tsk = hero === 'sakura' && ARTE.tabla_sakura_suelo ? (S.z > 6 ? 'tabla_sakura_salto' : 'tabla_sakura_suelo') : null;   // Sumire rosa trae su tabla en el dibujo (el arte de la Sumire de pelo negro ya no existe)
         if (tsk) ok = spr(tsk, 0, 0, 10, altoV(tsk, 140), false, null, 0);
         else { if (!tablaDib()) { cx.fillStyle = '#7a4a8c'; cx.beginPath(); cx.ellipse(0, 4, 40, 8, 0, 0, 7); cx.fill(); }
           ok = dibujarSprite(); }
@@ -921,6 +923,10 @@
       if (S.mulV > 1.1 && S.fase === 'ruta') { cx.save(); cx.globalAlpha = Math.min(.7, (S.mulV - 1) * 1.6); cx.strokeStyle = '#fff'; cx.lineWidth = 2; for (let i = 0; i < 5; i++) { const ly = y - 20 - i * 17 + Math.sin(S.t * 30 + i) * 3, l0 = 70 + (i * 37) % 50; cx.beginPath(); cx.moveTo(x - 60 - l0, ly); cx.lineTo(x - 60, ly); cx.stroke(); } cx.restore(); }
       if (S.boost > 0) { cx.strokeStyle = 'rgba(111,214,255,.8)'; cx.lineWidth = 3; for (let i = 0; i < 3; i++) { cx.beginPath(); cx.moveTo(x - 88 - i * 20, y - 25 + i * 15); cx.lineTo(x - 150 - i * 20, y - 25 + i * 15); cx.stroke(); } }
       if (S.escudo) { const gr = cx.createRadialGradient(x, y - 72, 25, x, y - 72, 98); gr.addColorStop(0, 'rgba(111,214,255,.04)'); gr.addColorStop(.8, 'rgba(111,214,255,.22)'); gr.addColorStop(1, 'rgba(190,240,255,.7)'); cx.fillStyle = gr; cx.beginPath(); cx.arc(x, y - 72, 98 + Math.sin(S.t * 6) * 2, 0, 7); cx.fill(); }
+      if (S.estrella > 0) { const a0 = Math.min(1, S.estrella / 1.2), gr = cx.createRadialGradient(x, y - 70, 10, x, y - 70, 105); gr.addColorStop(0, 'rgba(255,240,150,' + .35 * a0 + ')'); gr.addColorStop(.7, 'rgba(255,200,60,' + .18 * a0 + ')'); gr.addColorStop(1, 'rgba(255,200,60,0)'); cx.fillStyle = gr; cx.beginPath(); cx.arc(x, y - 70, 105 + Math.sin(S.t * 9) * 5, 0, 7); cx.fill(); cx.save(); cx.globalAlpha = a0; for (let i = 0; i < 4; i++) { const an = S.t * 3 + i * 1.5708, sx = x + Math.cos(an) * 62, sy = y - 70 + Math.sin(an) * 44; cx.fillStyle = '#fff6b0'; cx.beginPath(); cx.moveTo(sx, sy - 7); cx.lineTo(sx + 2, sy - 2); cx.lineTo(sx + 7, sy); cx.lineTo(sx + 2, sy + 2); cx.lineTo(sx, sy + 7); cx.lineTo(sx - 2, sy + 2); cx.lineTo(sx - 7, sy); cx.lineTo(sx - 2, sy - 2); cx.closePath(); cx.fill(); } cx.restore(); }
+      if (S.iman > 0) { cx.save(); for (let i = 0; i < 2; i++) { const f = (S.t * .9 + i * .5) % 1; cx.globalAlpha = (1 - f) * .45 * Math.min(1, S.iman / 1.2); cx.strokeStyle = i ? '#6fa8ff' : '#ff7a7a'; cx.lineWidth = 3; cx.beginPath(); cx.ellipse(x, y - 60, 40 + f * 130, 30 + f * 90, 0, 0, 7); cx.stroke(); } cx.restore(); }
+      if (S.superSalto && S.z === 0) { cx.save(); cx.globalAlpha = .55 + .35 * Math.sin(S.t * 8); cx.strokeStyle = '#7fd8ff'; cx.lineWidth = 4; cx.lineCap = 'round'; cx.lineJoin = 'round'; const by = y - 160 - Math.abs(Math.sin(S.t * 5)) * 8; for (let i = 0; i < 2; i++) { cx.beginPath(); cx.moveTo(x - 12, by + i * 11 + 8); cx.lineTo(x, by + i * 11); cx.lineTo(x + 12, by + i * 11 + 8); cx.stroke(); } cx.restore(); }
+      if (S.onda2 && S.t - S.onda2.t0 < .5) { const f = (S.t - S.onda2.t0) / .5; cx.save(); cx.globalAlpha = 1 - f; cx.strokeStyle = S.onda2.c; cx.lineWidth = 5 * (1 - f) + 1; cx.beginPath(); cx.arc(S.onda2.x, S.onda2.y, 20 + f * 90, 0, 7); cx.stroke(); cx.restore(); }
       cx.restore();
     }
     // ── jefes: el escorpión persigue desde atrás, el gusano emerge delante, la esfinge y el faraón vigilan al fondo ──

@@ -2,7 +2,7 @@
    Cada respuesta correcta da Chi; el Chi se gasta en colocar defensas en 5 carriles. nivel12.html solo dibuja y pasa los toques.
 
    SISTEMA DE VALORES: cada defensa tiene un NIVEL (1 Común … 5 Mítica). A más nivel: más daño, más Chi, más espera para volver a colocarla
-   (recarga) y más estrellas necesarias para desbloquearla. La más débil (Sakura, nivel 1) es la más fácil de tener; las más fuertes
+   (recarga) y más estrellas necesarias para desbloquearla. La más débil (Sumire, nivel 1) es la más fácil de tener; las más fuertes
    se consiguen avanzando en el mundo. */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory();
@@ -24,7 +24,7 @@
       · carril (golpea todo su carril) · inst (poder inmediato). costo = Chi; rec = segundos de espera para volver a colocarla. */
   const DEF = {
     // ---- nivel 1 · Común
-    arquero:       { tier: 1, cat: 'defensa', tipo: 'disparo', nombre: 'Sakura',           costo: 1,  rec: 1.5, hp: 3,  dano: 1,   cd: 1.3,           info: 'Lanza kunai por su carril' },
+    arquero:       { tier: 1, cat: 'defensa', tipo: 'disparo', nombre: 'Sumire',           costo: 1,  rec: 1.5, hp: 3,  dano: 1,   cd: 1.3,           info: 'Lanza kunai por su carril' },
     estacas:       { tier: 1, cat: 'trampa',  tipo: 'trampa',  nombre: 'Estacas de bambú', costo: 1,  rec: 2,   hp: 1,  dano: 1.5, cd: 1,   usos: 3,    info: 'Hiere a quien pisa la casilla' },
     troncos:       { tier: 1, cat: 'defensa', tipo: 'muro',    nombre: 'Barricada',        costo: 1,  rec: 2,   hp: 8,                                   info: 'Frena a los Oni' },
     humo:          { tier: 1, cat: 'poder',   tipo: 'inst',    nombre: 'Humo de pétalos',  costo: 2,  rec: 6,   seg: 6,                                 info: 'Ralentiza todo el carril' },

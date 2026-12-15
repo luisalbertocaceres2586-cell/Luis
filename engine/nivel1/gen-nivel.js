@@ -160,7 +160,7 @@
         arco(x + 760, x + 1200, G - 40, 4);
         x += w; especial('balanzaDojo', x0, x);
       },
-      losasZ() {  // sala de losas con números: Sakura camina en las 8 direcciones (eje Z) y pisa solo las de la regla, en orden; 3 etapas
+      losasZ() {  // sala de losas con números: Sumire camina en las 8 direcciones (eje Z) y pisa solo las de la regla, en orden; 3 etapas
         const w = 1700, id = 'rz' + N.elem.length, x0 = x, pl_ = Rl.planLosas(rng.derivar('lz' + N.elem.length), tablaPara(N.est.length)); suelo(x, x + w); decorar(x, x + 320);
         elem({ t: 'pista', x: x + 60, msg: 'Un camino de losas: pulsa E (o 💬) y camina por la sala. Solo se pisan los números de la regla, en orden' });
         elem({ t: 'reto', tipo: 'losasz', id, x: x + 560, mitad: 260, x0, x1: x + w, resuelto: false, etapa: 0, etapas: pl_.etapas.length, plan: pl_ });

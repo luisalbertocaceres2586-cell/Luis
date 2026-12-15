@@ -1,6 +1,6 @@
 /* Mundo 7 · Festival de Gemas Ninja — DATOS de las 4 zonas y sus 12 subniveles. Solo datos: para agregar un subnivel copia un objeto.
    Mapa: '.' casilla · '#' hueco · 'j' losa · 'J' losa doble · 's' sello de piedra · 'S' sello doble · 'p' pergamino (baja hasta abajo del todo) · 'i' gema con 1 capa de hielo · 'I' con 2 capas.
-   Gemas (t): 0 azul · 1 rosa · 2 verde (Sakura) — 3 amarilla · 4 roja · 5 morada (Antarez).
+   Gemas (t): 0 azul · 1 rosa · 2 verde (Sumire) — 3 amarilla · 4 roja · 5 morada (Antarez).
    Metas: {k:'puntos',n} · {k:'gema',t,mult:[a,b]} (a × b gemas) · {k:'losas'} · {k:'piedras'} · {k:'perg'} · {k:'hielos'} · {k:'especiales',n} · {k:'cascada',n} */
 (/** @param {any} root @param {(...deps: any[]) => any} factory */ function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory();
@@ -75,7 +75,7 @@
     { id: '7-12', zona: 3, nombre: 'Gran Festival', tipos: 6, movs: 34, tablas: [2, 3, 4, 5, 6, 7, 8, 9], tema: 'Jefe del festival',
       mapa: ['.p.##.p.', '..J..J..', '.jjSSjj.', '.jJssJj.', '.jJssJj.', '.jjSSjj.', '..J..J..', '.#....#.'],
       obj: [{ k: 'perg' }, { k: 'losas' }, { k: 'piedras' }], estrellas: [23500, 30500, 41000],
-      dialogo: { sakura: '¡La última prueba! Pergaminos, losas y sellos juntos.', antarez: 'Juntos somos imparables, Sakura. ¡A brillar!' } }
+      dialogo: { sakura: '¡La última prueba! Pergaminos, losas y sellos juntos.', antarez: 'Juntos somos imparables, Sumire. ¡A brillar!' } }
   ];
 
   function obtener(id) { return LISTA.filter(n => n.id === id)[0] || null; }

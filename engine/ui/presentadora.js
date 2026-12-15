@@ -82,7 +82,7 @@
   const guiones = {
     mundos: function (nombre) {
       return [
-        { pose: 'saluda', texto: nombre ? '¡Hola, {nombre}! Soy Sakura y voy a acompañarte en tu aventura.' : '¡Hola! Soy Sakura y voy a acompañarte en tu aventura.' },
+        { pose: 'saluda', texto: nombre ? '¡Hola, {nombre}! Soy Sumire y voy a acompañarte en tu aventura.' : '¡Hola! Soy Sumire y voy a acompañarte en tu aventura.' },
         { pose: 'habla', texto: 'Cada mundo es un entrenamiento distinto de multiplicaciones. ¡Practicar te hará un ninja muy veloz!' },
         { pose: 'senala', texto: 'Toca la tarjeta de un mundo para entrar. Algunos se abren cuando terminas el anterior.' },
         { pose: 'idea', texto: 'Un consejo: si fallas, no pasa nada. ¡Cada intento te entrena más!' },
@@ -141,7 +141,7 @@
     if (!doc || !lineas.length) { if (opts.onfin) opts.onfin(false); return { cerrar() {} }; }
     cerrar(true); asegurarCss();
     const quieta = reducido();
-    const rootEl = el('div', 'sp-root'); rootEl.setAttribute('role', 'dialog'); rootEl.setAttribute('aria-label', 'Sakura te habla');
+    const rootEl = el('div', 'sp-root'); rootEl.setAttribute('role', 'dialog'); rootEl.setAttribute('aria-label', 'Sumire te habla');
     const fondo = el('div', 'sp-fondo');
     const fila = el('div', 'sp-fila');
     const escena = el('div', 'sp-escena');
@@ -151,7 +151,7 @@
     cuerpo.appendChild(img); cuerpo.appendChild(boca); posEl.appendChild(cuerpo); cam.appendChild(posEl); escena.appendChild(cam);
     const bur = el('div', 'sp-burbuja');
     const sr = el('span', 'sp-sr'); sr.setAttribute('aria-live', 'polite');
-    const nom = el('div', 'sp-nom', 'Sakura'), txt = el('div', 'sp-texto'); txt.setAttribute('aria-hidden', 'true');
+    const nom = el('div', 'sp-nom', 'Sumire'), txt = el('div', 'sp-texto'); txt.setAttribute('aria-hidden', 'true');
     const pie = el('div', 'sp-pie'), sig = el('span', 'sp-sig', ''), saltar = el('button', 'sp-saltar', 'Saltar ✕'); saltar.type = 'button';
     pie.appendChild(sig); pie.appendChild(saltar);
     bur.appendChild(nom); bur.appendChild(txt); bur.appendChild(sr); bur.appendChild(pie);

@@ -367,7 +367,7 @@ function toast(msg,ms){const e=$('toast');e.textContent=msg;e.classList.add('on'
 
 /* ======================== Héroes (animación con los manifiestos del juego) ======================== */
 const HERO={
- sakura:{M:window.SAKURA_EVE_MANIFEST,flip:false,anim:'idle',t0:0,nombre:'Sakura',poder:'Lluvia de kunai',ayuda:'Toca una FILA del tablero',col:'#ff8fc0',col2:'#ffd0e6',cx:0,cy:0,alto:0,rect:null},
+ sakura:{M:window.SAKURA_EVE_MANIFEST,flip:false,anim:'idle',t0:0,nombre:'Sumire',poder:'Lluvia de kunai',ayuda:'Toca una FILA del tablero',col:'#ff8fc0',col2:'#ffd0e6',cx:0,cy:0,alto:0,rect:null},
  antarez:{M:window.ANTAREZ_MANIFEST,flip:true,anim:'idle',t0:0,nombre:'Antarez',poder:'Tajo de Honō',ayuda:'Toca el CENTRO del tajo (3×3)',col:'#ff7a4a',col2:'#ffd0a8',cx:0,cy:0,alto:0,rect:null}
 };
 let miedo=false,miedoAviso=false;
@@ -911,7 +911,7 @@ function intro(id){
  const n=NV.obtener(id),z=NV.ZONAS[n.zona];
  const metas=n.obj.map(o=>{const i=iconoMeta(o,n.zona);return'<div class="meta"><img alt="" src="'+i+'"><span class="t"><span>'+textoIntroMeta(o)+'</span></span></div>';}).join('');
  const v=modal('<div class="tarj"><h2>'+n.id+' · '+n.nombre+'</h2><p class="sub">'+z.nombre+' · <b>'+n.movs+'</b> movimientos</p><div class="metaslista">'+metas+'</div>'
-  +'<div class="dial"><img alt="Sakura" src="'+SRC.retS+'pensando.png"><div class="glo"><b>Sakura:</b> '+n.dialogo.sakura+'</div></div>'
+  +'<div class="dial"><img alt="Sumire" src="'+SRC.retS+'pensando.png"><div class="glo"><b>Sumire:</b> '+n.dialogo.sakura+'</div></div>'
   +'<div class="dial der"><img alt="Antarez" src="'+SRC.retA+'celebrar_1.png"><div class="glo"><b>Antarez:</b> '+n.dialogo.antarez+'</div></div>'
   +'<div><button class="btn" id="iJ" type="button">¡A jugar!</button><button class="btn gris" id="iM" type="button">Mapa</button></div></div>');
  v.querySelector('#iJ').onclick=()=>{cerrarModal();empezar(id);};
@@ -956,7 +956,7 @@ async function terminar(){
  }else{
   html='<div class="tarj"><h2>¡Casi lo logras!</h2><p class="sub">Se acabaron los movimientos</p>'
    +'<div class="dial"><img alt="" src="'+SRC.retS+'asustada.png"><div class="glo">Te faltó: <b>'+resumenMetas()+'</b>. ¡Sin vidas ni esperas: inténtalo otra vez!</div><img alt="" src="'+SRC.retA+'pensando.png" style="width:60px"></div>'
-   +'<p class="sub">Consejo: los pergaminos regalan movimientos y los poderes de Sakura y Antarez rompen mucho de una vez.</p>'+repaso
+   +'<p class="sub">Consejo: los pergaminos regalan movimientos y los poderes de Sumire y Antarez rompen mucho de una vez.</p>'+repaso
    +'<div><button class="btn rosa" id="fR" type="button">↻ Reintentar</button><button class="btn gris" id="fMa" type="button">Mapa</button></div></div>';
  }
  const v=modal(html);

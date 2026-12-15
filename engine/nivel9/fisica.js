@@ -55,7 +55,7 @@
     dorado:  { r: 21, dens: 0.0036, fa: 0.002, img: 'shu_dorado',  nombre: 'Shuriken triple', tap: 'triple',   txt: 'Toca en el aire: ¡se divide en 3!' },
     acero:   { r: 25, dens: 0.0080, fa: 0.001, img: 'shu_acero',   nombre: 'Shuriken pesado', tap: 'picado',   txt: 'Toca en el aire: ¡cae en picada!' },
     kunai:   { r: 20, dens: 0.0040, fa: 0.002, img: 'kunai',       nombre: 'Kunai explosivo', tap: 'explota',  txt: 'Toca en el aire: ¡explota!' },
-    sakura:  { r: 22, dens: 0.0030, fa: 0.002, img: 'orbe_sakura', nombre: 'Orbe de Sakura',  tap: 'viento',   txt: 'Toca en el aire: ¡ráfaga que empuja!' },
+    sakura:  { r: 22, dens: 0.0030, fa: 0.002, img: 'orbe_sakura', nombre: 'Orbe de Sumire',  tap: 'viento',   txt: 'Toca en el aire: ¡ráfaga que empuja!' },
     antarez: { r: 22, dens: 0.0034, fa: 0.002, img: 'orbe_antarez',nombre: 'Tajo de Antarez', tap: 'fuego',    txt: 'Toca en el aire: ¡quema la madera!' }
   };
 

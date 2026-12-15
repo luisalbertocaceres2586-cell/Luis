@@ -1,7 +1,7 @@
 /* Mundo 8 · Burbujas Ninja — LÓGICA PURA (sin dibujo, sin DOM). Se puede probar en Node.
    Dinámica de Bubble Shooter: apuntar y lanzar, rebotar en las paredes, pegar en el techo/burbujas, juntar 3+ del mismo color,
    las burbujas que quedan sin sostén CAEN (valen doble), el techo baja si fallas varias veces seguidas.
-   Mejoras propias: Sakura y Antarez se cargan con los colores de su equipo y disparan un poder dirigido (fila / tajo),
+   Mejoras propias: Sumire y Antarez se cargan con los colores de su equipo y disparan un poder dirigido (fila / tajo),
    Pergamino del Sensei (pregunta de multiplicar → +3 lanzamientos y burbuja arcoíris), pergaminos que hay que hacer caer,
    sellos de piedra que se rompen con combos a su lado, burbuja bomba y burbuja arcoíris.
    El estado E se actualiza AL INSTANTE; cada acción devuelve `pasos` (datos planos) para que la pantalla los anime:
@@ -24,7 +24,7 @@
   const ESP = { c: 'capullo', l: 'linterna', h: 'humo', k: 'kunai', n: 'nudo', m: 'espejo' };   // piezas especiales del mapa
   const DEBIL = { u: 0, v: 1, w: 2, x: 3, y: 4, z: 5 };       // punto débil del jefe: la letra dice el elemento (0 agua … 5 shuriken); minúscula = 1 golpe, MAYÚSCULA = 2
   const SELLO = { 6: 6, 8: 8, 9: 9, T: 10 };                 // sello numerado: solo se rompe con un combo de EXACTAMENTE ese tamaño a su lado
-  const EQUIPO = [0, 0, 0, 1, 1, 1];                  // agua, cerezo y bambú cargan a Sakura; farolillo, fuego y shuriken a Antarez
+  const EQUIPO = [0, 0, 0, 1, 1, 1];                  // agua, cerezo y bambú cargan a Sumire; farolillo, fuego y shuriken a Antarez
 
   function azar(E) {
     E.sem = (E.sem + 0x6D2B79F5) | 0;

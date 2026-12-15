@@ -283,7 +283,8 @@
   // panel de gemas (debajo de los pergaminos)
   P.hud = function (c, caja) {
     const s = S(), N = s.N; if (!N._p || !N._p.portones.length) return; const g = N.gemas || {}, n = Object.keys(g).length, ve = n > 0 || Math.abs(s.h.x - (N._p.portones[0].x || 0)) < 2600; if (!ve) return;
-    caja(20, 98, 140, 40, 10, 'rgba(10,4,30,.55)', 'rgba(255,201,60,.6)');
-    ['rojo', 'azul', 'dorado'].forEach((col, i) => { const px = 50 + i * 44, py = 118; c.beginPath(); c.arc(px, py, 14, 0, 7); c.fillStyle = g[col] ? 'rgba(255,255,255,.12)' : 'rgba(255,255,255,.06)'; c.fill(); c.globalAlpha = g[col] ? 1 : .3; simbolo(c, col, px, py, 9, g[col] ? COL[col] : '#aab'); c.globalAlpha = 1; });
+    const y0 = s.hudY !== undefined ? s.hudY : 98; s.hudY = y0 + 46;   // apilado del HUD izquierdo
+    caja(20, y0, 140, 40, 10, 'rgba(10,4,30,.55)', 'rgba(255,201,60,.6)');
+    ['rojo', 'azul', 'dorado'].forEach((col, i) => { const px = 50 + i * 44, py = y0 + 20; c.beginPath(); c.arc(px, py, 14, 0, 7); c.fillStyle = g[col] ? 'rgba(255,255,255,.12)' : 'rgba(255,255,255,.06)'; c.fill(); c.globalAlpha = g[col] ? 1 : .3; simbolo(c, col, px, py, 9, g[col] ? COL[col] : '#aab'); c.globalAlpha = 1; });
   };
 })();

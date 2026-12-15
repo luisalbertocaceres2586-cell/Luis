@@ -949,7 +949,7 @@ const EN2B = {
   arana: { walk:_img(_BN2_arana_walk), dmg:_img(_BN2_arana_dmg), die:[_img(_BN2_arana_die1),_img(_BN2_arana_die2)] },
 };
 const SPD        = 4.5;    // base speed slightly higher for better feel
-const JUMP_SAKURA = -13.2;  // Sakura: highest jump
+const JUMP_SAKURA = -13.2;  // Sumire: highest jump
 const JUMP_KAGE = -11.4;  // Kage: shorter jump (compensation: dual shot + extra life)
 const JUMP       = -13.2;  // default alias
 
@@ -1003,7 +1003,7 @@ function initP(){
       _kunaiT:0, _specialT:0,
       spd:SPD,
       _baseSpd:SPD,
-      jumpForce: iP ? JUMP_KAGE : JUMP_SAKURA,   // Sakura jumps higher than Kage
+      jumpForce: iP ? JUMP_KAGE : JUMP_SAKURA,   // Sumire jumps higher than Kage
       maxLives:8,
       starOn:false, starTimer:0,
       megaShoot:false, megaTimer:0,
@@ -8006,7 +8006,7 @@ let _char='sakura';
 function selChar(c){_char=c;document.querySelectorAll('.hcard').forEach(b=>b.classList.remove('on'));document.querySelector(`[data-c="${c}"]`).classList.add('on');uAC();SFX.coin();}
 document.getElementById('btnStart').addEventListener('click',()=>{
   uAC();
-  GS.name=(_char==='kage'?'ANTAREZ':'SAKURA EVE')+'-'+Math.floor(100+Math.random()*900);
+  GS.name=(_char==='kage'?'ANTAREZ':'SUMIRE EVE')+'-'+Math.floor(100+Math.random()*900);
   GS.char=_char;GS.phase='easy';GS.totalScore=0;GS.level=0;
   _lifeMilestone=0;
   _xpBar=0; _xpTotalLevels=0; _xpRewardAnim=0; _turboTrail=[];

@@ -82,7 +82,7 @@
           piezas: cat(T(1450, 'caja', 'caja', 'caja', 'P2')), colgantes: [{ x: 1020, y: 343, largo: 90, p: 'P0' }, { x: 1250, y: 273, largo: 150, p: 'P1' }] }
       ] },
     { id: '9-6', zona: 2, nombre: 'Viento de Altura', tablas: [7, 8], estrellas: [12000, 19000], viento: 1,
-      dialogo: { sakura: 'Hay viento: empuja el shuriken y los pergaminos. ¡Calcula la ráfaga!', antarez: 'Con el orbe de Sakura haces tu propia ráfaga al tocar la pantalla.' },
+      dialogo: { sakura: 'Hay viento: empuja el shuriken y los pergaminos. ¡Calcula la ráfaga!', antarez: 'Con el orbe de Sumire haces tu propia ráfaga al tocar la pantalla.' },
       rondas: [
         { tiros: ['sakura', 'azul', 'dorado', 'azul'], viento: 0.03, vientoPer: 150, estaticos: [{ x: 1000, y: 540, w: 100, h: 26, img: 'plataforma' }, { x: 1230, y: 480, w: 100, h: 26, img: 'plataforma' }, { x: 1450, y: 420, w: 100, h: 26, img: 'plataforma' }],
           piezas: cat(T(1000, 'hielo', 'P0'), T(1230, 'hielo', 'caja', 'P1'), T(1450, 'hielo', 'caja', 'P2')) },

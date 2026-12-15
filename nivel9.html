@@ -308,7 +308,7 @@ function intro(id){
  const chips=tipos.map(t=>{const T=F.TIROS[t];return '<div class="chip"><img alt="" src="'+ART[T.img]+'"><span>'+T.nombre+'<small>'+T.txt.replace('Toca en el aire: ','')+'</small></span></div>';}).join('');
  const v=modal('<div class="tarj"><h2>'+n.id+' · '+n.nombre+'</h2><p class="sub">'+z.nombre+' · '+n.rondas.length+' rondas · Tablas del '+n.tablas.join(', ')+'</p>'
   +'<div class="chips">'+chips+'</div>'
-  +'<div class="dial"><img alt="Sakura" src="'+RET_S+'pensando.png"><div class="glo"><b>Sakura:</b> '+n.dialogo.sakura+'</div></div>'
+  +'<div class="dial"><img alt="Sumire" src="'+RET_S+'pensando.png"><div class="glo"><b>Sumire:</b> '+n.dialogo.sakura+'</div></div>'
   +'<div class="dial der"><img alt="Antarez" src="'+RET_A+'celebrar_1.png"><div class="glo"><b>Antarez:</b> '+n.dialogo.antarez+'</div></div>'
   +'<div><button class="btn" id="iJ" type="button">¡A lanzar!</button><button class="btn gris" id="iM" type="button">Mapa</button></div></div>');
  v.querySelector('#iJ').onclick=()=>{cerrarModal();empezar(id);};v.querySelector('#iM').onclick=()=>cerrarModal();

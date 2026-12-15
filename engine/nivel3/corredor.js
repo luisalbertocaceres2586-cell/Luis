@@ -1164,7 +1164,7 @@
       barril: { a: 'ob_barril', h: 120 }, caja: { a: 'ob_caja', h: 112 }, valla: { a: 'ob_valla', h: 104 }, roca: { a: 'ob_roca', h: 118 }, farol: { a: 'ob_farol', h: 92 },
       l_barril: { a: 'lv_barril', h: 120 }, l_caja: { a: 'lv_caja', h: 112 }, l_valla: { a: 'lv_valla', h: 106 },
       torii: { a: 'ob_torii', h: 300 }, viga: { a: 'ob_viga', h: 250, cuelga: 118 }, l_torii: { a: 'lv_torii', h: 236 }, puerta: { a: 'ob_puente', h: 340 }
-    }; // los de «agacharse» dejan un hueco libre de unos 150 px (la Sakura deslizándose mide ~110)
+    }; // los de «agacharse» dejan un hueco libre de unos 150 px (la Sumire deslizándose mide ~110)
     // v12 · guardián de mundo: sprite de frente en medio de la pista; tiembla al recibir un golpe, se balancea si fallas y se rinde (o se aparta) al terminar
     function guardianDib(it, z) {
       const im = IMG(ART.guard[it.m]); if (!listo(im) || z < -2) return;
