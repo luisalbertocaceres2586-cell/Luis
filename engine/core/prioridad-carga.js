@@ -6,7 +6,7 @@
 (function(){'use strict';
 var P=window.HTMLImageElement&&HTMLImageElement.prototype,d=P&&Object.getOwnPropertyDescriptor(P,'src');
 if(!d||!d.set||/[?&]carga=0/.test(location.search))return;
-var URG=/assets\/(intro-2026|logo-ninja-x|intro-premium)\/|f6bc290b80|ui\/select\/(sakura|antarez)_3|floating_islands_sakura|villain\/portrait|explosion_magia_a|fx_grieta_cielo_magia|sakura_run_01|antarez_run_01|\.svg|^data:|^blob:/;
+var URG=/assets\/(intro-2026|logo-ninja-x|intro-premium|ui-2026\/(menu|iconos|selector|intro))\/|f6bc290b80|ui\/select\/(sakura|antarez)_3|floating_islands_sakura|villain\/portrait|explosion_magia_a|fx_grieta_cielo_magia|sakura_run_01|antarez_run_01|\.svg|^data:|^blob:/;
 var cola=[],activo=true,timer=0,PO='fetchPriority' in P,DEMORA=1500;   /* al terminar la intro el menú pide sus imágenes primero; el resto espera 1,5 s */
 function soltar(el){var v=el.__ps;if(v===undefined)return;el.__ps=undefined;try{d.set.call(el,v);}catch(e){}}
 var LOTE=4;

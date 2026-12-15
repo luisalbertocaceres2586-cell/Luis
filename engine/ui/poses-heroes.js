@@ -49,7 +49,8 @@
   function boom(b) {
     /** @type {any} */
     let e = b.querySelector('.ph-boom');
-    if (!e) { e = new Image(); e.className = 'ph-boom'; e.alt = ''; e.draggable = false; e.src = A + 'efectos/explosion_magica.webp'; b.appendChild(e); }
+    if (!e) { e = new Image(); e.className = 'ph-boom'; e.alt = ''; e.draggable = false; b.appendChild(e); }
+    if (window.Secuencias) Secuencias.poner(e, b.dataset.hero === 'kage' ? 'corte_katana' : 'explosion_petalos');      // arte nuevo (assets/ui-2026/fx): pétalos para Sakura, corte de katana para Antarez
     e.classList.remove('go'); void e.offsetWidth; e.classList.add('go');
   }
   /* muestra una pose sobre el héroe; ms = cuánto se queda (0 = hasta la siguiente orden) */
@@ -83,13 +84,18 @@
     pose(sel, 'victoria', 1600, true);
   }, true);
 
-  /* efecto suelto sobre el héroe (vórtice, estela…) */
+  /* efecto suelto sobre el héroe: cada dibujo antiguo se cambia por su equivalente de assets/ui-2026/fx */
+  const NUEVO = { 'auras/aura_viento_rosa.webp': 'aura_viento_sakura', 'efectos/vortice_viento.webp': 'aura_viento_sakura', 'efectos/aura_rosa.webp': 'aura_viento_sakura',
+    'efectos/estela_energia.webp': 'corte_katana', 'efectos/aura_violeta.webp': 'aura_sombra_antarez' };
   function fx(id, ruta) {
     const b = hero(id); if (!b) return;
     /** @type {any} */
     let e = b.querySelector('.ph-fx');
     if (!e) { e = new Image(); e.className = 'ph-fx'; e.alt = ''; e.draggable = false; b.appendChild(e); }
-    e.src = A + ruta; e.style.filter = id === 'kage' && /violeta|estela/.test(ruta) ? 'hue-rotate(-55deg)' : ''; e.classList.remove('go'); void e.offsetWidth; e.classList.add('go');
+    const nuevo = NUEVO[ruta];
+    if (window.Secuencias && nuevo && Secuencias.poner(e, nuevo)) e.style.filter = '';
+    else { e.src = A + ruta; e.style.filter = id === 'kage' && /violeta|estela/.test(ruta) ? 'hue-rotate(-55deg)' : ''; }
+    e.classList.remove('go'); void e.offsetWidth; e.classList.add('go');
   }
   const LISTO = { sakura: ['aparicion', 'giro', 'viento'], kage: ['aparicion', 'ataque', 'salto'] };
   ['sakura', 'kage'].forEach(id => LISTO[id].forEach(n => { const i = new Image(); i.src = url(id, n); }));

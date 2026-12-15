@@ -9,15 +9,15 @@
   --j26-cap:60px;
   position:absolute;z-index:1;pointer-events:none;box-sizing:border-box;
   border:0 solid transparent;border-left-width:var(--j26-cap);border-right-width:var(--j26-cap);
-  border-image-source:url("../../assets/intro-2026/identidad/placa_dorada.webp");
-  border-image-slice:0 110 0 110 fill;
+  border-image-source:url("../../assets/ui-2026/menu/jugar_reposo_9.webp");
+  border-image-slice:0 145 0 145 fill;
   border-image-repeat:stretch;
   filter:drop-shadow(0 6px 14px rgba(0,0,0,.45));
   opacity:0;transform:scale(.88);
   transition:opacity .6s ease,transform .6s cubic-bezier(.2,.9,.3,1.2),filter .25s ease;
 }
 .j26-placa.j26-on{opacity:1;transform:none;animation:j26glow 3.4s ease-in-out .8s infinite alternate}
-.j26-placa.j26-hot{animation:none;filter:drop-shadow(0 0 16px rgba(255,205,90,.85)) brightness(1.14)}
+.j26-placa.j26-hot{animation:none;border-image-source:url("../../assets/ui-2026/menu/jugar_brillo_9.webp");filter:drop-shadow(0 0 14px rgba(255,205,90,.7))}
 @keyframes j26glow{
   from{filter:drop-shadow(0 6px 14px rgba(0,0,0,.45))}
   to{filter:drop-shadow(0 0 14px rgba(255,190,70,.55)) brightness(1.06)}
@@ -40,5 +40,4 @@ html:not(.j26-profe) #m26 [onclick="showReport()"]{display:none!important}
 @keyframes j26t{0%{opacity:0;transform:translate(-50%,10px)}12%,80%{opacity:1;transform:translate(-50%,0)}100%{opacity:0}}
 
 /* celular horizontal: no hay alto para el marco */
-@media(max-height:520px){.j26-placa{display:none!important}}
 @media(prefers-reduced-motion:reduce){.j26-placa,.j26-placa.j26-on{animation:none!important;transition:opacity .3s}.j26-toast{animation-duration:.01s;animation-delay:2s}}

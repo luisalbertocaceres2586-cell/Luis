@@ -1,0 +1,15 @@
+/* Secuencias de fotogramas: los n fotogramas se apilan y cada uno sube y baja de opacidad desplazado 1/n del ciclo, así siempre hay dos visibles
+   sumando 100 % (fundido continuo). Pausa cuando el héroe no está elegido, en modo ahorro y con "reducir movimiento". */
+.fx-seq{display:block;aspect-ratio:var(--ar);pointer-events:none}
+.fx-seq>.sq{position:absolute;inset:0;width:100%;height:100%;max-width:none;opacity:0;animation-duration:var(--per,2.2s);animation-timing-function:linear;animation-iteration-count:infinite;
+  animation-delay:calc(var(--per,2.2s) * var(--i) / var(--n) * -1);will-change:opacity}
+@keyframes seq26n2{0%{opacity:1}50.0%{opacity:0}50.0%{opacity:0}100%{opacity:1}}
+@keyframes seq26n3{0%{opacity:1}33.33%{opacity:0}66.67%{opacity:0}100%{opacity:1}}
+@keyframes seq26n4{0%{opacity:1}25.0%{opacity:0}75.0%{opacity:0}100%{opacity:1}}
+@keyframes seq26n5{0%{opacity:1}20.0%{opacity:0}80.0%{opacity:0}100%{opacity:1}}
+@keyframes seq26n6{0%{opacity:1}16.67%{opacity:0}83.33%{opacity:0}100%{opacity:1}}
+.fx-seq.n2>.sq{animation-name:seq26n2}.fx-seq.n3>.sq{animation-name:seq26n3}.fx-seq.n4>.sq{animation-name:seq26n4}.fx-seq.n5>.sq{animation-name:seq26n5}.fx-seq.n6>.sq{animation-name:seq26n6}
+#m26 .m26-hero:not(.on) .fx-seq>.sq{animation-play-state:paused}
+html.fx-low .fx-seq>.sq{animation:none}
+html.fx-low .fx-seq>.sq:first-child{opacity:1}
+@media(prefers-reduced-motion:reduce){.fx-seq>.sq{animation:none}.fx-seq>.sq:first-child{opacity:1}}

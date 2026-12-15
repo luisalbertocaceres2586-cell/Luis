@@ -427,7 +427,7 @@ function build(opts){
   const bar=mk('div',null,ld,'n26bar');mk('i','n26fill',bar,'n26fill');const rc=mk('canvas','n26run',bar,'n26run');rc.width=rc.height=184;
   const st=mk('div',null,ld,'n26st');mk('div','n26pct',st,'n26pct').textContent='0%';mk('div','n26msg',st,'n26msg').textContent=MSG[0][1];
   const tp=mk('button','n26tap',root);tp.type='button';tp.textContent='TOCA PARA COMENZAR';tp.addEventListener('click',e=>{e.stopPropagation();if(phase==='ready')startStory(true);});
-  const sk=mk('button','n26skip',root);sk.type='button';sk.textContent='SALTAR ›';sk.addEventListener('click',e=>{e.stopPropagation();if(phase==='story')startOut();});
+  const sk=mk('button','n26skip',root);sk.type='button';sk.textContent='SALTAR ›';sk.setAttribute('aria-label','Saltar la introducción');sk.title='Saltar';sk.addEventListener('click',e=>{e.stopPropagation();if(phase==='story')startOut();});
   resize();addEventListener('resize',resize);addEventListener('keydown',onKey,true);document.addEventListener('visibilitychange',onVis);root.addEventListener('pointerdown',onPointer);
   loadStart=performance.now();last=performance.now();
   if(opts.skipLoad){real=1;shown=1;}else runLoader();

@@ -37,6 +37,9 @@ HEROES.forEach(h=>{
   const inf=mk('span','m26-info',b);mk('span','m26-nm',inf).textContent=h.nm;mk('span','m26-tg',inf).textContent=h.tag;
   h.el=b;b.addEventListener('click',()=>pick(h.id));
 });
+/* flechas para cambiar de ninja (solo aparece la que lleva al otro) */
+['izq','der'].forEach(d=>{const f=mk('button','m26-flecha '+d,stage);f.type='button';f.setAttribute('aria-label',d==='der'?'Siguiente ninja':'Ninja anterior');
+  f.addEventListener('click',e=>{e.stopPropagation();const n=HEROES.length,i=Math.max(0,HEROES.findIndex(h=>h.el.classList.contains('on')));pick(HEROES[(i+(d==='der'?1:-1)+n)%n].id);});});
 const bottom=mk('div','m26-bottom',root);
 /* tarjeta del jugador (cuenta): su propio sitio, fuera de la columna del botón JUGAR, para que el marco dorado nunca la tape */
 const cuenta=document.createElement('div');cuenta.className='m26-cuenta';cuenta.id='m26Cuenta';
