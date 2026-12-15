@@ -181,9 +181,10 @@
     const s = S(); if (!s || s.nivel2) return; const rs = lista(); if (!rs.length) return;
     const ok = rs.filter(r => r.ok).length;
     if (!ok && !rs.some(r => Math.abs(r.x - s.h.x) < 1800)) return;
-    caja(20, 184, 210, 30, 10, 'rgba(10,4,30,.52)', ok === rs.length ? '#7dff9a' : 'rgba(120,255,180,.55)');
+    const y0 = s.hudY !== undefined ? s.hudY : 184; s.hudY = y0 + 36;   // apilado del HUD izquierdo
+    caja(20, y0, 210, 30, 10, 'rgba(10,4,30,.52)', ok === rs.length ? '#7dff9a' : 'rgba(120,255,180,.55)');
     c.save(); c.font = 'bold 15px Lilita One,Inter,sans-serif'; c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillStyle = ok === rs.length ? '#7dff9a' : '#bfffd0';
-    c.fillText('Secretos/Retos ' + ok + '/' + rs.length, 34, 200); c.restore();
+    c.fillText('Secretos/Retos ' + ok + '/' + rs.length, 34, y0 + 16); c.restore();
     const car = rs.find(r => r.tx === 'carrera' && r.on && !r.ok);
     if (car) { caja(W / 2 - 90, 104, 180, 34, 10, 'rgba(10,4,30,.72)', '#7dff9a'); c.save(); c.font = 'bold 18px Lilita One,Inter,sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#7dff9a'; c.fillText('TIEMPO ' + Math.max(0, car.left).toFixed(1) + 's', W / 2, 122); c.restore(); }
   };

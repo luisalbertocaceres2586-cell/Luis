@@ -407,8 +407,9 @@
     const hechos = rs.filter(r => r.resuelto).length;
     if (!hechos && !rs.some(r => Math.abs(r.x - s.h.x) < 2600)) return; const todos = hechos === rs.length;
     const est = estrellasTotal(), rg = R.rangoEstrellas(est, rs.length), wc = 198 + (rg ? 34 : 0);
-    caja(20, 144, wc, 34, 10, 'rgba(10,4,30,.55)', todos ? '#7dff9a' : 'rgba(255,201,60,.6)');
-    c.save(); c.font = 'bold 17px Lilita One,Inter,sans-serif'; c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillStyle = todos ? '#7dff9a' : '#ffe27a'; c.fillText('🧩 Retos ' + hechos + '/' + rs.length + '  ⭐ ' + est, 34, 162); c.restore();
-    if (rg && im['insignia_' + rg]) { const m = im['insignia_' + rg], h = 38, w = m.width * h / m.height; c.drawImage(m, 20 + wc - w - 6, 142, w, h); }
+    const y0 = s.hudY !== undefined ? s.hudY : 144; s.hudY = y0 + 40;   // apilado del HUD izquierdo
+    caja(20, y0, wc, 34, 10, 'rgba(10,4,30,.55)', todos ? '#7dff9a' : 'rgba(255,201,60,.6)');
+    c.save(); c.font = 'bold 17px Lilita One,Inter,sans-serif'; c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillStyle = todos ? '#7dff9a' : '#ffe27a'; c.fillText('🧩 Retos ' + hechos + '/' + rs.length + '  ⭐ ' + est, 34, y0 + 18); c.restore();
+    if (rg && im['insignia_' + rg]) { const m = im['insignia_' + rg], h = 38, w = m.width * h / m.height; c.drawImage(m, 20 + wc - w - 6, y0 - 2, w, h); }
   };
 })();
