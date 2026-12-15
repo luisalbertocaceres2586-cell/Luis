@@ -1,0 +1,80 @@
+/* Menú 2026 con el arte nuevo (assets/ui-2026). Se carga al final y solo REEMPLAZA el aspecto: no cambia posiciones ni lógica.
+   Hojas: menu/ (botones y placas) · iconos/ (dock) · selector/ (flechas). */
+
+/* ── JUGAR: el dibujo del botón lo pone .j26-placa (jugar-2026.js); el botón real queda transparente con su texto ── */
+#m26 #btnStart{background:none!important;box-shadow:none!important;border:0!important;overflow:visible;filter:none}
+#m26 #btnStart:before,#m26 #btnStart:after{display:none!important}
+#m26 #btnStart:hover{transform:translateY(-2px) scale(1.03);filter:none;box-shadow:none}
+#m26 #btnStart .lb{color:#4a2200;text-shadow:0 1px 0 rgba(255,244,190,.75),0 -1px 0 rgba(120,50,0,.25)}
+#m26 #btnStart svg{fill:#4a2200}
+
+/* ── Placas de nombre de los héroes (hoja 1: placa_nombre_sakura / placa_nombre_antarez) ──
+   El alto de la placa (--nm-h) manda: el bloque nombre+subtítulo (--info-h) se calcula a partir de él. */
+#m26{--nm-h:clamp(50px,9vh,68px);--info-h:calc(var(--nm-h) + 24px);--hh:clamp(180px,calc(48vh - 28px),500px)}
+#m26 .m26-bottom{padding-top:clamp(14px,4.2vh,32px)}
+#m26 .m26-nm{--cap-l:0px;--cap-r:0px;position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;height:var(--nm-h);
+  padding:0 calc(var(--cap-l) + 6px) 0 calc(var(--cap-r) + 6px);font-size:calc(var(--nm-h) * .42);letter-spacing:.07em;background:none!important;border:0!important;box-shadow:none!important;transform:none}
+#m26 .m26-nm:before{content:"";position:absolute;inset:0;z-index:-1;border:0 solid transparent;border-left-width:var(--cap-l);border-right-width:var(--cap-r);
+  border-image-slice:0 var(--sl) 0 var(--sr) fill;border-image-repeat:stretch;border-image-source:var(--placa);filter:drop-shadow(0 4px 6px rgba(0,0,0,.5));transition:filter .3s}
+#m26 .m26-hero[data-hero="sakura"] .m26-nm{--s:calc(var(--nm-h) / 210);--sl:125;--sr:125;--cap-l:calc(125 * var(--s));--cap-r:calc(125 * var(--s));--placa:url("../../assets/ui-2026/menu/placa_nombre_sakura.webp")}
+#m26 .m26-hero[data-hero="kage"] .m26-nm{height:calc(var(--nm-h) * 1.12);font-size:calc(var(--nm-h) * .45);--s:calc(var(--nm-h) * 1.12 / 139);--sl:96;--sr:96;--cap-l:calc(96 * var(--s));--cap-r:calc(96 * var(--s));--placa:url("../../assets/ui-2026/menu/placa_nombre_antarez.webp")}
+#m26 .m26-hero.on .m26-nm{transform:none;border:0;box-shadow:none}
+#m26 .m26-hero.on .m26-nm:before{filter:drop-shadow(0 0 10px var(--a)) drop-shadow(0 4px 6px rgba(0,0,0,.5)) brightness(1.12)}
+#m26 .m26-hero:not(.on) .m26-nm{opacity:.82}
+
+/* ── Dock: bandeja nueva (hoja 1) e iconos nuevos (hoja 2) ── */
+#m26{--dk-h:clamp(84px,14vh,102px)}
+#m26 .m26-dock{--s:calc(var(--dk-h) / 122);position:relative;box-sizing:border-box;height:var(--dk-h);align-items:center;flex-wrap:nowrap;gap:clamp(4px,1vw,12px);
+  padding:calc(14 * var(--s)) 0 calc(10 * var(--s));border:0 solid transparent;border-left-width:calc(64 * var(--s));border-right-width:calc(64 * var(--s));border-radius:0;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;
+  border-image:url("../../assets/ui-2026/menu/bandeja_dock_9.webp") 0 64 0 64 fill / 0 calc(64 * var(--s)) 0 calc(64 * var(--s)) stretch;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}
+#m26 .m26-dock:before{content:"";position:absolute;left:50%;top:calc(-8 * var(--s));width:calc(48 * var(--s));height:calc(36 * var(--s));translate:-50% 0;background:url("../../assets/ui-2026/menu/bandeja_dock_diamante.webp") center/100% 100% no-repeat;pointer-events:none}
+#m26 .m26-d{gap:2px}
+#m26 .m26-d .m26-i[data-ic]{width:46px;height:46px}
+#m26 .m26-d .m26-l{color:#e9dcff;text-shadow:0 1px 3px rgba(0,0,0,.9)}
+/* botón "Más" (tres puntos) con el mismo lenguaje: anillo dorado y cristal índigo */
+#m26 .m26-d .m26-i:not([data-ic]){width:42px;height:42px;border:3px solid #f2b83a!important;background:radial-gradient(circle at 35% 30%,#3a2a86,#150c42)!important;color:#ffe9a0;box-shadow:0 3px 6px rgba(0,0,0,.5),inset 0 0 0 2px rgba(0,0,0,.35)}
+/* sonido silenciado: el icono se apaga y lleva una raya roja */
+#m26 .m26-d .m26-i[data-ic="u_sonido"]{position:relative}
+#m26 .m26-d .m26-i[data-ic="u_sonido"][data-mute="1"]{filter:grayscale(.85) brightness(.8) drop-shadow(0 3px 5px rgba(0,0,0,.55))}
+#m26 .m26-d .m26-i[data-ic="u_sonido"][data-mute="1"]:after{content:"";position:absolute;inset:18% 12%;background:linear-gradient(135deg,transparent 45%,#ff3b3b 45% 55%,transparent 55%);border-radius:4px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.8))}
+html.fx-low #m26 .m26-d .m26-i[data-ic="u_sonido"]{background:var(--ic) center/contain no-repeat!important}
+
+/* ── Tarjeta del jugador: placa_jugador (hoja 1). El hueco redondo de la izquierda recibe el medallón. ── */
+#S0 #pfChip{--h:54px;--s:calc(var(--h) / 146);position:relative;isolation:isolate;box-sizing:border-box;height:var(--h);padding:0 calc(70 * var(--s) + 8px) 0 calc(128 * var(--s) + 4px)!important;
+  border:0!important;background:none!important;box-shadow:none!important;border-radius:0!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;gap:0;min-width:calc(200 * var(--s))}
+#S0 #pfChip:before{content:"";position:absolute;inset:0;z-index:-1;border:0 solid transparent;border-left-width:calc(130 * var(--s));border-right-width:calc(70 * var(--s));
+  border-image:url("../../assets/ui-2026/menu/placa_jugador.webp") 0 70 0 130 fill / 0 calc(70 * var(--s)) 0 calc(130 * var(--s)) stretch;filter:drop-shadow(0 4px 6px rgba(0,0,0,.5));transition:filter .25s}
+#S0 #pfChip:hover{transform:translateY(-2px);box-shadow:none!important}
+#S0 #pfChip:hover:before{filter:drop-shadow(0 0 10px rgba(255,200,90,.7)) brightness(1.1)}
+#S0 #pfChip .pf-av{position:absolute;left:calc(71 * var(--s) - 21px);top:calc(75.5 * var(--s) - 21px);width:42px;height:42px;margin:0}
+#S0 #pfChip .pf-tx{justify-content:center}
+
+/* ── Flechas para cambiar de ninja (hoja 3: flecha_izquierda / flecha_derecha) ── */
+#m26 .m26-stage{position:relative}
+#m26 .m26-flecha{position:absolute;top:44%;z-index:6;width:clamp(30px,4.2vh,44px);aspect-ratio:198 / 290;padding:0;border:0;background:no-repeat center/contain;cursor:pointer;filter:drop-shadow(0 4px 6px rgba(0,0,0,.55));
+  -webkit-tap-highlight-color:transparent;transition:transform .2s,filter .2s;animation:m26flecha 1.6s ease-in-out infinite}
+#m26 .m26-flecha.der{right:-46px;background-image:url("../../assets/ui-2026/selector/flecha_derecha.webp")}
+#m26 .m26-flecha.izq{left:-46px;background-image:url("../../assets/ui-2026/selector/flecha_izquierda.webp");animation-name:m26flechaI}
+#m26 .m26-flecha:hover{filter:drop-shadow(0 0 12px rgba(255,200,90,.8)) brightness(1.12)}
+#m26 .m26-flecha:focus-visible{outline:2px solid #ffd36b;outline-offset:4px;border-radius:8px}
+#S0[data-sel="kage"] .m26-flecha.der,#S0:not([data-sel="kage"]) .m26-flecha.izq{display:none}
+@keyframes m26flecha{0%,100%{translate:0 0}50%{translate:6px 0}}
+@keyframes m26flechaI{0%,100%{translate:0 0}50%{translate:-6px 0}}
+@media(prefers-reduced-motion:reduce){#m26 .m26-flecha{animation:none}}
+
+/* ── Pantallas bajas (celular horizontal) ── */
+@media(max-height:520px){
+  #m26{--nm-h:36px;--info-h:56px;--dk-h:64px}
+  #m26 .m26-dock{padding:calc(12 * var(--s)) 0 calc(8 * var(--s))}
+  #m26 .m26-d .m26-i[data-ic]{width:34px;height:34px}
+  #m26 .m26-d .m26-i:not([data-ic]){width:32px;height:32px;border-width:2px}
+  #S0 #pfChip{--h:44px}
+  #S0 #pfChip .pf-av{width:34px;height:34px;left:calc(71 * var(--s) - 17px);top:calc(75.5 * var(--s) - 17px)}
+}
+@media(max-width:640px) and (orientation:portrait){#m26{--nm-h:40px;--info-h:62px}}
+
+/* ── Efectos antiguos del selector: fuera. Los reemplazan las secuencias de assets/ui-2026/fx (seleccion-fx-2026.css) ── */
+#m26 .m26-hero .m26-aura,#m26 .m26-hero .m26-floor,#m26 .m26-hero .m26-ring,#m26 .m26-hero .j2-layer{display:none!important}
+
+/* la caja de cada ninja debe ser más ancha que su placa de nombre y su subtítulo (si no, los bordes de la placa se cortan) */
+#m26 .m26-hero{min-width:min(206px,46%)}

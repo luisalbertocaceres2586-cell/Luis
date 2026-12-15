@@ -28,9 +28,12 @@
   function posicionar(start) {
     var w = start.offsetWidth, h = start.offsetHeight;
     if (!plaque || !w || !h) return;
-    var H = Math.round(h * 2);                       // alto del marco
-    var cap = Math.round(110 * H / 183);               // ancho de los adornos de los extremos (proporción original)
-    var W = Math.min(w + Math.round(cap * 1.1), window.innerWidth - 8);
+    /* sprite assets/ui-2026/menu/jugar_*_9.webp: lienzo 377×236 px; el cuerpo dorado mide 64 px de alto y empieza a 74 px del borde;
+       cada extremo (adornos + margen para chispas) ocupa 145 px. Todo se escala para que el cuerpo del sprite coincida con el botón real. */
+    var sc = h / 64;
+    var H = Math.round(236 * sc);                     // alto del sprite
+    var cap = Math.round(145 * sc);                   // ancho de cada extremo
+    var W = Math.min(w + Math.round(148 * sc), window.innerWidth - 8);
     var left = Math.round(start.offsetLeft + w / 2 - W / 2);
     var top = Math.round(start.offsetTop + h / 2 - H / 2);
     var firma = [W, H, left, top, cap].join(',');

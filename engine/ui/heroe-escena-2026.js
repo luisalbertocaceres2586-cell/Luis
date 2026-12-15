@@ -70,24 +70,9 @@
     if (!l) { l = document.createElement('div'); l.className = 'j2-lux ' + color; bg.appendChild(l); }
     return (luzEl[color] = l);
   }
-  function el(cls, par) { var e = document.createElement('span'); e.className = cls; par.appendChild(e); return e; }
-  var capas = {};
-  function capaDe(id) {
-    if (capas[id] && capas[id].cap.isConnected) return capas[id];
-    var h = document.querySelector('#m26 .m26-hero[data-hero="' + id + '"]'); if (!h) return null;
-    var cap = h.querySelector('.j2-layer');
-    if (!cap) {
-      cap = document.createElement('span'); cap.className = 'j2-layer'; cap.setAttribute('aria-hidden', 'true');
-      el('j2-aura ' + PERFIL[id].aura, cap);
-      var o = { h: h, cap: cap, anillo: el('j2-ring', cap), destello: el('j2-fx destello', cap), parts: [] };
-      if (PERFIL[id].onda) o.onda = el('j2-fx onda', cap);
-      if (PERFIL[id].vortice) o.vortice = el('j2-fx vortice', cap);
-      for (var i = 0; i < 8; i++) o.parts.push(el('j2-p ' + (PERFIL[id].vortice ? 'petalo' : 'chispa'), cap));
-      var ref = h.querySelector('canvas');
-      h.insertBefore(cap, ref || null);                // detrás del ninja
-      capas[id] = o;
-    } else if (!capas[id]) { capas[id] = { h: h, cap: cap }; }
-    return capas[id];
+  function capaDe(id) {                              // solo devuelve el héroe: las capas de arte (aura, destello, onda, vórtice) se sustituyeron por assets/ui-2026/fx
+    var h = document.querySelector('#m26 .m26-hero[data-hero="' + id + '"]');
+    return h ? { h: h } : null;
   }
   /** Lanza una animación sobre un elemento que ya existe; si la anterior sigue, se corta (no se acumulan). */
   function anima(e, frames, opts) {
@@ -105,20 +90,9 @@
     var l = luz(p.color);
     if (l && !reducir) anima(l, [{ opacity: 0 }, { opacity: 1, offset: .22 }, { opacity: .38, offset: .6 }, { opacity: 0 }], { duration: 1300, easing: 'ease-out' });
     if (reducir) return;
-    /* la tarjeta «salta» (propiedad scale: no choca con el transform de la tarjeta) */
-    anima(o.h, [{ scale: 1 }, { scale: 1.09, offset: .3 }, { scale: .985, offset: .62 }, { scale: 1 }], { duration: 520, easing: EASE });
-    /* destello dorado en el pecho */
-    anima(o.destello, [{ opacity: 0, transform: 'translateX(-50%) scale(.3) rotate(-20deg)' }, { opacity: 1, transform: 'translateX(-50%) scale(1.1) rotate(0deg)', offset: .35 }, { opacity: 0, transform: 'translateX(-50%) scale(1.5) rotate(12deg)' }], { duration: 640, easing: EASE });
-    if (ligero()) return;                              // equipos modestos: solo luz, salto y destello
-    /* anillo por el suelo */
-    anima(o.anillo, [{ opacity: .95, transform: 'translateX(-50%) scale(.3)' }, { opacity: 0, transform: 'translateX(-50%) scale(1.45)' }], { duration: 720, easing: EASE });
-    if (o.onda) anima(o.onda, [{ opacity: 0, transform: 'translateX(-50%) scale(.4)' }, { opacity: .95, transform: 'translateX(-50%) scale(.95)', offset: .35 }, { opacity: 0, transform: 'translateX(-50%) scale(1.5)' }], { duration: 820, delay: 40, easing: EASE });
-    if (o.vortice) anima(o.vortice, [{ opacity: 0, transform: 'translateX(-50%) translateY(26px) scale(.6) rotate(0deg)' }, { opacity: .9, transform: 'translateX(-50%) translateY(0) scale(1) rotate(80deg)', offset: .4 }, { opacity: 0, transform: 'translateX(-50%) translateY(-22px) scale(1.25) rotate(200deg)' }], { duration: 1000, easing: EASE });
-    /* pétalos (Sakura) / chispas (Antarez) que saltan hacia fuera */
-    o.parts.forEach(function (pt, i) {
-      var ang = (i / o.parts.length) * Math.PI * 2 + Math.random() * .6, r = 70 + Math.random() * 70, dx = Math.cos(ang) * r, dy = Math.sin(ang) * r * .75 - 40, rot = (Math.random() - .5) * 540;
-      anima(pt, [{ opacity: 0, transform: 'translate(0,0) rotate(0deg) scale(.4)' }, { opacity: 1, transform: 'translate(' + dx * .55 + 'px,' + dy * .55 + 'px) rotate(' + rot * .5 + 'deg) scale(1)', offset: .3 }, { opacity: 0, transform: 'translate(' + dx + 'px,' + (dy + 50) + 'px) rotate(' + rot + 'deg) scale(.6)' }], { duration: 760 + Math.random() * 260, delay: i * 14, easing: 'ease-out' });
-    });
+    /* pop de la tarjeta */
+    o.h.classList.remove('j2-pop'); void o.h.offsetWidth; o.h.classList.add('j2-pop');
+    setTimeout(function () { o.h.classList.remove('j2-pop'); }, 560);
   }
   var ultimo = 0;
 
