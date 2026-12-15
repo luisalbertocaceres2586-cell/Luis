@@ -45,12 +45,34 @@
   // ================= astillas (trozos que saltan, caen, rebotan y se desvanecen) =================
   const MAT = { madera: ['#8a5226', '#b8743a', '#d79a52', '#5e3718'], piedra: ['#8c8f94', '#6b6e73', '#a9ada8'], papel: ['#ff9c3a', '#ffd27a', '#e0561f'], hoja: ['#7fc241', '#4f9a2d', '#a6d13f'], metal: ['#4a4d57', '#2f3138'], teja: ['#26356b', '#1b2650'], cuerda: ['#c9a25a', '#a8803f'], bambu: ['#7fb83a', '#5a9a28', '#d8d27a'] };
   let PART = [];
-  function astillas(x, y, n, mats, dir, fuerza) {
+  const TROZOS = {};
+  /** Esquirlas con la textura REAL del cuadro que se está rompiendo (un trocito de la madera, la piedra o el bambú del propio objeto), con contorno. Se arman una vez por cuadro. */
+  function trozos(oid, k) {
+    const key = oid + '#' + k; if (TROZOS[key] !== undefined) return TROZOS[key];
+    const o = DATA[oid], f = o && o.frames[k], im = f && get(oid, f.f); if (!im) return null;   // aún no cargó: sin esquirlas con textura por ahora
+    let out = [];
+    try {
+      const cv = document.createElement('canvas'); cv.width = im.width; cv.height = im.height; const x = cv.getContext('2d', { willReadFrequently: true }); x.drawImage(im, 0, 0);
+      const dt = x.getImageData(0, 0, im.width, im.height).data, sc = o.ancho / o.frames[0].w;
+      for (let n = 0, t = 0; n < 9 && t < 600; t++) {
+        const px = Math.random() * im.width | 0, py = Math.random() * im.height | 0; if (dt[(py * im.width + px) * 4 + 3] < 235) continue;
+        const S = 12 + Math.random() * 14, r = S / sc / 2, c = document.createElement('canvas'); c.width = c.height = Math.ceil(S) + 4; const g = c.getContext('2d');
+        g.translate(c.width / 2, c.height / 2); g.beginPath(); const nv = 4 + (Math.random() * 2 | 0);
+        for (let i = 0; i < nv; i++) { const a = i / nv * 6.283 + Math.random() * .5, rr = S / 2 * (.65 + Math.random() * .4); g[i ? 'lineTo' : 'moveTo'](Math.cos(a) * rr, Math.sin(a) * rr * (.6 + Math.random() * .3)); }
+        g.closePath(); g.save(); g.clip(); g.drawImage(im, px - r, py - r, r * 2, r * 2, -S / 2, -S / 2, S, S); g.restore();
+        g.lineWidth = 1.3; g.lineJoin = 'round'; g.strokeStyle = 'rgba(25,12,5,.9)'; g.stroke(); out.push(c); n++;
+      }
+    } catch (e) { out = []; }
+    return TROZOS[key] = out;
+  }
+  function astillas(x, y, n, mats, dir, fuerza, fuente) {
+    const tz = fuente ? trozos(fuente.oid, fuente.k) : null;
     n = Math.max(3, Math.ceil(n * fxq()));
     for (let i = 0; i < n && PART.length < 150; i++) {
       const m = mats[i % mats.length], cols = MAT[m], grande = m === 'piedra' || m === 'teja', f = fuerza || 1;
       PART.push({ x: x + (Math.random() - .5) * 46, y: y + (Math.random() - .5) * 34, vx: (dir || 0) * (60 + Math.random() * 170) * f + (Math.random() - .5) * 150, vy: -(110 + Math.random() * 280) * f, r: Math.random() * 6, vr: (Math.random() - .5) * 15,
-        w: (grande ? 6 : 5) + Math.random() * (grande ? 8 : 12), h: 3 + Math.random() * (grande ? 6 : 3.5), c: cols[(Math.random() * cols.length) | 0], t: 1.7 + Math.random() * 1.3 });
+        w: (grande ? 6 : 5) + Math.random() * (grande ? 8 : 12), h: 3 + Math.random() * (grande ? 6 : 3.5), c: cols[(Math.random() * cols.length) | 0], t: 1.7 + Math.random() * 1.3,
+        spr: tz && tz.length && i % 5 !== 4 ? tz[(Math.random() * tz.length) | 0] : null });
     }
   }
   const MATS = { carreta: ['madera', 'madera', 'madera', 'metal', 'cuerda'], caja: ['madera', 'madera', 'madera', 'metal', 'cuerda'], valla: ['madera', 'madera', 'madera', 'hoja', 'piedra'], cartel: ['madera', 'madera', 'hoja', 'hoja', 'madera'], farol: ['madera', 'teja', 'papel', 'papel', 'madera'], farol_colgante: ['papel', 'madera', 'papel'], piedra: ['piedra', 'piedra', 'piedra', 'hoja', 'piedra'], bambu: ['bambu', 'bambu', 'hoja', 'hoja', 'piedra'] };
@@ -101,12 +123,12 @@
       const dir = h.dir || 1; e.hits++; const antes = e.idx; e.idx = idxPara(o, e.hits); e.vis = e.idx; e.cd = .3;
       if (!t.atasc) { const nx = clamp(t.x + dir * 26, t.min, t.max); if (Math.abs(nx - t.x) > .2) { t.x = nx; t.movio = true; } }
       e.angV += dir * 2.4; e.fV += dir * 7.5; s.shake = Math.max(s.shake || 0, e.idx >= 9 ? .1 : .035);
-      astillas(t.x, t.y - e.h0 * .55, 8 + (e.idx - antes) * 3, MATS.carreta, dir, 1);
+      astillas(t.x, t.y - e.h0 * .55, 8 + (e.idx - antes) * 3, MATS.carreta, dir, 1, { oid: e.oid, k: antes });
       core.chispas(t.x - dir * 20, t.y - e.h0 * .5, 7, '#d8c08a'); sfx('madera', e.idx / 9);
       t.h = e.h0 * alturaRel(o, e.idx);
       if (e.idx >= 3 && !t.atasc) { t.atasc = true; t.min = t.x; t.max = t.x; core.texto(t.x, t.y - e.h0 - 18, '¡RUEDA ROTA!', '#ffb36a'); }
       if (e.idx >= 9) {
-        t.fin = true; e.t9 = s.t; t.h = 0; core.texto(t.x, t.y - e.h0 - 18, '¡DESTRUIDA!', '#ffe27a'); sfx('crash'); astillas(t.x, t.y - 30, 22, MATS.carreta, dir, 1.3);
+        t.fin = true; e.t9 = s.t; t.h = 0; core.texto(t.x, t.y - e.h0 - 18, '¡DESTRUIDA!', '#ffe27a'); sfx('crash'); astillas(t.x, t.y - 30, 22, MATS.carreta, dir, 1.3, { oid: e.oid, k: antes });
         core.chispas(t.x, t.y - 40, 20, '#d8c08a'); s.shake = Math.max(s.shake || 0, .16);
       }
     }
@@ -119,10 +141,10 @@
     if (e.oculta) return true;
     const k = e.vis, gy = t.y + 6, px = sx - 26, m = marco(e.oid, k, px, gy, 190); if (!m) return false;
     const capa = o.capas && o.capas[k], imB = capa && get(e.oid, capa.base), imR = capa && get(e.oid, capa.rueda_img), imF = capa && capa.farol_img && get(e.oid, capa.farol_img);
-    const vivo = !!(capa && imB && imR);
+    const vivo = !!(capa && imB && imR), ea = e.a === undefined ? 1 : e.a;
+    if (!(window.N1prof && N1prof.sombraSuave && N1prof.sombraSuave(px + 8, t.y + 5, m.f.w * m.sc * .5, 10, .42 * ea, 0))) { c.save(); c.globalAlpha = ea; c.fillStyle = 'rgba(10,5,30,.3)'; c.beginPath(); c.ellipse(px + 10, t.y + 4, m.f.w * m.sc * .42, 9, 0, 0, 7); c.fill(); c.restore(); }   // sombra en el suelo
     c.save();
-    c.globalAlpha = e.a === undefined ? 1 : e.a;
-    c.fillStyle = 'rgba(10,5,30,.3)'; c.beginPath(); c.ellipse(px + 10, t.y + 4, m.f.w * m.sc * .42, 9, 0, 0, 7); c.fill();   // sombra en el suelo
+    c.globalAlpha = ea;
     c.translate(px, gy); c.rotate(e.ang); c.translate(-px, -gy);   // balanceo alrededor del suelo
     c.translate(m.ox, m.oy); c.scale(m.sc, m.sc);
     if (vivo) {
@@ -165,9 +187,9 @@
     if (c.estado === 'ok' && e.cd <= 0 && s.tajo && cruza(s.tajo, rect(c.x - c.w / 2 - 6, G - c.lift - (e.h0 || c.h), c.w + 12, e.h0 || c.h))) {
       const dir = s.h.dir || 1; e.hits++; const antes = e.idx; e.idx = idxPara(o, e.hits); e.vis = e.idx; e.cd = .3; e.sh = 1; e.angV += dir * 2.2;
       const nx = clamp(c.x + dir * 9, c.min, c.max); c.x = nx; c.movio = true;
-      astillas(c.x, G - c.lift - (e.h0 || c.h) * .5, 7 + (e.idx - antes) * 3, MATS.caja, dir, .9); core.chispas(c.x - dir * 16, G - c.lift - 30, 5, '#d8c08a'); sfx('madera', e.idx / 9); s.shake = Math.max(s.shake || 0, .03);
+      astillas(c.x, G - c.lift - (e.h0 || c.h) * .5, 7 + (e.idx - antes) * 3, MATS.caja, dir, .9, { oid: 'caja_madera', k: antes }); core.chispas(c.x - dir * 16, G - c.lift - 30, 5, '#d8c08a'); sfx('madera', e.idx / 9); s.shake = Math.max(s.shake || 0, .03);
       c.h = (e.h0 || c.h) * Math.max(.5, alturaRel(o, Math.min(e.idx, 8)));
-      if (e.idx >= 9) { c.estado = 'rota'; c.destruida = true; c.rt = 99; e.t9 = s.t; e.a = 1; core.texto(c.x, G - 120, '¡DESTRUIDA!', '#ffe27a'); sfx('crash'); astillas(c.x, G - 30, 16, MATS.caja, dir, 1.2); s.shake = Math.max(s.shake || 0, .1); }
+      if (e.idx >= 9) { c.estado = 'rota'; c.destruida = true; c.rt = 99; e.t9 = s.t; e.a = 1; core.texto(c.x, G - 120, '¡DESTRUIDA!', '#ffe27a'); sfx('crash'); astillas(c.x, G - 30, 16, MATS.caja, dir, 1.2, { oid: 'caja_madera', k: antes }); s.shake = Math.max(s.shake || 0, .1); }
     }
     return false;
   };
@@ -179,8 +201,9 @@
     const e = c.des; if (!e || c.peso >= 2 || !DATA.caja_madera) return false;
     if (!(c.estado === 'ok' || c.destruida)) return false; if (e.oculta) return true;
     const w = c.w + 18, x = c.x - s.cam, y = G - c.lift + (c.cy || 0) + 4, m = marco('caja_madera', e.rep > 0 ? e.vis : e.idx, x, y, w); if (!m) return false;
-    const cx = core.cx; cx.save(); cx.globalAlpha = (c.a === undefined ? 1 : c.a) * (e.a === undefined ? 1 : e.a);
-    cx.fillStyle = 'rgba(10,5,30,.28)'; cx.beginPath(); cx.ellipse(x, G + 3, w * .5, 8, 0, 0, 7); cx.fill();
+    const cx = core.cx, ea = (c.a === undefined ? 1 : c.a) * (e.a === undefined ? 1 : e.a), fw = Math.min(1.1, m.f.w / DATA.caja_madera.frames[0].w);
+    if (!(window.N1prof && N1prof.sombraSuave && N1prof.sombraSuave(x, G + 5, w * .56 * fw, 9, .4 * ea, 0))) { cx.save(); cx.globalAlpha = ea; cx.fillStyle = 'rgba(10,5,30,.28)'; cx.beginPath(); cx.ellipse(x, G + 3, w * .5, 8, 0, 0, 7); cx.fill(); cx.restore(); }
+    cx.save(); cx.globalAlpha = ea;
     cx.translate(x, y); cx.rotate(e.ang * .8); cx.translate(-x, -y); cx.drawImage(m.im, m.ox, m.oy, m.f.w * m.sc, m.f.h * m.sc); cx.restore(); return true;
   };
   function repararCaja(c) { const e = c.des; if (!e || e.rep > 0) return; e.repFrom = e.vis = 9; e.rep = REP_T; e.oculta = false; e.a = 1; core.texto(c.x, G - 120, 'REPARANDO...', '#ffe27a'); sfx('reparar'); }
@@ -202,6 +225,12 @@
   }
   D.adaptar = adaptar;
   D.dim = function (d) { const e = adaptar(d); if (!e) return null; const o = DATA[e.oid], f = o.frames[Math.min(e.idx, 9)]; return { w: o.ancho, hh: f.h * o.ancho / o.frames[0].w }; };
+  /** Sombra del decorado que se rompe: sigue el ancho del cuadro visible y se va con los restos. null = no es de este módulo (sombra de siempre). */
+  D.sombraDeco = function (d) {
+    const e = d.des; if (!e) return null; const o = DATA[e.oid]; if (!o || d.roto) return { rx: 0, a: 0 };
+    let a = .3; if (e.idx >= 9) { const age = S().t - e.t9; a = age < 2.4 ? .22 : Math.max(0, .22 * (1 - (age - 2.4))); }
+    return { rx: o.ancho * .42 * Math.min(1.15, o.frames[Math.min(e.idx, 9)].w / o.frames[0].w), a };
+  };
   D.golpeDeco = function (d, dir) {
     const e = d.des; if (!e || e.idx >= 9 || d.roto) return; const o = DATA[e.oid], s = S(); const hh = D.dim(d).hh;
     e.hits++; const antes = e.idx; e.idx = idxPara(o, e.hits); e.sh = 1;
@@ -246,7 +275,7 @@
   }
   D.dibujar = function (capa) {
     if (capa !== 'frente') return; const s = S(), c = core.cx; if (!s || !s.N) return;
-    PART.forEach(p => { const x = p.x - s.cam; if (x < -30 || x > W + 30) return; c.save(); c.globalAlpha = clamp(p.t * 1.6, 0, 1); c.translate(x, p.y); c.rotate(p.r); c.fillStyle = p.c; c.strokeStyle = 'rgba(30,14,4,.85)'; c.lineWidth = 1.2; c.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); c.strokeRect(-p.w / 2, -p.h / 2, p.w, p.h); c.restore(); });
+    PART.forEach(p => { const x = p.x - s.cam; if (x < -30 || x > W + 30) return; c.save(); c.globalAlpha = clamp(p.t * 1.6, 0, 1); c.translate(x, p.y); c.rotate(p.r); if (p.spr) c.drawImage(p.spr, -p.spr.width / 2, -p.spr.height / 2); else { c.fillStyle = p.c; c.strokeStyle = 'rgba(30,14,4,.85)'; c.lineWidth = 1.2; c.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); c.strokeRect(-p.w / 2, -p.h / 2, p.w, p.h); } c.restore(); });
     const h = s.h, txt = '🔧 E · REPARAR';
     s.N.elem.forEach(t => { if (t.t === 'carreta' && necesita(t) && Math.abs(h.x - t.x) < 420) aviso(c, t.x - s.cam - 20, t.y - (t.fin ? 40 : (t.h || 90)) - 14, t.fin ? txt : '🔧 E · REPARAR RUEDA'); });
     const Q = s.N._p; if (Q) Q.cajas.forEach(b => { if (b.destruida && b.des && !(b.des.rep > 0) && Math.abs(h.x - b.x) < 420) aviso(c, b.x - s.cam, G - 50, txt); });
