@@ -1,7 +1,7 @@
 /* Mundo 7 · Festival de Gemas Ninja — LÓGICA PURA (sin dibujo, sin DOM). Se puede probar en Node.
    Es un "tres en raya de gemas" con la dinámica clásica (intercambiar, combinar 3+, caídas en cascada, especiales)
    más mejoras propias del juego:
-     · Dos héroes (Sakura y Antarez) que se cargan con las gemas de su color y disparan un poder dirigido.
+     · Dos héroes (Sumire y Antarez) que se cargan con las gemas de su color y disparan un poder dirigido.
      · Pergamino del Sensei: una pregunta de multiplicar que, al acertar, regala movimientos y un especial (sin castigo si fallas).
      · Metas con operaciones ("6 × 4 gemas"), losas que apagar, sellos de piedra que romper y pergaminos que bajar.
      · Si no quedan jugadas, el tablero se baraja solo; pista automática; los movimientos sobrantes se convierten en bonus.

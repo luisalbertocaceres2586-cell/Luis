@@ -19,7 +19,7 @@
   // guía del primer nivel: se avanza sola cuando el jugador hace lo que se pide
   const COACH = [
     { ids: ['R', 'L'], msg: () => '👋 ¡Hola! Toca ▶' + (tactil() ? '' : ' (o la flecha →)') + ' para CAMINAR hacia la derecha.' },
-    { ids: ['CW', 'CCW'], msg: () => '¡Muy bien! Ahora toca ⟳' + (tactil() ? '' : ' (o la tecla E)') + ' para GIRAR la sala: el suelo cambia y Sakura cae hacia él.' },
+    { ids: ['CW', 'CCW'], msg: () => '¡Muy bien! Ahora toca ⟳' + (tactil() ? '' : ' (o la tecla E)') + ' para GIRAR la sala: el suelo cambia y Sumire cae hacia él.' },
     { ids: [], msg: () => 'Lee la pregunta del panel y busca la losa con el resultado. ¡Camina y gira hasta pisarla!' }
   ];
   // explicación corta al entrar en cada sala nueva
@@ -37,7 +37,7 @@
     13: ['🔥 Los <b>fuegos fatuos</b> dan un paso cada vez que tú haces algo, y rebotan en las paredes.', '⟳ Esta sala tiene un <b>límite de giros</b>: míralo arriba a la derecha.'],
     14: ['👹 ¡El <b>Guardián del Color</b>! Cada cristal que restauras REORDENA la sala.', '⚡ Son 3 fases, con todo lo que aprendiste: cajas, portales y fuegos que patrullan.', '💡 Si te pierdes, toca 💡.']
   });
-  const AYUDA_HTML = '<h1>¿CÓMO SE JUEGA?</h1><div class="reglas"><span>⟲ ⟳ <b>GIRAR</b>: toda la sala gira y cambia el suelo. Sakura cae hacia el nuevo suelo.</span><span>◀ ▶ <b>CAMINAR</b> por el suelo.</span>' +
+  const AYUDA_HTML = '<h1>¿CÓMO SE JUEGA?</h1><div class="reglas"><span>⟲ ⟳ <b>GIRAR</b>: toda la sala gira y cambia el suelo. Sumire cae hacia el nuevo suelo.</span><span>◀ ▶ <b>CAMINAR</b> por el suelo.</span>' +
     '<span>① ② ③ <b>PREGUNTAS</b>: cada una tiene su número y su color. Sus losas llevan ese mismo número y color.</span><span>👻 <b>FANTASMAS</b>: se atraviesan hasta que resuelvas la pregunta de su color.</span>' +
     '<span>💎 Resuelve todas las preguntas y se abre el 🌀 <b>PORTAL</b>.</span><span>↶ Deshacer · ↺ Reiniciar · 💡 Pista: te dice el siguiente paso</span></div>';
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), lerp = (a, b, t) => a + (b - a) * t;

@@ -499,7 +499,7 @@
     });
 
     const onKey = e => {
-      if (presentando()) return;   // Sakura está hablando: sus teclas (Enter/Esc) las maneja ella
+      if (presentando()) return;   // Sumire está hablando: sus teclas (Enter/Esc) las maneja ella
       if (!R || R.root !== rootEl) return;
       if (R.panel) { if (e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); cerrarPanel(); return; } if (e.key !== 'Tab') { e.stopImmediatePropagation(); if (e.key === 'Enter' || e.key === ' ') return; e.preventDefault(); } return; }
       e.stopImmediatePropagation(); if (R.lanzando) { e.preventDefault(); return; }
@@ -628,7 +628,7 @@
     prev.addEventListener('pointerleave', () => { tarjetas.forEach(t => { t.card.style.removeProperty('--tx'); t.card.style.removeProperty('--ty'); }); });
 
     const onKey = e => {
-      if (presentando()) return;   // Sakura está hablando: sus teclas (Enter/Esc) las maneja ella
+      if (presentando()) return;   // Sumire está hablando: sus teclas (Enter/Esc) las maneja ella
       if (!R || R.root !== rootEl) return;
       if (R.panel) { if (e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); cerrarPanel(); return; } if (e.key !== 'Tab') { e.stopImmediatePropagation(); if (e.key === 'Enter' || e.key === ' ') return; e.preventDefault(); } return; }
       e.stopImmediatePropagation(); if (R.lanzando) { e.preventDefault(); return; }
@@ -799,7 +799,7 @@
     }
 
     const onKey = e => {
-      if (presentando()) return;   // Sakura está hablando: sus teclas (Enter/Esc) las maneja ella
+      if (presentando()) return;   // Sumire está hablando: sus teclas (Enter/Esc) las maneja ella
       if (!R || R.root !== rootEl) return;
       if (R.panel) { if (e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); cerrarPanel(); return; } if (e.key !== 'Tab') { e.stopImmediatePropagation(); if (e.key === 'Enter' || e.key === ' ') return; e.preventDefault(); return; } return; }
       e.stopImmediatePropagation();   // el juego no debe reaccionar a teclas mientras el selector está abierto

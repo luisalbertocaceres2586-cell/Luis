@@ -274,7 +274,7 @@ function dibujarBurbuja(p,x,y,d,now,a){
 
 /* ======================== Héroes ======================== */
 const HERO={
- sakura:{M:window.SAKURA_EVE_MANIFEST,flip:false,anim:'idle',t0:0,nombre:'Sakura',ayuda:'Toca una FILA para lanzar la lluvia de kunai',col:'#ff8fc0',col2:'#ffd0e6'},
+ sakura:{M:window.SAKURA_EVE_MANIFEST,flip:false,anim:'idle',t0:0,nombre:'Sumire',ayuda:'Toca una FILA para lanzar la lluvia de kunai',col:'#ff8fc0',col2:'#ffd0e6'},
  antarez:{M:window.ANTAREZ_MANIFEST,flip:true,anim:'idle',t0:0,nombre:'Antarez',ayuda:'Toca el CENTRO del tajo de fuego',col:'#ff7a4a',col2:'#ffd0a8'}
 };
 const ANIMS={sakura:{idle:'idle',poder:'kunai',gana:'win',mal:'hurt',celebra:'special'},antarez:{idle:'idle',poder:'melee',gana:'win',mal:'hurt',celebra:'special'}};
@@ -643,7 +643,7 @@ $('sabio').onclick=abrirSabio;
 
 /* ======================== Misiones secundarias (estrellas) ======================== */
 let misCache=[],misAviso={};
-function textoMision(m){return m.k==='techo'?'No dejes que baje el techo':m.k==='tiros'?'Termina con '+m.n+' o más tiros sobrantes':m.k==='cascada'?'Haz una caída de '+m.n+' o más burbujas':m.k==='combo'?'Revienta un grupo de '+m.n+' o más':m.k==='poder'?'Usa el poder de Sakura y el de Antarez':'Recoge el cofre escondido';}
+function textoMision(m){return m.k==='techo'?'No dejes que baje el techo':m.k==='tiros'?'Termina con '+m.n+' o más tiros sobrantes':m.k==='cascada'?'Haz una caída de '+m.n+' o más burbujas':m.k==='combo'?'Revienta un grupo de '+m.n+' o más':m.k==='poder'?'Usa el poder de Sumire y el de Antarez':'Recoge el cofre escondido';}
 function progMision(m){return m.k==='techo'?(m.hecho?'✓':m.vivo?'techo':'✗'):m.k==='poder'?m.actual+'/2':m.k==='tiros'?(m.actual>=m.meta?'✓ '+m.actual:m.actual+'/'+m.meta):Math.min(m.actual,m.meta)+'/'+m.meta;}
 function dibujarMisiones(now){
  if(!misCache.length)return;const u=LAY.u,y=LAY.by+u*12.75,gap=u*1.45,x0=LAY.lx-(misCache.length-1)*gap/2;
@@ -700,7 +700,7 @@ function intro(id){
  const v=modal('<div class="tarj"><div class="cartel" style="background-image:url('+FX.cartel+')"><b>'+n.id+'</b></div><h2>'+n.nombre+'</h2><p class="sub">'+z.nombre+' · <b>'+n.movs+'</b> tiros</p><div class="metaslista">'+metas+'</div>'
   +'<p class="sub" style="margin:8px 0 2px"><b style="color:var(--gold)">⭐ Misiones</b> · 1 estrella por ganar + 1 por cada misión</p><div class="metaslista">'+n.misiones.map(m=>'<div class="meta"><img alt="" src="'+FX.estV+'"><span class="t"><span>'+textoMision(m)+'</span></span></div>').join('')+'</div>'
   +(leyenda(n)?'<p class="sub" style="margin:8px 0 2px"><b style="color:var(--gold)">Piezas de este subnivel</b></p><div class="metaslista">'+leyenda(n)+'</div>':'')
-  +'<div class="dial"><img alt="Sakura" src="'+RET_S+'pensando.png"><div class="glo"><b>Sakura:</b> '+n.dialogo.sakura+'</div></div>'
+  +'<div class="dial"><img alt="Sumire" src="'+RET_S+'pensando.png"><div class="glo"><b>Sumire:</b> '+n.dialogo.sakura+'</div></div>'
   +'<div class="dial der"><img alt="Antarez" src="'+RET_A+'celebrar_1.png"><div class="glo"><b>Antarez:</b> '+n.dialogo.antarez+'</div></div>'
   +'<div><button class="btn" id="iJ" type="button">¡A lanzar!</button><button class="btn gris" id="iM" type="button">Mapa</button></div></div>');
  v.querySelector('#iJ').onclick=()=>{cerrarModal();empezar(id);};v.querySelector('#iM').onclick=()=>cerrarModal();
@@ -735,7 +735,7 @@ async function terminar(){
   +'<div>'+(sig?'<button class="btn" id="fS" type="button">Siguiente ▶</button>':'<button class="btn" id="fM" type="button">¡Mundo completo! 🎉</button>')+'<button class="btn rosa" id="fR" type="button">↻ Mejorar estrellas</button><button class="btn gris" id="fMa" type="button">Mapa</button></div></div>';
  else html='<div class="tarj"><h2>¡Casi lo logras!</h2><p class="sub">'+(E.movs<=0?'Se acabaron los tiros':'Las burbujas llegaron a la línea roja')+'</p>'
   +'<div class="dial"><img alt="" src="'+RET_S+'asustada.png"><div class="glo">Te faltó: <b>'+resumen()+'</b>. ¡Sin vidas ni esperas: inténtalo otra vez!</div><img alt="" src="'+RET_A+'pensando.png" style="width:60px"></div>'
-  +'<p class="sub">Consejo: rebota en las paredes, suelta burbujas colgantes (valen doble) y carga a Sakura y Antarez.</p>'+repaso
+  +'<p class="sub">Consejo: rebota en las paredes, suelta burbujas colgantes (valen doble) y carga a Sumire y Antarez.</p>'+repaso
   +'<div><button class="btn rosa" id="fR" type="button">↻ Reintentar</button><button class="btn gris" id="fMa" type="button">Mapa</button></div></div>';
  const v=modal(html),b=id=>v.querySelector('#'+id);
  if(b('fS'))b('fS').onclick=()=>{cerrarModal();intro(sig.id);};if(b('fM'))b('fM').onclick=()=>{cerrarModal();irMapa();};

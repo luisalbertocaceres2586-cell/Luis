@@ -5,7 +5,7 @@
 if(typeof NJX==='undefined')return;
 const _prev=window._drawNinjaX;
 const heroes=[
-  {name:'Sakura Eve',kind:'pink',man:'SAKURA_EVE_MANIFEST',base:'assets/characters/sakura_assets/sakura/',off:/[?&]sakura=0/},
+  {name:'Sumire Eve',kind:'pink',man:'SAKURA_EVE_MANIFEST',base:'assets/characters/sakura_assets/sakura/',off:/[?&]sakura=0/},
   {name:'Antarez',kind:'black',man:'ANTAREZ_MANIFEST',base:'assets/characters/antarez/',off:/[?&](kage|antarez)=0/}
 ];
 const act={};
@@ -107,7 +107,7 @@ function initKatanas(h,M,d){
 }
 /* CARGA SOLO DEL HÉROE ELEGIDO. Antes se creaban las imágenes de los DOS héroes al abrir la página (Sakura 100 cuadros + Antarez 116
    ≈ 100 MB de memoria ya decodificada) aunque el jugador solo usa uno. Ahora cada héroe se instala la primera vez que hace falta:
-   · el que está elegido (GS.char: 'kage' = Antarez, el resto = Sakura) se instala al abrir y cada 0,4 s se revisa si cambió la elección;
+   · el que está elegido (GS.char: 'kage' = Antarez, el resto = Sumire) se instala al abrir y cada 0,4 s se revisa si cambió la elección;
    · mientras sus imágenes llegan, se dibuja el arte anterior (el mismo respaldo que ya existía). ?heroes=todos vuelve a cargar los dos. */
 const instalados={};
 const quien=()=>(typeof GS!=='undefined'&&GS&&GS.char==='kage')?'black':'pink';
@@ -336,7 +336,7 @@ function usoDe(d,nombre){
   console.log('['+nombre+'] fotogramas usados: '+d.used.size+' / '+all.size+(miss.length?'\nFaltan: '+miss.join(', '):' ✔ todos'));
   return {usados:d.used.size,total:all.size,faltan:miss};
 }
-window.SAKURA_USO=()=>usoDe(act.pink,'Sakura');
+window.SAKURA_USO=()=>usoDe(act.pink,'Sumire');
 window.ANTAREZ_USO=()=>usoDe(act.black,'Antarez');
 window.__HERO_PRO_TEST={act,asegurar,instalados,quien,sakuraState,selectFrame,airState,fluidPre,wallSide,usoDe};
 })();

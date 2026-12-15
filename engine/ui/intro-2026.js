@@ -1,6 +1,6 @@
 /* INTRO 2026 — carga limpia + historia animada + paso suave al menú.
-   Todo se arma con el arte que ya vive en el repositorio (fondo nocturno, islas flotantes, villano, sprites de Sakura y Kage,
-   efectos mágicos y el logo). Nada de paneles ni textos de más: logo, barra fina con Sakura corriendo y listo.
+   Todo se arma con el arte que ya vive en el repositorio (fondo nocturno, islas flotantes, villano, sprites de Sumire y Kage,
+   efectos mágicos y el logo). Nada de paneles ni textos de más: logo, barra fina con Sumire corriendo y listo.
    · Primera vez: carga → "toca para comenzar" → historia de ~17 s (se puede saltar) → título → menú.
    · Jugadores con partida guardada: carga → título → menú (sin historia).
    · ?intro=full fuerza la historia · ?intro=0 la desactiva · IntroPro.replay() la repite (botón 🎬 del menú). */
@@ -288,7 +288,7 @@ function drawStory(){
     const g=cx.createLinearGradient(0,gy-4,0,gy+VH*.2);g.addColorStop(0,'rgba(120,190,255,.28)');g.addColorStop(1,'rgba(120,190,255,0)');cx.globalAlpha=C;cx.fillStyle=g;cx.fillRect(0,gy-2,VW,VH*.2);cx.globalAlpha=1;
     glow(xl,gy-hh*.4,hh*.8,'rgba(255,60,150,'+.2*C+')');glow(xr,gy-hh*.4,hh*.8,'rgba(255,70,50,'+.2*C+')');
     sprite(run?fr(SK,t,16):fr(SKI,t,10),NSK,xl,gy,hh,C);sprite(run?fr(KG,t,18):fr(KGI,t,10),NKG,xr,gy,hh,C,true);
-    const pa=ss(13.4,14,t)*C;plate('SAKURA EVE','NINJA DEL VIENTO',VW*.38,gy+VH*.065,'#ff5fa8',pa);plate('ANTAREZ','NINJA DE LA KATANA',VW*.62,gy+VH*.065,'#ff5a4a',pa);}
+    const pa=ss(13.4,14,t)*C;plate('SUMIRE EVE','NINJA DEL VIENTO',VW*.38,gy+VH*.065,'#ff5fa8',pa);plate('ANTAREZ','NINJA DE LA KATANA',VW*.62,gy+VH*.065,'#ff5a4a',pa);}
   if(K>0&&t>=14.9&&t<15+K+.15)drawMundos(t-14.9);
   rays(t,t<5?.5:t<11?.3:.7);
   drawTablet(t);drawVillain(t);
@@ -331,7 +331,7 @@ function drawLoadBG(){const el=(performance.now()-loadStart)/1000;
   drawParticles(1,.4);vignette(1);}
 
 /* ---------- carga real ---------- */
-const MSG=[[0,'Afilando los kunai…'],[18,'Desplegando los pergaminos de tablas…'],[45,'Despertando a Sakura y Antarez…'],[75,'Encendiendo los faroles…'],[97,'¡Listo para entrenar!']];let msgI=0;
+const MSG=[[0,'Afilando los kunai…'],[18,'Desplegando los pergaminos de tablas…'],[45,'Despertando a Sumire y Antarez…'],[75,'Encendiendo los faroles…'],[97,'¡Listo para entrenar!']];let msgI=0;
 function setMsg(pct){let k=0;for(let i=0;i<MSG.length;i++)if(pct>=MSG[i][0])k=i;if(k===msgI)return;msgI=k;const m=document.getElementById('n26msg');if(!m)return;m.textContent=String(MSG[k][1]);if(!REDUCED){m.style.animation='none';void m.offsetWidth;m.style.animation='n26msgin .35s ease both';}}
 const MINC=1.1; /* segundos mínimos de pantalla de carga (para que se vea el recorrido por los mundos) */
 function runLoader(){const items=[];

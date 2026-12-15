@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   if (typeof Perfiles === 'undefined') return;
-  const AV = { sakura: { char: 'sakura', nombre: 'SAKURA EVE', color: '#FF2E92' }, kage: { char: 'kage', nombre: 'ANTAREZ', color: '#FF3B44' } };
+  const AV = { sakura: { char: 'sakura', nombre: 'SUMIRE EVE', color: '#FF2E92' }, kage: { char: 'kage', nombre: 'ANTAREZ', color: '#FF3B44' } };
   let listo = false, vista = 'auto', borrador = { nombre: '', avatar: 'sakura', dispositivo: null };
 
   const css = `

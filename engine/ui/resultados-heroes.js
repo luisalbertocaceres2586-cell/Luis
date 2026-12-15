@@ -1,7 +1,7 @@
 /* engine/ui — El ninja elegido aparece en las pantallas de resultado del juego clásico (poses nuevas de assets/nivel4/heroe: Sakura y Antarez; efectos y auras de assets/intro-2026).
    · Nivel completado (S3): salta (pose salto) y aterriza celebrando (victoria) con su aura de color y un estallido.
    · Fin de la sesión (SWIN): los dos ninjas hacen su movimiento (giro / ataque), luego celebran junto a un anillo de poder.
-   · Game over (S4): Sakura queda cabizbaja (idle, apagada); Antarez se desvanece en sombras con humo oscuro.
+   · Game over (S4): Sumire queda cabizbaja (idle, apagada); Antarez se desvanece en sombras con humo oscuro.
    Solo añade una capa detrás del panel (z-index -1); no toca los botones ni la lógica. Respeta prefers-reduced-motion. En pantallas pequeñas se hace más chico y se pega a la esquina. */
 (function () {
   'use strict';

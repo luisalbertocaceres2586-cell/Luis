@@ -192,7 +192,7 @@ W.onEvent=(e,d)=>{
  if(e=='stomp')toast('¡Ninja derrotado!');
  if(e=='hint')toast(d);
  if(e=='faltanOrbes')toast('Te faltan '+d+(d==1?' orbe':' orbes'));
- if(e=='win'){run=false;$('ini').querySelector('h1').innerHTML='¡Lo lograste,<br>Sakura!';$('msg').textContent='Nivel 5 completado. Pergaminos: '+W.score+' de '+W.nScroll+' · Corazones: '+W.hearts+'/3.';go.textContent='Jugar otra vez';$('ini').style.display='flex';winT=0;}
+ if(e=='win'){run=false;$('ini').querySelector('h1').innerHTML='¡Lo lograste,<br>Sumire!';$('msg').textContent='Nivel 5 completado. Pergaminos: '+W.score+' de '+W.nScroll+' · Corazones: '+W.hearts+'/3.';go.textContent='Jugar otra vez';$('ini').style.display='flex';winT=0;}
  if(SFX[e]&&e!='hint')SFX[e]();
 };
 let winT=-1;

@@ -1,15 +1,15 @@
 /* engine/ui — Poses de los héroes en el menú principal (poses nuevas de assets/nivel4/heroe: Sakura y Antarez; efectos y auras de assets/intro-2026).
    · Al entrar al menú (termina la intro): cada ninja APARECE con su pose de aparición (Kage se teletransporta primero) y luego sigue su animación normal.
    · Al pulsar JUGAR: el ninja elegido celebra con su pose de VICTORIA un momento, justo antes del portal.
-   · A los 30 s sin tocar nada el ninja elegido descansa (Sakura medita; assets/intro-2026/sakura/sakura_meditacion.webp).
-   · Al elegir un ninja hace su movimiento (Sakura gira con viento, Antarez ataca con estela) y, en reposo, un gesto cada ~15 s (viento / salto).
+   · A los 30 s sin tocar nada el ninja elegido descansa (Sumire medita; assets/intro-2026/sakura/sakura_meditacion.webp).
+   · Al elegir un ninja hace su movimiento (Sumire gira con viento, Antarez ataca con estela) y, en reposo, un gesto cada ~15 s (viento / salto).
    Solo se superpone una imagen sobre el canvas del héroe (menu-2026.js sigue dibujando igual). Respeta prefers-reduced-motion y el modo de pocos efectos. */
 (function () {
   'use strict';
   const S0 = document.getElementById('S0');
   if (!S0 || S0.dataset.ph) return; S0.dataset.ph = '1';
   const A = 'assets/intro-2026/';
-  const CARPETA = { sakura: 'sakura', kage: 'kage' };            // en el menú "sakura" = Sakura Eve y "kage" = el ninja oscuro
+  const CARPETA = { sakura: 'sakura', kage: 'kage' };            // en el menú "sakura" = Sumire Eve y "kage" = el ninja oscuro
   const calm = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   if (calm) return;
 
@@ -35,7 +35,7 @@
   const NP = { aparicion: 'aterrizar', teletransporte: 'caer_1', victoria: 'celebrar_1', salto: 'caer_1', idle: 'pensando', ready: 'pensando', giro: 'girar_mundo', ataque: 'girar_mundo', viento: 'girar_mundo', meditacion: 'pensando', sombra: 'asustada' };   // pose de siempre → pose nueva
   const celeb = () => Math.random() < .5 ? 'celebrar_1' : 'celebrar_2';
   const url = (id, n) => H4 + HC[id] + '/' + (n === 'victoria' ? celeb() : (NP[n] || n)) + '.png';
-  const PRE = { sakura: ['aparicion', 'victoria'], kage: ['aparicion', 'victoria', 'teletransporte'] };   // Sakura no tiene teletransporte
+  const PRE = { sakura: ['aparicion', 'victoria'], kage: ['aparicion', 'victoria', 'teletransporte'] };   // Sumire no tiene teletransporte
   ['sakura', 'kage'].forEach(id => PRE[id].forEach(n => { const i = new Image(); i.src = url(id, n); }));
 
   function capa(b) {

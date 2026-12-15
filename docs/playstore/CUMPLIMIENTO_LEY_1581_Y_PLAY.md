@@ -29,7 +29,7 @@ Revisión técnica, **no asesoría legal**. Estados: ✅ hecho · 🟡 lo debes 
 | Formulario Seguridad de los datos | ✅ | Borrador en `FICHA_TIENDA.md`. Debe coincidir con el aviso. |
 | Contenido de usuario (apodos en rankings) | ✅ nuevo | Filtro de apodos ofensivos en `servidor/Code.gs` (por palabra, sin bloquear «calculo» o «computadora»). Es una primera capa: revisa los rankings de vez en cuando (Ninja Admin → Cambiar apodo). |
 | Propiedad intelectual (arte generado con IA) | 🔴 | `assets/CREDITOS.md` sigue en «Falta la prueba». Guarda capturas fechadas de los términos de uso de OpenAI y los prompts. Lo que no puedas demostrar, no lo publiques. |
-| Marca «Ninja X» / héroe «Sakura» | 🟡 | Busca en Play, SIC, EUIPO y USPTO. «Sakura» es también personaje de Naruto: considera un nombre propio. |
+| Marca «Ninja X» | ⏳ | Busca en Play, SIC, EUIPO y USPTO. La heroína ya no se llama «Sakura» (nombre de un personaje de Naruto): ahora es «Sumire». |
 | Identificadores internos `mario`/`peach` | 🟡 | No se ven en pantalla, pero requieren una migración de partidas guardadas para renombrarse. Hazlo con una versión de migración probada. |
 | TWA: `assetlinks.json` y hosting | 🔴 | GitHub Pages de **proyecto** no sirve `/.well-known/`. Usa un repo `usuario.github.io`, un dominio propio o Cloudflare Pages/Netlify. Revisa también los términos de tu hosting para uso comercial. |
 | AAB, target API, firma | 🟡 | Genera con Bubblewrap (`twa-manifest.json`). Usa Play App Signing y guarda el keystore con copia. |

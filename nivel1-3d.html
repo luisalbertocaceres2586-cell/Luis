@@ -135,7 +135,7 @@ function step(dt){
  if(p.vy<=0)for(const q of P)if(p.x+.4>q[0]&&p.x-.4<q[1]&&oy>=q[2]-.05&&p.y<=q[2]){p.y=q[2];p.vy=0;p.ground=true;safe={x:Math.max(q[0]+1.5,Math.min(p.x,q[1]-1.5)),y:q[2]};if(!was)p.sq=.3;break;}
  if(p.y<-14){p.x=safe.x;p.y=safe.y+.5;p.vx=p.vy=0;}
  coins.forEach(c=>{if(c.userData.on&&Math.hypot(c.position.x-p.x,c.position.y-(p.y+1))<1.1){c.userData.on=0;c.visible=false;score++;document.getElementById('c').textContent=score;}});
- if(!done&&p.x>129){done=true;const i=document.getElementById('ini');document.getElementById('msg').textContent='¡Nivel completado! Pergaminos: '+score+' de '+coins.length;i.querySelector('h1').innerHTML='¡Lo lograste,<br>Sakura!';go.textContent='Seguir explorando';i.style.display='flex';}
+ if(!done&&p.x>129){done=true;const i=document.getElementById('ini');document.getElementById('msg').textContent='¡Nivel completado! Pergaminos: '+score+' de '+coins.length;i.querySelector('h1').innerHTML='¡Lo lograste,<br>Sumire!';go.textContent='Seguir explorando';i.style.display='flex';}
 }
 let last=performance.now();
 function loop(now){requestAnimationFrame(loop);const dt=Math.min(.033,(now-last)/1000);last=now;t+=dt;if(run)step(dt);

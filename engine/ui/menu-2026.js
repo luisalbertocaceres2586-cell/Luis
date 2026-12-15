@@ -15,7 +15,7 @@ const ebase=(EVE&&EVE.base)||'assets/characters/sakura_assets/sakura/';
 const KM=window.ANTAREZ_MANIFEST,kbase=(KM&&KM.base)||'assets/characters/antarez/',KA=n=>((KM&&KM.animations&&KM.animations[n]&&KM.animations[n].frames)||[]),slow=(l,k)=>[].concat(...l.map(f=>Array(k).fill(f)));
 
 const HEROES=[
- {id:'sakura',nm:'SAKURA EVE',tag:'Viento · Velocidad',a:'#ff5fa8',a2:'#ffc2e0',idle:frames(ebase,EVE&&EVE.idle),atk:frames(ebase,EVE&&EVE.atk),ifps:9,afps:20},
+ {id:'sakura',nm:'SUMIRE EVE',tag:'Viento · Velocidad',a:'#ff5fa8',a2:'#ffc2e0',idle:frames(ebase,EVE&&EVE.idle),atk:frames(ebase,EVE&&EVE.atk),ifps:9,afps:20},
  {id:'kage',nm:'ANTAREZ',tag:'Katana · Potencia',a:'#ff5a4a',a2:'#ffc4b0',idle:frames(kbase,slow(KA('idle'),4)),atk:frames(kbase,KA('melee')),ifps:8,afps:18}
 ];
 HEROES.forEach(h=>{h.nom=nomOf(h.idle);h.atkT=null;h.t0=Math.random()*3;});

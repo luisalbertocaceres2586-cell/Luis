@@ -6,7 +6,7 @@
    · 'J' cuerpo de la máscara del Oni · 'u'-'z' punto débil del Oni de 1 golpe y 'U'-'Z' de 2 golpes (la letra es el elemento 0-5) — ver 8-9
    · 'q' cofre escondido (se recoge cuando cae: +1 tiro). Un cofre/pergamino en la fila 0 nunca cae; un sello numerado necesita un grupo vecino de n-1 del mismo color con una casilla libre al lado.
    · 's' sello de piedra · 'S' sello doble · 'p' pergamino (cae cuando lo sueltas del techo; no lo pongas en la fila 0, que es el techo).
-   Colores (t) = elementos: 0 agua · 1 cerezo · 2 bambú (equipo de Sakura) — 3 farolillo · 4 fuego · 5 shuriken (equipo de Antarez).
+   Colores (t) = elementos: 0 agua · 1 cerezo · 2 bambú (equipo de Sumire) — 3 farolillo · 4 fuego · 5 shuriken (equipo de Antarez).
    Campos: tipos (colores en juego) · movs (lanzamientos) · cada (fallos seguidos antes de que baje el techo) · tablas (para el Pergamino)
    Misiones (estrellas): misiones:[{k:'techo'}|{k:'tiros',n}|{k:'cascada',n}|{k:'combo',n}|{k:'poder'}|{k:'cofre'}] — 1 estrella por ganar + 1 por cada misión cumplida.
    Metas: {k:'puntos',n} · {k:'gema',t,mult:[a,b]} (a × b burbujas) · {k:'piedras'} · {k:'perg'} · {k:'limpiar'} */
@@ -60,7 +60,7 @@
     { id: '8-8', zona: 3, nombre: 'Gran Festival', tipos: 5, movs: 34, cada: 4, tablas: [2, 3, 4, 5, 6, 7, 8, 9],
       mapa: ['1.0.2.1.0', '........', '201SnS2O1', 'p21..1q2', '1321e2c30', '20612301', '014421321', '.444.2.l', '.e.......'],
       obj: [{ k: 'perg' }, { k: 'piedras' }, { k: 'puntos', n: 9000 }], misiones: [{ k: 'poder' }, { k: 'tiros', n: 8 }],
-      dialogo: { sakura: '¡La última prueba! El nudo está protegido por sellos: entra por el aro del fondo.', antarez: 'Juntos somos imparables, Sakura. ¡A brillar!' } },
+      dialogo: { sakura: '¡La última prueba! El nudo está protegido por sellos: entra por el aro del fondo.', antarez: 'Juntos somos imparables, Sumire. ¡A brillar!' } },
     { id: '8-9', zona: 3, nombre: 'El Oni del Festival', tipos: 5, movs: 46, cada: 6, jefeCada: 6, tablas: [2, 3, 4, 5, 6, 7, 8, 9],
       mapa: ['11JJJJJ22', '12JJJJ21', '120uJx312', '210YJ321', '120413212', '2..4..12'],
       obj: [{ k: 'jefe' }], misiones: [{ k: 'poder' }, { k: 'tiros', n: 6 }],

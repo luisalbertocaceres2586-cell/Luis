@@ -97,7 +97,7 @@
     const hm = sakura ? 'SAKURA_EVE_MANIFEST' : 'ANTAREZ_MANIFEST';
     const manifestPath = sakura ? 'assets/characters/sakura_assets/sakura/manifest.js' : 'assets/characters/antarez/manifest.js?v=an2';
     if (!window[hm]) await cargarScript(manifestPath);
-    if (sakura && persp()) { try { if (!window.SAKURA_PERSP_MANIFEST) await cargarScript('assets/characters/sakura_persp/manifest.js?v=1'); await cargarScript('assets/characters/sakura_persp/eve.js?v=2'); } catch (e) { } }   // Sakura con las hojas nuevas (?persp=1)
+    if (sakura && persp()) { try { if (!window.SAKURA_PERSP_MANIFEST) await cargarScript('assets/characters/sakura_persp/manifest.js?v=1'); await cargarScript('assets/characters/sakura_persp/eve.js?v=2'); } catch (e) { } }   // Sumire con las hojas nuevas (?persp=1)
     let M = window[hm]; if (!M) throw new Error('No se encontró el manifest de ' + heroe);
     if (!sakura) M = adaptarAntarez(M);
     const base = M.base || 'assets/characters/' + (sakura ? heroe : 'antarez') + '/';
@@ -155,7 +155,7 @@
     if (window.N1hab) N1hab.iniciar(S, o);   // cada jugador usa los poderes que se ganó (se guardan en su perfil); ya no se regalan en el desierto
     if (window.N1dir && !nivel2) N1dir.iniciar(S, o);
     if (window.N1guia) { try { N1guia.iniciar(S); } catch (e) {} }   // guía visual de los primeros minutos (guia.js)
-    if (window.N1exp) { try { N1exp.iniciar(S); } catch (e) {} }   // Sakura con antorcha, empuje y expresiones (expresion-sakura.js); si falla, se dibuja la Sakura de siempre
+    if (window.N1exp) { try { N1exp.iniciar(S); } catch (e) {} }   // Sumire con antorcha, empuje y expresiones (expresion-sakura.js); si falla, se dibuja la Sumire de siempre
     window.addEventListener('keydown', onKey, true); window.addEventListener('keyup', onKeyUp, true); window.addEventListener('resize', ajustar);
     cv.addEventListener('pointerdown', onPointer);
     ajustar(); last = performance.now(); acc = 0; raf = requestAnimationFrame(bucle);
@@ -863,7 +863,7 @@
     if (h.atk > 0 && !h.tajoAbajo) { const p = 1 - h.atk / .28; cx.save(); cx.translate(h.x - S.cam, h.y - 60 * ESC_HEROE); cx.scale(h.dir, 1); cx.globalAlpha = Math.sin(p * Math.PI) * .9; cx.strokeStyle = '#fff6c2'; cx.lineWidth = 9 * ESC_HEROE; cx.lineCap = 'round'; cx.beginPath(); cx.arc(10 * ESC_HEROE, 0, 86 * ESC_HEROE, -1.1 + p * .9, .35 + p * .9); cx.stroke(); cx.strokeStyle = '#ffc93c'; cx.lineWidth = 4; cx.stroke(); cx.restore(); }
   }
   /* Dibuja un cuadro de Sakura del arte del Nivel 1 (antorcha, empuje, expresiones; ver expresion-sakura.js). Mismo tamaño, sombra y peso visual que
-     el resto de Sakura. Si el cuadro lleva llama, le suma un resplandor cálido que parpadea y una luz propia en la oscuridad (S.lx/S.ly/S.lT). */
+     el resto de Sumire. Si el cuadro lleva llama, le suma un resplandor cálido que parpadea y una luz propia en la oscuridad (S.lx/S.ly/S.lT). */
   function dibujarCuadroExp(ov, st, name) {
     const h = S.h, s = S.alto * 1.155, w = ov.w * s, hh = ov.h * s, ax = ov.ax * s, ay = ov.ay * s, groundOffset = h.suelo ? 4 : 0;
     st.name = name;

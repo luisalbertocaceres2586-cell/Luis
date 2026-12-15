@@ -9,7 +9,7 @@
 
   /** Defensores: Sakura (lanza kunai), Antarez (guardián de katana), Humo de pétalos y Raiden (poderes). `inst` = efecto inmediato, no ocupa casilla. */
   const DEF = {
-    arquero: { nombre: 'Sakura', costo: 1, hp: 3, cd: 1.3, dano: 1, info: 'Lanza kunai por su carril' },
+    arquero: { nombre: 'Sumire', costo: 1, hp: 3, cd: 1.3, dano: 1, info: 'Lanza kunai por su carril' },
     antarez: { nombre: 'Antarez', costo: 2, hp: 10, cd: 1, dano: 1, info: 'Bloquea y corta con su katana' },
     humo:    { nombre: 'Humo de pétalos', costo: 2, inst: true, seg: 6, info: 'Ralentiza todo el carril' },
     trueno:  { nombre: 'Raiden', costo: 3, inst: true, dano: 4, info: 'Golpea todo el carril' }
