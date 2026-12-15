@@ -1,7 +1,7 @@
 {
  "_nota": "Generado por tools/generar_precache.js (lo hace solo GitHub al publicar). No editar a mano.",
- "v": "d4c21f82dd",
- "mb": 106.6,
+ "v": "f7c96a9972",
+ "mb": 106.7,
  "codigo": [
   "eliminar-cuenta.html",
   "engine/combate/jefe-cinematica.js",
@@ -5383,6 +5383,7 @@
     "assets/nivel1/decorado_extra/cerezo_sakura.webp",
     "assets/nivel1/decorado_extra/rocas_musgo.webp",
     "assets/nivel1/enemigos/espiritu_fuego_fatuo.webp",
+    "assets/nivel1/enemigos/oni_rojo_minijefe.webp",
     "assets/nivel1/enemigos/sombra_perseguidora.webp",
     "assets/nivel1/enemigos_extra/ninja_lancero.webp",
     "assets/nivel1/enemigos_extra/samurai_fantasma.webp",
@@ -5417,7 +5418,7 @@
     "assets/nivel7/ui/efectos/destello_dorado_a.webp",
     "assets/nivel7/ui/estrellas/estrella_oro.webp"
    ],
-   "mb": 2.5
+   "mb": 2.6
   },
   "nivel12": {
    "codigo": [
