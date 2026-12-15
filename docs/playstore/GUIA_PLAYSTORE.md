@@ -42,7 +42,7 @@ El juego es educativo y para niños → Play lo trata como app dirigida a menore
 ## 5. Ficha de la tienda
 - ✅ Textos, formulario de datos y clasificación preparados en `FICHA_TIENDA.md`; pasos de compilación en `PASOS_ANDROID.md`.
 - ✅ Ícono 512×512 (`assets/icons/icon-512.png`) e imagen destacada 1024×500 (`docs/playstore/grafico/grafico-de-funciones-1024x500.png`, generada con arte del repo con `tools/generar_grafico_play.py`).
-- 🟡 Capturas: toma 4–8 **capturas reales** del juego en un celular (horizontal, 16:9). No las puedo generar yo desde aquí.
+- ✅ Capturas: 7 capturas reales a 1920×1080 en `docs/playstore/capturas/` (selector de mundos y los mundos 1, 2, 6, 7, 8 y 9).
 - 🟡 Cuestionario de clasificación de contenido (violencia de fantasía ninja: responder con honestidad).
 - 🟡 Cuenta de desarrollador (25 USD). **Requisito vigente (verificado en diciembre de 2026):** si tu cuenta personal se creó después del 13 de noviembre de 2023, debes hacer una **prueba cerrada con al menos 12 testers que permanezcan inscritos 14 días seguidos** antes de pedir acceso a producción. La prueba interna y la abierta no cuentan. Cuenta con unas 3 semanas hasta publicar.
 - 🔴 **Nivel de API:** desde el 31 de agosto de 2026 las apps nuevas deben apuntar a **Android 16 (API 36)**. Verifica `targetSdkVersion` del proyecto que genere Bubblewrap (ver `PASOS_ANDROID.md`).

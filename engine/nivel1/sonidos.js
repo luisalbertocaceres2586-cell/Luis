@@ -20,6 +20,9 @@
     kunai: () => [{ f: 900, f2: 300, d: .12, t: 'triangle', v: .04, at: 0 }],
     paso: () => [{ f: 660, d: .09, t: 'sine', v: .05, at: 0 }],
     nota: i => [{ f: [392, 494, 587, 698][(i | 0) & 3], d: .32, t: 'sine', v: .07, at: 0 }, { f: [784, 988, 1175, 1397][(i | 0) & 3], d: .2, t: 'triangle', v: .02, at: 0 }],
+    madera: f => [{ f: 190 + 60 * clamp(f || 0, 0, 1), f2: 80, d: .09, t: 'square', v: .05, at: 0 }, { f: 520, f2: 240, d: .05, t: 'sawtooth', v: .03, at: 0 }, { f: 120, f2: 60, d: .12, t: 'sine', v: .06, at: .02 }],
+    crash: () => [{ f: 160, f2: 50, d: .3, t: 'sawtooth', v: .07, at: 0 }, { f: 300, f2: 90, d: .22, t: 'square', v: .04, at: .03 }, { f: 90, f2: 40, d: .35, t: 'sine', v: .08, at: .05 }],
+    reparar: () => [{ f: 420, f2: 300, d: .08, t: 'square', v: .04, at: 0 }, { f: 430, f2: 320, d: .08, t: 'square', v: .04, at: .16 }, { f: 523.3, d: .14, t: 'triangle', v: .06, at: .34 }, { f: 784, d: .24, t: 'triangle', v: .06, at: .46 }],
     victoria: () => [523.3, 659.3, 784, 1046.5].map((f, i) => ({ f, d: i === 3 ? .55 : .2, t: 'triangle', v: .06, at: i * .12 }))
   };
 

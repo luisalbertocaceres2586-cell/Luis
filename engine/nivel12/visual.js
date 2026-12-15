@@ -4,7 +4,7 @@
    ENE_ARTE: a/b = pasos de caminata · atk = ataque · hit = golpeado · die = derrota · alto = altura en casillas · flota = vuela. FLIP = sprites que miran a la derecha. */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory();
-  else root.Nivel12Visual = factory();
+  else /** @type {any} */ (root).Nivel12Visual = factory();
 })(typeof globalThis !== 'undefined' ? globalThis : typeof self !== 'undefined' ? self : this, function () {
   'use strict';
   const DEF_ARTE = {

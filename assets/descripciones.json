@@ -18365,7 +18365,7 @@
  },
  "assets/nivel2/piso/piso_arena_fina": {
   "nombre": "Suelo de arena fina de duna",
-  "descripcion": "Tramo de suelo visto en oblicuo: arena dorada con ondulaciones suaves y piedrecitas, borde frontal de arena compacta.",
+  "descripcion": "Tramo de suelo visto en oblicuo: arena dorada con ondulaciones suaves y piedrecitas, borde frontal de arena compacta. Versión 2 de la hoja de piso (bordes más limpios).",
   "etiquetas": [
    "nivel2",
    "piso",
@@ -18377,7 +18377,7 @@
  },
  "assets/nivel2/piso/piso_arena_huellas": {
   "nombre": "Suelo de arena con huellas",
-  "descripcion": "Tramo de suelo de arena más oscura con marcas de ruedas y pisadas, piedrecitas en el borde.",
+  "descripcion": "Tramo de suelo de arena más oscura con marcas de ruedas y pisadas, piedrecitas en el borde. Versión 2 de la hoja de piso (bordes más limpios).",
   "etiquetas": [
    "nivel2",
    "piso",
@@ -18389,7 +18389,7 @@
  },
  "assets/nivel2/piso/piso_baldosas_templo": {
   "nombre": "Suelo de baldosas del templo",
-  "descripcion": "Tramo de suelo de losas de arenisca con juntas y símbolos espirales dorados grabados.",
+  "descripcion": "Tramo de suelo de losas de arenisca con juntas y símbolos espirales dorados grabados. Versión 2 de la hoja de piso (bordes más limpios).",
   "etiquetas": [
    "nivel2",
    "piso",
@@ -18401,7 +18401,7 @@
  },
  "assets/nivel2/piso/piso_roca_cristal": {
   "nombre": "Suelo de roca de mina con cristales",
-  "descripcion": "Tramo de suelo de roca violeta con vetas luminosas cian y pequeños cristales.",
+  "descripcion": "Tramo de suelo de roca violeta con vetas luminosas cian y pequeños cristales. Versión 2 de la hoja de piso (bordes más limpios).",
   "etiquetas": [
    "nivel2",
    "piso",
@@ -18413,37 +18413,13 @@
  },
  "assets/nivel2/piso/piso_nube_solida": {
   "nombre": "Suelo de nube sólida",
-  "descripcion": "Tramo de suelo de nubes esponjosas blancas, rosadas y lavanda, con borde redondeado de nubes.",
+  "descripcion": "Tramo de suelo de nubes esponjosas blancas, rosadas y lavanda, con borde redondeado de nubes. Versión 2 de la hoja de piso (bordes más limpios).",
   "etiquetas": [
    "nivel2",
    "piso",
    "suelo",
    "nube",
    "cielo"
-  ]
- },
- "assets/nivel2/poderes/poder_iman_azul": {
-  "nombre": "Imán con rayos azules",
-  "descripcion": "Imán rojo con puntas plateadas rodeado de rayos azules. Poder de atraer gotas.",
-  "etiquetas": [
-   "nivel2",
-   "poder",
-   "iman",
-   "atraer",
-   "azul",
-   "rayos"
-  ]
- },
- "assets/nivel2/poderes/poder_escudo_estrella": {
-  "nombre": "Escudo azul con estrella",
-  "descripcion": "Escudo azul con borde plateado y estrella blanca, con rayos de energía. Poder de protección.",
-  "etiquetas": [
-   "nivel2",
-   "poder",
-   "escudo",
-   "estrella",
-   "proteccion",
-   "azul"
   ]
  },
  "assets/nivel2/poderes/poder_botas_aladas": {
@@ -18780,42 +18756,6 @@
    "desierto"
   ]
  },
- "assets/banco-sin-usar/n2-piso/piso_transicion_arena_piedra": {
-  "nombre": "Transición de arena a losas",
-  "descripcion": "Tramo cuya mitad izquierda es arena y la derecha losas de templo, con unión irregular.",
-  "etiquetas": [
-   "nivel2",
-   "piso",
-   "suelo",
-   "transicion",
-   "arena",
-   "baldosas"
-  ]
- },
- "assets/banco-sin-usar/n2-piso/piso_grieta_turquesa": {
-  "nombre": "Suelo agrietado con luz turquesa",
-  "descripcion": "Roca violeta agrietada con una grieta brillante turquesa y un cristal pequeño. Zona de peligro.",
-  "etiquetas": [
-   "nivel2",
-   "piso",
-   "suelo",
-   "grieta",
-   "peligro",
-   "turquesa"
-  ]
- },
- "assets/banco-sin-usar/n2-piso/piso_tablones_puente": {
-  "nombre": "Tablones de puente de madera",
-  "descripcion": "Tablones de madera con clavos y cuerdas en los lados, para puentes de múltiplos.",
-  "etiquetas": [
-   "nivel2",
-   "piso",
-   "suelo",
-   "puente",
-   "madera",
-   "tablones"
-  ]
- },
  "assets/banco-sin-usar/n2-suelo/flecha_carril": {
   "nombre": "Flecha de carril turquesa",
   "descripcion": "Chevrón turquesa con borde dorado tendido en el suelo apuntando a la derecha, achatado por la perspectiva.",
@@ -18915,30 +18855,6 @@
    "arena",
    "efecto",
    "suelo"
-  ]
- },
- "assets/nivel2/poderes/poder_pocion_vida": {
-  "nombre": "Poción verde de vida",
-  "descripcion": "Frasco con líquido verde, cruz amarilla y remolino verde. Poder de curación: devuelve 1 corazón (nivel 2).",
-  "etiquetas": [
-   "nivel2",
-   "poder",
-   "pocion",
-   "vida",
-   "curacion",
-   "verde"
-  ]
- },
- "assets/nivel2/poderes/poder_moneda_gema": {
-  "nombre": "Moneda dorada con gema (bonus de puntos)",
-  "descripcion": "Moneda dorada grande con un rombo naranja en el centro y remolinos de luz. Poder de puntos: suma +300 (nivel 2).",
-  "etiquetas": [
-   "nivel2",
-   "poder",
-   "moneda",
-   "puntos",
-   "dorado",
-   "bonus"
   ]
  },
  "assets/characters/sakura_expresiones/base/sakura_base_01_neutral": {
@@ -22919,5 +22835,565 @@
    "mina",
    "salto"
   ]
+ },
+ "assets/characters/sakura_nivel1/frames/antorcha_idle/antorcha_idle_01": {
+  "nombre": "Sakura (Nivel 1): reposo con antorcha",
+  "descripcion": "Sakura quieta de perfil sosteniendo la antorcha encendida; respira, la cola y la bufanda se mecen y la llama cambia de forma en cada cuadro. Hoja de 10 cuadros, de perfil mirando a la derecha.",
+  "etiquetas": [
+   "sakura",
+   "heroe",
+   "nivel1",
+   "antorcha",
+   "reposo",
+   "idle",
+   "fuego",
+   "cueva",
+   "noche"
+  ],
+  "uso": "Se dibuja en lugar de Sakura normal cuando hay oscuridad (antorcha en mano)."
+ },
+ "assets/characters/sakura_nivel1/frames/antorcha_caminar/antorcha_caminar_01": {
+  "nombre": "Sakura (Nivel 1): caminar con antorcha",
+  "descripcion": "Ciclo de caminata de 10 cuadros con la antorcha en la mano delantera; la llama se inclina hacia atrás y sube y baja con cada paso. Hoja de 10 cuadros, de perfil mirando a la derecha.",
+  "etiquetas": [
+   "sakura",
+   "heroe",
+   "nivel1",
+   "antorcha",
+   "caminar",
+   "walk",
+   "fuego"
+  ],
+  "uso": "Se dibuja en lugar de Sakura normal cuando hay oscuridad (antorcha en mano)."
+ },
+ "assets/characters/sakura_nivel1/frames/antorcha_trote/antorcha_trote_01": {
+  "nombre": "Sakura (Nivel 1): trote con antorcha",
+  "descripcion": "Trote ligero entre caminar y correr, con rodillas altas y la antorcha estable; útil para velocidades medias. Hoja de 10 cuadros, de perfil mirando a la derecha.",
+  "etiquetas": [
+   "sakura",
+   "heroe",
+   "nivel1",
+   "antorcha",
+   "trote",
+   "correr",
+   "fuego"
+  ],
+  "uso": "Se dibuja en lugar de Sakura normal cuando hay oscuridad (antorcha en mano)."
+ },
+ "assets/characters/sakura_nivel1/frames/antorcha_correr/antorcha_correr_01": {
+  "nombre": "Sakura (Nivel 1): correr con antorcha",
+  "descripcion": "Carrera con el torso inclinado y la antorcha firme al frente; la llama se estira hacia atrás con brasas. Hoja de 10 cuadros, de perfil mirando a la derecha.",
+  "etiquetas": [
+   "sakura",
+   "heroe",
+   "nivel1",
+   "antorcha",
+   "correr",
+   "run",
+   "fuego",
+   "velocidad"
+  ],
+  "uso": "Se dibuja en lugar de Sakura normal cuando hay oscuridad (antorcha en mano)."
+ },
+ "assets/characters/sakura_nivel1/frames/antorcha_salto/antorcha_salto_01": {
+  "nombre": "Sakura (Nivel 1): salto con antorcha",
+  "descripcion": "Salto completo con la antorcha en la mano: preparación, impulso, ascenso, cima, caída y aterrizaje; la llama se aplasta al subir y se estira al caer. Hoja de 10 cuadros, de perfil mirando a la derecha.",
+  "etiquetas": [
+   "sakura",
+   "heroe",
+   "nivel1",
+   "antorcha",
+   "salto",
+   "jump",
+   "aire",
+   "fuego"
+  ],
+  "uso": "Se dibuja en lugar de Sakura normal cuando hay oscuridad (antorcha en mano)."
+ },
+ "assets/characters/sakura_nivel1/frames/antorcha_ataque/antorcha_ataque_01": {
+  "nombre": "Sakura (Nivel 1): ataque con la antorcha",
+  "descripcion": "Sakura agita la antorcha como arma: prepara el golpe, barre el aire con un arco de fuego y recupera la postura. Hoja de 10 cuadros, de perfil mirando a la derecha.",
+  "etiquetas": [
+   "sakura",
+   "heroe",
+   "nivel1",
+   "antorcha",
+   "ataque",
+   "fuego",
+   "tajo",
+   "combate"
+  ],
+  "uso": "Se dibuja en lugar de Sakura normal cuando hay oscuridad (antorcha en mano)."
+ },
+ "assets/characters/sakura_nivel1/frames/antorcha_recoger/antorcha_recoger_01": {
+  "nombre": "Sakura (Nivel 1): recoger y encender la antorcha",
+  "descripcion": "Sakura recoge una antorcha apagada del suelo, la levanta, la enciende y la sostiene en alto; después la suelta. Los cuadros con la antorcha apagada sirven para el momento de encenderla. Hoja de 10 cuadros, de perfil mirando a la derecha.",
+  "etiquetas": [
+   "sakura",
+   "heroe",
+   "nivel1",
+   "antorcha",
+   "recoger",
+   "encender",
+   "apagada",
+   "item"
+  ],
+  "uso": "Se dibuja en lugar de Sakura normal cuando hay oscuridad (antorcha en mano)."
+ },
+ "assets/characters/sakura_nivel1/frames/antorcha_acciones/antorcha_acciones_01": {
+  "nombre": "Sakura (Nivel 1): acciones con la antorcha",
+  "descripcion": "Acciones de iluminar: agachada acercando la llama al suelo, antorcha al cielo, al frente, junto a la cara, al suelo, guardada a la espalda y lanzada. Hoja de 10 cuadros, de perfil mirando a la derecha.",
+  "etiquetas": [
+   "sakura",
+   "heroe",
+   "nivel1",
+   "antorcha",
+   "iluminar",
+   "examinar",
+   "cueva",
+   "acertijo"
+  ],
+  "uso": "Se dibuja en lugar de Sakura normal cuando hay oscuridad (antorcha en mano)."
+ },
+ "assets/characters/sakura_nivel1/frames/empujar_ciclo/empujar_ciclo_01": {
+  "nombre": "Sakura (Nivel 1): empujar la carreta (ciclo)",
+  "descripcion": "Ciclo de empuje con las palmas abiertas al frente, cuerpo inclinado y pasos pesados; se dibuja sin carreta, pegada a ella en el juego. Hoja de 10 cuadros, de perfil mirando a la derecha.",
+  "etiquetas": [
+   "sakura",
+   "heroe",
+   "nivel1",
+   "empujar",
+   "carreta",
+   "esfuerzo",
+   "peso"
+  ],
+  "uso": "Se dibuja cuando Sakura empuja una carreta."
+ },
+ "assets/characters/sakura_nivel1/frames/empujar_transicion/empujar_transicion_01": {
+  "nombre": "Sakura (Nivel 1): empujar la carreta (inicio, esfuerzo y fin)",
+  "descripcion": "Cuadros sueltos del empuje: acercarse, apoyar las manos, esfuerzo fuerte con los ojos cerrados, soltar y recuperar el aliento. Hoja de 10 cuadros, de perfil mirando a la derecha.",
+  "etiquetas": [
+   "sakura",
+   "heroe",
+   "nivel1",
+   "empujar",
+   "carreta",
+   "esfuerzo",
+   "transicion"
+  ],
+  "uso": "Se dibuja cuando Sakura empuja una carreta."
+ },
+ "assets/characters/sakura_nivel1/frames/reaccion_dano/reaccion_dano_01": {
+  "nombre": "Sakura (Nivel 1): reacción al golpe",
+  "descripcion": "Secuencia completa de daño sin sangre: sorpresa, golpe, salir despedida, caer, quedar aturdida en el suelo, levantarse y volver a la guardia. Hoja de 10 cuadros, de perfil mirando a la derecha.",
+  "etiquetas": [
+   "sakura",
+   "heroe",
+   "nivel1",
+   "dano",
+   "golpe",
+   "caida",
+   "aturdida",
+   "levantarse"
+  ],
+  "uso": "Reacciones y emociones según lo que pasa en el nivel (susto, aburrimiento, alegría, enfado, daño)."
+ },
+ "assets/characters/sakura_nivel1/frames/movimientos_extra/movimientos_extra_01": {
+  "nombre": "Sakura (Nivel 1): movimientos extra",
+  "descripcion": "Agachada, avance agachada, salto con golpe, patada voladora, patada alta, voltereta, aterrizaje en cuclillas, arrodillada y guardia con grito. Hoja de 10 cuadros, de perfil mirando a la derecha.",
+  "etiquetas": [
+   "sakura",
+   "heroe",
+   "nivel1",
+   "agachar",
+   "patada",
+   "voltereta",
+   "combate",
+   "movimiento"
+  ],
+  "uso": "Reacciones y emociones según lo que pasa en el nivel (susto, aburrimiento, alegría, enfado, daño)."
+ },
+ "assets/characters/sakura_nivel1/frames/emociones/emociones_01": {
+  "nombre": "Sakura (Nivel 1): emociones y reacciones",
+  "descripcion": "Sakura expresiva de perfil: observa agachada, ríe, brinca, mira asombrada hacia arriba, trota atenta, se asusta, piensa, celebra, saluda y cierra los ojos con orgullo. Hoja de 10 cuadros, de perfil mirando a la derecha.",
+  "etiquetas": [
+   "sakura",
+   "heroe",
+   "nivel1",
+   "emocion",
+   "susto",
+   "piensa",
+   "celebra",
+   "saluda",
+   "sorpresa"
+  ],
+  "uso": "Reacciones y emociones según lo que pasa en el nivel (susto, aburrimiento, alegría, enfado, daño)."
+ },
+ "assets/nivel2/piso/piso_tablones_puente": {
+  "nombre": "Tablones de puente de madera",
+  "descripcion": "Puente de tablones de madera con cuerdas y postes en los extremos, visto en oblicuo. Se usa en la fase del puente de múltiplos del nivel 2: se arma con cada bloque correcto. Versión 2.",
+  "etiquetas": [
+   "nivel2",
+   "piso",
+   "suelo",
+   "puente",
+   "madera",
+   "tablones"
+  ]
+ },
+ "assets/banco-sin-usar/n2-piso/piso_transicion_arena_piedra": {
+  "nombre": "Transición de arena a losas",
+  "descripcion": "Tramo cuya mitad izquierda es arena y la derecha losas del templo con espirales doradas. Versión 2, sin usar aún.",
+  "etiquetas": [
+   "nivel2",
+   "piso",
+   "suelo",
+   "transicion",
+   "arena",
+   "baldosas"
+  ]
+ },
+ "assets/banco-sin-usar/n2-piso/piso_grieta_turquesa": {
+  "nombre": "Suelo agrietado con luz turquesa",
+  "descripcion": "Roca rosada agrietada con una grieta brillante turquesa. Zona de peligro. Versión 2, sin usar aún.",
+  "etiquetas": [
+   "nivel2",
+   "piso",
+   "suelo",
+   "grieta",
+   "peligro",
+   "turquesa"
+  ]
+ },
+ "assets/banco-sin-usar/n2-poderes/poder_moneda_gema": {
+  "nombre": "Moneda dorada con gema (bonus de puntos)",
+  "descripcion": "Moneda dorada grande con un rombo naranja en el centro y remolinos de luz. Poder de puntos: suma +300 (nivel 2). (arte anterior, reemplazado por la versión nueva)",
+  "etiquetas": [
+   "nivel2",
+   "poder",
+   "moneda",
+   "puntos",
+   "dorado",
+   "bonus"
+  ]
+ },
+ "assets/nivel2/poderes/poder_moneda_estrella": {
+  "nombre": "Moneda de oro con estrella",
+  "descripcion": "Moneda dorada grande con una estrella en relieve. Poder de puntos: suma +300 (nivel 2).",
+  "etiquetas": [
+   "nivel2",
+   "poder",
+   "moneda",
+   "puntos",
+   "estrella"
+  ]
+ },
+ "assets/banco-sin-usar/n2-poderes/poder_pocion_vida": {
+  "nombre": "Poción verde de vida",
+  "descripcion": "Frasco con líquido verde, cruz amarilla y remolino verde. Poder de curación: devuelve 1 corazón (nivel 2). (arte anterior, reemplazado por la versión nueva)",
+  "etiquetas": [
+   "nivel2",
+   "poder",
+   "pocion",
+   "vida",
+   "curacion",
+   "verde"
+  ]
+ },
+ "assets/nivel2/poderes/poder_pocion_burbujas": {
+  "nombre": "Poción verde con burbujas y hoja",
+  "descripcion": "Frasco redondo con líquido verde burbujeante, corcho y una etiqueta con hoja. Poder de curación: devuelve 1 corazón (nivel 2).",
+  "etiquetas": [
+   "nivel2",
+   "poder",
+   "pocion",
+   "vida",
+   "curacion",
+   "verde"
+  ]
+ },
+ "assets/banco-sin-usar/n2-poderes/poder_escudo_estrella": {
+  "nombre": "Escudo azul con estrella",
+  "descripcion": "Escudo azul con borde plateado y estrella blanca, con rayos de energía. Poder de protección. (arte anterior, reemplazado por la versión nueva)",
+  "etiquetas": [
+   "nivel2",
+   "poder",
+   "escudo",
+   "estrella",
+   "proteccion",
+   "azul"
+  ]
+ },
+ "assets/nivel2/poderes/poder_escudo_metal": {
+  "nombre": "Escudo de metal azul con estrella",
+  "descripcion": "Escudo plateado con remaches, interior azul y estrella dorada. Poder de escudo: protege de 1 golpe (nivel 2).",
+  "etiquetas": [
+   "nivel2",
+   "poder",
+   "escudo",
+   "proteccion",
+   "estrella"
+  ]
+ },
+ "assets/banco-sin-usar/n2-poderes/poder_iman_azul": {
+  "nombre": "Imán con rayos azules",
+  "descripcion": "Imán rojo con puntas plateadas rodeado de rayos azules. Poder de atraer gotas. (arte anterior, reemplazado por la versión nueva)",
+  "etiquetas": [
+   "nivel2",
+   "poder",
+   "iman",
+   "atraer",
+   "azul",
+   "rayos"
+  ]
+ },
+ "assets/nivel2/poderes/poder_iman_rojo_azul": {
+  "nombre": "Imán rojo y azul",
+  "descripcion": "Imán de herradura mitad rojo y mitad azul con puntas plateadas. Poder de atraer gotas (nivel 2).",
+  "etiquetas": [
+   "nivel2",
+   "poder",
+   "iman",
+   "atraer",
+   "rojo",
+   "azul"
+  ]
+ },
+ "assets/banco-sin-usar/n2-items/item_diamante_azul": {
+  "nombre": "Diamante azul",
+  "descripcion": "Diamante azul brillante tallado, de frente. Gema o premio; sin usar aún.",
+  "etiquetas": [
+   "nivel2",
+   "item",
+   "diamante",
+   "gema",
+   "azul"
+  ]
+ },
+ "assets/banco-sin-usar/n2-items/item_corazon_rojo": {
+  "nombre": "Corazón rojo brillante",
+  "descripcion": "Corazón rojo con brillo y contorno oscuro. Vida o curación; sin usar aún.",
+  "etiquetas": [
+   "nivel2",
+   "item",
+   "corazon",
+   "vida",
+   "rojo"
+  ]
+ },
+ "assets/banco-sin-usar/n2-items/item_cofre_tesoro_dorado": {
+  "nombre": "Cofre del tesoro dorado abierto",
+  "descripcion": "Cofre de madera con herrajes dorados, abierto y lleno de monedas. Sin usar aún.",
+  "etiquetas": [
+   "nivel2",
+   "item",
+   "cofre",
+   "tesoro",
+   "monedas"
+  ]
+ },
+ "assets/banco-sin-usar/n2-items/item_llave_dorada": {
+  "nombre": "Llave dorada con gema azul",
+  "descripcion": "Llave dorada con cabeza de trébol y una gema azul. Sin usar aún.",
+  "etiquetas": [
+   "nivel2",
+   "item",
+   "llave",
+   "dorada",
+   "gema"
+  ]
+ },
+ "assets/nivel2/obstaculos/roca_grande": {
+  "nombre": "Roca grande morada",
+  "descripcion": "Roca morada facetada con hierba seca y arena en la base, vista oblicua 3/4. Obstáculo grande del desierto. Versión 2 (hoja de obstáculos del nivel 2); la usan también otros niveles.",
+  "etiquetas": [
+   "nivel2",
+   "obstaculo",
+   "roca",
+   "morada",
+   "desierto"
+  ]
+ },
+ "assets/nivel2/obstaculos/rocas_pequenas": {
+  "nombre": "Rocas pequeñas moradas",
+  "descripcion": "Grupo de tres rocas moradas con hierba seca sobre una huella elíptica. Obstáculo bajo del desierto. Versión 2 (hoja de obstáculos del nivel 2); la usan también otros niveles.",
+  "etiquetas": [
+   "nivel2",
+   "obstaculo",
+   "rocas",
+   "morada"
+  ]
+ },
+ "assets/nivel2/obstaculos/cactus_barril": {
+  "nombre": "Cactus barril con flores",
+  "descripcion": "Cactus redondo verde con costillas, espinas doradas en estrella y dos flores rosadas. Obstáculo. Versión 2 (hoja de obstáculos del nivel 2); la usan también otros niveles.",
+  "etiquetas": [
+   "nivel2",
+   "obstaculo",
+   "cactus",
+   "barril",
+   "flores"
+  ]
+ },
+ "assets/nivel2/obstaculos/cactus_saguaro": {
+  "nombre": "Cactus saguaro",
+  "descripcion": "Cactus alto verde de dos brazos con espinas doradas, sobre tierra con piedras. Obstáculo alto. Versión 2 (hoja de obstáculos del nivel 2); la usan también otros niveles.",
+  "etiquetas": [
+   "nivel2",
+   "obstaculo",
+   "cactus",
+   "saguaro"
+  ]
+ },
+ "assets/nivel2/obstaculos/rueda_carreta": {
+  "nombre": "Rueda de carreta",
+  "descripcion": "Rueda de madera con aro y refuerzos de hierro, de pie sobre arena, vista 3/4 con su grosor. Obstáculo. Versión 2 (hoja de obstáculos del nivel 2); la usan también otros niveles.",
+  "etiquetas": [
+   "nivel2",
+   "obstaculo",
+   "rueda",
+   "carreta",
+   "madera"
+  ]
+ },
+ "assets/nivel2/extras/pinchos": {
+  "nombre": "Pinchos de piedra",
+  "descripcion": "Cinco pinchos de piedra grises con puntas naranjas sobre una placa de roca. Obstáculo que hiere. Versión 2 (hoja de obstáculos del nivel 2); la usan también otros niveles.",
+  "etiquetas": [
+   "nivel2",
+   "obstaculo",
+   "pinchos",
+   "peligro",
+   "piedra"
+  ]
+ },
+ "assets/nivel2/extras/trampolin": {
+  "nombre": "Trampolín de resorte",
+  "descripcion": "Plataforma con rayas amarillas y negras, flecha dorada hacia arriba y resorte grueso, vista 3/4. Almohadilla de salto. Versión 2 (hoja de obstáculos del nivel 2); la usan también otros niveles.",
+  "etiquetas": [
+   "nivel2",
+   "trampolin",
+   "resorte",
+   "salto",
+   "almohadilla"
+  ]
+ },
+ "assets/nivel2/extras/piedra_agrietada": {
+  "nombre": "Piedra agrietada con luz turquesa",
+  "descripcion": "Bloque de roca marrón con grietas luminosas turquesa y hierba seca en la base. Obstáculo. Versión 2 (hoja de obstáculos del nivel 2); la usan también otros niveles.",
+  "etiquetas": [
+   "nivel2",
+   "obstaculo",
+   "piedra",
+   "grieta",
+   "turquesa"
+  ]
+ },
+ "assets/characters/sakura_nivel1/frames/antorcha_dash_a/antorcha_dash_a_01": {
+  "nombre": "Sakura (Nivel 1): dash, deslizar y kunai con antorcha (a)",
+  "descripcion": "Sakura con la antorcha encendida: agachada, impulso, dash con estela de fuego, frenado con polvo, deslizamiento por el suelo y lanzamiento de kunai. Hoja de 10 cuadros, de perfil mirando a la derecha.",
+  "etiquetas": [
+   "sakura",
+   "heroe",
+   "nivel1",
+   "antorcha",
+   "dash",
+   "deslizar",
+   "kunai",
+   "agachada"
+  ],
+  "uso": "Se dibuja en lugar de Sakura normal cuando hay oscuridad (antorcha en mano)."
+ },
+ "assets/characters/sakura_nivel1/frames/antorcha_dash_b/antorcha_dash_b_01": {
+  "nombre": "Sakura (Nivel 1): dash, deslizar y kunai con antorcha (b)",
+  "descripcion": "Segunda versión de la hoja anterior, con pequeñas variaciones de pose; sirve para alternar y que el movimiento no se vea repetido. Hoja de 10 cuadros, de perfil mirando a la derecha.",
+  "etiquetas": [
+   "sakura",
+   "heroe",
+   "nivel1",
+   "antorcha",
+   "dash",
+   "deslizar",
+   "kunai",
+   "agachada"
+  ],
+  "uso": "Se dibuja en lugar de Sakura normal cuando hay oscuridad (antorcha en mano)."
+ },
+ "assets/characters/sakura_nivel1/frames/antorcha_aire_a/antorcha_aire_a_01": {
+  "nombre": "Sakura (Nivel 1): salto y planeo con antorcha (a)",
+  "descripcion": "Despegue sobre una pierna, ascenso con la rodilla arriba y la antorcha en alto, y planeo con los brazos abiertos. Hoja de 10 cuadros, de perfil mirando a la derecha.",
+  "etiquetas": [
+   "sakura",
+   "heroe",
+   "nivel1",
+   "antorcha",
+   "salto",
+   "planeo",
+   "aire"
+  ],
+  "uso": "Se dibuja en lugar de Sakura normal cuando hay oscuridad (antorcha en mano)."
+ },
+ "assets/characters/sakura_nivel1/frames/antorcha_aire_pared/antorcha_aire_pared_01": {
+  "nombre": "Sakura (Nivel 1): pared y planeo con antorcha",
+  "descripcion": "Alcanza algo arriba, sube con la antorcha en alto, se agarra de un poste o pared (cuadro 6) y planea con los brazos abiertos. Hoja de 10 cuadros, de perfil mirando a la derecha.",
+  "etiquetas": [
+   "sakura",
+   "heroe",
+   "nivel1",
+   "antorcha",
+   "pared",
+   "poste",
+   "planeo",
+   "aire"
+  ],
+  "uso": "Se dibuja en lugar de Sakura normal cuando hay oscuridad (antorcha en mano)."
+ },
+ "assets/characters/sakura_nivel1/frames/antorcha_aire_b/antorcha_aire_b_01": {
+  "nombre": "Sakura (Nivel 1): salto largo y aterrizaje con antorcha (b)",
+  "descripcion": "Despegue, ascenso, brazos abiertos en el aire, descenso y aterrizaje en cuclillas con la antorcha en alto. Hoja de 10 cuadros, de perfil mirando a la derecha.",
+  "etiquetas": [
+   "sakura",
+   "heroe",
+   "nivel1",
+   "antorcha",
+   "salto",
+   "aterrizaje",
+   "aire"
+  ],
+  "uso": "Se dibuja en lugar de Sakura normal cuando hay oscuridad (antorcha en mano)."
+ },
+ "assets/characters/sakura_nivel1/frames/sentada/sentada_01": {
+  "nombre": "Sakura (Nivel 1): sentada, aburrida y dormida",
+  "descripcion": "Sakura se sienta abrazando las rodillas, cruza las piernas, apoya la mejilla en la mano, bosteza, cabecea, se acuesta a dormir y se levanta. Hoja de 10 cuadros, de perfil mirando a la derecha.",
+  "etiquetas": [
+   "sakura",
+   "heroe",
+   "nivel1",
+   "sentada",
+   "aburrida",
+   "dormir",
+   "bostezo",
+   "levantarse",
+   "descanso"
+  ],
+  "uso": "Reacciones y emociones según lo que pasa en el nivel (susto, aburrimiento, alegría, enfado, daño)."
+ },
+ "assets/characters/sakura_nivel1/frames/camara/camara_01": {
+  "nombre": "Sakura (Nivel 1): expresiones mirando a la cámara",
+  "descripcion": "Sakura de frente, muy expresiva: brava señalando, detente, regaño con el dedo, pensativa, brazos cruzados enojada, risa, encogida de hombros, susto con las manos en las mejillas, triste y preocupada, y enojada otra vez. Hoja de 10 cuadros, de frente.",
+  "etiquetas": [
+   "sakura",
+   "heroe",
+   "nivel1",
+   "frente",
+   "enojada",
+   "molesta",
+   "risa",
+   "susto",
+   "triste",
+   "pensativa",
+   "camara"
+  ],
+  "uso": "Reacciones y emociones según lo que pasa en el nivel (susto, aburrimiento, alegría, enfado, daño)."
  }
 }

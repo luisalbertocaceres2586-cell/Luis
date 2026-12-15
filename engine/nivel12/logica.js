@@ -6,7 +6,7 @@
    se consiguen avanzando en el mundo. */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory();
-  else root.Nivel12Logica = factory();
+  else /** @type {any} */ (root).Nivel12Logica = factory();
 })(typeof globalThis !== 'undefined' ? globalThis : typeof self !== 'undefined' ? self : this, function () {
   'use strict';
   const COLS = 9, FILAS = 5, VIDAS = 3, CHI_ACIERTO = 2;

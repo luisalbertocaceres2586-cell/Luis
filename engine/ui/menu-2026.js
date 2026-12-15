@@ -23,7 +23,7 @@ HEROES.forEach(h=>{h.nom=nomOf(h.idle);h.atkT=null;h.t0=Math.random()*3;});
 /* ---------- ambiente ---------- */
 const bg=mk('div',null,document.body);bg.id='m26bg';S0.insertBefore(bg,S0.firstChild);
 mk('div','gl p',bg);mk('div','gl k',bg);mk('div','isl',bg);mk('div','cl a',bg);mk('div','cl b',bg);
-for(let i=0;i<16;i++){const m=mk('i','mt'+(i%3===0?' g':''),bg);m.style.left=(Math.random()*100)+'%';m.style.setProperty('--d',(8+Math.random()*9)+'s');m.style.setProperty('--x',((Math.random()-.5)*120)+'px');m.style.animationDelay=(-Math.random()*14)+'s';}
+for(let i=0;i<8;i++){const m=mk('i','mt'+(i%3===0?' g':''),bg);m.style.left=(Math.random()*100)+'%';m.style.setProperty('--d',(8+Math.random()*9)+'s');m.style.setProperty('--x',((Math.random()-.5)*120)+'px');m.style.animationDelay=(-Math.random()*14)+'s';}
 mk('div','vg',bg);
 
 /* ---------- estructura ---------- */

@@ -4,8 +4,8 @@
 #n26scene img{position:absolute;display:block;max-width:none;height:auto;user-select:none;-webkit-user-drag:none;will-change:transform;
   transform:translate3d(calc(var(--px)*var(--d,0)*1px),calc(var(--py)*var(--d,0)*1px),0)}
 #n26scene .sw{position:absolute;will-change:transform}
-#n26scene .moon{right:8%;top:1%;width:min(25vw,320px);--d:-7;opacity:.92;filter:drop-shadow(0 0 50px rgba(150,190,255,.72)) drop-shadow(0 0 120px rgba(120,150,255,.35));animation:n26moon 9s ease-in-out infinite}
-@keyframes n26moon{50%{filter:drop-shadow(0 0 70px rgba(175,215,255,1)) drop-shadow(0 0 160px rgba(140,170,255,.45));scale:1.03}}
+#n26scene .moon{right:8%;top:1%;width:min(25vw,320px);--d:-7;opacity:.92;filter:drop-shadow(0 0 50px rgba(150,190,255,.7));animation:n26moon 9s ease-in-out infinite}
+@keyframes n26moon{50%{opacity:1;scale:1.03}}
 #n26scene .cloud{--d:-10;opacity:.52;animation:n26drift linear infinite;filter:blur(.2px)}
 #n26scene .cloud.c1{top:5%;left:-30vw;width:32vw;animation-duration:95s}
 #n26scene .cloud.c2{top:30%;left:-30vw;width:24vw;opacity:.34;animation-duration:135s;animation-delay:-60s}
@@ -22,7 +22,7 @@
 #n26scene .lamp{bottom:0;width:min(10vw,132px);--d:34;filter:drop-shadow(0 0 24px rgba(255,190,80,.6));animation:n26lamp 3.4s ease-in-out infinite;transform-origin:bottom center}
 #n26scene .lamp.l1{left:18%}#n26scene .lamp.l2{right:22%;animation-delay:-1.4s}
 #n26scene .lamp:after{content:"";position:absolute;left:40%;top:10%;width:30%;height:28%;border-radius:50%;background:radial-gradient(circle,rgba(255,240,180,.95),rgba(255,170,60,.2) 60%,transparent 75%);filter:blur(2px);pointer-events:none}
-@keyframes n26lamp{0%,100%{filter:drop-shadow(0 0 18px rgba(255,190,80,.45)) brightness(1)}50%{filter:drop-shadow(0 0 38px rgba(255,210,110,.95)) brightness(1.15)}}
+@keyframes n26lamp{0%,100%{opacity:.82}50%{opacity:1}}
 #n26scene .petal{top:-24px;width:var(--s,14px);opacity:0;animation:n26fall var(--dur,12s) linear infinite;animation-delay:var(--dl,0s);filter:drop-shadow(0 0 4px rgba(255,180,220,.5))}
 @keyframes n26fall{0%{translate:0 0;rotate:0deg;opacity:0}10%{opacity:.9}90%{opacity:.65}100%{translate:var(--dx,120px) 112vh;rotate:var(--rot,540deg);opacity:0}}
 @media(max-aspect-ratio:1/1){#n26scene .tree.t1{width:42vw;opacity:.85}#n26scene .tree.t2{width:36vw;opacity:.85}#n26scene .temple,#n26scene .lamp{display:none}#n26scene .moon{width:38vw;right:4%}#n26scene .isle.i1{width:20vw;top:3%;left:-1%}#n26scene .isle.i2{width:16vw;top:23%}}

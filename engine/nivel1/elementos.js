@@ -112,7 +112,7 @@
     switch (t.t) {
       case 'carreta': {
         t.movio = false; t.x0 = t.x0 === undefined ? t.x : t.x0; t.golpe = Math.max(0, (t.golpe || 0) - dt);
-        if (t.est !== undefined) {
+        if (t.est !== undefined && !t.fin) {
           const e = s.est[t.est]; if (e && !e.resuelta) {
             const pad = e.pads.find(p => Math.abs(p.x - t.x) < 46 && p.estado === 'listo');
             if (pad && !t.prev) { t.reposo = (t.reposo || 0) + dt; } else t.reposo = 0;
@@ -120,26 +120,11 @@
           }
         }
         if (t.vuelve) { t.x += (t.x0 - t.x) * Math.min(1, dt * 4); if (Math.abs(t.x - t.x0) < 3) { t.x = t.x0; t.vuelve = false; } }
-        // Destrucci\\'n de la carreta con la espada
-        if (t.golpe <= 0 && s.tajo && cruza(s.tajo, rect(t.x - t.w / 2, t.y - t.h, t.w, t.h))) {
-          t.roto = true; t.golpe = 1; core.chispas(t.x, t.y - t.h * .5, 15, '#d8c08a'); core.texto(t.x, t.y - t.h - 20, '¡DESTRUIDA!', '#ffe27a'); try { window.N1sfx && N1sfx.aterriza(1); } catch (e) {}
-          // Efectos de destrucci\\'on: particulas de madera
-          for (let i = 0; i < 12; i++) {
-            const ang = (Math.random() * Math.PI * 2);
-            const dist = 20 + Math.random() * 30;
-            t.debris || (t.debris = []); t.debris.push({ x: t.x + Math.cos(ang) * dist, y: t.y + Math.sin(ang) * dist, vx: (Math.random() - .5) * 40, vy: (Math.random() - .5) * 30 - 10, t: 1, tt: 0.5 + Math.random() * .5 });
-          // Efecto polvo al destruir
-          fx('fx_polvo', t.x - t.w / 2, G - 14, 64, .5, { add: false, s0: .5, s1: 1, vy: -22, a: .8 });
-          // Chispas al impacto
-          fx('fx_chispas', t.x, t.y - t.h * .5, 26, .8, { s0: .3, s1: 1.1 });
-          }
-          t.min = t.x; t.max = t.x; // bloquea movimiento posterior
-        }
+        if (window.N1des) N1des.carretaPaso(t, dt, s, h);   // golpes de espada: se mueve, se daña, se rompe (y se repara con E)
         const hbC = rect(t.x - t.w / 2, t.y - t.h, t.w, t.h);
         const sobre = h.x + h.w / 2 > hbC.x && h.x - h.w / 2 < hbC.x + hbC.w && h.y >= t.y - t.h - 12 && h.y <= t.y - t.h + 22;
-        if (sobre && Math.abs(h.vx) > 190) { const dir = h.vx > 0 ? 1 : -1; const nx = clamp(t.x + dir * 120 * dt, t.min, t.max); if (Math.abs(nx - t.x) > .2) { t.x = nx; t.movio = true; t.prev = true; core.cartaEmpujada = true; } }
-        if (t.golpe <= 0 && s.tajo && cruza(s.tajo, hbC)) { t.golpe = .25; const dir = h.dir || 1; t.x = clamp(t.x + dir * 26, t.min, t.max); t.movio = true; core.chispas(t.x, t.y - t.h * .5, 10, '#d8c08a'); core.texto(t.x, t.y - t.h - 16, 'MUEVE!', '#ffe27a'); try { window.N1sfx && N1sfx.aterriza(.35); } catch (e) {} }
-        if (sobre && !t._rider) { t._rider = true; core.texto(t.x, t.y - t.h - 28, 'EMPUJA O GOLPEA', '#d7f0c8'); }
+        if (sobre && !t.fin && !t.atasc && Math.abs(h.vx) > 190) { const dir = h.vx > 0 ? 1 : -1; const nx = clamp(t.x + dir * 120 * dt, t.min, t.max); if (Math.abs(nx - t.x) > .2) { t.x = nx; t.movio = true; t.prev = true; core.cartaEmpujada = true; } }
+        if (sobre && !t.fin && !t._rider) { t._rider = true; core.texto(t.x, t.y - t.h - 28, 'EMPUJA O GOLPEA', '#d7f0c8'); }
         if (!sobre) t._rider = false;
         t.prev = t.movio; break;
       }
@@ -195,6 +180,7 @@
 
   E.paso = function (dt, hb) {
     const s = S(), h = s.h;
+    if (window.N1des) window.N1des.paso(dt);   // astillas de lo que se rompe
     if (window.N1puz) window.N1puz.paso(dt, hb);   // retos de ingenio: cajas, placas, pilares, puente
     if (window.N1ret) window.N1ret.paso(dt);   // retos de ingenio v2: puente de bambú, estanque, espejos, balanza, linternas, sigilo
     if (window.N1mec) window.N1mec.paso(dt);   // espejos de luz y balancín de pesas
@@ -223,7 +209,7 @@
   E.empujes = function (h, hb) {
     if (window.N1puz) window.N1puz.empujes(h, hb);
     const s = S(); s.N.elem.forEach(c => {
-      if (c.t !== 'carreta') return; const top = c.y - c.h, L = c.x - c.w / 2, R = c.x + c.w / 2;
+      if (c.t !== 'carreta' || c.fin) return; const top = c.y - c.h, L = c.x - c.w / 2, R = c.x + c.w / 2;
       if (h.y > top + 8 && h.x + h.w / 2 > L && h.x - h.w / 2 < R && h.y - h.h < c.y) {
         if (h.x < c.x) { const ov = h.x + h.w / 2 - L, nx = Math.min(c.max, c.x + ov), mv = nx - c.x; c.x = nx; if (mv < ov) h.x -= ov - mv; if (mv > .01) { c.movio = true; c.prev = true; } }
         else { const ov = R - (h.x - h.w / 2), nx = Math.max(c.min, c.x - ov), mv = c.x - nx; c.x = nx; if (mv < ov) h.x += ov - mv; if (mv > .01) { c.movio = true; c.prev = true; } }
@@ -233,7 +219,7 @@
   };
   E.apoyos = function (h, antesY, cb) {
     if (window.N1puz) window.N1puz.apoyos(h, antesY, cb);
-    S().N.elem.forEach(c => { if (c.t !== 'carreta') return; const top = c.y - c.h; if (h.x + h.w / 2 > c.x - c.w / 2 + 6 && h.x - h.w / 2 < c.x + c.w / 2 - 6 && antesY <= top + 8 && h.y >= top) cb(top, c); });
+    S().N.elem.forEach(c => { if (c.t !== 'carreta' || c.fin) return; const top = c.y - c.h; if (h.x + h.w / 2 > c.x - c.w / 2 + 6 && h.x - h.w / 2 < c.x + c.w / 2 - 6 && antesY <= top + 8 && h.y >= top) cb(top, c); });
   };
 
   // ---------- dibujo ----------
@@ -299,7 +285,7 @@
   function dibujarElem(t, capa) {
     const s = S(), c = cx(); const x = (t.x !== undefined ? t.x : 0) - s.cam;
     switch (t.t) {
-      case 'carreta': if (capa === 'enemigos' && x > -300 && x < W + 300) { const im = img.carreta; if (im) { const w = 190, hh = im.height * w / im.width; const cx_ = x - s.cam; if (window.N1det && N1det.carreta(c, im, cx_ - 20, t.y - hh + 6, w, hh, t.x || 0, s.t, t)) { } else { cx.save(); cx.translate(cx_ - 20, t.y - hh + 6); cx.drawImage(im, -w/2, -hh, w, hh); cx.restore(); } if (window.N1det && N1det.carreta(c, im, cx_ + 20, t.y - hh + 6, w, hh, t.x || 0, s.t, t)) { } else { cx.save(); cx.translate(cx_ + 20, t.y - hh + 6); cx.drawImage(im, -w/2, -hh, w, hh); cx.restore(); } } } break;
+      case 'carreta': if (capa === 'enemigos' && x > -300 && x < W + 300) { if (window.N1des && N1des.dibujarCarreta(c, t, x, s)) break; const im = img.carreta; if (im) { const w = 190, hh = im.height * w / im.width; if (!(window.N1det && N1det.carreta(c, im, x - w / 2 - 20, t.y - hh + 6, w, hh, t.x || 0, s.t, t))) c.drawImage(im, x - w / 2 - 20, t.y - hh + 6, w, hh); } } break;
       case 'palanca': if (capa === 'atras' && x > -100 && x < W + 100) { const im = t.on ? img.palancaOn : img.palancaOff; if (im) { const bw = baseW(im), w = 105 * im.width / bw; core.porAncho(im, x, t.y + 2, w); break; } c.fillStyle = '#5a4a3a'; c.fillRect(x - 24, t.y - 18, 48, 18); c.save(); c.translate(x, t.y - 16); c.rotate(t.on ? .8 : -.8); c.fillStyle = '#8b5a2b'; c.fillRect(-4, -54, 8, 54); c.fillStyle = t.on ? '#6f6' : '#f44'; c.beginPath(); c.arc(0, -56, 11, 0, 7); c.fill(); c.restore(); } break;
       case 'npc': if (capa === 'enemigos' && x > -200 && x < W + 200) dibujarNpc(t, x); break;
       case 'roca': if (capa === 'enemigos' && t.activa) { const im = img.rocaG; if (im) { c.save(); c.translate(x, G - t.r); c.rotate(t.x / t.r); c.drawImage(im, -t.r, -t.r, t.r * 2, t.r * 2); c.restore(); } } break;
@@ -328,6 +314,7 @@
     }
   }
   E.interactuar = function () {
+    if (window.N1des && window.N1des.interactuar()) return;   // reparar carreta o caja rota
     if (window.N1ret && window.N1ret.interactuar()) return;   // ventana del reto que tengas delante
     if (window.N1extra && window.N1extra.interactuar()) return;
     const s = S(), h = s.h; const t = s.N.elem.find(q => q.t === 'npc' && q.who === 'tanuki' && Math.abs(q.x - h.x) < 180); if (!t) return;
@@ -337,6 +324,7 @@
     const s = S(); if (capa === 'enemigos') { s.enemigos.forEach(dibujarEnemigo); const c = cx(); s.flechas.forEach(f => { const x = f.x - s.cam, d = f.vx > 0 ? 1 : -1; c.save(); c.translate(x, f.y); c.scale(d, 1); c.strokeStyle = '#5a3a1a'; c.lineWidth = 4; c.beginPath(); c.moveTo(-22, 0); c.lineTo(16, 0); c.stroke(); c.fillStyle = '#cfd6e0'; c.beginPath(); c.moveTo(24, 0); c.lineTo(12, -7); c.lineTo(12, 7); c.fill(); c.fillStyle = '#d8321f'; c.fillRect(-24, -5, 7, 10); c.restore(); }); }
     s.N.elem.forEach(t => { if (t.x === undefined || Math.abs(t.x - s.h.x) < 1900) dibujarElem(t, capa); });
     if (window.N1puz) window.N1puz.dibujar(capa);
+    if (window.N1des) window.N1des.dibujar(capa);
     if (window.N1ret) window.N1ret.dibujar(capa);
     if (window.N1mec) window.N1mec.dibujar(capa);
     if (window.N1extra) window.N1extra.dibujar(capa);

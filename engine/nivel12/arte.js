@@ -1,7 +1,7 @@
 /* Mundo 12 · mapa nombre → ruta de cada sprite (GENERADO al integrar las hojas de arte; ver assets/nivel12/LEEME.md). */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory();
-  else root.Nivel12Arte = factory();
+  else /** @type {any} */ (root).Nivel12Arte = factory();
 })(typeof globalThis !== 'undefined' ? globalThis : typeof self !== 'undefined' ? self : this, function () {
   'use strict';
   const BASE = 'assets/nivel12/';

@@ -3,6 +3,7 @@
  "carpetas": [
   "assets/characters/villain",
   "assets/characters/sakura_assets/sakura/frames_juego",
+  "assets/characters/sakura_nivel1/frames_juego",
   "assets/characters/sakura_assets/sakura/frames/special",
   "assets/characters/sakura_assets/sakura/frames/melee",
   "assets/characters/sakura_assets/sakura/frames/crouch_slide_dash",

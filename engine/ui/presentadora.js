@@ -17,7 +17,7 @@
  */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory(root);
-  else root.SakuraPresentadora = factory(root);
+  else /** @type {any} */ (root).SakuraPresentadora = factory(root);
 })(typeof globalThis !== 'undefined' ? globalThis : this, function (root) {
   'use strict';
   const D = 'assets/characters/sakura_expresiones/';

@@ -5756,7 +5756,7 @@ function nvImg(r){
   if(!NV_IMG[r]){
     const i=_img('assets/'+r+'.png');
     // si una imagen falla al cargar (red lenta o cortada), se reintenta una vez antes de volver al arte de respaldo
-    i.addEventListener('error',()=>{ if(!i._nvRetry){ i._nvRetry=1; setTimeout(()=>{ i.src='assets/'+r+'.png?r=1'; },500); } });
+    i.addEventListener('error',()=>{ const ia=/** @type {any} */(i); if(!ia._nvRetry){ ia._nvRetry=1; setTimeout(()=>{ i.src='assets/'+r+'.png?r=1'; },500); } });
     NV_IMG[r]=i;
   }
   return NV_IMG[r];

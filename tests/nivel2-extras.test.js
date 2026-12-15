@@ -44,8 +44,8 @@ ok('los 4 vehículos y 3 dificultades dibujan con extras',()=>{['alfombra','vago
 ok('sin el módulo el nivel se juega igual (capa opcional)',()=>{const E=nuevo({},false);jugar(E,1500);assert.strictEqual(E.S().x,undefined);});
 ok('gemas, retos y poderes nuevos nunca caen en la zona de respuesta (800 px antes de la puerta)',()=>{
   const E=nuevo({});let n=0;jugar(E,12000,S=>{const L=S.x;L.gemas.concat(L.retos).concat(S.pows.filter(p=>p.tipo.startsWith('x_'))).forEach(p=>{const g=S.gates.filter(g=>g.x>p.x).sort((a,b)=>a.x-b.x)[0];if(g){n++;assert(g.x-p.x>=780,'a '+(g.x-p.x)+' px de la puerta');}});return false;});assert(n>0);});
-ok('aparecen gemas, retos, meteoros y bombas en las partidas normales (3 semillas)',()=>{
-  const vistos={gem:0,reto:0,met:0,bom:0,x:0};[11,222,3333].forEach(sem=>{const E=nuevo({},true,sem);jugar(E,30000,S=>{if(S.x.gemas.length)vistos.gem=1;if(S.x.retos.length)vistos.reto=1;S.obs.forEach(o=>{if(o.tipo==='met')vistos.met=1;if(o.tipo==='bom')vistos.bom=1;});if(S.pows.some(p=>p.tipo.startsWith('x_')))vistos.x=1;return S.fase==='jefe';});});
+ok('aparecen gemas, retos, meteoros y bombas en las partidas normales (6 semillas)',()=>{
+  const vistos={gem:0,reto:0,met:0,bom:0,x:0};[11,222,3333,44,555,6666].forEach(sem=>{const E=nuevo({},true,sem);jugar(E,30000,S=>{if(S.x.gemas.length)vistos.gem=1;if(S.x.retos.length)vistos.reto=1;S.obs.forEach(o=>{if(o.tipo==='met')vistos.met=1;if(o.tipo==='bom')vistos.bom=1;});if(S.pows.some(p=>p.tipo.startsWith('x_')))vistos.x=1;return S.fase==='jefe';});});
   assert.deepStrictEqual(vistos,{gem:1,reto:1,met:1,bom:1,x:1},JSON.stringify(vistos));});
 ok('meteoro: avisa, no golpea en el aire, deja un cráter que sí golpea y se puede saltar',()=>{
   const E=nuevo({});jugar(E,30);const S=E.S();limpiar(S);S.vidas=5;S.inv=0;const l=Math.round(S.ly);

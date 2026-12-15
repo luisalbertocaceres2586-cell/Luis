@@ -20,16 +20,18 @@
 })(typeof window !== 'undefined' ? window : globalThis, function (root) {
   'use strict';
 
-  const UI = 'assets/nivel2/interfaz/', RW = 'assets/nivel2/recompensas/', NUEVO = 'assets/nivel2/nuevo/', FXD = 'assets/effects/', PR = 'assets/environment/props/', SK = 'assets/environment/sky/';
+  const INTRO = 'assets/intro-2026/', UI = 'assets/nivel2/interfaz/', RW = 'assets/nivel2/recompensas/', NUEVO = 'assets/nivel2/nuevo/', FXD = 'assets/effects/', PR = 'assets/environment/props/', SK = 'assets/environment/sky/';
   const RUTAS = {
     // gemas, poderes, bombas (copias de 128 px de assets/nivel10, ver assets/nivel2/nuevo/)
     g_rubi: NUEVO + 'gema_rubi.png', g_cristal: NUEVO + 'gema_cristal.png', g_esmeralda: NUEVO + 'gema_esmeralda.png', g_amatista: NUEVO + 'gema_amatista.png',
     g_topacio: NUEVO + 'gema_topacio.png', g_arco: NUEVO + 'gema_arcoiris.png', g_estrella: NUEVO + 'gema_estrella.png', orbe: NUEVO + 'orbe_misterioso.png',
     cofre: NUEVO + 'cofre_gemas.png', trofeo: NUEVO + 'trofeo.png',
+    // efectos de celebración de la intro (assets/intro-2026): pétalos y remolino rosa para Sakura, destellos para Antarez, círculo mágico para los poderes
+    fx_petalos: INTRO + 'efectos/petalos.webp', fx_viento_rosa: INTRO + 'auras/aura_viento_rosa.webp', fx_chispas: INTRO + 'efectos/particulas.webp', fx_circulo: INTRO + 'efectos/anillo_energia.webp',
     // interfaz táctil y recompensas del arte v2 (assets/nivel2/interfaz y assets/nivel2/recompensas)
     ui_mano_arriba: UI + 'mano_desliza_arriba.png', ui_mano_abajo: UI + 'mano_desliza_abajo.png', ui_mano_toca: UI + 'mano_toca.png', ui_cartel: UI + 'cartel_carril.png', ui_cartel_sel: UI + 'cartel_carril_elegido.png',
     ui_huella: UI + 'huella_zorrito.png', ui_flecha: UI + 'flecha_dorada.png', ui_burbuja: UI + 'burbuja_zorrito.png',
-    rw_orbe: RW + 'orbe_reto.png', rw_orbe_ok: RW + 'orbe_acertado.png', rw_orbe_mal: RW + 'orbe_fallado.png', rw_orbe_pista: RW + 'orbe_pista.png', rw_cofre: RW + 'cofre_gemas_cerrado.png', rw_cofre_abierto: RW + 'cofre_gemas_abierto.png', rw_prisma: RW + 'gema_prisma.png',
+    rw_orbe: RW + 'orbe_reto.png', rw_orbe_ok: RW + 'orbe_acertado.png', rw_orbe_mal: RW + 'orbe_fallado.png', rw_orbe_pista: RW + 'orbe_pista.png', rw_cofre: RW + 'cofre_gemas_cerrado.png', rw_cofre_abierto: RW + 'cofre_gemas_abierto.png', rw_prisma: RW + 'gema_prisma.png', rw_estrella: RW + 'estrella_llena.png', rw_estrella_off: RW + 'estrella_apagada.png',
     x_estrella2: NUEVO + 'poder_estrella2x.png', x_rayo: NUEVO + 'poder_rayo.png', x_gato: NUEVO + 'poder_gato.png', x_orbe: NUEVO + 'orbe_misterioso.png',
     b_lava: NUEVO + 'bomba_lava.png', b_hielo: NUEVO + 'bomba_hielo.png', b_rayo: NUEVO + 'bomba_rayo.png', b_calavera: NUEVO + 'bomba_calavera.png',
     // efectos (hojas 3×2) y meteoro: assets/effects
@@ -45,7 +47,7 @@
     d_dragon: PR + 'structures/dragon_statue_d.png', f_rocas_b: PR + 'decor/rocks_low_e.png', f_rocas_p: PR + 'decor/rocks_flat_e.png', f_farolpeq: PR + 'lights/stone_lantern_small_e.png',
     f_nube1: SK + 'clouds/cloud_h02.png', f_nube2: SK + 'clouds/cloud_d01.png'
   };
-  const PRECARGA = ['ui_mano_arriba', 'ui_mano_abajo', 'ui_cartel', 'ui_cartel_sel', 'ui_flecha', 'ui_huella', 'rw_orbe', 'rw_orbe_ok', 'rw_orbe_mal', 'rw_orbe_pista', 'rw_cofre', 'rw_cofre_abierto', 'rw_prisma', 'g_rubi', 'g_cristal', 'g_esmeralda', 'g_amatista', 'g_topacio', 'g_arco', 'g_estrella', 'orbe', 'cofre', 'x_estrella2', 'x_rayo', 'x_gato', 'b_lava', 'b_hielo', 'b_rayo', 'b_calavera',
+  const PRECARGA = ['ui_mano_arriba', 'ui_mano_abajo', 'ui_cartel', 'ui_cartel_sel', 'ui_flecha', 'ui_huella', 'rw_orbe', 'rw_orbe_ok', 'rw_orbe_mal', 'rw_orbe_pista', 'rw_cofre', 'rw_cofre_abierto', 'rw_prisma', 'rw_estrella', 'rw_estrella_off', 'fx_petalos', 'fx_viento_rosa', 'fx_chispas', 'fx_circulo', 'g_rubi', 'g_cristal', 'g_esmeralda', 'g_amatista', 'g_topacio', 'g_arco', 'g_estrella', 'orbe', 'cofre', 'x_estrella2', 'x_rayo', 'x_gato', 'b_lava', 'b_hielo', 'b_rayo', 'b_calavera',
     'exp_fuego', 'exp_magia', 'crater', 'humo', 'anillos', 'm_cab', 'm_est'];
   // decorado detrás del primer carril (clave, alto en px) y primer plano bajo el último carril
   const DECOR = {
@@ -104,6 +106,14 @@
     const una = (S, k, txt, t) => { if (!S.x.visto[k]) { S.x.visto[k] = 1; api.msg(txt, t || 2.6); } };
 
     // ───────────────────────── efectos ─────────────────────────
+    /** efecto de UNA imagen (pétalos, destellos, remolino): crece un poco, sube y se desvanece. Se dibuja en pantalla en (sx,sy) */
+    function imgFx(S, k, sx, sy, ancho, dur, o) { if (reducido && k !== 'fx_circulo') dur *= .6; S.x.fx.push(Object.assign({ img: k, sx, sy, ancho, dur: dur || 1, t: 0, delay: 0, subir: 34 }, o || {})); }
+    const heroXY = S => ({ x: X_H, y: laneY(S.d, S.ly) - S.z - 56 });
+    function celebrar(S, grande) {
+      const h = heroXY(S), sak = api.hero === 'sakura';
+      imgFx(S, sak ? 'fx_petalos' : 'fx_chispas', h.x - 6, h.y + 26, grande ? 175 : 130, grande ? 1.3 : 1.0, { subir: 40, a: sak ? .85 : .8 });
+      if (grande && sak) imgFx(S, 'fx_viento_rosa', h.x, h.y + 30, 130, 1.2, { subir: 10, modo: 'lighter', a: .4 });
+    }
     function explosion(S, wx, l, k, ancho, o) { S.x.fx.push(Object.assign({ k, wx, l, dy: 0, ancho, dur: .75, t: 0, delay: 0 }, o || {})); }
     function enPantalla(S, sx, sy, k, ancho, o) { S.x.fx.push(Object.assign({ k, sx, sy, ancho, dur: .75, t: 0, delay: 0 }, o || {})); }
     function lluvia(S, x, y, n, ks) {
@@ -121,6 +131,7 @@
     function recogerGema(S, g) {
       const L = S.x; g.ok = true; L.gTot++; L.cofre++; L.pulso = 1; const v = VALOR[g.k] || 25; S.punt += v;
       api.beep(1100 + Math.min(L.cofre, 10) * 70, .07, 'triangle', .05);
+      api.chispas(X_H + 10, laneY(S.d, S.ly) - S.z - 56, 6, g.k === 'g_arco' ? ['#fff', '#ff9aff', '#9affff'] : ['#fff', '#ffe27a'], 150, .45);
       const hx = X_H, hy = laneY(S.d, S.ly) - S.z - 50; L.vuelo.push({ k: g.k, x: hx, y: hy, sx: hx, sy: hy, t: 0 });
       if (g.k === 'g_arco') { api.pop('+' + v, hx, hy - 40, '#ff9aff', 30); lluvia(S, hx, hy, 6); }
       if (L.cofre >= GEMAS_COFRE) abrirCofre(S);
@@ -128,7 +139,7 @@
     function abrirCofre(S) {
       const L = S.x; L.cofre = 0; L.cofreAnim = 2; const hx = X_H, hy = laneY(S.d, S.ly) - 120;
       if (S.vidas < api.cfg.VIDAS) { S.vidas++; api.msg('¡COFRE DE GEMAS! +1 corazón', 2.4); api.pop('+1 ♥', hx, hy - 30, '#ff6f8f', 36); } else { S.punt += 200; api.msg('¡COFRE DE GEMAS! +200', 2.4); api.pop('+200', hx, hy - 30, '#ffe27a', 36); }
-      lluvia(S, hx, hy, 18); enPantalla(S, hx, hy + 60, 'anillos', 230, { modo: 'lighter', dur: .7, centro: true }); L.cofreGrande = { t0: S.t, x: hx, y: hy };
+      celebrar(S, true); lluvia(S, hx, hy, 18); enPantalla(S, hx, hy + 60, 'anillos', 230, { modo: 'lighter', dur: .7, centro: true }); L.cofreGrande = { t0: S.t, x: hx, y: hy };
       api.sonidoOk(); setTimeout(() => api.beep(1320, .25, 'triangle', .06), 220);
     }
 
@@ -260,6 +271,11 @@
       });
       // meteoros y bombas
       S.obs.forEach(ob => { if (ob.tipo === 'met') actualizarMeteoro(S, ob, dt); else if (ob.tipo === 'bom' && ob.x - S.d < 900) una(S, 'bom', '💣 ¡Bombas! Salta o cambia de carril: explotan al tocarlas', 2.8); });
+      // ambiente: arena al viento en las dunas, polvo de cristal cayendo en la mina (partículas diminutas, nada de bloques)
+      if (!reducido && S.fase === 'ruta') {
+        if (S.amb === 'dunas' && Math.random() < dt * 12) S.fx.push({ x: W + 8, y: R(laneY(S.d, 0) - 40, H - 20), vx: -R(380, 760), vy: R(-14, 22), t: R(.9, 1.5), t0: 1.5, c: pick(['#f3c98b', '#ffe1ad', '#e9b676']), r: R(.9, 2) });
+        if (S.amb === 'mina' && Math.random() < dt * 5) S.fx.push({ x: R(0, W), y: -6, vx: R(-14, 14), vy: R(34, 80), t: R(2, 3.4), t0: 3.4, c: pick(['#9fe8ff', '#cfa8ff', '#fff']), r: R(1.1, 2.2) });
+      }
       // alfombra: estela suave de destellos detrás (el color depende del héroe)
       if (!reducido && api.veh && api.veh() === 'alfombra' && Math.random() < dt * 14) S.fx.push({ x: X_H - 52 + R(-6, 6), y: laneY(S.d, S.ly) - S.z - R(6, 34), vx: -R(60, 150), vy: R(-26, 10), t: R(.35, .7), t0: .7, c: pick(api.hero === 'sakura' ? ['#ff9ad6', '#d9a8ff', '#fff'] : ['#9fd8ff', '#ffe27a', '#fff']), r: R(1.2, 2.6) });
       // turbo: estela eléctrica
@@ -326,7 +342,9 @@
       if (mb) { const ff = (S.t * 2.2) % 6, f0 = Math.floor(ff), a = ff - f0, w = 460, off = -((cam * .25) % w); for (let k = 0; k < 4; k++) { const bx = w / 2 + k * w + off; hoja(cx, bk, f0, bx, H + 10, w, { alfa: (1 - a) * .42, modo: 'lighter' }); hoja(cx, bk, (f0 + 1) % 6, bx, H + 10, w, { alfa: a * .42, modo: 'lighter' }); } }
       // explosiones, humo, aros, haz de luz
       L.fx.forEach(f => {
-        if (f.delay > 0) return; const kk = f.t / f.dur, fr = Math.min(5, Math.floor(kk * 6)), x = f.sx != null ? f.sx : f.wx - cam, y = f.sy != null ? f.sy : laneY(f.wx, f.l) + (f.dy || 0) + 8;
+        if (f.delay > 0) return;
+        if (f.img) { const q = f.t / f.dur, m = img(f.img); if (m) { const w = f.ancho * (.7 + .4 * Math.min(1, q * 2)), h = w * m.naturalHeight / m.naturalWidth; cx.save(); cx.globalAlpha = Math.min(1, q * 6) * Math.min(1, (1 - q) * 2.4) * (f.a == null ? .95 : f.a); if (f.modo) cx.globalCompositeOperation = f.modo; cx.drawImage(m, f.sx - w / 2, f.sy - f.subir * q - h * .62, w, h); cx.restore(); } return; }
+        const kk = f.t / f.dur, fr = Math.min(5, Math.floor(kk * 6)), x = f.sx != null ? f.sx : f.wx - cam, y = f.sy != null ? f.sy : laneY(f.wx, f.l) + (f.dy || 0) + 8;
         hoja(cx, f.k, fr, x, y, f.ancho, { alfa: kk > .75 ? (1 - kk) * 4 : 1, modo: f.modo, centro: f.centro });
       });
       // cofre de gemas abierto que sube y se desvanece al reclamar el premio
@@ -335,6 +353,9 @@
       L.parts.forEach(p => dib(cx, p.k, p.x, p.y, p.w, { ang: p.rot, alfa: clampN(p.t * 2, 0, 1), centro: true }));
       // aura del turbo y de la estrella ×2 sobre el héroe
       const hx = X_H, hy = laneY(S.d, S.ly) - S.z - 56;
+      { const luz = { dunas: '150,180,255', mina: '110,170,255', cielo: '255,170,220', templo: '255,180,90' }[S.amb] || '255,255,255', gl = cx.createRadialGradient(hx, hy, 8, hx, hy, 105);   // luz del mundo sobre el héroe
+        cx.save(); cx.globalCompositeOperation = 'lighter'; gl.addColorStop(0, 'rgba(' + luz + ',.13)'); gl.addColorStop(1, 'rgba(' + luz + ',0)'); cx.fillStyle = gl; cx.fillRect(hx - 110, hy - 110, 220, 220); cx.restore(); }
+      if (L.turbo > 0 || L.x2 > 0) { const m = img('fx_circulo'); if (m) { const gy = laneY(S.d, S.ly) + 2, w = 190, h = 62, a = (L.turbo > 0 ? Math.min(1, L.turbo) : Math.min(1, L.x2)) * (.55 + .2 * Math.sin(S.t * 5)); cx.save(); cx.globalCompositeOperation = 'lighter'; cx.globalAlpha = a; cx.translate(hx - 4, gy); cx.scale(1 + .03 * Math.sin(S.t * 3), 1); cx.drawImage(m, -w / 2, -h * .8, w, h); cx.restore(); } }
       if (L.turbo > 0) {
         const a = L.turbo < 1 ? L.turbo : 1; cx.save(); cx.globalCompositeOperation = 'lighter'; const gr = cx.createRadialGradient(hx, hy, 10, hx, hy, 105); gr.addColorStop(0, 'rgba(140,230,255,' + (.28 * a) + ')'); gr.addColorStop(.7, 'rgba(90,170,255,' + (.2 * a) + ')'); gr.addColorStop(1, 'rgba(90,170,255,0)'); cx.fillStyle = gr; cx.fillRect(hx - 110, hy - 110, 220, 220);
         cx.strokeStyle = 'rgba(200,245,255,' + (.8 * a) + ')'; cx.lineWidth = 2.4; cx.lineCap = 'round';
@@ -359,6 +380,14 @@
       if (!dib(cx, 'ui_burbuja', x, y + bob, 46)) return false;
       dib(cx, 'ui_huella', x - 3, y + bob - 12, 17, { alfa: a }); return true;
     }
+    /** tarjeta con la imagen del mundo al que se entra (se ve en el aviso de cambio de mundo); usa la imagen de fondo que el juego ya cargó */
+    function dibMundo(cx, S, fondoId, x, y, w, h) {
+      const m = api.arteImg && api.arteImg(fondoId); if (!m || !m.naturalWidth) return false;
+      const r = Math.max(w / m.naturalWidth, h / m.naturalHeight), sw = w / r, sh = h / r;
+      cx.save(); cx.beginPath(); if (cx.roundRect) cx.roundRect(x, y, w, h, 14); else cx.rect(x, y, w, h); cx.clip();
+      cx.drawImage(m, (m.naturalWidth - sw) / 2, (m.naturalHeight - sh) / 2, sw, sh, x, y, w, h); cx.restore();
+      cx.save(); cx.strokeStyle = '#ffe27a'; cx.lineWidth = 4; cx.beginPath(); if (cx.roundRect) cx.roundRect(x, y, w, h, 14); else cx.rect(x, y, w, h); cx.stroke(); cx.restore(); return true;
+    }
     function dibPoder(cx, S, pw, x, y) {
       const k = pw.tipo; if (!RUTAS[k]) return false; const pul = 1 + .06 * Math.sin(S.t * 5 + pw.x);
       cx.save(); cx.globalCompositeOperation = 'lighter'; const gr = cx.createRadialGradient(x, y - 24, 4, x, y - 24, 40); gr.addColorStop(0, 'rgba(255,240,170,.5)'); gr.addColorStop(1, 'rgba(255,240,170,0)'); cx.fillStyle = gr; cx.fillRect(x - 42, y - 66, 84, 84); cx.restore();
@@ -382,6 +411,10 @@
       if (!dib(cx, L.cofreAnim > 0 ? 'rw_cofre_abierto' : 'rw_cofre', W - 34, gy + 30, 36 + (L.cofreAnim > 0 ? 6 * Math.sin(S.t * 18) : 0))) dib(cx, 'cofre', W - 34, gy + 30, 32);
       // gemas que vuelan al contador
       L.vuelo.forEach(v => dib(cx, v.k, v.x, v.y + 12, 24 * (1 - .3 * Math.min(1, v.t)), { alfa: 1 }));
+      // racha: estrellas del arte v2 (llenas = aciertos seguidos, hasta 5); la última rebota cuando sube
+      const rc = clampN(S.racha || 0, 0, 5);
+      if (rc !== L.rachaVista) { if (rc > (L.rachaVista || 0)) L.rachaT = S.t; L.rachaVista = rc; }
+      if (rc > 0) for (let i = 0; i < 5; i++) { const sube = i === rc - 1 ? Math.max(0, 1 - (S.t - (L.rachaT || -9)) * 3) : 0; dib(cx, i < rc ? 'rw_estrella' : 'rw_estrella_off', 146 + i * 21, 108 - sube * 7, 19 + sube * 7, { alfa: i < rc ? 1 : .35 }); }
       // pastilla del reto relámpago
       const r = retoActivo(S);
       if (r) {
@@ -393,19 +426,19 @@
     }
 
     // ───────────────────────── eventos del juego ─────────────────────────
-    function acierto(S, gx, gy) { enPantalla(S, gx, gy + 76, 'anillos', 210, { modo: 'lighter', centro: true, dur: .65 }); if (S.racha >= 3) lluvia(S, gx, gy, 5 + Math.min(S.racha, 8)); }
+    function acierto(S, gx, gy) { celebrar(S, S.racha >= 3); enPantalla(S, gx, gy + 76, 'anillos', 210, { modo: 'lighter', centro: true, dur: .65 }); if (S.racha >= 3) lluvia(S, gx, gy, 5 + Math.min(S.racha, 8)); }
     function error(S, gx, gy) { enPantalla(S, gx, gy + 76, 'humo', 150, { dur: .85 }); }
     function checkpoint(S, wx) { explosion(S, wx, 1, 'haz', 130, { dur: 1.1, modo: 'lighter', dy: 6 }); lluvia(S, wx - (S.d - X_H), laneY(wx, 1) - 80, 10); }
     function jefeGolpe(S) { const j = S.jefe; if (!j) return; const px = j.px || W - 150, py = j.py || 250; enPantalla(S, px, py + 60, 'exp_magia', 250); enPantalla(S, px + RI(-50, 50), py - 20, 'exp_fuego', 170, { delay: .12 }); boom(120, .3); lluvia(S, px, py, 6); }
     function jefeAtaque(S, lanes) { lanes.forEach(l => explosion(S, S.d + 30, l, 'exp_fuego', 200)); }
     function jefeFin(S) {
       const j = S.jefe, px = (j && j.px) || W - 150, py = (j && j.py) || 250;
-      for (let i = 0; i < 7; i++) enPantalla(S, px + RI(-95, 95), py + RI(-30, 100), pick(['exp_fuego', 'exp_magia', 'exp_fuego2']), RI(190, 280), { delay: i * .26 });
+      celebrar(S, true); for (let i = 0; i < 7; i++) enPantalla(S, px + RI(-95, 95), py + RI(-30, 100), pick(['exp_fuego', 'exp_magia', 'exp_fuego2']), RI(190, 280), { delay: i * .26 });
       enPantalla(S, px, py + 130, 'haz', 260, { delay: .5, dur: 1.4, modo: 'lighter' }); setTimeout(() => lluvia(S, W / 2, 150, 26), 700); lluvia(S, px, py, 14);
     }
     const resumen = S => (S && S.x ? { gemas: S.x.gTot, retosOk: S.x.retosOk, retosMal: S.x.retosMal } : { gemas: 0, retosOk: 0, retosMal: 0 });
 
-    return { nuevo: S => { S.x = nuevoEstado(S); }, limpiar, purgar, tipos, generar, actualizar, fxUpdate, chocar, recoger, dibObs, dibIco, dibCartel, dibBurbuja, dibPoder, dibDecor, dibFg, dibLane, dibFx, hudIconos, hud, acierto, error, checkpoint, jefeGolpe, jefeAtaque, jefeFin, resumen, turbo: S => !!(S.x && S.x.turbo > 0), _img: img };
+    return { nuevo: S => { S.x = nuevoEstado(S); }, limpiar, purgar, tipos, generar, actualizar, fxUpdate, chocar, recoger, dibObs, dibIco, dibCartel, dibBurbuja, dibMundo, dibPoder, dibDecor, dibFg, dibLane, dibFx, hudIconos, hud, acierto, error, checkpoint, jefeGolpe, jefeAtaque, jefeFin, resumen, turbo: S => !!(S.x && S.x.turbo > 0), _img: img };
   }
 
   return { crear, opcionesReto, cuenta, cofreProgreso, RUTAS, DECOR, FG, GEMAS_COFRE, T_METEORO };
