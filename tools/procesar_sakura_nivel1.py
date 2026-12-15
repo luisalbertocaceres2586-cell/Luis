@@ -218,7 +218,7 @@ print('ok',sum(len(v['frames']) for v in man.values()))
 
 # ---- manifiesto y descripciones del banco de arte
 orden=[n for _,n,_ in HOJAS]
-out={'personaje':'Sakura Eve','descripcion':'Sakura del Nivel 1. Hojas de perfil (mira a la DERECHA) y una de frente (camara). Geometría w/h/ax/ay en píxeles del cuadro completo (frames/); frames_juego/ son la mitad de tamaño con la misma geometría. ax,ay = punto de los pies. llama = centro de la llama respecto de los pies (dx,dy) y radio r.','facing':'right','pivot':'feet','juego':{'carpeta':'frames_juego/','res':0.5},'hojas':{k:man[k] for k in orden}}
+out={'revision':2,'personaje':'Sakura Eve','descripcion':'Sakura del Nivel 1. Hojas de perfil (mira a la DERECHA) y una de frente (camara). Geometría w/h/ax/ay en píxeles del cuadro completo (frames/); frames_juego/ son la mitad de tamaño con la misma geometría. ax,ay = punto de los pies. llama = centro de la llama respecto de los pies (dx,dy) y radio r.','facing':'right','pivot':'feet','juego':{'carpeta':'frames_juego/','res':0.5},'hojas':{k:man[k] for k in orden}}
 json.dump(out,open(base+'manifest.json','w'),ensure_ascii=False,indent=1)
 open(base+'manifest.js','w',encoding='utf8').write('/* GENERADO por tools/procesar_sakura_nivel1.py desde manifest.json. Sakura del Nivel 1: antorcha, empuje, expresiones. */\nwindow.SAKURA_NIVEL1='+json.dumps(out,ensure_ascii=False,separators=(',',':'))+';\n')
 dp=REPO+'assets/descripciones.json'; d=json.load(open(dp,encoding='utf8'))

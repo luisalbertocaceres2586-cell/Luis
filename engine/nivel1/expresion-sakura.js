@@ -23,6 +23,9 @@
   'use strict';
 
   const BASE = 'assets/characters/sakura_nivel1/';
+  /* REVISIÓN del arte: súbela cuando cambien hojas o cuadros. El juego guarda los recursos en caché y, si la dirección no cambia, el navegador sigue usando la lista vieja
+     (por eso las poses nuevas no salían). Va en la dirección del manifiesto y de cada imagen, y el manifiesto debe traer la misma revisión. */
+  const REV = 2;
   const GRUPOS = {
     antorcha: ['antorcha_idle', 'antorcha_caminar', 'antorcha_trote', 'antorcha_correr', 'antorcha_salto', 'antorcha_ataque', 'antorcha_recoger', 'antorcha_acciones', 'antorcha_dash_a', 'antorcha_dash_b', 'antorcha_aire_a', 'antorcha_aire_pared', 'antorcha_aire_b'],
     empuje: ['empujar_ciclo', 'empujar_transicion'],
@@ -157,6 +160,9 @@
     const pose = (hoja, nombre, extra) => { const i = idx(hoja, nombre); return i < 0 ? null : Object.assign({ hoja, i, llama: hoja.indexOf('antorcha') === 0, frontal: hoja === 'camara' }, extra); };
     const porProg = (hoja, nombres) => { const k = clamp(Math.floor(clamp(progress === undefined ? 0 : progress, 0, .9999) * nombres.length), 0, nombres.length - 1); return pose(hoja, nombres[k]); };
     const antorcha = S.osc > .2;
+    /* tras 14,5 s quieta: se sienta, se aburre, bosteza, cabecea y se duerme (con o sin antorcha: al sentarse la deja a un lado) */
+    const sentada = ti => ti < 18 ? pose('sentada', 'sienta_abraza') : ti < 23 ? pose('sentada', 'sentada_neutral') : ti < 27 ? pose('sentada', 'aburrida_mano_mejilla')
+      : ti < 31 ? pose('sentada', 'bosteza') : ti < T_DUERME ? pose('sentada', Math.floor(t * .8) % 2 ? 'dormita_cabeza_baja' : 'cabecea') : pose('sentada', 'durmiendo_acostada');
 
     // 1) estados fuertes
     if (name === 'death') return porProg('reaccion_dano', ['recibe_golpe', 'despedida', 'en_el_aire', 'cae', 'aturdida_suelo']);
@@ -180,6 +186,7 @@
     if (antorcha) {
       const fv = Math.abs(h.vx);
       if (name === 'idle') {
+        if (E.ti >= T_SENTADA) { const sd = sentada(E.ti); if (sd) return sd; }
         if (E.ctx === 'reto' && E.ti > 1.4) return pose('antorcha_acciones', 'ilumina_al_frente', { llama: true });
         if (E.ti > 5) { const k = Math.floor((E.ti - 5) / 3.2) % 4; return pose('antorcha_acciones', ['examina_cerca', 'ilumina_suelo', 'mira_arriba_alza', 'ilumina_al_frente'][k], { llama: true }); }
         return { hoja: 'antorcha_idle', i: ciclo(10, 8, t), llama: true };
@@ -218,12 +225,7 @@
         if (ti < 9) return pose('emociones', 'mira_arriba');
         if (ti < 12) return pose('emociones', 'piensa');
         if (ti < 14.5) return pose('camara', 'encoge_hombros');
-        if (ti < 18) return pose('sentada', 'sienta_abraza');
-        if (ti < 23) return pose('sentada', 'sentada_neutral');
-        if (ti < 27) return pose('sentada', 'aburrida_mano_mejilla');
-        if (ti < 31) return pose('sentada', 'bosteza');
-        if (ti < T_DUERME) return pose('sentada', Math.floor(t * .8) % 2 ? 'dormita_cabeza_baja' : 'cabecea');
-        return pose('sentada', 'durmiendo_acostada');
+        return sentada(ti);
       }
     }
     return null;
@@ -235,8 +237,8 @@
     if (E.emote && E.emote.hasta > S.t) return E.emote;
     const h = S.h, antorcha = S.osc > .2;
     if (h.suelo && Math.abs(h.vx) < CALMA_VX) {
-      if (E.ti > 31 && !antorcha) return { txt: '💤', ini: 0 };
-      if (E.ti > 20 && E.ti <= 31 && !antorcha) return { txt: '…', ini: 0 };
+      if (E.ti > 31) return { txt: '💤', ini: 0 };
+      if (E.ti > 20 && E.ti <= 31) return { txt: '…', ini: 0 };
       if (E.ti > 12 && E.ti < 14.5 && !antorcha) return { txt: '…', ini: 0 };
       if (E.ctx === 'abismo' || E.ctx === 'pincho') return { txt: '❗', ini: 0 };
       if (E.ctx === 'reto' && E.ti > 2) return { txt: '❓', ini: 0 };
@@ -249,16 +251,17 @@
   function crearTabla() {
     TAB = {};
     Object.keys(MAN.hojas).forEach(n => { TAB[n] = MAN.hojas[n].frames.map(f => Object.assign({ im: null, ok: false }, f)); });
+    Object.keys(GRUPOS).forEach(g => GRUPOS[g].forEach(n => { if (!TAB[n]) console.warn('[N1exp] falta la hoja ' + n + ' en el manifiesto'); }));
   }
   function pedir(grupo) {
     const E = ex; if (!E || !MAN || !GRUPOS[grupo] || E.cargados[grupo]) return;
     E.cargados[grupo] = 1;
     const juego = (MAN.juego && MAN.juego.carpeta) || 'frames_juego/';
-    GRUPOS[grupo].forEach(n => TAB[n].forEach(f => {
+    GRUPOS[grupo].forEach(n => (TAB[n] || []).forEach(f => {
       const im = new Image(); f.im = im;
       im.onload = () => { f.ok = true; };
       im.onerror = () => { f.ok = false; if (typeof console !== 'undefined') console.warn('[N1exp] falta', f.file); };
-      im.src = BASE + f.file.replace(/^frames\//, juego);
+      im.src = BASE + f.file.replace(/^frames\//, juego) + '?r=' + REV;
     }));
   }
   const hojaLista = n => !!TAB && !!TAB[n] && TAB[n].every(f => f.ok);
@@ -280,11 +283,20 @@
 
   // ------------------------------------------------------------------ arranque
   function cargarManifiesto(cb) {
-    if (typeof window !== 'undefined' && window.SAKURA_NIVEL1) { cb(window.SAKURA_NIVEL1); return; }
+    if (typeof window !== 'undefined' && window.SAKURA_NIVEL1 && window.SAKURA_NIVEL1.revision >= REV) { cb(window.SAKURA_NIVEL1); return; }
     if (typeof document === 'undefined') return;
-    const s = document.createElement('script'); s.src = 'assets/characters/sakura_nivel1/manifest.js?v=1';
-    s.onload = () => cb(window.SAKURA_NIVEL1); s.onerror = () => { if (typeof console !== 'undefined') console.warn('[N1exp] sin manifiesto'); };
-    document.head.appendChild(s);
+    const pedir = (url, reintento) => {
+      const s = document.createElement('script'); s.src = url;
+      s.onload = () => {
+        const m = window.SAKURA_NIVEL1;
+        if (m && m.revision >= REV) { if (typeof console !== 'undefined') console.info('[N1exp] manifiesto rev ' + m.revision + ' · ' + Object.keys(m.hojas).length + ' hojas'); cb(m); }
+        else if (!reintento) pedir('assets/characters/sakura_nivel1/manifest.js?r=' + REV + '&t=' + Date.now(), true);    // copia vieja en caché: se pide de nuevo
+        else if (typeof console !== 'undefined') console.warn('[N1exp] manifiesto viejo (rev ' + (m && m.revision) + ', se necesita ' + REV + ')');
+      };
+      s.onerror = () => { if (typeof console !== 'undefined') console.warn('[N1exp] sin manifiesto'); };
+      document.head.appendChild(s);
+    };
+    pedir('assets/characters/sakura_nivel1/manifest.js?r=' + REV, false);
   }
   function iniciar(S, opciones) {
     ex = null; TAB = null; S0 = S;
