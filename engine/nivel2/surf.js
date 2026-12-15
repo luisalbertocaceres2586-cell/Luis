@@ -119,7 +119,7 @@
     const jefeActual = () => JEFES.find(j => j.id === o.jefe) || JEFES[(completados0 + ganadasSesion) % JEFES.length];
     // fotogramas del personaje corriendo (solo se usan con el vehículo "tabla")
     const SP = kage ? { run: 15, hurt: 6, idle: 6 } : { run: 14, jump: 4, hurt: 5, sprint: 5, idle: 6 }, IMG = {}, carpeta = 'assets/characters/' + hero + '/';
-    Object.keys(SP).forEach(a => { IMG[a] = []; if (vehiculo !== 'tabla') return; for (let i = 0; i < SP[a]; i++) { const im = new Image(); im.src = carpeta + a + '_' + String(i).padStart(2, '0') + '.png'; IMG[a].push(im); } });
+    Object.keys(SP).forEach(a => { IMG[a] = []; if (vehiculo !== 'tabla' || hero === 'sakura' || (kage && window.ANTAREZ_MANIFEST)) return; for (let i = 0; i < SP[a]; i++) { const im = new Image(); im.src = carpeta + a + '_' + String(i).padStart(2, '0') + '.png'; IMG[a].push(im); } });
     // Antarez (antes Kage): en modo "tabla" se dibuja con los fotogramas nuevos de assets/characters/antarez/ (manifiesto ANTAREZ_MANIFEST)
     const ANT = kage && vehiculo === 'tabla' && window.ANTAREZ_MANIFEST ? window.ANTAREZ_MANIFEST : null;
     if (ANT) {
@@ -875,6 +875,7 @@
     }
     function heroe() {
       const x = X_H, gy = laneY(S.d, S.ly), y = gy - S.z, ang = Math.atan((hY(S.d + 10) - hY(S.d - 10)) / 20) * .7;
+      const angT = ang + clamp(((S.vuelo ? S.laneF : S.lane) - S.ly) * .1, -.1, .1);   // se inclina hacia donde va al cambiar de carril
       { const k = pkL(S.ly) * ESC_H * (1 - clamp(S.z / 420, 0, .3)), a0 = clamp(.38 - S.z / 380, .08, .38); cx.fillStyle = '#000';
         cx.globalAlpha = a0 * .45; cx.beginPath(); cx.ellipse(x - 4, gy + 5, 56 * k, 10.5 * k, 0, 0, 7); cx.fill();      // penumbra
         cx.globalAlpha = a0; cx.beginPath(); cx.ellipse(x - 4, gy + 5, 40 * k, 7 * k, 0, 0, 7); cx.fill(); cx.globalAlpha = 1; }   // núcleo
@@ -884,15 +885,15 @@
       const parp = S.inv > 0 && Math.floor(S.t * 14) % 2, alfa = parp ? .4 : 1;
       let ok;
       const vehA = vehAct();
-      if (vehA === 'vagoneta') { const e = estadoVeh(), id = vid('vagoneta', e || (S.vz > 160 ? 'rampa' : 'rueda'), 'vagoneta_' + hero + (S.z > 8 ? '_salto' : '_rueda')); ok = spr(id, S.t * 12, x, y + 4, altoV(id, 138), false, alfa, ang); }
+      if (vehA === 'vagoneta') { const e = estadoVeh(), id = vid('vagoneta', e || (S.vz > 160 ? 'rampa' : 'rueda'), 'vagoneta_' + hero + (S.z > 8 ? '_salto' : '_rueda')); ok = spr(id, S.t * 12, x, y + 4, altoV(id, 138), false, alfa, angT); }
       else if (vehA === 'alfombra') {
         const bob = S.z === 0 ? Math.sin(S.t * 5) * 3 : 0, g0 = S.gates.find(g => !g.res && g.ayuda && g.x > S.d && g.x - S.d < 800), giro = Math.abs(S.ly - (S.vuelo ? S.laneF : S.lane)) > .3;
         const e = estadoVeh() || (giro ? 'giro' : S.vz > 160 ? 'sube' : S.vz < -160 ? 'baja' : g0 ? 'senala' : 'planeo'), id = vid('alfombra', e === 'salto' ? (S.vz > 160 ? 'sube' : S.vz < -160 ? 'baja' : 'planeo') : e, 'alfombra_' + hero + '_planeo');
-        ok = spr(id, S.t * 5, x, y - 6 + bob, altoV(id, 122), false, alfa, ang);
+        ok = spr(id, S.t * 5, x, y - 6 + bob, altoV(id, 122), false, alfa, angT);
       }
       else {
-        cx.save(); cx.globalAlpha = alfa; cx.translate(x, y); cx.rotate(ang * .8);
-        const tsk = hero === 'sakura' && tablaId === 'tabla_clasica' && ARTE.tabla_sakura_suelo ? (S.z > 6 ? 'tabla_sakura_salto' : 'tabla_sakura_suelo') : null;
+        cx.save(); cx.globalAlpha = alfa; cx.translate(x, y); cx.rotate(angT * .8);
+        const tsk = hero === 'sakura' && ARTE.tabla_sakura_suelo ? (S.z > 6 ? 'tabla_sakura_salto' : 'tabla_sakura_suelo') : null;   // Sakura rosa trae su tabla en el dibujo (el arte de la Sakura de pelo negro ya no existe)
         if (tsk) ok = spr(tsk, 0, 0, 10, altoV(tsk, 140), false, null, 0);
         else { if (!tablaDib()) { cx.fillStyle = '#7a4a8c'; cx.beginPath(); cx.ellipse(0, 4, 40, 8, 0, 0, 7); cx.fill(); }
           ok = dibujarSprite(); }

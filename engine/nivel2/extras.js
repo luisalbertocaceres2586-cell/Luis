@@ -131,6 +131,7 @@
     function recogerGema(S, g) {
       const L = S.x; g.ok = true; L.gTot++; L.cofre++; L.pulso = 1; const v = VALOR[g.k] || 25; S.punt += v;
       api.beep(1100 + Math.min(L.cofre, 10) * 70, .07, 'triangle', .05);
+      api.chispas(X_H + 10, laneY(S.d, S.ly) - S.z - 56, 6, g.k === 'g_arco' ? ['#fff', '#ff9aff', '#9affff'] : ['#fff', '#ffe27a'], 150, .45);
       const hx = X_H, hy = laneY(S.d, S.ly) - S.z - 50; L.vuelo.push({ k: g.k, x: hx, y: hy, sx: hx, sy: hy, t: 0 });
       if (g.k === 'g_arco') { api.pop('+' + v, hx, hy - 40, '#ff9aff', 30); lluvia(S, hx, hy, 6); }
       if (L.cofre >= GEMAS_COFRE) abrirCofre(S);
@@ -270,6 +271,11 @@
       });
       // meteoros y bombas
       S.obs.forEach(ob => { if (ob.tipo === 'met') actualizarMeteoro(S, ob, dt); else if (ob.tipo === 'bom' && ob.x - S.d < 900) una(S, 'bom', '💣 ¡Bombas! Salta o cambia de carril: explotan al tocarlas', 2.8); });
+      // ambiente: arena al viento en las dunas, polvo de cristal cayendo en la mina (partículas diminutas, nada de bloques)
+      if (!reducido && S.fase === 'ruta') {
+        if (S.amb === 'dunas' && Math.random() < dt * 12) S.fx.push({ x: W + 8, y: R(laneY(S.d, 0) - 40, H - 20), vx: -R(380, 760), vy: R(-14, 22), t: R(.9, 1.5), t0: 1.5, c: pick(['#f3c98b', '#ffe1ad', '#e9b676']), r: R(.9, 2) });
+        if (S.amb === 'mina' && Math.random() < dt * 5) S.fx.push({ x: R(0, W), y: -6, vx: R(-14, 14), vy: R(34, 80), t: R(2, 3.4), t0: 3.4, c: pick(['#9fe8ff', '#cfa8ff', '#fff']), r: R(1.1, 2.2) });
+      }
       // alfombra: estela suave de destellos detrás (el color depende del héroe)
       if (!reducido && api.veh && api.veh() === 'alfombra' && Math.random() < dt * 14) S.fx.push({ x: X_H - 52 + R(-6, 6), y: laneY(S.d, S.ly) - S.z - R(6, 34), vx: -R(60, 150), vy: R(-26, 10), t: R(.35, .7), t0: .7, c: pick(api.hero === 'sakura' ? ['#ff9ad6', '#d9a8ff', '#fff'] : ['#9fd8ff', '#ffe27a', '#fff']), r: R(1.2, 2.6) });
       // turbo: estela eléctrica
