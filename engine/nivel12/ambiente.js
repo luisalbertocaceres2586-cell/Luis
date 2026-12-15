@@ -17,9 +17,10 @@
   ];
   const hz = (a, b) => (((a * 73856093) ^ (b * 19349663)) >>> 0) / 4294967296;
 
-  function cielo(cx, W, H, a, t) {
+  function cielo(cx, W, H, a, t, sinAstro) {
     const g = cx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, a.cielo[0]); g.addColorStop(1, a.cielo[1]); cx.fillStyle = g; cx.fillRect(0, 0, W, H);
     for (let i = 0; i < 28; i++) { cx.fillStyle = 'rgba(255,255,255,' + (0.25 + 0.5 * Math.abs(Math.sin(t * 1.2 + i))) * (a.astro === 'luna' ? 1 : 0.35) + ')'; cx.fillRect(hz(i, 7) * W, hz(i, 3) * H * 0.35, 2, 2); }
+    if (sinAstro) return;
     const ax = W * 0.8, ay = H * 0.16, r = Math.min(W, H) * 0.07;
     cx.fillStyle = a.astro === 'sol' ? '#ffd27a' : '#fff2cf'; cx.beginPath(); cx.arc(ax, ay, r, 0, 7); cx.fill();
     if (a.astro === 'luna') { cx.fillStyle = 'rgba(0,0,0,.12)'; cx.beginPath(); cx.arc(ax - r * 0.3, ay + r * 0.1, r * 0.25, 0, 7); cx.fill(); }
@@ -27,9 +28,9 @@
 
   const mezcla = (c1, c2, k) => { const p = (c) => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)); const A = p(c1), B = p(c2); return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * k).toString(16).padStart(2, '0')).join(''); };
   /** Horizonte en dos capas: una lejana más clara y pequeña, y la cercana. */
-  function horizonte(cx, a, X, W, yb, h, t) {
+  function horizonte(cx, a, X, W, yb, h, t, soloLejos) {
     capa(cx, Object.assign({}, a, { sil: mezcla(a.sil, a.cielo[1], 0.55) }), X + h * 0.4, W, yb, h * 0.72, t * 0.5);
-    capa(cx, a, X, W, yb, h, t);
+    if (!soloLejos) capa(cx, a, X, W, yb, h, t);
     const g = cx.createLinearGradient(0, yb - h * 0.35, 0, yb); g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(1, mezcla(a.cielo[1], '#ffffff', 0.15) + '55'); cx.fillStyle = g; cx.fillRect(X, yb - h * 0.35, W, h * 0.35);
   }
   function capa(cx, a, X, W, yb, h, t) {

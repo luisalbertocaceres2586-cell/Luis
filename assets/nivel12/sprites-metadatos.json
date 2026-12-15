@@ -1,0 +1,2282 @@
+{
+ "_leeme": "Metadatos de los sprites del Mundo 12 «Defensa de la Aldea». «ruta» es relativa a la carpeta_base. npm run banco los lee.",
+ "carpeta_base": "assets/nivel12",
+ "sprites": [
+  {
+   "ruta": "cielo/luna_llena.png",
+   "grupo": "Mundo 12 · cielo",
+   "nombre": "Luna llena con nubes",
+   "descripcion": "Luna llena amarilla con cráteres y dos nubes moradas pequeñas delante.",
+   "uso": "Astro nocturno del Mundo 12; sirve como luna en cualquier cielo.",
+   "etiquetas": [
+    "mundo 12",
+    "luna",
+    "cielo",
+    "noche"
+   ],
+   "tamano_px": [
+    156,
+    216
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 5 (horizontes, luna y nubes); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "cielo/nubes_atardecer.png",
+   "grupo": "Mundo 12 · cielo",
+   "nombre": "Nubes de atardecer",
+   "descripcion": "Grupo de nubes anaranjadas, rosas y moradas con contorno oscuro.",
+   "uso": "Nubes del cielo de atardecer del Mundo 12.",
+   "etiquetas": [
+    "mundo 12",
+    "nubes",
+    "cielo",
+    "atardecer"
+   ],
+   "tamano_px": [
+    194,
+    198
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 5 (horizontes, luna y nubes); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "decorado/farolillo_apagado.png",
+   "grupo": "Mundo 12 · decorado",
+   "nombre": "Farolillo guardián apagado",
+   "descripcion": "Farolillo azul apagado con una flor de cerezo, en el mismo poste de madera con base de piedra.",
+   "uso": "Marca de vida perdida en el carril del Mundo 12.",
+   "etiquetas": [
+    "mundo 12",
+    "farolillo",
+    "vida",
+    "azul",
+    "apagado"
+   ],
+   "tamano_px": [
+    116,
+    234
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 4 (pisos y farolillos); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "decorado/farolillo_encendido.png",
+   "grupo": "Mundo 12 · decorado",
+   "nombre": "Farolillo guardián encendido",
+   "descripcion": "Farolillo rojo con una flor de cerezo blanca, colgado de un poste de madera con techito y base de piedra.",
+   "uso": "Marca de la aldea en cada carril (vida intacta) en el Mundo 12.",
+   "etiquetas": [
+    "mundo 12",
+    "farolillo",
+    "vida",
+    "rojo"
+   ],
+   "tamano_px": [
+    159,
+    239
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 4 (pisos y farolillos); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/arana_lava.png",
+   "grupo": "Mundo 12 · enemigos",
+   "nombre": "Araña de lava",
+   "descripcion": "Araña grande negra con grietas de lava rojas y ojos brillantes.",
+   "uso": "Variante de la Araña; segundo cuadro de movimiento.",
+   "etiquetas": [
+    "mundo 12",
+    "arana",
+    "lava",
+    "enemigo"
+   ],
+   "tamano_px": [
+    98,
+    73
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 7 (monstruos); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/arana_oscura.png",
+   "grupo": "Mundo 12 · enemigos",
+   "nombre": "Araña oscura",
+   "descripcion": "Araña grande azul oscuro con ojos y marcas rojas brillantes.",
+   "uso": "Enemigo rápido y pequeño (Araña) del Mundo 12.",
+   "etiquetas": [
+    "mundo 12",
+    "arana",
+    "oscura",
+    "enemigo"
+   ],
+   "tamano_px": [
+    119,
+    85
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 7 (monstruos); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/fantasma_a.png",
+   "grupo": "Mundo 12 · enemigos",
+   "nombre": "Fantasma de fuego azul: calavera",
+   "descripcion": "Fantasma de llama azul con cara de calavera y cola de fuego.",
+   "uso": "Enemigo volador (Fantasma) del Mundo 12.",
+   "etiquetas": [
+    "mundo 12",
+    "fantasma",
+    "fuego azul",
+    "volador",
+    "enemigo"
+   ],
+   "tamano_px": [
+    102,
+    120
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 7 (monstruos); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/fantasma_b.png",
+   "grupo": "Mundo 12 · enemigos",
+   "nombre": "Fantasma de fuego azul: gruñe",
+   "descripcion": "Fantasma azul de cara enfadada con los brazos hacia arriba.",
+   "uso": "Segundo cuadro del Fantasma.",
+   "etiquetas": [
+    "mundo 12",
+    "fantasma",
+    "fuego azul",
+    "volador",
+    "enemigo"
+   ],
+   "tamano_px": [
+    91,
+    95
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 7 (monstruos); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/fantasma_c.png",
+   "grupo": "Mundo 12 · enemigos",
+   "nombre": "Fantasma de fuego azul: grita",
+   "descripcion": "Fantasma azul con la boca muy abierta gritando.",
+   "uso": "Pose de ataque del Fantasma.",
+   "etiquetas": [
+    "mundo 12",
+    "fantasma",
+    "fuego azul",
+    "volador",
+    "enemigo"
+   ],
+   "tamano_px": [
+    80,
+    92
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 7 (monstruos); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/gigante_ataca.png",
+   "grupo": "Mundo 12 · enemigos",
+   "nombre": "Oni gigante: ataca",
+   "descripcion": "Oni rojo robusto con armadura negra y dorada, un cuerno largo y un mazo con tachuelas, saltando con el mazo en alto.",
+   "uso": "Enemigo pesado del Mundo 12; sirve de enemigo grande o mini jefe en otros niveles.",
+   "etiquetas": [
+    "mundo 12",
+    "oni",
+    "gigante",
+    "enemigo",
+    "ataca"
+   ],
+   "tamano_px": [
+    196,
+    248
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 3 (Oni gigante y Rey Oni); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/gigante_camina_a.png",
+   "grupo": "Mundo 12 · enemigos",
+   "nombre": "Oni gigante: camina a",
+   "descripcion": "Oni rojo robusto con armadura negra y dorada, un cuerno largo y un mazo con tachuelas, con el mazo al hombro, pie derecho adelante.",
+   "uso": "Enemigo pesado del Mundo 12; sirve de enemigo grande o mini jefe en otros niveles.",
+   "etiquetas": [
+    "mundo 12",
+    "oni",
+    "gigante",
+    "enemigo",
+    "camina"
+   ],
+   "tamano_px": [
+    157,
+    242
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 3 (Oni gigante y Rey Oni); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/gigante_camina_b.png",
+   "grupo": "Mundo 12 · enemigos",
+   "nombre": "Oni gigante: camina b",
+   "descripcion": "Oni rojo robusto con armadura negra y dorada, un cuerno largo y un mazo con tachuelas, en el siguiente paso, con el mazo al hombro.",
+   "uso": "Enemigo pesado del Mundo 12; sirve de enemigo grande o mini jefe en otros niveles.",
+   "etiquetas": [
+    "mundo 12",
+    "oni",
+    "gigante",
+    "enemigo",
+    "camina"
+   ],
+   "tamano_px": [
+    147,
+    253
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 3 (Oni gigante y Rey Oni); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/gigante_derrota.png",
+   "grupo": "Mundo 12 · enemigos",
+   "nombre": "Oni gigante: derrota",
+   "descripcion": "Oni rojo robusto con armadura negra y dorada, un cuerno largo y un mazo con tachuelas, estallando en trozos de roca roja.",
+   "uso": "Enemigo pesado del Mundo 12; sirve de enemigo grande o mini jefe en otros niveles.",
+   "etiquetas": [
+    "mundo 12",
+    "oni",
+    "gigante",
+    "enemigo",
+    "derrota"
+   ],
+   "tamano_px": [
+    137,
+    245
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 3 (Oni gigante y Rey Oni); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/gigante_herido.png",
+   "grupo": "Mundo 12 · enemigos",
+   "nombre": "Oni gigante: herido",
+   "descripcion": "Oni rojo robusto con armadura negra y dorada, un cuerno largo y un mazo con tachuelas, agachado y golpeado, con un cuerno roto.",
+   "uso": "Enemigo pesado del Mundo 12; sirve de enemigo grande o mini jefe en otros niveles.",
+   "etiquetas": [
+    "mundo 12",
+    "oni",
+    "gigante",
+    "enemigo",
+    "herido"
+   ],
+   "tamano_px": [
+    214,
+    247
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 3 (Oni gigante y Rey Oni); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/golem_ataca.png",
+   "grupo": "Mundo 12 · enemigos",
+   "nombre": "Golem de cristal: ataca",
+   "descripcion": "Golem levantando un puño enorme con un círculo azul brillante.",
+   "uso": "Pose de ataque del Golem.",
+   "etiquetas": [
+    "mundo 12",
+    "golem",
+    "piedra",
+    "ataque",
+    "enemigo"
+   ],
+   "tamano_px": [
+    124,
+    119
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 7 (monstruos); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/golem_camina.png",
+   "grupo": "Mundo 12 · enemigos",
+   "nombre": "Golem de cristal: de pie",
+   "descripcion": "Golem de piedra con musgo y cristales azules brillantes en la cabeza y el pecho.",
+   "uso": "Enemigo tanque lento (Golem) del Mundo 12.",
+   "etiquetas": [
+    "mundo 12",
+    "golem",
+    "piedra",
+    "cristal",
+    "enemigo"
+   ],
+   "tamano_px": [
+    124,
+    118
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 7 (monstruos); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/golem_derrota.png",
+   "grupo": "Mundo 12 · enemigos",
+   "nombre": "Golem de cristal: derrota",
+   "descripcion": "Golem derrumbándose en una pila de rocas con musgo y fragmentos volando.",
+   "uso": "Pose de derrota del Golem.",
+   "etiquetas": [
+    "mundo 12",
+    "golem",
+    "piedra",
+    "derrota",
+    "enemigo"
+   ],
+   "tamano_px": [
+    169,
+    126
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 7 (monstruos); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/kitsune_camina.png",
+   "grupo": "Mundo 12 · enemigos",
+   "nombre": "Kitsune: de pie",
+   "descripcion": "Espíritu zorro de nueve colas con máscara blanca y roja y kimono blanco y rojo.",
+   "uso": "Enemigo kitsune del Mundo 12 (Templo y Castillo).",
+   "etiquetas": [
+    "mundo 12",
+    "kitsune",
+    "zorro",
+    "enemigo"
+   ],
+   "tamano_px": [
+    94,
+    123
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 7 (monstruos); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/kitsune_hechizo.png",
+   "grupo": "Mundo 12 · enemigos",
+   "nombre": "Kitsune: hechizo",
+   "descripcion": "Kitsune con la mano extendida y dos llamas azules flotando junto a las orejas.",
+   "uso": "Pose de hechizo de la Kitsune.",
+   "etiquetas": [
+    "mundo 12",
+    "kitsune",
+    "hechizo",
+    "enemigo"
+   ],
+   "tamano_px": [
+    107,
+    120
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 7 (monstruos); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/kitsune_vuela.png",
+   "grupo": "Mundo 12 · enemigos",
+   "nombre": "Kitsune: vuela",
+   "descripcion": "Kitsune saltando en el aire con una llama azul alrededor del brazo.",
+   "uso": "Pose de salto o ataque de la Kitsune.",
+   "etiquetas": [
+    "mundo 12",
+    "kitsune",
+    "ataque",
+    "enemigo"
+   ],
+   "tamano_px": [
+    116,
+    121
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 7 (monstruos); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/mago_oscuro.png",
+   "grupo": "Mundo 12 · enemigos",
+   "nombre": "Mago oscuro: con bastón",
+   "descripcion": "Mago de túnica morada y negra con cuernos y un bastón con una gema morada.",
+   "uso": "Enemigo mago; sin usar aún.",
+   "etiquetas": [
+    "mundo 12",
+    "mago",
+    "oscuro",
+    "enemigo"
+   ],
+   "tamano_px": [
+    104,
+    94
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 7 (monstruos); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "por definir"
+  },
+  {
+   "ruta": "enemigos/mago_oscuro_hechizo.png",
+   "grupo": "Mundo 12 · enemigos",
+   "nombre": "Mago oscuro: hechizo",
+   "descripcion": "Mago oscuro sosteniendo una esfera morada de energía en la mano.",
+   "uso": "Pose de hechizo del Mago oscuro; sin usar aún.",
+   "etiquetas": [
+    "mundo 12",
+    "mago",
+    "oscuro",
+    "hechizo",
+    "enemigo"
+   ],
+   "tamano_px": [
+    154,
+    95
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 7 (monstruos); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "por definir"
+  },
+  {
+   "ruta": "enemigos/ogro_azul_ataca.png",
+   "grupo": "Mundo 12 · enemigos",
+   "nombre": "Ogro azul: ataca",
+   "descripcion": "Ogro azul levantando el mazo de púas con una mano.",
+   "uso": "Pose de ataque del Ogro azul; sin usar aún.",
+   "etiquetas": [
+    "mundo 12",
+    "ogro",
+    "azul",
+    "ataque",
+    "enemigo"
+   ],
+   "tamano_px": [
+    150,
+    141
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 7 (monstruos); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "por definir"
+  },
+  {
+   "ruta": "enemigos/ogro_azul_camina.png",
+   "grupo": "Mundo 12 · enemigos",
+   "nombre": "Ogro azul: caminando",
+   "descripcion": "Ogro azul-violeta con armadura negra y dorada, collar de cuentas y mazo de púas.",
+   "uso": "Ogro de zonas nocturnas; sin usar aún en el Mundo 12.",
+   "etiquetas": [
+    "mundo 12",
+    "ogro",
+    "azul",
+    "enemigo"
+   ],
+   "tamano_px": [
+    123,
+    135
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 7 (monstruos); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "por definir"
+  },
+  {
+   "ruta": "enemigos/ogro_azul_camina_b.png",
+   "grupo": "Mundo 12 · enemigos",
+   "nombre": "Ogro azul: siguiente paso",
+   "descripcion": "Ogro azul con los puños cerrados avanzando con furia.",
+   "uso": "Segundo cuadro de caminata del Ogro azul; sin usar aún.",
+   "etiquetas": [
+    "mundo 12",
+    "ogro",
+    "azul",
+    "enemigo"
+   ],
+   "tamano_px": [
+    121,
+    125
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 7 (monstruos); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "por definir"
+  },
+  {
+   "ruta": "enemigos/ogro_rojo_ataca.png",
+   "grupo": "Mundo 12 · enemigos",
+   "nombre": "Ogro rojo: ataca",
+   "descripcion": "Ogro rojo saltando con el mazo de púas en alto.",
+   "uso": "Pose de ataque del Ogro rojo.",
+   "etiquetas": [
+    "mundo 12",
+    "ogro",
+    "rojo",
+    "ataque",
+    "enemigo"
+   ],
+   "tamano_px": [
+    123,
+    123
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 7 (monstruos); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/ogro_rojo_camina.png",
+   "grupo": "Mundo 12 · enemigos",
+   "nombre": "Ogro rojo: caminando",
+   "descripcion": "Ogro rojo de pelo blanco con collar de cuentas doradas y un mazo con púas apoyado en el suelo.",
+   "uso": "Enemigo fuerte y lento (Ogro) del Mundo 12.",
+   "etiquetas": [
+    "mundo 12",
+    "ogro",
+    "rojo",
+    "enemigo"
+   ],
+   "tamano_px": [
+    115,
+    127
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 7 (monstruos); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/ogro_rojo_camina_b.png",
+   "grupo": "Mundo 12 · enemigos",
+   "nombre": "Ogro rojo: siguiente paso",
+   "descripcion": "Ogro rojo con un hueso grande en la mano, en el siguiente paso de la caminata.",
+   "uso": "Segundo cuadro de caminata del Ogro rojo.",
+   "etiquetas": [
+    "mundo 12",
+    "ogro",
+    "rojo",
+    "enemigo"
+   ],
+   "tamano_px": [
+    137,
+    116
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 7 (monstruos); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/oni_ataca.png",
+   "grupo": "Mundo 12 · enemigos",
+   "nombre": "Oni de papel: ataca",
+   "descripcion": "Demonio chibi de papel rojo-anaranjado con pliegues de origami, cuernos cremas y un mazo de madera, con el mazo en alto a punto de golpear.",
+   "uso": "Enemigo básico del Mundo 12; sirve como enemigo pequeño en cualquier nivel.",
+   "etiquetas": [
+    "mundo 12",
+    "oni",
+    "papel",
+    "enemigo",
+    "ataca"
+   ],
+   "tamano_px": [
+    168,
+    207
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 2 (Oni de papel y Zorro veloz); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/oni_camina_a.png",
+   "grupo": "Mundo 12 · enemigos",
+   "nombre": "Oni de papel: camina a",
+   "descripcion": "Demonio chibi de papel rojo-anaranjado con pliegues de origami, cuernos cremas y un mazo de madera, caminando con el pie derecho adelante.",
+   "uso": "Enemigo básico del Mundo 12; sirve como enemigo pequeño en cualquier nivel.",
+   "etiquetas": [
+    "mundo 12",
+    "oni",
+    "papel",
+    "enemigo",
+    "camina"
+   ],
+   "tamano_px": [
+    123,
+    162
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 2 (Oni de papel y Zorro veloz); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/oni_camina_b.png",
+   "grupo": "Mundo 12 · enemigos",
+   "nombre": "Oni de papel: camina b",
+   "descripcion": "Demonio chibi de papel rojo-anaranjado con pliegues de origami, cuernos cremas y un mazo de madera, en el siguiente paso de la caminata.",
+   "uso": "Enemigo básico del Mundo 12; sirve como enemigo pequeño en cualquier nivel.",
+   "etiquetas": [
+    "mundo 12",
+    "oni",
+    "papel",
+    "enemigo",
+    "camina"
+   ],
+   "tamano_px": [
+    140,
+    191
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 2 (Oni de papel y Zorro veloz); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/oni_derrota.png",
+   "grupo": "Mundo 12 · enemigos",
+   "nombre": "Oni de papel: derrota",
+   "descripcion": "Demonio chibi de papel rojo-anaranjado con pliegues de origami, cuernos cremas y un mazo de madera, deshaciéndose en tiras de papel.",
+   "uso": "Enemigo básico del Mundo 12; sirve como enemigo pequeño en cualquier nivel.",
+   "etiquetas": [
+    "mundo 12",
+    "oni",
+    "papel",
+    "enemigo",
+    "derrota"
+   ],
+   "tamano_px": [
+    131,
+    184
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 2 (Oni de papel y Zorro veloz); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/oni_herido.png",
+   "grupo": "Mundo 12 · enemigos",
+   "nombre": "Oni de papel: herido",
+   "descripcion": "Demonio chibi de papel rojo-anaranjado con pliegues de origami, cuernos cremas y un mazo de madera, golpeado, con ojos en espiral y estrellas.",
+   "uso": "Enemigo básico del Mundo 12; sirve como enemigo pequeño en cualquier nivel.",
+   "etiquetas": [
+    "mundo 12",
+    "oni",
+    "papel",
+    "enemigo",
+    "herido"
+   ],
+   "tamano_px": [
+    141,
+    246
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 2 (Oni de papel y Zorro veloz); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/robot_camina.png",
+   "grupo": "Mundo 12 · enemigos",
+   "nombre": "Robot rojo: de pie",
+   "descripcion": "Robot de combate rojo y negro con puños grandes y ojos brillantes.",
+   "uso": "Enemigo mecánico; sin usar aún.",
+   "etiquetas": [
+    "mundo 12",
+    "robot",
+    "rojo",
+    "enemigo"
+   ],
+   "tamano_px": [
+    99,
+    78
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 7 (monstruos); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "por definir"
+  },
+  {
+   "ruta": "enemigos/robot_dispara.png",
+   "grupo": "Mundo 12 · enemigos",
+   "nombre": "Robot rojo: dispara",
+   "descripcion": "Robot rojo con un cañón en el brazo disparando una llamarada.",
+   "uso": "Pose de disparo del Robot rojo; sin usar aún.",
+   "etiquetas": [
+    "mundo 12",
+    "robot",
+    "rojo",
+    "ataque",
+    "enemigo"
+   ],
+   "tamano_px": [
+    129,
+    86
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 7 (monstruos); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "por definir"
+  },
+  {
+   "ruta": "enemigos/sombra_agachada.png",
+   "grupo": "Mundo 12 · enemigos",
+   "nombre": "Ninja sombra: agachado",
+   "descripcion": "Ninja sombra agachado con un shuriken en la mano y un destello morado.",
+   "uso": "Pose de daño o de espera de la Sombra.",
+   "etiquetas": [
+    "mundo 12",
+    "sombra",
+    "ninja",
+    "enemigo"
+   ],
+   "tamano_px": [
+    112,
+    90
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 7 (monstruos); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/sombra_carrera.png",
+   "grupo": "Mundo 12 · enemigos",
+   "nombre": "Ninja sombra: carrera",
+   "descripcion": "Ninja sombra corriendo inclinado con una estela morada.",
+   "uso": "Cuadro de carrera de la Sombra.",
+   "etiquetas": [
+    "mundo 12",
+    "sombra",
+    "ninja",
+    "carrera",
+    "enemigo"
+   ],
+   "tamano_px": [
+    99,
+    82
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 7 (monstruos); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/sombra_salta.png",
+   "grupo": "Mundo 12 · enemigos",
+   "nombre": "Ninja sombra: salta",
+   "descripcion": "Ninja de sombrero de paja oscuro con bufanda morada saltando con un kunai en la mano.",
+   "uso": "Enemigo rápido (Sombra) del Mundo 12.",
+   "etiquetas": [
+    "mundo 12",
+    "sombra",
+    "ninja",
+    "enemigo"
+   ],
+   "tamano_px": [
+    106,
+    111
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 7 (monstruos); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/sombra_shuriken.png",
+   "grupo": "Mundo 12 · enemigos",
+   "nombre": "Ninja sombra: lanza shuriken",
+   "descripcion": "Ninja sombra en el aire lanzando un shuriken con una mano.",
+   "uso": "Pose de lanzamiento; sin usar aún.",
+   "etiquetas": [
+    "mundo 12",
+    "sombra",
+    "ninja",
+    "ataque",
+    "enemigo"
+   ],
+   "tamano_px": [
+    109,
+    103
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 7 (monstruos); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "por definir"
+  },
+  {
+   "ruta": "enemigos/sombra_tajo.png",
+   "grupo": "Mundo 12 · enemigos",
+   "nombre": "Ninja sombra: tajo",
+   "descripcion": "Ninja sombra con una estela morada, dando un tajo con el kunai.",
+   "uso": "Pose de ataque de la Sombra.",
+   "etiquetas": [
+    "mundo 12",
+    "sombra",
+    "ninja",
+    "ataque",
+    "enemigo"
+   ],
+   "tamano_px": [
+    105,
+    119
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 7 (monstruos); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/veloz_ataca.png",
+   "grupo": "Mundo 12 · enemigos",
+   "nombre": "Zorro veloz: ataca",
+   "descripcion": "Ninja zorro chibi de pelo azul con orejas y cola, bufanda amarilla, dando un tajo con una estela dorada.",
+   "uso": "Enemigo rápido del Mundo 12; el espíritu sirve de efecto al derrotarlo.",
+   "etiquetas": [
+    "mundo 12",
+    "zorro",
+    "ninja",
+    "enemigo",
+    "ataca"
+   ],
+   "tamano_px": [
+    156,
+    192
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 2 (Oni de papel y Zorro veloz); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/veloz_camina_a.png",
+   "grupo": "Mundo 12 · enemigos",
+   "nombre": "Zorro veloz: camina a",
+   "descripcion": "Ninja zorro chibi de pelo azul con orejas y cola, bufanda amarilla, corriendo con un kunai en la mano.",
+   "uso": "Enemigo rápido del Mundo 12; el espíritu sirve de efecto al derrotarlo.",
+   "etiquetas": [
+    "mundo 12",
+    "zorro",
+    "ninja",
+    "enemigo",
+    "camina"
+   ],
+   "tamano_px": [
+    144,
+    184
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 2 (Oni de papel y Zorro veloz); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/veloz_camina_b.png",
+   "grupo": "Mundo 12 · enemigos",
+   "nombre": "Zorro veloz: camina b",
+   "descripcion": "Ninja zorro chibi de pelo azul con orejas y cola, bufanda amarilla, agachado con una espada.",
+   "uso": "Enemigo rápido del Mundo 12; el espíritu sirve de efecto al derrotarlo.",
+   "etiquetas": [
+    "mundo 12",
+    "zorro",
+    "ninja",
+    "enemigo",
+    "camina"
+   ],
+   "tamano_px": [
+    138,
+    174
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 2 (Oni de papel y Zorro veloz); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/veloz_espiritu.png",
+   "grupo": "Mundo 12 · enemigos",
+   "nombre": "Zorro veloz: espiritu",
+   "descripcion": "Ninja zorro chibi de pelo azul con orejas y cola, bufanda amarilla, rodeado de un espíritu de lobo azul brillante.",
+   "uso": "Enemigo rápido del Mundo 12; el espíritu sirve de efecto al derrotarlo.",
+   "etiquetas": [
+    "mundo 12",
+    "zorro",
+    "ninja",
+    "enemigo",
+    "espiritu"
+   ],
+   "tamano_px": [
+    136,
+    198
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 2 (Oni de papel y Zorro veloz); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/veloz_herido.png",
+   "grupo": "Mundo 12 · enemigos",
+   "nombre": "Zorro veloz: herido",
+   "descripcion": "Ninja zorro chibi de pelo azul con orejas y cola, bufanda amarilla, golpeado, con ojos en espiral.",
+   "uso": "Enemigo rápido del Mundo 12; el espíritu sirve de efecto al derrotarlo.",
+   "etiquetas": [
+    "mundo 12",
+    "zorro",
+    "ninja",
+    "enemigo",
+    "herido"
+   ],
+   "tamano_px": [
+    147,
+    170
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 2 (Oni de papel y Zorro veloz); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "escenario/horizonte_aldea_farolillos.png",
+   "grupo": "Mundo 12 · escenario",
+   "nombre": "Horizonte: Aldea de Farolillos",
+   "descripcion": "Isla de paisaje para el fondo: casa y pagoda de madera con farolillos rojos encendidos y un cerezo.",
+   "uso": "Escenario del borde superior del tablero en «Aldea de Farolillos» (Mundo 12); sirve de fondo decorativo en cualquier nivel.",
+   "etiquetas": [
+    "mundo 12",
+    "horizonte",
+    "fondo",
+    "aldea"
+   ],
+   "tamano_px": [
+    155,
+    257
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 5 (horizontes, luna y nubes); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "escenario/horizonte_arrozal.png",
+   "grupo": "Mundo 12 · escenario",
+   "nombre": "Horizonte: Camino de Arroz",
+   "descripcion": "Isla de paisaje para el fondo: montaña nevada con terrazas de arroz, pagoda roja y cascada.",
+   "uso": "Escenario del borde superior del tablero en «Camino de Arroz» (Mundo 12); sirve de fondo decorativo en cualquier nivel.",
+   "etiquetas": [
+    "mundo 12",
+    "horizonte",
+    "fondo",
+    "arrozal"
+   ],
+   "tamano_px": [
+    148,
+    249
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 5 (horizontes, luna y nubes); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "escenario/horizonte_bosque_niebla.png",
+   "grupo": "Mundo 12 · escenario",
+   "nombre": "Horizonte: Bosque de Niebla",
+   "descripcion": "Isla de paisaje para el fondo: pinos altos sobre un claro con musgo.",
+   "uso": "Escenario del borde superior del tablero en «Bosque de Niebla» (Mundo 12); sirve de fondo decorativo en cualquier nivel.",
+   "etiquetas": [
+    "mundo 12",
+    "horizonte",
+    "fondo",
+    "bosque"
+   ],
+   "tamano_px": [
+    120,
+    270
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 5 (horizontes, luna y nubes); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "escenario/horizonte_cascada_sagrada.png",
+   "grupo": "Mundo 12 · escenario",
+   "nombre": "Horizonte: Cascada Sagrada",
+   "descripcion": "Isla de paisaje para el fondo: gran cascada con un torii rojo en la cima y árboles.",
+   "uso": "Escenario del borde superior del tablero en «Cascada Sagrada» (Mundo 12); sirve de fondo decorativo en cualquier nivel.",
+   "etiquetas": [
+    "mundo 12",
+    "horizonte",
+    "fondo",
+    "cascada"
+   ],
+   "tamano_px": [
+    148,
+    226
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 5 (horizontes, luna y nubes); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "escenario/horizonte_castillo_oni.png",
+   "grupo": "Mundo 12 · escenario",
+   "nombre": "Horizonte: Castillo Oni",
+   "descripcion": "Isla de paisaje para el fondo: castillo de varios tejados azules con estandartes rojos y ventanas encendidas.",
+   "uso": "Escenario del borde superior del tablero en «Castillo Oni» (Mundo 12); sirve de fondo decorativo en cualquier nivel.",
+   "etiquetas": [
+    "mundo 12",
+    "horizonte",
+    "fondo",
+    "castillo"
+   ],
+   "tamano_px": [
+    176,
+    230
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 5 (horizontes, luna y nubes); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "escenario/horizonte_puente_bambu.png",
+   "grupo": "Mundo 12 · escenario",
+   "nombre": "Horizonte: Puente de Bambú",
+   "descripcion": "Isla de paisaje para el fondo: acantilados con bambú, un torii rojo, un puente colgante y una cascada.",
+   "uso": "Escenario del borde superior del tablero en «Puente de Bambú» (Mundo 12); sirve de fondo decorativo en cualquier nivel.",
+   "etiquetas": [
+    "mundo 12",
+    "horizonte",
+    "fondo",
+    "puente"
+   ],
+   "tamano_px": [
+    186,
+    255
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 5 (horizontes, luna y nubes); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "escenario/horizonte_puerta_pueblo.png",
+   "grupo": "Mundo 12 · escenario",
+   "nombre": "Horizonte: Puerta del Pueblo",
+   "descripcion": "Isla de paisaje para el fondo: torre de vigía de madera, casas de paja y cerezos rosas sobre una colina con escalera.",
+   "uso": "Escenario del borde superior del tablero en «Puerta del Pueblo» (Mundo 12); sirve de fondo decorativo en cualquier nivel.",
+   "etiquetas": [
+    "mundo 12",
+    "horizonte",
+    "fondo",
+    "puerta"
+   ],
+   "tamano_px": [
+    157,
+    246
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 5 (horizontes, luna y nubes); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "escenario/horizonte_templo_ruinas.png",
+   "grupo": "Mundo 12 · escenario",
+   "nombre": "Horizonte: Templo en Ruinas",
+   "descripcion": "Isla de paisaje para el fondo: templo con torii, escalinata de piedra, linternas y columnas rotas.",
+   "uso": "Escenario del borde superior del tablero en «Templo en Ruinas» (Mundo 12); sirve de fondo decorativo en cualquier nivel.",
+   "etiquetas": [
+    "mundo 12",
+    "horizonte",
+    "fondo",
+    "templo"
+   ],
+   "tamano_px": [
+    150,
+    217
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 5 (horizontes, luna y nubes); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "heroes/antarez_guardia.png",
+   "grupo": "Mundo 12 · heroes",
+   "nombre": "Antarez: guardia",
+   "descripcion": "Antarez chibi de pelo azul plateado, banda ninja, bufanda roja y armadura azul, de pie en guardia con una katana a la espalda.",
+   "uso": "Guardián de katana del Mundo 12; sirve como Antarez en reposo.",
+   "etiquetas": [
+    "mundo 12",
+    "antarez",
+    "heroe",
+    "reposo"
+   ],
+   "tamano_px": [
+    116,
+    242
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 1 (Sakura y Antarez); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "heroes/antarez_herido.png",
+   "grupo": "Mundo 12 · heroes",
+   "nombre": "Antarez: herido",
+   "descripcion": "Antarez arrodillado con los ojos cerrados, apoyado en una mano y la bufanda desgarrada.",
+   "uso": "Pose de daño o derrota de Antarez.",
+   "etiquetas": [
+    "mundo 12",
+    "antarez",
+    "heroe",
+    "herido"
+   ],
+   "tamano_px": [
+    144,
+    175
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 1 (Sakura y Antarez); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "heroes/antarez_lanza.png",
+   "grupo": "Mundo 12 · heroes",
+   "nombre": "Antarez: lanza kunai",
+   "descripcion": "Antarez saltando y lanzando un kunai de acero con la mano derecha.",
+   "uso": "Pose de lanzamiento de Antarez; sin usar aún.",
+   "etiquetas": [
+    "mundo 12",
+    "antarez",
+    "heroe",
+    "ataque",
+    "kunai"
+   ],
+   "tamano_px": [
+    153,
+    253
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 1 (Sakura y Antarez); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "por definir"
+  },
+  {
+   "ruta": "heroes/antarez_raiden.png",
+   "grupo": "Mundo 12 · heroes",
+   "nombre": "Antarez: Raiden",
+   "descripcion": "Antarez con la katana rodeada de rayos azules eléctricos que recorren todo su cuerpo.",
+   "uso": "Poder Raiden (trueno) del Mundo 12; sirve como habilidad especial eléctrica.",
+   "etiquetas": [
+    "mundo 12",
+    "antarez",
+    "heroe",
+    "poder",
+    "rayo",
+    "electrico"
+   ],
+   "tamano_px": [
+    147,
+    211
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 1 (Sakura y Antarez); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "heroes/antarez_tajo.png",
+   "grupo": "Mundo 12 · heroes",
+   "nombre": "Antarez: tajo de fuego",
+   "descripcion": "Antarez dando un tajo con la katana y una estela de fuego naranja alrededor de la hoja.",
+   "uso": "Pose de ataque de Antarez en el Mundo 12.",
+   "etiquetas": [
+    "mundo 12",
+    "antarez",
+    "heroe",
+    "ataque",
+    "fuego",
+    "katana"
+   ],
+   "tamano_px": [
+    174,
+    218
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 1 (Sakura y Antarez); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "heroes/arquero_verde.png",
+   "grupo": "Mundo 12 · heroes",
+   "nombre": "Arquero verde",
+   "descripcion": "Arquero de pelo castaño, banda y capa verdes, con el arco tensado y una flecha verde brillante.",
+   "uso": "Defensor a distancia de disparo rápido del Mundo 12.",
+   "etiquetas": [
+    "mundo 12",
+    "arquero",
+    "heroe",
+    "arco",
+    "verde"
+   ],
+   "tamano_px": [
+    189,
+    219
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 6 (héroes y defensores); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "heroes/kunoichi_roja_katana.png",
+   "grupo": "Mundo 12 · heroes",
+   "nombre": "Kunoichi roja con katana",
+   "descripcion": "Kunoichi de pelo castaño en cola alta, bufanda roja y traje rojo y negro, de pie con una katana baja.",
+   "uso": "Defensora cuerpo a cuerpo rápida del Mundo 12 (Kunoichi roja).",
+   "etiquetas": [
+    "mundo 12",
+    "kunoichi",
+    "heroe",
+    "katana",
+    "reposo"
+   ],
+   "tamano_px": [
+    151,
+    216
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 6 (héroes y defensores); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "heroes/kunoichi_roja_orbe.png",
+   "grupo": "Mundo 12 · heroes",
+   "nombre": "Kunoichi roja: orbe de energía",
+   "descripcion": "Kunoichi roja con una esfera de energía azul brillante entre las manos y remolinos de aire.",
+   "uso": "Pose de hechizo; efecto del poder Hielo en el Mundo 12.",
+   "etiquetas": [
+    "mundo 12",
+    "kunoichi",
+    "heroe",
+    "poder",
+    "energia",
+    "hielo"
+   ],
+   "tamano_px": [
+    184,
+    212
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 6 (héroes y defensores); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "heroes/kunoichi_roja_tajo.png",
+   "grupo": "Mundo 12 · heroes",
+   "nombre": "Kunoichi roja: tajo azul",
+   "descripcion": "Kunoichi roja lanzando un tajo de katana con una estela de energía azul y un brazo extendido.",
+   "uso": "Pose de ataque de la Kunoichi roja.",
+   "etiquetas": [
+    "mundo 12",
+    "kunoichi",
+    "heroe",
+    "ataque",
+    "katana",
+    "energia"
+   ],
+   "tamano_px": [
+    198,
+    241
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 6 (héroes y defensores); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "heroes/maestro_pergamino.png",
+   "grupo": "Mundo 12 · heroes",
+   "nombre": "Maestro del pergamino",
+   "descripcion": "Sabio de túnica blanca y dorada con un pergamino, con rayos dorados saltando de su mano.",
+   "uso": "Defensor mago de ataque en todo el carril del Mundo 12.",
+   "etiquetas": [
+    "mundo 12",
+    "mago",
+    "heroe",
+    "pergamino",
+    "rayo"
+   ],
+   "tamano_px": [
+    178,
+    213
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 6 (héroes y defensores); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "heroes/ninja_azul_dagas.png",
+   "grupo": "Mundo 12 · heroes",
+   "nombre": "Ninja azul con dagas",
+   "descripcion": "Ninja de máscara y capa azul con una daga en cada mano, en posición de combate.",
+   "uso": "Defensor cuerpo a cuerpo de doble daga del Mundo 12 (Ninja azul).",
+   "etiquetas": [
+    "mundo 12",
+    "ninja azul",
+    "heroe",
+    "dagas"
+   ],
+   "tamano_px": [
+    166,
+    216
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 6 (héroes y defensores); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "heroes/ninja_azul_escudo.png",
+   "grupo": "Mundo 12 · heroes",
+   "nombre": "Ninja azul con escudo de cristal",
+   "descripcion": "Ninja azul con una mano extendida sosteniendo un escudo hexagonal de cristal azul brillante.",
+   "uso": "Defensor tanque con escudo del Mundo 12.",
+   "etiquetas": [
+    "mundo 12",
+    "ninja azul",
+    "heroe",
+    "escudo",
+    "cristal"
+   ],
+   "tamano_px": [
+    160,
+    218
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 6 (héroes y defensores); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "heroes/ninja_fuego.png",
+   "grupo": "Mundo 12 · heroes",
+   "nombre": "Ninja de fuego",
+   "descripcion": "Ninja de armadura roja y banda roja sosteniendo una katana envuelta en llamas, bufanda al viento.",
+   "uso": "Defensor cuerpo a cuerpo de gran daño del Mundo 12.",
+   "etiquetas": [
+    "mundo 12",
+    "ninja fuego",
+    "heroe",
+    "katana",
+    "fuego"
+   ],
+   "tamano_px": [
+    180,
+    212
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 6 (héroes y defensores); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "heroes/sakura_herida.png",
+   "grupo": "Mundo 12 · heroes",
+   "nombre": "Sakura: herida",
+   "descripcion": "Sakura arrodillada con los ojos cerrados y gesto de dolor, apoyada en una mano.",
+   "uso": "Pose de daño o derrota de Sakura.",
+   "etiquetas": [
+    "mundo 12",
+    "sakura",
+    "heroe",
+    "herida"
+   ],
+   "tamano_px": [
+    148,
+    203
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 1 (Sakura y Antarez); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "heroes/sakura_lanza.png",
+   "grupo": "Mundo 12 · heroes",
+   "nombre": "Sakura: lanza kunai",
+   "descripcion": "Sakura saltando y lanzando un kunai hacia la derecha, con expresión de grito.",
+   "uso": "Pose de disparo de Sakura en el Mundo 12; sirve para cualquier ataque a distancia.",
+   "etiquetas": [
+    "mundo 12",
+    "sakura",
+    "heroe",
+    "ataque",
+    "kunai"
+   ],
+   "tamano_px": [
+    166,
+    208
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 1 (Sakura y Antarez); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "heroes/sakura_poder.png",
+   "grupo": "Mundo 12 · heroes",
+   "nombre": "Sakura: poder de pétalos",
+   "descripcion": "Sakura con las manos juntas rodeada de un remolino rosa de pétalos de sakura.",
+   "uso": "Poder Humo de pétalos del Mundo 12; sirve como habilidad especial o transformación.",
+   "etiquetas": [
+    "mundo 12",
+    "sakura",
+    "heroe",
+    "poder",
+    "petalos"
+   ],
+   "tamano_px": [
+    177,
+    230
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 1 (Sakura y Antarez); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "heroes/sakura_reposo.png",
+   "grupo": "Mundo 12 · heroes",
+   "nombre": "Sakura: en guardia",
+   "descripcion": "Sakura chibi de pelo rosa con cola alta, banda ninja, bufanda rosada y traje oscuro con armadura, de pie en guardia.",
+   "uso": "Defensora base del Mundo 12 (lanza kunai). Sirve como Sakura en reposo en cualquier nivel.",
+   "etiquetas": [
+    "mundo 12",
+    "sakura",
+    "heroe",
+    "reposo"
+   ],
+   "tamano_px": [
+    133,
+    226
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 1 (Sakura y Antarez); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "heroes/sakura_tajo.png",
+   "grupo": "Mundo 12 · heroes",
+   "nombre": "Sakura: tajo de katana",
+   "descripcion": "Sakura agachada dando un tajo con katana, con la mano libre extendida y la bufanda ondeando.",
+   "uso": "Pose de ataque cuerpo a cuerpo de Sakura; sin usar aún en el Mundo 12.",
+   "etiquetas": [
+    "mundo 12",
+    "sakura",
+    "heroe",
+    "ataque",
+    "katana"
+   ],
+   "tamano_px": [
+    170,
+    186
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 1 (Sakura y Antarez); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "por definir"
+  },
+  {
+   "ruta": "items/brasero.png",
+   "grupo": "Mundo 12 · items",
+   "nombre": "Brasero de fuego",
+   "descripcion": "Brasero de piedra y cuerda con una llama brillante.",
+   "uso": "Poder Fuego del Mundo 12; sirve como fuente de luz o fuego.",
+   "etiquetas": [
+    "mundo 12",
+    "fuego",
+    "brasero"
+   ],
+   "tamano_px": [
+    80,
+    92
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 8 (torres, trampas y muros); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "items/cofre_chico.png",
+   "grupo": "Mundo 12 · items",
+   "nombre": "Cofre chico",
+   "descripcion": "Cofre pequeño de madera y hierro con un rombo metálico.",
+   "uso": "Recompensa pequeña; sin usar aún.",
+   "etiquetas": [
+    "mundo 12",
+    "cofre",
+    "recompensa"
+   ],
+   "tamano_px": [
+    103,
+    72
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 8 (torres, trampas y muros); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "por definir"
+  },
+  {
+   "ruta": "items/cofre_grande.png",
+   "grupo": "Mundo 12 · items",
+   "nombre": "Cofre grande",
+   "descripcion": "Cofre grande de madera y hierro con estandarte rojo y remaches.",
+   "uso": "Recompensa o botín; sin usar aún.",
+   "etiquetas": [
+    "mundo 12",
+    "cofre",
+    "recompensa"
+   ],
+   "tamano_px": [
+    120,
+    75
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 8 (torres, trampas y muros); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "por definir"
+  },
+  {
+   "ruta": "items/cristales_roca.png",
+   "grupo": "Mundo 12 · items",
+   "nombre": "Cristales azules en roca",
+   "descripcion": "Grupo de cristales azules brillantes sobre una roca con musgo.",
+   "uso": "Poder Hielo del Mundo 12; sirve como recurso o decorado de cristal.",
+   "etiquetas": [
+    "mundo 12",
+    "cristal",
+    "hielo"
+   ],
+   "tamano_px": [
+    121,
+    102
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 8 (torres, trampas y muros); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "items/estandarte.png",
+   "grupo": "Mundo 12 · items",
+   "nombre": "Estandarte de la aldea",
+   "descripcion": "Bandera roja con una flor de cerezo blanca en un asta de madera.",
+   "uso": "Objeto decorativo o de checkpoint; sin usar aún.",
+   "etiquetas": [
+    "mundo 12",
+    "estandarte",
+    "bandera"
+   ],
+   "tamano_px": [
+    82,
+    95
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 8 (torres, trampas y muros); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "por definir"
+  },
+  {
+   "ruta": "jefes/jefe_ataca.png",
+   "grupo": "Mundo 12 · jefes",
+   "nombre": "Rey Oni: ataca",
+   "descripcion": "Jefe Oni rojo con tres cuernos dorados, armadura negra, capa morada y abanico de guerra, golpeando con el abanico y un arco de fuego.",
+   "uso": "Jefe final del Mundo 12 (Castillo Oni); sirve como jefe en otros niveles.",
+   "etiquetas": [
+    "mundo 12",
+    "jefe",
+    "oni",
+    "rey",
+    "enemigo",
+    "ataca"
+   ],
+   "tamano_px": [
+    155,
+    234
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 3 (Oni gigante y Rey Oni); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "jefes/jefe_barrido.png",
+   "grupo": "Mundo 12 · jefes",
+   "nombre": "Rey Oni: barrido",
+   "descripcion": "Jefe Oni rojo con tres cuernos dorados, armadura negra, capa morada y abanico de guerra, girando y barriendo con el abanico en llamas.",
+   "uso": "Jefe final del Mundo 12 (Castillo Oni); sirve como jefe en otros niveles.",
+   "etiquetas": [
+    "mundo 12",
+    "jefe",
+    "oni",
+    "rey",
+    "enemigo",
+    "barrido"
+   ],
+   "tamano_px": [
+    144,
+    220
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 3 (Oni gigante y Rey Oni); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "jefes/jefe_derrota.png",
+   "grupo": "Mundo 12 · jefes",
+   "nombre": "Rey Oni: derrota",
+   "descripcion": "Jefe Oni rojo con tres cuernos dorados, armadura negra, capa morada y abanico de guerra, caído de rodillas, con humo gris saliendo.",
+   "uso": "Jefe final del Mundo 12 (Castillo Oni); sirve como jefe en otros niveles.",
+   "etiquetas": [
+    "mundo 12",
+    "jefe",
+    "oni",
+    "rey",
+    "enemigo",
+    "derrota"
+   ],
+   "tamano_px": [
+    133,
+    219
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 3 (Oni gigante y Rey Oni); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "jefes/jefe_entrada.png",
+   "grupo": "Mundo 12 · jefes",
+   "nombre": "Rey Oni: entrada",
+   "descripcion": "Jefe Oni rojo con tres cuernos dorados, armadura negra, capa morada y abanico de guerra, con un abanico de guerra en alto, rugiendo.",
+   "uso": "Jefe final del Mundo 12 (Castillo Oni); sirve como jefe en otros niveles.",
+   "etiquetas": [
+    "mundo 12",
+    "jefe",
+    "oni",
+    "rey",
+    "enemigo",
+    "entrada"
+   ],
+   "tamano_px": [
+    158,
+    231
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 3 (Oni gigante y Rey Oni); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "jefes/jefe_furia.png",
+   "grupo": "Mundo 12 · jefes",
+   "nombre": "Rey Oni: furia",
+   "descripcion": "Jefe Oni rojo con tres cuernos dorados, armadura negra, capa morada y abanico de guerra, envuelto en llamas rojas en su fase final.",
+   "uso": "Jefe final del Mundo 12 (Castillo Oni); sirve como jefe en otros niveles.",
+   "etiquetas": [
+    "mundo 12",
+    "jefe",
+    "oni",
+    "rey",
+    "enemigo",
+    "furia"
+   ],
+   "tamano_px": [
+    165,
+    228
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 3 (Oni gigante y Rey Oni); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "mecanismos/canon.png",
+   "grupo": "Mundo 12 · mecanismos",
+   "nombre": "Cañón",
+   "descripcion": "Cañón de hierro con cuerda roja sobre una base de madera y piedras.",
+   "uso": "Defensa de daño en área del Mundo 12.",
+   "etiquetas": [
+    "mundo 12",
+    "canon",
+    "area"
+   ],
+   "tamano_px": [
+    135,
+    133
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 8 (torres, trampas y muros); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "mecanismos/cristal_chi.png",
+   "grupo": "Mundo 12 · mecanismos",
+   "nombre": "Altar de cristal de Chi",
+   "descripcion": "Altar de piedra y oro con un gran cristal azul brillante y cristales pequeños.",
+   "uso": "Defensa de apoyo que genera Chi; sirve como altar o fuente de energía.",
+   "etiquetas": [
+    "mundo 12",
+    "cristal",
+    "apoyo",
+    "chi"
+   ],
+   "tamano_px": [
+    89,
+    154
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 8 (torres, trampas y muros); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "mecanismos/farol_piedra.png",
+   "grupo": "Mundo 12 · mecanismos",
+   "nombre": "Farol de piedra",
+   "descripcion": "Farol japonés con techo azul y una luz cálida sobre una base de piedra con estandarte.",
+   "uso": "Decoración o punto de luz; sin usar aún.",
+   "etiquetas": [
+    "mundo 12",
+    "farol",
+    "piedra"
+   ],
+   "tamano_px": [
+    117,
+    126
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 8 (torres, trampas y muros); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "por definir"
+  },
+  {
+   "ruta": "mecanismos/kitsune_guardian.png",
+   "grupo": "Mundo 12 · mecanismos",
+   "nombre": "Kitsune guardián",
+   "descripcion": "Estatua de zorro blanco con marcas rojas y un cascabel dorado sobre un pedestal de piedra.",
+   "uso": "Defensa de apoyo que cura a los defensores cercanos.",
+   "etiquetas": [
+    "mundo 12",
+    "kitsune",
+    "estatua",
+    "apoyo"
+   ],
+   "tamano_px": [
+    108,
+    127
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 8 (torres, trampas y muros); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "mecanismos/lanzacohetes.png",
+   "grupo": "Mundo 12 · mecanismos",
+   "nombre": "Lanzacohetes",
+   "descripcion": "Plataforma de madera con tres cohetes de punta roja y estandarte con flor de cerezo.",
+   "uso": "Defensa de gran daño en área del Mundo 12.",
+   "etiquetas": [
+    "mundo 12",
+    "cohete",
+    "area"
+   ],
+   "tamano_px": [
+    121,
+    153
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 8 (torres, trampas y muros); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "mecanismos/torre_arquera.png",
+   "grupo": "Mundo 12 · mecanismos",
+   "nombre": "Torre arquera",
+   "descripcion": "Torre de madera sobre base de piedra con un arco grande y estandarte rojo.",
+   "uso": "Defensa a distancia del Mundo 12.",
+   "etiquetas": [
+    "mundo 12",
+    "torre",
+    "arco"
+   ],
+   "tamano_px": [
+    119,
+    144
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 8 (torres, trampas y muros); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "mecanismos/torre_rayo.png",
+   "grupo": "Mundo 12 · mecanismos",
+   "nombre": "Torre de rayo",
+   "descripcion": "Torre de madera y cuerdas con una esfera morada que lanza rayos y un estandarte morado.",
+   "uso": "Defensa de rayo que atraviesa enemigos.",
+   "etiquetas": [
+    "mundo 12",
+    "torre",
+    "rayo"
+   ],
+   "tamano_px": [
+    90,
+    155
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 8 (torres, trampas y muros); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "mecanismos/torre_samurai.png",
+   "grupo": "Mundo 12 · mecanismos",
+   "nombre": "Torre samurái",
+   "descripcion": "Torre de madera con techo de teja azul, farol y estandarte rojo con flor de cerezo.",
+   "uso": "Defensa mítica de gran daño del Mundo 12.",
+   "etiquetas": [
+    "mundo 12",
+    "torre",
+    "defensa"
+   ],
+   "tamano_px": [
+    129,
+    161
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 8 (torres, trampas y muros); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "muros/barricada_troncos.png",
+   "grupo": "Mundo 12 · muros",
+   "nombre": "Barricada de troncos",
+   "descripcion": "Tres troncos cruzados y atados con cuerda de cáñamo.",
+   "uso": "Muro básico del Mundo 12.",
+   "etiquetas": [
+    "mundo 12",
+    "muro",
+    "troncos"
+   ],
+   "tamano_px": [
+    111,
+    102
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 8 (torres, trampas y muros); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "muros/empalizada.png",
+   "grupo": "Mundo 12 · muros",
+   "nombre": "Empalizada de estacas",
+   "descripcion": "Valla de estacas de madera afiladas atadas con cuerda roja.",
+   "uso": "Muro alternativo; sin usar aún.",
+   "etiquetas": [
+    "mundo 12",
+    "muro",
+    "estacas"
+   ],
+   "tamano_px": [
+    138,
+    85
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 8 (torres, trampas y muros); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "por definir"
+  },
+  {
+   "ruta": "muros/muro_piedra.png",
+   "grupo": "Mundo 12 · muros",
+   "nombre": "Muro de piedra",
+   "descripcion": "Muro de piedras con musgo y un estandarte rojo con flor de cerezo.",
+   "uso": "Muro resistente del Mundo 12.",
+   "etiquetas": [
+    "mundo 12",
+    "muro",
+    "piedra"
+   ],
+   "tamano_px": [
+    122,
+    105
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 8 (torres, trampas y muros); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "muros/valla_bambu.png",
+   "grupo": "Mundo 12 · muros",
+   "nombre": "Valla de bambú",
+   "descripcion": "Puente o valla corta de bambú con cuerdas y tablas.",
+   "uso": "Decoración o plataforma; sin usar aún.",
+   "etiquetas": [
+    "mundo 12",
+    "valla",
+    "bambu"
+   ],
+   "tamano_px": [
+    126,
+    74
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 8 (torres, trampas y muros); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "por definir"
+  },
+  {
+   "ruta": "poderes/kunai_antarez.png",
+   "grupo": "Mundo 12 · poderes",
+   "nombre": "Kunai de Antarez",
+   "descripcion": "Kunai de acero gris, de perfil.",
+   "uso": "Proyectil de Antarez; sin usar aún.",
+   "etiquetas": [
+    "mundo 12",
+    "kunai",
+    "proyectil",
+    "antarez"
+   ],
+   "tamano_px": [
+    40,
+    16
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 1 (Sakura y Antarez); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "por definir"
+  },
+  {
+   "ruta": "poderes/kunai_sakura.png",
+   "grupo": "Mundo 12 · poderes",
+   "nombre": "Kunai de Sakura",
+   "descripcion": "Kunai oscuro de hoja negra con un destello blanco, de perfil.",
+   "uso": "Proyectil de Sakura en el Mundo 12.",
+   "etiquetas": [
+    "mundo 12",
+    "kunai",
+    "proyectil",
+    "sakura"
+   ],
+   "tamano_px": [
+    32,
+    18
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 1 (Sakura y Antarez); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "terreno/suelo_aldea_farolillos.png",
+   "grupo": "Mundo 12 · terreno",
+   "nombre": "Piso: Aldea de Farolillos",
+   "descripcion": "Losa cuadrada de suelo visto desde arriba: empedrado de piedra azul con flores de cerezo.",
+   "uso": "Piso de un carril del subnivel «Aldea de Farolillos» del Mundo 12; sirve como suelo en cualquier nivel de ese tema.",
+   "etiquetas": [
+    "mundo 12",
+    "piso",
+    "terreno",
+    "aldea"
+   ],
+   "tamano_px": [
+    137,
+    177
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 4 (pisos y farolillos); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "terreno/suelo_aldea_farolillos_textura.png",
+   "grupo": "Mundo 12 · terreno",
+   "nombre": "Textura de piso: Aldea de Farolillos",
+   "descripcion": "Recorte interior sin bordes de la losa de «Aldea de Farolillos»: empedrado de piedra azul con flores de cerezo.",
+   "uso": "Textura para rellenar el suelo del tablero sin líneas entre casillas.",
+   "etiquetas": [
+    "mundo 12",
+    "piso",
+    "textura",
+    "aldea"
+   ],
+   "tamano_px": [
+    99,
+    127
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 4 (pisos y farolillos); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "terreno/suelo_arrozal.png",
+   "grupo": "Mundo 12 · terreno",
+   "nombre": "Piso: Camino de Arroz",
+   "descripcion": "Losa cuadrada de suelo visto desde arriba: arrozal con agua azul y plantas de arroz verdes.",
+   "uso": "Piso de un carril del subnivel «Camino de Arroz» del Mundo 12; sirve como suelo en cualquier nivel de ese tema.",
+   "etiquetas": [
+    "mundo 12",
+    "piso",
+    "terreno",
+    "arrozal"
+   ],
+   "tamano_px": [
+    139,
+    202
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 4 (pisos y farolillos); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "terreno/suelo_arrozal_textura.png",
+   "grupo": "Mundo 12 · terreno",
+   "nombre": "Textura de piso: Camino de Arroz",
+   "descripcion": "Recorte interior sin bordes de la losa de «Camino de Arroz»: arrozal con agua azul y plantas de arroz verdes.",
+   "uso": "Textura para rellenar el suelo del tablero sin líneas entre casillas.",
+   "etiquetas": [
+    "mundo 12",
+    "piso",
+    "textura",
+    "arrozal"
+   ],
+   "tamano_px": [
+    100,
+    146
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 4 (pisos y farolillos); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "terreno/suelo_bosque_niebla.png",
+   "grupo": "Mundo 12 · terreno",
+   "nombre": "Piso: Bosque de Niebla",
+   "descripcion": "Losa cuadrada de suelo visto desde arriba: musgo verde con raíces de árbol y hojas.",
+   "uso": "Piso de un carril del subnivel «Bosque de Niebla» del Mundo 12; sirve como suelo en cualquier nivel de ese tema.",
+   "etiquetas": [
+    "mundo 12",
+    "piso",
+    "terreno",
+    "bosque"
+   ],
+   "tamano_px": [
+    139,
+    198
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 4 (pisos y farolillos); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "terreno/suelo_bosque_niebla_textura.png",
+   "grupo": "Mundo 12 · terreno",
+   "nombre": "Textura de piso: Bosque de Niebla",
+   "descripcion": "Recorte interior sin bordes de la losa de «Bosque de Niebla»: musgo verde con raíces de árbol y hojas.",
+   "uso": "Textura para rellenar el suelo del tablero sin líneas entre casillas.",
+   "etiquetas": [
+    "mundo 12",
+    "piso",
+    "textura",
+    "bosque"
+   ],
+   "tamano_px": [
+    100,
+    143
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 4 (pisos y farolillos); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "terreno/suelo_cascada_sagrada.png",
+   "grupo": "Mundo 12 · terreno",
+   "nombre": "Piso: Cascada Sagrada",
+   "descripcion": "Losa cuadrada de suelo visto desde arriba: rocas con musgo y una cascada de agua azul.",
+   "uso": "Piso de un carril del subnivel «Cascada Sagrada» del Mundo 12; sirve como suelo en cualquier nivel de ese tema.",
+   "etiquetas": [
+    "mundo 12",
+    "piso",
+    "terreno",
+    "cascada"
+   ],
+   "tamano_px": [
+    145,
+    216
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 4 (pisos y farolillos); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "terreno/suelo_cascada_sagrada_textura.png",
+   "grupo": "Mundo 12 · terreno",
+   "nombre": "Textura de piso: Cascada Sagrada",
+   "descripcion": "Recorte interior sin bordes de la losa de «Cascada Sagrada»: rocas con musgo y una cascada de agua azul.",
+   "uso": "Textura para rellenar el suelo del tablero sin líneas entre casillas.",
+   "etiquetas": [
+    "mundo 12",
+    "piso",
+    "textura",
+    "cascada"
+   ],
+   "tamano_px": [
+    105,
+    156
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 4 (pisos y farolillos); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "terreno/suelo_castillo_oni.png",
+   "grupo": "Mundo 12 · terreno",
+   "nombre": "Piso: Castillo Oni",
+   "descripcion": "Losa cuadrada de suelo visto desde arriba: roca negra con grietas de lava brillante.",
+   "uso": "Piso de un carril del subnivel «Castillo Oni» del Mundo 12; sirve como suelo en cualquier nivel de ese tema.",
+   "etiquetas": [
+    "mundo 12",
+    "piso",
+    "terreno",
+    "castillo"
+   ],
+   "tamano_px": [
+    178,
+    229
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 4 (pisos y farolillos); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "terreno/suelo_castillo_oni_textura.png",
+   "grupo": "Mundo 12 · terreno",
+   "nombre": "Textura de piso: Castillo Oni",
+   "descripcion": "Recorte interior sin bordes de la losa de «Castillo Oni»: roca negra con grietas de lava brillante.",
+   "uso": "Textura para rellenar el suelo del tablero sin líneas entre casillas.",
+   "etiquetas": [
+    "mundo 12",
+    "piso",
+    "textura",
+    "castillo"
+   ],
+   "tamano_px": [
+    129,
+    165
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 4 (pisos y farolillos); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "terreno/suelo_puente_bambu.png",
+   "grupo": "Mundo 12 · terreno",
+   "nombre": "Piso: Puente de Bambú",
+   "descripcion": "Losa cuadrada de suelo visto desde arriba: troncos de bambú dorado atados con cuerda.",
+   "uso": "Piso de un carril del subnivel «Puente de Bambú» del Mundo 12; sirve como suelo en cualquier nivel de ese tema.",
+   "etiquetas": [
+    "mundo 12",
+    "piso",
+    "terreno",
+    "puente"
+   ],
+   "tamano_px": [
+    144,
+    200
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 4 (pisos y farolillos); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "terreno/suelo_puente_bambu_textura.png",
+   "grupo": "Mundo 12 · terreno",
+   "nombre": "Textura de piso: Puente de Bambú",
+   "descripcion": "Recorte interior sin bordes de la losa de «Puente de Bambú»: troncos de bambú dorado atados con cuerda.",
+   "uso": "Textura para rellenar el suelo del tablero sin líneas entre casillas.",
+   "etiquetas": [
+    "mundo 12",
+    "piso",
+    "textura",
+    "puente"
+   ],
+   "tamano_px": [
+    104,
+    144
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 4 (pisos y farolillos); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "terreno/suelo_puerta_pueblo.png",
+   "grupo": "Mundo 12 · terreno",
+   "nombre": "Piso: Puerta del Pueblo",
+   "descripcion": "Losa cuadrada de suelo visto desde arriba: tierra apisonada con pasto, piedritas y hojas verdes.",
+   "uso": "Piso de un carril del subnivel «Puerta del Pueblo» del Mundo 12; sirve como suelo en cualquier nivel de ese tema.",
+   "etiquetas": [
+    "mundo 12",
+    "piso",
+    "terreno",
+    "puerta"
+   ],
+   "tamano_px": [
+    143,
+    209
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 4 (pisos y farolillos); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "terreno/suelo_puerta_pueblo_textura.png",
+   "grupo": "Mundo 12 · terreno",
+   "nombre": "Textura de piso: Puerta del Pueblo",
+   "descripcion": "Recorte interior sin bordes de la losa de «Puerta del Pueblo»: tierra apisonada con pasto, piedritas y hojas verdes.",
+   "uso": "Textura para rellenar el suelo del tablero sin líneas entre casillas.",
+   "etiquetas": [
+    "mundo 12",
+    "piso",
+    "textura",
+    "puerta"
+   ],
+   "tamano_px": [
+    103,
+    151
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 4 (pisos y farolillos); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "terreno/suelo_templo_ruinas.png",
+   "grupo": "Mundo 12 · terreno",
+   "nombre": "Piso: Templo en Ruinas",
+   "descripcion": "Losa cuadrada de suelo visto desde arriba: losas de piedra con rombos dorados y musgo.",
+   "uso": "Piso de un carril del subnivel «Templo en Ruinas» del Mundo 12; sirve como suelo en cualquier nivel de ese tema.",
+   "etiquetas": [
+    "mundo 12",
+    "piso",
+    "terreno",
+    "templo"
+   ],
+   "tamano_px": [
+    137,
+    225
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 4 (pisos y farolillos); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "terreno/suelo_templo_ruinas_textura.png",
+   "grupo": "Mundo 12 · terreno",
+   "nombre": "Textura de piso: Templo en Ruinas",
+   "descripcion": "Recorte interior sin bordes de la losa de «Templo en Ruinas»: losas de piedra con rombos dorados y musgo.",
+   "uso": "Textura para rellenar el suelo del tablero sin líneas entre casillas.",
+   "etiquetas": [
+    "mundo 12",
+    "piso",
+    "textura",
+    "templo"
+   ],
+   "tamano_px": [
+    99,
+    162
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 4 (pisos y farolillos); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "trampas/barril_puas.png",
+   "grupo": "Mundo 12 · trampas",
+   "nombre": "Barril de púas",
+   "descripcion": "Barril de madera con púas de acero y base con hierros.",
+   "uso": "Trampa de gran daño del Mundo 12.",
+   "etiquetas": [
+    "mundo 12",
+    "trampa",
+    "barril"
+   ],
+   "tamano_px": [
+    96,
+    81
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 8 (torres, trampas y muros); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "trampas/estacas_bambu.png",
+   "grupo": "Mundo 12 · trampas",
+   "nombre": "Estacas de bambú",
+   "descripcion": "Cinco estacas de bambú verde con punta afilada atadas con cuerda sobre una base de madera.",
+   "uso": "Trampa básica del Mundo 12.",
+   "etiquetas": [
+    "mundo 12",
+    "trampa",
+    "bambu"
+   ],
+   "tamano_px": [
+    108,
+    115
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 8 (torres, trampas y muros); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "trampas/losa_lava.png",
+   "grupo": "Mundo 12 · trampas",
+   "nombre": "Losa de lava",
+   "descripcion": "Losa de piedra con un símbolo rojo rodeada de lava brillante.",
+   "uso": "Trampa o plataforma de fuego; sin usar aún.",
+   "etiquetas": [
+    "mundo 12",
+    "trampa",
+    "lava"
+   ],
+   "tamano_px": [
+    119,
+    63
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 8 (torres, trampas y muros); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "por definir"
+  },
+  {
+   "ruta": "trampas/mazo_colgante.png",
+   "grupo": "Mundo 12 · trampas",
+   "nombre": "Mazo colgante",
+   "descripcion": "Bola de hierro con púas colgando de un marco de madera.",
+   "uso": "Trampa mítica de golpe enorme del Mundo 12.",
+   "etiquetas": [
+    "mundo 12",
+    "trampa",
+    "mazo"
+   ],
+   "tamano_px": [
+    118,
+    95
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 8 (torres, trampas y muros); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "trampas/pinchos_hilera.png",
+   "grupo": "Mundo 12 · trampas",
+   "nombre": "Hilera de pinchos",
+   "descripcion": "Fila de cinco pinchos de acero sobre una placa de madera.",
+   "uso": "Trampa o peligro de suelo; sin usar aún.",
+   "etiquetas": [
+    "mundo 12",
+    "trampa",
+    "pinchos"
+   ],
+   "tamano_px": [
+    130,
+    81
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 8 (torres, trampas y muros); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "por definir"
+  },
+  {
+   "ruta": "trampas/sierra.png",
+   "grupo": "Mundo 12 · trampas",
+   "nombre": "Sierra circular",
+   "descripcion": "Sierra circular con centro rojo montada en un marco de madera.",
+   "uso": "Trampa que daña muchas veces del Mundo 12.",
+   "etiquetas": [
+    "mundo 12",
+    "trampa",
+    "sierra"
+   ],
+   "tamano_px": [
+    90,
+    103
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 8 (torres, trampas y muros); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "trampas/trampa_pinchos.png",
+   "grupo": "Mundo 12 · trampas",
+   "nombre": "Trampa de pinchos",
+   "descripcion": "Placa de madera con cuatro grandes pinchos de acero.",
+   "uso": "Trampa de daño medio del Mundo 12.",
+   "etiquetas": [
+    "mundo 12",
+    "trampa",
+    "pinchos"
+   ],
+   "tamano_px": [
+    116,
+    81
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 8 (torres, trampas y muros); recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  }
+ ]
+}
