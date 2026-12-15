@@ -15,56 +15,71 @@
 <meta name="theme-color" content="#161a3a"><link rel="manifest" href="manifest.json">
 <title>Mundo 12 · Defensa de la Aldea · NINJA X</title>
 <style>
-:root{color-scheme:dark;--gold:#ffc247;--jade:#3fb68b;--bermellon:#e2452d;--papel:#f6e8c8;--noche:#161a3a;--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px)}
+:root{color-scheme:dark;--gold:#ffc247;--jade:#3fb68b;--bermellon:#e2452d;--papel:#f6e8c8;--noche:#161a3a;--madera:#3a2616;--wder:clamp(170px,26vw,300px);--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px)}
 *{box-sizing:border-box}html,body{margin:0;height:100%;background:#0d1028;color:var(--papel);font-family:"Trebuchet MS",system-ui,sans-serif;overflow:hidden;touch-action:none;user-select:none;-webkit-tap-highlight-color:transparent}
 button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}:focus-visible{outline:3px solid var(--gold);outline-offset:2px}.oculto{display:none!important}
-#juego{position:fixed;inset:0;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);padding:var(--st) var(--sr) var(--sb) var(--sl)}
-#top{grid-column:1/3;display:flex;align-items:center;gap:8px;padding:6px 10px;min-width:0;overflow:hidden;background:linear-gradient(#0d1028,#0d102800)}
-.bt{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid #ffffff55;background:#161a3acc;font-size:18px;padding:0}
-#tit{flex:1;min-width:0;font-weight:800;font-size:clamp(13px,3vw,18px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#tit small{display:block;font-weight:600;font-size:.72em;color:#ffe0a8}
-.stat{flex:none;background:#161a3acc;border:1px solid #ffffff44;border-radius:12px;padding:2px 10px;text-align:center;line-height:1.15;min-width:58px}.stat small{display:block;font-size:10px;color:#cfd3f0}.stat b{font-size:clamp(16px,3.6vw,21px);color:var(--gold)}
-#tab{position:relative;min-width:0;min-height:0;padding:0 6px 6px 10px}#cv{width:100%;height:100%;display:block;touch-action:none;border-radius:16px}
-#panel{touch-action:pan-y;display:flex;flex-direction:column;gap:6px;padding:0 10px 8px 4px;min-height:0;overflow:auto}
-#q{background:linear-gradient(#2b2f66,#1b1e45);border:2px solid #ffc24799;border-radius:16px;padding:6px 10px;text-align:center}
-#q small{display:block;font-size:11px;color:#ffe0a8}#qt{font-size:clamp(22px,5.4vw,34px);font-weight:900;letter-spacing:.03em;margin:1px 0 5px}
-#ops{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.op{font-weight:900;font-size:clamp(19px,4.6vw,28px);padding:8px 0;border:0;border-radius:12px;background:linear-gradient(#ffd97a,#ffa63a);color:#3a2000;box-shadow:0 4px 0 #a8620f}.op:active{transform:translateY(3px);box-shadow:0 1px 0 #a8620f}
-.op.mal{background:#4a4f86;color:#ffffff88;box-shadow:none;animation:tiembla .3s}.op.bien{background:linear-gradient(#9af0c6,#3fb68b);box-shadow:0 4px 0 #1f7a58}
-@keyframes tiembla{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
-#tabs{display:flex;gap:4px}.tb{flex:1;padding:4px 2px;border-radius:10px;border:1.5px solid #ffffff33;background:#1b1e45;font-weight:800;font-size:12px}.tb.sel{background:#2b2f66;border-color:var(--gold);color:var(--gold)}
-#tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:5px}
-.tl{position:relative;display:flex;align-items:flex-end;justify-content:center;height:48px;padding:2px 2px 3px;border-radius:10px;border:2px solid var(--tc,#fff3);background:#1b1e45;overflow:hidden;font-size:22px;line-height:1}
+/* Distribución tipo «jardín»: tablero grande a la izquierda con las cartas de defensa arriba; a la derecha, botones, vidas y el cartel de la pregunta */
+#juego{position:fixed;inset:0;display:grid;grid-template-columns:minmax(0,1fr) var(--wder);grid-template-rows:auto minmax(0,1fr);grid-template-areas:"izq top" "izq q";padding:var(--st) var(--sr) var(--sb) var(--sl);background:#0d1028}
+#izq{grid-area:izq;display:flex;flex-direction:column;min-width:0;min-height:0}
+#tab{position:relative;flex:1;min-height:0;min-width:0;overflow:hidden;border-radius:0 0 0 14px}#cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#aviso{position:absolute;left:8px;bottom:6px;max-width:80%;padding:4px 10px;border-radius:12px;background:#0b0d24d9;border:1px solid #ffc24777;font-size:12px;line-height:1.25;color:#ffe9b8;pointer-events:none;opacity:0;transition:opacity .25s}#aviso.on{opacity:1}
+/* banco de cartas (como el banco de semillas) */
+#bank{display:flex;align-items:center;gap:6px;padding:4px 6px;background:linear-gradient(#4a3320,#2f1f12);border-bottom:3px solid #7a5530;box-shadow:0 3px 8px #0008;min-width:0}
+#chip{flex:none;display:flex;align-items:center;gap:5px;padding:2px 9px 2px 5px;border-radius:14px;background:#120c06;border:2px solid var(--gold);min-width:66px}
+#chip .orbe{width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 9%,#b9f7d8 28%,#3fb68b 62%,#ffc247 100%);box-shadow:0 0 8px #9af0c6aa}
+#chip b{font-size:22px;line-height:1;color:#ffe08a}
+#tabs{flex:none;display:flex;flex-direction:column;gap:3px}.tb{width:30px;height:21px;padding:0;border-radius:7px;border:1.5px solid #ffffff33;background:#120c06;font-size:12px;line-height:1}.tb.sel{background:#6b4a26;border-color:var(--gold)}
+#tools{flex:1;min-width:0;display:flex;gap:5px;overflow-x:auto;overflow-y:hidden;padding:2px 1px 3px;scrollbar-width:none;touch-action:pan-x;scroll-snap-type:x proximity}#tools::-webkit-scrollbar{display:none}
+.tl{flex:none;scroll-snap-align:start;position:relative;display:flex;align-items:center;justify-content:center;width:54px;height:60px;padding:2px 2px 14px;border-radius:9px;border:2.5px solid var(--tc,#fff3);background:linear-gradient(#2d2a58,#1a1838);overflow:hidden;font-size:22px;line-height:1}
 .tl img{max-height:40px;max-width:100%;width:auto;object-fit:contain}
-.tl .co{position:absolute;top:1px;right:3px;font-size:11px;color:#ffe08a;font-weight:900;text-shadow:0 1px 2px #000,0 0 3px #000}
-.tl .rc{position:absolute;left:0;right:0;bottom:0;background:#000b;height:0;pointer-events:none}
-.tl .lk{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#0c0e26d9;font-size:11px;font-weight:800;font-style:normal;text-align:center;line-height:1.15}
-.tl.sel{box-shadow:0 0 0 3px #ffc24766;background:#2b2f66}.tl.no{opacity:.5}
-#aviso{font-size:12px;color:#cfd3f0;text-align:center;min-height:2.4em;line-height:1.25}
+.tl .co{position:absolute;bottom:0;left:0;right:0;text-align:center;padding:1px 0;font-size:12px;font-weight:900;color:#ffe08a;background:#000a;text-shadow:0 1px 2px #000}
+.tl .rc{position:absolute;left:0;right:0;top:0;background:#000b;height:0;pointer-events:none}
+.tl .lk{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#0c0e26e0;font-size:11px;font-weight:800;font-style:normal;text-align:center;line-height:1.15}
+.tl.sel{box-shadow:0 0 0 3px #ffc247aa,0 0 12px #ffc24777;transform:translateY(-2px)}.tl.no{filter:saturate(.4) brightness(.8)}
+/* botones, vidas y avance de oleadas */
+#top{grid-area:top;display:flex;flex-direction:column;gap:6px;padding:6px 8px 0 6px;min-width:0}
+.btns{display:flex;gap:6px}.bt{flex:1;min-width:0;height:36px;border-radius:12px;border:1.5px solid #ffffff44;background:#161a3acc;font-size:16px;padding:0}
+#info{display:flex;align-items:stretch;gap:6px}.stat{flex:none;background:#161a3acc;border:1px solid #ffffff44;border-radius:12px;padding:1px 8px;text-align:center;line-height:1.1}.stat small{display:block;font-size:9px;color:#cfd3f0}.stat b{font-size:16px;color:var(--gold)}
+#oleada{position:relative;flex:1;min-width:0;border-radius:12px;border:1px solid #ffffff44;background:#161a3acc;overflow:hidden;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px}
+#oleada i{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,#b3281a,#ff6a3d);opacity:.85;transition:width .3s}#oleada span{position:relative;text-shadow:0 1px 3px #000}
+#tit{display:none;font-weight:800;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+/* cartel de la pregunta: pergamino con respuestas grandes */
+#q{grid-area:q;margin:6px 8px 8px 6px;padding:8px 10px;border-radius:16px;background:linear-gradient(#f8ecd0,#e6cd9a);border:3px solid #8a5a2b;box-shadow:0 4px 0 #5a3a1a,0 8px 14px #0007;color:#3a2000;text-align:center;display:flex;flex-direction:column;justify-content:center;min-height:0;overflow:auto;touch-action:pan-y}
+#q small{display:block;font-size:11px;color:#7a5a2b;font-weight:700}#qt{font-size:clamp(26px,3.4vw,40px);font-weight:900;letter-spacing:.03em;margin:2px 0 8px;color:#2a1600}
+#ops{display:grid;grid-template-columns:1fr;gap:8px}
+.op{font-weight:900;font-size:clamp(22px,3vw,30px);min-height:46px;padding:6px 0;border:0;border-radius:12px;background:linear-gradient(#ffd97a,#ffa63a);color:#3a2000;box-shadow:0 4px 0 #a8620f}.op:active{transform:translateY(3px);box-shadow:0 1px 0 #a8620f}
+.op.mal{background:#b9a98a;color:#fff9;box-shadow:none;animation:tiembla .3s}.op.bien{background:linear-gradient(#9af0c6,#3fb68b);box-shadow:0 4px 0 #1f7a58}
+@keyframes tiembla{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 .vel{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:12px;background:#0a0c1ee6}
 .pop{animation:pop .6s cubic-bezier(.2,1.6,.4,1) both}@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
 .tarj{width:min(620px,100%);max-height:100%;overflow:auto;background:linear-gradient(#2b2f66,#161a3a);border:2px solid #ffc24799;border-radius:22px;padding:16px 18px;text-align:center}
 .tarj h2{margin:0 0 6px;color:var(--gold);font-size:clamp(22px,5vw,32px)}.tarj p{margin:4px 0 10px;color:#cfd3f0}
 .btn{display:inline-block;font-weight:800;font-size:clamp(15px,3.6vw,19px);padding:10px 22px;border:0;border-radius:14px;background:linear-gradient(#ffd97a,#ffa63a);color:#3a2000;box-shadow:0 5px 0 #a8620f;margin:5px}
 .btn.gris{background:linear-gradient(#5b5f9a,#3a3d6e);color:var(--papel);box-shadow:0 5px 0 #20224a}
-#lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-top:8px}
+#lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:8px}
 .nv{text-align:left;padding:10px 12px;border-radius:16px;border:2px solid #ffffff33;background:#1b1e45}.nv b{color:var(--gold);display:block}.nv small{color:#cfd3f0;display:block}.nv .es{letter-spacing:2px;color:var(--gold);margin-top:2px}
 #prog{font-size:13px;color:#ffe0a8}
-#msg{position:fixed;left:50%;top:22%;transform:translateX(-50%);z-index:15;padding:8px 18px;border-radius:14px;background:#161a3aee;border:1.5px solid #ffc247aa;font-weight:800;opacity:0;transition:opacity .2s;pointer-events:none}#msg.on{opacity:1}
-@media (orientation:portrait){#juego{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr)}#top{grid-column:1;gap:5px;padding:4px 6px}.bt{width:34px;height:34px;font-size:15px}.stat{padding:1px 7px;min-width:44px}.stat b{font-size:16px}#tit small{display:none}#tit{font-size:13px}#panel{padding:0 8px 8px}#tab{padding:0 4px 4px 6px}}
-@media (max-height:520px) and (orientation:landscape){#top{padding:3px 8px;gap:6px}.bt{width:30px;height:30px;font-size:13px}.stat{padding:0 8px;min-width:46px}.stat small{font-size:9px}.stat b{font-size:15px}#tit small{display:none}#tit{font-size:13px}#panel{gap:4px;padding:0 8px 4px 2px}#q{padding:3px 8px}#q small{font-size:10px}#qt{font-size:20px;margin:0 0 3px}.op{padding:4px 0;font-size:19px}.tb{padding:2px;font-size:11px}.tl{height:38px}.tl img{max-height:30px}#aviso{font-size:11px;min-height:2.2em}}
+#msg{position:fixed;left:50%;top:22%;transform:translateX(-50%);z-index:15;padding:8px 18px;border-radius:14px;background:#161a3aee;border:1.5px solid #ffc247aa;font-weight:800;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw;text-align:center}#msg.on{opacity:1}
+/* teléfonos en horizontal con poca altura: todo más compacto */
+@media (max-height:460px) and (orientation:landscape){:root{--wder:clamp(150px,25vw,240px)}#bank{padding:3px 5px;gap:5px}#chip{min-width:58px}#chip b{font-size:19px}#chip .orbe{width:20px;height:20px}.tl{width:46px;height:52px;padding-bottom:12px}.tl img{max-height:34px}.tl .co{font-size:11px}.tb{width:26px;height:18px;font-size:10px}#top{gap:4px;padding-top:4px}.bt{height:30px;font-size:14px}.stat small{display:none}#q{margin:4px 6px 6px 4px;padding:5px 8px}#q small{font-size:10px}#qt{font-size:22px;margin:0 0 4px}.op{min-height:38px;font-size:22px;padding:3px 0}#ops{gap:5px}}
+@media (max-height:300px) and (orientation:landscape){#bank{padding:2px 4px;gap:4px}#chip{min-width:50px;padding:1px 7px 1px 4px}#chip b{font-size:17px}#chip .orbe{width:17px;height:17px}.tl{width:38px;height:42px;padding-bottom:10px;border-width:2px}.tl img{max-height:28px}.tl .co{font-size:10px}.tb{width:22px;height:15px;font-size:9px}#tabs{gap:2px}.bt{height:26px;font-size:12px}#info{gap:4px}.stat{padding:0 6px}.stat b{font-size:13px}#oleada{font-size:11px}#q{margin:3px 5px 4px 3px;padding:3px 6px}#qt{font-size:19px;margin:0 0 2px}#q small{display:none}.op{min-height:32px;font-size:19px;padding:2px 0}#ops{gap:4px}}
+/* vertical: arriba botones, luego cartas y tablero, abajo el cartel con las 3 respuestas en fila */
+@media (orientation:portrait){#juego{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);grid-template-areas:"top" "izq" "q"}#top{flex-direction:row;align-items:center;padding:4px 6px;gap:6px}.btns{flex:none}.bt{flex:none;width:34px;height:32px;font-size:14px}#tit{display:block;flex:1}#info{flex:none}#oleada{width:78px;flex:none}#tab{flex:none;border-radius:0}#q{margin:6px 8px 8px}#ops{grid-template-columns:repeat(3,1fr)}#qt{font-size:34px;margin-bottom:14px}.op{min-height:78px;font-size:36px;border-radius:16px}#q small{font-size:13px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style></head><body>
 <div id="juego">
- <div id="top"><button class="bt" id="bSalir" aria-label="Salir al selector de mundos">⬅</button><button class="bt" id="bMapa" aria-label="Elegir subnivel">🗺</button>
-  <div id="tit">Mundo 12 · Defensa de la Aldea<small id="sub"></small></div>
-  <div class="stat"><small>Vidas</small><b id="vi">3</b></div><div class="stat"><small>Chi</small><b id="chi">0</b></div><div class="stat"><small>Enemigos</small><b id="oni">0</b></div>
-  <button class="bt" id="bFull" aria-label="Pantalla completa">⛶</button><button class="bt" id="bPausa" aria-label="Pausa">⏸</button></div>
- <div id="tab"><canvas id="cv"></canvas></div>
- <div id="panel">
-  <div id="q"><small id="qs">Resuelve para ganar Chi</small><div id="qt">—</div><div id="ops"></div></div>
-  <div id="tabs"><button class="tb sel" data-c="defensa">Defensas</button><button class="tb" data-c="trampa">Trampas</button><button class="tb" data-c="poder">Poderes</button></div>
-  <div id="tools"></div><div id="aviso"></div>
+ <div id="top">
+  <div class="btns"><button class="bt" id="bSalir" aria-label="Salir al selector de mundos">⬅</button><button class="bt" id="bMapa" aria-label="Elegir subnivel">🗺</button><button class="bt" id="bFull" aria-label="Pantalla completa">⛶</button><button class="bt" id="bPausa" aria-label="Pausa">⏸</button></div>
+  <div id="tit"><small id="sub"></small></div>
+  <div id="info"><div class="stat"><small>Vidas</small><b id="vi">❤❤❤</b></div><div id="oleada" aria-label="Enemigos derrotados"><i id="olBar"></i><span>👹 <b id="oni" style="font-weight:800">0/0</b></span></div></div>
  </div>
+ <div id="izq">
+  <div id="bank"><div id="chip" aria-label="Chi"><i class="orbe"></i><b id="chi">0</b></div>
+   <div id="tabs"><button class="tb sel" data-c="defensa" aria-label="Defensas">⚔</button><button class="tb" data-c="trampa" aria-label="Trampas">⚠</button><button class="tb" data-c="poder" aria-label="Poderes">✨</button></div>
+   <div id="tools"></div></div>
+  <div id="tab"><canvas id="cv"></canvas><div id="aviso"></div></div>
+ </div>
+ <div id="q"><small id="qs">Resuelve para ganar Chi</small><div id="qt">—</div><div id="ops"></div></div>
 </div>
 <div id="msg" role="status" aria-live="polite"></div>
 <div id="mapa" class="vel oculto"><div class="tarj"><h2>Defensa de la Aldea</h2><p>Los enemigos atacan por 5 caminos. Resuelve cada operación para ganar Chi y colocar defensas. Sin límite de tiempo para responder. Con más estrellas desbloqueas defensas más poderosas.</p><div id="prog"></div><div id="lista"></div><button class="btn gris oculto" id="mVolver">Volver a la partida</button></div></div>
@@ -98,10 +113,10 @@ const url=nm=>AR.RUTAS[nm]?AR.BASE+AR.RUTAS[nm]:'';
 const EMO={defensa:'⚔',trampa:'⚠',poder:'✨'};
 
 /* ---------- Estado ---------- */
-let intro=0,banner=null,salidas=[],reloj=0,shake=0,apag=[0,0,0,0,0],parts=A.crearPart(18),P=null,herr='arquero',tab='defensa',pausa=false,evs=[],fx=[],pose={},ultimo=0,tUI=0,medida={x:0,y:0,c:40};
+let hover=null,intro=0,banner=null,salidas=[],reloj=0,shake=0,apag=[0,0,0,0,0],parts=A.crearPart(18),P=null,herr='arquero',tab='defensa',pausa=false,evs=[],fx=[],pose={},ultimo=0,tUI=0,medida={x:0,y:0,c:40};
 const cv=$('cv'),cx=cv.getContext('2d');
 function toast(t,ms){const m=$('msg');m.textContent=t;m.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>m.classList.remove('on'),ms||1200);}
-function aviso(t){$('aviso').textContent=t||'';}
+let avisoH=0;function aviso(t){const a=$('aviso');a.textContent=t||'';a.classList.toggle('on',!!t);clearTimeout(avisoH);if(t)avisoH=setTimeout(()=>a.classList.remove('on'),5000);}
 
 function precargar(i){const N=L.NIVELES[i],s=V.AMBIENTES[i];[...N.mezcla,N.jefe?'jefe':null].filter(Boolean).forEach(t=>{const v=V.ENE_ARTE[t];[v.a,v.b,v.atk,v.hit,v.die].filter(Boolean).forEach(img);});
  ['horizonte_'+s,'suelo_'+s+'_textura','farolillo_encendido','farolillo_apagado','luna_llena','nubes_atardecer','kunai_sakura'].forEach(img);}
@@ -112,7 +127,7 @@ function empezar(i){if(!pedidaFull){pedidaFull=true;pantalla(false);}if(window.i
  if(!desb(herr))herr='arquero';
  $('mapa').classList.add('oculto');$('fin').classList.add('oculto');$('sub').textContent='Subnivel '+(i+1)+' · '+P.nivel.nombre;
  guardar(n=>{n.intentos=(n.intentos||0)+1;n.ultimo=i;});pintarPregunta();hud();herramientas();infoDef(herr);}
-function hud(){$('vi').textContent='❤'.repeat(Math.max(0,P.vidas))||'—';$('chi').textContent=Math.floor(P.chi);$('oni').textContent=(P.matados)+'/'+P.total;}
+function hud(){$('vi').textContent='❤'.repeat(Math.max(0,P.vidas))||'—';$('chi').textContent=Math.floor(P.chi);$('oni').textContent=(P.matados)+'/'+P.total;$('olBar').style.width=Math.min(100,P.matados/Math.max(1,P.total)*100)+'%';}
 function pintarPregunta(){const Q=P.q;$('qt').textContent=Q.texto;$('qs').textContent=Q.tipo==='mult'?'¿Cuánto es?':Q.tipo==='falta'?'¿Qué número falta?':'¿Cuánto da la división?';
  $('ops').innerHTML='';Q.opts.forEach((v,k)=>{const b=document.createElement('button');b.className='op';b.textContent=v;b.onclick=()=>responder(k,b);$('ops').appendChild(b);});}
 function responder(k,b){if(!P||pausa)return;const r=L.responder(P,k);
@@ -135,14 +150,14 @@ function estadoBotones(){[...$('tools').children].forEach(b=>{const k=b.dataset.
 document.querySelectorAll('.tb').forEach(b=>b.onclick=()=>{tab=b.dataset.c;herramientas();});
 
 /* ---------- Tablero ---------- */
-function ajustar(){const tab=$('tab'),vert=window.innerHeight>window.innerWidth,d=Math.min(2,window.devicePixelRatio||1),J=$('juego').getBoundingClientRect(),topH=$('top').getBoundingClientRect().height;
- let h=vert?0:J.height-topH-(parseFloat(getComputedStyle($('juego')).paddingTop)||0)-(parseFloat(getComputedStyle($('juego')).paddingBottom)||0);
- const top=(vert?J.width:h)<420?1.1:1.55,forma=(COLS+0.9)/(FILAS+top);               // ancho/alto del tablero
- if(vert){tab.style.width='';const w=tab.getBoundingClientRect().width-10;tab.style.height=Math.round(w/forma+4)+'px';}
- else{tab.style.height='';tab.style.width=Math.min(J.width-230,Math.round((h-6)*forma+16))+'px';}
- const r=tab.getBoundingClientRect(),W=Math.max(10,r.width-16),H=Math.max(10,r.height-6);cv.width=W*d;cv.height=H*d;cv.style.width=W+'px';cv.style.height=H+'px';
+function ajustar(){const tab=$('tab'),vert=window.innerHeight>window.innerWidth,d=Math.min(2,window.devicePixelRatio||1);
+ if(vert){const w=$('izq').clientWidth;tab.style.flex='none';tab.style.height=Math.round(w*(FILAS+1.2)/(COLS+0.9))+'px';}else{tab.style.flex='';tab.style.height='';}
+ const r=tab.getBoundingClientRect(),W=Math.max(10,r.width),H=Math.max(10,r.height),top=vert?1.2:(H<200?0.85:H<250?1.0:H<330?1.15:1.45);
+ cv.width=W*d;cv.height=H*d;
  const c=Math.min(cv.width/(COLS+0.9),cv.height/(FILAS+top));medida={c,top,x:(cv.width-c*(COLS+0.9))/2+c*0.9,y:cv.height-c*FILAS-c*0.08};}
 addEventListener('resize',ajustar);addEventListener('orientationchange',()=>setTimeout(ajustar,250));document.addEventListener('fullscreenchange',()=>setTimeout(ajustar,200));
+cv.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'){hover=null;return;}const r=cv.getBoundingClientRect(),k=cv.width/r.width,col=Math.floor(((e.clientX-r.left)*k-medida.x)/medida.c),f=Math.floor(((e.clientY-r.top)*k-medida.y)/medida.c);hover=(f>=0&&f<FILAS&&col>=0&&col<COLS)?{f,c:col}:null;});
+cv.addEventListener('pointerleave',()=>{hover=null;});
 cv.addEventListener('pointerdown',e=>{if(!P||pausa||P.estado!=='jugando')return;const r=cv.getBoundingClientRect(),k=cv.width/r.width;
  const px=(e.clientX-r.left)*k,py=(e.clientY-r.top)*k,col=Math.floor((px-medida.x)/medida.c),fila=Math.floor((py-medida.y)/medida.c);
  if(fila<0||fila>=FILAS||col<0||col>=COLS)return;const d=L.DEF[herr],res=L.colocar(P,herr,fila,col);
@@ -201,22 +216,27 @@ function cartel(c){const W=cv.width,H=cv.height;let txt=null,qq=0;
 
 function fondo(am,X,Y,c,t){const W=cv.width,H=cv.height,s=V.AMBIENTES[P?P.idx:0],lu=am.astro==='luna'?img('luna_llena'):null;
  A.cielo(cx,W,H,am,t,!!lu);
- if(lu){const h=Math.min(1.5,medida.top)*c,w=lu.width*h/lu.height;cx.drawImage(lu,W*0.86-w/2,H*0.02,w,h);}
- else{const nu=img('nubes_atardecer');if(nu){const h=c*1.1,w=nu.width*h/nu.height,x=((t*7)%(W+w*2))-w;cx.globalAlpha=0.9;cx.drawImage(nu,x,H*0.04,w,h);cx.globalAlpha=1;}}
- const hs=img('horizonte_'+s);A.horizonte(cx,am,X,c*COLS,Y,c*1.0,t,!!hs);
- if(hs)[[0.12,0.95,0],[0.5,1.15,1],[0.88,1.0,0]].forEach(p=>{const h=Math.min(1.5,medida.top-0.05)*c*p[1],w=hs.width*h/hs.height;cx.save();cx.translate(X+c*COLS*p[0],Y+4);if(p[2])cx.scale(-1,1);cx.drawImage(hs,-w/2,-h,w,h);cx.restore();});
+ if(lu){const h=Math.min(1.4,medida.top)*c,w=lu.width*h/lu.height;cx.drawImage(lu,W*0.9-w/2,H*0.02,w,h);}
+ else{const nu=img('nubes_atardecer');if(nu){const h=c*1.0,w=nu.width*h/nu.height,x=((t*7)%(W+w*2))-w;cx.globalAlpha=0.9;cx.drawImage(nu,x,H*0.03,w,h);cx.globalAlpha=1;}}
+ const hs=img('horizonte_'+s);A.horizonte(cx,am,0,W,Y,c*1.0,t,!!hs);
+ if(hs){const n=Math.max(3,Math.round(W/(c*3.4)));for(let i=0;i<n;i++){const esc=[0.95,1.12,1.0][i%3],h=Math.min(1.5,medida.top-0.05)*c*esc,w=hs.width*h/hs.height;cx.save();cx.translate((i+0.5)*W/n,Y+4);if(i%2)cx.scale(-1,1);cx.drawImage(hs,-w/2,-h,w,h);cx.restore();}}
  else A.decorado(cx,am,X,c*COLS,Y,c*0.85,t);
- const tx=img('suelo_'+s+'_textura');
- for(let f=0;f<FILAS;f++){for(let k=0;k<COLS;k++){const x=X+k*c,y=Y+f*c;
-   if(tx){if((f+k)%2){cx.save();cx.translate(x+c,y);cx.scale(-1,1);cx.drawImage(tx,0,0,c,c);cx.restore();}else cx.drawImage(tx,x,y,c,c);if(f%2){cx.fillStyle='rgba(0,0,0,.12)';cx.fillRect(x,y,c,c);}}
-   else A.suelo(cx,am,x,y,c,f,k,t);}
-  if(P){if(P.lentos[f]>0){cx.fillStyle='#9fb4ff44';cx.fillRect(X,Y+f*c,c*COLS,c);}
-   if(P.fuego[f]>0){cx.fillStyle='rgba(255,'+Math.round(110+40*Math.sin(t*9))+',30,.28)';cx.fillRect(X,Y+f*c,c*COLS,c);}
-   if(P.hielo[f]>0){cx.fillStyle='rgba(140,215,255,.32)';cx.fillRect(X,Y+f*c,c*COLS,c);}}
+ /* Jardín: el piso sigue hasta los bordes de la pantalla; solo las 9 columnas centrales son jugables (las de afuera se oscurecen) */
+ const tx=img('suelo_'+s+'_textura'),k0=Math.floor(-X/c),k1=Math.ceil((W-X)/c);
+ for(let f=0;f<FILAS;f++){for(let k=k0;k<k1;k++){const x=X+k*c,y=Y+f*c,dentro=k>=0&&k<COLS;
+   cx.fillStyle=(f+k)%2?am.suelo[0]:am.suelo[1];cx.fillRect(x,y,c+1,c+1);
+   if(tx){cx.globalAlpha=0.62;if((f+k)%2){cx.save();cx.translate(x+c,y);cx.scale(-1,1);cx.drawImage(tx,0,0,c+1,c+1);cx.restore();}else cx.drawImage(tx,x,y,c+1,c+1);cx.globalAlpha=1;}
+   else A.suelo(cx,am,x,y,c,f,k,t);
+   cx.fillStyle=(f+k)%2?'rgba(0,0,0,.14)':'rgba(255,255,255,.05)';cx.fillRect(x,y,c+1,c+1);
+   if(!dentro){cx.fillStyle='rgba(6,8,24,.42)';cx.fillRect(x,y,c+1,c+1);}}
+  if(P){const L0=X,AN=c*COLS;if(P.lentos[f]>0){cx.fillStyle='#9fb4ff44';cx.fillRect(L0,Y+f*c,AN,c);}
+   if(P.fuego[f]>0){cx.fillStyle='rgba(255,'+Math.round(110+40*Math.sin(t*9))+',30,.28)';cx.fillRect(L0,Y+f*c,AN,c);}
+   if(P.hielo[f]>0){cx.fillStyle='rgba(140,215,255,.32)';cx.fillRect(L0,Y+f*c,AN,c);}}
   const fa=img(apag[f]?'farolillo_apagado':'farolillo_encendido');
   if(fa){const h=c*1.12,w=fa.width*h/fa.height;cx.drawImage(fa,X-c*0.5-w/2+c*0.05,Y+(f+0.98)*c-h,w,h);}else A.farolillo(cx,X-c*0.45,Y+(f+0.5)*c,c*0.8,!apag[f],t);}
- cx.strokeStyle='#ffffff14';cx.lineWidth=1;for(let k=0;k<=COLS;k++){cx.beginPath();cx.moveTo(X+k*c,Y);cx.lineTo(X+k*c,Y+FILAS*c);cx.stroke();}
- for(let f=0;f<=FILAS;f++){cx.beginPath();cx.moveTo(X,Y+f*c);cx.lineTo(X+COLS*c,Y+f*c);cx.stroke();}}
+ cx.strokeStyle='#ffffff18';cx.lineWidth=1;for(let k=0;k<=COLS;k++){cx.beginPath();cx.moveTo(X+k*c,Y);cx.lineTo(X+k*c,Y+FILAS*c);cx.stroke();}
+ for(let f=0;f<=FILAS;f++){cx.beginPath();cx.moveTo(X,Y+f*c);cx.lineTo(X+COLS*c,Y+f*c);cx.stroke();}
+ if(hover&&P&&P.estado==='jugando'&&L.DEF[herr].tipo!=='inst'){const ok=!P.defensores.some(d=>d.fila===hover.f&&d.col===hover.c)&&hover.c<=COLS-3;cx.fillStyle=ok?'rgba(120,255,170,.28)':'rgba(255,80,80,.25)';cx.fillRect(X+hover.c*c,Y+hover.f*c,c,c);}}
 
 function dibujarFx(X,Y,c){fx=fx.filter(f=>f.v>0);fx.forEach(f=>{const qq=f.vm?1-f.v/f.vm:0,ky=Y+(f.fila+0.52)*c;
  if(f.t==='proy'){const px=X+(f.x0+(f.x1-f.x0)*qq)*c;
