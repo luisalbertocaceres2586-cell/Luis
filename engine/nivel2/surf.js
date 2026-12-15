@@ -714,7 +714,25 @@
       cx.restore();
     }
     // primer plano: bajo el último carril, marcas grandes que pasan más rápido (paralaje) para dar profundidad
+    // siluetas grandes y oscuras en el borde inferior (profundidad): usan la decoración del banco teñida y se mueven más rápido que la pista
+    const SIL_AMB = { dunas: ['deco_cactus_floridos', 'deco_rocas_naranjas', 'deco_palmera_cocos'], mina: ['deco_cristales_azul_morado', 'deco_barril_caja_bolsa'], templo: ['deco_columna_enredadera', 'deco_muro_piedra_morada'] }, SIL = {};
+    function silueta(id) {
+      if (SIL[id]) return SIL[id]; const m = img(id, 0); if (!m || !m.complete || !m.naturalWidth) return null;
+      const c = document.createElement('canvas'); c.width = m.naturalWidth; c.height = m.naturalHeight; const g = c.getContext('2d');
+      g.drawImage(m, 0, 0); g.globalCompositeOperation = 'source-atop'; g.fillStyle = 'rgba(22,8,34,.66)'; g.fillRect(0, 0, c.width, c.height); return (SIL[id] = c);
+    }
+    function siluetasPrimerPlano(cam) {
+      const ids = SIL_AMB[S.amb]; if (!ids) return; const par = 1.55, paso = 760, c2 = cam * par;
+      cx.save(); cx.globalAlpha = .88;
+      for (let i = Math.floor((c2 - 320) / paso); i * paso < c2 + W + 320; i++) {
+        const h = hashN(i, 91), c = silueta(ids[Math.floor(hashN(i, 92) * ids.length)]); if (!c || h < .22) continue;
+        const alto = 150 + h * 70, w = c.width * alto / c.height, x = i * paso + h * 260 - c2;
+        cx.drawImage(c, x - w / 2, H - alto * .4, w, alto);
+      }
+      cx.restore();
+    }
     function primerPlano(cam) {
+      siluetasPrimerPlano(cam);
       const amb = S.amb, ai = amb === 'dunas' ? 1 : amb === 'mina' ? 2 : amb === 'cielo' ? 3 : 4, par = 1.45, paso = 84, c2 = cam * par;
       cx.save(); cx.lineCap = 'round';
       for (let i = Math.floor(c2 / paso) - 1; i * paso < c2 + W + paso; i++) {
