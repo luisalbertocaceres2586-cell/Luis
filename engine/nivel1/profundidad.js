@@ -427,6 +427,9 @@
       // Decorado y torii
       const D = k.DECO; if (D) S.N.deco.forEach(d => {
         if (d.capa !== 'atras' || d.techo || d.x < cam - 300 || d.x > cam + W + 300) return; const q = D[d.tipo]; if (!q || /cielo|nube|luz/.test(d.tipo)) return;
+        if (d.roto) return;   // ya no existe: tampoco su sombra
+        const z = window.N1des && window.N1des.sombraDeco ? window.N1des.sombraDeco(d) : null;   // los que se rompen: la sombra sigue su tamaño
+        if (z) { sombra(d.x - cam, G + 6, z.rx, 8, z.a); return; }
         sombra(d.x - cam, G + 6, q[1] * .42, 8, .3);
       });
       S.ckp.forEach(c => { if (c.x < cam - 300 || c.x > cam + W + 300) return; sombra(c.x - cam, G + 7, c.zona === 'cueva' ? 70 : 96, 9, .34); });
@@ -434,5 +437,7 @@
     } catch (e) { E.dead = true; if (root.console) console.warn('N1prof.sombras desactivado:', e); }
   }
 
-  root.N1prof = { bosque, cueva, desierto, frente, sombras, sombraHeroe, _estado: () => E, _desactivar: () => { E.dead = true; }, _activar: () => { E.dead = false; E.S = null; E.lite = false; E.lento = 0; E.avg = 16.7; } };
+  /** Sombra suave del mismo estilo que las demás (para objetos que dibujan otros módulos: carreta, cajas). false si está desactivada. */
+  function sombraSuave(x, y, rx, ry, a, desvio) { if (E.dead) return false; try { sombra(x, y, rx, ry, a, desvio); return true; } catch (e) { return false; } }
+  root.N1prof = { bosque, cueva, desierto, frente, sombras, sombraHeroe, sombraSuave, _estado: () => E, _desactivar: () => { E.dead = true; }, _activar: () => { E.dead = false; E.S = null; E.lite = false; E.lento = 0; E.avg = 16.7; } };
 })(typeof window !== 'undefined' ? window : globalThis);
