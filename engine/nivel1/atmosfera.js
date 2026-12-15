@@ -72,7 +72,7 @@
     A.paso = function (dt) {
       const s = S(); if (!s || !s.N || s.nivel2) return; A.t += dt; const h = s.h, W = core.W;
       const viento = core.viento ? core.viento(h.x, A.t) - .3 : 0;
-      [['cueva', 300], ['templo', 300]].forEach(([tipo, margen]) => {
+      [['cueva', 300], ['templo', 300]].forEach(([tipo, margen0]) => { const margen = +margen0;
         const z = zona(s, tipo), dentro = z && h.x > z.x0 - margen && h.x < z.x1 + margen;
         A.K[tipo] += ((dentro ? 1 : 0) - A.K[tipo]) * Math.min(1, dt * (dentro ? 1.6 : 2.4));
         if (A.K[tipo] < .01) A.K[tipo] = 0;

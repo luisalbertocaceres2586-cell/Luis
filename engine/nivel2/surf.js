@@ -119,7 +119,7 @@
     const jefeActual = () => JEFES.find(j => j.id === o.jefe) || JEFES[(completados0 + ganadasSesion) % JEFES.length];
     // fotogramas del personaje corriendo (solo se usan con el vehículo "tabla")
     const SP = kage ? { run: 15, hurt: 6, idle: 6 } : { run: 14, jump: 4, hurt: 5, sprint: 5, idle: 6 }, IMG = {}, carpeta = 'assets/characters/' + hero + '/';
-    Object.keys(SP).forEach(a => { IMG[a] = []; if (vehiculo !== 'tabla') return; for (let i = 0; i < SP[a]; i++) { const im = new Image(); im.src = carpeta + a + '_' + String(i).padStart(2, '0') + '.png'; IMG[a].push(im); } });
+    Object.keys(SP).forEach(a => { IMG[a] = []; if (vehiculo !== 'tabla' || hero === 'sakura' || (kage && window.ANTAREZ_MANIFEST)) return; for (let i = 0; i < SP[a]; i++) { const im = new Image(); im.src = carpeta + a + '_' + String(i).padStart(2, '0') + '.png'; IMG[a].push(im); } });
     // Antarez (antes Kage): en modo "tabla" se dibuja con los fotogramas nuevos de assets/characters/antarez/ (manifiesto ANTAREZ_MANIFEST)
     const ANT = kage && vehiculo === 'tabla' && window.ANTAREZ_MANIFEST ? window.ANTAREZ_MANIFEST : null;
     if (ANT) {
@@ -283,7 +283,7 @@
       else if (p.tipo === 'poder_pocion') { if (S.vidas < CONFIG.VIDAS) { S.vidas++; msg('¡POCIÓN! +1 corazón', 1.8); pop('+1 ♥', px, py, '#ff6f8f', 34); } else { S.punt += 100; pop('+100', px, py, '#ffe27a', 30); } }
       else if (p.tipo === 'poder_moneda') { S.punt += 300; msg('¡MONEDA! +300 puntos', 1.8); pop('+300', px, py, '#ffe27a', 34); }
       else if (p.tipo === 'poder_flechas') { S.superSalto = 1; msg('¡SÚPER SALTO! Tu próximo salto llega más alto', 2.2); pop('SÚPER SALTO', px, py, '#8fe3ff', 28); }
-      else if (p.tipo === 'poder_estrella') { S.inv = Math.max(S.inv, 4); msg('¡ESTRELLA! Invencible por 4 s', 2); pop('INVENCIBLE', px, py, '#ffe27a', 30); }
+      else if (p.tipo === 'poder_estrella') { S.estrella = 4; S.inv = Math.max(S.inv, 4); msg('¡ESTRELLA! Invencible por 4 s', 2); pop('INVENCIBLE', px, py, '#ffe27a', 30); }
       else if (p.tipo === 'poder_comodin') { S.comodin = 1; msg('¡COMODÍN! Tacha una respuesta mala', 2.2); pop('COMODÍN', px, py, '#e9a8ff', 30); }
       else if (p.tipo === 'onigiri') { if (S.vidas < CONFIG.VIDAS) { S.vidas++; msg('¡ONIGIRI! +1 corazón', 1.8); pop('+1 ♥', px, py, '#ff6f8f', 34); } else { S.punt += 80; pop('+80', px, py, '#ffe27a', 30); } }
       else { S.punt += 150; pop('+150', px, py, '#ffe27a', 30); }
@@ -492,7 +492,7 @@
     }
     function actualizar(dt) {
       S.t += dt; S.msg.t -= dt; S.inv = Math.max(0, S.inv - dt); S.boost = Math.max(0, S.boost - dt); S.flash = Math.max(0, S.flash - dt);
-      S.shake = Math.max(0, S.shake - dt); S.fade = Math.max(0, S.fade - dt * 1.6); S.qpop = Math.max(0, S.qpop - dt); S.medidor = Math.max(0, S.medidor - dt * 1.5); S.iman = Math.max(0, S.iman - dt);
+      S.shake = Math.max(0, S.shake - dt); S.fade = Math.max(0, S.fade - dt * 1.6); S.qpop = Math.max(0, S.qpop - dt); S.medidor = Math.max(0, S.medidor - dt * 1.5); S.iman = Math.max(0, S.iman - dt); S.estrella = Math.max(0, (S.estrella || 0) - dt);
       if (S.banner) { S.banner.t -= dt; if (S.banner.t <= 0) S.banner = null; }
       if (S.zorro.t > 0) S.zorro.t -= dt;
       if (S.caido > 0) {
@@ -714,7 +714,25 @@
       cx.restore();
     }
     // primer plano: bajo el último carril, marcas grandes que pasan más rápido (paralaje) para dar profundidad
+    // siluetas grandes y oscuras en el borde inferior (profundidad): usan la decoración del banco teñida y se mueven más rápido que la pista
+    const SIL_AMB = { dunas: ['deco_cactus_floridos', 'deco_rocas_naranjas', 'deco_palmera_cocos'], mina: ['deco_cristales_azul_morado', 'deco_barril_caja_bolsa'], templo: ['deco_columna_enredadera', 'deco_muro_piedra_morada'] }, SIL = {};
+    function silueta(id) {
+      if (SIL[id]) return SIL[id]; const m = img(id, 0); if (!m || !m.complete || !m.naturalWidth) return null;
+      const c = document.createElement('canvas'); c.width = m.naturalWidth; c.height = m.naturalHeight; const g = c.getContext('2d');
+      g.drawImage(m, 0, 0); g.globalCompositeOperation = 'source-atop'; g.fillStyle = 'rgba(22,8,34,.66)'; g.fillRect(0, 0, c.width, c.height); return (SIL[id] = c);
+    }
+    function siluetasPrimerPlano(cam) {
+      const ids = SIL_AMB[S.amb]; if (!ids) return; const par = 1.55, paso = 760, c2 = cam * par;
+      cx.save(); cx.globalAlpha = .88;
+      for (let i = Math.floor((c2 - 320) / paso); i * paso < c2 + W + 320; i++) {
+        const h = hashN(i, 91), c = silueta(ids[Math.floor(hashN(i, 92) * ids.length)]); if (!c || h < .22) continue;
+        const alto = 150 + h * 70, w = c.width * alto / c.height, x = i * paso + h * 260 - c2;
+        cx.drawImage(c, x - w / 2, H - alto * .4, w, alto);
+      }
+      cx.restore();
+    }
     function primerPlano(cam) {
+      siluetasPrimerPlano(cam);
       const amb = S.amb, ai = amb === 'dunas' ? 1 : amb === 'mina' ? 2 : amb === 'cielo' ? 3 : 4, par = 1.45, paso = 84, c2 = cam * par;
       cx.save(); cx.lineCap = 'round';
       for (let i = Math.floor(c2 / paso) - 1; i * paso < c2 + W + paso; i++) {
@@ -875,6 +893,7 @@
     }
     function heroe() {
       const x = X_H, gy = laneY(S.d, S.ly), y = gy - S.z, ang = Math.atan((hY(S.d + 10) - hY(S.d - 10)) / 20) * .7;
+      const angT = ang + clamp(((S.vuelo ? S.laneF : S.lane) - S.ly) * .1, -.1, .1);   // se inclina hacia donde va al cambiar de carril
       { const k = pkL(S.ly) * ESC_H * (1 - clamp(S.z / 420, 0, .3)), a0 = clamp(.38 - S.z / 380, .08, .38); cx.fillStyle = '#000';
         cx.globalAlpha = a0 * .45; cx.beginPath(); cx.ellipse(x - 4, gy + 5, 56 * k, 10.5 * k, 0, 0, 7); cx.fill();      // penumbra
         cx.globalAlpha = a0; cx.beginPath(); cx.ellipse(x - 4, gy + 5, 40 * k, 7 * k, 0, 0, 7); cx.fill(); cx.globalAlpha = 1; }   // núcleo
@@ -884,15 +903,15 @@
       const parp = S.inv > 0 && Math.floor(S.t * 14) % 2, alfa = parp ? .4 : 1;
       let ok;
       const vehA = vehAct();
-      if (vehA === 'vagoneta') { const e = estadoVeh(), id = vid('vagoneta', e || (S.vz > 160 ? 'rampa' : 'rueda'), 'vagoneta_' + hero + (S.z > 8 ? '_salto' : '_rueda')); ok = spr(id, S.t * 12, x, y + 4, altoV(id, 138), false, alfa, ang); }
+      if (vehA === 'vagoneta') { const e = estadoVeh(), id = vid('vagoneta', e || (S.vz > 160 ? 'rampa' : 'rueda'), 'vagoneta_' + hero + (S.z > 8 ? '_salto' : '_rueda')); ok = spr(id, S.t * 12, x, y + 4, altoV(id, 138), false, alfa, angT); }
       else if (vehA === 'alfombra') {
         const bob = S.z === 0 ? Math.sin(S.t * 5) * 3 : 0, g0 = S.gates.find(g => !g.res && g.ayuda && g.x > S.d && g.x - S.d < 800), giro = Math.abs(S.ly - (S.vuelo ? S.laneF : S.lane)) > .3;
         const e = estadoVeh() || (giro ? 'giro' : S.vz > 160 ? 'sube' : S.vz < -160 ? 'baja' : g0 ? 'senala' : 'planeo'), id = vid('alfombra', e === 'salto' ? (S.vz > 160 ? 'sube' : S.vz < -160 ? 'baja' : 'planeo') : e, 'alfombra_' + hero + '_planeo');
-        ok = spr(id, S.t * 5, x, y - 6 + bob, altoV(id, 122), false, alfa, ang);
+        ok = spr(id, S.t * 5, x, y - 6 + bob, altoV(id, 122), false, alfa, angT);
       }
       else {
-        cx.save(); cx.globalAlpha = alfa; cx.translate(x, y); cx.rotate(ang * .8);
-        const tsk = hero === 'sakura' && tablaId === 'tabla_clasica' && ARTE.tabla_sakura_suelo ? (S.z > 6 ? 'tabla_sakura_salto' : 'tabla_sakura_suelo') : null;
+        cx.save(); cx.globalAlpha = alfa; cx.translate(x, y); cx.rotate(angT * .8);
+        const tsk = hero === 'sakura' && ARTE.tabla_sakura_suelo ? (S.z > 6 ? 'tabla_sakura_salto' : 'tabla_sakura_suelo') : null;   // Sumire rosa trae su tabla en el dibujo (el arte de la Sumire de pelo negro ya no existe)
         if (tsk) ok = spr(tsk, 0, 0, 10, altoV(tsk, 140), false, null, 0);
         else { if (!tablaDib()) { cx.fillStyle = '#7a4a8c'; cx.beginPath(); cx.ellipse(0, 4, 40, 8, 0, 0, 7); cx.fill(); }
           ok = dibujarSprite(); }
@@ -958,8 +977,12 @@
       for (let i = 0; i < CONFIG.GOTAS_X_CORAZON; i++) { const w = (mw - 8) / CONFIG.GOTAS_X_CORAZON; if (i < S.gotas) caja(mx + 30 + i * w, my + 8, w - 2, 10, 4, '#6fd6ff'); }
       if (!spr('gota_agua', 0, mx + 12, my + 28, 30 * pul)) T('💧', mx, my + 20, 20, '#6fd6ff');
       T(S.gotas + '/' + CONFIG.GOTAS_X_CORAZON + ' gotas = ♥', mx + 26, my + 40, 12, '#bfeaff', 'left', 3);
-      let ix = 16; const ic = (id, t) => { if (spr(id, 0, ix + 17, 152, 34)) { if (t) T(Math.ceil(t) + 's', ix + 17, 166, 12, '#fff', 'center', 3); ix += 42; } };
-      if (S.escudo) ic('poder_escarabajo'); if (S.lento > 0) ic('poder_reloj', S.lento); if (S.iman > 0) ic('poder_iman', S.iman); if (S.comodin) ic('poder_comodin');
+      let ix = 16; const ic = (id, t, tmax) => {
+        cx.save(); cx.fillStyle = 'rgba(10,6,30,.55)'; cx.beginPath(); cx.arc(ix + 17, 135, 21, 0, 7); cx.fill();
+        if (t && tmax) { cx.strokeStyle = t < 1.5 ? '#ff9a6b' : '#9be8ff'; cx.lineWidth = 3; cx.lineCap = 'round'; cx.beginPath(); cx.arc(ix + 17, 135, 21, -Math.PI / 2, -Math.PI / 2 + 6.2832 * Math.min(1, t / tmax)); cx.stroke(); }
+        cx.restore();
+        if (spr(id, 0, ix + 17, 152, 34)) { if (t) T(Math.ceil(t) + 's', ix + 17, 170, 12, '#fff', 'center', 3); ix += 46; } };
+      if (S.escudo) ic('poder_escarabajo'); if (S.lento > 0) ic('poder_reloj', S.lento, 6); if (S.iman > 0) ic('poder_iman', S.iman, 7.5); if (S.comodin) ic('poder_comodin'); if (S.boost > 0) ic('poder_botas', S.boost, 5); if (S.estrella > 0) ic('poder_estrella', S.estrella, 4); if (S.superSalto) ic('poder_flechas');
       ix = xx('hudIconos', cx, S, ix, 152) || ix;
       // pregunta
       const g = S.fase === 'puente' ? null : siguienteGate();

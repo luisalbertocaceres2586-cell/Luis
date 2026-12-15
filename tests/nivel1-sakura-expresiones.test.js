@@ -18,6 +18,8 @@ hojas.forEach(n => {
   });
 });
 assert(fs.readFileSync(base + 'manifest.js', 'utf8').startsWith('/*'), 'manifest.js');
+assert(man.revision >= 2 && /const REV = (\d+)/.exec(fs.readFileSync(path.join(raiz, 'engine/nivel1/expresion-sakura.js'), 'utf8'))[1] == man.revision, 'REV del módulo = revision del manifiesto (si cambias el arte, sube las dos)');
+assert(fs.readFileSync(base + 'manifest.js', 'utf8').includes('"revision":' + man.revision), 'manifest.js con la misma revisión');
 assert(fs.readFileSync(path.join(raiz, 'nivel1.html'), 'utf8').includes('engine/nivel1/expresion-sakura.js'), 'nivel1.html no carga el módulo');
 const desc = JSON.parse(fs.readFileSync(path.join(raiz, 'assets/descripciones.json'), 'utf8'));
 hojas.forEach(n => assert(desc['assets/characters/sakura_nivel1/frames/' + n + '/' + n + '_01'], 'sin descripción en el banco: ' + n));
@@ -81,6 +83,11 @@ S.t = 115; S.errores = 4; N1exp.paso(S, .016); assert.strictEqual(nombre(N1exp.d
 // el dibujo de frente se ve solo si está parada
 S = mk(); E = prep(S); S.errores = 1; S.t = 100; N1exp.paso(S, .016); S.t = 105; S.errores = 2; N1exp.paso(S, .016);
 assert.strictEqual(N1exp.decidir(S, S.h, 'idle', 0).frontal, true);
+// con antorcha (anochecer) también se sienta y se duerme si no se toca nada
+S = mk({ osc: .6 }); E = prep(S); for (let i = 0; i < 40 * 60; i++) { S.t += 1 / 60; N1exp.paso(S, 1 / 60); }
+assert.strictEqual(nombre(N1exp.decidir(S, S.h, 'idle', 0)), 'durmiendo_acostada'); assert.strictEqual(N1exp.emoteActual(S).txt, '💤');
+S = mk({ osc: .6 }); E = prep(S); for (let i = 0; i < 8 * 60; i++) { S.t += 1 / 60; N1exp.paso(S, 1 / 60); }
+assert(/^antorcha_/.test(N1exp.decidir(S, S.h, 'idle', 0).hoja), 'a los 8 s todavía con la antorcha');
 // con antorcha: dash, deslizar, kunai, pared y planeo tienen su pose
 S = mk({ osc: .6 }); E = prep(S);
 assert.strictEqual(N1exp.decidir(S, S.h, 'dash', 0).hoja, 'antorcha_dash_a'); assert.strictEqual(N1exp.decidir(S, S.h, 'slide', .3).hoja, 'antorcha_dash_a');
@@ -94,4 +101,12 @@ assert.strictEqual(E.ctx, 'abismo'); E.ti = 1; assert.strictEqual(nombre(N1exp.d
 S = mk(); E = prep(S); S.h.vida = 1; N1exp.paso(S, 1); assert(/agachada_quieta|arrodillada/.test(nombre(N1exp.decidir(S, S.h, 'idle', 0))));
 // Antarez no usa esto
 N1exp.iniciar({ heroeId: 'kage', t: 0 }); assert.strictEqual(N1exp._estado(), null);
+// manifiesto viejo en caché (sin revisión): se vuelve a pedir con otra dirección y entonces sí carga las 20 hojas
+{
+  const pedidos = []; global.window = {}; global.location = { search: '' };
+  global.document = { head: { appendChild: sc => { pedidos.push(sc.src); setTimeout(() => { window.SAKURA_NIVEL1 = pedidos.length === 1 ? { hojas: { antorcha_idle: { frames: [] } } } : man; sc.onload(); }, 0); } }, createElement: () => ({}) };
+  N1exp.iniciar({ heroeId: 'sakura', t: 0 });
+  setTimeout(() => { assert.strictEqual(pedidos.length, 2, 'pidió el manifiesto dos veces'); assert(/[?&]r=2&t=\d+/.test(pedidos[1]), 'la segunda con otra dirección');
+    assert.strictEqual(Object.keys(N1exp._tabla()).length, 20, 'cargó las 20 hojas'); delete global.window; delete global.document; console.log('manifiesto viejo → reintento OK'); }, 30);
+}
 console.log('nivel1-sakura-expresiones OK (' + hojas.length + ' hojas)');
