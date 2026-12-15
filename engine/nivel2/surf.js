@@ -283,7 +283,7 @@
       else if (p.tipo === 'poder_pocion') { if (S.vidas < CONFIG.VIDAS) { S.vidas++; msg('¡POCIÓN! +1 corazón', 1.8); pop('+1 ♥', px, py, '#ff6f8f', 34); } else { S.punt += 100; pop('+100', px, py, '#ffe27a', 30); } }
       else if (p.tipo === 'poder_moneda') { S.punt += 300; msg('¡MONEDA! +300 puntos', 1.8); pop('+300', px, py, '#ffe27a', 34); }
       else if (p.tipo === 'poder_flechas') { S.superSalto = 1; msg('¡SÚPER SALTO! Tu próximo salto llega más alto', 2.2); pop('SÚPER SALTO', px, py, '#8fe3ff', 28); }
-      else if (p.tipo === 'poder_estrella') { S.inv = Math.max(S.inv, 4); msg('¡ESTRELLA! Invencible por 4 s', 2); pop('INVENCIBLE', px, py, '#ffe27a', 30); }
+      else if (p.tipo === 'poder_estrella') { S.estrella = 4; S.inv = Math.max(S.inv, 4); msg('¡ESTRELLA! Invencible por 4 s', 2); pop('INVENCIBLE', px, py, '#ffe27a', 30); }
       else if (p.tipo === 'poder_comodin') { S.comodin = 1; msg('¡COMODÍN! Tacha una respuesta mala', 2.2); pop('COMODÍN', px, py, '#e9a8ff', 30); }
       else if (p.tipo === 'onigiri') { if (S.vidas < CONFIG.VIDAS) { S.vidas++; msg('¡ONIGIRI! +1 corazón', 1.8); pop('+1 ♥', px, py, '#ff6f8f', 34); } else { S.punt += 80; pop('+80', px, py, '#ffe27a', 30); } }
       else { S.punt += 150; pop('+150', px, py, '#ffe27a', 30); }
@@ -492,7 +492,7 @@
     }
     function actualizar(dt) {
       S.t += dt; S.msg.t -= dt; S.inv = Math.max(0, S.inv - dt); S.boost = Math.max(0, S.boost - dt); S.flash = Math.max(0, S.flash - dt);
-      S.shake = Math.max(0, S.shake - dt); S.fade = Math.max(0, S.fade - dt * 1.6); S.qpop = Math.max(0, S.qpop - dt); S.medidor = Math.max(0, S.medidor - dt * 1.5); S.iman = Math.max(0, S.iman - dt);
+      S.shake = Math.max(0, S.shake - dt); S.fade = Math.max(0, S.fade - dt * 1.6); S.qpop = Math.max(0, S.qpop - dt); S.medidor = Math.max(0, S.medidor - dt * 1.5); S.iman = Math.max(0, S.iman - dt); S.estrella = Math.max(0, (S.estrella || 0) - dt);
       if (S.banner) { S.banner.t -= dt; if (S.banner.t <= 0) S.banner = null; }
       if (S.zorro.t > 0) S.zorro.t -= dt;
       if (S.caido > 0) {
@@ -977,8 +977,12 @@
       for (let i = 0; i < CONFIG.GOTAS_X_CORAZON; i++) { const w = (mw - 8) / CONFIG.GOTAS_X_CORAZON; if (i < S.gotas) caja(mx + 30 + i * w, my + 8, w - 2, 10, 4, '#6fd6ff'); }
       if (!spr('gota_agua', 0, mx + 12, my + 28, 30 * pul)) T('💧', mx, my + 20, 20, '#6fd6ff');
       T(S.gotas + '/' + CONFIG.GOTAS_X_CORAZON + ' gotas = ♥', mx + 26, my + 40, 12, '#bfeaff', 'left', 3);
-      let ix = 16; const ic = (id, t) => { if (spr(id, 0, ix + 17, 152, 34)) { if (t) T(Math.ceil(t) + 's', ix + 17, 166, 12, '#fff', 'center', 3); ix += 42; } };
-      if (S.escudo) ic('poder_escarabajo'); if (S.lento > 0) ic('poder_reloj', S.lento); if (S.iman > 0) ic('poder_iman', S.iman); if (S.comodin) ic('poder_comodin');
+      let ix = 16; const ic = (id, t, tmax) => {
+        cx.save(); cx.fillStyle = 'rgba(10,6,30,.55)'; cx.beginPath(); cx.arc(ix + 17, 135, 21, 0, 7); cx.fill();
+        if (t && tmax) { cx.strokeStyle = t < 1.5 ? '#ff9a6b' : '#9be8ff'; cx.lineWidth = 3; cx.lineCap = 'round'; cx.beginPath(); cx.arc(ix + 17, 135, 21, -Math.PI / 2, -Math.PI / 2 + 6.2832 * Math.min(1, t / tmax)); cx.stroke(); }
+        cx.restore();
+        if (spr(id, 0, ix + 17, 152, 34)) { if (t) T(Math.ceil(t) + 's', ix + 17, 170, 12, '#fff', 'center', 3); ix += 46; } };
+      if (S.escudo) ic('poder_escarabajo'); if (S.lento > 0) ic('poder_reloj', S.lento, 6); if (S.iman > 0) ic('poder_iman', S.iman, 7.5); if (S.comodin) ic('poder_comodin'); if (S.boost > 0) ic('poder_botas', S.boost, 5); if (S.estrella > 0) ic('poder_estrella', S.estrella, 4); if (S.superSalto) ic('poder_flechas');
       ix = xx('hudIconos', cx, S, ix, 152) || ix;
       // pregunta
       const g = S.fase === 'puente' ? null : siguienteGate();
