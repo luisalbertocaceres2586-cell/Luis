@@ -1,6 +1,6 @@
 {
  "_nota": "Generado por tools/generar_precache.js (lo hace solo GitHub al publicar). No editar a mano.",
- "v": "afb27dbbf1",
+ "v": "6415064a42",
  "mb": 110.9,
  "codigo": [
   "eliminar-cuenta.html",
@@ -5616,6 +5616,7 @@
     "nivel11.html"
    ],
    "activos": [
+    "assets/effects/explosion_fuego_a.webp",
     "assets/intro-2026/identidad/insignia_kage.webp",
     "assets/nivel1/decorado/bambu_roca.webp",
     "assets/nivel1/decorado/farol_templo.webp",
@@ -5642,7 +5643,10 @@
     "assets/nivel10/items/item_gato_maneki_neko.webp",
     "assets/nivel10/poderes/poder_rayo_azul.webp",
     "assets/nivel10/poderes/poder_v2_rayo_dorado.webp",
+    "assets/nivel3/arte/efectos/choque.webp",
     "assets/nivel3/arte/efectos/destello.webp",
+    "assets/nivel3/arte/efectos/estrellas.webp",
+    "assets/nivel3/arte/efectos/polvo.webp",
     "assets/nivel4/heroe/antarez/asustada.webp",
     "assets/nivel4/heroe/antarez/celebrar_1.webp",
     "assets/nivel4/heroe/antarez/celebrar_2.webp",
@@ -5652,13 +5656,16 @@
     "assets/nivel7/camino/farol_amarillo.webp",
     "assets/nivel7/camino/farol_azul.webp",
     "assets/nivel7/camino/farol_rosa.webp",
+    "assets/nivel7/efectos_desaparicion/vanish_a_columna_luz.webp",
+    "assets/nivel7/efectos_desaparicion/vanish_a_estallido_gemas.webp",
+    "assets/nivel7/efectos_desaparicion/vanish_b_destello_cruz.webp",
     "assets/nivel7/especiales/flor_cerezo.webp",
     "assets/nivel7/feedback/fuegos_artificiales.webp",
     "assets/nivel7/ui/carteles/cinta_combo_roja.webp",
     "assets/nivel7/ui/efectos/destello_dorado_a.webp",
     "assets/nivel7/ui/estrellas/estrella_oro.webp"
    ],
-   "mb": 2.6
+   "mb": 2.9
   },
   "nivel12": {
    "codigo": [
