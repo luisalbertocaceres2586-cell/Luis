@@ -63,6 +63,15 @@ P = nuevo(); P.enemigos.push(oni(0, 6, 50)); L.colocar(P, 'hielo', 0, 0); correr
 P = nuevo(); [0, 1, 2, 3, 4].forEach(f => P.enemigos.push(oni(f, 6, 20))); assert.ok(L.colocar(P, 'tormenta', 0, 0).ok); assert.ok(P.enemigos.every(e => e.hp === 12));
 // ---------- el poder también tiene recarga ----------
 P = nuevo(); L.colocar(P, 'trueno', 0, 0); assert.strictEqual(L.colocar(P, 'trueno', 1, 0).motivo, 'recarga');
+// ---------- pala: quitar defensas y recuperar Chi ----------
+P = nuevo(); L.colocar(P, 'antarez', 1, 2); const chiAntes = P.chi; const q1 = L.quitar(P, 1, 2);
+assert.ok(q1.ok && q1.reembolso === 1 && P.chi === chiAntes + 1 && P.defensores.length === 0, 'Antarez entero devuelve la mitad (redondeada hacia abajo)');
+P = nuevo(); L.colocar(P, 'samurai', 0, 1); P.defensores[0].hp = P.defensores[0].hpMax / 2; assert.strictEqual(L.quitar(P, 0, 1).reembolso, 3, 'a media vida devuelve 12 × 0.5 × 0.5 = 3');
+P = nuevo(); L.colocar(P, 'estacas', 0, 3); P.defensores[0].usos = 0.0; assert.strictEqual(L.quitar(P, 0, 3).reembolso, 0, 'una trampa gastada no devuelve nada');
+P = nuevo(); assert.strictEqual(L.quitar(P, 2, 2).ok, false); assert.strictEqual(L.quitar(P, 2, 2).motivo, 'vacia');
+// ---------- registro de golpes para mostrar el daño en pantalla ----------
+P = nuevo(); L.colocar(P, 'arquero', 0, 0); P.enemigos.push(oni(0, 5, 10)); correr(P, 2.5);
+assert.ok(P.golpes.length >= 1 && P.golpes.every(g => g.n > 0 && g.tipo === 'oni' && g.fila === 0), 'cada golpe queda anotado'); assert.ok(P.golpes.length < 200);
 // ---------- victoria, derrota y estrellas ----------
 P = nuevo(); P.vidas = 1; P.enemigos.push(oni(0, 0.01)); L.tick(P, 0.1); assert.strictEqual(P.estado, 'perdido'); assert.strictEqual(L.estrellas(P), 0);
 P = nuevo(); P.cola = []; L.tick(P, 0.1); assert.strictEqual(P.estado, 'ganado'); assert.strictEqual(L.estrellas(P), 3);
