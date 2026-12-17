@@ -1,6 +1,6 @@
 {
  "_nota": "Generado por tools/generar_precache.js (lo hace solo GitHub al publicar). No editar a mano.",
- "v": "4488671498",
+ "v": "cdacdee9f6",
  "mb": 113.4,
  "codigo": [
   "eliminar-cuenta.html",
@@ -5911,6 +5911,7 @@
     "assets/nivel1/terreno/kunai_trampa.webp",
     "assets/nivel1/terreno/plataforma_bambu.webp",
     "assets/nivel1/terreno/plataforma_piedra_toro.webp",
+    "assets/nivel1/terreno/roca_cueva_flotante.webp",
     "assets/nivel1/terreno/suelo_azotea.webp",
     "assets/nivel1/terreno/suelo_bosque.webp",
     "assets/nivel1/terreno/suelo_cueva.webp",
@@ -5927,6 +5928,11 @@
     "assets/nivel3/arte/efectos/destello.webp",
     "assets/nivel3/arte/efectos/estrellas.webp",
     "assets/nivel3/arte/efectos/polvo.webp",
+    "assets/nivel3/arte/mundos/pano_aldea_loop.jpg",
+    "assets/nivel3/arte/mundos/pano_bambu_loop.jpg",
+    "assets/nivel3/arte/mundos/pano_hielo_loop.jpg",
+    "assets/nivel3/arte/mundos/pano_lava_loop.jpg",
+    "assets/nivel3/arte/mundos/pano_trueno_loop.jpg",
     "assets/nivel4/heroe/antarez/asustada.webp",
     "assets/nivel4/heroe/antarez/celebrar_1.webp",
     "assets/nivel4/heroe/antarez/celebrar_2.webp",
@@ -5945,7 +5951,7 @@
     "assets/nivel7/ui/efectos/destello_dorado_a.webp",
     "assets/nivel7/ui/estrellas/estrella_oro.webp"
    ],
-   "mb": 2.9
+   "mb": 3.6
   },
   "nivel12": {
    "codigo": [
