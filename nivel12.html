@@ -214,6 +214,24 @@ function cartel(c){const W=cv.width,H=cv.height;let txt=null,qq=0;
  cx.fillStyle='#ffc247';cx.fillRect(0,H*0.4,W,3);cx.fillRect(0,H*0.4+c*1.25-3,W,3);
  cx.font='800 '+Math.round(c*0.62)+'px "Trebuchet MS",sans-serif';cx.textAlign='center';cx.textBaseline='middle';cx.fillStyle='#fff3d0';cx.fillText(txt,W/2,H*0.4+c*0.62);cx.restore();}
 
+/* Capa del piso en caché: las losetas no cambian mientras no cambie el tamaño, la escena o los colores.
+   Antes se redibujaban ~60 losetas (más de 300 operaciones de canvas) en cada cuadro. Si algo falla, se usa el dibujo directo. */
+let _cs=null,_csK='',_csOff=false;
+function capaSuelo(am,W,H,X,Y,c,s,k0,k1,tx){
+  if(_csOff)return null;
+  const clave=[W,H,Math.round(X*100),Math.round(Y*100),Math.round(c*100),s,k0,k1,am.suelo[0],am.suelo[1],tx.width].join('|');
+  if(_cs&&_csK===clave)return _cs;
+  try{
+    if(!_cs)_cs=document.createElement('canvas');
+    _cs.width=W;_cs.height=H;const g=_cs.getContext('2d');if(!g){_csOff=true;return null;}
+    for(let f=0;f<FILAS;f++)for(let k=k0;k<k1;k++){const x=X+k*c,y=Y+f*c,dentro=k>=0&&k<COLS;
+      g.fillStyle=(f+k)%2?am.suelo[0]:am.suelo[1];g.fillRect(x,y,c+1,c+1);
+      g.globalAlpha=0.62;if((f+k)%2){g.save();g.translate(x+c,y);g.scale(-1,1);g.drawImage(tx,0,0,c+1,c+1);g.restore();}else g.drawImage(tx,x,y,c+1,c+1);g.globalAlpha=1;
+      g.fillStyle=(f+k)%2?'rgba(0,0,0,.14)':'rgba(255,255,255,.05)';g.fillRect(x,y,c+1,c+1);
+      if(!dentro){g.fillStyle='rgba(6,8,24,.42)';g.fillRect(x,y,c+1,c+1);}}
+    _csK=clave;return _cs;
+  }catch(e){_csOff=true;return null;}
+}
 function fondo(am,X,Y,c,t){const W=cv.width,H=cv.height,s=V.AMBIENTES[P?P.idx:0],lu=am.astro==='luna'?img('luna_llena'):null;
  A.cielo(cx,W,H,am,t,!!lu);
  if(lu){const h=Math.min(1.4,medida.top)*c,w=lu.width*h/lu.height;cx.drawImage(lu,W*0.9-w/2,H*0.02,w,h);}
@@ -223,7 +241,9 @@ function fondo(am,X,Y,c,t){const W=cv.width,H=cv.height,s=V.AMBIENTES[P?P.idx:0]
  else A.decorado(cx,am,X,c*COLS,Y,c*0.85,t);
  /* Jardín: el piso sigue hasta los bordes de la pantalla; solo las 9 columnas centrales son jugables (las de afuera se oscurecen) */
  const tx=img('suelo_'+s+'_textura'),k0=Math.floor(-X/c),k1=Math.ceil((W-X)/c);
- for(let f=0;f<FILAS;f++){for(let k=k0;k<k1;k++){const x=X+k*c,y=Y+f*c,dentro=k>=0&&k<COLS;
+ const capa=tx?capaSuelo(am,W,H,X,Y,c,s,k0,k1,tx):null;   /* el piso es estático: se pinta una vez en una capa y luego se copia de un solo golpe */
+ if(capa)cx.drawImage(capa,0,0);
+ for(let f=0;f<FILAS;f++){if(!capa)for(let k=k0;k<k1;k++){const x=X+k*c,y=Y+f*c,dentro=k>=0&&k<COLS;
    cx.fillStyle=(f+k)%2?am.suelo[0]:am.suelo[1];cx.fillRect(x,y,c+1,c+1);
    if(tx){cx.globalAlpha=0.62;if((f+k)%2){cx.save();cx.translate(x+c,y);cx.scale(-1,1);cx.drawImage(tx,0,0,c+1,c+1);cx.restore();}else cx.drawImage(tx,x,y,c+1,c+1);cx.globalAlpha=1;}
    else A.suelo(cx,am,x,y,c,f,k,t);

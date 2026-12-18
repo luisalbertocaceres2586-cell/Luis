@@ -108,6 +108,6 @@ html,body{margin:0;height:100%;background:#0a0618;color:var(--nj-text,#f4f6fc);f
 </script>
 <script>
 const q=new URLSearchParams(location.search);
-function arrancar(){document.getElementById('ini').remove();window.__n1Vigila&&window.__n1Vigila();Nivel1.iniciar({heroe:q.get('heroe')||'sakura',semilla:q.get('semilla')?+q.get('semilla'):undefined,dispositivo:q.get('movil')?'movil':'pc',habilidades:q.get('hab')?q.get('hab').split(','):undefined,director:q.get('director')==='0'?false:undefined,evento:q.get('evento')||undefined,onSalir:()=>location.reload()});}
+function arrancar(){document.getElementById('ini').remove();window.__n1Vigila&&window.__n1Vigila();Nivel1.iniciar({heroe:q.get('heroe')||'sakura',semilla:q.get('semilla')?+q.get('semilla'):undefined,dispositivo:q.get('movil')?'movil':q.get('pc')?'pc':undefined,habilidades:q.get('hab')?q.get('hab').split(','):undefined,director:q.get('director')==='0'?false:undefined,evento:q.get('evento')||undefined,onSalir:()=>location.reload()});}
 document.getElementById('go').onclick=arrancar; if(q.get('auto'))arrancar();
 </script></body></html>
