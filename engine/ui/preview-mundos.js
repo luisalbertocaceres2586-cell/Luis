@@ -4,7 +4,7 @@
  * Todo se calcula como función del tiempo `t` (sin estado acumulado), así que el bucle siempre es limpio.
  *
  *   PreviewMundos.montar(escena, tarjeta, mundo, heroe, { pausa: () => bool }) → { visible(bool), destruir() } | null
- *   El mundo debe traer  demo: { tipo: 'carril' | 'lateral' | 'vuelo' | 'sala' | 'diorama' | 'gemas' | 'burbujas' | 'honda' | 'corte' }  (ver mundos-registro.js).
+ *   El mundo debe traer  demo: { tipo: 'carril' | 'lateral' | 'vuelo' | 'sala' | 'diorama' | 'gemas' | 'burbujas' | 'honda' | 'corte' | 'defensa' }  (ver mundos-registro.js).
  * Cuando la primera imagen ya está lista, la tarjeta recibe la clase .demo-on (el CSS oculta entonces la escena estática). */
 (/** @param {any} root @param {(...deps: any[]) => any} factory */ function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory(root);
@@ -608,7 +608,47 @@
     return { dur: T * 3, imgs, dibujar, listo: () => ok(IM(PANO)) && ok(IM(GEM[0])) && ok(IM(H.melee[0])) };
   }
 
-  const TIPOS = { carril: crearCarril, lateral: crearLateral, vuelo: crearVuelo, sala: crearSala, diorama: crearDiorama, gemas: crearGemas, burbujas: crearBurbujas, honda: crearHonda, crearCorte, corte: crearCorte };
+
+  // ============================================================================================
+  //  DEFENSA — Defensa de la Aldea (Mundo 12): el mismo tablero, farolillos, Sumire/Antarez y los Oni que llegan por el camino
+  // ============================================================================================
+  function crearDefensa(m) {
+    const N12 = A + 'nivel12/', S = n => N12 + n, T = 9, D = 3.2, OFF = [0, 1.3, 2.6];
+    const HOR = S('escenario/horizonte_puerta_pueblo.png'), TEX = S('terreno/suelo_puerta_pueblo_textura.png'), FAR = S('decorado/farolillo_encendido.png'), KUN = S('poderes/kunai_sakura.png');
+    const ONI = [S('enemigos/oni_camina_a.png'), S('enemigos/oni_camina_b.png'), S('enemigos/oni_herido.png'), S('enemigos/oni_derrota.png')];
+    const DEF = [[S('heroes/sakura_reposo.png'), S('heroes/sakura_lanza.png')], [S('heroes/antarez_guardia.png'), S('heroes/antarez_tajo.png')], [S('heroes/sakura_reposo.png'), S('heroes/sakura_lanza.png')]];
+    const imgs = [HOR, TEX, FAR, KUN].concat(ONI, DEF[0], DEF[1]);
+    function dibujar(c, W, Hh, t) {
+      const tl = mod(t, T), gy = .4 * Hh, rh = (Hh - gy) / 3, cw = W / 7, Ws = Math.min(W, Hh * 1.15);
+      let g = c.createLinearGradient(0, 0, 0, gy); g.addColorStop(0, m.cielo[0]); g.addColorStop(1, m.cielo[1]); c.fillStyle = g; c.fillRect(0, 0, W, Hh);
+      const hor = IM(HOR); if (ok(hor)) { const hh = .3 * Hh, ww = hh * iw(hor) / ih(hor); for (let x = 0; x < W; x += ww) c.drawImage(hor, x, gy - hh + 4, ww + 1, hh); }
+      const tx = IM(TEX);
+      for (let r = 0; r < 3; r++) for (let k = 0; k < 8; k++) {
+        const x = k * cw, y = gy + r * rh; c.fillStyle = (r + k) % 2 ? '#6b5a3a' : '#5d4d32'; c.fillRect(x, y, cw + 1, rh + 1);
+        if (ok(tx)) { c.globalAlpha = .55; c.drawImage(tx, x, y, cw + 1, rh + 1); c.globalAlpha = 1; }
+        c.fillStyle = (r + k) % 2 ? 'rgba(0,0,0,.14)' : 'rgba(255,255,255,.05)'; c.fillRect(x, y, cw + 1, rh + 1);
+        if (k >= 6) { c.fillStyle = 'rgba(6,8,24,.25)'; c.fillRect(x, y, cw + 1, rh + 1); }
+      }
+      c.strokeStyle = 'rgba(255,255,255,.1)'; c.lineWidth = 1; for (let r = 0; r <= 3; r++) { c.beginPath(); c.moveTo(0, gy + r * rh); c.lineTo(W, gy + r * rh); c.stroke(); }
+      for (let r = 0; r < 3; r++) {
+        const yb = gy + (r + .95) * rh, defX = cw * (1.5 + (r === 1 ? .2 : 0)), p = (tl - OFF[r]) / D, x0 = W + cw * .6, hitX = cw * 3.5;
+        imagen(c, FAR, cw * .3, yb, rh * 1.05);
+        const vivo = p >= 0 && p < 1, ox = x0 + (hitX - x0) * Math.min(1, Math.max(0, p));
+        const fr = mod(t * 3 + r * .37, 1), tira = vivo && fr < .3 && p > .2;
+        c.fillStyle = 'rgba(0,0,0,.32)'; c.beginPath(); c.ellipse(defX, yb - 2, rh * .32, rh * .08, 0, 0, 7); c.fill();
+        lado(c, DEF[r][tira ? 1 : 0] ? [DEF[r][tira ? 1 : 0]] : [DEF[r][0]], 0, defX, yb, rh * 1.3);
+        if (vivo && p > .2) { const kx = defX + cw * .5 + fr * (ox - defX - cw * .5); if (fr > .2) imagen(c, KUN, kx, yb - rh * .5, rh * .3); }
+        if (p >= 0 && p < 1) { c.fillStyle = 'rgba(0,0,0,.32)'; c.beginPath(); c.ellipse(ox, yb - 2, rh * .3, rh * .08, 0, 0, 7); c.fill(); lado(c, [ONI[Math.floor(t * 3.5 + r) % 2]], 0, ox, yb + Math.sin(t * 6 + r) * 2, rh * 1.3); }
+        else if (p >= 1 && p < 1.35) lado(c, [ONI[2]], 0, hitX + (p - 1) * cw, yb, rh * 1.3);
+        else if (p >= 1.35 && p < 1.9) { c.globalAlpha = 1 - (p - 1.35) / .55; lado(c, [ONI[3]], 0, hitX + .4 * cw, yb - (p - 1.35) * rh * .4, rh * 1.3); c.globalAlpha = 1; }
+      }
+      pastilla(c, '2 × 8 = ?', W * .5, .075 * Hh, Math.min(W * .5, Ws * .6), .08 * Hh, m.acento, .05 * Hh);
+      ambiente(c, W, Hh, t, m.particulas);
+    }
+    return { dur: T, imgs, dibujar, listo: () => ok(IM(HOR)) && ok(IM(ONI[0])) && ok(IM(DEF[0][0])) };
+  }
+
+  const TIPOS = { defensa: crearDefensa, carril: crearCarril, lateral: crearLateral, vuelo: crearVuelo, sala: crearSala, diorama: crearDiorama, gemas: crearGemas, burbujas: crearBurbujas, honda: crearHonda, crearCorte, corte: crearCorte };
   const vivos = []; let raf = 0, ult = 0;
   function bucle(ts) {
     raf = root.requestAnimationFrame(bucle);
@@ -638,5 +678,5 @@
     return vivos.map(v => ({ mundo: v.tarjeta.getAttribute('data-id') || v.tarjeta.className, visible: v.vis, pausada: !!(v.pausa && v.pausa()), enMarcha: v.on, tamano: v.cv.clientWidth + 'x' + v.cv.clientHeight,
       imagenListo: (function () { try { return v.demo.listo(); } catch (e) { return String(e); } })(), error: v.error || null, segundos: Math.round(v.t * 10) / 10 }));
   }
-  return { diagnostico, montar, crearMontaje, precargar, crearCarril, crearLateral, crearVuelo, crearSala, crearDiorama, crearGemas, crearBurbujas, crearHonda, crearCorte, _cache: cache, _hash: hash };
+  return { diagnostico, montar, crearMontaje, precargar, crearCarril, crearLateral, crearVuelo, crearSala, crearDiorama, crearGemas, crearBurbujas, crearHonda, crearCorte, crearDefensa, _cache: cache, _hash: hash };
 });

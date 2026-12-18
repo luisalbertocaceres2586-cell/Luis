@@ -42,7 +42,7 @@ ok('el Torneo Clásico se ve SIEMPRE (también con un perfil nuevo): "nuevo" sin
   assert.ok(Sel.estado(null).some(x => x.mundo.id === 'clasico'), 'y sin perfil no falla');
 });
 ok('todos los mundos jugables tienen mini-partida viva con un tipo de demo que existe (Sakura se ve jugando en cada tarjeta)', () => {
-  const Prev = require('../engine/ui/preview-mundos.js'); const tipos = ['carril', 'lateral', 'vuelo', 'sala', 'diorama', 'gemas', 'burbujas', 'honda', 'corte'];
+  const Prev = require('../engine/ui/preview-mundos.js'); const tipos = ['carril', 'lateral', 'vuelo', 'sala', 'diorama', 'gemas', 'burbujas', 'honda', 'corte', 'defensa'];
   Reg.lista.filter(m => !m.bloqueado).forEach(m => { assert.ok(m.demo && tipos.indexOf(m.demo.tipo) >= 0, m.id + ' necesita demo: { tipo: ... }'); assert.strictEqual(typeof Prev['crear' + m.demo.tipo[0].toUpperCase() + m.demo.tipo.slice(1)], 'function', m.id); });
 });
 ok('la rejilla de dos filas existe en los estilos (columnas y filas adaptativas, 2 columnas en vertical)', () => {
