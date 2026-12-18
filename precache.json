@@ -1,7 +1,7 @@
 {
  "_nota": "Generado por tools/generar_precache.js (lo hace solo GitHub al publicar). No editar a mano.",
- "v": "bac021818e",
- "mb": 113.4,
+ "v": "6da12869a9",
+ "mb": 113.3,
  "codigo": [
   "eliminar-cuenta.html",
   "engine/combate/jefe-cinematica.js",
@@ -2553,7 +2553,10 @@
   "assets/nivel7/feedback/petalos.webp",
   "assets/nivel7/feedback/seleccion_anillo.webp",
   "assets/nivel7/gemas/gema_azul_gota.webp",
+  "assets/nivel7/gemas/gema_morada.webp",
+  "assets/nivel7/gemas/gema_orbe_naranja.webp",
   "assets/nivel7/gemas/gema_roja.webp",
+  "assets/nivel7/gemas/gema_verde_hexagono.webp",
   "assets/nivel7/marcos/cofre_festival.webp",
   "assets/nivel7/marcos/estrella_premio.webp",
   "assets/nivel7/marcos/marco_cerezo.webp",
@@ -2565,11 +2568,11 @@
   "assets/nivel7/objetos/obj_a_barril_bomba.png",
   "assets/nivel7/objetos/obj_a_cubo_hielo.png",
   "assets/nivel7/objetos/obj_b_bola_pinchos_fuego.png",
-  "assets/nivel7/objetos/obj_b_escudo_cristal.png",
+  "assets/nivel7/objetos/obj_b_escudo_cristal.webp",
   "assets/nivel7/objetos/obj_b_pergamino_sakura.png",
   "assets/nivel7/objetos/obj_b_pocion_verde.png",
   "assets/nivel7/objetos/obj_b_portal_flores_farolillos.webp",
-  "assets/nivel7/objetos/obj_b_reloj_arena.png",
+  "assets/nivel7/objetos/obj_b_reloj_arena.webp",
   "assets/nivel7/objetos/obj_b_shuriken_dorado.png",
   "assets/nivel7/objetos/obj_c_campanas_sakura.webp",
   "assets/nivel7/objetos/obj_c_vortice_oscuro.png",
@@ -3853,7 +3856,10 @@
    "assets/nivel7/feedback/petalos.webp",
    "assets/nivel7/feedback/seleccion_anillo.webp",
    "assets/nivel7/gemas/gema_azul_gota.webp",
+   "assets/nivel7/gemas/gema_morada.webp",
+   "assets/nivel7/gemas/gema_orbe_naranja.webp",
    "assets/nivel7/gemas/gema_roja.webp",
+   "assets/nivel7/gemas/gema_verde_hexagono.webp",
    "assets/nivel7/marcos/cofre_festival.webp",
    "assets/nivel7/marcos/estrella_premio.webp",
    "assets/nivel7/marcos/marco_cerezo.webp",
@@ -3865,11 +3871,11 @@
    "assets/nivel7/objetos/obj_a_barril_bomba.png",
    "assets/nivel7/objetos/obj_a_cubo_hielo.png",
    "assets/nivel7/objetos/obj_b_bola_pinchos_fuego.png",
-   "assets/nivel7/objetos/obj_b_escudo_cristal.png",
+   "assets/nivel7/objetos/obj_b_escudo_cristal.webp",
    "assets/nivel7/objetos/obj_b_pergamino_sakura.png",
    "assets/nivel7/objetos/obj_b_pocion_verde.png",
    "assets/nivel7/objetos/obj_b_portal_flores_farolillos.webp",
-   "assets/nivel7/objetos/obj_b_reloj_arena.png",
+   "assets/nivel7/objetos/obj_b_reloj_arena.webp",
    "assets/nivel7/objetos/obj_b_shuriken_dorado.png",
    "assets/nivel7/objetos/obj_c_campanas_sakura.webp",
    "assets/nivel7/objetos/obj_c_vortice_oscuro.png",
@@ -5877,9 +5883,9 @@
     "assets/nivel7/objetos/obj_a_barril_bomba.png",
     "assets/nivel7/objetos/obj_a_cubo_hielo.png",
     "assets/nivel7/objetos/obj_b_bola_pinchos_fuego.png",
-    "assets/nivel7/objetos/obj_b_escudo_cristal.png",
+    "assets/nivel7/objetos/obj_b_escudo_cristal.webp",
     "assets/nivel7/objetos/obj_b_pocion_verde.png",
-    "assets/nivel7/objetos/obj_b_reloj_arena.png",
+    "assets/nivel7/objetos/obj_b_reloj_arena.webp",
     "assets/nivel7/poderes/explosion_zona.webp",
     "assets/nivel7/ui/carteles/cinta_combo_roja.webp",
     "assets/nivel7/ui/carteles/pergamino_crema_rojo.webp",
@@ -5887,7 +5893,7 @@
     "assets/nivel7/ui/estrellas/estrella_oro.webp",
     "assets/nivel7/ui/hud/corazon.webp"
    ],
-   "mb": 4.8
+   "mb": 4.6
   },
   "nivel11": {
    "codigo": [
@@ -5922,8 +5928,10 @@
     "assets/nivel10/interfaz/interfaz_medalla_diana.webp",
     "assets/nivel10/interfaz/interfaz_trofeo_dorado.webp",
     "assets/nivel10/items/item_gato_maneki_neko.webp",
+    "assets/nivel10/items/item_moneda_shuriken.webp",
     "assets/nivel10/poderes/poder_rayo_azul.webp",
     "assets/nivel10/poderes/poder_v2_rayo_dorado.webp",
+    "assets/nivel3/arte/efectos/burbuja.webp",
     "assets/nivel3/arte/efectos/choque.webp",
     "assets/nivel3/arte/efectos/destello.webp",
     "assets/nivel3/arte/efectos/estrellas.webp",
@@ -5933,6 +5941,7 @@
     "assets/nivel3/arte/mundos/pano_hielo_loop.jpg",
     "assets/nivel3/arte/mundos/pano_lava_loop.jpg",
     "assets/nivel3/arte/mundos/pano_trueno_loop.jpg",
+    "assets/nivel3/arte/obstaculos/trampolin.webp",
     "assets/nivel4/heroe/antarez/asustada.webp",
     "assets/nivel4/heroe/antarez/celebrar_1.webp",
     "assets/nivel4/heroe/antarez/celebrar_2.webp",
@@ -5947,11 +5956,18 @@
     "assets/nivel7/efectos_desaparicion/vanish_b_destello_cruz.webp",
     "assets/nivel7/especiales/flor_cerezo.webp",
     "assets/nivel7/feedback/fuegos_artificiales.webp",
+    "assets/nivel7/gemas/gema_azul_gota.webp",
+    "assets/nivel7/gemas/gema_morada.webp",
+    "assets/nivel7/gemas/gema_orbe_naranja.webp",
+    "assets/nivel7/gemas/gema_verde_hexagono.webp",
+    "assets/nivel7/objetos/obj_b_escudo_cristal.webp",
+    "assets/nivel7/objetos/obj_b_reloj_arena.webp",
     "assets/nivel7/ui/carteles/cinta_combo_roja.webp",
     "assets/nivel7/ui/efectos/destello_dorado_a.webp",
-    "assets/nivel7/ui/estrellas/estrella_oro.webp"
+    "assets/nivel7/ui/estrellas/estrella_oro.webp",
+    "assets/nivel7/ui/hud/corazon.webp"
    ],
-   "mb": 3.6
+   "mb": 4
   },
   "nivel12": {
    "codigo": [
@@ -6665,6 +6681,9 @@
     "assets/nivel7/feedback/petalos.webp",
     "assets/nivel7/feedback/seleccion_anillo.webp",
     "assets/nivel7/gemas/gema_azul_gota.webp",
+    "assets/nivel7/gemas/gema_morada.webp",
+    "assets/nivel7/gemas/gema_orbe_naranja.webp",
+    "assets/nivel7/gemas/gema_verde_hexagono.webp",
     "assets/nivel7/marcos/cofre_festival.webp",
     "assets/nivel7/marcos/estrella_premio.webp",
     "assets/nivel7/marcos/marco_cerezo.webp",
@@ -6676,11 +6695,11 @@
     "assets/nivel7/objetos/obj_a_barril_bomba.png",
     "assets/nivel7/objetos/obj_a_cubo_hielo.png",
     "assets/nivel7/objetos/obj_b_bola_pinchos_fuego.png",
-    "assets/nivel7/objetos/obj_b_escudo_cristal.png",
+    "assets/nivel7/objetos/obj_b_escudo_cristal.webp",
     "assets/nivel7/objetos/obj_b_pergamino_sakura.png",
     "assets/nivel7/objetos/obj_b_pocion_verde.png",
     "assets/nivel7/objetos/obj_b_portal_flores_farolillos.webp",
-    "assets/nivel7/objetos/obj_b_reloj_arena.png",
+    "assets/nivel7/objetos/obj_b_reloj_arena.webp",
     "assets/nivel7/objetos/obj_c_campanas_sakura.webp",
     "assets/nivel7/objetos/obj_c_vortice_oscuro.png",
     "assets/nivel7/objetos/obj_d_cofre_monedas.png",
@@ -6725,7 +6744,7 @@
     "assets/nivel7/ui/marcos/marco_noche.png",
     "assets/ui/habilidades/estrella_llena.webp"
    ],
-   "mb": 5.9
+   "mb": 5.8
   },
   "nivel8": {
    "codigo": [
