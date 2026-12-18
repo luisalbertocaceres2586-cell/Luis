@@ -71,6 +71,7 @@
     ob_viga: NT + 'obstaculos/obstaculo_viga_colgante_farol.png', ob_tramp: NA + 'obstaculos/trampolin.png', ob_farol: NA + 'obstaculos/farol_roto.png',
     lv_barril: NA + 'mundos/lava/barril.png', lv_caja: NA + 'mundos/lava/caja.png', lv_valla: NA + 'mundos/lava/valla.png', lv_torii: NA + 'mundos/lava/torii.png',
     fx_vel: NA + 'efectos/velocidad.png', fx_polvo: NA + 'efectos/polvo.png', fx_dest: NA + 'efectos/destello.png', fx_burb: NA + 'efectos/burbuja.png', fx_remo: NA + 'efectos/remolino.png',
+    farolillo: [NT + 'decorado/decorado_farolillo_volador_a.png', NT + 'decorado/decorado_farolillo_volador_b.png', NT + 'decorado/decorado_farolillo_chispas_a.png', NT + 'decorado/decorado_farolillo_chispas_c.png'],   // farolillos de papel que suben por el cielo (arte del banco)
     hud_patin: NT + 'interfaz/interfaz_icono_patineta.png', marca_aterriza: NT + 'interfaz/interfaz_marca_aterrizaje_flor.png', fx_dash: NT + 'efectos/efecto_flecha_velocidad_dash.png', fx_tabl: NT + 'efectos/efecto_estallido_tablones.png', fx_humo: NT + 'efectos/efecto_humo_petalos.png', fx_onda: NT + 'efectos/efecto_onda_aterrizaje_cristal.png', fx_estr: NA + 'efectos/estrellas.png', fx_iman: NA + 'efectos/iman.png', fx_choque: NA + 'efectos/choque.png',
     zo_run: [1, 2, 3, 4].map(i => NA + 'zorro/run_' + i + '.png'), zo_salto: NA + 'zorro/salto.png', zo_senala: NA + 'zorro/senala.png', zo_celebra: NA + 'zorro/celebra.png', zo_espera: NA + 'zorro/espera.png'
   });
@@ -197,7 +198,7 @@
     // Sakura se dibuja DE ESPALDA (cuadros nuevos); Kage conserva los cuadros de lado hasta tener los suyos
     const HB = (heroe === 'sakura' && window.NIVEL3_SAKURA_ESPALDA) || null;
     const fb = n => (HB && HB.animations[n] && HB.animations[n].frames) || [];
-    FAROL_ANIM.forEach(f => IMG(f));
+    FAROL_ANIM.forEach(f => IMG(f)); ART.farolillo.forEach(f => IMG(f));
     if (HB) Object.keys(HB.animations).forEach(n => fb(n).forEach(f => IMG(HB.base + f.file)));
     const kHeroe = HB ? CFG.ALTURA_HEROE / HB.refH : (fr('run')[0] ? CFG.ALTURA_HEROE / fr('run')[0].h : 1);
 
@@ -949,9 +950,9 @@
       });
       ctx.globalAlpha = 1;
       const bc = mix(TEMAS[ta].rb, TEMAS[tb].rb, f);
-      for (let k = 0; k < 7; k++) {   // farolillos flotantes: nacen transparentes cerca del horizonte, suben, crecen y se desvanecen arriba
-        const per = 560, y0 = md(hash(k * 41 + 7) * per + S.t * (11 + k * 1.3), per), prog = y0 / per, y = HOR + 34 - y0, esc = 0.45 + 1.15 * prog;
-        const x = hash(k * 19 + 5) * (W + 120) - 60 + Math.sin(S.t * 0.5 + k * 1.9) * 18 - (S.px - 1) * (10 + k * 3), al = clamp(prog * 6, 0, 1) * clamp((1 - prog) * 5, 0, 1) * 0.9;
+      for (let k = 0; k < 9; k++) {   // farolillos flotantes: nacen transparentes cerca del horizonte, suben, crecen y se desvanecen arriba
+        const per = 400, y0 = md(hash(k * 41 + 7) * per + S.t * (11 + k * 1.3), per), prog = y0 / per, y = HOR + 34 - y0, esc = 0.45 + 1.15 * prog;
+        const x = clamp(hash(k * 19 + 5) * (W - 20) + 10 + Math.sin(S.t * 0.5 + k * 1.9) * 18 - (S.px - 1) * (10 + k * 3), 8, W - 8), al = clamp(prog * 6, 0, 1) * clamp((1 - prog) * 5, 0, 1) * 0.9;
         if (al <= 0.02) continue;
         const w = 24 * esc, h = 32 * esc;
         brillo(x, y, 46 * esc, rgb(mix(bc, [255, 190, 90], 0.5)).slice(4, -1), 0.5 * al);
@@ -959,7 +960,11 @@
         const g = ctx.createLinearGradient(0, y - h / 2, 0, y + h / 2); g.addColorStop(0, rgb(mix(bc, [255, 255, 255], 0.55))); g.addColorStop(1, rgb(mix(bc, [255, 120, 40], 0.45)));
         ctx.fillStyle = g; ctx.beginPath();
         if ((f < 0.5 ? ta : tb) === 4) { ctx.moveTo(x, y - h * 0.62); ctx.lineTo(x + w * 0.58, y); ctx.lineTo(x, y + h * 0.62); ctx.lineTo(x - w * 0.58, y); ctx.closePath(); ctx.fill(); ctx.strokeStyle = 'rgba(255,255,255,.7)'; ctx.stroke(); }
-        else { ctx.ellipse(x, y, w / 2, h / 2, 0, 0, 7); ctx.fill(); ctx.fillStyle = 'rgba(60,25,10,.7)'; ctx.fillRect(x - w * 0.32, y - h / 2 - 2 * esc, w * 0.64, 3 * esc); ctx.fillRect(x - w * 0.32, y + h / 2 - esc, w * 0.64, 3 * esc); }
+        else {
+          const sp = IMG(ART.farolillo[k % ART.farolillo.length]);
+          if (listo(sp)) { const hh = h * 2.3, ww = hh * sp.naturalWidth / sp.naturalHeight; ctx.translate(x, y); ctx.rotate(Math.sin(S.t * 0.9 + k * 2.1) * 0.1); ctx.drawImage(sp, -ww / 2, -hh * 0.4, ww, hh); }   // farolillo de papel con cinta (arte real); mece suave
+          else { ctx.ellipse(x, y, w / 2, h / 2, 0, 0, 7); ctx.fill(); ctx.fillStyle = 'rgba(60,25,10,.7)'; ctx.fillRect(x - w * 0.32, y - h / 2 - 2 * esc, w * 0.64, 3 * esc); ctx.fillRect(x - w * 0.32, y + h / 2 - esc, w * 0.64, 3 * esc); }
+        }
         ctx.restore();
       }
       ctx.globalAlpha = 1;
