@@ -118,7 +118,7 @@
     }
     if (nivel.jefe) cola.push({ t: 6 + nivel.n * nivel.gap + 4, fila: 2, tipo: 'jefe' });
     const P = { idx, nivel, S, t: 0, vidas: VIDAS, chi: nivel.chi0, racha: 0, puntos: 0, aciertos: 0, errores: 0, matados: 0,
-      cola, total: cola.length, enemigos: [], defensores: [], lentos: [0, 0, 0, 0, 0], fuego: [0, 0, 0, 0, 0], hielo: [0, 0, 0, 0, 0], recarga: {},
+      cola, total: cola.length, enemigos: [], defensores: [], lentos: [0, 0, 0, 0, 0], fuego: [0, 0, 0, 0, 0], hielo: [0, 0, 0, 0, 0], recarga: {}, golpes: [],
       uid: 1, estado: 'jugando', q: null };
     P.q = pregunta(nivel.tablas, nivel.tipos, P.S.sem + 1);
     return P;
@@ -147,10 +147,12 @@
     return d.dano / d.cd * (d.perfora || 1) * (d.splash ? 1.6 : 1) * (d.tipo === 'carril' ? 3 : 1);
   }
 
-  function herir(e, dano) { e.hp -= dano; e.hit = 0.25; }
+  let PACT = null;   // partida activa: herir() anota cada golpe en P.golpes para que la pantalla muestre el número de daño
+  function herir(e, dano) { e.hp -= dano; e.hit = 0.25; if (PACT && PACT.golpes && PACT.golpes.length < 200) PACT.golpes.push({ fila: e.fila, x: e.x, n: dano, tipo: e.tipo }); }
 
   /** Coloca una defensa o lanza un poder. Los `inst` actúan en el carril al instante y no ocupan casilla. */
   function colocar(P, tipo, fila, col) {
+    PACT = P;
     const d = DEF[tipo];
     if (P.estado !== 'jugando' || !d || fila < 0 || fila >= FILAS) return { ok: false, motivo: 'fuera' };
     if (esperaRestante(P, tipo) > 0) return { ok: false, motivo: 'recarga' };
@@ -173,12 +175,23 @@
     return { ok: true };
   }
 
+  /** Pala: quita una defensa del tablero y devuelve la mitad de su costo, proporcional a lo que le queda de vida (o de usos si es trampa). */
+  function quitar(P, fila, col) {
+    const i = P.defensores.findIndex(d => d.fila === fila && d.col === col);
+    if (P.estado !== 'jugando' || i < 0) return { ok: false, motivo: 'vacia' };
+    const d = P.defensores[i], f = DEF[d.tipo], resto = f.tipo === 'trampa' ? d.usos / f.usos : d.hp / d.hpMax;
+    const reembolso = Math.max(0, Math.floor(f.costo * resto * 0.5));
+    P.defensores.splice(i, 1); P.chi += reembolso;
+    return { ok: true, reembolso };
+  }
+
   function limpiar(P, ev) {
     P.enemigos = P.enemigos.filter(e => { if (e.hp > 0) return true; P.matados++; P.puntos += 100; if (ev) ev.push({ t: 'kill', fila: e.fila, x: e.x, tipo: e.tipo }); return false; });
   }
 
   /** Avanza dt segundos. Devuelve eventos para dibujar: sale, flecha (con `key` de la defensa), tajo, onda, trampa, chi, cura, kill, fuga, golpe. */
   function tick(P, dt) {
+    PACT = P;
     const ev = [];
     if (P.estado !== 'jugando') return ev;
     dt = Math.min(dt, 0.1); P.t += dt;
@@ -247,5 +260,5 @@
   }
 
 
-  return { COLS, FILAS, VIDAS, TIERS, DEF, ENE, NIVELES, pregunta, crearPartida, responder, colocar, tick, estrellas, disponible, esperaRestante, dps };
+  return { COLS, FILAS, VIDAS, TIERS, DEF, ENE, NIVELES, pregunta, crearPartida, responder, colocar, quitar, tick, estrellas, disponible, esperaRestante, dps };
 });
