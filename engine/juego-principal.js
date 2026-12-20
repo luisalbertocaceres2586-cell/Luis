@@ -180,7 +180,7 @@ function bgStop(){bgOff=true;}
 // ── STORAGE ──
 const LBK='mpl_v10_lb',SVK='mpl_v10_sv';
 const getLB=()=>{try{return JSON.parse(localStorage.getItem(LBK)||'[]');}catch{return[];}};
-const saveLB=e=>{let lb=getLB();lb=lb.filter(x=>!(x.name===e.name&&x.phase===e.phase));lb.push(e);lb.sort((a,b)=>b.score-a.score);lb=lb.slice(0,20);try{localStorage.setItem(LBK,JSON.stringify(lb));}catch{}};
+const saveLB=e=>{if(window._practica)return;let lb=getLB();lb=lb.filter(x=>!(x.name===e.name&&x.phase===e.phase));lb.push(e);lb.sort((a,b)=>b.score-a.score);lb=lb.slice(0,20);try{localStorage.setItem(LBK,JSON.stringify(lb));}catch{}};
 const getRank=sc=>getLB().filter(x=>x.score>sc).length+1;
 
 // ── LEVELS DEFINITION ──
@@ -1063,6 +1063,57 @@ document.addEventListener('keydown', e => {
   }
 });
 
+// ── MODO PRÁCTICA (sin vidas ni cronómetro, no entra al ranking) ──
+const PRACTICA_KEY='ninja_mult_practica_v1';
+try{ window._practica = localStorage.getItem(PRACTICA_KEY)==='1'; }catch(e){ window._practica=false; }
+function _pintarPractica(){ const b=document.getElementById('btnPractica'); if(b) b.textContent = window._practica ? '🧘 PRÁCTICA: SÍ' : '🧘 PRÁCTICA: NO'; }
+function togglePractica(){
+  window._practica=!window._practica;
+  try{ localStorage.setItem(PRACTICA_KEY, window._practica?'1':'0'); }catch(e){}
+  _pintarPractica(); try{ SFX.coin(); }catch(e){}
+}
+// ── TABLAS DE LA CLASE (las elige el profe con su clave) ──
+const TABLAS_CLASE_KEY='ninja_mult_tablas_clase_v1';
+function _tablasClase(){
+  try{
+    const a=JSON.parse(localStorage.getItem(TABLAS_CLASE_KEY)||'null');
+    if(Array.isArray(a)){ const ok=a.map(Number).filter(n=>n>=2&&n<=12); if(ok.length) return ok; }
+  }catch(e){}
+  return null;
+}
+function _pintarTablasClase(){
+  const b=document.getElementById('btnTablasClase'); if(!b) return;
+  const t=_tablasClase(); b.textContent = t ? '🎯 TABLAS: '+t.join(', ') : '🎯 TABLAS DE LA CLASE';
+}
+function abrirTablasClase(){
+  _pedirClaveProfe(function(){
+    if(document.getElementById('tablasClaseModal')) return;
+    const act=_tablasClase()||[];
+    const m=document.createElement('div'); m.id='tablasClaseModal';
+    m.style.cssText='position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:rgba(0,0,10,.85)';
+    let h='<div style="background:linear-gradient(135deg,rgba(2,4,60,.98),rgba(0,2,38,.99));border:2px solid rgba(255,215,0,.5);border-radius:12px;padding:18px 20px;display:flex;flex-direction:column;gap:12px;align-items:center;max-width:92vw">'
+      +'<div style="font-family:var(--nj-font-display);font-size:14px;color:#FFD700;text-align:center">🎯 Tablas de esta clase<br><span style="font-size:11px;color:#9fc4e8">Solo saldrán las que marques</span></div>'
+      +'<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">';
+    for(let t=2;t<=12;t++) h+='<label style="display:flex;align-items:center;gap:5px;color:#EAF4FF;font-family:var(--nj-font-display);font-size:14px;padding:6px 8px;border:1px solid rgba(0,180,255,.35);border-radius:8px;cursor:pointer"><input type="checkbox" value="'+t+'"'+(act.includes(t)?' checked':'')+'>×'+t+'</label>';
+    h+='</div><div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">'
+      +'<button id="tcGuardar" class="pbtn sm">✅ GUARDAR</button>'
+      +'<button id="tcTodas" class="pbtn sm gh">TODAS</button>'
+      +'<button id="tcCerrar" class="pbtn sm gh">CERRAR</button></div></div>';
+    m.innerHTML=h; document.body.appendChild(m);
+    const cerrar=()=>m.remove();
+    document.getElementById('tcGuardar').addEventListener('click',()=>{
+      const sel=[].slice.call(m.querySelectorAll('input:checked')).map(i=>+i.value);
+      try{ if(sel.length) localStorage.setItem(TABLAS_CLASE_KEY,JSON.stringify(sel)); else localStorage.removeItem(TABLAS_CLASE_KEY); }catch(e){}
+      _pintarTablasClase(); cerrar();
+    });
+    document.getElementById('tcTodas').addEventListener('click',()=>{
+      try{ localStorage.removeItem(TABLAS_CLASE_KEY); }catch(e){}
+      _pintarTablasClase(); cerrar();
+    });
+    document.getElementById('tcCerrar').addEventListener('click',cerrar);
+  });
+}
+window.addEventListener('DOMContentLoaded',()=>{ _pintarPractica(); _pintarTablasClase(); });
 // ── Clave del profe: protege acciones que borran datos (ranking, reporte) ──
 // Nota: en un juego que corre en el navegador esto es una barrera contra niños curiosos, no seguridad real.
 function _hashProfe(t){let h1=0xdeadbeef,h2=0x41c6ce57;for(let i=0,ch;i<t.length;i++){ch=t.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677);}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return 4294967296*(2097151&h2)+(h1>>>0);}
@@ -2465,7 +2516,8 @@ function genQGreatest(tabs){
 }
 function genQ(bonus=false, variety=true){
   const lv=curLV();
-  const tabs=bonus?[2,3,4,5,6,7,8,9,10,11,12]:lv.tables;
+  let tabs=bonus?[2,3,4,5,6,7,8,9,10,11,12]:lv.tables;
+  { const _tc=_tablasClase(); if(_tc) tabs=_tc; } // el profe eligió las tablas de la sesión
   // Bonus-life and boss questions always stay classic (variety=false is
   // passed explicitly for those) so the highest-stakes moments stay
   // simple and reliable. Regular enemy questions mix in variety ~40%.
@@ -2700,6 +2752,7 @@ function killEnemy(e,sx,sy){
 
 // ── TIMER ──
 function startTimer(){
+  if(window._practica){ clearInterval(tiTick); const _n=document.getElementById('tnum'); if(_n){_n.textContent='∞'; _n.style.color='#00D4FF';} return; }
   const total=tiLeft=Math.round(curLV().timer*((curQ&&curQ.mode&&curQ.mode!=='classic')?1.5:1));
   const arc=document.getElementById('tarc'),num=document.getElementById('tnum');
   const qp=document.getElementById('qpanel');
@@ -7310,6 +7363,7 @@ function oTxt(text,x,y,fill,size,align='center',strokeW=3,strokeCol='rgba(0,0,0,
 }
 let _lastScore=0, _lastStreak=0, _lastLives=99, _lifeMilestone=0;
 function updHUD(){
+  if(window._practica && GS.lives<3) GS.lives=3; // modo práctica: no se pierden vidas
   // Vida extra cada 10.000 puntos (máx. 8 vidas)
   {
     const _m=Math.floor(GS.totalScore/10000);

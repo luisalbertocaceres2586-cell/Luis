@@ -785,6 +785,10 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:var
         <button class="pbtn sm gh" onclick="showReport()">📊 MI REPORTE</button>
         <button class="pbtn sm gh" id="btnMuteMenu" onclick="toggleMute()">🔊 SONIDO</button>
       </div>
+      <div class="brow" style="margin-top:6px">
+        <button class="pbtn sm gh" id="btnPractica" onclick="togglePractica()">🧘 PRÁCTICA: NO</button>
+        <button class="pbtn sm gh" id="btnTablasClase" onclick="abrirTablasClase()">🎯 TABLAS DE LA CLASE</button>
+      </div>
       <button class="pbtn sm gh" id="achievementsButton" style="margin-top:6px" onclick="window.NinjaAchievements&&NinjaAchievements.open()">🏅 LOGROS</button>
     </div>
   </div>
@@ -1154,7 +1158,11 @@ button:focus-visible,[role="button"]:focus-visible{outline:3px solid var(--an-go
   .scr .srow{padding:6px 9px!important;min-height:34px}
   .scr .pbtn{min-height:38px;padding:8px 12px!important}
 }
+/* Acierto/error también con símbolo (no solo verde/rojo) para niños daltónicos */
+.ans.ok::after{content:" ✓"}
+.ans.bad::after{content:" ✗"}
 @media(prefers-reduced-motion:reduce){
+  *:not(#bootSplash):not(#bootSplash *),*:not(#bootSplash):not(#bootSplash *)::before,*:not(#bootSplash):not(#bootSplash *)::after{animation-iteration-count:1!important;scroll-behavior:auto!important}
   .scr .pbtn,.scr .dbtn,.scr .cbtn{transition:none!important}
   /* Animaciones decorativas que se repiten sin parar: se detienen (el elemento queda quieto y visible).
      No se tocan las de entrada con fill-mode forwards (intro) ni los textos flotantes de puntaje (.tfx),
