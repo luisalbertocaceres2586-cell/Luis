@@ -82,7 +82,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:var
   background:linear-gradient(180deg,#FFF 0%,#FFE040 35%,#FF8800 70%,#FF3300 100%);
   -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
   filter:drop-shadow(3px 3px 0 rgba(0,0,0,.9))}
-.lbl{font-size:clamp(6px,1.1vw,8px);color:rgba(100,160,255,.8);letter-spacing:2px;margin-bottom:5px}
+.lbl{font-size:clamp(6.5px,1.1vw,8px);color:rgba(100,160,255,.8);letter-spacing:2px;margin-bottom:5px}
 .inp{width:100%;background:rgba(0,0,40,.85);border:2px solid rgba(0,180,255,.4);
   border-radius:7px;padding:10px 13px;color:#FFE040;
   font-family:var(--nj-font-display);font-size:clamp(10px,2vw,13px);outline:none;transition:.2s}
@@ -94,8 +94,8 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:var
 .dbtn:hover,.cbtn:hover{border-color:rgba(0,200,255,.7);transform:translateY(-2px)}
 .dbtn.on,.cbtn.on{border-color:#FFD700;background:rgba(0,40,80,.9);box-shadow:0 0 14px rgba(255,215,0,.35)}
 .dname{font-size:clamp(7px,1.4vw,10px);color:#FFF;display:block;margin-bottom:3px}
-.ddesc{font-size:clamp(5.5px,1.1vw,7.5px);color:rgba(140,170,220,.7)}
-.cname{font-size:clamp(6px,1.1vw,8px);color:#FFD700;margin-top:3px}
+.ddesc{font-size:clamp(6.5px,1.1vw,7.5px);color:rgba(140,170,220,.7)}
+.cname{font-size:clamp(6.5px,1.1vw,8px);color:#FFD700;margin-top:3px}
 .pbtn{width:100%;padding:12px;background:linear-gradient(135deg,#0040AA,#0022CC,#0040AA);
   border:2px solid #00AAFF;border-radius:9px;color:#FFF;font-family:var(--nj-font-display);
   font-size:clamp(10px,2vw,13px);cursor:pointer;letter-spacing:1px;
@@ -114,7 +114,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:var
 .brow{display:flex;gap:7px}
 .srow{display:flex;justify-content:space-between;align-items:center;
   background:rgba(0,0,30,.65);border:1px solid rgba(0,80,180,.2);border-radius:7px;padding:7px 11px}
-.sl{font-size:clamp(5.5px,1.1vw,8px);color:rgba(100,150,200,.7);letter-spacing:1px}
+.sl{font-size:clamp(6.5px,1.1vw,8px);color:rgba(100,150,200,.7);letter-spacing:1px}
 .sv{font-size:clamp(9px,1.8vw,12px);color:#FFD700}
 /* question panel — compact floating top-left */
 #qpanel{position:fixed;left:50%;top:58px;transform:translate(-50%,-160%);
@@ -132,7 +132,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:var
   background-size:100% 100%;background-repeat:no-repeat;pointer-events:none}
 #qexprWrap>#qexpr{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;margin:0}
 #qpanel.bonus{border-color:rgba(255,200,0,.8);box-shadow:0 4px 30px rgba(255,180,0,.5)}
-.qctx{font-size:clamp(5px,.9vw,7px);color:rgba(0,220,255,.8);letter-spacing:1px;text-align:center;margin-bottom:3px}
+.qctx{font-size:clamp(6.5px,.9vw,7.5px);color:rgba(0,220,255,.8);letter-spacing:1px;text-align:center;margin-bottom:3px}
 .qctx.bonus{color:#FFD700}
 #qexpr{text-align:center;font-size:clamp(15px,3.4vw,24px);color:#FFF;letter-spacing:1.5px;text-shadow:0 0 16px rgba(0,200,255,.6),2px 2px 0 rgba(0,0,0,.8)}
 .qnum{color:#FFF}.qop{color:#00D4FF;text-shadow:0 0 14px #00D4FF}
@@ -146,7 +146,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:var
   cursor:pointer;text-align:center;transition:.1s;
   box-shadow:0 3px 0 rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.09);position:relative}
 .ans-wide{font-size:clamp(8.5px,1.6vw,11.5px);letter-spacing:0}
-.ans .kh{position:absolute;top:2px;right:3px;font-size:clamp(4px,.7vw,6px);color:rgba(100,155,255,.5)}
+.ans .kh{position:absolute;top:2px;right:3px;font-size:clamp(6.5px,.7vw,7.5px);color:rgba(100,155,255,.5)}
 .ans:hover,.ans.kf{transform:translateY(-3px);border-color:#00D4FF;box-shadow:0 6px 0 rgba(0,0,0,.5),0 0 14px rgba(0,200,255,.4)}
 .ans.ok{background:rgba(0,50,18,.95)!important;border-color:#00FF88!important;color:#00FF88!important;box-shadow:0 3px 0 rgba(0,0,0,.5),0 0 20px rgba(0,255,100,.6)!important}
 .ans.bad{background:rgba(50,0,10,.95)!important;border-color:#FF2244!important;color:#FF2244!important;box-shadow:0 3px 0 rgba(0,0,0,.5),0 0 16px rgba(255,30,60,.5)!important}
@@ -169,14 +169,14 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:var
 .hval{position:absolute;font-family:var(--nj-font-display);color:#00D4FF;text-align:center;
   text-shadow:0 0 8px rgba(0,212,255,.9),1px 1px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000;
   display:flex;align-items:center;justify-content:center;line-height:1}
-#hName{left:7.5%;width:17.5%;top:44%;height:36%;font-size:clamp(6px,1.15vw,9px)}
+#hName{left:7.5%;width:17.5%;top:44%;height:36%;font-size:clamp(6.5px,1.15vw,9px)}
 #hScore{left:29%;width:16%;top:44%;height:36%;font-size:clamp(7px,1.3vw,10px)}
 #hLevel{left:51%;width:8%;top:44%;height:36%;font-size:clamp(8px,1.6vw,12px)}
 #hQ{left:66.5%;width:9.5%;top:44%;height:36%;font-size:clamp(7px,1.4vw,11px)}
 #hLives{left:79.5%;width:15%;top:44%;height:36%;font-size:clamp(7px,1.3vw,10px)}
 .hchip{background:linear-gradient(135deg,rgba(0,0,80,.95),rgba(0,0,55,.98));border:1px solid rgba(0,180,255,.35);border-radius:6px;padding:3px 9px;display:flex;flex-direction:column;align-items:center;gap:1px;
   box-shadow:0 0 8px rgba(0,100,255,.2),inset 0 1px 0 rgba(255,255,255,.06)}
-.hlbl{font-size:clamp(4.5px,.85vw,6px);color:rgba(100,155,255,.65);letter-spacing:1px}
+.hlbl{font-size:clamp(6.5px,.85vw,7.5px);color:rgba(100,155,255,.65);letter-spacing:1px}
 @keyframes scoreFlash{0%{transform:scale(1.4);color:#FFD700}50%{transform:scale(1.2);color:#FFFF00}100%{transform:scale(1);color:#FFD700}}
 .score-bump{animation:scoreFlash .35s ease-out forwards}
 @keyframes streakPulse{0%{transform:scale(1.3);color:#FF44FF}100%{transform:scale(1);color:#CC44FF}}
@@ -366,8 +366,8 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:var
 .pc-btn:active{transform:translateY(0) scale(.97)}
 .pc-emoji{font-size:clamp(20px,3.5vw,28px);display:block;margin-bottom:3px;
   filter:drop-shadow(0 0 8px currentColor)}
-.pc-name{font-size:clamp(5px,.9vw,7px);color:#FFFFFF;display:block;margin-bottom:2px;letter-spacing:1px}
-.pc-desc{font-size:clamp(4px,.75vw,5.5px);color:rgba(140,180,255,.7);line-height:1.4}
+.pc-name{font-size:clamp(6.5px,.9vw,7.5px);color:#FFFFFF;display:block;margin-bottom:2px;letter-spacing:1px}
+.pc-desc{font-size:clamp(6.5px,.75vw,7.5px);color:rgba(140,180,255,.7);line-height:1.4}
 .pc-btn.gold{border-color:rgba(255,215,0,.7);background:linear-gradient(135deg,rgba(40,30,0,.9),rgba(20,15,0,.95))}
 .pc-btn.red{border-color:rgba(255,60,60,.7);background:linear-gradient(135deg,rgba(40,0,0,.9),rgba(20,0,0,.95))}
 .pc-btn.cyan{border-color:rgba(0,200,255,.7);background:linear-gradient(135deg,rgba(0,20,40,.9),rgba(0,10,25,.95))}
@@ -381,7 +381,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:var
   z-index:92;display:none;flex-direction:row;gap:4px;flex-wrap:wrap;
   justify-content:center;pointer-events:none;max-width:80vw}
 #powerPills.on{display:flex}
-.ppill{font-family:var(--nj-font-display);font-size:clamp(5px,.9vw,7px);
+.ppill{font-family:var(--nj-font-display);font-size:clamp(6.5px,.9vw,7.5px);
   border-radius:20px;padding:3px 7px;border:1px solid;
   display:flex;align-items:center;gap:3px;
   animation:pillPop .25s cubic-bezier(.34,1.56,.64,1) forwards}
@@ -418,11 +418,6 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:var
 }
 .life-pulse{animation:livePulse .4s ease-out forwards}
 
-/* God mode icon tooltip */
-#godIcon::after{content:'★ 2319';position:absolute;right:0;bottom:20px;
-  font-size:8px;color:rgba(255,215,0,.6);white-space:nowrap;opacity:0;
-  font-family:var(--nj-font-display);transition:opacity .3s;pointer-events:none}
-#godIcon:hover::after{opacity:0.5}
 </style>
 <link rel="stylesheet" href="engine/ui/menu-2026.css?v=6">
 <link rel="stylesheet" href="engine/ui/perfil-2026.css?v=1">
@@ -473,7 +468,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:var
   <span class="hval" id="hScore" style="color:#FFD700">0</span>
   <span class="hval" id="hLevel">1</span>
   <span class="hval" id="hQ">0/15</span>
-  <span class="hval" id="hLives" style="color:#FF6688;font-size:clamp(6px,1.2vw,9px)">❤❤❤❤</span>
+  <span class="hval" id="hLives" style="color:#FF6688;font-size:clamp(6.5px,1.2vw,9px)">❤❤❤❤</span>
   <!-- streak is a bonus indicator, not part of the plaque art — small floating badge -->
   <div class="hchip" id="streakChip" style="position:absolute;left:96%;top:8%;border-color:rgba(204,68,255,.4);
     padding:2px 6px;transform:scale(.8);transform-origin:left top;pointer-events:none">
@@ -591,7 +586,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:var
   <canvas id="introBg" style="position:fixed;inset:0;z-index:0;pointer-events:none"></canvas>
   <div style="position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;width:100%;min-height:100%;padding:10px 12px 28px">
     <!-- Title area with epic 3D animated glow -->
-    <div style="text-align:center;margin-bottom:clamp(4px,1.2vh,10px)">
+    <div style="text-align:center;margin-bottom:clamp(6.5px,1.2vh,10px)">
 
 
       <!-- GAME LOGO -->
@@ -732,8 +727,8 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:var
   font-family:var(--nj-font-display);font-size:clamp(8px,1.4vw,11px);margin-top:6px;position:relative;z-index:2;
   color:var(--hc3);text-shadow:0 0 10px var(--hc1),1px 1px 0 #000;letter-spacing:1px;
 }
-.hcardTag{font-size:clamp(6px,1vw,7.5px);color:rgba(230,230,255,.75);margin-top:4px;position:relative;z-index:2}
-.hcardKeys{font-size:clamp(5px,.85vw,6.5px);color:rgba(255,255,255,.5);margin-top:6px;position:relative;z-index:2}
+.hcardTag{font-size:clamp(6.5px,1vw,7.5px);color:rgba(230,230,255,.75);margin-top:4px;position:relative;z-index:2}
+.hcardKeys{font-size:clamp(6.5px,.85vw,7.5px);color:rgba(255,255,255,.5);margin-top:6px;position:relative;z-index:2}
 .hcardKeys span{
   display:inline-block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);
   border-radius:4px;padding:1px 4px;color:#fff;font-weight:700;
@@ -803,7 +798,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:var
         -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
         filter:drop-shadow(3px 3px 0 rgba(0,0,0,.9)) drop-shadow(0 0 20px rgba(255,180,0,.6));
         margin-bottom:4px">🏆 CAMPEONES</div>
-      <div style="font-family:var(--nj-font-display);font-size:clamp(6px,1.2vw,9px);color:rgba(255,215,0,.6);letter-spacing:2px">NINJA X: GUARDIANES DE LAS TABLAS</div>
+      <div style="font-family:var(--nj-font-display);font-size:clamp(6.5px,1.2vw,9px);color:rgba(255,215,0,.6);letter-spacing:2px">NINJA X: GUARDIANES DE LAS TABLAS</div>
     </div>
     <div style="border:1px solid rgba(255,200,0,.2);border-radius:8px;overflow:hidden">
       <div id="lbRows"></div>
@@ -823,17 +818,18 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:var
         -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
         filter:drop-shadow(3px 3px 0 rgba(0,0,0,.9)) drop-shadow(0 0 20px rgba(0,150,255,.6));
         margin-bottom:4px">📊 REPORTE DE TABLAS</div>
-      <div style="font-family:var(--nj-font-display);font-size:clamp(6px,1.2vw,9px);color:rgba(150,220,255,.7);letter-spacing:1px">
+      <div style="font-family:var(--nj-font-display);font-size:clamp(6.5px,1.2vw,9px);color:rgba(150,220,255,.7);letter-spacing:1px">
         ACIERTOS Y FALLOS POR TABLA — EN ESTE NAVEGADOR</div>
     </div>
     <div id="reportRows" style="border:1px solid rgba(0,180,255,.2);border-radius:8px;overflow:hidden;padding:8px;max-height:50vh;overflow-y:auto"></div>
     <div id="reportPerfiles" style="border:1px solid rgba(255,200,80,.25);border-radius:8px;padding:8px;margin-top:6px;max-height:34vh;overflow-y:auto"></div>
-    <div style="font-family:var(--nj-font-display);font-size:clamp(6px,1.1vw,8px);color:rgba(200,220,255,.5);text-align:center;padding:2px 6px">
+    <div style="font-family:var(--nj-font-display);font-size:clamp(6.5px,1.1vw,8px);color:rgba(200,220,255,.5);text-align:center;padding:2px 6px">
       Se guarda automáticamente mientras juegan en este dispositivo/navegador. No se envía a ningún servidor.</div>
     <div class="brow" style="margin-top:4px">
       <button class="pbtn sm gh" onclick="showS(0)">◀ VOLVER</button>
       <button class="pbtn sm gh" onclick="downloadReport()">📥 DESCARGAR</button>
-      <button class="pbtn sm gh" onclick="if(confirm('¿Borrar todas las estadísticas de tablas guardadas en este navegador?'))resetReport()">🗑️ BORRAR</button>
+      <button class="pbtn sm gh" onclick="downloadReportCSV()">📊 EXCEL (CSV)</button>
+<button class="pbtn sm gh" onclick="_pedirClaveProfe(function(){if(confirm('¿Borrar todas las estadísticas de tablas guardadas en este navegador?'))resetReport()})">🗑️ BORRAR</button>
     </div>
   </div>
 </div>
@@ -846,7 +842,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:var
     <div class="stars-row"><span class="si" id="s1">⭐</span><span class="si" id="s2">⭐</span><span class="si" id="s3">⭐</span></div>
     <div class="srow"><span class="sl">CORRECTAS</span><span class="sv" id="rOk">-</span></div>
     <div class="srow"><span class="sl">PUNTAJE NIVEL</span><span class="sv" id="rSc">-</span></div>
-    <div class="srow"><span class="sv" style="font-size:clamp(6px,1.1vw,8px);color:rgba(100,150,200,.7)">TOTAL</span><span class="sv" id="rTot">-</span></div>
+    <div class="srow"><span class="sv" style="font-size:clamp(6.5px,1.1vw,8px);color:rgba(100,150,200,.7)">TOTAL</span><span class="sv" id="rTot">-</span></div>
     <div class="srow"><span class="sl">BONUS TIEMPO</span><span class="sv" id="rBon">-</span></div>
     <div class="srow"><span class="sl">POSICIÓN</span><span class="sv" id="rRnk">-</span></div>
     <div class="brow">
@@ -921,14 +917,14 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:var
     filter:drop-shadow(3px 3px 0 rgba(0,0,0,.9));letter-spacing:2px;margin-bottom:2px">
     🎮 SELECCIONAR NIVEL
   </div>
-  <div style="font-family:var(--nj-font-display);font-size:clamp(5px,1vw,7px);color:rgba(150,200,255,.5);margin-bottom:8px;letter-spacing:2px">
+  <div style="font-family:var(--nj-font-display);font-size:clamp(6.5px,1vw,7.5px);color:rgba(150,200,255,.5);margin-bottom:8px;letter-spacing:2px">
     MODO DIOS — ELIGE CUALQUIER NIVEL
   </div>
 
   <!-- Easy section -->
   <div style="background:linear-gradient(135deg,rgba(0,40,10,.6),rgba(0,20,5,.8));
     border:1px solid rgba(0,200,100,.3);border-radius:10px;padding:10px 14px;width:min(480px,94vw)">
-    <div style="font-family:var(--nj-font-display);font-size:clamp(6px,1.2vw,9px);color:#00FF88;
+    <div style="font-family:var(--nj-font-display);font-size:clamp(6.5px,1.2vw,9px);color:#00FF88;
       letter-spacing:2px;margin-bottom:8px;text-shadow:0 0 10px rgba(0,255,100,.4)">
       🌿 MODO FÁCIL (×2 → ×10)
     </div>
@@ -938,14 +934,14 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:var
   <!-- Hard section -->
   <div style="background:linear-gradient(135deg,rgba(40,0,5,.6),rgba(20,0,3,.8));
     border:1px solid rgba(255,60,60,.3);border-radius:10px;padding:10px 14px;width:min(480px,94vw)">
-    <div style="font-family:var(--nj-font-display);font-size:clamp(6px,1.2vw,9px);color:#FF6666;
+    <div style="font-family:var(--nj-font-display);font-size:clamp(6.5px,1.2vw,9px);color:#FF6666;
       letter-spacing:2px;margin-bottom:8px;text-shadow:0 0 10px rgba(255,60,60,.4)">
       💀 SESIÓN 2 (×2 → ×11)
     </div>
     <div id="lsHardGrid" style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px"></div>
   </div>
 
-  <div style="font-family:var(--nj-font-display);font-size:clamp(5px,.9vw,7px);color:rgba(150,200,255,.4);margin-top:6px">
+  <div style="font-family:var(--nj-font-display);font-size:clamp(6.5px,.9vw,7.5px);color:rgba(150,200,255,.4);margin-top:6px">
     ESC para cerrar
   </div>
 </div>

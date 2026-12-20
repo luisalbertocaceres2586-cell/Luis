@@ -1063,6 +1063,30 @@ document.addEventListener('keydown', e => {
   }
 });
 
+// ── Clave del profe: protege acciones que borran datos (ranking, reporte) ──
+// Nota: en un juego que corre en el navegador esto es una barrera contra niños curiosos, no seguridad real.
+function _hashProfe(t){let h1=0xdeadbeef,h2=0x41c6ce57;for(let i=0,ch;i<t.length;i++){ch=t.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677);}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return 4294967296*(2097151&h2)+(h1>>>0);}
+function _pedirClaveProfe(alAceptar){
+  if(document.getElementById('profePinModal'))return;
+  const m=document.createElement('div'); m.id='profePinModal';
+  m.style.cssText='position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:rgba(0,0,10,.8)';
+  m.innerHTML='<div style="background:linear-gradient(135deg,rgba(2,4,60,.98),rgba(0,2,38,.99));border:2px solid rgba(255,215,0,.5);border-radius:12px;padding:20px 24px;display:flex;flex-direction:column;gap:10px;align-items:center;max-width:90vw">'
+    +'<div style="font-family:var(--nj-font-display);font-size:13px;color:#FFD700;text-align:center">🔒 Solo el profe<br>Escribe la clave</div>'
+    +'<input id="profePinInput" type="password" maxlength="4" inputmode="numeric" autocomplete="off" style="width:130px;text-align:center;background:rgba(0,0,40,.9);border:2px solid rgba(255,215,0,.4);border-radius:6px;padding:8px;color:#FFD700;font-family:var(--nj-font-display);font-size:18px;letter-spacing:6px;outline:none" placeholder="____">'
+    +'<div id="profePinErr" style="font-family:var(--nj-font-display);font-size:11px;color:#FF4466;display:none">Clave incorrecta</div>'
+    +'<button id="profePinCancel" style="background:none;border:1px solid rgba(150,185,225,.4);color:rgba(150,185,225,.9);border-radius:6px;padding:6px 14px;font-family:var(--nj-font-display);font-size:11px;cursor:pointer">Cancelar</button></div>';
+  document.body.appendChild(m);
+  const inp=document.getElementById('profePinInput'); inp.focus();
+  const cerrar=()=>m.remove();
+  inp.addEventListener('input',()=>{
+    if(inp.value.length<4)return;
+    if(_hashProfe('ninjax:'+inp.value)===3836466037943077){ cerrar(); try{alAceptar();}catch(e){console.error(e);} }
+    else{ document.getElementById('profePinErr').style.display='block'; inp.value=''; }
+  });
+  document.getElementById('profePinCancel').addEventListener('click',cerrar);
+  m.addEventListener('click',e=>{if(e.target===m)cerrar();});
+}
+
 // God mode icon PIN entry (appears when icon clicked on menu)
 let _godPinBuf = '';
 function _handleGodIconClick(){
@@ -2604,7 +2628,7 @@ function onAns(val,btn){
     GS.wrong++; GS.streak=0; GS.lives--;
     SFX.wrong(); flashRed();
     document.querySelectorAll('.ans').forEach(b=>{if(+b.dataset.v===curQ.ans)b.classList.add('ok');});
-    const _ansLabel=(curQ.mode==='false'||curQ.mode==='greatest')?curQ.optsMeta[curQ.ans].full:curQ.ans;
+    const _ansLabel=(curQ.mode==='false'||curQ.mode==='greatest')?curQ.optsMeta[curQ.ans].full:(curQ.mode==='classic'&&curQ.a!=null?`${curQ.a} × ${curQ.b} = ${curQ.ans}`:curQ.ans);
     spawnTfx(esx-20,esy-50,`✗ ${_ansLabel}`,'#FF2244');
     // Reset boss state on wrong answer so it can be re-triggered
     if(GS._bossMode){
@@ -7799,6 +7823,16 @@ function downloadReport(){
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(()=>URL.revokeObjectURL(url),2000);
 }
+function downloadReportCSV(){
+  const q=v=>'"'+String(v).replace(/"/g,'""')+'"';
+  const L=[['Seccion','Nombre / Tabla','Aciertos','Fallos','% Acierto','Para repasar','Nivel 3','Monedas'].map(q).join(',')];
+  _reportRows().forEach(r=>L.push(['Tabla','x'+r.t,r.c,r.w,r.pct==null?'':r.pct,'','',''].map(q).join(',')));
+  _reportePerfiles().forEach(r=>L.push(['Jugador',r.nombre,'','','',r.dificiles.map(x=>x[0]+' ('+x[1]+')').join(' | '),r.n3ok?r.estrellas+' estrellas':'en curso',r.monedas].map(q).join(',')));
+  const blob=new Blob(['\ufeff'+L.join('\r\n')],{type:'text/csv;charset=utf-8'}); // BOM: Excel respeta tildes
+  const url=URL.createObjectURL(blob), a=document.createElement('a');
+  a.href=url; a.download='reporte_tablas_'+new Date().toISOString().slice(0,10)+'.csv';
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),2000);
+}
 function resetReport(){
   try{ localStorage.removeItem(TABLE_STATS_KEY); }catch{}
   showReport();
@@ -8013,7 +8047,7 @@ document.getElementById('btnStart').addEventListener('click',()=>{
   startLevel(0,'easy');
 });
 document.getElementById('btnLb').addEventListener('click',()=>{uAC();buildLB();showS(1);confetti(24);});
-document.getElementById('btnClrLb').addEventListener('click',()=>{if(confirm('¿Borrar ranking?')){localStorage.removeItem(LBK);buildLB();}});
+document.getElementById('btnClrLb').addEventListener('click',()=>{_pedirClaveProfe(()=>{if(confirm('¿Borrar ranking?')){localStorage.removeItem(LBK);buildLB();}});});
 document.getElementById('btnNext').addEventListener('click',()=>{uAC();startLevel(GS.level+1,GS.phase);});
 document.getElementById('btnRetry').addEventListener('click',()=>{uAC();startLevel(GS.level,GS.phase);});
 document.getElementById('btnHome').addEventListener('click',()=>showS(0));
