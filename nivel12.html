@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
-<script src="engine/core/webp-mapa.js?v=19d9ae18"></script>
+<script src="engine/core/webp-mapa.js?v=b2fc3d45"></script>
 <script src="engine/core/webp.js?v=1"></script>
 <script src="engine/core/ios-comun.js?v=1"></script>
 <script src="engine/core/offline-mundos.js?v=1"></script>
@@ -63,8 +63,22 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}:focu
 #prog{font-size:13px;color:#ffe0a8}
 #msg{position:fixed;left:50%;top:22%;transform:translateX(-50%);z-index:15;padding:8px 18px;border-radius:14px;background:#161a3aee;border:1.5px solid #ffc247aa;font-weight:800;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw;text-align:center}#msg.on{opacity:1}
 /* teléfonos en horizontal con poca altura: todo más compacto */
-@media (max-height:460px) and (orientation:landscape){:root{--wder:clamp(150px,25vw,240px)}#bank{padding:3px 5px;gap:5px}#chip{min-width:58px}#chip b{font-size:19px}#chip .orbe{width:20px;height:20px}.tl{width:46px;height:52px;padding-bottom:12px}.tl img{max-height:34px}.tl .co{font-size:11px}.tb{width:26px;height:18px;font-size:10px}#top{gap:4px;padding-top:4px}.bt{height:30px;font-size:14px}.stat small{display:none}#q{margin:4px 6px 6px 4px;padding:5px 8px}#q small{font-size:10px}#qt{font-size:22px;margin:0 0 4px}.op{min-height:38px;font-size:22px;padding:3px 0}#ops{gap:5px}}
-@media (max-height:300px) and (orientation:landscape){#bank{padding:2px 4px;gap:4px}#chip{min-width:50px;padding:1px 7px 1px 4px}#chip b{font-size:17px}#chip .orbe{width:17px;height:17px}.tl{width:38px;height:42px;padding-bottom:10px;border-width:2px}.tl img{max-height:28px}.tl .co{font-size:10px}.tb{width:22px;height:15px;font-size:9px}#tabs{gap:2px}.bt{height:26px;font-size:12px}#info{gap:4px}.stat{padding:0 6px}.stat b{font-size:13px}#oleada{font-size:11px}#q{margin:3px 5px 4px 3px;padding:3px 6px}#qt{font-size:19px;margin:0 0 2px}#q small{display:none}.op{min-height:32px;font-size:19px;padding:2px 0}#ops{gap:4px}}
+/* Horizontal: el tablero usa TODO el ancho (el piso sigue como un camino por donde llegan los Oni); la pregunta es un cartel compacto arriba a la derecha, sobre el cielo */
+@media (orientation:landscape){
+#juego{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr);grid-template-areas:"bank top" "tab tab"}
+#izq{display:contents}
+#bank{grid-area:bank}
+#tab{grid-area:tab;border-radius:0}
+#top{grid-area:top;gap:4px;padding:4px 8px 4px 6px;width:clamp(190px,20vw,250px);background:linear-gradient(#4a3320,#2f1f12);border-bottom:3px solid #7a5530;box-shadow:0 3px 8px #0008;z-index:2}
+.bt{height:28px;font-size:15px}
+#q{grid-area:tab;align-self:start;justify-self:end;z-index:5;width:clamp(250px,30vw,370px);margin:8px 10px 0 0;padding:5px 10px 9px;border-radius:14px;overflow:visible}
+#q small{font-size:11px;line-height:1.1}
+#qt{font-size:clamp(26px,3vw,38px);line-height:1.05;margin:0 0 7px}
+#ops{grid-template-columns:repeat(3,1fr);gap:7px}
+.op{min-height:46px;font-size:clamp(22px,2.6vw,30px);padding:4px 0}
+}
+@media (max-height:460px) and (orientation:landscape){:root{--wder:clamp(150px,25vw,240px)}#bank{padding:3px 5px;gap:5px}#chip{min-width:58px}#chip b{font-size:19px}#chip .orbe{width:20px;height:20px}.tl{width:46px;height:52px;padding-bottom:12px}.tl img{max-height:34px}.tl .co{font-size:11px}.tb{width:26px;height:18px;font-size:10px}#top{gap:4px;padding-top:4px}.bt{height:30px;font-size:14px}.stat small{display:none}#q{margin:4px 6px 0 0;padding:3px 8px 6px}#q small{font-size:10px}#qt{font-size:22px;margin:0 0 4px}.op{min-height:34px;font-size:20px;padding:2px 0}#ops{gap:5px}}
+@media (max-height:300px) and (orientation:landscape){#bank{padding:2px 4px;gap:4px}#chip{min-width:50px;padding:1px 7px 1px 4px}#chip b{font-size:17px}#chip .orbe{width:17px;height:17px}.tl{width:38px;height:42px;padding-bottom:10px;border-width:2px}.tl img{max-height:28px}.tl .co{font-size:10px}.tb{width:22px;height:15px;font-size:9px}#tabs{gap:2px}.bt{height:26px;font-size:12px}#info{gap:4px}.stat{padding:0 6px}.stat b{font-size:13px}#oleada{font-size:11px}#q{margin:3px 5px 0 0;padding:2px 6px 4px}#qt{font-size:19px;margin:0 0 2px}#q small{display:none}.op{min-height:28px;font-size:17px;padding:1px 0}#ops{gap:4px}}
 /* vertical: arriba botones, luego cartas y tablero, abajo el cartel con las 3 respuestas en fila */
 @media (orientation:portrait){#juego{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);grid-template-areas:"top" "izq" "q"}#top{flex-direction:row;align-items:center;padding:4px 6px;gap:6px}.btns{flex:none}.bt{flex:none;width:34px;height:32px;font-size:14px}#tit{display:block;flex:1}#info{flex:none}#oleada{width:78px;flex:none}#tab{flex:none;border-radius:0}#q{margin:6px 8px 8px}#ops{grid-template-columns:repeat(3,1fr)}#qt{font-size:34px;margin-bottom:14px}.op{min-height:78px;font-size:36px;border-radius:16px}#q small{font-size:13px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
@@ -159,7 +173,12 @@ function ajustar(){const tab=$('tab'),vert=window.innerHeight>window.innerWidth,
  if(vert){const w=$('izq').clientWidth;tab.style.flex='none';tab.style.height=Math.round(w*(FILAS+1.2)/(COLS+0.9))+'px';}else{tab.style.flex='';tab.style.height='';}
  const r=tab.getBoundingClientRect(),W=Math.max(10,r.width),H=Math.max(10,r.height),top=vert?1.2:(H<200?0.85:H<250?1.0:H<330?1.15:1.45);
  cv.width=W*d;cv.height=H*d;
- const c=Math.min(cv.width/(COLS+0.9),cv.height/(FILAS+top));medida={c,top,x:(cv.width-c*(COLS+0.9))/2+c*0.9,y:cv.height-c*FILAS-c*0.08};}
+ if(vert){const c=Math.min(cv.width/(COLS+0.9),cv.height/(FILAS+top));medida={c,top,x:(cv.width-c*(COLS+0.9))/2+c*0.9,y:cv.height-c*FILAS-c*0.08,qw:0};}
+ else{/* el cielo del tablero deja sitio al cartel de la pregunta; a la derecha queda el camino por donde entran los enemigos */
+  const qe=$('q'),qh=(qe.offsetHeight+14)*d,qw=(qe.offsetWidth+20)*d,S=COLS+0.9+L.CAMINO;let t2=top,c=0;
+  for(let i=0;i<3;i++){c=Math.min(cv.width/S,cv.height/(FILAS+t2));t2=Math.max(top,qh/c);}
+  c=Math.min(cv.width/S,cv.height/(FILAS+t2));medida={c,top:t2,x:(cv.width-c*S)/2+c*0.9,y:cv.height-c*FILAS-c*0.08,qw};}}
+if(window.ResizeObserver)new ResizeObserver(()=>ajustar()).observe($('q'));
 addEventListener('resize',ajustar);addEventListener('orientationchange',()=>setTimeout(ajustar,250));document.addEventListener('fullscreenchange',()=>setTimeout(ajustar,200));
 cv.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'){hover=null;return;}const r=cv.getBoundingClientRect(),k=cv.width/r.width,col=Math.floor(((e.clientX-r.left)*k-medida.x)/medida.c),f=Math.floor(((e.clientY-r.top)*k-medida.y)/medida.c);hover=(f>=0&&f<FILAS&&col>=0&&col<COLS)?{f,c:col}:null;});
 cv.addEventListener('pointerleave',()=>{hover=null;});
@@ -199,7 +218,7 @@ function dibujarDef(d,X,Y,c){const f=L.DEF[d.tipo],v=V.DEF_ARTE[d.tipo],x=X+(d.c
  if(!spr(nm,v.sprite,x,yb+Math.sin(reloj*3+d.id)*c*0.012,alto))emoji(EMO[f.cat]||'⚔',x,yb-c*0.5,c*0.8);
  if(f.tipo==='trampa'){cx.fillStyle='#ffe08a';for(let i=0;i<d.usos;i++)cx.fillRect(x-d.usos*3+i*6,yb+1,4,3);}
  else if(d.hp<d.hpMax)barra(x,yb-alto-2,c*0.6,d.hp/d.hpMax);}
-function dibujarEne(e,X,Y,c){const v=V.ENE_ARTE[e.tipo],al=v.alto*c,ex=X+e.x*c,yb=Y+(e.fila+0.96)*c,bob=v.flota?Math.sin(reloj*3+e.id)*c*0.07-c*0.2:Math.sin(reloj*6+e.id)*c*0.015;
+function dibujarEne(e,X,Y,c){const v=V.ENE_ARTE[e.tipo],al=v.alto*c,ex=X+(e.x+(e.ent||0))*c,yb=Y+(e.fila+0.96)*c,bob=v.flota?Math.sin(reloj*3+e.id)*c*0.07-c*0.2:Math.sin(reloj*6+e.id)*c*0.015;
  sombra(ex,yb,c*0.6*v.alto/1.12*(v.flota?0.7:1));
  if(e.tipo==='jefe'&&e.hp<e.hpMax*0.5){cx.fillStyle='rgba(255,60,20,'+(0.2+0.12*Math.sin(reloj*8))+')';cx.beginPath();cx.ellipse(ex,yb-al*0.45,al*0.5,al*0.62,0,0,7);cx.fill();}
  let a=v.a;if(e.tipo==='jefe'&&e.hp<e.hpMax*0.5)a='jefe_furia';
@@ -234,7 +253,7 @@ function cartel(c){const W=cv.width,H=cv.height;let txt=null,qq=0;
    Se vuelve a dibujar si cambia el subnivel, el tamaño de pantalla o cuando termina de cargar un sprite del fondo. */
 function fondoEst(am,X,Y,c,W,H,s,t){const lu=am.astro==='luna'?img('luna_llena'):null;
  A.cielo(cx,W,H,am,t,!!lu);
- if(lu){const h=Math.min(1.4,medida.top)*c,w=lu.width*h/lu.height;cx.drawImage(lu,W*0.9-w/2,H*0.02,w,h);}
+ if(lu){const h=Math.min(1.4,medida.top)*c,w=lu.width*h/lu.height;cx.drawImage(lu,W*(medida.qw?0.6:0.9)-w/2,H*0.02,w,h);}
  const hs=img('horizonte_'+s);A.horizonte(cx,am,0,W,Y,c*1.0,t,!!hs);
  if(hs){const n=Math.max(3,Math.round(W/(c*3.4)));for(let i=0;i<n;i++){const esc=[0.95,1.12,1.0][i%3],h=Math.min(1.5,medida.top-0.05)*c*esc,w=hs.width*h/hs.height;cx.save();cx.translate((i+0.5)*W/n,Y+4);if(i%2)cx.scale(-1,1);cx.drawImage(hs,-w/2,-h,w,h);cx.restore();}}
  else A.decorado(cx,am,X,c*COLS,Y,c*0.85,t);
@@ -245,11 +264,11 @@ function fondoEst(am,X,Y,c,W,H,s,t){const lu=am.astro==='luna'?img('luna_llena')
    if(tx){cx.globalAlpha=0.62;if((f+k)%2){cx.save();cx.translate(x+c,y);cx.scale(-1,1);cx.drawImage(tx,0,0,c+1,c+1);cx.restore();}else cx.drawImage(tx,x,y,c+1,c+1);cx.globalAlpha=1;}
    else A.suelo(cx,am,x,y,c,f,k,t);
    cx.fillStyle=(f+k)%2?'rgba(0,0,0,.14)':'rgba(255,255,255,.05)';cx.fillRect(x,y,c+1,c+1);
-   if(!dentro){cx.fillStyle='rgba(6,8,24,.42)';cx.fillRect(x,y,c+1,c+1);}}
+   if(!dentro){cx.fillStyle=k>=COLS&&k<COLS+L.CAMINO+1?'rgba(6,8,24,.2)':'rgba(6,8,24,.42)';cx.fillRect(x,y,c+1,c+1);}}
  cx.strokeStyle='#ffffff18';cx.lineWidth=1;for(let k=0;k<=COLS;k++){cx.beginPath();cx.moveTo(X+k*c,Y);cx.lineTo(X+k*c,Y+FILAS*c);cx.stroke();}
  for(let f=0;f<=FILAS;f++){cx.beginPath();cx.moveTo(X,Y+f*c);cx.lineTo(X+COLS*c,Y+f*c);cx.stroke();}}
 function fondo(am,X,Y,c,t){const W=cv.width,H=cv.height,s=V.AMBIENTES[P?P.idx:0],noche=am.astro==='luna';
- const key=(P?P.idx:0)+'|'+W+'x'+H+'|'+(IMG.luna_llena?1:0)+(IMG['horizonte_'+s]?1:0)+(IMG['suelo_'+s+'_textura']?1:0);
+ const key=(P?P.idx:0)+'|'+W+'x'+H+'|'+Math.round(c)+'|'+Math.round(Y)+'|'+(IMG.luna_llena?1:0)+(IMG['horizonte_'+s]?1:0)+(IMG['suelo_'+s+'_textura']?1:0);
  if(!cacheBg||cacheBg.key!==key){if(!cacheBg)cacheBg={cv:document.createElement('canvas')};cacheBg.cv.width=W;cacheBg.cv.height=H;const real=cx;cx=cacheBg.cv.getContext('2d');fondoEst(am,X,Y,c,W,H,s,t);cx=real;cacheBg.key=key;}
  cx.drawImage(cacheBg.cv,0,0);
  if(!noche){const nu=img('nubes_atardecer');if(nu){const h=c*1.0,w=nu.width*h/nu.height,x=((t*7)%(W+w*2))-w;cx.globalAlpha=0.9;cx.drawImage(nu,x,H*0.03,w,h);cx.globalAlpha=1;}}
@@ -278,9 +297,9 @@ function dibujarFx(X,Y,c){fx=fx.filter(f=>f.v>0);fx.forEach(f=>{const qq=f.vm?1-
  else if(f.t==='texto'){cx.globalAlpha=Math.min(1,f.v/f.vm*2);cx.font='800 '+Math.round(c*(f.grande?0.46:f.rojo?0.26:0.34))+'px "Trebuchet MS",sans-serif';cx.textAlign='center';cx.fillStyle=f.verde?'#8cf04a':f.rojo?'#ff8a7a':'#ffe08a';cx.strokeStyle='#000a';cx.lineWidth=3;const tx=X+f.x*c,ty=Y+(f.fila+0.2)*c-qq*c*0.5;cx.strokeText(f.txt,tx,ty);cx.fillText(f.txt,tx,ty);cx.globalAlpha=1;}
  else{cx.fillStyle='rgba(255,230,150,'+(f.v*1.4)+')';cx.beginPath();cx.arc(X+f.x*c,Y+f.y*c,c*(0.7-f.v),0,7);cx.fill();}});}
 
-function barraJefe(c){const j=P.enemigos.find(e=>e.tipo==='jefe');if(!j)return;const W=cv.width,w=Math.min(W*0.5,c*6.5),x=(W-w)/2,y=c*0.1,h=c*0.3;
+function barraJefe(c){const j=P.enemigos.find(e=>e.tipo==='jefe');if(!j)return;const W=cv.width,Wb=W-(medida.qw||0),w=Math.min(Wb*0.5,c*6.5),x=(Wb-w)/2,y=c*0.1,h=c*0.3;
  cx.fillStyle='#000b';cx.fillRect(x-3,y-3,w+6,h+6);cx.fillStyle='#3a0d0d';cx.fillRect(x,y,w,h);cx.fillStyle=j.hp<j.hpMax*0.5?'#ff6a2d':'#e2452d';cx.fillRect(x,y,w*Math.max(0,j.hp/j.hpMax),h);
- cx.strokeStyle='#ffc247';cx.lineWidth=2;cx.strokeRect(x-3,y-3,w+6,h+6);cx.font='800 '+Math.round(h*0.7)+'px "Trebuchet MS",sans-serif';cx.textAlign='center';cx.textBaseline='middle';cx.fillStyle='#fff';cx.fillText('REY ONI',W/2,y+h/2+1);}
+ cx.strokeStyle='#ffc247';cx.lineWidth=2;cx.strokeRect(x-3,y-3,w+6,h+6);cx.font='800 '+Math.round(h*0.7)+'px "Trebuchet MS",sans-serif';cx.textAlign='center';cx.textBaseline='middle';cx.fillStyle='#fff';cx.fillText('REY ONI',Wb/2,y+h/2+1);}
 function dibujar(){const{c,x:X,y:Y}=medida,am=A.AMB[P?P.idx:0],t=reloj;cx.clearRect(0,0,cv.width,cv.height);cx.save();
  if(shake>0)cx.translate((Math.random()-0.5)*c*0.5*shake,(Math.random()-0.5)*c*0.3*shake);
  fondo(am,X,Y,c,t);

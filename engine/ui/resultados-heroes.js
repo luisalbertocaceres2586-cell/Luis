@@ -71,8 +71,8 @@
     poner(d, id, 'sombra');   // pose "asustada" para los dos
   }
   function sesionCompleta(pant) {
-    const dl = nuevo(pant, 'sakura', 'izq', calm ? '' : 'festeja'), dr = nuevo2(pant, 'kage', 'der', calm ? '' : 'festeja');
-    [[dl, 'sakura', 'giro'], [dr, 'kage', 'ataque']].forEach(([d, id, mov]) => {
+    const dl = nuevo(pant, 'sakura', 'izq', calm ? '' : 'festeja');
+    [[dl, 'sakura', 'giro']].forEach(([d, id, mov]) => {
       poner(d, id, calm ? 'victoria' : mov);
       if (calm) return;
       boom(d); d.__t1 = setTimeout(() => { poner(d, id, 'victoria'); boom(d); }, 900);

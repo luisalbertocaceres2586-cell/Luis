@@ -10,6 +10,7 @@
 })(typeof globalThis !== 'undefined' ? globalThis : typeof self !== 'undefined' ? self : this, function () {
   'use strict';
   const COLS = 9, FILAS = 5, VIDAS = 3, CHI_ACIERTO = 2;
+  const CAMINO = 2.4;   // columnas de camino fuera del tablero: solo visual (el enemigo entra corriendo por ahí; la lógica no cambia)
 
   /** Niveles de valor. `estrellas` = estrellas del mundo (máx. 24) para desbloquear las defensas de ese nivel. */
   const TIERS = [
@@ -198,12 +199,13 @@
     while (P.cola.length && P.t >= P.cola[0].t) {
       const c = P.cola.shift(), s = ENE[c.tipo];
       const hp = Math.round(s.hp * (c.tipo === 'jefe' ? 1 : 1 + 0.18 * P.idx));
-      P.enemigos.push({ id: P.uid++, tipo: c.tipo, fila: c.fila, x: COLS - 0.2, hp, hpMax: hp });
+      P.enemigos.push({ id: P.uid++, tipo: c.tipo, fila: c.fila, x: COLS - 0.2, ent: CAMINO, hp, hpMax: hp });
       ev.push({ t: 'sale', tipo: c.tipo, fila: c.fila });
     }
     for (let f = 0; f < FILAS; f++) { P.lentos[f] = Math.max(0, P.lentos[f] - dt); P.fuego[f] = Math.max(0, P.fuego[f] - dt); P.hielo[f] = Math.max(0, P.hielo[f] - dt); }
     P.enemigos.forEach(e => {
       const s = ENE[e.tipo];
+      if (e.ent > 0) e.ent = Math.max(0, e.ent - 3 * dt);                               // solo dibujo: entrada por el camino
       e.atk = Math.max(0, (e.atk || 0) - dt); e.hit = Math.max(0, (e.hit || 0) - dt);   // temporizadores de pose (atacando / golpeado)
       if (P.fuego[e.fila] > 0) e.hp -= 1.5 * dt;                                         // brasero: quema el carril
       if (P.hielo[e.fila] > 0) return;                                                   // congelado: no avanza ni ataca
@@ -260,5 +262,5 @@
   }
 
 
-  return { COLS, FILAS, VIDAS, TIERS, DEF, ENE, NIVELES, pregunta, crearPartida, responder, colocar, quitar, tick, estrellas, disponible, esperaRestante, dps };
+  return { COLS, FILAS, CAMINO, VIDAS, TIERS, DEF, ENE, NIVELES, pregunta, crearPartida, responder, colocar, quitar, tick, estrellas, disponible, esperaRestante, dps };
 });

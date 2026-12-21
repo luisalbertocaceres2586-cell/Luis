@@ -12,7 +12,7 @@ console.log('Perfiles');
 ok('crea, lista, elige y guarda progreso', () => {
   Perfiles.usarAlmacen(fakeStore());
   const r = Perfiles.crear({ nombre: 'Ana', avatar: 'kage', dispositivo: 'pc' });
-  assert(r.ok && r.perfil.avatar === 'kage');
+  assert(r.ok && r.perfil.avatar === 'sakura', 'por ahora solo juega Sumire: un perfil que pide a Antarez queda con Sumire');
   assert.strictEqual(Perfiles.crear({ nombre: 'ana' }).ok, false, 'nombre repetido');
   assert.strictEqual(Perfiles.crear({ nombre: 'A' }).ok, false, 'nombre corto');
   Perfiles.crear({ nombre: 'Luis', avatar: 'sakura', dispositivo: 'movil' });

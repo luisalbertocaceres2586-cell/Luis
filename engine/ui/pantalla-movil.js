@@ -9,6 +9,9 @@
 (function(){
 if(!window.NinjaMods)return;
 const touch=('ontouchstart' in window)||navigator.maxTouchPoints>0||matchMedia('(pointer:coarse)').matches;
+/* Solo los CELULARES giran la pantalla (lado corto < 700 px). Tabletas y computadores se quedan como están. */
+const telefono=touch&&Math.min(screen.width||innerWidth,screen.height||innerHeight)<700;
+window._pantallaJuego=-1;                                  // -1 = cargando/intro · 0,1,3.. = menús · 2 = jugando
 const OBJ_ALTO=500;                                        // alto virtual deseado (px del lienzo)
 NinjaMods.register({id:'pantalla-movil',carpeta:'ui',nombre:'Pantalla de teléfono (horizontal + más espacio)',
  desc:'Aviso para girar el teléfono, pantalla completa al tocar, zoom para tener más espacio vertical y HUD compacto.',
@@ -65,7 +68,7 @@ NinjaMods.register({id:'pantalla-movil',carpeta:'ui',nombre:'Pantalla de teléfo
   // El aviso ya no atrapa al jugador: se quita solo al girar, puede girar automáticamente (NinjaOrient) y deja "Jugar así".
   let asi=false;
   function vigilar(){
-    const vertical=touch&&!asi&&innerHeight>innerWidth&&innerWidth<900;
+    const vertical=touch&&!asi&&window._pantallaJuego===2&&innerHeight>innerWidth&&innerWidth<900; // el aviso solo sale jugando
     av.classList.toggle('on',vertical);
     NinjaMods.pausaMundo=vertical;
   }
@@ -77,7 +80,16 @@ NinjaMods.register({id:'pantalla-movil',carpeta:'ui',nombre:'Pantalla de teléfo
 
   /* ---------- PANTALLA COMPLETA + BLOQUEO HORIZONTAL (primer toque) ---------- */
   if(touch&&window.NinjaOrient){
-    NinjaOrient.querer('landscape');
+    /* Menús, intro y selector: VERTICAL. Al empezar a jugar (pantalla 2): HORIZONTAL. Al salir: vuelve a vertical. */
+    let modo=null;
+    window.NJ_pantallaCambio=function(n){
+      window._pantallaJuego=n;
+      const q=n===2?'landscape':'portrait';
+      if(n!==2)asi=false;
+      if(telefono&&q!==modo){modo=q;NinjaOrient.querer(q);}
+      vigilar();setTimeout(aplicar,350);
+    };
+    if(telefono){modo='portrait';NinjaOrient.querer('portrait');}
     document.addEventListener('ninja-orient',()=>{aplicar();vigilar();});
   }else if(touch){
     let hecho=false;

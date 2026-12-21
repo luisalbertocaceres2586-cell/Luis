@@ -139,7 +139,7 @@
     const visto = Object.assign({}, o.perfil && o.perfil.tutoriales);
     S = {
       heroeId: heroe, nivel2, M, plan, params: op.params, N, maestria, perfil: o.perfil || null, onSalir: o.onSalir || null, onSiguiente: o.onSiguiente || null,
-      movil: o.dispositivo === 'movil' || /[?&]movil=1/.test(location.search),
+      movil: (o.dispositivo ? o.dispositivo === 'movil' : esMovilAuto()) || /[?&]movil=1/.test(location.search),
       h: { x: N.inicio.x, y: G, vx: 0, vy: 0, w: Math.round(34 * ESC_CAJA), h: Math.round(92 * ESC_CAJA), dir: 1, suelo: true, coyote: 0, buffer: 0, inv: 0, atk: 0, atkCd: 0, shCd: 0, kunaiT: 0, vida: 5, muerto: 0, aturdido: 0, pisando: null, anim: 0, lento: 0 },
       cam: 0, t: 0, tiempo: 0, vidaMax: 5, seguro: { x: N.inicio.x, y: G }, resp: { x: N.inicio.x, y: G },
       shur: [], kfx: [], part: [], hojas: [], textos: [], enemigos: N.enem, items: N.items.map(i => Object.assign({ tomado: false }, i)), est: N.est, ckp: N.ckp,
@@ -197,6 +197,14 @@
     ['keydown', 'keyup', 'keypress'].forEach(t => root.addEventListener(t, e => e.stopPropagation()));
   }
   function ajustar() { if (!cv) return; const k = Math.min(innerWidth / W, innerHeight / H); cv.style.width = Math.floor(W * k) + 'px'; cv.style.height = Math.floor(H * k) + 'px'; }
+  // si quien abre el nivel no dice el dispositivo (p. ej. nivel1.html suelto), se detecta aquí: dedo sin ratón = móvil
+  function esMovilAuto() {
+    try {
+      if (window.NinjaDevice) return NinjaDevice.esMovil();
+      const mm = q => matchMedia(q).matches, toca = ('ontouchstart' in window) || (navigator.maxTouchPoints || 0) > 0;   // misma regla que engine/core/dispositivo.js
+      return (mm('(pointer:coarse)') && !mm('(any-pointer:fine)')) || (/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) && toca);
+    } catch (_) { return false; }
+  }
   function crearTactil() {
     const izq = document.createElement('div'), der = document.createElement('div'); izq.className = der.className = 'n1Tac'; izq.style.left = '14px'; der.style.right = '14px';
     const mkBtn = (txt, clase) => { const e = document.createElement('button'); e.textContent = txt; if (clase) e.className = clase; e.addEventListener('contextmenu', ev => ev.preventDefault()); return e; };
@@ -577,7 +585,17 @@
   }
 
   // ============ dibujo ============
-  function sprite(im, x, y, w, h, flip) { if (!im) return; cx.save(); if (flip) { cx.translate(x + w, y); cx.scale(-1, 1); cx.drawImage(im, 0, 0, w, h); } else cx.drawImage(im, x, y, w, h); cx.restore(); }
+  // descarta lo que queda por completo fuera del lienzo (la cámara nunca aleja el zoom: siempre ve MENOS que la pantalla)
+  function fuera(x, y, w, h) {
+    if (!cx.getTransform) return false;
+    const m = cx.getTransform(), cw = cx.canvas.width, ch = cx.canvas.height;
+    // caja que ocupa la imagen en pantalla (vale también con giro y escala)
+    const X = [x, x + w, x, x + w], Y = [y, y, y + h, y + h];
+    let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+    for (let i = 0; i < 4; i++) { const px = m.a * X[i] + m.c * Y[i] + m.e, py = m.b * X[i] + m.d * Y[i] + m.f; if (px < x0) x0 = px; if (px > x1) x1 = px; if (py < y0) y0 = py; if (py > y1) y1 = py; }
+    return x1 < -60 || x0 > cw + 60 || y1 < -60 || y0 > ch + 60;
+  }
+  function sprite(im, x, y, w, h, flip) { if (!im || fuera(x, y, w, h)) return; cx.save(); if (flip) { cx.translate(x + w, y); cx.scale(-1, 1); cx.drawImage(im, 0, 0, w, h); } else cx.drawImage(im, x, y, w, h); cx.restore(); }
   const porAncho = (im, x, base, w, flip) => { if (!im) return 0; const h = im.height * w / im.width; sprite(im, x - w / 2, base - h, w, h, flip); return h; };
   function etiqueta(s, x, y, tam, col) { cx.font = '' + tam + 'px Lilita One,Inter,sans-serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.lineWidth = 5; cx.strokeStyle = 'rgba(20,8,40,.92)'; cx.strokeText(s, x, y); cx.fillStyle = col || '#fff'; cx.fillText(s, x, y); }
   Object.assign(core, { sprite, porAncho, etiqueta });
@@ -697,7 +715,7 @@
         const arena = cx.createLinearGradient(0, G, 0, H); arena.addColorStop(0, '#bd855d'); arena.addColorStop(.12, '#7b5149'); arena.addColorStop(1, '#241a35');
         cx.fillStyle = arena; cx.fillRect(s.x0 - S.cam, G, s.x1 - s.x0, H - G);
         cx.fillStyle = 'rgba(255,215,145,.7)'; cx.fillRect(s.x0 - S.cam, G, s.x1 - s.x0, 3);
-        for (let x = Math.floor(s.x0 / 170) * 170; x < s.x1; x += 170) {
+        for (let x = Math.floor(Math.max(s.x0, S.cam - 220) / 170) * 170; x < Math.min(s.x1, S.cam + W + 220); x += 170) {
           const px = x - S.cam + 24, py = G + 24 + ((Math.floor(x / 170) * 31) % 70);
           cx.fillStyle = 'rgba(255,220,165,.16)'; cx.fillRect(px, py, 22, 2);
         }
@@ -707,7 +725,7 @@
       cx.save(); cx.beginPath(); cx.rect(s.x0 - S.cam, 0, s.x1 - s.x0, H); cx.clip();
       const gr = cx.createLinearGradient(0, G + th - so - 6, 0, H); if (s.zona === 'cueva') { gr.addColorStop(0, '#2a2a3c'); gr.addColorStop(1, '#0c0c18'); } else { gr.addColorStop(0, '#5a321c'); gr.addColorStop(1, '#1c0f08'); }
       cx.fillStyle = gr; cx.fillRect(s.x0 - S.cam, G - so + th - 4, s.x1 - s.x0, H);
-      for (let x = Math.floor(s.x0 / tw) * tw; x < s.x1; x += tw) {
+      for (let x = Math.floor(Math.max(s.x0, S.cam - tw) / tw) * tw; x < Math.min(s.x1, S.cam + W + tw); x += tw) {
         let t2 = tile; if (s.zona !== 'cueva') { const v = (Math.imul(Math.floor(x / (tw * 4)) + S.params.semilla, 2654435761) >>> 0) % 5; t2 = v === 3 ? (img.sueloLajas || tile) : v === 4 ? (img.sueloOtonal || tile) : tile; }
         const th2 = t2.height * tw / t2.width, so2 = superficie(t2) * th2; cx.drawImage(t2, x - S.cam, G - so2, tw + 1, th2);
       }
@@ -733,7 +751,7 @@
   function decorado(capa) {
     S.N.deco.forEach(d => {
       if (d.roto) return;
-      if (d.capa !== capa || d.x < S.cam - 300 || d.x > S.cam + W + 300) return; if (window.N1des && N1des.dibujarDeco(d, d.x - S.cam, capa)) return; const q = DECO[d.tipo]; if (!q) return; const im = img[q[0]]; if (!im) return; const w = q[1], hh = im.height * w / im.width, x = d.x - S.cam;
+      if (d.capa !== capa || d.x < S.cam - 300 || d.x > S.cam + W + 300) return; if (window.N1des && N1des.dibujarDeco(d, d.x - S.cam, capa)) return; const q = DECO[d.tipo]; if (!q) return; const im = img[q[0]]; if (!im) return; const w = q[1], hh = im.height * w / im.width, x = d.x - S.cam; if (x + w / 2 < -70 || x - w / 2 > W + 70) return;
       cx.globalAlpha = capa === 'frente' && Math.abs(d.x - S.h.x) < 170 ? .35 : 1;
       const T = !d.techo && window.N1amb ? N1amb.pose(d, hh) : null; if (T) { cx.save(); cx.translate(x, T.py); cx.rotate(T.rot); cx.scale(1, T.sy); cx.translate(-x, -T.py); }
       if (d.techo) sprite(im, x - w / 2, -4, w, hh);

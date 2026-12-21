@@ -340,14 +340,14 @@
       dificultad: 2,
       acento: '#e2452d', acento2: '#3fb68b',
       cielo: ['#161a3a', '#e2682d'],
-      fases: [{ nombre: 'Puerta del Pueblo', far: EN + 'backgrounds/themes/montanas_night.png', suelo: ['#2f4b3c', '#0f1a14'] }],
-      flota: EN + 'backgrounds/themes/montanas_night.png',
+      fases: [{ nombre: 'Puerta del Pueblo', far: A + 'nivel12/escenario/horizonte_puerta_pueblo.png', suelo: ['#2f4b3c', '#0f1a14'] }],
+      flota: A + 'nivel12/cielo/nubes_atardecer.png',
       props: [
         { img: N1 + 'decorado/farol_templo.png', x: 10, h: 44, capa: 'cerca' },
         { img: EN + 'props/objects/crate_c.png', x: 74, h: 30, capa: 'medio' }
       ],
       heroe: 'corre',
-      demo: { tipo: 'lateral' },
+      demo: { tipo: 'defensa' },
       particulas: 'petalos',
       progreso: p => {
         const n = (p && p.nivel12) || {};

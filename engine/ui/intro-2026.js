@@ -244,7 +244,7 @@ function drawMundos(t){   /* t = segundos desde que empieza el tráiler */
   /* héroes corriendo por delante */
   const gy=VH*.88,hh=VH*.34;cx.save();cx.globalCompositeOperation='lighter';cx.strokeStyle='rgba(255,255,255,.16)';cx.lineWidth=2;
   for(let k=0;k<9;k++){const y=rnd(VH*.2,VH*.9),x=rnd(0,VW),L=rnd(90,320);cx.beginPath();cx.moveTo(x,y);cx.lineTo(x-L,y);cx.stroke();}cx.restore();
-  sprite(fr(SK,t,16),NSK,VW*.36,gy,hh,1);sprite(fr(KG,t,18),NKG,VW*.54,gy,hh,1);
+  sprite(fr(SK,t,16),NSK,VW*.5,gy,hh,1);
   /* título creativo */
   const ta=ss(.04,.16,u)*(1-ss(.9,1,u)),sz=Math.max(26,Math.min(VW*.058,VH*.13,82));
   if(ta>.01){cx.save();cx.globalAlpha=ta;cx.textAlign='center';cx.lineJoin='round';
@@ -262,7 +262,7 @@ function buildCues(){cues=[
  {t:.7,f:()=>say('Hace mucho tiempo, el Reino de los Números vivía en paz…')},{t:4.5,f:hideCap},
  {t:5.4,f:lightning},{t:5.9,f:()=>say('…hasta que el Rey del Caos robó las Tablas de Multiplicar.')},
  {t:8.2,f:()=>{lightning();flash=1;}},{t:10.2,f:hideCap},
- {t:11.2,f:()=>say('Solo dos ninjas pueden recuperarlas…')},{t:13.6,f:()=>say('¡y necesitan tu ayuda!')},
+ {t:11.2,f:()=>say('Solo una ninja puede recuperarlas…')},{t:13.6,f:()=>say('¡y necesita tu ayuda!')},
  {t:14.7,f:hideCap},{t:15+K,f:()=>{flash=1;shake=1;ring(VW/2,VH*.46,1.1,VW*.7,'rgba(255,214,120,1)');ring(VW/2,VH*.46,1.5,VW*.95,'rgba(120,190,255,1)');root.classList.remove('cin');}},
  {t:18.4+K,f:()=>startOut()}];}
 
@@ -282,13 +282,13 @@ function drawStory(){
     cell(IM.crack,2,0,3,2,VW*.5,VH*.2,VW*.7,B*(.45+.25*Math.sin(t*5)),-.1);drawGuardianes(t,B);}
   /* Acto 3 · los héroes */
   if(C>0){cover(IM.bg,C*.55,1.12,.02,0);cx.fillStyle='rgba(2,4,22,'+(.55*C)+')';cx.fillRect(0,0,VW,VH);
-    const gy=VH*.7,hh=VH*.44,u=eo((t-11.2)/2.6),run=u<.97,xl=-VW*.25+(VW*.38+VW*.25)*u,xr=VW*1.25-(VW*1.25-VW*.62)*u;
+    const gy=VH*.7,hh=VH*.44,u=eo((t-11.2)/2.6),run=u<.97,xl=-VW*.25+(VW*.5+VW*.25)*u;
     cx.save();cx.globalCompositeOperation='lighter';cx.strokeStyle='rgba(170,215,255,.2)';cx.lineWidth=2;
     for(let i=0;i<14;i++){const y=rnd(VH*.15,VH*.85),x=rnd(0,VW),L=rnd(80,300)*(run?1:.2);cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+L,y);cx.stroke();}cx.restore();
     const g=cx.createLinearGradient(0,gy-4,0,gy+VH*.2);g.addColorStop(0,'rgba(120,190,255,.28)');g.addColorStop(1,'rgba(120,190,255,0)');cx.globalAlpha=C;cx.fillStyle=g;cx.fillRect(0,gy-2,VW,VH*.2);cx.globalAlpha=1;
-    glow(xl,gy-hh*.4,hh*.8,'rgba(255,60,150,'+.2*C+')');glow(xr,gy-hh*.4,hh*.8,'rgba(255,70,50,'+.2*C+')');
-    sprite(run?fr(SK,t,16):fr(SKI,t,10),NSK,xl,gy,hh,C);sprite(run?fr(KG,t,18):fr(KGI,t,10),NKG,xr,gy,hh,C,true);
-    const pa=ss(13.4,14,t)*C;plate('SUMIRE EVE','NINJA DEL VIENTO',VW*.38,gy+VH*.065,'#ff5fa8',pa);plate('ANTAREZ','NINJA DE LA KATANA',VW*.62,gy+VH*.065,'#ff5a4a',pa);}
+    glow(xl,gy-hh*.4,hh*.8,'rgba(255,60,150,'+.2*C+')');
+    sprite(run?fr(SK,t,16):fr(SKI,t,10),NSK,xl,gy,hh,C);
+    const pa=ss(13.4,14,t)*C;plate('SUMIRE EVE','NINJA DEL VIENTO',VW*.5,gy+VH*.065,'#ff5fa8',pa);}
   if(K>0&&t>=14.9&&t<15+K+.15)drawMundos(t-14.9);
   rays(t,t<5?.5:t<11?.3:.7);
   drawTablet(t);drawVillain(t);
@@ -331,7 +331,7 @@ function drawLoadBG(){const el=(performance.now()-loadStart)/1000;
   drawParticles(1,.4);vignette(1);}
 
 /* ---------- carga real ---------- */
-const MSG=[[0,'Afilando los kunai…'],[18,'Desplegando los pergaminos de tablas…'],[45,'Despertando a Sumire y Antarez…'],[75,'Encendiendo los faroles…'],[97,'¡Listo para entrenar!']];let msgI=0;
+const MSG=[[0,'Afilando los kunai…'],[18,'Desplegando los pergaminos de tablas…'],[45,'Despertando a Sumire…'],[75,'Encendiendo los faroles…'],[97,'¡Listo para entrenar!']];let msgI=0;
 function setMsg(pct){let k=0;for(let i=0;i<MSG.length;i++)if(pct>=MSG[i][0])k=i;if(k===msgI)return;msgI=k;const m=document.getElementById('n26msg');if(!m)return;m.textContent=String(MSG[k][1]);if(!REDUCED){m.style.animation='none';void m.offsetWidth;m.style.animation='n26msgin .35s ease both';}}
 const MINC=1.1; /* segundos mínimos de pantalla de carga (para que se vea el recorrido por los mundos) */
 function runLoader(){const items=[];

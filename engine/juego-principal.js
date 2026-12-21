@@ -112,7 +112,7 @@ let _tutIdx=0;
 function tutRender(){
   const s=((window.NinjaDevice&&NinjaDevice.esMovil())?TUT_STEPS_M:TUT_STEPS)[_tutIdx];
   // Sakura y Antarez (poses nuevas de assets/nivel4/heroe); si una imagen falla se muestra el emoji de siempre
-  document.getElementById('tutStepIcon').innerHTML=s.pose?['sakura','antarez'].map(h=>`<img src="assets/nivel4/heroe/${h}/${s.pose}.png" alt="" draggable="false" style="height:92px;margin:0 6px;filter:drop-shadow(0 6px 6px rgba(0,0,0,.55))" onerror="this.outerHTML='${s.icon}'">`).join(''):s.icon;
+  document.getElementById('tutStepIcon').innerHTML=s.pose?['sakura'].map(h=>`<img src="assets/nivel4/heroe/${h}/${s.pose}.png" alt="" draggable="false" style="height:92px;margin:0 6px;filter:drop-shadow(0 6px 6px rgba(0,0,0,.55))" onerror="this.outerHTML='${s.icon}'">`).join(''):s.icon;
   document.getElementById('tutStepText').innerHTML=s.text;
   document.getElementById('tutDots').innerHTML=TUT_STEPS.map((_,i)=>
     `<div style="width:7px;height:7px;border-radius:50%;background:${i===_tutIdx?'#FFD700':'rgba(255,255,255,.25)'}"></div>`).join('');
@@ -180,7 +180,7 @@ function bgStop(){bgOff=true;}
 // ── STORAGE ──
 const LBK='mpl_v10_lb',SVK='mpl_v10_sv';
 const getLB=()=>{try{return JSON.parse(localStorage.getItem(LBK)||'[]');}catch{return[];}};
-const saveLB=e=>{let lb=getLB();lb=lb.filter(x=>!(x.name===e.name&&x.phase===e.phase));lb.push(e);lb.sort((a,b)=>b.score-a.score);lb=lb.slice(0,20);try{localStorage.setItem(LBK,JSON.stringify(lb));}catch{}};
+const saveLB=e=>{if(window._practica)return;let lb=getLB();lb=lb.filter(x=>!(x.name===e.name&&x.phase===e.phase));lb.push(e);lb.sort((a,b)=>b.score-a.score);lb=lb.slice(0,20);try{localStorage.setItem(LBK,JSON.stringify(lb));}catch{}};
 const getRank=sc=>getLB().filter(x=>x.score>sc).length+1;
 
 // ── LEVELS DEFINITION ──
@@ -1062,6 +1062,81 @@ document.addEventListener('keydown', e => {
     _cheatSeq = [];
   }
 });
+
+// ── MODO PRÁCTICA (sin vidas ni cronómetro, no entra al ranking) ──
+const PRACTICA_KEY='ninja_mult_practica_v1';
+try{ window._practica = localStorage.getItem(PRACTICA_KEY)==='1'; }catch(e){ window._practica=false; }
+function _pintarPractica(){ const b=document.getElementById('btnPractica'); if(b) b.textContent = window._practica ? '🧘 PRÁCTICA: SÍ' : '🧘 PRÁCTICA: NO'; }
+function togglePractica(){
+  window._practica=!window._practica;
+  try{ localStorage.setItem(PRACTICA_KEY, window._practica?'1':'0'); }catch(e){}
+  _pintarPractica(); try{ SFX.coin(); }catch(e){}
+}
+// ── TABLAS DE LA CLASE (las elige el profe con su clave) ──
+const TABLAS_CLASE_KEY='ninja_mult_tablas_clase_v1';
+function _tablasClase(){
+  try{
+    const a=JSON.parse(localStorage.getItem(TABLAS_CLASE_KEY)||'null');
+    if(Array.isArray(a)){ const ok=a.map(Number).filter(n=>n>=2&&n<=12); if(ok.length) return ok; }
+  }catch(e){}
+  return null;
+}
+function _pintarTablasClase(){
+  const b=document.getElementById('btnTablasClase'); if(!b) return;
+  const t=_tablasClase(); b.textContent = t ? '🎯 TABLAS: '+t.join(', ') : '🎯 TABLAS DE LA CLASE';
+}
+function abrirTablasClase(){
+  _pedirClaveProfe(function(){
+    if(document.getElementById('tablasClaseModal')) return;
+    const act=_tablasClase()||[];
+    const m=document.createElement('div'); m.id='tablasClaseModal';
+    m.style.cssText='position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:rgba(0,0,10,.85)';
+    let h='<div style="background:linear-gradient(135deg,rgba(2,4,60,.98),rgba(0,2,38,.99));border:2px solid rgba(255,215,0,.5);border-radius:12px;padding:18px 20px;display:flex;flex-direction:column;gap:12px;align-items:center;max-width:92vw">'
+      +'<div style="font-family:var(--nj-font-display);font-size:14px;color:#FFD700;text-align:center">🎯 Tablas de esta clase<br><span style="font-size:11px;color:#9fc4e8">Solo saldrán las que marques</span></div>'
+      +'<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">';
+    for(let t=2;t<=12;t++) h+='<label style="display:flex;align-items:center;gap:5px;color:#EAF4FF;font-family:var(--nj-font-display);font-size:14px;padding:6px 8px;border:1px solid rgba(0,180,255,.35);border-radius:8px;cursor:pointer"><input type="checkbox" value="'+t+'"'+(act.includes(t)?' checked':'')+'>×'+t+'</label>';
+    h+='</div><div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">'
+      +'<button id="tcGuardar" class="pbtn sm">✅ GUARDAR</button>'
+      +'<button id="tcTodas" class="pbtn sm gh">TODAS</button>'
+      +'<button id="tcCerrar" class="pbtn sm gh">CERRAR</button></div></div>';
+    m.innerHTML=h; document.body.appendChild(m);
+    const cerrar=()=>m.remove();
+    document.getElementById('tcGuardar').addEventListener('click',()=>{
+      const sel=[].slice.call(m.querySelectorAll('input:checked')).map(i=>+i.value);
+      try{ if(sel.length) localStorage.setItem(TABLAS_CLASE_KEY,JSON.stringify(sel)); else localStorage.removeItem(TABLAS_CLASE_KEY); }catch(e){}
+      _pintarTablasClase(); cerrar();
+    });
+    document.getElementById('tcTodas').addEventListener('click',()=>{
+      try{ localStorage.removeItem(TABLAS_CLASE_KEY); }catch(e){}
+      _pintarTablasClase(); cerrar();
+    });
+    document.getElementById('tcCerrar').addEventListener('click',cerrar);
+  });
+}
+window.addEventListener('DOMContentLoaded',()=>{ _pintarPractica(); _pintarTablasClase(); });
+// ── Clave del profe: protege acciones que borran datos (ranking, reporte) ──
+// Nota: en un juego que corre en el navegador esto es una barrera contra niños curiosos, no seguridad real.
+function _hashProfe(t){let h1=0xdeadbeef,h2=0x41c6ce57;for(let i=0,ch;i<t.length;i++){ch=t.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677);}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return 4294967296*(2097151&h2)+(h1>>>0);}
+function _pedirClaveProfe(alAceptar){
+  if(document.getElementById('profePinModal'))return;
+  const m=document.createElement('div'); m.id='profePinModal';
+  m.style.cssText='position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:rgba(0,0,10,.8)';
+  m.innerHTML='<div style="background:linear-gradient(135deg,rgba(2,4,60,.98),rgba(0,2,38,.99));border:2px solid rgba(255,215,0,.5);border-radius:12px;padding:20px 24px;display:flex;flex-direction:column;gap:10px;align-items:center;max-width:90vw">'
+    +'<div style="font-family:var(--nj-font-display);font-size:13px;color:#FFD700;text-align:center">🔒 Solo el profe<br>Escribe la clave</div>'
+    +'<input id="profePinInput" type="password" maxlength="4" inputmode="numeric" autocomplete="off" style="width:130px;text-align:center;background:rgba(0,0,40,.9);border:2px solid rgba(255,215,0,.4);border-radius:6px;padding:8px;color:#FFD700;font-family:var(--nj-font-display);font-size:18px;letter-spacing:6px;outline:none" placeholder="____">'
+    +'<div id="profePinErr" style="font-family:var(--nj-font-display);font-size:11px;color:#FF4466;display:none">Clave incorrecta</div>'
+    +'<button id="profePinCancel" style="background:none;border:1px solid rgba(150,185,225,.4);color:rgba(150,185,225,.9);border-radius:6px;padding:6px 14px;font-family:var(--nj-font-display);font-size:11px;cursor:pointer">Cancelar</button></div>';
+  document.body.appendChild(m);
+  const inp=document.getElementById('profePinInput'); inp.focus();
+  const cerrar=()=>m.remove();
+  inp.addEventListener('input',()=>{
+    if(inp.value.length<4)return;
+    if(_hashProfe('ninjax:'+inp.value)===3836466037943077){ cerrar(); try{alAceptar();}catch(e){console.error(e);} }
+    else{ document.getElementById('profePinErr').style.display='block'; inp.value=''; }
+  });
+  document.getElementById('profePinCancel').addEventListener('click',cerrar);
+  m.addEventListener('click',e=>{if(e.target===m)cerrar();});
+}
 
 // God mode icon PIN entry (appears when icon clicked on menu)
 let _godPinBuf = '';
@@ -2441,7 +2516,8 @@ function genQGreatest(tabs){
 }
 function genQ(bonus=false, variety=true){
   const lv=curLV();
-  const tabs=bonus?[2,3,4,5,6,7,8,9,10,11,12]:lv.tables;
+  let tabs=bonus?[2,3,4,5,6,7,8,9,10,11,12]:lv.tables;
+  { const _tc=_tablasClase(); if(_tc) tabs=_tc; } // el profe eligió las tablas de la sesión
   // Bonus-life and boss questions always stay classic (variety=false is
   // passed explicitly for those) so the highest-stakes moments stay
   // simple and reliable. Regular enemy questions mix in variety ~40%.
@@ -2604,7 +2680,7 @@ function onAns(val,btn){
     GS.wrong++; GS.streak=0; GS.lives--;
     SFX.wrong(); flashRed();
     document.querySelectorAll('.ans').forEach(b=>{if(+b.dataset.v===curQ.ans)b.classList.add('ok');});
-    const _ansLabel=(curQ.mode==='false'||curQ.mode==='greatest')?curQ.optsMeta[curQ.ans].full:curQ.ans;
+    const _ansLabel=(curQ.mode==='false'||curQ.mode==='greatest')?curQ.optsMeta[curQ.ans].full:(curQ.mode==='classic'&&curQ.a!=null?`${curQ.a} × ${curQ.b} = ${curQ.ans}`:curQ.ans);
     spawnTfx(esx-20,esy-50,`✗ ${_ansLabel}`,'#FF2244');
     // Reset boss state on wrong answer so it can be re-triggered
     if(GS._bossMode){
@@ -2676,6 +2752,7 @@ function killEnemy(e,sx,sy){
 
 // ── TIMER ──
 function startTimer(){
+  if(window._practica){ clearInterval(tiTick); const _n=document.getElementById('tnum'); if(_n){_n.textContent='∞'; _n.style.color='#00D4FF';} return; }
   const total=tiLeft=Math.round(curLV().timer*((curQ&&curQ.mode&&curQ.mode!=='classic')?1.5:1));
   const arc=document.getElementById('tarc'),num=document.getElementById('tnum');
   const qp=document.getElementById('qpanel');
@@ -7286,6 +7363,7 @@ function oTxt(text,x,y,fill,size,align='center',strokeW=3,strokeCol='rgba(0,0,0,
 }
 let _lastScore=0, _lastStreak=0, _lastLives=99, _lifeMilestone=0;
 function updHUD(){
+  if(window._practica && GS.lives<3) GS.lives=3; // modo práctica: no se pierden vidas
   // Vida extra cada 10.000 puntos (máx. 8 vidas)
   {
     const _m=Math.floor(GS.totalScore/10000);
@@ -7799,6 +7877,16 @@ function downloadReport(){
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(()=>URL.revokeObjectURL(url),2000);
 }
+function downloadReportCSV(){
+  const q=v=>'"'+String(v).replace(/"/g,'""')+'"';
+  const L=[['Seccion','Nombre / Tabla','Aciertos','Fallos','% Acierto','Para repasar','Nivel 3','Monedas'].map(q).join(',')];
+  _reportRows().forEach(r=>L.push(['Tabla','x'+r.t,r.c,r.w,r.pct==null?'':r.pct,'','',''].map(q).join(',')));
+  _reportePerfiles().forEach(r=>L.push(['Jugador',r.nombre,'','','',r.dificiles.map(x=>x[0]+' ('+x[1]+')').join(' | '),r.n3ok?r.estrellas+' estrellas':'en curso',r.monedas].map(q).join(',')));
+  const blob=new Blob(['\ufeff'+L.join('\r\n')],{type:'text/csv;charset=utf-8'}); // BOM: Excel respeta tildes
+  const url=URL.createObjectURL(blob), a=document.createElement('a');
+  a.href=url; a.download='reporte_tablas_'+new Date().toISOString().slice(0,10)+'.csv';
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),2000);
+}
 function resetReport(){
   try{ localStorage.removeItem(TABLE_STATS_KEY); }catch{}
   showReport();
@@ -7947,6 +8035,7 @@ function showS(n){
     document.getElementById('powerPills').classList.remove('on');
     document.getElementById('gdBar').classList.remove('on');
   }
+  try{ if(window.NJ_pantallaCambio) NJ_pantallaCambio(n); else window._pantallaJuego=n; }catch(e){}
   // Restart intro bg animation when going to main menu
   if(n===0){setTimeout(startIntroAnimation,50);}
 }
@@ -8013,7 +8102,7 @@ document.getElementById('btnStart').addEventListener('click',()=>{
   startLevel(0,'easy');
 });
 document.getElementById('btnLb').addEventListener('click',()=>{uAC();buildLB();showS(1);confetti(24);});
-document.getElementById('btnClrLb').addEventListener('click',()=>{if(confirm('¿Borrar ranking?')){localStorage.removeItem(LBK);buildLB();}});
+document.getElementById('btnClrLb').addEventListener('click',()=>{_pedirClaveProfe(()=>{if(confirm('¿Borrar ranking?')){localStorage.removeItem(LBK);buildLB();}});});
 document.getElementById('btnNext').addEventListener('click',()=>{uAC();startLevel(GS.level+1,GS.phase);});
 document.getElementById('btnRetry').addEventListener('click',()=>{uAC();startLevel(GS.level,GS.phase);});
 document.getElementById('btnHome').addEventListener('click',()=>showS(0));
@@ -8031,7 +8120,7 @@ document.getElementById('btnWHome').addEventListener('click',()=>{GS.totalScore=
   btn.innerHTML=`▶ CONTINUAR — NIVEL ${lv.n} · ${(sv.totalScore||0).toLocaleString()} pts`;
   btn.addEventListener('click',()=>{
     uAC();GS.name=sv.name||'JUGADOR';_char=({['ma'+'rio']:'sakura',['pe'+'ach']:'kage'})[sv.char]||sv.char||'sakura';   // las partidas viejas guardaban otros nombres internos
-    if(_char!=='kage')_char='sakura';GS.char=_char;
+    _char='sakura';GS.char=_char;   // por ahora solo juega Sumire (partidas viejas con Antarez pasan a Sumire)
     GS.phase=sv.phase||'easy';GS.level=sv.level||0;GS.totalScore=sv.totalScore||0;
     selChar(GS.char);
     startLevel(GS.level,GS.phase);

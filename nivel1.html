@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
-<script src="engine/core/webp-mapa.js?v=19d9ae18"></script>
+<script src="engine/core/webp-mapa.js?v=b2fc3d45"></script>
 <script src="engine/core/webp.js?v=1"></script>
 <script src="engine/core/ios-comun.js?v=1"></script>
 <script src="engine/core/offline-mundos.js?v=1"></script>
@@ -41,6 +41,7 @@ html,body{margin:0;height:100%;background:#0a0618;color:var(--nj-text,#f4f6fc);f
 </style><link rel="stylesheet" href="engine/ui/fuentes.css?v=1">
 <link rel="stylesheet" href="engine/ui/tokens.css?v=1">
 <script src="engine/ui/fuentes.js?v=1"></script>
+<script src="engine/core/orientacion-nivel.js?v=1"></script>
 </head>
 <body>
 <div id="ini"><div class="mundo">Mundo 1</div><h1>La Senda del Aprendiz</h1><p>Bosque de bambú, cuevas y dojos. Tú eliges el camino.</p><button id="go" type="button">▶ JUGAR</button><div class="dev">modo de desarrollo</div></div>
@@ -109,6 +110,6 @@ html,body{margin:0;height:100%;background:#0a0618;color:var(--nj-text,#f4f6fc);f
 </script>
 <script>
 const q=new URLSearchParams(location.search);
-function arrancar(){document.getElementById('ini').remove();window.__n1Vigila&&window.__n1Vigila();Nivel1.iniciar({heroe:q.get('heroe')||'sakura',semilla:q.get('semilla')?+q.get('semilla'):undefined,dispositivo:q.get('movil')?'movil':'pc',habilidades:q.get('hab')?q.get('hab').split(','):undefined,director:q.get('director')==='0'?false:undefined,evento:q.get('evento')||undefined,onSalir:()=>location.reload()});}
+function arrancar(){document.getElementById('ini').remove();window.__n1Vigila&&window.__n1Vigila();Nivel1.iniciar({heroe:q.get('heroe')||'sakura',semilla:q.get('semilla')?+q.get('semilla'):undefined,dispositivo:q.get('movil')?'movil':q.get('pc')?'pc':undefined,habilidades:q.get('hab')?q.get('hab').split(','):undefined,director:q.get('director')==='0'?false:undefined,evento:q.get('evento')||undefined,onSalir:()=>location.reload()});}
 document.getElementById('go').onclick=arrancar; if(q.get('auto'))arrancar();
 </script></body></html>
