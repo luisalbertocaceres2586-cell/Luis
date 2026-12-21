@@ -41,6 +41,7 @@
     if (!r.ok && r.cd <= 0 && golpeCaja(b)) {
       r.n = (r.n || 0) + 1; r.cd = .35; r.swing = 1; sfx('paso'); boom(r.x, G - 120, 10, '#ffd36a');
       txt(r.x, G - 180, r.n + '/3', '#ffe27a');
+      if (window.N1des) N1des.golpeCampana(r);
       if (r.n >= 3) { premio(r, r.x, G - 80); r.swing = 1.4; }
       else S().aviso = { t: 1.2, s: 'TOCA LA CAMPANA 3 VECES' };
     }
@@ -129,6 +130,7 @@
       const x = r.x - s.cam; if (x < -400 || x > W + 400) return;
       if (r.tx === 'campana' && capa === 'atras') {
         const m = im.campana; const sw = (r.swing || 0) * Math.sin((s.t || 0) * 10) * .12;
+        if (window.N1des && N1des.dibujarCampana(c, r, x, sw)) { if (!r.ok && cerca(r, 180)) dibujarCartel(x, G - 210, 'GOLPEA LA CAMPANA  ' + (r.n || 0) + '/3', '#ffd36a'); return; }
         c.save(); c.translate(x, G + 4); c.rotate(sw); if (m) { const w = 120, h = m.height * w / m.width; c.drawImage(m, -w / 2, -h, w, h); } else { c.fillStyle = '#c89a3a'; c.fillRect(-20, -140, 40, 120); }
         c.restore();
         if (!r.ok && cerca(r, 180)) dibujarCartel(x, G - 210, 'GOLPEA LA CAMPANA  ' + (r.n || 0) + '/3', '#ffd36a');

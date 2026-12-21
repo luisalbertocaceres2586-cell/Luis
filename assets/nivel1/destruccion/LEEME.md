@@ -11,6 +11,8 @@ Cada objeto tiene **10 fotogramas**: el 01 es el objeto entero y el 10 son los r
 - Cada cuadro trae su **ancla** (`ax`,`ay`: centro y base del cuerpo) para que los 10 queden pegados al mismo suelo aunque cada recorte mida distinto, y su **luz** (`luz`: centro y tamaño del brillo) para dibujar el resplandor.
 - Las carretas tienen además capas listas para animar (`*_base`, `*_rueda`, `*_farol`) en los cuadros 1–4 (la carreta oscura también en el 5): cuerpo sin rueda ni farol, disco de la rueda y farol suelto.
 
+- **Tamaño:** los cuadros se guardan a 1,7 × el ancho con el que se dibujan (`FACTOR` en la herramienta) para no gastar memoria de más en el celular; las hojas de `_hojas_originales/` conservan la resolución completa por si se necesita más calidad.
+
 ## Inventario
 
 | Id | Qué es | Golpes | ¿Se usa en el Nivel 1? |
@@ -32,8 +34,8 @@ Cada objeto tiene **10 fotogramas**: el 01 es el objeto entero y el 10 son los r
 | `farol_piedra` | **Farol de piedra gris oscuro**. Farol pequeño de piedra gris oscura sin musgo: techo de pagoda con bola, ventana de dos cristales encendidos, cuerpo escalonado y base de tierra con pasto. | 7 | Sí · se suma a los faroles de templo del decorado (las estatuas «kitsune» sin premio) |
 | `bambu_macolla_a` | **Macolla de bambú con roca (A)**. Cuatro o cinco tallos de bambú verde con hojas anchas, una roca grande al frente y piedritas con pasto. Se corta en diagonal: caen trozos con nudos y vuelan hojas. | 6 | Sí · decorado «bambu» |
 | `bambu_macolla_b` | **Macolla de bambú sobre rocas con musgo (B)**. Tallos gruesos con nudos dorados y hojas, sobre un montón de rocas con musgo. Los cortes dejan ver el interior hueco y claro del bambú. | 6 | Sí · decorado «bambu» |
-| `reja_bambu` | **Reja de bambú con sello dorado**. Seis postes de bambú con la punta afilada, atados por tres amarres de cuerda roja con un sello dorado en rombo, sobre una base de piedra con musgo. | 9 | No (guardada): en el Nivel 1 la reja es un muro de acertijo y romperla con la espada se saltaría el reto |
-| `campana_templo` | **Campana de templo de bronce**. Campana de bronce con relieves y botones, colgada de una viga de madera atada con cuerda entre dos postes sobre bases de piedra con musgo; mazo apoyado al lado. | 9 | No (guardada): en el Nivel 1 la campana es un reto («golpéala 3 veces») y los puntos de control de la cueva |
+| `reja_bambu` | **Reja de bambú con sello dorado**. Seis postes de bambú con la punta afilada, atados por tres amarres de cuerda roja con un sello dorado en rombo, sobre una base de piedra con musgo. | 9 | No (guardada): sus 10 cuadros son de una reja baja; las rejas del Nivel 1 son muros altos de acertijo y estallan en pedazos de su propio sprite al abrirse |
+| `campana_templo` | **Campana de templo de bronce**. Campana de bronce con relieves y botones, colgada de una viga de madera atada con cuerda entre dos postes sobre bases de piedra con musgo; mazo apoyado al lado. | 9 | Sí · reto del dojo «golpea la campana 3 veces»: cada golpe la abolla y agrieta (cuadros 1 a 4) |
 | `farol_papel_colgante` | **Farol de papel colgante con flor de cerezo**. Farol de papel naranja con flor de cerezo y borla roja que cuelga de un brazo de madera atado con cuerda; se rasga, se desarma y cae. | 5 | No (guardado para otros niveles) |
 
 ### Dónde reutilizarlos
