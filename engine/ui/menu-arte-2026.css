@@ -49,19 +49,6 @@ html.fx-low #m26 .m26-d .m26-i[data-ic="u_sonido"]{background:var(--ic) center/c
 #S0 #pfChip .pf-av{position:absolute;left:calc(71 * var(--s) - 21px);top:calc(75.5 * var(--s) - 21px);width:42px;height:42px;margin:0}
 #S0 #pfChip .pf-tx{justify-content:center}
 
-/* ── Flechas para cambiar de ninja (hoja 3: flecha_izquierda / flecha_derecha) ── */
-#m26 .m26-stage{position:relative}
-#m26 .m26-flecha{position:absolute;top:44%;z-index:6;width:clamp(30px,4.2vh,44px);aspect-ratio:198 / 290;padding:0;border:0;background:no-repeat center/contain;cursor:pointer;filter:drop-shadow(0 4px 6px rgba(0,0,0,.55));
-  -webkit-tap-highlight-color:transparent;transition:transform .2s,filter .2s;animation:m26flecha 1.6s ease-in-out infinite}
-#m26 .m26-flecha.der{right:-46px;background-image:url("../../assets/ui-2026/selector/flecha_derecha.webp")}
-#m26 .m26-flecha.izq{left:-46px;background-image:url("../../assets/ui-2026/selector/flecha_izquierda.webp");animation-name:m26flechaI}
-#m26 .m26-flecha:hover{filter:drop-shadow(0 0 12px rgba(255,200,90,.8)) brightness(1.12)}
-#m26 .m26-flecha:focus-visible{outline:2px solid #ffd36b;outline-offset:4px;border-radius:8px}
-#S0[data-sel="kage"] .m26-flecha.der,#S0:not([data-sel="kage"]) .m26-flecha.izq{display:none}
-@keyframes m26flecha{0%,100%{translate:0 0}50%{translate:6px 0}}
-@keyframes m26flechaI{0%,100%{translate:0 0}50%{translate:-6px 0}}
-@media(prefers-reduced-motion:reduce){#m26 .m26-flecha{animation:none}}
-
 /* ── Pantallas bajas (celular horizontal) ── */
 @media(max-height:520px){
   #m26{--nm-h:36px;--info-h:56px;--dk-h:64px}
