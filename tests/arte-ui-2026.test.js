@@ -14,7 +14,7 @@ Object.entries(seq).forEach(([n, d]) => { assert.ok(d.n >= 3 && d.n <= 6, n + ':
 
 // 2) las secuencias que el juego pide existen
 const usadas = new Set();
-['engine/ui/ninjas-fx-2026.js', 'engine/ui/poses-heroes.js', 'engine/ui/coreografia-2026.js'].forEach(f => { for (const m of leer(f).matchAll(/'((?:aura|plataforma|haz|anillo|explosion|corte|humo|destello)_[a-z_]+)'/g)) usadas.add(m[1]); });
+['engine/ui/heroe-escena-2026.js', 'engine/ui/poses-heroes.js', 'engine/ui/coreografia-2026.js'].forEach(f => { for (const m of leer(f).matchAll(/'((?:aura|plataforma|haz|anillo|explosion|corte|humo|destello)_[a-z_]+)'/g)) usadas.add(m[1]); });
 assert.ok(usadas.size >= 8, 'no se detectaron las secuencias usadas');
 usadas.forEach(n => assert.ok(seq[n], 'el juego pide la secuencia «' + n + '» y no existe'));
 
@@ -28,7 +28,7 @@ assert.ok(n >= 12, 'se esperaban muchas referencias a assets/ui-2026 (' + n + ')
 const viejos = ['auras/plataforma_rosa', 'auras/plataforma_violeta', 'auras/aura_viento_rosa', 'auras/aura_sombra', 'auras/espiral_sakura', 'auras/explosion_seleccion', 'efectos/explosion_magica',
   'efectos/aura_rosa', 'efectos/aura_violeta', 'efectos/estela_energia', 'efectos/vortice_viento', 'transiciones/anillo_aparicion', 'transiciones/humo_magico', 'transiciones/cortina_energia',
   'transiciones/destello_central', 'transiciones/rafaga_viento', 'auras/humo_oscuro', 'fx_destello', 'fx_onda'];
-['engine/ui/ninjas-fx-2026.js', 'engine/ui/poses-heroes.js', 'engine/ui/coreografia-2026.js', 'engine/ui/heroe-escena-2026.js', 'engine/ui/heroe-escena-2026.css', 'engine/ui/seleccion-fx-2026.css'].forEach(f => {
+['engine/ui/ninjas-fx-2026.js', 'engine/ui/poses-heroes.js', 'engine/ui/coreografia-2026.js', 'engine/ui/heroe-escena-2026.js', 'engine/ui/heroe-escena-2026.css'].forEach(f => {
   const t = leer(f);
   // poses-heroes conserva las rutas viejas solo como CLAVES para traducirlas al arte nuevo (tabla NUEVO) y como respaldo si faltara la secuencia
   const sinTabla = f.endsWith('poses-heroes.js') ? t.replace(/const NUEVO = \{[\s\S]*?\};/, '').replace(/const MOV[\s\S]*?\n  const libre/, '\n  const libre').replace(/const CALMA = [^\n]*\n/, '') : t;
@@ -37,8 +37,8 @@ const viejos = ['auras/plataforma_rosa', 'auras/plataforma_violeta', 'auras/aura
 assert.ok(!fs.existsSync(R('engine/ui/cambio-2026.js')) && !fs.existsSync(R('engine/ui/cambio-2026.css')), 'cambio-2026 (efecto viejo) debe estar eliminado');
 const idx = leer('index.html');
 assert.ok(!/cambio-2026/.test(idx), 'index.html todavía carga cambio-2026');
-['secuencias-2026.css', 'seleccion-fx-2026.css', 'menu-arte-2026.css', 'intro-arte-2026.css', 'secuencias-2026.js', 'intro-arte-2026.js', 'datos/secuencias.js'].forEach(a => assert.ok(idx.includes(a), 'index.html no carga ' + a));
-assert.ok(idx.indexOf('datos/secuencias.js') < idx.indexOf('engine/ui/secuencias-2026.js') && idx.indexOf('engine/ui/secuencias-2026.js') < idx.indexOf('engine/ui/ninjas-fx-2026.js'), 'orden de scripts: datos → secuencias → ninjas-fx');
+['secuencias-2026.css', 'menu-arte-2026.css', 'intro-arte-2026.css', 'secuencias-2026.js', 'intro-arte-2026.js', 'datos/secuencias.js'].forEach(a => assert.ok(idx.includes(a), 'index.html no carga ' + a));
+assert.ok(idx.indexOf('datos/secuencias.js') < idx.indexOf('engine/ui/secuencias-2026.js') && idx.indexOf('engine/ui/secuencias-2026.js') < idx.indexOf('engine/ui/heroe-escena-2026.js'), 'orden de scripts: datos → secuencias → heroe-escena');
 assert.ok(/\.m26-aura,#m26 \.m26-hero \.m26-floor/.test(leer('engine/ui/menu-arte-2026.css')), 'las capas viejas m26-aura/m26-floor deben quedar ocultas');
 
 // 5) cada sprite guardado tiene su descripción en el LEEME
