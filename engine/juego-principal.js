@@ -112,7 +112,7 @@ let _tutIdx=0;
 function tutRender(){
   const s=((window.NinjaDevice&&NinjaDevice.esMovil())?TUT_STEPS_M:TUT_STEPS)[_tutIdx];
   // Sakura y Antarez (poses nuevas de assets/nivel4/heroe); si una imagen falla se muestra el emoji de siempre
-  document.getElementById('tutStepIcon').innerHTML=s.pose?['sakura','antarez'].map(h=>`<img src="assets/nivel4/heroe/${h}/${s.pose}.png" alt="" draggable="false" style="height:92px;margin:0 6px;filter:drop-shadow(0 6px 6px rgba(0,0,0,.55))" onerror="this.outerHTML='${s.icon}'">`).join(''):s.icon;
+  document.getElementById('tutStepIcon').innerHTML=s.pose?['sakura'].map(h=>`<img src="assets/nivel4/heroe/${h}/${s.pose}.png" alt="" draggable="false" style="height:92px;margin:0 6px;filter:drop-shadow(0 6px 6px rgba(0,0,0,.55))" onerror="this.outerHTML='${s.icon}'">`).join(''):s.icon;
   document.getElementById('tutStepText').innerHTML=s.text;
   document.getElementById('tutDots').innerHTML=TUT_STEPS.map((_,i)=>
     `<div style="width:7px;height:7px;border-radius:50%;background:${i===_tutIdx?'#FFD700':'rgba(255,255,255,.25)'}"></div>`).join('');
@@ -8035,6 +8035,7 @@ function showS(n){
     document.getElementById('powerPills').classList.remove('on');
     document.getElementById('gdBar').classList.remove('on');
   }
+  try{ if(window.NJ_pantallaCambio) NJ_pantallaCambio(n); else window._pantallaJuego=n; }catch(e){}
   // Restart intro bg animation when going to main menu
   if(n===0){setTimeout(startIntroAnimation,50);}
 }
@@ -8119,7 +8120,7 @@ document.getElementById('btnWHome').addEventListener('click',()=>{GS.totalScore=
   btn.innerHTML=`▶ CONTINUAR — NIVEL ${lv.n} · ${(sv.totalScore||0).toLocaleString()} pts`;
   btn.addEventListener('click',()=>{
     uAC();GS.name=sv.name||'JUGADOR';_char=({['ma'+'rio']:'sakura',['pe'+'ach']:'kage'})[sv.char]||sv.char||'sakura';   // las partidas viejas guardaban otros nombres internos
-    if(_char!=='kage')_char='sakura';GS.char=_char;
+    _char='sakura';GS.char=_char;   // por ahora solo juega Sumire (partidas viejas con Antarez pasan a Sumire)
     GS.phase=sv.phase||'easy';GS.level=sv.level||0;GS.totalScore=sv.totalScore||0;
     selChar(GS.char);
     startLevel(GS.level,GS.phase);

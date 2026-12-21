@@ -1,6 +1,6 @@
 /* engine/ui — Menú 2026 (reemplaza al selector de tarjetas y a la intro premium anteriores).
-   · Dos ninjas de cuerpo completo ANIMADOS con los sprites del repositorio (reposo en bucle; al elegir, hace su ataque).
-   · Se elige tocando al ninja, deslizando el dedo o con ← →. Un solo botón grande: JUGAR.
+   · Sumire Eve (la única heroína por ahora) de cuerpo completo, con su mini-intro sonora de SakuraShow (corre, tajo, kunais, victoria).
+   · Tocarla repite la escena. Un solo botón grande: JUGAR.
    · Ranking, logros, reporte, sonido, historia y créditos pasan a un dock de iconos (sin pared de botones).
    · Sigue usando selChar() del juego: "¿Quién juega?", "Continuar" y el guardado funcionan igual. */
 (function(){
@@ -12,12 +12,10 @@ const mk=(tag,cls,par,html)=>{const e=document.createElement(tag);if(cls)e.class
 const frames=(base,list)=>(list||[]).map(f=>{const i=new Image();i.decoding='async';if(window.PrioridadCarga&&PrioridadCarga.urgente)PrioridadCarga.urgente(i);i.src=base+f.file;return{img:i,ax:f.ax,ay:f.ay};});
 const nomOf=a=>a.reduce((m,f)=>Math.max(m,f.ay||0),1);
 const ebase=(EVE&&EVE.base)||'assets/characters/sakura_assets/sakura/';
-const KM=window.ANTAREZ_MANIFEST,kbase=(KM&&KM.base)||'assets/characters/antarez/',KA=n=>((KM&&KM.animations&&KM.animations[n]&&KM.animations[n].frames)||[]),slow=(l,k)=>[].concat(...l.map(f=>Array(k).fill(f)));
 
 const HEROES=[
- {id:'sakura',nm:'SUMIRE EVE',tag:'Viento · Velocidad',a:'#ff5fa8',a2:'#ffc2e0',idle:frames(ebase,EVE&&EVE.idle),atk:frames(ebase,EVE&&EVE.atk),ifps:9,afps:20},
- {id:'kage',nm:'ANTAREZ',tag:'Katana · Potencia',a:'#ff5a4a',a2:'#ffc4b0',idle:frames(kbase,slow(KA('idle'),4)),atk:frames(kbase,KA('melee')),ifps:8,afps:18}
-];
+ {id:'sakura',nm:'SUMIRE EVE',tag:'Viento · Velocidad',a:'#ff5fa8',a2:'#ffc2e0',idle:frames(ebase,EVE&&EVE.idle),atk:frames(ebase,EVE&&EVE.atk),ifps:9,afps:20}
+];   /* Antarez se quitó del selector por ahora: su arte sigue en assets/characters/antarez para usarlo más adelante */
 HEROES.forEach(h=>{h.nom=nomOf(h.idle);h.atkT=null;h.t0=Math.random()*3;});
 
 /* ---------- ambiente ---------- */
@@ -27,11 +25,10 @@ for(let i=0;i<8;i++){const m=mk('i','mt'+(i%3===0?' g':''),bg);m.style.left=(Mat
 mk('div','vg',bg);
 
 /* ---------- estructura ---------- */
-const root=mk('div',null,S0);root.id='m26';
+const root=mk('div',null,S0);root.id='m26';root.dataset.solo='1';
 const top=mk('div','m26-top',root);
 const logo=document.getElementById('introTitle');if(logo)top.appendChild(logo);
-mk('div','m26-kick',top,'Elige tu ninja');
-const stage=mk('div','m26-stage',root);stage.setAttribute('role','radiogroup');stage.setAttribute('aria-label','Elige tu ninja');
+const stage=mk('div','m26-stage',root);stage.setAttribute('role','radiogroup');stage.setAttribute('aria-label','Sumire Eve');
 HEROES.forEach(h=>{
   const b=mk('button','m26-hero',stage);b.type='button';b.dataset.hero=h.id;b.setAttribute('role','radio');b.setAttribute('aria-checked','false');b.setAttribute('aria-label',h.nm+' · '+h.tag);
   b.style.setProperty('--a',h.a);b.style.setProperty('--a2',h.a2);
@@ -76,7 +73,7 @@ new MutationObserver(()=>dockBtns.forEach(([b,ico,l])=>iconize(b,ico,l))).observ
 
 /* ---------- selección ---------- */
 function paintSel(c){
-  if(c!=='sakura'&&c!=='kage')c='sakura';S0.dataset.sel=c;
+  c='sakura';S0.dataset.sel=c;
   HEROES.forEach(h=>{const on=h.id===c;h.el.classList.toggle('on',on);h.el.setAttribute('aria-checked',String(on));});
 }
 function pick(c){
@@ -84,15 +81,15 @@ function pick(c){
   const was=(typeof _char!=='undefined')?_char:null;
   if(typeof window.selChar==='function')window.selChar(c);else paintSel(c);
   paintSel(c);
-  if(was!==c||true){h.atkT=performance.now();}            // al elegir (o volver a tocar) hace su ataque
+  if(window.SakuraShow)SakuraShow.tap();else h.atkT=performance.now();   // al tocarla repite su escena (o su ataque si falta SakuraShow)
 }
 const orig=window.selChar;
 if(typeof orig==='function')window.selChar=function(c){const r=orig.apply(this,arguments);paintSel(c);return r;};
 paintSel(typeof _char!=='undefined'?_char:'sakura');
 
 /* si ya hay un jugador activo, su ninja sale elegido (sin sonido ni ataque) */
-function syncActivo(){
-  try{if(window.Perfiles){const a=Perfiles.activo();if(a){const c=a.avatar==='kage'?'kage':'sakura';_char=c;paintSel(c);}}}catch(e){}
+function syncActivo(){   /* perfiles viejos que eligieron a Antarez juegan con Sumire */
+  try{if(window.Perfiles){const a=Perfiles.activo();if(a){_char='sakura';paintSel('sakura');}}}catch(e){}
 }
 syncActivo();addEventListener('introdone',syncActivo);
 
@@ -100,13 +97,8 @@ syncActivo();addEventListener('introdone',syncActivo);
 function menuLibre(){return S0.classList.contains('on')&&!document.getElementById('n26')&&!document.getElementById('pfOverlay')&&!document.getElementById('tutorialModal')?.style.display.includes('flex');}
 addEventListener('keydown',e=>{
   if(!menuLibre())return;
-  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();pick(e.key==='ArrowLeft'?'sakura':'kage');}
-  else if((e.key==='Enter')&&start&&!(e.target&&/INPUT|TEXTAREA|BUTTON/.test(e.target.tagName))){e.preventDefault();start.click();}
+  if((e.key==='Enter')&&start&&!(e.target&&/INPUT|TEXTAREA|BUTTON/.test(e.target.tagName))){e.preventDefault();start.click();}
 });
-let sx=null;
-stage.addEventListener('pointerdown',e=>{sx=e.clientX;});
-addEventListener('pointerup',e=>{if(sx==null)return;const dx=e.clientX-sx;sx=null;
-  if(Math.abs(dx)>50&&menuLibre()){const cur=S0.dataset.sel;pick(dx<0?'kage':'sakura');if(cur===S0.dataset.sel)return;}});
 
 /* ---------- animación de los sprites ---------- */
 const HTML=document.documentElement;
@@ -137,8 +129,8 @@ function tick(now){
   raf=0;
   if(document.hidden||!S0.classList.contains('on'))return;   // menú oculto: el bucle se detiene del todo (no sigue pidiendo fotogramas)
   raf=requestAnimationFrame(tick);
-  if(now-lastDraw<(REDUCED?200:lowFx()?50:30))return;lastDraw=now;
-  HEROES.forEach(h=>paint(h,now));
+  if(now-lastDraw<(REDUCED?200:lowFx()?45:28))return;lastDraw=now;
+  HEROES.forEach(h=>{if(window.SakuraShow&&h.id==='sakura'){fit(h);h.key=null;SakuraShow.paint(h.cx,h.cv.width,h.cv.height,now,lowFx());}else paint(h,now);});
 }
 function wake(){if(!raf&&!document.hidden&&S0.classList.contains('on'))raf=requestAnimationFrame(tick);}
 new MutationObserver(wake).observe(S0,{attributes:true,attributeFilter:['class']});

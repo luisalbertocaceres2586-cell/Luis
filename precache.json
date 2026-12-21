@@ -1,6 +1,6 @@
 {
  "_nota": "Generado por tools/generar_precache.js (lo hace solo GitHub al publicar). No editar a mano.",
- "v": "fb7e2d7d06",
+ "v": "8336b181ec",
  "mb": 113.1,
  "codigo": [
   "eliminar-cuenta.html",
@@ -25,6 +25,7 @@
   "engine/core/movil-comun.js",
   "engine/core/movil-niveles.js",
   "engine/core/offline-mundos.js",
+  "engine/core/orientacion-nivel.js",
   "engine/core/orientacion.js",
   "engine/core/precarga-niveles.js",
   "engine/core/prioridad-carga.js",
@@ -157,6 +158,8 @@
   "engine/ui/resultados-2026.css",
   "engine/ui/resultados-heroes.js",
   "engine/ui/resultados-niveles.js",
+  "engine/ui/sakura-show.css",
+  "engine/ui/sakura-show.js",
   "engine/ui/seleccion-heroes-2026.css",
   "engine/ui/selector-mundos.css",
   "engine/ui/selector-mundos.js",
@@ -4107,6 +4110,8 @@
     "engine/ui/rendimiento-2026.js",
     "engine/ui/resultados-2026.css",
     "engine/ui/resultados-heroes.js",
+    "engine/ui/sakura-show.css",
+    "engine/ui/sakura-show.js",
     "engine/ui/seleccion-heroes-2026.css",
     "engine/ui/selector-mundos.css",
     "engine/ui/selector-mundos.js",
@@ -4891,6 +4896,7 @@
    "codigo": [
     "engine/core/ios-comun.js",
     "engine/core/offline-mundos.js",
+    "engine/core/orientacion-nivel.js",
     "nivel1-3d.html"
    ],
    "activos": [
@@ -5316,6 +5322,7 @@
     "engine/core/fisica-visual.js",
     "engine/core/ios-comun.js",
     "engine/core/offline-mundos.js",
+    "engine/core/orientacion-nivel.js",
     "engine/nivel1/acertijos.js",
     "engine/nivel1/ambiente.js",
     "engine/nivel1/atmosfera.js",
@@ -5909,6 +5916,7 @@
    "codigo": [
     "engine/core/ios-comun.js",
     "engine/core/offline-mundos.js",
+    "engine/core/orientacion-nivel.js",
     "nivel11.html"
    ],
    "activos": [
@@ -6590,6 +6598,7 @@
    "codigo": [
     "engine/core/ios-comun.js",
     "engine/core/offline-mundos.js",
+    "engine/core/orientacion-nivel.js",
     "engine/nivel5/nucleo.js",
     "engine/ui/resultados-niveles.js",
     "nivel5-3d.html"
@@ -6601,6 +6610,7 @@
    "codigo": [
     "engine/core/ios-comun.js",
     "engine/core/offline-mundos.js",
+    "engine/core/orientacion-nivel.js",
     "engine/entorno-reactivo.js",
     "engine/nivel1/sonidos.js",
     "engine/nivel6/islas.js",

@@ -13,7 +13,7 @@
   function usarAlmacen(s) { store = s; }
   function leer() {
     if (!store) return { v: 1, activo: null, perfiles: {} };
-    try { const d = JSON.parse(store.getItem(KEY) || 'null'); if (d && d.v === 1 && d.perfiles) return d; } catch (e) {}
+    try { const d = JSON.parse(store.getItem(KEY) || 'null'); if (d && d.v === 1 && d.perfiles) { Object.keys(d.perfiles).forEach(function (k) { if (d.perfiles[k]) d.perfiles[k].avatar = 'sakura'; }); return d; } } catch (e) {}   // por ahora solo juega Sumire: los perfiles que eligieron a Antarez pasan a ella
     return { v: 1, activo: null, perfiles: {} };
   }
   function escribir(d) { if (!store) return false; try { store.setItem(KEY, JSON.stringify(d)); return true; } catch (e) { return false; } }
@@ -23,7 +23,7 @@
   function nuevoPerfil(nombre, avatar, dispositivo) {
     return {
       id: idDe(nombre), nombre: limpiarNombre(nombre),
-      avatar: avatar === 'kage' ? 'kage' : 'sakura',
+      avatar: 'sakura',   // Antarez está guardado para más adelante
       dispositivo: dispositivo === 'movil' ? 'movil' : 'pc',
       creado: Date.now(), ultimo: Date.now(),
       progreso: { fase: 'easy', nivel: 0, puntos: 0 },

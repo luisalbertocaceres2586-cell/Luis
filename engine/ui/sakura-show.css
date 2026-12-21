@@ -1,0 +1,27 @@
+/* engine/ui — Menú de UN solo héroe (Sumire Eve) con su escena animada: lienzo ancho para que corra, pelee y lance kunais. */
+#m26[data-solo] .m26-stage{gap:0}
+#m26[data-solo] .m26-stage:before{left:50%;transform:translateX(-50%) scaleX(1.3);width:min(80vw,520px)}
+#m26[data-solo] .m26-stage:after{display:none}
+#m26[data-solo] .m26-hero{width:min(96vw,calc(var(--hh)*1.62),640px);transform:none!important}
+#m26[data-solo] .m26-hero.on{transform:none!important}
+#m26[data-solo] .m26-hero canvas{height:var(--hh);opacity:1!important}
+#m26[data-solo] .m26-hero.on .m26-floor{display:none}
+#m26[data-solo] .m26-kick{display:none}
+@media(max-width:640px) and (orientation:portrait){
+  #m26[data-solo]{--hh:clamp(190px,min(36vh,78vw),340px)}
+  #m26[data-solo] .m26-hero{width:min(96vw,calc(var(--hh)*1.4))}
+}
+@media(max-height:520px){
+  #m26[data-solo] .m26-hero{width:min(60vw,calc(var(--hh)*1.62))}
+}
+/* el aura y el remolino detrás de Sumire se atenúan para no tapar el logo ni la escena */
+#m26[data-solo] .j2-aura{opacity:.2!important}
+#m26[data-solo] .j2-fx.vortice{display:none}
+/* computador / pantalla ancha: Sumire más grande (hay espacio) */
+@media(min-width:641px) and (min-height:521px){
+  html.mc26 body #m26[data-solo],#m26[data-solo]{--hh:clamp(200px,calc(100vh - 330px),460px)}   /* pisa a menu-compacto.css */
+}
+/* celular de lado (solo en los menús que el usuario gire a mano) */
+@media(max-height:520px){
+  #m26[data-solo]{--hh:clamp(120px,42vh,210px)}
+}
