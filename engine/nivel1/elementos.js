@@ -229,6 +229,7 @@
     if (m.tipo === 'compuerta' || m.tipo === 'barrera' || m.tipo === 'porton') { if (window.N1puz) window.N1puz.dibujarMuro(m); return; }
     if (m.tipo === 'sello') { if (img.sello) sprite(img.sello, x, m.y, m.w, m.h); return; }
     if (m.tipo === 'reja' && img.rejaBambu) {   // reja de bambú con sello: al abrirse sube y se desvanece
+      { const ab = !!m.abierta, antes = m._ab; m._ab = ab; if (ab && antes === false && window.N1des && N1des.romperReja(m, s, img.rejaBambu)) m._rota = true; if (!ab) m._rota = false; if (m._rota && ab) return; }   // al abrirse estalla en pedazos (destruccion.js)
       if (m.abierta && m._t0 === undefined) m._t0 = s.t; const k = m.abierta ? clamp((s.t - m._t0) / .7, 0, 1) : 0; if (k >= 1) return;
       c.save(); c.globalAlpha = 1 - k; core.tira(img.rejaBambu, x - 20, m.y - 8 - k * 90, m.w + 40, m.h + 8); c.restore(); return;
     }

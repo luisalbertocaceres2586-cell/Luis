@@ -86,10 +86,9 @@ def main():
             x0, y0, x1, y1 = c['caja']; rec = im.crop((x0, y0, x1, y1)); nom = '%s_%02d' % (oid, k + 1)
             rec.save(os.path.join(carp, nom + '.png'), optimize=True); rec.save(os.path.join(carp, nom + '.webp'), quality=92, method=6)
             fr.append(dict(f=nom, w=rec.width, h=rec.height, ax=round(c['ax'] - x0, 1), ay=round(c['ay'] - y0, 1)))
-        man[oid] = fr; print(oid, len(fr), 'cuadros')
+        reducir(oid, fr); man[oid] = fr; print(oid, len(fr), 'cuadros')
     json.dump(man, open(os.path.join(BASE, '_cuadros.json'), 'w'), indent=1)
 
-if __name__ == '__main__' and '--meta' not in sys.argv: main()
 
 
 # ======================================================================================================
@@ -149,10 +148,10 @@ META = {
  'bambu_macolla_b': dict(nombre='Macolla de bambú sobre rocas con musgo (B)', tipo='decorado', golpes=6, ancho=130, mec='bambu', mats='bambu', usado='Sí · decorado «bambu»',
    desc='Tallos gruesos con nudos dorados y hojas, sobre un montón de rocas con musgo. Los cortes dejan ver el interior hueco y claro del bambú.',
    uso='Nivel 1: decorado «bambu» (variante B).'),
- 'reja_bambu': dict(nombre='Reja de bambú con sello dorado', tipo='muro', golpes=9, ancho=130, usado='No (guardada): en el Nivel 1 la reja es un muro de acertijo y romperla con la espada se saltaría el reto',
+ 'reja_bambu': dict(nombre='Reja de bambú con sello dorado', tipo='muro', golpes=9, ancho=130, usado='No (guardada): sus 10 cuadros son de una reja baja; las rejas del Nivel 1 son muros altos de acertijo y estallan en pedazos de su propio sprite al abrirse',
    desc='Seis postes de bambú con la punta afilada, atados por tres amarres de cuerda roja con un sello dorado en rombo, sobre una base de piedra con musgo.',
    uso='Niveles donde una puerta o muro se rompa de verdad (no de acertijo), o como animación al abrirse una reja.'),
- 'campana_templo': dict(nombre='Campana de templo de bronce', tipo='objeto', golpes=9, ancho=175, usado='No (guardada): en el Nivel 1 la campana es un reto («golpéala 3 veces») y los puntos de control de la cueva',
+ 'campana_templo': dict(nombre='Campana de templo de bronce', tipo='objeto', golpes=9, ancho=175, usado='Sí · reto del dojo «golpea la campana 3 veces»: cada golpe la abolla y agrieta (cuadros 1 a 4)',
    desc='Campana de bronce con relieves y botones, colgada de una viga de madera atada con cuerda entre dos postes sobre bases de piedra con musgo; mazo apoyado al lado.',
    uso='Dojos, templos y cuevas de otros niveles; finales donde la campana cae y se parte.'),
  'farol_papel_colgante': dict(nombre='Farol de papel colgante con flor de cerezo', tipo='farol_colgante', golpes=5, ancho=90,
@@ -226,6 +225,7 @@ def escribir_leeme(objs):
     "- **Decorados** (vallas, carteles, faroles y toros de piedra, bambúes): se rompen y desaparecen (no se reparan). El **toro** conserva su premio: lo suelta el primer golpe. Los faroles y toros alumbran y su luz se apaga al romperse.",
     "- Cada cuadro trae su **ancla** (`ax`,`ay`: centro y base del cuerpo) para que los 10 queden pegados al mismo suelo aunque cada recorte mida distinto, y su **luz** (`luz`: centro y tamaño del brillo) para dibujar el resplandor.",
     "- Las carretas tienen además capas listas para animar (`*_base`, `*_rueda`, `*_farol`) en los cuadros 1–4 (la carreta oscura también en el 5): cuerpo sin rueda ni farol, disco de la rueda y farol suelto.\n",
+    "- **Tamaño:** los cuadros se guardan a 1,7 × el ancho con el que se dibujan (`FACTOR` en la herramienta) para no gastar memoria de más en el celular; las hojas de `_hojas_originales/` conservan la resolución completa por si se necesita más calidad.\n",
     "## Inventario\n", "| Id | Qué es | Golpes | ¿Se usa en el Nivel 1? |", "|---|---|---|---|"]
     for k, v in objs.items(): L.append("| `%s` | **%s**. %s | %d | %s |" % (k, v['nombre'], v['desc'], v['golpes'], v.get('usado') or USADO_ANT.get(k, 'Sí')))
     L += ["\n### Dónde reutilizarlos\n"] + ["- **%s** (`%s/`): %s" % (v['nombre'], k, v['uso']) for k, v in objs.items()]
@@ -237,6 +237,26 @@ def escribir_leeme(objs):
           "2. `python3 tools/n1_recortar_destruccion.py <id>` (recorta solo ese objeto; sin id, todos) y luego `python3 tools/n1_recortar_destruccion.py --meta` (datos, luces, capas y este archivo).",
           "3. `python3 tools/convertir_webp.py --solo-mapa` y `node tools/generar_precache.js`.\n"]
     open(os.path.join(BASE, 'LEEME.md'), 'w', encoding='utf-8').write('\n'.join(L) + '\n')
+
+FACTOR = 1.7   # los cuadros se guardan a 1,7 × el ancho con el que se dibujan: nítidos hasta en pantallas 2× y sin gastar memoria de más en el celular
+def reducir(oid, fr):
+    """Baja el tamaño de los cuadros de un objeto (y sus anclas) si miden mucho más de lo que se dibuja. Idempotente. Devuelve True si cambió algo."""
+    d = META.get(oid)
+    if not d or not d.get('ancho') or not fr: return False
+    w0 = fr[0]['w']; objetivo = FACTOR * d['ancho']
+    if w0 <= objetivo * 1.02: return False
+    e = objetivo / w0; C = os.path.join(BASE, oid)
+    for f in fr:
+        ruta = os.path.join(C, f['f'] + '.png'); im = Image.open(ruta).convert('RGBA')
+        nw, nh = max(1, round(f['w'] * e)), max(1, round(f['h'] * e)); im = im.resize((nw, nh), Image.LANCZOS)
+        im.save(ruta, optimize=True); im.save(os.path.join(C, f['f'] + '.webp'), quality=92, method=6)
+        f['w'], f['h'], f['ax'], f['ay'] = nw, nh, round(f['ax'] * e, 1), round(f['ay'] * e, 1)
+    print('  %s: %.0f%% (frame 1: %d → %d px de ancho)' % (oid, e * 100, w0, fr[0]['w'])); return True
+
+def reducir_todo():
+    ruta = os.path.join(BASE, '_cuadros.json'); man = json.load(open(ruta)); n = 0
+    for oid, fr in man.items(): n += reducir(oid, fr)
+    json.dump(man, open(ruta, 'w'), indent=1); print('reducidos:', n)
 
 def meta():
     cuadros_ = json.load(open(os.path.join(BASE, '_cuadros.json')))
@@ -266,3 +286,5 @@ def meta():
         fh.write('window.N1_DESTRUCCION = ' + json.dumps(js, ensure_ascii=False, separators=(',', ':')) + ';\n')
 
 if '--meta' in sys.argv: meta()
+elif '--reducir' in sys.argv: reducir_todo()
+elif __name__ == '__main__': main()

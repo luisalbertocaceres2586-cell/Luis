@@ -72,7 +72,7 @@
       const m = mats[i % mats.length], cols = MAT[m], grande = m === 'piedra' || m === 'teja', f = fuerza || 1;
       PART.push({ x: x + (Math.random() - .5) * 46, y: y + (Math.random() - .5) * 34, vx: (dir || 0) * (60 + Math.random() * 170) * f + (Math.random() - .5) * 150, vy: -(110 + Math.random() * 280) * f, r: Math.random() * 6, vr: (Math.random() - .5) * 15,
         w: (grande ? 6 : 5) + Math.random() * (grande ? 8 : 12), h: 3 + Math.random() * (grande ? 6 : 3.5), c: cols[(Math.random() * cols.length) | 0], t: 1.7 + Math.random() * 1.3,
-        spr: tz && tz.length && i % 5 !== 4 ? tz[(Math.random() * tz.length) | 0] : null });
+        spr: tz && tz.length && i % 5 !== 4 ? tz[(Math.random() * tz.length) | 0] : null, hh: 0 });
     }
   }
   const MATS = { carreta: ['madera', 'madera', 'madera', 'metal', 'cuerda'], caja: ['madera', 'madera', 'madera', 'metal', 'cuerda'], valla: ['madera', 'madera', 'madera', 'hoja', 'piedra'], cartel: ['madera', 'madera', 'hoja', 'hoja', 'madera'], farol: ['madera', 'teja', 'papel', 'papel', 'madera'], farol_colgante: ['papel', 'madera', 'papel'], piedra: ['piedra', 'piedra', 'piedra', 'hoja', 'piedra'], bambu: ['bambu', 'bambu', 'hoja', 'hoja', 'piedra'] };
@@ -81,7 +81,8 @@
   D.paso = function (dt) {
     PART.forEach(p => {
       p.vy += 1000 * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.r += p.vr * dt; p.t -= dt;
-      if (p.y > G + 2) { p.y = G + 2; if (Math.abs(p.vy) > 70) { p.vy *= -.33; p.vx *= .62; p.vr *= .6; } else { p.vy = 0; p.vx *= .85; p.vr *= .7; } }
+      const gy = G + 2 - (p.hh || 0);
+      if (p.y > gy) { p.y = gy; if (Math.abs(p.vy) > 70) { p.vy *= -.33; p.vx *= .62; p.vr *= .6; } else { p.vy = 0; p.vx *= .85; p.vr *= .7; } }
     });
     PART = PART.filter(p => p.t > 0);
   };
@@ -207,6 +208,39 @@
     cx.translate(x, y); cx.rotate(e.ang * .8); cx.translate(-x, -y); cx.drawImage(m.im, m.ox, m.oy, m.f.w * m.sc, m.f.h * m.sc); cx.restore(); return true;
   };
   function repararCaja(c) { const e = c.des; if (!e || e.rep > 0) return; e.repFrom = e.vis = 9; e.rep = REP_T; e.oculta = false; e.a = 1; core.texto(c.x, G - 120, 'REPARANDO...', '#ffe27a'); sfx('reparar'); }
+
+  // ---------- REJA DE BAMBÚ: al abrirse (acertijo resuelto) estalla en pedazos del propio sprite ----------
+  const REJA = { im: null, piezas: [] };
+  function piezasReja(im, w, h) {   // el sprite alto de la reja cortado en trozos (4 columnas × 10 filas), a su tamaño en pantalla
+    if (REJA.im === im && REJA.piezas.length) return REJA.piezas;
+    const cv = document.createElement('canvas'); cv.width = w; cv.height = h; const g = cv.getContext('2d'), sw = Math.min(im.width, im.height * w / h);
+    g.drawImage(im, (im.width - sw) / 2, 0, sw, im.height, 0, 0, w, h);   // igual que core.tira: la franja central
+    const C = 4, F = 10, pw = w / C, ph = h / F, out = [];
+    for (let f = 0; f < F; f++) for (let c = 0; c < C; c++) {
+      const p = document.createElement('canvas'); p.width = Math.ceil(pw) + 2; p.height = Math.ceil(ph) + 2; p.getContext('2d').drawImage(cv, c * pw - 1, f * ph - 1, pw + 2, ph + 2, 0, 0, p.width, p.height); out.push({ c: p, cx: (c + .5) * pw, cy: (f + .5) * ph });
+    }
+    REJA.im = im; REJA.piezas = out; return out;
+  }
+  /** Llamado por elementos.js cuando una reja pasa de cerrada a abierta estando cerca. Devuelve true si la hizo pedazos (entonces ya no se dibuja). */
+  D.romperReja = function (m, s, im) {
+    if (!im || !im.width || Math.abs(s.h.x - (m.x + m.w / 2)) > 720 || PART.length > 90) return false;
+    const x0 = m.x - 20, y0 = m.y - 8, w = m.w + 40, h = m.h + 8, dir = s.h.x < m.x ? 1 : -1, piezas = piezasReja(im, w, h);
+    piezas.forEach(p => {
+      const alto = 1 - (p.cy / h);   // 0 abajo … 1 arriba: lo de arriba sale más hacia arriba y a los lados
+      PART.push({ x: x0 + p.cx, y: y0 + p.cy, vx: dir * (40 + Math.random() * 150) + (Math.random() - .5) * 200, vy: -(60 + Math.random() * 220) * (.4 + alto), r: 0, vr: (Math.random() - .5) * 9,
+        w: p.c.width, h: p.c.height, c: '#5a9a28', t: 2.2 + Math.random() * 1.1, spr: p.c, hh: p.c.height * .32 });
+    });
+    core.chispas(m.x + m.w / 2, G - 30, 16, '#d8c08a'); core.chispas(m.x + m.w / 2, m.y + 80, 8, '#8fd16a'); sfx('crash'); s.shake = Math.max(s.shake || 0, .09); return true;
+  };
+  // ---------- CAMPANA DEL DOJO (reto «golpéala 3 veces»): cada golpe la abolla y la agrieta, sin dejar de funcionar ----------
+  D.dibujarCampana = function (c, r, x, sw) {
+    if (!DATA.campana_templo) return false; if (Math.abs(r.x - S().h.x) < 1800) pedir('campana_templo');
+    const k = Math.min(3, r.n || 0), m = marco('campana_templo', k, x, G + 4, 150); if (!m) return false;
+    c.save(); c.translate(x, G + 4); c.rotate(sw * .35); c.translate(-x, -(G + 4)); c.drawImage(m.im, m.ox, m.oy, m.f.w * m.sc, m.f.h * m.sc); c.restore(); return true;
+  };
+  D.golpeCampana = function (r) {   // virutas de bronce y madera con la textura de la propia campana
+    const k = Math.min(3, Math.max(0, (r.n || 1) - 1)); astillas(r.x, G - 110, 7, ['metal', 'madera', 'cuerda'], (S().h.dir || 1), .8, { oid: 'campana_templo', k });
+  };
 
   // ---------- DECORADOS (vallas, carteles y faroles de templo) ----------
   const FAROLES = ['farol_templo_a', 'farol_templo_b', 'farol_templo_flor', 'farol_piedra'], TOROS = ['toro_piedra_a', 'toro_piedra_b', 'toro_piedra_c', 'toro_piedra_d'];

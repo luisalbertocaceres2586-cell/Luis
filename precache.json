@@ -1,7 +1,7 @@
 {
  "_nota": "Generado por tools/generar_precache.js (lo hace solo GitHub al publicar). No editar a mano.",
- "v": "a0cfbddb43",
- "mb": 113.1,
+ "v": "33ed699d72",
+ "mb": 111.5,
  "codigo": [
   "eliminar-cuenta.html",
   "engine/combate/jefe-cinematica.js",
@@ -1591,6 +1591,16 @@
   "assets/nivel1/destruccion/caja_madera/caja_madera_08.webp",
   "assets/nivel1/destruccion/caja_madera/caja_madera_09.webp",
   "assets/nivel1/destruccion/caja_madera/caja_madera_10.webp",
+  "assets/nivel1/destruccion/campana_templo/campana_templo_01.webp",
+  "assets/nivel1/destruccion/campana_templo/campana_templo_02.webp",
+  "assets/nivel1/destruccion/campana_templo/campana_templo_03.webp",
+  "assets/nivel1/destruccion/campana_templo/campana_templo_04.webp",
+  "assets/nivel1/destruccion/campana_templo/campana_templo_05.webp",
+  "assets/nivel1/destruccion/campana_templo/campana_templo_06.webp",
+  "assets/nivel1/destruccion/campana_templo/campana_templo_07.webp",
+  "assets/nivel1/destruccion/campana_templo/campana_templo_08.webp",
+  "assets/nivel1/destruccion/campana_templo/campana_templo_09.webp",
+  "assets/nivel1/destruccion/campana_templo/campana_templo_10.webp",
   "assets/nivel1/destruccion/carreta_a/carreta_a_01.webp",
   "assets/nivel1/destruccion/carreta_a/carreta_a_01_base.webp",
   "assets/nivel1/destruccion/carreta_a/carreta_a_01_farol.webp",
@@ -2885,6 +2895,16 @@
    "assets/nivel1/destruccion/caja_madera/caja_madera_08.webp",
    "assets/nivel1/destruccion/caja_madera/caja_madera_09.webp",
    "assets/nivel1/destruccion/caja_madera/caja_madera_10.webp",
+   "assets/nivel1/destruccion/campana_templo/campana_templo_01.webp",
+   "assets/nivel1/destruccion/campana_templo/campana_templo_02.webp",
+   "assets/nivel1/destruccion/campana_templo/campana_templo_03.webp",
+   "assets/nivel1/destruccion/campana_templo/campana_templo_04.webp",
+   "assets/nivel1/destruccion/campana_templo/campana_templo_05.webp",
+   "assets/nivel1/destruccion/campana_templo/campana_templo_06.webp",
+   "assets/nivel1/destruccion/campana_templo/campana_templo_07.webp",
+   "assets/nivel1/destruccion/campana_templo/campana_templo_08.webp",
+   "assets/nivel1/destruccion/campana_templo/campana_templo_09.webp",
+   "assets/nivel1/destruccion/campana_templo/campana_templo_10.webp",
    "assets/nivel1/destruccion/carreta_a/carreta_a_01.webp",
    "assets/nivel1/destruccion/carreta_a/carreta_a_01_base.webp",
    "assets/nivel1/destruccion/carreta_a/carreta_a_01_farol.webp",
@@ -4975,6 +4995,16 @@
     "assets/nivel1/destruccion/caja_madera/caja_madera_08.webp",
     "assets/nivel1/destruccion/caja_madera/caja_madera_09.webp",
     "assets/nivel1/destruccion/caja_madera/caja_madera_10.webp",
+    "assets/nivel1/destruccion/campana_templo/campana_templo_01.webp",
+    "assets/nivel1/destruccion/campana_templo/campana_templo_02.webp",
+    "assets/nivel1/destruccion/campana_templo/campana_templo_03.webp",
+    "assets/nivel1/destruccion/campana_templo/campana_templo_04.webp",
+    "assets/nivel1/destruccion/campana_templo/campana_templo_05.webp",
+    "assets/nivel1/destruccion/campana_templo/campana_templo_06.webp",
+    "assets/nivel1/destruccion/campana_templo/campana_templo_07.webp",
+    "assets/nivel1/destruccion/campana_templo/campana_templo_08.webp",
+    "assets/nivel1/destruccion/campana_templo/campana_templo_09.webp",
+    "assets/nivel1/destruccion/campana_templo/campana_templo_10.webp",
     "assets/nivel1/destruccion/carreta_a/carreta_a_01.webp",
     "assets/nivel1/destruccion/carreta_a/carreta_a_01_base.webp",
     "assets/nivel1/destruccion/carreta_a/carreta_a_01_farol.webp",
@@ -5315,7 +5345,7 @@
     "assets/nivel1/terreno_extra/suelo_otonal.webp",
     "assets/nivel1/terreno_extra/tronco_caido.webp"
    ],
-   "mb": 19.1
+   "mb": 17.4
   },
   "nivel1": {
    "codigo": [
@@ -5335,6 +5365,7 @@
     "engine/nivel1/director.js",
     "engine/nivel1/elementos.js",
     "engine/nivel1/expresion-sakura.js",
+    "engine/nivel1/extras.js",
     "engine/nivel1/gen-nivel.js",
     "engine/nivel1/guia.js",
     "engine/nivel1/habilidades.js",
@@ -5450,6 +5481,16 @@
     "assets/nivel1/destruccion/caja_madera/caja_madera_08.webp",
     "assets/nivel1/destruccion/caja_madera/caja_madera_09.webp",
     "assets/nivel1/destruccion/caja_madera/caja_madera_10.webp",
+    "assets/nivel1/destruccion/campana_templo/campana_templo_01.webp",
+    "assets/nivel1/destruccion/campana_templo/campana_templo_02.webp",
+    "assets/nivel1/destruccion/campana_templo/campana_templo_03.webp",
+    "assets/nivel1/destruccion/campana_templo/campana_templo_04.webp",
+    "assets/nivel1/destruccion/campana_templo/campana_templo_05.webp",
+    "assets/nivel1/destruccion/campana_templo/campana_templo_06.webp",
+    "assets/nivel1/destruccion/campana_templo/campana_templo_07.webp",
+    "assets/nivel1/destruccion/campana_templo/campana_templo_08.webp",
+    "assets/nivel1/destruccion/campana_templo/campana_templo_09.webp",
+    "assets/nivel1/destruccion/campana_templo/campana_templo_10.webp",
     "assets/nivel1/destruccion/carreta_a/carreta_a_01.webp",
     "assets/nivel1/destruccion/carreta_a/carreta_a_01_base.webp",
     "assets/nivel1/destruccion/carreta_a/carreta_a_01_farol.webp",
@@ -5848,7 +5889,7 @@
     "assets/ui/hud/retratos/sakura_normal.webp",
     "assets/ui/hud/retratos/sakura_radiante.webp"
    ],
-   "mb": 22.6
+   "mb": 21
   },
   "nivel10": {
    "codigo": [
@@ -6880,7 +6921,6 @@
     "eliminar-cuenta.html",
     "engine/core/banco-arte.js",
     "engine/nivel1/diorama3d.js",
-    "engine/nivel1/extras.js",
     "engine/ui/cambio-2026.css",
     "engine/ui/cambio-2026.js",
     "mundos.html",
@@ -7548,7 +7588,7 @@
     "assets/ui/select/antarez_2.webp",
     "assets/ui/select/antarez_3.webp"
    ],
-   "mb": 26.2
+   "mb": 26.1
   }
  }
 }
