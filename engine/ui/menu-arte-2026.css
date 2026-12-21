@@ -74,7 +74,7 @@ html.fx-low #m26 .m26-d .m26-i[data-ic="u_sonido"]{background:var(--ic) center/c
 @media(max-width:640px) and (orientation:portrait){#m26{--nm-h:40px;--info-h:62px}}
 
 /* ── Efectos antiguos del selector: fuera. Los reemplazan las secuencias de assets/ui-2026/fx (seleccion-fx-2026.css) ── */
-#m26 .m26-hero .m26-aura,#m26 .m26-hero .m26-floor,#m26 .m26-hero .m26-ring,#m26 .m26-hero .j2-layer{display:none!important}
+#m26 .m26-hero .m26-aura,#m26 .m26-hero .m26-floor,#m26 .m26-hero .m26-ring{display:none!important}
 
 /* la caja de cada ninja debe ser más ancha que su placa de nombre y su subtítulo (si no, los bordes de la placa se cortan) */
 #m26 .m26-hero{min-width:min(206px,46%)}

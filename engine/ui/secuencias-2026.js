@@ -38,5 +38,10 @@
     if (window.PrioridadCarga) PrioridadCarga.urgente(e);
     e.src = url(nombre, Math.floor(Math.random() * d.n)); return true;
   }
-  window.Secuencias = { crear, una, otra, poner, hay: n => !!D()[n] };
+  /* carga y decodifica todos los fotogramas (urgente) */
+  function precargar(nombre) {
+    const d = D()[nombre]; if (!d) return;
+    for (let i = 0; i < d.n; i++) { const e = img(nombre, i, '', true); if (e.decode) e.decode().catch(function () {}); }
+  }
+  window.Secuencias = { crear, una, otra, poner, precargar, hay: n => !!D()[n] };
 })();

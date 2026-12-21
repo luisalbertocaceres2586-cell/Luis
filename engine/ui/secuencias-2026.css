@@ -2,7 +2,7 @@
    sumando 100 % (fundido continuo). Pausa cuando el héroe no está elegido, en modo ahorro y con "reducir movimiento". */
 .fx-seq{display:block;aspect-ratio:var(--ar);pointer-events:none}
 .fx-seq>.sq{position:absolute;inset:0;width:100%;height:100%;max-width:none;opacity:0;animation-duration:var(--per,2.2s);animation-timing-function:linear;animation-iteration-count:infinite;
-  animation-delay:calc(var(--per,2.2s) * var(--i) / var(--n) * -1);will-change:opacity}
+  animation-delay:calc(var(--per,2.2s) * var(--i) / var(--n) * -1)}
 @keyframes seq26n2{0%{opacity:1}50.0%{opacity:0}50.0%{opacity:0}100%{opacity:1}}
 @keyframes seq26n3{0%{opacity:1}33.33%{opacity:0}66.67%{opacity:0}100%{opacity:1}}
 @keyframes seq26n4{0%{opacity:1}25.0%{opacity:0}75.0%{opacity:0}100%{opacity:1}}
