@@ -211,3 +211,8 @@ Generados con el prompt de «arte exclusivo del mundo 12» y recortados de `asse
 - **Hoja 13 · interfaz** (`interfaz/`): mano guía, anillos de casilla, vida (farolillo), máscara Oni, lacres de acierto/reintento, candado de estrellas.
 
 Reglas del juego que usan este arte (`engine/nivel12/logica.js`): sello (inmune hasta acertar), racha de 5 = Estallido de Chi y pista, pista (omamori), lodo (subnivel 2), tablones rotos que se reparan con 1 Chi (subnivel 3), niebla del tanuki y espejo, campana, rueda, red, komainu, paraguas, taiko y tambor Oni.
+
+## Tercera tanda (hojas 14-17): ciclos de caminar de 10 cuadros
+Cuatro Oni de élite con ciclo de caminar fluido (`enemigos/<nombre>_cam_01.png … _10.png`), recortados de `assets/_originales/nivel12/hoja14…hoja17` y alineados a la **misma línea de suelo y la misma escala** (se pueden reproducir en bucle sin saltos; miran a la IZQUIERDA): `oni_portasello`, `oni_tambor`, `tanuki_niebla`, `kappa_cascada`.
+- Se usan en `nivel12.html` con `ENE_ARTE.cam`/`camN` (engine/nivel12/visual.js): bucle a 6-11 cuadros por segundo según la velocidad del enemigo; se detiene si está congelado o aturdido. Las poses de ataque siguen siendo los sprites `*_ataca`.
+- Cada serie está descrita en `assets/catalogo.json` y aparece en el banco de arte (`assets/banco.html`, `npm run banco`) como serie de 10 cuadros, lista para reutilizar en otros niveles.

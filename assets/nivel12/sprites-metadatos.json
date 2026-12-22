@@ -3077,6 +3077,846 @@
    ],
    "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; Hoja 13 · interfaz táctil y feedback; recortado de la hoja original en assets/_originales/nivel12/",
    "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/oni_portasello_cam_01.png",
+   "grupo": "Mundo 12 · ciclos de caminar",
+   "nombre": "Oni portasello · caminar, cuadro 1 de 10",
+   "descripcion": "Oni encapuchado de piel azul con capa índigo, cuernos marfil, faja dorada y un bastón de bronce con anillo en la punta. Cuadro 1 de 10 del ciclo de caminar (mira a la izquierda, mismo suelo y escala en todos los cuadros).",
+   "uso": "Ciclo de caminar fluido: se reproduce en bucle a unos 6-11 cuadros por segundo. Enemigo élite con sello (inmune hasta acertar una operación).",
+   "etiquetas": [
+    "mundo 12",
+    "enemigo",
+    "animación",
+    "caminar",
+    "ciclo",
+    "oni"
+   ],
+   "tamano_px": [
+    262,
+    300
+   ],
+   "origen": "Generado con ChatGPT Image (Hoja 14 · ciclo de caminar de 10 cuadros); recortado y alineado al mismo suelo desde assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/oni_portasello_cam_02.png",
+   "grupo": "Mundo 12 · ciclos de caminar",
+   "nombre": "Oni portasello · caminar, cuadro 2 de 10",
+   "descripcion": "Oni encapuchado de piel azul con capa índigo, cuernos marfil, faja dorada y un bastón de bronce con anillo en la punta. Cuadro 2 de 10 del ciclo de caminar (mira a la izquierda, mismo suelo y escala en todos los cuadros).",
+   "uso": "Ciclo de caminar fluido: se reproduce en bucle a unos 6-11 cuadros por segundo. Enemigo élite con sello (inmune hasta acertar una operación).",
+   "etiquetas": [
+    "mundo 12",
+    "enemigo",
+    "animación",
+    "caminar",
+    "ciclo",
+    "oni"
+   ],
+   "tamano_px": [
+    262,
+    300
+   ],
+   "origen": "Generado con ChatGPT Image (Hoja 14 · ciclo de caminar de 10 cuadros); recortado y alineado al mismo suelo desde assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/oni_portasello_cam_03.png",
+   "grupo": "Mundo 12 · ciclos de caminar",
+   "nombre": "Oni portasello · caminar, cuadro 3 de 10",
+   "descripcion": "Oni encapuchado de piel azul con capa índigo, cuernos marfil, faja dorada y un bastón de bronce con anillo en la punta. Cuadro 3 de 10 del ciclo de caminar (mira a la izquierda, mismo suelo y escala en todos los cuadros).",
+   "uso": "Ciclo de caminar fluido: se reproduce en bucle a unos 6-11 cuadros por segundo. Enemigo élite con sello (inmune hasta acertar una operación).",
+   "etiquetas": [
+    "mundo 12",
+    "enemigo",
+    "animación",
+    "caminar",
+    "ciclo",
+    "oni"
+   ],
+   "tamano_px": [
+    262,
+    300
+   ],
+   "origen": "Generado con ChatGPT Image (Hoja 14 · ciclo de caminar de 10 cuadros); recortado y alineado al mismo suelo desde assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/oni_portasello_cam_04.png",
+   "grupo": "Mundo 12 · ciclos de caminar",
+   "nombre": "Oni portasello · caminar, cuadro 4 de 10",
+   "descripcion": "Oni encapuchado de piel azul con capa índigo, cuernos marfil, faja dorada y un bastón de bronce con anillo en la punta. Cuadro 4 de 10 del ciclo de caminar (mira a la izquierda, mismo suelo y escala en todos los cuadros).",
+   "uso": "Ciclo de caminar fluido: se reproduce en bucle a unos 6-11 cuadros por segundo. Enemigo élite con sello (inmune hasta acertar una operación).",
+   "etiquetas": [
+    "mundo 12",
+    "enemigo",
+    "animación",
+    "caminar",
+    "ciclo",
+    "oni"
+   ],
+   "tamano_px": [
+    262,
+    300
+   ],
+   "origen": "Generado con ChatGPT Image (Hoja 14 · ciclo de caminar de 10 cuadros); recortado y alineado al mismo suelo desde assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/oni_portasello_cam_05.png",
+   "grupo": "Mundo 12 · ciclos de caminar",
+   "nombre": "Oni portasello · caminar, cuadro 5 de 10",
+   "descripcion": "Oni encapuchado de piel azul con capa índigo, cuernos marfil, faja dorada y un bastón de bronce con anillo en la punta. Cuadro 5 de 10 del ciclo de caminar (mira a la izquierda, mismo suelo y escala en todos los cuadros).",
+   "uso": "Ciclo de caminar fluido: se reproduce en bucle a unos 6-11 cuadros por segundo. Enemigo élite con sello (inmune hasta acertar una operación).",
+   "etiquetas": [
+    "mundo 12",
+    "enemigo",
+    "animación",
+    "caminar",
+    "ciclo",
+    "oni"
+   ],
+   "tamano_px": [
+    262,
+    300
+   ],
+   "origen": "Generado con ChatGPT Image (Hoja 14 · ciclo de caminar de 10 cuadros); recortado y alineado al mismo suelo desde assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/oni_portasello_cam_06.png",
+   "grupo": "Mundo 12 · ciclos de caminar",
+   "nombre": "Oni portasello · caminar, cuadro 6 de 10",
+   "descripcion": "Oni encapuchado de piel azul con capa índigo, cuernos marfil, faja dorada y un bastón de bronce con anillo en la punta. Cuadro 6 de 10 del ciclo de caminar (mira a la izquierda, mismo suelo y escala en todos los cuadros).",
+   "uso": "Ciclo de caminar fluido: se reproduce en bucle a unos 6-11 cuadros por segundo. Enemigo élite con sello (inmune hasta acertar una operación).",
+   "etiquetas": [
+    "mundo 12",
+    "enemigo",
+    "animación",
+    "caminar",
+    "ciclo",
+    "oni"
+   ],
+   "tamano_px": [
+    262,
+    300
+   ],
+   "origen": "Generado con ChatGPT Image (Hoja 14 · ciclo de caminar de 10 cuadros); recortado y alineado al mismo suelo desde assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/oni_portasello_cam_07.png",
+   "grupo": "Mundo 12 · ciclos de caminar",
+   "nombre": "Oni portasello · caminar, cuadro 7 de 10",
+   "descripcion": "Oni encapuchado de piel azul con capa índigo, cuernos marfil, faja dorada y un bastón de bronce con anillo en la punta. Cuadro 7 de 10 del ciclo de caminar (mira a la izquierda, mismo suelo y escala en todos los cuadros).",
+   "uso": "Ciclo de caminar fluido: se reproduce en bucle a unos 6-11 cuadros por segundo. Enemigo élite con sello (inmune hasta acertar una operación).",
+   "etiquetas": [
+    "mundo 12",
+    "enemigo",
+    "animación",
+    "caminar",
+    "ciclo",
+    "oni"
+   ],
+   "tamano_px": [
+    262,
+    300
+   ],
+   "origen": "Generado con ChatGPT Image (Hoja 14 · ciclo de caminar de 10 cuadros); recortado y alineado al mismo suelo desde assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/oni_portasello_cam_08.png",
+   "grupo": "Mundo 12 · ciclos de caminar",
+   "nombre": "Oni portasello · caminar, cuadro 8 de 10",
+   "descripcion": "Oni encapuchado de piel azul con capa índigo, cuernos marfil, faja dorada y un bastón de bronce con anillo en la punta. Cuadro 8 de 10 del ciclo de caminar (mira a la izquierda, mismo suelo y escala en todos los cuadros).",
+   "uso": "Ciclo de caminar fluido: se reproduce en bucle a unos 6-11 cuadros por segundo. Enemigo élite con sello (inmune hasta acertar una operación).",
+   "etiquetas": [
+    "mundo 12",
+    "enemigo",
+    "animación",
+    "caminar",
+    "ciclo",
+    "oni"
+   ],
+   "tamano_px": [
+    262,
+    300
+   ],
+   "origen": "Generado con ChatGPT Image (Hoja 14 · ciclo de caminar de 10 cuadros); recortado y alineado al mismo suelo desde assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/oni_portasello_cam_09.png",
+   "grupo": "Mundo 12 · ciclos de caminar",
+   "nombre": "Oni portasello · caminar, cuadro 9 de 10",
+   "descripcion": "Oni encapuchado de piel azul con capa índigo, cuernos marfil, faja dorada y un bastón de bronce con anillo en la punta. Cuadro 9 de 10 del ciclo de caminar (mira a la izquierda, mismo suelo y escala en todos los cuadros).",
+   "uso": "Ciclo de caminar fluido: se reproduce en bucle a unos 6-11 cuadros por segundo. Enemigo élite con sello (inmune hasta acertar una operación).",
+   "etiquetas": [
+    "mundo 12",
+    "enemigo",
+    "animación",
+    "caminar",
+    "ciclo",
+    "oni"
+   ],
+   "tamano_px": [
+    262,
+    300
+   ],
+   "origen": "Generado con ChatGPT Image (Hoja 14 · ciclo de caminar de 10 cuadros); recortado y alineado al mismo suelo desde assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/oni_portasello_cam_10.png",
+   "grupo": "Mundo 12 · ciclos de caminar",
+   "nombre": "Oni portasello · caminar, cuadro 10 de 10",
+   "descripcion": "Oni encapuchado de piel azul con capa índigo, cuernos marfil, faja dorada y un bastón de bronce con anillo en la punta. Cuadro 10 de 10 del ciclo de caminar (mira a la izquierda, mismo suelo y escala en todos los cuadros).",
+   "uso": "Ciclo de caminar fluido: se reproduce en bucle a unos 6-11 cuadros por segundo. Enemigo élite con sello (inmune hasta acertar una operación).",
+   "etiquetas": [
+    "mundo 12",
+    "enemigo",
+    "animación",
+    "caminar",
+    "ciclo",
+    "oni"
+   ],
+   "tamano_px": [
+    262,
+    300
+   ],
+   "origen": "Generado con ChatGPT Image (Hoja 14 · ciclo de caminar de 10 cuadros); recortado y alineado al mismo suelo desde assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/oni_tambor_cam_01.png",
+   "grupo": "Mundo 12 · ciclos de caminar",
+   "nombre": "Oni tambor · caminar, cuadro 1 de 10",
+   "descripcion": "Oni corpulento de piel ocre con cinta roja, kimono azul marino y un taiko rojo con flor de sakura a la espalda, con una baqueta en cada mano. Cuadro 1 de 10 del ciclo de caminar (mira a la izquierda, mismo suelo y escala en todos los cuadros).",
+   "uso": "Ciclo de caminar fluido: se reproduce en bucle a unos 6-11 cuadros por segundo. Enemigo élite que da prisa a los Oni cercanos de su carril.",
+   "etiquetas": [
+    "mundo 12",
+    "enemigo",
+    "animación",
+    "caminar",
+    "ciclo",
+    "oni"
+   ],
+   "tamano_px": [
+    248,
+    300
+   ],
+   "origen": "Generado con ChatGPT Image (Hoja 15 · ciclo de caminar de 10 cuadros); recortado y alineado al mismo suelo desde assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/oni_tambor_cam_02.png",
+   "grupo": "Mundo 12 · ciclos de caminar",
+   "nombre": "Oni tambor · caminar, cuadro 2 de 10",
+   "descripcion": "Oni corpulento de piel ocre con cinta roja, kimono azul marino y un taiko rojo con flor de sakura a la espalda, con una baqueta en cada mano. Cuadro 2 de 10 del ciclo de caminar (mira a la izquierda, mismo suelo y escala en todos los cuadros).",
+   "uso": "Ciclo de caminar fluido: se reproduce en bucle a unos 6-11 cuadros por segundo. Enemigo élite que da prisa a los Oni cercanos de su carril.",
+   "etiquetas": [
+    "mundo 12",
+    "enemigo",
+    "animación",
+    "caminar",
+    "ciclo",
+    "oni"
+   ],
+   "tamano_px": [
+    248,
+    300
+   ],
+   "origen": "Generado con ChatGPT Image (Hoja 15 · ciclo de caminar de 10 cuadros); recortado y alineado al mismo suelo desde assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/oni_tambor_cam_03.png",
+   "grupo": "Mundo 12 · ciclos de caminar",
+   "nombre": "Oni tambor · caminar, cuadro 3 de 10",
+   "descripcion": "Oni corpulento de piel ocre con cinta roja, kimono azul marino y un taiko rojo con flor de sakura a la espalda, con una baqueta en cada mano. Cuadro 3 de 10 del ciclo de caminar (mira a la izquierda, mismo suelo y escala en todos los cuadros).",
+   "uso": "Ciclo de caminar fluido: se reproduce en bucle a unos 6-11 cuadros por segundo. Enemigo élite que da prisa a los Oni cercanos de su carril.",
+   "etiquetas": [
+    "mundo 12",
+    "enemigo",
+    "animación",
+    "caminar",
+    "ciclo",
+    "oni"
+   ],
+   "tamano_px": [
+    248,
+    300
+   ],
+   "origen": "Generado con ChatGPT Image (Hoja 15 · ciclo de caminar de 10 cuadros); recortado y alineado al mismo suelo desde assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/oni_tambor_cam_04.png",
+   "grupo": "Mundo 12 · ciclos de caminar",
+   "nombre": "Oni tambor · caminar, cuadro 4 de 10",
+   "descripcion": "Oni corpulento de piel ocre con cinta roja, kimono azul marino y un taiko rojo con flor de sakura a la espalda, con una baqueta en cada mano. Cuadro 4 de 10 del ciclo de caminar (mira a la izquierda, mismo suelo y escala en todos los cuadros).",
+   "uso": "Ciclo de caminar fluido: se reproduce en bucle a unos 6-11 cuadros por segundo. Enemigo élite que da prisa a los Oni cercanos de su carril.",
+   "etiquetas": [
+    "mundo 12",
+    "enemigo",
+    "animación",
+    "caminar",
+    "ciclo",
+    "oni"
+   ],
+   "tamano_px": [
+    248,
+    300
+   ],
+   "origen": "Generado con ChatGPT Image (Hoja 15 · ciclo de caminar de 10 cuadros); recortado y alineado al mismo suelo desde assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/oni_tambor_cam_05.png",
+   "grupo": "Mundo 12 · ciclos de caminar",
+   "nombre": "Oni tambor · caminar, cuadro 5 de 10",
+   "descripcion": "Oni corpulento de piel ocre con cinta roja, kimono azul marino y un taiko rojo con flor de sakura a la espalda, con una baqueta en cada mano. Cuadro 5 de 10 del ciclo de caminar (mira a la izquierda, mismo suelo y escala en todos los cuadros).",
+   "uso": "Ciclo de caminar fluido: se reproduce en bucle a unos 6-11 cuadros por segundo. Enemigo élite que da prisa a los Oni cercanos de su carril.",
+   "etiquetas": [
+    "mundo 12",
+    "enemigo",
+    "animación",
+    "caminar",
+    "ciclo",
+    "oni"
+   ],
+   "tamano_px": [
+    248,
+    300
+   ],
+   "origen": "Generado con ChatGPT Image (Hoja 15 · ciclo de caminar de 10 cuadros); recortado y alineado al mismo suelo desde assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/oni_tambor_cam_06.png",
+   "grupo": "Mundo 12 · ciclos de caminar",
+   "nombre": "Oni tambor · caminar, cuadro 6 de 10",
+   "descripcion": "Oni corpulento de piel ocre con cinta roja, kimono azul marino y un taiko rojo con flor de sakura a la espalda, con una baqueta en cada mano. Cuadro 6 de 10 del ciclo de caminar (mira a la izquierda, mismo suelo y escala en todos los cuadros).",
+   "uso": "Ciclo de caminar fluido: se reproduce en bucle a unos 6-11 cuadros por segundo. Enemigo élite que da prisa a los Oni cercanos de su carril.",
+   "etiquetas": [
+    "mundo 12",
+    "enemigo",
+    "animación",
+    "caminar",
+    "ciclo",
+    "oni"
+   ],
+   "tamano_px": [
+    248,
+    300
+   ],
+   "origen": "Generado con ChatGPT Image (Hoja 15 · ciclo de caminar de 10 cuadros); recortado y alineado al mismo suelo desde assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/oni_tambor_cam_07.png",
+   "grupo": "Mundo 12 · ciclos de caminar",
+   "nombre": "Oni tambor · caminar, cuadro 7 de 10",
+   "descripcion": "Oni corpulento de piel ocre con cinta roja, kimono azul marino y un taiko rojo con flor de sakura a la espalda, con una baqueta en cada mano. Cuadro 7 de 10 del ciclo de caminar (mira a la izquierda, mismo suelo y escala en todos los cuadros).",
+   "uso": "Ciclo de caminar fluido: se reproduce en bucle a unos 6-11 cuadros por segundo. Enemigo élite que da prisa a los Oni cercanos de su carril.",
+   "etiquetas": [
+    "mundo 12",
+    "enemigo",
+    "animación",
+    "caminar",
+    "ciclo",
+    "oni"
+   ],
+   "tamano_px": [
+    248,
+    300
+   ],
+   "origen": "Generado con ChatGPT Image (Hoja 15 · ciclo de caminar de 10 cuadros); recortado y alineado al mismo suelo desde assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/oni_tambor_cam_08.png",
+   "grupo": "Mundo 12 · ciclos de caminar",
+   "nombre": "Oni tambor · caminar, cuadro 8 de 10",
+   "descripcion": "Oni corpulento de piel ocre con cinta roja, kimono azul marino y un taiko rojo con flor de sakura a la espalda, con una baqueta en cada mano. Cuadro 8 de 10 del ciclo de caminar (mira a la izquierda, mismo suelo y escala en todos los cuadros).",
+   "uso": "Ciclo de caminar fluido: se reproduce en bucle a unos 6-11 cuadros por segundo. Enemigo élite que da prisa a los Oni cercanos de su carril.",
+   "etiquetas": [
+    "mundo 12",
+    "enemigo",
+    "animación",
+    "caminar",
+    "ciclo",
+    "oni"
+   ],
+   "tamano_px": [
+    248,
+    300
+   ],
+   "origen": "Generado con ChatGPT Image (Hoja 15 · ciclo de caminar de 10 cuadros); recortado y alineado al mismo suelo desde assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/oni_tambor_cam_09.png",
+   "grupo": "Mundo 12 · ciclos de caminar",
+   "nombre": "Oni tambor · caminar, cuadro 9 de 10",
+   "descripcion": "Oni corpulento de piel ocre con cinta roja, kimono azul marino y un taiko rojo con flor de sakura a la espalda, con una baqueta en cada mano. Cuadro 9 de 10 del ciclo de caminar (mira a la izquierda, mismo suelo y escala en todos los cuadros).",
+   "uso": "Ciclo de caminar fluido: se reproduce en bucle a unos 6-11 cuadros por segundo. Enemigo élite que da prisa a los Oni cercanos de su carril.",
+   "etiquetas": [
+    "mundo 12",
+    "enemigo",
+    "animación",
+    "caminar",
+    "ciclo",
+    "oni"
+   ],
+   "tamano_px": [
+    248,
+    300
+   ],
+   "origen": "Generado con ChatGPT Image (Hoja 15 · ciclo de caminar de 10 cuadros); recortado y alineado al mismo suelo desde assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/oni_tambor_cam_10.png",
+   "grupo": "Mundo 12 · ciclos de caminar",
+   "nombre": "Oni tambor · caminar, cuadro 10 de 10",
+   "descripcion": "Oni corpulento de piel ocre con cinta roja, kimono azul marino y un taiko rojo con flor de sakura a la espalda, con una baqueta en cada mano. Cuadro 10 de 10 del ciclo de caminar (mira a la izquierda, mismo suelo y escala en todos los cuadros).",
+   "uso": "Ciclo de caminar fluido: se reproduce en bucle a unos 6-11 cuadros por segundo. Enemigo élite que da prisa a los Oni cercanos de su carril.",
+   "etiquetas": [
+    "mundo 12",
+    "enemigo",
+    "animación",
+    "caminar",
+    "ciclo",
+    "oni"
+   ],
+   "tamano_px": [
+    248,
+    300
+   ],
+   "origen": "Generado con ChatGPT Image (Hoja 15 · ciclo de caminar de 10 cuadros); recortado y alineado al mismo suelo desde assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/tanuki_niebla_cam_01.png",
+   "grupo": "Mundo 12 · ciclos de caminar",
+   "nombre": "Tanuki de niebla · caminar, cuadro 1 de 10",
+   "descripcion": "Yokai tanuki marrón con sombrero de paja y hoja, panza beige, capa roja y calabaza naranja de la que sale vapor azulado. Cuadro 1 de 10 del ciclo de caminar (mira a la izquierda, mismo suelo y escala en todos los cuadros).",
+   "uso": "Ciclo de caminar fluido: se reproduce en bucle a unos 6-11 cuadros por segundo. Enemigo del Bosque de Niebla: cubre su carril de niebla.",
+   "etiquetas": [
+    "mundo 12",
+    "enemigo",
+    "animación",
+    "caminar",
+    "ciclo",
+    "tanuki"
+   ],
+   "tamano_px": [
+    244,
+    300
+   ],
+   "origen": "Generado con ChatGPT Image (Hoja 16 · ciclo de caminar de 10 cuadros); recortado y alineado al mismo suelo desde assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/tanuki_niebla_cam_02.png",
+   "grupo": "Mundo 12 · ciclos de caminar",
+   "nombre": "Tanuki de niebla · caminar, cuadro 2 de 10",
+   "descripcion": "Yokai tanuki marrón con sombrero de paja y hoja, panza beige, capa roja y calabaza naranja de la que sale vapor azulado. Cuadro 2 de 10 del ciclo de caminar (mira a la izquierda, mismo suelo y escala en todos los cuadros).",
+   "uso": "Ciclo de caminar fluido: se reproduce en bucle a unos 6-11 cuadros por segundo. Enemigo del Bosque de Niebla: cubre su carril de niebla.",
+   "etiquetas": [
+    "mundo 12",
+    "enemigo",
+    "animación",
+    "caminar",
+    "ciclo",
+    "tanuki"
+   ],
+   "tamano_px": [
+    244,
+    300
+   ],
+   "origen": "Generado con ChatGPT Image (Hoja 16 · ciclo de caminar de 10 cuadros); recortado y alineado al mismo suelo desde assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/tanuki_niebla_cam_03.png",
+   "grupo": "Mundo 12 · ciclos de caminar",
+   "nombre": "Tanuki de niebla · caminar, cuadro 3 de 10",
+   "descripcion": "Yokai tanuki marrón con sombrero de paja y hoja, panza beige, capa roja y calabaza naranja de la que sale vapor azulado. Cuadro 3 de 10 del ciclo de caminar (mira a la izquierda, mismo suelo y escala en todos los cuadros).",
+   "uso": "Ciclo de caminar fluido: se reproduce en bucle a unos 6-11 cuadros por segundo. Enemigo del Bosque de Niebla: cubre su carril de niebla.",
+   "etiquetas": [
+    "mundo 12",
+    "enemigo",
+    "animación",
+    "caminar",
+    "ciclo",
+    "tanuki"
+   ],
+   "tamano_px": [
+    244,
+    300
+   ],
+   "origen": "Generado con ChatGPT Image (Hoja 16 · ciclo de caminar de 10 cuadros); recortado y alineado al mismo suelo desde assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/tanuki_niebla_cam_04.png",
+   "grupo": "Mundo 12 · ciclos de caminar",
+   "nombre": "Tanuki de niebla · caminar, cuadro 4 de 10",
+   "descripcion": "Yokai tanuki marrón con sombrero de paja y hoja, panza beige, capa roja y calabaza naranja de la que sale vapor azulado. Cuadro 4 de 10 del ciclo de caminar (mira a la izquierda, mismo suelo y escala en todos los cuadros).",
+   "uso": "Ciclo de caminar fluido: se reproduce en bucle a unos 6-11 cuadros por segundo. Enemigo del Bosque de Niebla: cubre su carril de niebla.",
+   "etiquetas": [
+    "mundo 12",
+    "enemigo",
+    "animación",
+    "caminar",
+    "ciclo",
+    "tanuki"
+   ],
+   "tamano_px": [
+    244,
+    300
+   ],
+   "origen": "Generado con ChatGPT Image (Hoja 16 · ciclo de caminar de 10 cuadros); recortado y alineado al mismo suelo desde assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/tanuki_niebla_cam_05.png",
+   "grupo": "Mundo 12 · ciclos de caminar",
+   "nombre": "Tanuki de niebla · caminar, cuadro 5 de 10",
+   "descripcion": "Yokai tanuki marrón con sombrero de paja y hoja, panza beige, capa roja y calabaza naranja de la que sale vapor azulado. Cuadro 5 de 10 del ciclo de caminar (mira a la izquierda, mismo suelo y escala en todos los cuadros).",
+   "uso": "Ciclo de caminar fluido: se reproduce en bucle a unos 6-11 cuadros por segundo. Enemigo del Bosque de Niebla: cubre su carril de niebla.",
+   "etiquetas": [
+    "mundo 12",
+    "enemigo",
+    "animación",
+    "caminar",
+    "ciclo",
+    "tanuki"
+   ],
+   "tamano_px": [
+    244,
+    300
+   ],
+   "origen": "Generado con ChatGPT Image (Hoja 16 · ciclo de caminar de 10 cuadros); recortado y alineado al mismo suelo desde assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/tanuki_niebla_cam_06.png",
+   "grupo": "Mundo 12 · ciclos de caminar",
+   "nombre": "Tanuki de niebla · caminar, cuadro 6 de 10",
+   "descripcion": "Yokai tanuki marrón con sombrero de paja y hoja, panza beige, capa roja y calabaza naranja de la que sale vapor azulado. Cuadro 6 de 10 del ciclo de caminar (mira a la izquierda, mismo suelo y escala en todos los cuadros).",
+   "uso": "Ciclo de caminar fluido: se reproduce en bucle a unos 6-11 cuadros por segundo. Enemigo del Bosque de Niebla: cubre su carril de niebla.",
+   "etiquetas": [
+    "mundo 12",
+    "enemigo",
+    "animación",
+    "caminar",
+    "ciclo",
+    "tanuki"
+   ],
+   "tamano_px": [
+    244,
+    300
+   ],
+   "origen": "Generado con ChatGPT Image (Hoja 16 · ciclo de caminar de 10 cuadros); recortado y alineado al mismo suelo desde assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/tanuki_niebla_cam_07.png",
+   "grupo": "Mundo 12 · ciclos de caminar",
+   "nombre": "Tanuki de niebla · caminar, cuadro 7 de 10",
+   "descripcion": "Yokai tanuki marrón con sombrero de paja y hoja, panza beige, capa roja y calabaza naranja de la que sale vapor azulado. Cuadro 7 de 10 del ciclo de caminar (mira a la izquierda, mismo suelo y escala en todos los cuadros).",
+   "uso": "Ciclo de caminar fluido: se reproduce en bucle a unos 6-11 cuadros por segundo. Enemigo del Bosque de Niebla: cubre su carril de niebla.",
+   "etiquetas": [
+    "mundo 12",
+    "enemigo",
+    "animación",
+    "caminar",
+    "ciclo",
+    "tanuki"
+   ],
+   "tamano_px": [
+    244,
+    300
+   ],
+   "origen": "Generado con ChatGPT Image (Hoja 16 · ciclo de caminar de 10 cuadros); recortado y alineado al mismo suelo desde assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/tanuki_niebla_cam_08.png",
+   "grupo": "Mundo 12 · ciclos de caminar",
+   "nombre": "Tanuki de niebla · caminar, cuadro 8 de 10",
+   "descripcion": "Yokai tanuki marrón con sombrero de paja y hoja, panza beige, capa roja y calabaza naranja de la que sale vapor azulado. Cuadro 8 de 10 del ciclo de caminar (mira a la izquierda, mismo suelo y escala en todos los cuadros).",
+   "uso": "Ciclo de caminar fluido: se reproduce en bucle a unos 6-11 cuadros por segundo. Enemigo del Bosque de Niebla: cubre su carril de niebla.",
+   "etiquetas": [
+    "mundo 12",
+    "enemigo",
+    "animación",
+    "caminar",
+    "ciclo",
+    "tanuki"
+   ],
+   "tamano_px": [
+    244,
+    300
+   ],
+   "origen": "Generado con ChatGPT Image (Hoja 16 · ciclo de caminar de 10 cuadros); recortado y alineado al mismo suelo desde assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/tanuki_niebla_cam_09.png",
+   "grupo": "Mundo 12 · ciclos de caminar",
+   "nombre": "Tanuki de niebla · caminar, cuadro 9 de 10",
+   "descripcion": "Yokai tanuki marrón con sombrero de paja y hoja, panza beige, capa roja y calabaza naranja de la que sale vapor azulado. Cuadro 9 de 10 del ciclo de caminar (mira a la izquierda, mismo suelo y escala en todos los cuadros).",
+   "uso": "Ciclo de caminar fluido: se reproduce en bucle a unos 6-11 cuadros por segundo. Enemigo del Bosque de Niebla: cubre su carril de niebla.",
+   "etiquetas": [
+    "mundo 12",
+    "enemigo",
+    "animación",
+    "caminar",
+    "ciclo",
+    "tanuki"
+   ],
+   "tamano_px": [
+    244,
+    300
+   ],
+   "origen": "Generado con ChatGPT Image (Hoja 16 · ciclo de caminar de 10 cuadros); recortado y alineado al mismo suelo desde assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/tanuki_niebla_cam_10.png",
+   "grupo": "Mundo 12 · ciclos de caminar",
+   "nombre": "Tanuki de niebla · caminar, cuadro 10 de 10",
+   "descripcion": "Yokai tanuki marrón con sombrero de paja y hoja, panza beige, capa roja y calabaza naranja de la que sale vapor azulado. Cuadro 10 de 10 del ciclo de caminar (mira a la izquierda, mismo suelo y escala en todos los cuadros).",
+   "uso": "Ciclo de caminar fluido: se reproduce en bucle a unos 6-11 cuadros por segundo. Enemigo del Bosque de Niebla: cubre su carril de niebla.",
+   "etiquetas": [
+    "mundo 12",
+    "enemigo",
+    "animación",
+    "caminar",
+    "ciclo",
+    "tanuki"
+   ],
+   "tamano_px": [
+    244,
+    300
+   ],
+   "origen": "Generado con ChatGPT Image (Hoja 16 · ciclo de caminar de 10 cuadros); recortado y alineado al mismo suelo desde assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/kappa_cascada_cam_01.png",
+   "grupo": "Mundo 12 · ciclos de caminar",
+   "nombre": "Kappa de cascada · caminar, cuadro 1 de 10",
+   "descripcion": "Kappa azul-turquesa con pelo de hojas, pico amarillo, plato de agua en la cabeza, caparazón verde, túnica beige y remo de bambú. Cuadro 1 de 10 del ciclo de caminar (mira a la izquierda, mismo suelo y escala en todos los cuadros).",
+   "uso": "Ciclo de caminar fluido: se reproduce en bucle a unos 6-11 cuadros por segundo. Enemigo de la Cascada Sagrada.",
+   "etiquetas": [
+    "mundo 12",
+    "enemigo",
+    "animación",
+    "caminar",
+    "ciclo",
+    "kappa"
+   ],
+   "tamano_px": [
+    190,
+    300
+   ],
+   "origen": "Generado con ChatGPT Image (Hoja 17 · ciclo de caminar de 10 cuadros); recortado y alineado al mismo suelo desde assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/kappa_cascada_cam_02.png",
+   "grupo": "Mundo 12 · ciclos de caminar",
+   "nombre": "Kappa de cascada · caminar, cuadro 2 de 10",
+   "descripcion": "Kappa azul-turquesa con pelo de hojas, pico amarillo, plato de agua en la cabeza, caparazón verde, túnica beige y remo de bambú. Cuadro 2 de 10 del ciclo de caminar (mira a la izquierda, mismo suelo y escala en todos los cuadros).",
+   "uso": "Ciclo de caminar fluido: se reproduce en bucle a unos 6-11 cuadros por segundo. Enemigo de la Cascada Sagrada.",
+   "etiquetas": [
+    "mundo 12",
+    "enemigo",
+    "animación",
+    "caminar",
+    "ciclo",
+    "kappa"
+   ],
+   "tamano_px": [
+    190,
+    300
+   ],
+   "origen": "Generado con ChatGPT Image (Hoja 17 · ciclo de caminar de 10 cuadros); recortado y alineado al mismo suelo desde assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/kappa_cascada_cam_03.png",
+   "grupo": "Mundo 12 · ciclos de caminar",
+   "nombre": "Kappa de cascada · caminar, cuadro 3 de 10",
+   "descripcion": "Kappa azul-turquesa con pelo de hojas, pico amarillo, plato de agua en la cabeza, caparazón verde, túnica beige y remo de bambú. Cuadro 3 de 10 del ciclo de caminar (mira a la izquierda, mismo suelo y escala en todos los cuadros).",
+   "uso": "Ciclo de caminar fluido: se reproduce en bucle a unos 6-11 cuadros por segundo. Enemigo de la Cascada Sagrada.",
+   "etiquetas": [
+    "mundo 12",
+    "enemigo",
+    "animación",
+    "caminar",
+    "ciclo",
+    "kappa"
+   ],
+   "tamano_px": [
+    190,
+    300
+   ],
+   "origen": "Generado con ChatGPT Image (Hoja 17 · ciclo de caminar de 10 cuadros); recortado y alineado al mismo suelo desde assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/kappa_cascada_cam_04.png",
+   "grupo": "Mundo 12 · ciclos de caminar",
+   "nombre": "Kappa de cascada · caminar, cuadro 4 de 10",
+   "descripcion": "Kappa azul-turquesa con pelo de hojas, pico amarillo, plato de agua en la cabeza, caparazón verde, túnica beige y remo de bambú. Cuadro 4 de 10 del ciclo de caminar (mira a la izquierda, mismo suelo y escala en todos los cuadros).",
+   "uso": "Ciclo de caminar fluido: se reproduce en bucle a unos 6-11 cuadros por segundo. Enemigo de la Cascada Sagrada.",
+   "etiquetas": [
+    "mundo 12",
+    "enemigo",
+    "animación",
+    "caminar",
+    "ciclo",
+    "kappa"
+   ],
+   "tamano_px": [
+    190,
+    300
+   ],
+   "origen": "Generado con ChatGPT Image (Hoja 17 · ciclo de caminar de 10 cuadros); recortado y alineado al mismo suelo desde assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/kappa_cascada_cam_05.png",
+   "grupo": "Mundo 12 · ciclos de caminar",
+   "nombre": "Kappa de cascada · caminar, cuadro 5 de 10",
+   "descripcion": "Kappa azul-turquesa con pelo de hojas, pico amarillo, plato de agua en la cabeza, caparazón verde, túnica beige y remo de bambú. Cuadro 5 de 10 del ciclo de caminar (mira a la izquierda, mismo suelo y escala en todos los cuadros).",
+   "uso": "Ciclo de caminar fluido: se reproduce en bucle a unos 6-11 cuadros por segundo. Enemigo de la Cascada Sagrada.",
+   "etiquetas": [
+    "mundo 12",
+    "enemigo",
+    "animación",
+    "caminar",
+    "ciclo",
+    "kappa"
+   ],
+   "tamano_px": [
+    190,
+    300
+   ],
+   "origen": "Generado con ChatGPT Image (Hoja 17 · ciclo de caminar de 10 cuadros); recortado y alineado al mismo suelo desde assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/kappa_cascada_cam_06.png",
+   "grupo": "Mundo 12 · ciclos de caminar",
+   "nombre": "Kappa de cascada · caminar, cuadro 6 de 10",
+   "descripcion": "Kappa azul-turquesa con pelo de hojas, pico amarillo, plato de agua en la cabeza, caparazón verde, túnica beige y remo de bambú. Cuadro 6 de 10 del ciclo de caminar (mira a la izquierda, mismo suelo y escala en todos los cuadros).",
+   "uso": "Ciclo de caminar fluido: se reproduce en bucle a unos 6-11 cuadros por segundo. Enemigo de la Cascada Sagrada.",
+   "etiquetas": [
+    "mundo 12",
+    "enemigo",
+    "animación",
+    "caminar",
+    "ciclo",
+    "kappa"
+   ],
+   "tamano_px": [
+    190,
+    300
+   ],
+   "origen": "Generado con ChatGPT Image (Hoja 17 · ciclo de caminar de 10 cuadros); recortado y alineado al mismo suelo desde assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/kappa_cascada_cam_07.png",
+   "grupo": "Mundo 12 · ciclos de caminar",
+   "nombre": "Kappa de cascada · caminar, cuadro 7 de 10",
+   "descripcion": "Kappa azul-turquesa con pelo de hojas, pico amarillo, plato de agua en la cabeza, caparazón verde, túnica beige y remo de bambú. Cuadro 7 de 10 del ciclo de caminar (mira a la izquierda, mismo suelo y escala en todos los cuadros).",
+   "uso": "Ciclo de caminar fluido: se reproduce en bucle a unos 6-11 cuadros por segundo. Enemigo de la Cascada Sagrada.",
+   "etiquetas": [
+    "mundo 12",
+    "enemigo",
+    "animación",
+    "caminar",
+    "ciclo",
+    "kappa"
+   ],
+   "tamano_px": [
+    190,
+    300
+   ],
+   "origen": "Generado con ChatGPT Image (Hoja 17 · ciclo de caminar de 10 cuadros); recortado y alineado al mismo suelo desde assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/kappa_cascada_cam_08.png",
+   "grupo": "Mundo 12 · ciclos de caminar",
+   "nombre": "Kappa de cascada · caminar, cuadro 8 de 10",
+   "descripcion": "Kappa azul-turquesa con pelo de hojas, pico amarillo, plato de agua en la cabeza, caparazón verde, túnica beige y remo de bambú. Cuadro 8 de 10 del ciclo de caminar (mira a la izquierda, mismo suelo y escala en todos los cuadros).",
+   "uso": "Ciclo de caminar fluido: se reproduce en bucle a unos 6-11 cuadros por segundo. Enemigo de la Cascada Sagrada.",
+   "etiquetas": [
+    "mundo 12",
+    "enemigo",
+    "animación",
+    "caminar",
+    "ciclo",
+    "kappa"
+   ],
+   "tamano_px": [
+    190,
+    300
+   ],
+   "origen": "Generado con ChatGPT Image (Hoja 17 · ciclo de caminar de 10 cuadros); recortado y alineado al mismo suelo desde assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/kappa_cascada_cam_09.png",
+   "grupo": "Mundo 12 · ciclos de caminar",
+   "nombre": "Kappa de cascada · caminar, cuadro 9 de 10",
+   "descripcion": "Kappa azul-turquesa con pelo de hojas, pico amarillo, plato de agua en la cabeza, caparazón verde, túnica beige y remo de bambú. Cuadro 9 de 10 del ciclo de caminar (mira a la izquierda, mismo suelo y escala en todos los cuadros).",
+   "uso": "Ciclo de caminar fluido: se reproduce en bucle a unos 6-11 cuadros por segundo. Enemigo de la Cascada Sagrada.",
+   "etiquetas": [
+    "mundo 12",
+    "enemigo",
+    "animación",
+    "caminar",
+    "ciclo",
+    "kappa"
+   ],
+   "tamano_px": [
+    190,
+    300
+   ],
+   "origen": "Generado con ChatGPT Image (Hoja 17 · ciclo de caminar de 10 cuadros); recortado y alineado al mismo suelo desde assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/kappa_cascada_cam_10.png",
+   "grupo": "Mundo 12 · ciclos de caminar",
+   "nombre": "Kappa de cascada · caminar, cuadro 10 de 10",
+   "descripcion": "Kappa azul-turquesa con pelo de hojas, pico amarillo, plato de agua en la cabeza, caparazón verde, túnica beige y remo de bambú. Cuadro 10 de 10 del ciclo de caminar (mira a la izquierda, mismo suelo y escala en todos los cuadros).",
+   "uso": "Ciclo de caminar fluido: se reproduce en bucle a unos 6-11 cuadros por segundo. Enemigo de la Cascada Sagrada.",
+   "etiquetas": [
+    "mundo 12",
+    "enemigo",
+    "animación",
+    "caminar",
+    "ciclo",
+    "kappa"
+   ],
+   "tamano_px": [
+    190,
+    300
+   ],
+   "origen": "Generado con ChatGPT Image (Hoja 17 · ciclo de caminar de 10 cuadros); recortado y alineado al mismo suelo desde assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
   }
  ]
 }
