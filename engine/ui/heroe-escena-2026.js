@@ -1,4 +1,4 @@
-/* Mini-escena al elegir ninja (Sakura / Antarez): aura propia, destello, luz de fondo y sonido propio.
+/* Mini-escena al elegir ninja (Sakura / Antarez): plataforma, aura y golpe propios (arte de assets/ui-2026/fx), luz de fondo y sonido propio.
    Se engancha a selChar() DESPUÉS de menu-2026.js, así sirve para tocar, deslizar y teclado.
    Aditivo y a prueba de fallos: si falta algo, no hace nada. No toca la lógica del juego. */
 (function () {
@@ -12,8 +12,8 @@
 
   /* cada ninja: color de luz, aura y sonido propios */
   var PERFIL = {
-    sakura: { color: 'rosa',    aura: 'rosa',    sonido: 'sakura',  vortice: true,  onda: false },
-    kage: { color: 'violeta', aura: 'violeta', sonido: 'antarez', vortice: false, onda: true  }
+    sakura: { color: 'rosa',    sonido: 'sakura',  arte: { beam: 'haz_de_luz', plat: 'plataforma_sakura',  aura: 'aura_viento_sakura',  extra: 'destello_estrellas', burst: 'explosion_petalos', ring: 'anillo_confirmacion' } },
+    kage: { color: 'violeta', sonido: 'antarez', arte: { beam: 'haz_de_luz', plat: 'plataforma_antarez', aura: 'aura_sombra_antarez', extra: 'humo_sombra',        burst: 'corte_katana',      ring: 'anillo_confirmacion' } }
   };
 
   /* ---------- sonido (sintetizado: el repo no usa archivos de audio) ---------- */
@@ -72,17 +72,19 @@
   }
   function el(cls, par) { var e = document.createElement('span'); e.className = cls; par.appendChild(e); return e; }
   var capas = {};
+  var Q = window.Secuencias;
   function capaDe(id) {
     if (capas[id] && capas[id].cap.isConnected) return capas[id];
-    var h = document.querySelector('#m26 .m26-hero[data-hero="' + id + '"]'); if (!h) return null;
+    var h = document.querySelector('#m26 .m26-hero[data-hero="' + id + '"]'); if (!h || !Q || !Q.hay(PERFIL[id].arte.aura)) return null;
     var cap = h.querySelector('.j2-layer');
     if (!cap) {
+      var n = PERFIL[id].arte, urg = h.classList.contains('on');
       cap = document.createElement('span'); cap.className = 'j2-layer'; cap.setAttribute('aria-hidden', 'true');
-      el('j2-aura ' + PERFIL[id].aura, cap);
-      var o = { h: h, cap: cap, anillo: el('j2-ring', cap), destello: el('j2-fx destello', cap), parts: [] };
-      if (PERFIL[id].onda) o.onda = el('j2-fx onda', cap);
-      if (PERFIL[id].vortice) o.vortice = el('j2-fx vortice', cap);
-      for (var i = 0; i < 8; i++) o.parts.push(el('j2-p ' + (PERFIL[id].vortice ? 'petalo' : 'chispa'), cap));
+      var o = { h: h, cap: cap };
+      /* arte nuevo (assets/ui-2026/fx): cada capa es una secuencia de fotogramas con fundido continuo hecho solo con opacity en CSS */
+      ['beam', 'plat', 'aura', 'extra'].forEach(function (k) { var e = Q.crear(n[k], 'j2-seq j2-' + k, { urgente: urg }); if (e) { cap.appendChild(e); o[k] = e; } });
+      o.anillo = Q.una(n.ring, 'j2-ring2', urg); o.burst = Q.una(n.burst, 'j2-burst', urg);
+      cap.appendChild(o.anillo); cap.appendChild(o.burst);
       var ref = h.querySelector('canvas');
       h.insertBefore(cap, ref || null);                // detrás del ninja
       capas[id] = o;
@@ -107,27 +109,15 @@
     if (reducir) return;
     /* la tarjeta «salta» (propiedad scale: no choca con el transform de la tarjeta) */
     anima(o.h, [{ scale: 1 }, { scale: 1.09, offset: .3 }, { scale: .985, offset: .62 }, { scale: 1 }], { duration: 520, easing: EASE });
-    /* destello dorado en el pecho */
-    anima(o.destello, [{ opacity: 0, transform: 'translateX(-50%) scale(.3) rotate(-20deg)' }, { opacity: 1, transform: 'translateX(-50%) scale(1.1) rotate(0deg)', offset: .35 }, { opacity: 0, transform: 'translateX(-50%) scale(1.5) rotate(12deg)' }], { duration: 640, easing: EASE });
-    if (ligero()) return;                              // equipos modestos: solo luz, salto y destello
-    /* anillo por el suelo */
-    anima(o.anillo, [{ opacity: .95, transform: 'translateX(-50%) scale(.3)' }, { opacity: 0, transform: 'translateX(-50%) scale(1.45)' }], { duration: 720, easing: EASE });
-    if (o.onda) anima(o.onda, [{ opacity: 0, transform: 'translateX(-50%) scale(.4)' }, { opacity: .95, transform: 'translateX(-50%) scale(.95)', offset: .35 }, { opacity: 0, transform: 'translateX(-50%) scale(1.5)' }], { duration: 820, delay: 40, easing: EASE });
-    if (o.vortice) anima(o.vortice, [{ opacity: 0, transform: 'translateX(-50%) translateY(26px) scale(.6) rotate(0deg)' }, { opacity: .9, transform: 'translateX(-50%) translateY(0) scale(1) rotate(80deg)', offset: .4 }, { opacity: 0, transform: 'translateX(-50%) translateY(-22px) scale(1.25) rotate(200deg)' }], { duration: 1000, easing: EASE });
-    /* pétalos (Sakura) / chispas (Antarez) que saltan hacia fuera */
-    o.parts.forEach(function (pt, i) {
-      var ang = (i / o.parts.length) * Math.PI * 2 + Math.random() * .6, r = 70 + Math.random() * 70, dx = Math.cos(ang) * r, dy = Math.sin(ang) * r * .75 - 40, rot = (Math.random() - .5) * 540;
-      anima(pt, [{ opacity: 0, transform: 'translate(0,0) rotate(0deg) scale(.4)' }, { opacity: 1, transform: 'translate(' + dx * .55 + 'px,' + dy * .55 + 'px) rotate(' + rot * .5 + 'deg) scale(1)', offset: .3 }, { opacity: 0, transform: 'translate(' + dx + 'px,' + (dy + 50) + 'px) rotate(' + rot + 'deg) scale(.6)' }], { duration: 760 + Math.random() * 260, delay: i * 14, easing: 'ease-out' });
-    });
+    if (ligero()) return;                              // equipos modestos: solo luz y salto (las capas quedan en su primer fotograma)
+    /* anillo de onda por el suelo y golpe propio de cada ninja (pétalos / corte de katana): cada vez un fotograma distinto */
+    if (o.anillo) { Q.otra(o.anillo); anima(o.anillo, [{ opacity: .95, transform: 'translateX(-50%) scale(.3)' }, { opacity: 0, transform: 'translateX(-50%) scale(1.45)' }], { duration: 720, easing: EASE }); }
+    if (o.burst) { Q.otra(o.burst); anima(o.burst, [{ opacity: 0, transform: 'translateX(-50%) scale(.45)' }, { opacity: 1, transform: 'translateX(-50%) scale(1)', offset: .3 }, { opacity: 0, transform: 'translateX(-50%) scale(1.25)' }], { duration: 780, easing: EASE }); }
   }
   var ultimo = 0;
 
-  /* imágenes de los efectos: se decodifican antes de usarlas, para que el primer toque no se trabe */
-  function precargar() {
-    ['assets/intro-2026/efectos/aura_rosa.webp', 'assets/intro-2026/efectos/aura_violeta.webp', 'assets/intro-2026/efectos/vortice_viento.webp', 'assets/logo-ninja-x/fx_destello.webp', 'assets/logo-ninja-x/fx_onda.webp'].forEach(function (u) {
-      var i = new Image(); i.decoding = 'async'; i.src = u; if (i.decode) i.decode().catch(function () {});
-    });
-  }
+  /* fotogramas de los golpes (anillo, pétalos, corte): se cargan y decodifican antes, porque en cada toque se cambia por otro */
+  function precargar() { if (Q && Q.precargar) ['anillo_confirmacion', 'explosion_petalos', 'corte_katana'].forEach(function (n) { Q.precargar(n); }); }
   /* despierta el audio en el primer toque (antes del clic) para que el sonido no retrase la animación */
   addEventListener('pointerdown', function () { try { ctx(); } catch (e) {} }, { once: true, capture: true, passive: true });
 

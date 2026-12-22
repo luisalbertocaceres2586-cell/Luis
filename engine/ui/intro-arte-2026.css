@@ -1,0 +1,36 @@
+/* Intro 2026 con el arte nuevo (assets/ui-2026/intro). Se carga después de carga-2026.css y solo cambia el aspecto. */
+
+/* ── barra de carga: marco (719×139, ranura de 518×56 con 117 px de adorno a la izquierda y 84 a la derecha) + relleno rosa→violeta ── */
+#n26ld .n26bar{--bs:.33;box-sizing:border-box;width:min(76vw,470px);height:calc(139px * var(--bs));border:0 solid transparent;border-left-width:calc(117px * var(--bs));border-right-width:calc(84px * var(--bs));border-radius:0;background:none;box-shadow:none;
+  border-image:url("../../assets/ui-2026/intro/barra_carga_marco.webp") 0 84 0 117 fill / 0 calc(84px * var(--bs)) 0 calc(117px * var(--bs)) stretch;filter:drop-shadow(0 4px 8px rgba(0,0,0,.45))}
+#n26ld .n26bar:before,#n26ld .n26bar:after{display:none}
+#n26ld .n26fill{top:calc(49px * var(--bs));bottom:auto;height:calc(56px * var(--bs));border-radius:99px;background:url("../../assets/ui-2026/intro/barra_carga_relleno.webp") left center/100% 100% no-repeat;box-shadow:0 0 12px rgba(236,101,182,.65)}
+#n26ld .n26run{bottom:calc(38px * var(--bs))}
+@media(max-height:480px){#n26ld .n26bar{--bs:.26;height:calc(139px * var(--bs))}#n26ld .n26run{bottom:calc(34px * var(--bs))}}
+
+/* ── «TOCA PARA COMENZAR»: placa violeta con flores y nubes (556×158, extremos de 130 px) ── */
+#n26tap{--ts:.4;box-sizing:border-box;height:calc(158px * var(--ts));padding:0 8px;border:0 solid transparent;border-left-width:calc(130px * var(--ts));border-right-width:calc(130px * var(--ts));border-radius:0;
+  background:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;display:flex;align-items:center;justify-content:center;
+  border-image:url("../../assets/ui-2026/intro/boton_tocar_comenzar.webp") 0 130 0 130 fill / 0 calc(130px * var(--ts)) 0 calc(130px * var(--ts)) stretch;
+  color:#ffe9a8;text-shadow:0 2px 0 rgba(30,10,70,.9),0 0 10px rgba(255,200,90,.45);filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))}
+#n26tap.on{animation:ia26tap 2s ease-in-out infinite}
+@keyframes ia26tap{0%,100%{filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))}50%{filter:drop-shadow(0 0 16px rgba(255,200,90,.85)) brightness(1.1)}}
+
+/* ── «SALTAR»: el botón con las dos flechas doradas (el texto queda solo para lectores de pantalla) ── */
+#n26skip{width:calc(341px * .26);height:calc(185px * .26);padding:0!important;border:0!important;border-radius:0!important;font-size:0!important;line-height:0!important;color:transparent!important;background:url("../../assets/ui-2026/intro/boton_saltar.webp") center/100% 100% no-repeat!important;
+  backdrop-filter:none!important;-webkit-backdrop-filter:none!important;filter:drop-shadow(0 3px 5px rgba(0,0,0,.55))}
+#n26skip:hover{filter:drop-shadow(0 0 10px rgba(255,200,90,.8)) brightness(1.12)}
+
+/* ── faroles que suben despacio durante la carga ── */
+.ia26-faroles{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden;transition:opacity .8s}
+.ia26-farol{position:absolute;left:var(--x);bottom:-30vh;height:calc(26vh * var(--s));width:auto;opacity:0;animation:ia26up 24s linear infinite;filter:drop-shadow(0 0 14px rgba(255,150,60,.55))}
+@keyframes ia26up{0%{translate:0 0;opacity:0}10%{opacity:.9}88%{opacity:.9}100%{translate:22px -125vh;opacity:0}}
+#n26.cin .ia26-faroles,#n26.out .ia26-faroles{opacity:0}
+
+/* ── esquinas de cine durante la historia ── */
+.ia26-esq{position:absolute;z-index:4;width:clamp(70px,11vw,150px);height:auto;pointer-events:none;opacity:0;transition:opacity 1s .5s}
+#n26.cin .ia26-esq{opacity:.92}
+.ia26-esq.tl{top:9vh;left:0}.ia26-esq.tr{top:9vh;right:0;scale:-1 1}.ia26-esq.bl{bottom:9vh;left:0;scale:1 -1}.ia26-esq.br{bottom:9vh;right:0;scale:-1 -1}
+
+html.fx-low .ia26-faroles{display:none}
+@media(prefers-reduced-motion:reduce){.ia26-farol{animation:none;opacity:.7;bottom:6vh}#n26tap.on{animation:none}}

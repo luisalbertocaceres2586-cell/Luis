@@ -1,0 +1,290 @@
+{
+ "sprites": {
+  "menu/boton_jugar_reposo": [
+   297,
+   156
+  ],
+  "menu/boton_jugar_brillo": [
+   303,
+   214
+  ],
+  "menu/boton_secundario": [
+   284,
+   156
+  ],
+  "menu/placa_jugador": [
+   299,
+   146
+  ],
+  "menu/bandeja_dock": [
+   291,
+   122
+  ],
+  "menu/placa_nombre_sakura": [
+   324,
+   210
+  ],
+  "menu/placa_nombre_antarez": [
+   300,
+   139
+  ],
+  "menu/boton_cerrar": [
+   224,
+   197
+  ],
+  "menu/cinta_nuevo": [
+   334,
+   181
+  ],
+  "menu/estandarte_sakura": [
+   195,
+   199
+  ],
+  "iconos/icono_ranking_trofeo": [
+   291,
+   323
+  ],
+  "iconos/icono_logros_medalla": [
+   286,
+   320
+  ],
+  "iconos/icono_historia_libro": [
+   291,
+   322
+  ],
+  "iconos/icono_sonido": [
+   280,
+   321
+  ],
+  "iconos/icono_ajustes_engranaje": [
+   283,
+   319
+  ],
+  "iconos/icono_cuenta_usuario": [
+   286,
+   303
+  ],
+  "iconos/icono_progreso_barras": [
+   283,
+   309
+  ],
+  "iconos/icono_gema": [
+   281,
+   312
+  ],
+  "iconos/icono_bloqueado_candado": [
+   279,
+   309
+  ],
+  "iconos/icono_regalo": [
+   282,
+   312
+  ],
+  "selector/tarjeta_silueta_bloqueada": [
+   308,
+   469
+  ],
+  "selector/tarjeta_misterio": [
+   291,
+   463
+  ],
+  "selector/tarjeta_kunoichi_morada": [
+   294,
+   466
+  ],
+  "selector/flecha_derecha": [
+   198,
+   290
+  ],
+  "selector/flecha_izquierda": [
+   197,
+   291
+  ],
+  "selector/insignia_katana_violeta": [
+   305,
+   306
+  ],
+  "selector/insignia_ola_azul": [
+   285,
+   309
+  ],
+  "selector/insignia_sakura": [
+   277,
+   308
+  ],
+  "selector/insignia_bambu_verde": [
+   292,
+   303
+  ],
+  "selector/insignia_mascara_zorro": [
+   280,
+   324
+  ],
+  "extras/ref_placa_azul_borlas": [
+   357,
+   161
+  ],
+  "extras/ref_placa_dorada_fina": [
+   343,
+   138
+  ],
+  "extras/ref_placa_violeta_fina": [
+   343,
+   133
+  ],
+  "extras/ref_barra_azul_gema": [
+   345,
+   111
+  ],
+  "extras/ref_marco_vertical_farol": [
+   202,
+   335
+  ],
+  "extras/ref_emblema_sakura": [
+   332,
+   324
+  ],
+  "extras/ref_emblema_humo_rojo": [
+   327,
+   303
+  ],
+  "extras/ref_panel_azul_cristal": [
+   354,
+   227
+  ],
+  "extras/ref_ornamento_superior": [
+   363,
+   176
+  ],
+  "extras/ref_divisor": [
+   336,
+   91
+  ],
+  "extras/ref_icono_engranaje": [
+   246,
+   239
+  ],
+  "extras/ref_icono_trofeo": [
+   244,
+   236
+  ],
+  "extras/ref_icono_medalla": [
+   264,
+   250
+  ],
+  "extras/ref_icono_pergamino": [
+   262,
+   248
+  ],
+  "extras/ref_barra_progreso_morada": [
+   327,
+   82
+  ],
+  "extras/ref_icono_rayo": [
+   253,
+   254
+  ],
+  "intro/barra_carga_marco": [
+   719,
+   139
+  ],
+  "intro/barra_carga_relleno": [
+   557,
+   83
+  ],
+  "intro/shuriken_carga": [
+   329,
+   271
+  ],
+  "intro/boton_tocar_comenzar": [
+   556,
+   158
+  ],
+  "intro/sello_listo": [
+   261,
+   259
+  ],
+  "intro/pergamino_subtitulo": [
+   609,
+   223
+  ],
+  "intro/esquina_cine": [
+   349,
+   280
+  ],
+  "intro/farol_flotante": [
+   185,
+   375
+  ],
+  "intro/cresta_titulo": [
+   427,
+   317
+  ],
+  "intro/boton_saltar": [
+   341,
+   185
+  ]
+ },
+ "secuencias": {
+  "plataforma_sakura": {
+   "n": 3,
+   "w": 331,
+   "h": 396,
+   "ancla": "base"
+  },
+  "plataforma_antarez": {
+   "n": 3,
+   "w": 335,
+   "h": 410,
+   "ancla": "base"
+  },
+  "aura_viento_sakura": {
+   "n": 5,
+   "w": 305,
+   "h": 487,
+   "ancla": "base"
+  },
+  "aura_sombra_antarez": {
+   "n": 5,
+   "w": 308,
+   "h": 484,
+   "ancla": "base"
+  },
+  "anillo_confirmacion": {
+   "n": 4,
+   "w": 299,
+   "h": 320,
+   "ancla": "centro"
+  },
+  "explosion_petalos": {
+   "n": 4,
+   "w": 346,
+   "h": 433,
+   "ancla": "centro"
+  },
+  "destello_estrellas": {
+   "n": 4,
+   "w": 337,
+   "h": 439,
+   "ancla": "centro"
+  },
+  "corte_katana": {
+   "n": 5,
+   "w": 367,
+   "h": 390,
+   "ancla": "centro"
+  },
+  "humo_sombra": {
+   "n": 4,
+   "w": 345,
+   "h": 454,
+   "ancla": "base"
+  },
+  "haz_de_luz": {
+   "n": 3,
+   "w": 327,
+   "h": 425,
+   "ancla": "base"
+  }
+ }
+}
