@@ -15,6 +15,10 @@
 #m26 .m26-hero.on .j2-plat,#m26 .m26-hero.on .j2-aura{opacity:1}
 #m26 .m26-hero.on .j2-extra{opacity:.95}
 #m26 .m26-hero:not(.on) .j2-plat{opacity:.38}
+/* menú de una sola heroína (Sumire): su escena animada es el protagonista, así que el arte de fondo se atenúa */
+#m26[data-solo] .m26-hero.on .j2-beam{opacity:.4}
+#m26[data-solo] .m26-hero.on .j2-aura{opacity:.55}
+#m26[data-solo] .m26-hero.on .j2-extra{opacity:.5}
 
 /* golpes de un solo uso: ya existen, ocultos, y se disparan con element.animate() */
 .j2-ring2,.j2-burst{position:absolute;left:50%;width:auto;max-width:none;transform:translateX(-50%);opacity:0;pointer-events:none;aspect-ratio:var(--ar)}

@@ -14,12 +14,10 @@
 @media(max-height:520px){
   #m26[data-solo] .m26-hero{width:min(60vw,calc(var(--hh)*1.62))}
 }
-/* el aura y el remolino detrás de Sumire se atenúan para no tapar el logo ni la escena */
-#m26[data-solo] .j2-aura{opacity:.2!important}
-#m26[data-solo] .j2-fx.vortice{display:none}
+/* el aura, la luz y los destellos de Sumire se atenúan (heroe-escena-2026.css) para no tapar el logo ni su escena */
 /* computador / pantalla ancha: Sumire más grande (hay espacio) */
 @media(min-width:641px) and (min-height:521px){
-  html.mc26 body #m26[data-solo],#m26[data-solo]{--hh:clamp(200px,calc(100vh - 330px),460px)}   /* pisa a menu-compacto.css */
+  html.mc26 body #m26[data-solo],#m26[data-solo]{--hh:clamp(170px,calc(100vh - 372px),460px)}   /* pisa a menu-compacto.css; 372 px = logo + nombre + botón JUGAR con su marco + dock */
 }
 /* celular de lado (solo en los menús que el usuario gire a mano) */
 @media(max-height:520px){
