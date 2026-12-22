@@ -15,7 +15,7 @@
   ];
   const tipoDe = t => TIPOS.find(x => x[0].test(t))[1];
   let st = null, parts = [], ondas = [];
-  const estado = () => { const s = S(); if (st !== s) { st = s; parts = []; ondas = []; s.tocados = 0; } return s; };
+  const estado = () => { const s = S(); if (st !== s) { st = s; parts = []; ondas = []; rotos.clear(); s.tocados = 0; } return s; };
 
   function medida(d) {
     let z = root.N1des && root.N1des.dim(d); if (z) return z;
@@ -35,10 +35,24 @@
     if (sonar && root.N1sfx && root.N1sfx[p.son]) root.N1sfx[p.son](Math.abs(Math.round(d.x / 90)) % 4);
   }
 
+  // farolillos flotantes: uno cada PASO px; revientan al tocarlos o al saltar contra ellos y vuelven a los 8 s
+  const PASO = 620, rotos = new Map(), COLF = ['#ff6b6b', '#ffb03a', '#c77dff', '#4fd1c5'];
+  function farolillos(s) {
+    const out = [];
+    for (let i = Math.max(1, Math.floor((s.cam - 80) / PASO)); i * PASO < s.cam + W + 80; i++) {
+      if (s.t - (rotos.has(i) ? rotos.get(i) : -99) < 8) continue;
+      out.push({ i, x: i * PASO + Math.sin(s.t * .8 + i) * 18, y: G - 215 - (i % 3) * 25 + Math.sin(s.t * 1.6 + i * 2) * 10, col: COLF[i % 4] });
+    }
+    return out;
+  }
+  function reventar(s, f) { rotos.set(f.i, s.t); soltar(f.x, f.y, { col: [f.col, '#fff3b8'], g: 190 }, 18); if (root.N1sfx) root.N1sfx.nota(f.i % 4); }
+
   const T = root.N1toq = {
     toque(x, y) {
       const s = estado(); if (!s || s.nivel2 || !s.N || s.pausa) return;
       ondas.push({ x, y, t: .4 });
+      const f = farolillos(s).find(f => Math.hypot(f.x - x, f.y - y) < 40);
+      if (f) { reventar(s, f); return; }
       let mejor = null, md = 1e9;
       s.N.deco.forEach(d => {
         const m = !d.roto && medida(d); if (!m) return;
@@ -51,6 +65,7 @@
     paso(dt) {
       const s = estado(); if (!s || s.nivel2 || !s.N || s.pausa) return; dt = Math.min(dt, .05);
       const h = s.h, golpe = h.suelo && st.enAire > 300; st.enAire = h.suelo ? 0 : Math.max(0, h.vy);
+      farolillos(s).forEach(f => { if (Math.abs(f.x - h.x) < 38 && Math.abs(f.y - (h.y - 80)) < 55) reventar(s, f); });
       s.N.deco.forEach(d => {
         const dx = d.x - h.x;
         if (!d.roto && !d.techo && Math.abs(dx) < 220) {
@@ -74,6 +89,13 @@
     dibujar() {
       const s = estado(), cx = core.cx; if (!s || s.nivel2 || !s.N) return;
       cx.save();
+      farolillos(s).forEach(f => {
+        const x = f.x - s.cam; cx.globalAlpha = .95;
+        cx.fillStyle = 'rgba(255,220,130,.25)'; cx.beginPath(); cx.arc(x, f.y, 34, 0, 6.283); cx.fill();
+        cx.fillStyle = f.col; cx.beginPath(); cx.ellipse(x, f.y, 17, 21, 0, 0, 6.283); cx.fill();
+        cx.fillStyle = 'rgba(255,240,180,.8)'; cx.beginPath(); cx.ellipse(x, f.y, 7, 15, 0, 0, 6.283); cx.fill();
+        cx.fillStyle = '#5a3a22'; cx.fillRect(x - 9, f.y - 24, 18, 5); cx.fillRect(x - 9, f.y + 19, 18, 5); cx.fillRect(x - 1, f.y + 24, 2, 10);
+      });
       parts.forEach(p => {
         cx.globalAlpha = Math.min(1, p.t * 2); cx.globalCompositeOperation = p.brilla ? 'lighter' : 'source-over'; cx.fillStyle = p.col;
         cx.beginPath(); cx.ellipse(p.x - s.cam, p.y, p.r, p.r * (p.brilla ? 1 : .5), p.a, 0, 6.283); cx.fill();
