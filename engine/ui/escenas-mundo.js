@@ -46,7 +46,7 @@ function escena(id,fase,perfil,luego){
     ?[['gris','',m[4]+' perdió su color…',hi(0),vi('02_rie_colmillos')],['gris cv','Rey del Caos',m[5],hi(0),vi('02_rie_colmillos')],['gris cv ch',h[0],m[6],hi(1),vi('03_senala')]]
     :[['cv ch',h[0],'¡Lo logramos! ¡'+m[4]+' vuelve a brillar!',hi(2),vi('07_asustado')],['cv ch','Rey del Caos','¡Nooo! ¡Mi hechizo!',hi(2),vi('07_asustado')]];
   const e=document.createElement('div');e.id='esc';e.className=fase==='antes'?'gris':'gris cv ch';
-  e.innerHTML=`<div class="w" style="background:linear-gradient(${m[1]},${m[2]} 75%)"><div class="m" style="background-image:url(${A}environment/backgrounds/themes/montanas_${m[0]}.webp)"></div><div class="s" style="background:${m[3]}"></div></div><img class="h" alt="${h[0]}"><img class="v" alt="Rey del Caos"><div class="d" aria-live="polite"></div><button type="button">Saltar</button>`;
+  e.innerHTML=`<div class="w" style="background:linear-gradient(${m[1]},${m[2]} 75%)"><div class="m" style="background-image:url(${A}environment/backgrounds/themes/montanas_${m[0]}.${m[0]==='water'||m[0]==='lava'?'png':'webp'})"></div><div class="s" style="background:${m[3]}"></div></div><img class="h" alt="${h[0]}"><img class="v" alt="Rey del Caos"><div class="d" aria-live="polite"></div><button type="button">Saltar</button>`;
   [hi(0),hi(1),hi(2),vi('03_senala'),vi('07_asustado')].forEach(s=>{new Image().src=s;});
   document.body.appendChild(e);
   let i=0,t,listo=false;const q=s=>e.querySelector(s);
