@@ -65,7 +65,7 @@ declare global {
   type TipoParticulas = 'luciernagas' | 'arena' | 'cristales' | 'petalos' | 'farolillos' | 'brasas';
 
   /** Mini-partida en bucle que se dibuja dentro de la tarjeta (engine/ui/preview-mundos.js). */
-  interface DemoMundo { tipo: 'lateral' | 'vuelo' | 'carril' | 'sala' | 'diorama' | 'gemas' | 'burbujas' | 'honda' | 'corte'; ruta?: [string, string]; [opcion: string]: unknown }
+  interface DemoMundo { tipo: 'lateral' | 'vuelo' | 'carril' | 'sala' | 'diorama' | 'gemas' | 'burbujas' | 'honda' | 'corte' | 'defensa'; ruta?: [string, string]; [opcion: string]: unknown }
 
   interface Mundo {
     /** Título creativo que se ve grande sobre la tarjeta del selector. */ epico?: string;
