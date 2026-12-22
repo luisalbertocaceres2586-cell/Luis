@@ -5,6 +5,7 @@
   'use strict';
   const core = root.N1core; if (!core) return;
   const S = () => core.S(), W = core.W, G = 560;
+  /** @type {Array<any>} */
   const TIPOS = [
     [/farol|faro|brasero|linterna/i, { col: ['#ffe27a', '#ffb347'], g: -60, son: 'nota', brilla: true }],
     [/cerezo/i, { col: ['#ff8fb8', '#ffc2d8'], g: 70, son: 'paso' }],
@@ -14,7 +15,9 @@
     [/./, { col: ['#e9dcc0', '#c9a06a'], g: 320, son: 'madera' }]
   ];
   const tipoDe = t => TIPOS.find(x => x[0].test(t))[1];
-  let st = null, parts = [], ondas = [];
+  /** @type {any} */
+  let st = null;
+  let parts = [], ondas = [];
   const estado = () => { const s = S(); if (st !== s) { st = s; parts = []; ondas = []; s.tocados = 0; } return s; };
 
   function medida(d) {
@@ -39,7 +42,7 @@
     toque(x, y) {
       const s = estado(); if (!s || s.nivel2 || !s.N || s.pausa) return;
       ondas.push({ x, y, t: .4 });
-      let mejor = null, md = 1e9;
+      let mejor = /** @type {any} */ (null), md = 1e9;
       s.N.deco.forEach(d => {
         const m = !d.roto && medida(d); if (!m) return;
         const top = d.techo ? 0 : G - m.hh - 60, base = d.techo ? m.hh : G + 10, dx = Math.abs(x - d.x);

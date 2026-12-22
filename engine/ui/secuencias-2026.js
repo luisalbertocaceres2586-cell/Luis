@@ -20,7 +20,7 @@
     s.style.setProperty('--ar', d.w + ' / ' + d.h);
     s.style.setProperty('--n', d.n);
     s.style.setProperty('--per', (opt.periodo || d.n * 0.55) + 's');          // vuelta completa: unos 0,55 s por fotograma
-    for (let i = 0; i < d.n; i++) { const e = img(nombre, i, 'sq', opt.urgente); e.style.setProperty('--i', i); s.appendChild(e); }
+    for (let i = 0; i < d.n; i++) { const e = img(nombre, i, 'sq', opt.urgente); e.style.setProperty('--i', String(i)); s.appendChild(e); }
     return s;
   }
   function una(nombre, clase, urg) {

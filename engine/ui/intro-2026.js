@@ -75,7 +75,7 @@ html.ipActive #tutorialModal{display:none!important}
 `;}
 
 /* ---------- audio sintetizado (sin archivos; solo suena tras un toque) ---------- */
-let ac=null,out=null,s0=0,nbuf=null;
+let ac=/** @type {any} */(null),out=null,s0=0,nbuf=null;
 function audioInit(){
   ac=null;if(typeof AC==='undefined'||(typeof _muted!=='undefined'&&_muted))return;
   try{AC.resume&&AC.resume();}catch(e){}
