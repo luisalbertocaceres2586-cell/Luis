@@ -92,7 +92,18 @@
   const cache = {};
   function IMG(src) { let i = cache[src]; if (!i) { i = new Image(); i.src = src; cache[src] = i; } return i; }
   const listo = i => i && i.complete && i.naturalWidth > 0;
-  function precargar() { Object.keys(ART).forEach(k => [].concat(ART[k]).forEach(IMG)); TEMAS.forEach(t => { IMG(BG + t.bg + '.png'); if (t.pano) IMG(t.pano); }); }
+  // Carga por etapas: al abrir solo baja lo esencial y el arte del mundo 1; el de los otros 5 mundos (≈ 3 MB) baja en segundo plano mientras juegas
+  // (IMG pide la imagen en el acto si hiciera falta antes, así que no cambia nada de lo que se ve).
+  const GRUPO_MUNDO = [['bambu', 'bambuN'], ['sakura'], ['farolPiedra', 'aldeaN'], ['fuego', 'lv_barril', 'lv_caja', 'lv_valla', 'lv_torii'], ['cristal', 'hieloN'], ['trueno', 'truenoN']];
+  function cargarMundo(i) { (GRUPO_MUNDO[i] || []).forEach(k => [].concat(ART[k] || []).forEach(IMG)); const t = TEMAS[i]; if (t) { IMG(BG + t.bg + '.png'); if (t.pano) IMG(t.pano); } }
+  function precargar() {
+    const aparte = new Set(); GRUPO_MUNDO.forEach((g, i) => { if (i > 0) g.forEach(k => aparte.add(k)); });
+    const tardios = ['fx_dash', 'fx_tabl', 'fx_onda', 'fx_humo', 'fx_iman', 'fx_remo', 'fx_burb', 'fx_estr', 'hud_patin', 'marca_aterriza'];   // efectos y avisos que no se ven en el primer segundo
+    Object.keys(ART).forEach(k => { if (!aparte.has(k) && tardios.indexOf(k) < 0) [].concat(ART[k]).forEach(IMG); });
+    setTimeout(() => tardios.forEach(k => [].concat(ART[k] || []).forEach(IMG)), 2500);
+    cargarMundo(0);
+    for (let i = 1; i < GRUPO_MUNDO.length; i++) setTimeout(() => cargarMundo(i), 4000 + 2500 * (i - 1));
+  }
   const BG = 'assets/environment/backgrounds/themes/';
 
   // ───────────────────────── temas por tabla ─────────────────────────
@@ -199,7 +210,11 @@
     const HB = (heroe === 'sakura' && window.NIVEL3_SAKURA_ESPALDA) || null;
     const fb = n => (HB && HB.animations[n] && HB.animations[n].frames) || [];
     FAROL_ANIM.forEach(f => IMG(f)); ART.farolillo.forEach(f => IMG(f));
-    if (HB) Object.keys(HB.animations).forEach(n => fb(n).forEach(f => IMG(HB.base + f.file)));
+    if (HB) {   // héroe: correr, saltar y cambio de carril al abrir; patineta, deslizarse, tropiezo y festejo (≈ 1,5 MB) 2,5 s después (IMG los pide en el acto si hicieran falta antes)
+      const ya = ['run', 'run_b', 'jump', 'carril'];
+      Object.keys(HB.animations).forEach(n => { if (ya.indexOf(n) >= 0) fb(n).forEach(f => IMG(HB.base + f.file)); });
+      setTimeout(() => Object.keys(HB.animations).forEach(n => { if (ya.indexOf(n) < 0) fb(n).forEach(f => IMG(HB.base + f.file)); }), 2500);
+    }
     const kHeroe = HB ? CFG.ALTURA_HEROE / HB.refH : (fr('run')[0] ? CFG.ALTURA_HEROE / fr('run')[0].h : 1);
 
     let S = null, raf = 0, ultimo = 0, vivo = true;
