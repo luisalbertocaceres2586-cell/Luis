@@ -1,6 +1,6 @@
 {
  "_nota": "Generado por tools/generar_precache.js (lo hace solo GitHub al publicar). No editar a mano.",
- "v": "c696f38768",
+ "v": "126f90f7a4",
  "mb": 117.2,
  "codigo": [
   "eliminar-cuenta.html",
@@ -78,6 +78,7 @@
   "engine/nivel1/sonidos.js",
   "engine/nivel1/toques.js",
   "engine/nivel1/vida.js",
+  "engine/nivel1/villanos.js",
   "engine/nivel12/ambiente.js",
   "engine/nivel12/arte.js",
   "engine/nivel12/logica.js",
@@ -5463,6 +5464,7 @@
     "engine/nivel1/sonidos.js",
     "engine/nivel1/toques.js",
     "engine/nivel1/vida.js",
+    "engine/nivel1/villanos.js",
     "nivel1.html"
    ],
    "activos": [
@@ -5912,6 +5914,7 @@
     "assets/nivel1/terreno_extra/suelo_bosque_lajas.webp",
     "assets/nivel1/terreno_extra/suelo_otonal.webp",
     "assets/nivel1/terreno_extra/tronco_caido.webp",
+    "assets/nivel1/villanos/villanos-datos.js",
     "assets/nivel2/ambientes/fondo_mina.jpg",
     "assets/nivel3/arte/mundos/pano_bambu_loop.jpg",
     "assets/nivel4/botones/boton_derecha.webp",

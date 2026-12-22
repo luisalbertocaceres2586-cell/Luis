@@ -30,7 +30,7 @@
   const EMB = { ninjaAtk: [330, .45, 520, .5, 1.6], lancero: [290, .4, 430, .38, 1.5], serpiente: [240, .3, 470, .26, 1.3] };   // alcance, aviso, velocidad, duración, espera
   const PISABLE = new Set(['ninja', 'ninjaAtk', 'arana', 'lancero', 'serpiente', 'arquero', 'rana', 'kappa', 'zorro']);
   function actualizarEnemigo(e, dt, hb) {
-    const s = S(), h = s.h; if (!e.vivo) return; if (Math.abs(e.x - h.x) > 1500 && e.kind !== 'oni') return;
+    const s = S(), h = s.h; if (!e.vivo) return; if (e.kind === 'akari') { window.N1villanos.akari(e, dt, hb, golpeado); return; } if (Math.abs(e.x - h.x) > 1500 && e.kind !== 'oni') return;
     const dx = h.x - e.x; e.inv = Math.max(0, (e.inv || 0) - dt);
     switch (e.kind) {
       case 'ninja': case 'arana': e.x += e.vx * dt; if (e.x < e.min || e.x > e.max) e.vx = -e.vx; e.dir = e.vx > 0 ? 1 : -1; e.caja = e.kind === 'ninja' ? rect(e.x - 30, e.y - 97, 60, 97) : rect(e.x - 26, e.y - 84, 52, 84); break;
@@ -185,7 +185,7 @@
     if (window.N1ret) window.N1ret.paso(dt);   // retos de ingenio v2: puente de bambú, estanque, espejos, balanza, linternas, sigilo
     if (window.N1mec) window.N1mec.paso(dt);   // espejos de luz y balancín de pesas
     if (window.N1extra) window.N1extra.paso(dt);
-    s.enemigos.forEach(e => actualizarEnemigo(e, dt, hb));
+    if (window.N1villanos) N1villanos.vigilar(); s.enemigos.forEach(e => actualizarEnemigo(e, dt, hb));
     s.flechas.forEach(f => { f.x += f.vx * dt; f.t -= dt; if (h.inv <= 0 && cruza(hb, rect(f.x - 22, f.y - 6, 44, 12))) { core.danio('flecha', f.vx > 0 ? 1 : -1); f.t = 0; } s.N.muros.forEach(m => { if (core.muroSolido(m) && cruza(rect(f.x - 6, f.y - 4, 12, 8), m)) f.t = 0; }); });
     s.flechas = s.flechas.filter(f => f.t > 0);
     s.N.muros.forEach(m => {   // paredes de sellos: se rompen con el tajo o un shuriken
@@ -249,7 +249,7 @@
   }
   const cuadro = (e, n, fps) => Math.floor(S().t * fps + (e.x || 0) * .013) % n;   // cada enemigo arranca en un cuadro distinto
   function dibujarEnemigo(e) {
-    const s = S(), c = cx(); if (!e.vivo || e.x < s.cam - 200 || e.x > s.cam + W + 200) return; const x = e.x - s.cam;
+    const s = S(), c = cx(); if (window.N1villanos && N1villanos.dibujar(e)) return; if (!e.vivo || e.x < s.cam - 200 || e.x > s.cam + W + 200) return; const x = e.x - s.cam;
     switch (e.kind) {
       case 'ninja': { const sk = piel(e, [img.ninja, img.ninjaLancero, img.ninjaArquero, img.kappa, img.ranaG, img.zorroFuego], img.ninja);
         if (sk === img.ninja && tira(img.aNinjaCam, 8, cuadro(e, 8, 8 + Math.abs(e.vx || 0) / 60), x, e.y, 187, e.dir < 0)) break;

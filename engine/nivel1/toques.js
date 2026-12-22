@@ -50,7 +50,7 @@
   const T = root.N1toq = {
     toque(x, y) {
       const s = estado(); if (!s || s.nivel2 || !s.N || s.pausa) return;
-      ondas.push({ x, y, t: .4 });
+      ondas.push({ x, y, t: .4 }); if (root.N1villanos) root.N1villanos.toque(x, y);
       const f = farolillos(s).find(f => Math.hypot(f.x - x, f.y - y) < 40);
       if (f) { reventar(s, f); return; }
       let mejor = null, md = 1e9;
