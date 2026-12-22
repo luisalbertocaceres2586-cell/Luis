@@ -663,6 +663,7 @@
   function abrir(opts) {
     if (!doc) return; opts = opts || {};
     cerrar(true); asegurarCss();
+    setTimeout(() => { if (R && root.EscenasMundo) root.EscenasMundo.despues(R.perfil); }, 2500);
     if (!PRO() && !precargado && !opts._pre) {
       quitarCarga();
       const heroeP = (opts.perfil && opts.perfil.avatar === 'kage') ? 'kage' : (opts.heroe === 'kage' ? 'kage' : 'sakura');
@@ -930,6 +931,7 @@
     try { if (perfil && root.Perfiles) root.Perfiles.actualizar(perfil.id, q => { q.mundos = q.mundos || {}; q.mundos.ultimo = t.m.id; }); } catch (e) {}
     const espera = reducido() ? 80 : (R.pro ? 800 : 1750);
     setTimeout(() => {
+      const ir = () => {
       mostrarCarga(t.m.nombre, t.m.acento2);      // primero la pantalla de carga, luego se quita el selector: nunca se ve la elección de personaje
       cerrar(true);
       const f = opts.lanzar && opts.lanzar[t.m.id];
@@ -937,6 +939,8 @@
       if (f) { vigilarNivel(); try { f(fresco, t.m); } catch (e) { ocultarCarga(); throw e; } }
       else if (t.m.url) { if (root.PortalNivel) root.PortalNivel.preparar(t.m.nombre, t.m.acento2); root.location.href = t.m.url(fresco); }
       else ocultarCarga();
+      };
+      if (root.EscenasMundo) root.EscenasMundo.antes(t.m.id, perfil, ir); else ir();
     }, espera);
   }
 
