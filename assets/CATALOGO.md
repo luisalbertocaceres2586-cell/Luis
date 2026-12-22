@@ -487,3 +487,10 @@ Islas `isla_101` a `isla_115` (hoja 1) e `isla_201` a `isla_215` (hoja 2). Cada 
 | Archivo | Qué es | Para qué sirve | Tamaño | Etiquetas | Nota |
 |---|---|---|---|---|---|
 | `icons/icon-512.png` | Busto de Sakura sobre fondo morado oscuro, para instalar el juego en el teléfono. | manifest.json (instalar en pantalla de inicio). · Usado en: manifest.json | 512×512 | icono, app, manifest |  |
+
+## Villanos del Nivel 1 (assets/nivel1/villanos/)
+
+- **Ninja Brote** (`brote.webp`, 20 sprites): Ninja joven de máscara de madera con hoja violeta y katana.
+- **Lancero de Bambú** (`lancero.webp`, 30 sprites): Guardia con sombrero de paja, armadura de bambú y lanza.
+- **Sombra Kitsune** (`zorro.webp`, 20 sprites): Ninja de máscara de zorro y sable violeta.
+- **Akari, la Dama de las Sombras** (`akari.webp`, 95 sprites): Kunoichi de coleta con flor violeta, kunai, portales y zorro espiritual.

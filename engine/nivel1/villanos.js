@@ -1,0 +1,130 @@
+/* engine/nivel1/villanos.js — villanos animados del Nivel 1 y Akari, la rival que persigue al héroe.
+   Sprites: assets/nivel1/villanos/ (cuadros "hoja:índice"). */
+(function (root) {
+  'use strict';
+  const core = root.N1core, DATA = root.N1VILLDATA; if (!core || !DATA) return;
+  const G = 560, W = core.W, S = () => core.S(), img = {};
+  Object.keys(DATA).forEach(k => { img[k] = new Image(); img[k].src = 'assets/nivel1/villanos/' + DATA[k].atlas; });
+  const R = (h, a, b) => Array.from({ length: b - a + 1 }, (_, i) => h + ':' + (a + i));
+  const L = (...x) => x.join(' ').split(' ');
+  const ANIM = {
+    brote: { andar: R(1, 0, 9), alerta: L('2:0 2:1 2:2 2:1'), muere: L('2:7 2:8 2:8 2:9') },
+    zorro: { andar: R(6, 0, 4), aviso: L('6:5 7:0 7:1 6:6 7:2'), carga: L('6:7 7:3 7:4 7:5 6:8'), cd: L('6:9'), muere: L('7:6 7:7 7:8 7:9') },
+    lancero: { andar: R(3, 0, 9), aviso: L('4:0 4:1 4:2 5:0 5:1 5:2'), carga: L('4:3 4:4 4:5 4:6 5:3 5:4 5:5 5:6'), cd: L('4:7 5:7'), muere: L('4:8 5:8 4:9 5:9') }
+  };
+  // Akari: [cuadros, fps, repetir]
+  const AK = {
+    llegar: [L('10:29 9:42 10:28 10:26 9:32'), 7], saludo: [L('10:0 10:1 10:2 10:3 9:0'), 4], burla: [L('10:4 10:3 9:1 10:4'), 4, 1],
+    enojo: [L('10:5 10:6 10:8 10:5'), 5], sorpresa: [L('10:6 10:7'), 6, 1], dormir: [L('10:9'), 1, 1], acecho: [L('9:2 9:25 10:16 10:17'), 3, 1],
+    correr: [R(9, 3, 8).concat(L('10:10 10:11 10:12')), 14, 1], caminar: [L('8:1 8:2 8:3 8:4'), 8, 1], derrape: [L('10:15 9:9 9:10 9:11'), 12],
+    salto: [L('10:13 10:14 9:12 9:31 9:16'), 9], muro: [L('10:18'), 1, 1],
+    preparar: [L('8:5 8:6 10:19 9:18 9:19'), 9], kunai: [L('10:20 9:21 9:26 9:27'), 12],
+    tajo: [L('9:13 9:14 9:15 9:17 10:22 10:23 10:24 10:25'), 16], giro: [L('8:7 9:22 9:23 9:24 9:30'), 14],
+    magia: [L('10:30 9:28 9:29 10:31 10:21 10:22'), 8], zorro: [L('9:39 10:27 9:39'), 6],
+    bloqueo: [L('10:32'), 1], dano: [L('8:8 10:33'), 8], mareo: [L('10:34 9:33 9:34 9:35'), 5, 1],
+    caida: [L('10:35 10:36 10:37 9:36 9:37 9:38'), 6], irse: [L('8:9 9:20 10:38 10:28 10:29'), 8]
+  };
+
+  function cuadro(k, id, x, y, dir, alfa) {
+    const f = DATA[k].cuadros[id], c = core.cx, im = img[k]; if (!f || !im.complete || !im.width) return false;
+    c.save(); c.translate(x, y); if (dir < 0) c.scale(-1, 1); if (alfa < 1) c.globalAlpha = Math.max(0, alfa);
+    c.drawImage(im, f[0], f[1], f[2], f[3], -f[4] * f[5], -f[3] * f[5], f[2] * f[5], f[3] * f[5]); c.restore(); return true;
+  }
+  const PIEL = { ninja: 'brote', ninjaAtk: 'zorro', lancero: 'lancero' };
+
+  function dibujar(e) {
+    const s = S(), x = e.x - s.cam;
+    if (e.kind === 'akari') {
+      if (!e.vivo) return true;
+      const a = AK[e.a], n = a[0].length, i = Math.floor(e.at * a[1]), id = a[0][a[2] ? i % n : Math.min(i, n - 1)];
+      cuadro('akari', id, x, e.y - (e.z || 0) + 6, e.dir, 1);
+      if (e.dice) { const c = core.cx; c.save(); c.font = '20px Lilita One,Inter,sans-serif'; c.textAlign = 'center'; c.lineWidth = 5; c.strokeStyle = '#2a0b45'; c.fillStyle = '#f3dcff'; c.strokeText(e.dice, x, e.y - (e.z || 0) - 165); c.fillText(e.dice, x, e.y - (e.z || 0) - 165); c.restore(); }
+      return true;
+    }
+    const k = PIEL[e.kind]; if (!k) return false; const A = ANIM[k];
+    if (!img[k].width) return false;
+    if (!e.vivo) {   // derrota animada antes de desaparecer
+      if (e.finS !== s) { e.finS = s; e.fin = s.t; }
+      const t = s.t - e.fin; if (t < 1.3 && x > -200 && x < W + 200) cuadro(k, A.muere[Math.min(A.muere.length - 1, Math.floor(t * 5))], x, e.y + 6, e.dir || 1, (1.3 - t) * 3);
+      return true;
+    }
+    if (x < -200 || x > W + 200) return true;
+    let lista = A.andar, i;
+    if (e.fase && A[e.fase]) {
+      if (e.faseAnt !== e.fase) { e.faseAnt = e.fase; e.faseT = s.t; }
+      lista = A[e.fase]; i = Math.floor((s.t - e.faseT) * (e.fase === 'carga' ? 18 : 12));
+      i = e.fase === 'carga' ? i % lista.length : Math.min(i, lista.length - 1);
+    } else if (A.alerta && Math.abs(e.x - s.h.x) < 170) { lista = A.alerta; i = Math.floor(s.t * 6) % lista.length; }
+    else { e.faseAnt = null; i = Math.floor(e.x / 16); i = ((e.dir < 0 ? -i : i) % lista.length + lista.length) % lista.length; }   // paso según distancia: sin patinar
+    const dir = A.alerta && lista === A.alerta ? (s.h.x > e.x ? 1 : -1) : e.dir || 1;
+    return cuadro(k, lista[i], x, e.y + 6, dir, e.inv > 0 ? .5 : 1);
+  }
+
+  // ---------- Akari ----------
+  const CITAS = [1100, 4200, 8200, 12500, 17000];
+  const poner = (e, a, dur, dice) => { e.a = a; e.at = 0; e.dur = dur || AK[a][0].length / AK[a][1]; e.dice = dice || ''; };
+  const eco = (x, y) => { if (root.N1toq) root.N1toq.toque(x, y); };   // sacude adornos y revienta farolillos
+  let mundo = null, cita = 0;
+
+  function vigilar() {
+    const s = S(); if (!s || !s.N || s.nivel2) return;
+    if (mundo !== s) { mundo = s; cita = 0; while (s.h.x > CITAS[cita] + 600) cita++; }
+    if (cita >= CITAS.length || s.h.x < CITAS[cita] || core.jefeActivo || core.emboscadaActiva || s.enemigos.some(q => q.kind === 'akari' && q.vivo)) return;
+    const e = { kind: 'akari', vivo: true, x: s.h.x + 420, y: G, z: 0, vz: 0, dir: -1, golpes: 0, turno: cita, inv: 0, quieto: 0, caja: core.rect(0, -999, 1, 1) };
+    cita++; poner(e, 'llegar'); s.enemigos.push(e); if (root.N1sfx) root.N1sfx.nota(2);
+  }
+
+  function akari(e, dt, hb, golpeado) {
+    const s = S(), h = s.h, dx = h.x - e.x, d = Math.abs(dx), lado = dx > 0 ? 1 : -1;
+    dt = Math.min(dt, .05); e.at += dt; e.inv = Math.max(0, e.inv - dt); const fin = e.at >= e.dur;
+    e.quieto = Math.abs(h.vx) < 20 ? e.quieto + dt : 0;
+    if (e.z > 0 || e.vz > 0) { e.z = Math.max(0, e.z + e.vz * dt); e.vz = e.z ? e.vz - 1500 * dt : 0; }
+    if (d > 1300) { e.vivo = false; return; }
+    e.caja = core.rect(e.x - 30, e.y - e.z - 120, 60, 120);
+    const libre = !['llegar', 'irse', 'dano', 'mareo', 'caida'].includes(e.a);
+
+    if (libre && e.inv <= 0 && golpeado(e, hb, { caja: e.caja, pisable: true })) {
+      if (h.vy > 160) { h.vy = -650; h.cortado = true; }
+      e.golpes++; e.inv = 1; core.chispas(e.x, e.y - 60, 16, '#c77dff'); s.shake = .12;
+      poner(e, e.golpes >= 3 ? 'caida' : 'dano', 0, e.golpes >= 3 ? '¡Imposible!' : '¡Ay!'); return;
+    }
+    if (['tajo', 'giro'].includes(e.a)) {
+      e.x += e.dir * 430 * dt; eco(e.x, G - 60);
+      if (h.inv <= 0 && core.cruza(hb, e.caja)) core.danio('ninjaAtk', e.dir);
+    } else if (e.a === 'correr') e.x += e.dir * 330 * dt;
+    else if (e.a === 'caminar') e.x += e.dir * 110 * dt;
+    else if (e.a === 'derrape') e.x += e.dir * 140 * dt * Math.max(0, 1 - e.at / e.dur);
+    else if (e.a === 'salto') e.x += e.dir * 300 * dt;
+    if (!['tajo', 'giro', 'correr', 'derrape', 'salto', 'irse', 'caida'].includes(e.a)) e.dir = lado;
+
+    if (e.a === 'dormir' || e.a === 'burla') { if (e.quieto < .2 && e.a === 'dormir') poner(e, 'sorpresa', .5, '¿!?'); else if (e.at >= e.dur) poner(e, 'acecho', .5); return; }
+    if (!fin) return;
+    switch (e.a) {
+      case 'llegar': poner(e, 'saludo', 1.6, ['¿Sabes tus tablas?', 'Otra vez tú...', '¡Atrápame!', 'No pasarás', '¡Último duelo!'][e.turno % 5]); break;
+      case 'preparar': poner(e, 'kunai'); if (d > 120) s.flechas.push({ x: e.x + lado * 50, y: e.y - 70, vx: lado * 390, t: 2.4 }); break;
+      case 'caida': poner(e, 'irse', 0, '¡Volveré!'); break;
+      case 'irse': e.vivo = false; core.texto(e.x, e.y - 110, 'Akari escapó', '#d9a8ff'); break;
+      case 'dano': poner(e, 'mareo', 1.2); break;
+      case 'mareo': poner(e, 'enojo', .9, '¡Ya verás!'); break;
+      case 'tajo': case 'giro': poner(e, 'derrape'); break;
+      case 'correr': poner(e, 'derrape'); break;
+      default: {
+        if (e.quieto > 5) { poner(e, 'dormir', 3, 'Zzz...'); break; }
+        if (d > 520) { poner(e, Math.random() < .5 ? 'correr' : 'caminar', .7); break; }
+        e.paso = (e.paso || e.turno) + 1;
+        const plan = d < 190 ? ['salto', 'bloqueo', 'tajo', 'burla', 'giro'] : ['preparar', 'acecho', 'magia', 'correr', 'zorro', 'preparar', 'muro', 'tajo'];
+        const a = plan[e.paso % plan.length];
+        if (a === 'salto') { e.vz = 620; e.z = 1; e.dir = -lado; }
+        if (a === 'zorro' || a === 'magia') for (let i = -1; i < 2; i++) eco(e.x + i * 140, G - 90);
+        poner(e, a, a === 'burla' ? 1.2 : a === 'acecho' || a === 'muro' ? .8 : a === 'bloqueo' ? .5 : 0, a === 'burla' ? 'Je, je' : '');
+      }
+    }
+  }
+  /** El jugador toca a Akari con el dedo. */
+  function toque(x, y) {
+    const s = S(); if (!s) return;
+    const e = s.enemigos.find(q => q.kind === 'akari' && q.vivo);
+    if (e && Math.abs(e.x - x) < 60 && y > e.y - e.z - 150 && y < e.y && ['saludo', 'acecho', 'caminar', 'muro'].includes(e.a)) poner(e, 'sorpresa', .8, '¡Eh, no me toques!');
+  }
+  root.N1villanos = { dibujar, akari, toque, vigilar };
+})(window);
