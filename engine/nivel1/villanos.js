@@ -66,8 +66,24 @@
   const eco = (x, y) => { if (root.N1toq) root.N1toq.toque(x, y); };   // sacude adornos y revienta farolillos
   let mundo = null, cita = 0;
 
+  // En el Nivel 1 solo quedan los villanos animados (y el jefe Oni, que ya tiene animación).
+  const FIJOS = ['arquero', 'rana', 'kappa', 'zorro', 'serpiente', 'escarabajo', 'arana'];
+  const AIRE = ['tengu', 'murcielago', 'fantasma', 'fuego', 'aranaTecho'];
+  function soloAnimados(s) {
+    const nuevos = ['ninja', 'ninjaAtk', 'lancero']; let n = 0;
+    s.enemigos = s.enemigos.filter(e => !AIRE.includes(e.kind) || e.emb);
+    s.enemigos.forEach(e => {
+      if (!FIJOS.includes(e.kind) && !AIRE.includes(e.kind)) return;
+      e.kind = nuevos[n++ % 3];
+      Object.assign(e, { y: G, z: 0, t: 0, fase: null, hp: 1, vx: e.vx || 60 });
+      if (e.min == null || e.max == null) { e.min = e.x - 120; e.max = e.x + 120; }
+    });
+    s.enemigos.limpio = true;
+  }
+
   function vigilar() {
     const s = S(); if (!s || !s.N || s.nivel2) return;
+    if (!s.enemigos.limpio) soloAnimados(s);
     if (mundo !== s) { mundo = s; cita = 0; while (s.h.x > CITAS[cita] + 600) cita++; }
     if (cita >= CITAS.length || s.h.x < CITAS[cita] || core.jefeActivo || core.emboscadaActiva || s.enemigos.some(q => q.kind === 'akari' && q.vivo)) return;
     const e = { kind: 'akari', vivo: true, x: s.h.x + 420, y: G, z: 0, vz: 0, dir: -1, golpes: 0, turno: cita, inv: 0, quieto: 0, caja: core.rect(0, -999, 1, 1) };
