@@ -732,6 +732,11 @@
     const mu = el('button', 'mw-mute', silenciado() ? '🔇' : '🔊'); mu.type = 'button'; mu.title = 'Sonido de los menús'; mu.setAttribute('aria-label', 'Activar o silenciar el sonido de los menús');
     mu.onclick = e => { e.stopPropagation(); const quiere = !silenciado(); try { root.localStorage.setItem(MUTE_KEY, quiere ? '1' : '0'); } catch (er) {} mu.textContent = quiere ? '🔇' : '🔊'; if (!quiere) SND.mover(); };
     top.appendChild(mu);
+    if (root.EscenasMundo) {
+      const hi = el('button', 'mw-mute', '📖'); hi.type = 'button'; hi.title = 'Ver las historias otra vez'; hi.setAttribute('aria-label', hi.title);
+      hi.onclick = e => { e.stopPropagation(); root.EscenasMundo.repetir(); hi.textContent = '✅'; setTimeout(() => { hi.textContent = '📖'; }, 1500); };
+      top.appendChild(hi);
+    }
     if (typeof opts.onCerrarSesion === 'function') {
       const s = el('button', 'mw-sesion', '<span class="mw-sesion-i">🚪</span><span class="mw-sesion-t">CERRAR SESIÓN</span>');
       s.type = 'button'; s.title = 'Cerrar sesión para que otra persona juegue'; s.setAttribute('aria-label', 'Cerrar sesión y cambiar de jugador');
