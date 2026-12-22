@@ -110,7 +110,7 @@
     function enganchar() {
       const cv = core.cx && core.cx.canvas; if (!cv || cv.__vida) return; cv.__vida = 1;
       cv.addEventListener('pointermove', ev => { cur = sal(ev); }); cv.addEventListener('pointerleave', () => { cur = null; });
-      cv.addEventListener('pointerdown', ev => { const p = sal(ev); if (p) { cur = p; alToque(p.x, p.y); } });
+      cv.addEventListener('pointerdown', ev => { const p = sal(ev); if (p) { cur = p; alToque(p.x, p.y); if (root.N1toq) root.N1toq.toque(p.x, p.y); } });
     }
 
     V.paso = function (dt) {
