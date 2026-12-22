@@ -20,7 +20,7 @@ const REDUCED=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').
 const cl=(v,a,b)=>Math.max(a,Math.min(b,v)),ss=(a,b,x)=>{x=cl((x-a)/(b-a),0,1);return x*x*(3-2*x);};
 const eo=x=>1-Math.pow(1-cl(x,0,1),3),rnd=(a,b)=>a+Math.random()*(b-a);
 const mk=(tag,id,par,cls)=>{const e=document.createElement(tag);if(id)e.id=id;if(cls)e.className=cls;if(par)par.appendChild(e);return e;};
-const img=src=>{const i=new Image();i.decoding='async';i.src=src;if(i.decode)i.decode().catch(()=>{});return i;};
+const img=src=>{const i=new Image();i.decoding='async';if(window.PrioridadCarga&&PrioridadCarga.urgente)PrioridadCarga.urgente(i);i.src=src;if(i.decode)i.decode().catch(()=>{});return i;};
 const ok=i=>i&&i.complete&&i.naturalWidth>0;
 
 /* ---------- arte del repositorio ---------- */
@@ -133,6 +133,11 @@ function gancho(t){
     cx.lineWidth=u*.035;cx.strokeStyle='#ff2e7e';cx.strokeText('7 × 8',0,0);cx.fillStyle='#fff';cx.fillText('7 × 8',0,0);cx.restore();
   }
   if(t>.7&&t<1.5){const k=eo(c01((t-.75)/.18));cx.strokeStyle='rgba(255,255,255,'+(1-c01((t-1)/.5))+')';cx.lineWidth=u*.022;cx.lineCap='round';cx.beginPath();cx.moveTo(-u*.1,y);cx.lineTo(-u*.1+(W+u*.2)*k,y);cx.stroke();}
+  /* Sakura cruza la pantalla en el momento del corte */
+  const v=c01((t-.55)/.8);
+  if(v>0&&v<1&&SKA.length){const f=SKA[Math.min(SKA.length-1,Math.floor(v*SKA.length))],k=u*.55/nom(SKA);
+    if(f.img.naturalWidth){const e=v<.5?4*v*v*v:1-Math.pow(2-2*v,3)/2,hx=-u*.3+(W+u*.6)*e;
+      for(let j=2;j>=0;j--){cx.globalAlpha=j?.18:1;cx.drawImage(f.img,hx-j*u*.09-f.ax*k,y+u*.24-f.ay*k,f.img.naturalWidth*k,f.img.naturalHeight*k);}cx.globalAlpha=1;}}
   if(corte){if(!golpe){golpe=true;flash=.8;shake=14;}cx.globalAlpha=eo(c01((t-1.2)/.35));cx.textAlign='center';cx.font='900 '+Math.round(u*.15)+'px system-ui,sans-serif';cx.fillStyle='#ffd34d';cx.fillText('56',x,y);cx.globalAlpha=1;}
 }
 function tintado(k,im){if(!BT[k]){const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;const x=c.getContext('2d');x.drawImage(im,0,0);x.globalCompositeOperation='source-atop';x.fillStyle='rgba(20,0,20,.4)';x.fillRect(0,0,c.width,c.height);BT[k]=c;}return BT[k];}
