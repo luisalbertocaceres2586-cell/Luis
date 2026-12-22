@@ -1,6 +1,6 @@
 {
  "_nota": "Generado por tools/generar_precache.js (lo hace solo GitHub al publicar). No editar a mano.",
- "v": "e70a8133d0",
+ "v": "c2058244fc",
  "mb": 117.2,
  "codigo": [
   "eliminar-cuenta.html",
@@ -120,6 +120,7 @@
   "engine/ui/descarga-offline.js",
   "engine/ui/escena-2026.css",
   "engine/ui/escena-2026.js",
+  "engine/ui/escenas-mundo.js",
   "engine/ui/fuentes.css",
   "engine/ui/fuentes.js",
   "engine/ui/gancho-2026.css",
@@ -4173,6 +4174,7 @@
     "engine/ui/descarga-offline.js",
     "engine/ui/escena-2026.css",
     "engine/ui/escena-2026.js",
+    "engine/ui/escenas-mundo.js",
     "engine/ui/fuentes.css",
     "engine/ui/fuentes.js",
     "engine/ui/gancho-2026.css",
