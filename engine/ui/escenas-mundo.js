@@ -31,9 +31,21 @@ const css=document.createElement('style');css.textContent=`
 #esc.ch .h,#esc.cv .v{transform:none;opacity:1}
 #esc .d{position:absolute;left:50%;transform:translateX(-50%);top:calc(12vh + env(safe-area-inset-top,0px));width:min(86%,620px);box-sizing:border-box;padding:12px 18px;background:#111a3eee;border:3px solid #ffd36b;border-radius:18px;text-align:center;font-size:clamp(17px,4.4vmin,29px);line-height:1.3}
 #esc .d b{display:block;font-weight:400;font-size:.65em;color:#ffd36b}
+#esc img{transition:transform .7s,opacity .5s,filter .4s,translate .4s}#esc img.habla{translate:0 -12px;scale:1.08}#esc img.calla{filter:brightness(.55)}
+#esc .d small{display:block;font-size:.5em;opacity:.65;margin-top:4px}
 #esc button{position:absolute;right:14px;top:calc(10px + env(safe-area-inset-top,0px));font:inherit;border:0;border-radius:30px;padding:10px 20px;background:#ffd36b;color:#1b1440}`;
 document.head.appendChild(css);
-let cerrar=null;
+let cerrar=null,ac=null;
+const mudo=()=>{try{return localStorage.getItem('ninja_mundos_mute_v1')==='1'||localStorage.getItem('ninja_mult_muted')==='1';}catch(e){return false;}};
+function son(notas,tipo,paso,vol){
+  if(mudo())return;
+  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();
+    notas.forEach((f,n)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+n*paso;o.type=tipo;o.frequency.value=f;
+      g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+paso*1.8);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+paso*2);});
+  }catch(e){}
+}
+const SON={narra:()=>son([330,247],'sine',.22,.12),villano:()=>son([196,185,147],'sawtooth',.14,.07),
+  heroe:()=>son([523,659,784],'triangle',.09,.13),gana:()=>son([523,659,784,1047],'triangle',.13,.15)};
 const vistas=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{};}catch(e){return{};}};
 function escena(id,fase,perfil,luego){
   const m=M[id],marca=id+fase,v=vistas();
@@ -52,7 +64,10 @@ function escena(id,fase,perfil,luego){
   let i=0,t,listo=false;const q=s=>e.querySelector(s);
   const fin=()=>{if(listo)return;listo=true;clearTimeout(t);removeEventListener('keydown',tecla,true);e.remove();cerrar=null;if(luego)luego();};
   const paso=()=>{clearTimeout(t);const p=pasos[i++];if(!p)return fin();
-    e.className=p[0];q('.h').src=p[3];q('.v').src=p[4];q('.d').innerHTML=(p[1]?'<b>'+p[1]+'</b>':'')+p[2];t=setTimeout(paso,3400);};
+    e.className=p[0];
+    const habla=p[1]==='Rey del Caos'?'.v':p[1]?'.h':'';
+    ['.h','.v'].forEach(c=>{q(c).classList.toggle('habla',c===habla);q(c).classList.toggle('calla',!!habla&&c!==habla);});
+    (fase==='despues'&&i===1?SON.gana:habla==='.v'?SON.villano:habla?SON.heroe:SON.narra)();q('.h').src=p[3];q('.v').src=p[4];q('.d').innerHTML=(p[1]?'<b>'+p[1]+'</b>':'')+p[2]+'<small>Toca para seguir ▸</small>';t=setTimeout(paso,Math.max(3600,p[2].length*95));};
   const tecla=k=>{k.stopImmediatePropagation();k.preventDefault();if(k.repeat)return;if(k.key==='Escape')fin();else if(k.key==='Enter'||k.key==='ArrowRight')paso();};
   addEventListener('keydown',tecla,true);
   e.addEventListener('click',paso);q('button').addEventListener('click',ev=>{ev.stopPropagation();fin();});
