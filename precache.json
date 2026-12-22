@@ -1,6 +1,6 @@
 {
  "_nota": "Generado por tools/generar_precache.js (lo hace solo GitHub al publicar). No editar a mano.",
- "v": "e70a8133d0",
+ "v": "8afa99c716",
  "mb": 117.2,
  "codigo": [
   "eliminar-cuenta.html",
@@ -76,6 +76,7 @@
   "engine/nivel1/retos-paneles.js",
   "engine/nivel1/ruta.js",
   "engine/nivel1/sonidos.js",
+  "engine/nivel1/toques.js",
   "engine/nivel1/vida.js",
   "engine/nivel12/ambiente.js",
   "engine/nivel12/arte.js",
@@ -5460,6 +5461,7 @@
     "engine/nivel1/retos-paneles.js",
     "engine/nivel1/ruta.js",
     "engine/nivel1/sonidos.js",
+    "engine/nivel1/toques.js",
     "engine/nivel1/vida.js",
     "nivel1.html"
    ],

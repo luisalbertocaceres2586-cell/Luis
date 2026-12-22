@@ -431,7 +431,7 @@
     });
     S.ckp.forEach(c => { if (!c.activo && Math.abs(h.x - c.x) < 70 && h.y >= G - 4) { c.activo = true; S.resp = { x: c.x, y: G }; S.seguro = { x: c.x, y: G }; h.vida = Math.min(S.vidaMax, h.vida + 2); S.luz = 250; S.aviso = { t: 2.2, s: 'PUNTO DE CONTROL · +2 ♥' }; chispas(c.x, G - 120, 24, '#ffd54a'); } });
 
-    N1elem.paso(dt, hb); estaciones(); if (window.N1amb) N1amb.paso(dt); if (window.N1vida) N1vida.paso(dt); if (window.N1atm) { try { N1atm.paso(dt); } catch (e) {} } if (window.N1exp) { try { N1exp.paso(S, dt); } catch (e) {} }
+    N1elem.paso(dt, hb); estaciones(); if (window.N1amb) N1amb.paso(dt); if (window.N1vida) N1vida.paso(dt); if (window.N1toq) N1toq.paso(dt); if (window.N1atm) { try { N1atm.paso(dt); } catch (e) {} } if (window.N1exp) { try { N1exp.paso(S, dt); } catch (e) {} }
 
     const cuevaX = N.cueva.x + 120, temploX = N.templo ? N.templo.x + 120 : 1e9, alC = S.nivel2 ? 0 : clamp((h.x - cuevaX) / 360, 0, 1) * (1 - clamp((h.x - temploX) / 360, 0, 1));   // el Templo está al aire libre: vuelve la luz
     S.mezcla += (alC - S.mezcla) * Math.min(1, dt * 3); S.osc = Math.max(S.mezcla, S.mod.noche);
@@ -751,7 +751,7 @@
   function decorado(capa) {
     S.N.deco.forEach(d => {
       if (d.roto) return;
-      if (d.capa !== capa || d.x < S.cam - 300 || d.x > S.cam + W + 300) return; if (window.N1des && N1des.dibujarDeco(d, d.x - S.cam, capa)) return; const q = DECO[d.tipo]; if (!q) return; const im = img[q[0]]; if (!im) return; const w = q[1], hh = im.height * w / im.width, x = d.x - S.cam; if (x + w / 2 < -70 || x - w / 2 > W + 70) return;
+      if (d.capa !== capa || d.x < S.cam - 300 || d.x > S.cam + W + 300) return; const tq = window.N1toq && !S.nivel2 && N1toq.antes(cx, d); if (window.N1des && N1des.dibujarDeco(d, d.x - S.cam, capa)) { if (tq) cx.restore(); return; } const q = DECO[d.tipo]; if (!q) return; const im = img[q[0]]; if (!im) return; const w = q[1], hh = im.height * w / im.width, x = d.x - S.cam; if (x + w / 2 < -70 || x - w / 2 > W + 70) return;
       cx.globalAlpha = capa === 'frente' && Math.abs(d.x - S.h.x) < 170 ? .35 : 1;
       const T = !d.techo && window.N1amb ? N1amb.pose(d, hh) : null; if (T) { cx.save(); cx.translate(x, T.py); cx.rotate(T.rot); cx.scale(1, T.sy); cx.translate(-x, -T.py); }
       if (d.techo) sprite(im, x - w / 2, -4, w, hh);
@@ -762,6 +762,7 @@
       if (BRILLO[d.tipo]) brillo(d, x, w, hh);
       if (T) cx.restore();
       cx.globalAlpha = 1;
+      if (tq) cx.restore();
       if (!d.techo && window.N1amb) N1amb.extra(d, x, d.tipo === 'estandarte' ? G - hh - 60 : d.tipo === 'farolitos' ? G - 332 : G + 4 - hh, w);
     });
     if (capa === 'atras') {
@@ -989,7 +990,7 @@
     N1elem.dibujar('enemigos'); dibujarHeroe(); if (window.N1hab) N1hab.encima(); N1elem.dibujar('frente');
     S.kfx.forEach(dibujarKunaiFx);
     S.shur.forEach(s => { if (s.kunai && dibujarKunai(s)) return; const im = img.shuriken; if (!im) return; const fw = im.width / 8, f = Math.floor(S.t * 20) % 8; cx.drawImage(im, f * fw, 0, fw, im.height, s.x - S.cam - 40, s.y - 40, 80, 80 * im.height / fw); });
-    if (!S.nivel2) decorado('frente'); if (window.N1vida && !S.nivel2) N1vida.cesped(true); if (window.N1dir && !S.nivel2) N1dir.mundo();
+    if (!S.nivel2) decorado('frente'); if (window.N1vida && !S.nivel2) N1vida.cesped(true); if (window.N1toq && !S.nivel2) N1toq.dibujar(); if (window.N1dir && !S.nivel2) N1dir.mundo();
     S.part.forEach(p => { cx.globalAlpha = clamp(p.t * 2, 0, 1); cx.fillStyle = p.col; cx.fillRect(p.x - S.cam - p.r / 2, p.y - p.r / 2, p.r, p.r); }); cx.globalAlpha = 1;
     if (window.N1amb && !S.nivel2) { N1amb.dibujar(); N1amb.luces(); }
     if (!S.nivel2 && S.mezcla < .5) S.hojas.forEach(l => { cx.save(); cx.translate(l.x, l.y); cx.rotate(l.r); cx.fillStyle = 'rgba(120,200,90,.75)'; cx.beginPath(); cx.ellipse(0, 0, l.s, l.s * .35, 0, 0, 7); cx.fill(); cx.restore(); });
