@@ -2277,6 +2277,806 @@
    ],
    "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; hoja 8 (torres, trampas y muros); recortado de la hoja original en assets/_originales/nivel12/",
    "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "items/sello_escudo_runas.png",
+   "grupo": "Mundo 12 · sellos, pergaminos y pistas",
+   "nombre": "Sello escudo de runas",
+   "descripcion": "Disco mágico flotante de bronce dorado y cristal violeta con el centro vacío y pétalos de sakura alrededor.",
+   "uso": "Protege al Oni portasello; se rompe al responder bien una operación. Lleva un «?» dibujado encima.",
+   "etiquetas": [
+    "mundo 12",
+    "sello",
+    "escudo",
+    "oni",
+    "pregunta"
+   ],
+   "tamano_px": [
+    312,
+    354
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; Hoja 9 · sellos, pergaminos y pistas; recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "items/sello_roto_fragmentos.png",
+   "grupo": "Mundo 12 · sellos, pergaminos y pistas",
+   "nombre": "Sello roto",
+   "descripcion": "El sello de runas hecho añicos, con fragmentos de bronce y cristal violeta, chispas doradas y pétalos.",
+   "uso": "Efecto al romper el sello de un Oni portasello.",
+   "etiquetas": [
+    "mundo 12",
+    "sello",
+    "roto",
+    "efecto",
+    "feedback"
+   ],
+   "tamano_px": [
+    304,
+    359
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; Hoja 9 · sellos, pergaminos y pistas; recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "items/pergamino_ruptura.png",
+   "grupo": "Mundo 12 · sellos, pergaminos y pistas",
+   "nombre": "Pergamino de ruptura",
+   "descripcion": "Pergamino enrollado medio desplegado, papel crema en blanco, lacre rojo con flor de sakura y borla roja.",
+   "uso": "Reservado para preguntas de bono y de ruptura.",
+   "etiquetas": [
+    "mundo 12",
+    "pergamino",
+    "pregunta",
+    "bono",
+    "papel"
+   ],
+   "tamano_px": [
+    315,
+    366
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; Hoja 9 · sellos, pergaminos y pistas; recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "interfaz/medallon_racha_apagado.png",
+   "grupo": "Mundo 12 · sellos, pergaminos y pistas",
+   "nombre": "Medallón de racha apagado",
+   "descripcion": "Medallón de piedra gris-azulada con marco de bronce, cinco huecos vacíos y una flor de sakura grabada.",
+   "uso": "Medidor de racha: base apagada junto a la pregunta.",
+   "etiquetas": [
+    "mundo 12",
+    "racha",
+    "medallon",
+    "interfaz",
+    "combo"
+   ],
+   "tamano_px": [
+    269,
+    330
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; Hoja 9 · sellos, pergaminos y pistas; recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "interfaz/medallon_racha_encendido.png",
+   "grupo": "Mundo 12 · sellos, pergaminos y pistas",
+   "nombre": "Medallón de racha encendido",
+   "descripcion": "El mismo medallón con las cinco gemas rojo-ámbar encendidas y la flor de sakura dorada brillando.",
+   "uso": "Medidor de racha: se ilumina con cada acierto seguido (5 = Estallido de Chi).",
+   "etiquetas": [
+    "mundo 12",
+    "racha",
+    "medallon",
+    "interfaz",
+    "combo"
+   ],
+   "tamano_px": [
+    313,
+    361
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; Hoja 9 · sellos, pergaminos y pistas; recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "items/omamori_pista.png",
+   "grupo": "Mundo 12 · sellos, pergaminos y pistas",
+   "nombre": "Omamori de pista",
+   "descripcion": "Amuleto omamori de seda roja con borde dorado, cordón con borla y un ojo de kitsune dorado.",
+   "uso": "Botón de pista: tacha una opción incorrecta.",
+   "etiquetas": [
+    "mundo 12",
+    "pista",
+    "amuleto",
+    "ayuda",
+    "omamori"
+   ],
+   "tamano_px": [
+    300,
+    355
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; Hoja 9 · sellos, pergaminos y pistas; recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "items/abaco_soroban_chi.png",
+   "grupo": "Mundo 12 · sellos, pergaminos y pistas",
+   "nombre": "Ábaco soroban de Chi",
+   "descripcion": "Ábaco soroban de madera con cuentas de jade y ámbar y un orbe de Chi turquesa flotando encima.",
+   "uso": "Icono de ayuda de cálculo y recompensa.",
+   "etiquetas": [
+    "mundo 12",
+    "abaco",
+    "calculo",
+    "chi",
+    "recompensa"
+   ],
+   "tamano_px": [
+    309,
+    390
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; Hoja 9 · sellos, pergaminos y pistas; recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "poderes/estallido_chi.png",
+   "grupo": "Mundo 12 · sellos, pergaminos y pistas",
+   "nombre": "Estallido de Chi",
+   "descripcion": "Orbe de energía turquesa con anillo de ondas, gotas de luz y pétalos de sakura rosas.",
+   "uso": "Premio visual al completar 5 aciertos seguidos.",
+   "etiquetas": [
+    "mundo 12",
+    "estallido",
+    "chi",
+    "recompensa",
+    "efecto"
+   ],
+   "tamano_px": [
+    303,
+    314
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; Hoja 9 · sellos, pergaminos y pistas; recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "decorado/banco_niebla.png",
+   "grupo": "Mundo 12 · escenario vivo",
+   "nombre": "Banco de niebla",
+   "descripcion": "Masa baja de niebla lavanda con volutas y hojas de bambú atrapadas.",
+   "uso": "Cubre el carril de un tanuki en el Bosque de Niebla.",
+   "etiquetas": [
+    "mundo 12",
+    "niebla",
+    "bosque",
+    "obstaculo",
+    "carril"
+   ],
+   "tamano_px": [
+    304,
+    338
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; Hoja 10 · escenario vivo; recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "decorado/tablon_roto.png",
+   "grupo": "Mundo 12 · escenario vivo",
+   "nombre": "Tablón roto",
+   "descripcion": "Tramo de puente de bambú con dos tablones partidos, astillas y cuerdas rojas deshilachadas.",
+   "uso": "Casilla inutilizable en el Puente de Bambú hasta repararla con Chi.",
+   "etiquetas": [
+    "mundo 12",
+    "puente",
+    "bambu",
+    "roto",
+    "obstaculo"
+   ],
+   "tamano_px": [
+    308,
+    280
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; Hoja 10 · escenario vivo; recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "decorado/tablon_reparado.png",
+   "grupo": "Mundo 12 · escenario vivo",
+   "nombre": "Tablón reparado",
+   "descripcion": "Tramo de puente de bambú verde claro con cuerdas rojas tensas y clavos de bronce.",
+   "uso": "Se muestra al reparar un tablón del Puente de Bambú.",
+   "etiquetas": [
+    "mundo 12",
+    "puente",
+    "bambu",
+    "reparado",
+    "feedback"
+   ],
+   "tamano_px": [
+    301,
+    288
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; Hoja 10 · escenario vivo; recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "decorado/charco_lodo_arrozal.png",
+   "grupo": "Mundo 12 · escenario vivo",
+   "nombre": "Charco de lodo",
+   "descripcion": "Charco de lodo marrón con reflejos, brotes de arroz, piedras y burbujas.",
+   "uso": "Casilla del Camino de Arroz que frena a los enemigos y no admite trampas.",
+   "etiquetas": [
+    "mundo 12",
+    "lodo",
+    "arrozal",
+    "obstaculo",
+    "casilla"
+   ],
+   "tamano_px": [
+    300,
+    296
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; Hoja 10 · escenario vivo; recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "decorado/corriente_agua_sagrada.png",
+   "grupo": "Mundo 12 · escenario vivo",
+   "nombre": "Corriente de agua sagrada",
+   "descripcion": "Tramo de canal de agua turquesa con espuma, carpas koi, piedras con musgo y pétalos.",
+   "uso": "Decorado de la Cascada Sagrada.",
+   "etiquetas": [
+    "mundo 12",
+    "agua",
+    "cascada",
+    "koi",
+    "decorado"
+   ],
+   "tamano_px": [
+    311,
+    354
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; Hoja 10 · escenario vivo; recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "decorado/farolillo_flotante_luz.png",
+   "grupo": "Mundo 12 · escenario vivo",
+   "nombre": "Farolillo flotante con luz",
+   "descripcion": "Farolillo de papel rojo-naranja que flota encendido con halo cálido, luciérnagas y pétalos.",
+   "uso": "En la Aldea de Farolillos se enciende uno por cada acierto seguido.",
+   "etiquetas": [
+    "mundo 12",
+    "farolillo",
+    "luz",
+    "racha",
+    "aldea"
+   ],
+   "tamano_px": [
+    289,
+    363
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; Hoja 10 · escenario vivo; recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "decorado/grieta_runica.png",
+   "grupo": "Mundo 12 · escenario vivo",
+   "nombre": "Grieta rúnica",
+   "descripcion": "Baldosa de templo agrietada con luz violeta, ornamentos mágicos y musgo.",
+   "uso": "Decorado del Templo en Ruinas.",
+   "etiquetas": [
+    "mundo 12",
+    "grieta",
+    "templo",
+    "runas",
+    "decorado"
+   ],
+   "tamano_px": [
+    303,
+    367
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; Hoja 10 · escenario vivo; recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "decorado/portal_oni_grieta.png",
+   "grupo": "Mundo 12 · escenario vivo",
+   "nombre": "Portal Oni",
+   "descripcion": "Portal vertical rojo-violeta con marco de piedra negra, cuernos de Oni y vórtice granate.",
+   "uso": "Entrada de los enemigos en el Castillo Oni.",
+   "etiquetas": [
+    "mundo 12",
+    "portal",
+    "castillo",
+    "oni",
+    "entrada"
+   ],
+   "tamano_px": [
+    295,
+    375
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; Hoja 10 · escenario vivo; recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/oni_portasello_camina.png",
+   "grupo": "Mundo 12 · Oni de élite",
+   "nombre": "Oni portasello (camina)",
+   "descripcion": "Oni índigo con túnica gris y cuernos marfil que lleva un bastón de bronce con un anillo en la punta.",
+   "uso": "Enemigo élite: llega protegido por un sello que se rompe respondiendo bien.",
+   "etiquetas": [
+    "mundo 12",
+    "oni",
+    "portasello",
+    "elite",
+    "enemigo"
+   ],
+   "tamano_px": [
+    299,
+    377
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; Hoja 11 · Oni de élite; recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/oni_portasello_ataca.png",
+   "grupo": "Mundo 12 · Oni de élite",
+   "nombre": "Oni portasello (ataca)",
+   "descripcion": "El Oni portasello golpeando hacia delante con el bastón.",
+   "uso": "Pose de ataque del Oni portasello.",
+   "etiquetas": [
+    "mundo 12",
+    "oni",
+    "portasello",
+    "ataque",
+    "enemigo"
+   ],
+   "tamano_px": [
+    320,
+    354
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; Hoja 11 · Oni de élite; recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/oni_tambor_camina.png",
+   "grupo": "Mundo 12 · Oni de élite",
+   "nombre": "Oni tambor (camina)",
+   "descripcion": "Oni ocre con cinta roja que lleva un taiko rojo a la espalda y dos baquetas.",
+   "uso": "Enemigo élite: da prisa a los Oni cercanos de su carril.",
+   "etiquetas": [
+    "mundo 12",
+    "oni",
+    "tambor",
+    "elite",
+    "enemigo"
+   ],
+   "tamano_px": [
+    299,
+    361
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; Hoja 11 · Oni de élite; recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/oni_tambor_ataca.png",
+   "grupo": "Mundo 12 · Oni de élite",
+   "nombre": "Oni tambor (ataca)",
+   "descripcion": "El Oni tambor con las baquetas en alto golpeando el taiko.",
+   "uso": "Pose de ataque del Oni tambor.",
+   "etiquetas": [
+    "mundo 12",
+    "oni",
+    "tambor",
+    "ataque",
+    "enemigo"
+   ],
+   "tamano_px": [
+    269,
+    394
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; Hoja 11 · Oni de élite; recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/tanuki_niebla_camina.png",
+   "grupo": "Mundo 12 · Oni de élite",
+   "nombre": "Tanuki de niebla (camina)",
+   "descripcion": "Yokai tanuki marrón con sombrero de paja, panza redonda, capa roja y calabaza de la que sale vapor.",
+   "uso": "Enemigo del Bosque de Niebla: cubre su carril de niebla que enlentece los disparos.",
+   "etiquetas": [
+    "mundo 12",
+    "tanuki",
+    "niebla",
+    "yokai",
+    "enemigo"
+   ],
+   "tamano_px": [
+    310,
+    374
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; Hoja 11 · Oni de élite; recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/tanuki_niebla_ataca.png",
+   "grupo": "Mundo 12 · Oni de élite",
+   "nombre": "Tanuki de niebla (ataca)",
+   "descripcion": "El tanuki con los brazos abiertos y la boca abierta, atacando.",
+   "uso": "Pose de ataque del tanuki de niebla.",
+   "etiquetas": [
+    "mundo 12",
+    "tanuki",
+    "niebla",
+    "ataque",
+    "enemigo"
+   ],
+   "tamano_px": [
+    306,
+    357
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; Hoja 11 · Oni de élite; recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/kappa_cascada_camina.png",
+   "grupo": "Mundo 12 · Oni de élite",
+   "nombre": "Kappa de cascada (camina)",
+   "descripcion": "Kappa azul-verde con caparazón de tortuga, pico amarillo, plato de agua en la cabeza y remo de bambú.",
+   "uso": "Enemigo de la Cascada Sagrada.",
+   "etiquetas": [
+    "mundo 12",
+    "kappa",
+    "cascada",
+    "yokai",
+    "enemigo"
+   ],
+   "tamano_px": [
+    275,
+    362
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; Hoja 11 · Oni de élite; recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/kappa_cascada_ataca.png",
+   "grupo": "Mundo 12 · Oni de élite",
+   "nombre": "Kappa de cascada (ataca)",
+   "descripcion": "El kappa barriendo hacia delante con el remo de bambú.",
+   "uso": "Pose de ataque del kappa.",
+   "etiquetas": [
+    "mundo 12",
+    "kappa",
+    "cascada",
+    "ataque",
+    "enemigo"
+   ],
+   "tamano_px": [
+    301,
+    363
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; Hoja 11 · Oni de élite; recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "mecanismos/campana_templo.png",
+   "grupo": "Mundo 12 · defensas y apoyos nuevos",
+   "nombre": "Campana del templo",
+   "descripcion": "Campana de bronce verdoso colgada de un marco de madera roja con mazo y relieves de sakura.",
+   "uso": "Poder: aturde a todos los enemigos de un carril 4 segundos.",
+   "etiquetas": [
+    "mundo 12",
+    "campana",
+    "poder",
+    "aturdir",
+    "templo"
+   ],
+   "tamano_px": [
+    376,
+    444
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; Hoja 12 · defensas y apoyos nuevos; recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "muros/espantapajaros_senuelo.png",
+   "grupo": "Mundo 12 · defensas y apoyos nuevos",
+   "nombre": "Espantapájaros señuelo",
+   "descripcion": "Espantapájaros ninja de paja con sombrero kasa, kimono rojo con sakuras y brazos en cruz.",
+   "uso": "Muro barato que frena a los Oni.",
+   "etiquetas": [
+    "mundo 12",
+    "espantapajaros",
+    "muro",
+    "senuelo",
+    "defensa"
+   ],
+   "tamano_px": [
+    360,
+    481
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; Hoja 12 · defensas y apoyos nuevos; recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "mecanismos/espejo_revelador.png",
+   "grupo": "Mundo 12 · defensas y apoyos nuevos",
+   "nombre": "Espejo revelador",
+   "descripcion": "Espejo de bronce redondo sobre trípode de madera, con flores de sakura y llamas azules espirituales.",
+   "uso": "Poder: disipa la niebla de un carril 10 segundos.",
+   "etiquetas": [
+    "mundo 12",
+    "espejo",
+    "poder",
+    "niebla",
+    "revelar"
+   ],
+   "tamano_px": [
+    379,
+    489
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; Hoja 12 · defensas y apoyos nuevos; recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "trampas/red_cuerdas_bambu.png",
+   "grupo": "Mundo 12 · defensas y apoyos nuevos",
+   "nombre": "Red de cuerdas de bambú",
+   "descripcion": "Red de cuerda sobre un armazón de bambú con pesas de piedra en las esquinas.",
+   "uso": "Trampa: inmoviliza 3 segundos a quien la pisa.",
+   "etiquetas": [
+    "mundo 12",
+    "red",
+    "trampa",
+    "inmovilizar",
+    "bambu"
+   ],
+   "tamano_px": [
+    400,
+    308
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; Hoja 12 · defensas y apoyos nuevos; recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "mecanismos/tambor_taiko_aliado.png",
+   "grupo": "Mundo 12 · defensas y apoyos nuevos",
+   "nombre": "Taiko aliado",
+   "descripcion": "Taiko ceremonial rojo con aros dorados, flor de sakura y dos baquetas cruzadas sobre un soporte de madera.",
+   "uso": "Apoyo: acelera el disparo de las defensas cercanas.",
+   "etiquetas": [
+    "mundo 12",
+    "taiko",
+    "apoyo",
+    "tambor",
+    "aliado"
+   ],
+   "tamano_px": [
+    332,
+    462
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; Hoja 12 · defensas y apoyos nuevos; recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "mecanismos/rueda_agua_empuje.png",
+   "grupo": "Mundo 12 · defensas y apoyos nuevos",
+   "nombre": "Rueda de agua",
+   "descripcion": "Rueda de molino de madera con cubos y un chorro de agua turquesa sobre base de piedra con musgo.",
+   "uso": "Poder: empuja hacia atrás a los enemigos de un carril.",
+   "etiquetas": [
+    "mundo 12",
+    "rueda",
+    "agua",
+    "poder",
+    "empujar"
+   ],
+   "tamano_px": [
+    390,
+    444
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; Hoja 12 · defensas y apoyos nuevos; recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "muros/komainu_guardian.png",
+   "grupo": "Mundo 12 · defensas y apoyos nuevos",
+   "nombre": "Guardián Komainu",
+   "descripcion": "Estatua de piedra de perro-león guardián con babero rojo de sakura y ojos turquesa, sobre base con musgo.",
+   "uso": "Muro que devuelve daño a quien lo ataca.",
+   "etiquetas": [
+    "mundo 12",
+    "komainu",
+    "muro",
+    "guardian",
+    "reflejo"
+   ],
+   "tamano_px": [
+    348,
+    491
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; Hoja 12 · defensas y apoyos nuevos; recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "muros/paraguas_wagasa_escudo.png",
+   "grupo": "Mundo 12 · defensas y apoyos nuevos",
+   "nombre": "Paraguas wagasa escudo",
+   "descripcion": "Gran paraguas wagasa de papel rojo con armazón de bambú y flores de sakura, clavado en un soporte.",
+   "uso": "Muro que frena también a los enemigos voladores.",
+   "etiquetas": [
+    "mundo 12",
+    "paraguas",
+    "muro",
+    "antiaereo",
+    "defensa"
+   ],
+   "tamano_px": [
+    382,
+    464
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; Hoja 12 · defensas y apoyos nuevos; recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "interfaz/mano_guia_tactil.png",
+   "grupo": "Mundo 12 · interfaz táctil y feedback",
+   "nombre": "Mano guía táctil",
+   "descripcion": "Guante ninja oscuro con banda roja y el índice extendido tocando, con un destello dorado.",
+   "uso": "Tutorial: señala dónde tocar.",
+   "etiquetas": [
+    "mundo 12",
+    "mano",
+    "tutorial",
+    "tactil",
+    "guia"
+   ],
+   "tamano_px": [
+    400,
+    464
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; Hoja 13 · interfaz táctil y feedback; recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "interfaz/anillo_casilla_valida.png",
+   "grupo": "Mundo 12 · interfaz táctil y feedback",
+   "nombre": "Anillo de casilla válida",
+   "descripcion": "Marco cuadrado dorado y turquesa con cuatro flores de sakura en las esquinas y el interior vacío.",
+   "uso": "Marca la casilla donde se puede colocar la defensa.",
+   "etiquetas": [
+    "mundo 12",
+    "anillo",
+    "casilla",
+    "valida",
+    "interfaz"
+   ],
+   "tamano_px": [
+    332,
+    340
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; Hoja 13 · interfaz táctil y feedback; recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "interfaz/anillo_casilla_invalida.png",
+   "grupo": "Mundo 12 · interfaz táctil y feedback",
+   "nombre": "Anillo de casilla no válida",
+   "descripcion": "Marco cuadrado carmesí apagado con una cruz en el centro.",
+   "uso": "Marca la casilla donde no se puede colocar.",
+   "etiquetas": [
+    "mundo 12",
+    "anillo",
+    "casilla",
+    "invalida",
+    "interfaz"
+   ],
+   "tamano_px": [
+    323,
+    338
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; Hoja 13 · interfaz táctil y feedback; recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "interfaz/vida_farolillo.png",
+   "grupo": "Mundo 12 · interfaz táctil y feedback",
+   "nombre": "Vida (farolillo)",
+   "descripcion": "Farolillo rojo con flor de sakura, aro dorado y borla roja.",
+   "uso": "Icono de vidas en la barra superior.",
+   "etiquetas": [
+    "mundo 12",
+    "vida",
+    "farolillo",
+    "icono",
+    "interfaz"
+   ],
+   "tamano_px": [
+    329,
+    396
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; Hoja 13 · interfaz táctil y feedback; recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "interfaz/mascara_oni_contador.png",
+   "grupo": "Mundo 12 · interfaz táctil y feedback",
+   "nombre": "Máscara Oni (contador)",
+   "descripcion": "Máscara de Oni roja con cuernos marfil, colmillos y flor de sakura en la frente.",
+   "uso": "Icono del contador de enemigos derrotados.",
+   "etiquetas": [
+    "mundo 12",
+    "oni",
+    "mascara",
+    "contador",
+    "interfaz"
+   ],
+   "tamano_px": [
+    334,
+    396
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; Hoja 13 · interfaz táctil y feedback; recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "interfaz/lacre_acierto.png",
+   "grupo": "Mundo 12 · interfaz táctil y feedback",
+   "nombre": "Lacre de acierto",
+   "descripcion": "Sello de cera verde jade con flor de sakura y un visto dorado.",
+   "uso": "Aparece sobre la respuesta correcta.",
+   "etiquetas": [
+    "mundo 12",
+    "lacre",
+    "acierto",
+    "feedback",
+    "interfaz"
+   ],
+   "tamano_px": [
+    333,
+    342
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; Hoja 13 · interfaz táctil y feedback; recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "interfaz/lacre_intenta_otra.png",
+   "grupo": "Mundo 12 · interfaz táctil y feedback",
+   "nombre": "Lacre intenta otra",
+   "descripcion": "Sello de cera ámbar con una flecha circular de reintento, amable y sin rojo.",
+   "uso": "Aparece sobre una respuesta incorrecta.",
+   "etiquetas": [
+    "mundo 12",
+    "lacre",
+    "reintento",
+    "feedback",
+    "interfaz"
+   ],
+   "tamano_px": [
+    333,
+    345
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; Hoja 13 · interfaz táctil y feedback; recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "interfaz/candado_estrellas.png",
+   "grupo": "Mundo 12 · interfaz táctil y feedback",
+   "nombre": "Candado de estrellas",
+   "descripcion": "Candado de bronce con una estrella dorada, cadena corta y flores de sakura.",
+   "uso": "Marca las cartas que piden más estrellas.",
+   "etiquetas": [
+    "mundo 12",
+    "candado",
+    "estrellas",
+    "bloqueo",
+    "interfaz"
+   ],
+   "tamano_px": [
+    334,
+    373
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal; Hoja 13 · interfaz táctil y feedback; recortado de la hoja original en assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
   }
  ]
 }

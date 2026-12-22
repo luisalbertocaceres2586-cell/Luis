@@ -105,6 +105,36 @@ assert.strictEqual(bot(7, 0, 40, 100, BASICAS).estado, 'perdido', 'el Castillo e
 assert.ok(L.crearPartida(7, 1).cola.some(c => c.tipo === 'jefe')); assert.strictEqual(L.NIVELES.length, 8);
 const usados = new Set(); L.NIVELES.forEach(N => N.mezcla.forEach(t => { assert.ok(L.ENE[t], t); usados.add(t); })); assert.ok(usados.size >= 9, 'los subniveles usan muchos tipos de enemigo');
 
+
+// ---------- arte nuevo (hojas 9-13): sellos, racha, pista, tablones, lodo, niebla y poderes ----------
+{
+  const N = () => L.crearPartida(0, 5);
+  // sello: el Oni portasello es inmune hasta que se responde bien; cada acierto rompe el sello del más adelantado
+  let P = N(); P.cola = [{ t: 99, fila: 0, tipo: 'oni' }]; P.enemigos.push({ id: 90, tipo: 'sello', fila: 1, x: 6, hp: 5, hpMax: 5, sello: true }, { id: 91, tipo: 'sello', fila: 2, x: 4, hp: 5, hpMax: 5, sello: true });
+  L.colocar(P, 'trueno', 1, 0); assert.strictEqual(P.enemigos.find(e => e.id === 90).hp, 5, 'el sello protege del daño');
+  const r1 = L.responder(P, P.q.correcta); assert.ok(r1.ok && r1.selloRoto && r1.selloRoto.fila === 2, 'rompe el sello del que va más adelante');
+  assert.strictEqual(P.enemigos.find(e => e.id === 91).sello, false); assert.strictEqual(P.enemigos.find(e => e.id === 90).sello, true);
+  // racha: 5 aciertos seguidos = Estallido de Chi (+3) y una pista más
+  P = N(); P.cola = []; P.enemigos = []; let ult; for (let i = 0; i < 5; i++) ult = L.responder(P, P.q.correcta); assert.ok(ult.estallido && P.pistas === 2, 'estallido a los 5 aciertos');
+  // pista: tacha una incorrecta y nunca la correcta; una opción ya probada no se vuelve a tachar
+  P = N(); const mal = P.q.opts.findIndex(v => v !== P.q.ans); L.responder(P, mal); const pi = L.pista(P); assert.ok(pi.ok && pi.opcion !== mal && P.q.opts[pi.opcion] !== P.q.ans); assert.strictEqual(L.pista(P).ok, false, 'sin pistas no hay pista');
+  // tablones rotos (subnivel 3): no se coloca hasta reparar con 1 Chi
+  P = L.crearPartida(2, 5); const rt = P.rotos[0]; P.chi = 5; assert.strictEqual(L.colocar(P, 'arquero', rt.fila, rt.col).motivo, 'rota');
+  assert.ok(L.reparar(P, rt.fila, rt.col).ok && P.chi === 4); assert.ok(L.colocar(P, 'arquero', rt.fila, rt.col).ok);
+  // lodo (subnivel 2): frena y no admite trampas
+  P = L.crearPartida(1, 5); P.chi = 9; const lo = P.nivel.lodo[0]; assert.strictEqual(L.colocar(P, 'estacas', lo.fila, lo.col).motivo, 'lodo');
+  // campana y red aturden; rueda empuja; espejo disipa niebla; komainu devuelve daño; paraguas frena voladores; taiko acelera
+  P = N(); P.chi = 20; P.enemigos.push({ id: 80, tipo: 'oni', fila: 2, x: 6, hp: 50, hpMax: 50 }); L.colocar(P, 'campana', 2, 0); const x0 = P.enemigos[0].x; for (let i = 0; i < 20; i++) L.tick(P, 0.1); assert.ok(P.enemigos[0].x === x0, 'aturdido: no avanza');
+  P = N(); P.chi = 20; P.enemigos.push({ id: 81, tipo: 'oni', fila: 2, x: 3, hp: 50, hpMax: 50 }); L.colocar(P, 'rueda', 2, 0); assert.ok(P.enemigos[0].x >= 5.4, 'la rueda empuja hacia atrás');
+  P = N(); P.chi = 20; P.enemigos.push({ id: 82, tipo: 'tanuki', fila: 1, x: 6, hp: 50, hpMax: 50 }); L.tick(P, 0.1); assert.ok(P.niebla[1] > 0, 'el tanuki levanta niebla'); L.colocar(P, 'espejo', 1, 0); L.tick(P, 0.1); assert.strictEqual(P.niebla[1], 0, 'el espejo la disipa');
+  P = N(); P.chi = 20; L.colocar(P, 'komainu', 0, 1); P.enemigos.push({ id: 83, tipo: 'oni', fila: 0, x: 1.9, hp: 50, hpMax: 50 }); for (let i = 0; i < 10; i++) L.tick(P, 0.1); assert.ok(P.enemigos[0].hp < 50, 'el komainu devuelve daño');
+  P = N(); P.chi = 20; L.colocar(P, 'paraguas', 0, 1); P.enemigos.push({ id: 84, tipo: 'fantasma', fila: 0, x: 1.9, hp: 50, hpMax: 50 }); for (let i = 0; i < 10; i++) L.tick(P, 0.1); assert.ok(P.defensores[0].hp < 28, 'el paraguas frena (y recibe golpes de) los voladores');
+  P = N(); P.chi = 20; L.colocar(P, 'red_cuerdas', 0, 2); P.enemigos.push({ id: 85, tipo: 'oni', fila: 0, x: 3.2, hp: 50, hpMax: 50 }); for (let i = 0; i < 12; i++) L.tick(P, 0.1); assert.ok(P.enemigos[0].atonto > 0 || P.enemigos[0].x > 2.9, 'la red inmoviliza');
+  // el tambor Oni da prisa al carril
+  P = N(); P.enemigos.push({ id: 86, tipo: 'tambor', fila: 3, x: 6, hp: 99, hpMax: 99 }, { id: 87, tipo: 'oni', fila: 3, x: 5.5, hp: 99, hpMax: 99 }, { id: 88, tipo: 'oni', fila: 4, x: 5.5, hp: 99, hpMax: 99 }); L.tick(P, 0.1);
+  assert.ok(5.5 - P.enemigos[1].x > 5.5 - P.enemigos[2].x, 'el Oni del carril del tambor avanza más rápido');
+  assert.ok(L.motivoCasilla(N(), 'arquero', 0, 7) === 'fuera' && L.motivoCasilla(N(), 'arquero', 0, 1) === null);
+}
 // ---------- ambientes ----------
 const Amb = require('../engine/nivel12/ambiente.js');
 assert.strictEqual(Amb.AMB.length, L.NIVELES.length);

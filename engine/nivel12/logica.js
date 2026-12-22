@@ -9,7 +9,7 @@
   else /** @type {any} */ (root).Nivel12Logica = factory();
 })(typeof globalThis !== 'undefined' ? globalThis : typeof self !== 'undefined' ? self : this, function () {
   'use strict';
-  const COLS = 9, FILAS = 5, VIDAS = 3, CHI_ACIERTO = 2;
+  const COLS = 9, FILAS = 5, VIDAS = 3, CHI_ACIERTO = 2, RACHA_MAX = 5, CHI_ESTALLIDO = 3, COSTO_REPARAR = 1;
   const CAMINO = 2.4;   // columnas de camino fuera del tablero: solo visual (el enemigo entra corriendo por ahí; la lógica no cambia)
 
   /** Niveles de valor. `estrellas` = estrellas del mundo (máx. 24) para desbloquear las defensas de ese nivel. */
@@ -51,6 +51,15 @@
     ninja_fuego:   { tier: 4, cat: 'defensa', tipo: 'melee',   nombre: 'Ninja de fuego',   costo: 8,  rec: 12,  hp: 12, dano: 4,   cd: 0.9,           info: 'Katana de llamas' },
     sierra:        { tier: 4, cat: 'trampa',  tipo: 'trampa',  nombre: 'Sierra',           costo: 6,  rec: 10,  hp: 1,  dano: 2,   cd: 0.5, usos: 10,   info: 'Corta muchas veces' },
     hielo:         { tier: 4, cat: 'poder',   tipo: 'inst',    nombre: 'Hielo',            costo: 7,  rec: 16,  seg: 5,                                   info: 'Congela el carril 5 s' },
+    // ---- nuevas (arte de las hojas 9-13)
+    espantapajaros:{ tier: 2, cat: 'defensa', tipo: 'muro',    nombre: 'Espantapájaros',   costo: 2,  rec: 4,   hp: 12,                                  info: 'Señuelo barato que frena a los Oni' },
+    red_cuerdas:   { tier: 2, cat: 'trampa',  tipo: 'trampa',  nombre: 'Red de cuerdas',   costo: 2,  rec: 5,   hp: 1,  dano: 0.5, cd: 1,   usos: 2,  atonta: 3, info: 'Inmoviliza 3 s a quien la pisa' },
+    paraguas:      { tier: 3, cat: 'defensa', tipo: 'muro',    nombre: 'Paraguas wagasa',  costo: 4,  rec: 8,   hp: 28, antiaereo: true,            info: 'Frena también a los fantasmas voladores' },
+    taiko:         { tier: 3, cat: 'defensa', tipo: 'apoyo',   nombre: 'Taiko aliado',     costo: 4,  rec: 8,   hp: 5,  acelera: 1.35, radio: 2, cada: 99, info: 'Acelera a las defensas cercanas' },
+    campana:       { tier: 3, cat: 'poder',   tipo: 'inst',    nombre: 'Campana del templo', costo: 5, rec: 12, seg: 4,                                 info: 'Aturde a todo el carril 4 s' },
+    espejo:        { tier: 3, cat: 'poder',   tipo: 'inst',    nombre: 'Espejo revelador', costo: 3,  rec: 10,  seg: 10,                                 info: 'Disipa la niebla del carril 10 s' },
+    komainu:       { tier: 4, cat: 'defensa', tipo: 'muro',    nombre: 'Guardián Komainu', costo: 6,  rec: 12,  hp: 40, refleja: 1.5,                 info: 'Muro que devuelve daño a quien lo ataca' },
+    rueda:         { tier: 4, cat: 'poder',   tipo: 'inst',    nombre: 'Rueda de agua',    costo: 6,  rec: 14,  dano: 1, empuja: 2.5,                  info: 'Empuja a los enemigos del carril hacia atrás' },
     // ---- nivel 5 · Mítica
     samurai:       { tier: 5, cat: 'defensa', tipo: 'disparo', nombre: 'Torre samurái',    costo: 12, rec: 20,  hp: 16, dano: 6,   cd: 0.9, perfora: 2,  info: 'La más poderosa' },
     kitsune:       { tier: 5, cat: 'defensa', tipo: 'apoyo',   nombre: 'Kitsune',          costo: 10, rec: 20,  hp: 10, cura: 2,   cada: 3, radio: 2,   info: 'Cura a los defensores cercanos' },
@@ -70,19 +79,25 @@
     fantasma: { hp: 4,  v: 0.26, dps: 1, vuela: true },
     gigante:  { hp: 9,  v: 0.14, dps: 2 },
     golem:    { hp: 16, v: 0.10, dps: 2.5 },
+    sello:    { hp: 5,  v: 0.20, dps: 1,   sello: true },    // Oni portasello: inmune hasta que se responde bien una operación
+    tambor:   { hp: 5,  v: 0.20, dps: 1.2, tambor: true },   // Oni tambor: acelera a los Oni cercanos de su carril
+    tanuki:   { hp: 8,  v: 0.22, dps: 1,   niebla: true },   // Tanuki de niebla: la niebla enlentece los disparos de su carril
+    kappa:    { hp: 7,  v: 0.26, dps: 1.2 },
     jefe:     { hp: 40, v: 0.10, dps: 3 }
   };
 
   /** 8 subniveles: tablas, tipos de pregunta, enemigos totales, pausa entre apariciones (s), mezcla de enemigos. */
   const NIVELES = [
     { id: 1, nombre: 'Puerta del Pueblo',    tablas: [2, 3, 5],             tipos: ['mult'],                  n: 12, gap: 11,  mezcla: ['oni'],                                               chi0: 5 },
-    { id: 2, nombre: 'Camino de Arroz',      tablas: [4, 6],                tipos: ['mult'],                  n: 14, gap: 10,  mezcla: ['oni', 'oni', 'veloz'],                               chi0: 4 },
-    { id: 3, nombre: 'Puente de Bambú',      tablas: [7, 8, 9],             tipos: ['mult'],                  n: 18, gap: 9,   mezcla: ['oni', 'veloz', 'sombra'],                            chi0: 3 },
-    { id: 4, nombre: 'Aldea de Farolillos',  tablas: [2, 3, 4, 5],          tipos: ['falta'],                 n: 20, gap: 8.5, mezcla: ['oni', 'veloz', 'ogro', 'gigante'],                   chi0: 3 },
-    { id: 5, nombre: 'Bosque de Niebla',     tablas: [6, 7, 8, 9],          tipos: ['falta'],                 n: 22, gap: 8,   mezcla: ['oni', 'sombra', 'arana', 'ogro', 'golem'],           chi0: 3 },
-    { id: 6, nombre: 'Cascada Sagrada',      tablas: [2, 3, 4, 5, 6, 7, 8, 9], tipos: ['div'],                n: 24, gap: 7.5, mezcla: ['oni', 'veloz', 'fantasma', 'ogro', 'golem'],         chi0: 3 },
-    { id: 7, nombre: 'Templo en Ruinas',     tablas: [2, 3, 4, 5, 6, 7, 8, 9], tipos: ['mult', 'falta', 'div'], n: 26, gap: 7,   mezcla: ['sombra', 'fantasma', 'ogro', 'golem', 'kitsune'],    chi0: 3 },
-    { id: 8, nombre: 'Castillo Oni',         tablas: [2, 3, 4, 5, 6, 7, 8, 9], tipos: ['mult', 'falta', 'div'], n: 28, gap: 7,   mezcla: ['ogro', 'sombra', 'fantasma', 'golem', 'gigante', 'arana', 'kitsune'], chi0: 3, jefe: true }
+    { id: 2, nombre: 'Camino de Arroz',      tablas: [4, 6],                tipos: ['mult'],                  n: 14, gap: 10,  mezcla: ['oni', 'oni', 'veloz'],                               chi0: 4,
+      lodo: [{ fila: 1, col: 4 }, { fila: 3, col: 5 }, { fila: 2, col: 7 }] },
+    { id: 3, nombre: 'Puente de Bambú',      tablas: [7, 8, 9],             tipos: ['mult'],                  n: 18, gap: 9,   mezcla: ['oni', 'veloz', 'sombra'],                            chi0: 3,
+      rotos: [{ fila: 0, col: 3 }, { fila: 2, col: 4 }, { fila: 4, col: 3 }] },
+    { id: 4, nombre: 'Aldea de Farolillos',  tablas: [2, 3, 4, 5],          tipos: ['falta'],                 n: 20, gap: 8.5, mezcla: ['oni', 'veloz', 'ogro', 'gigante', 'tambor'],            chi0: 3 },
+    { id: 5, nombre: 'Bosque de Niebla',     tablas: [6, 7, 8, 9],          tipos: ['falta'],                 n: 22, gap: 8,   mezcla: ['oni', 'sombra', 'arana', 'ogro', 'golem', 'tanuki'],   chi0: 3 },
+    { id: 6, nombre: 'Cascada Sagrada',      tablas: [2, 3, 4, 5, 6, 7, 8, 9], tipos: ['div'],                n: 24, gap: 7.5, mezcla: ['oni', 'veloz', 'fantasma', 'ogro', 'golem', 'kappa'],   chi0: 3 },
+    { id: 7, nombre: 'Templo en Ruinas',     tablas: [2, 3, 4, 5, 6, 7, 8, 9], tipos: ['mult', 'falta', 'div'], n: 26, gap: 7,   mezcla: ['sombra', 'fantasma', 'ogro', 'golem', 'kitsune', 'sello'], chi0: 3 },
+    { id: 8, nombre: 'Castillo Oni',         tablas: [2, 3, 4, 5, 6, 7, 8, 9], tipos: ['mult', 'falta', 'div'], n: 28, gap: 7,   mezcla: ['ogro', 'sombra', 'fantasma', 'golem', 'golem', 'gigante', 'gigante', 'arana', 'kitsune', 'sello', 'tambor'], hpx: 1.7, chi0: 3, jefe: true }
   ];
 
   function azar(S) {
@@ -120,7 +135,8 @@
     if (nivel.jefe) cola.push({ t: 6 + nivel.n * nivel.gap + 4, fila: 2, tipo: 'jefe' });
     const P = { idx, nivel, S, t: 0, vidas: VIDAS, chi: nivel.chi0, racha: 0, puntos: 0, aciertos: 0, errores: 0, matados: 0,
       cola, total: cola.length, enemigos: [], defensores: [], lentos: [0, 0, 0, 0, 0], fuego: [0, 0, 0, 0, 0], hielo: [0, 0, 0, 0, 0], recarga: {}, golpes: [],
-      uid: 1, estado: 'jugando', q: null };
+      uid: 1, estado: 'jugando', q: null,
+      pistas: 1, sellosRotos: 0, niebla: [0, 0, 0, 0, 0], claro: [0, 0, 0, 0, 0], rotos: (nivel.rotos || []).map(r => ({ fila: r.fila, col: r.col })) };
     P.q = pregunta(nivel.tablas, nivel.tipos, P.S.sem + 1);
     return P;
   }
@@ -131,11 +147,47 @@
     if (P.q.opts[opcion] === P.q.ans) {
       const bono = P.racha >= 2 ? 1 : 0;
       P.racha++; P.aciertos++; P.chi += CHI_ACIERTO + bono; P.puntos += 300;
+      const estallido = P.racha % RACHA_MAX === 0;   // 5 aciertos seguidos: Estallido de Chi (+3 Chi) y una pista nueva
+      if (estallido) { P.chi += CHI_ESTALLIDO; P.pistas = Math.min(2, P.pistas + 1); }
+      let selloRoto = null;                           // cada acierto rompe el sello del Oni portasello que va más adelantado
+      const sel = P.enemigos.filter(e => e.sello && e.hp > 0).sort((a, b) => a.x - b.x)[0];
+      if (sel) { sel.sello = false; P.sellosRotos++; selloRoto = { fila: sel.fila, x: sel.x }; }
       P.q = pregunta(P.nivel.tablas, P.nivel.tipos, P.S.sem + 100 + P.aciertos * 31 + P.errores * 7);
-      return { ok: true, chi: CHI_ACIERTO + bono, bono };
+      return { ok: true, chi: CHI_ACIERTO + bono + (estallido ? CHI_ESTALLIDO : 0), bono, estallido, selloRoto };
     }
     P.racha = 0; P.errores++;
+    P.q.tachadas = P.q.tachadas || []; if (P.q.tachadas.indexOf(opcion) < 0) P.q.tachadas.push(opcion);   // la opción ya probada no cuenta como pista
     return { ok: false, opcion };
+  }
+
+  /** Pista (omamori): tacha una opción incorrecta de la pregunta activa. Una por subnivel, y otra más con cada Estallido de Chi (máx. 2). */
+  function pista(P) {
+    if (P.estado !== 'jugando' || P.pistas <= 0) return { ok: false };
+    P.q.tachadas = P.q.tachadas || [];
+    const k = P.q.opts.findIndex((v, i) => v !== P.q.ans && P.q.tachadas.indexOf(i) < 0);
+    if (k < 0) return { ok: false };
+    P.q.tachadas.push(k); P.pistas--;
+    return { ok: true, opcion: k };
+  }
+
+  const celdaEn = (lista, fila, col) => (lista || []).some(r => r.fila === fila && r.col === col);
+  /** Repara un tablón roto (Puente de Bambú) pagando 1 Chi. */
+  function reparar(P, fila, col) {
+    const i = (P.rotos || []).findIndex(r => r.fila === fila && r.col === col);
+    if (P.estado !== 'jugando' || i < 0) return { ok: false, motivo: 'vacia' };
+    if (P.chi < COSTO_REPARAR) return { ok: false, motivo: 'chi' };
+    P.chi -= COSTO_REPARAR; P.rotos.splice(i, 1);
+    return { ok: true };
+  }
+  /** Por qué NO se puede poner la defensa en esa casilla (null = se puede). Sin gastar nada. */
+  function motivoCasilla(P, tipo, fila, col) {
+    const d = DEF[tipo];
+    if (!d || d.tipo === 'inst') return null;
+    if (fila < 0 || fila >= FILAS || col < 0 || col > COLS - 3) return 'fuera';
+    if (P.defensores.some(x => x.fila === fila && x.col === col)) return 'ocupada';
+    if (celdaEn(P.rotos, fila, col)) return 'rota';
+    if (d.tipo === 'trampa' && celdaEn(P.nivel.lodo, fila, col)) return 'lodo';
+    return null;
   }
 
   /** ¿Está desbloqueada la defensa con estas estrellas del mundo? */
@@ -149,7 +201,7 @@
   }
 
   let PACT = null;   // partida activa: herir() anota cada golpe en P.golpes para que la pantalla muestre el número de daño
-  function herir(e, dano) { e.hp -= dano; e.hit = 0.25; if (PACT && PACT.golpes && PACT.golpes.length < 200) PACT.golpes.push({ fila: e.fila, x: e.x, n: dano, tipo: e.tipo }); }
+  function herir(e, dano) { if (e.sello) return; e.hp -= dano; e.hit = 0.25; if (PACT && PACT.golpes && PACT.golpes.length < 200) PACT.golpes.push({ fila: e.fila, x: e.x, n: dano, tipo: e.tipo }); }
 
   /** Coloca una defensa o lanza un poder. Los `inst` actúan en el carril al instante y no ocupan casilla. */
   function colocar(P, tipo, fila, col) {
@@ -164,12 +216,15 @@
       else if (tipo === 'fuego') P.fuego[fila] = d.seg;
       else if (tipo === 'hielo') P.hielo[fila] = d.seg;
       else if (tipo === 'tormenta') P.enemigos.forEach(e => herir(e, d.dano));
+      else if (tipo === 'campana') P.enemigos.forEach(e => { if (e.fila === fila) e.atonto = d.seg; });
+      else if (tipo === 'rueda') P.enemigos.forEach(e => { if (e.fila === fila) { herir(e, d.dano); e.x = Math.min(COLS - 0.2, e.x + d.empuja); } });
+      else if (tipo === 'espejo') { P.claro[fila] = d.seg; P.niebla[fila] = 0; }
       else P.enemigos.forEach(e => { if (e.fila === fila) herir(e, d.dano); });
       limpiar(P);
       return { ok: true, inst: true };
     }
-    if (col < 0 || col > COLS - 3) return { ok: false, motivo: 'fuera' };
-    if (P.defensores.some(x => x.fila === fila && x.col === col)) return { ok: false, motivo: 'ocupada' };
+    const mc = motivoCasilla(P, tipo, fila, col);
+    if (mc) return { ok: false, motivo: mc };
     P.chi -= d.costo; P.recarga[tipo] = P.t + d.rec;
     P.defensores.push({ id: P.uid++, tipo, fila, col, hp: d.hp, hpMax: d.hp, usos: d.usos || 0,
       cd: d.tipo === 'apoyo' ? d.cada : d.tipo === 'trampa' ? 0 : d.cd ? d.cd * 0.5 : 0 });
@@ -198,33 +253,40 @@
     dt = Math.min(dt, 0.1); P.t += dt;
     while (P.cola.length && P.t >= P.cola[0].t) {
       const c = P.cola.shift(), s = ENE[c.tipo];
-      const hp = Math.round(s.hp * (c.tipo === 'jefe' ? 1 : 1 + 0.18 * P.idx));
-      P.enemigos.push({ id: P.uid++, tipo: c.tipo, fila: c.fila, x: COLS - 0.2, ent: CAMINO, hp, hpMax: hp });
+      const hp = Math.round(s.hp * (c.tipo === 'jefe' ? 1 : (1 + 0.18 * P.idx) * (P.nivel.hpx || 1)));   // hpx: refuerzo propio del subnivel
+      P.enemigos.push({ id: P.uid++, tipo: c.tipo, fila: c.fila, x: COLS - 0.2, ent: CAMINO, hp, hpMax: hp, sello: !!s.sello });
       ev.push({ t: 'sale', tipo: c.tipo, fila: c.fila });
     }
-    for (let f = 0; f < FILAS; f++) { P.lentos[f] = Math.max(0, P.lentos[f] - dt); P.fuego[f] = Math.max(0, P.fuego[f] - dt); P.hielo[f] = Math.max(0, P.hielo[f] - dt); }
+    for (let f = 0; f < FILAS; f++) { P.lentos[f] = Math.max(0, P.lentos[f] - dt); P.fuego[f] = Math.max(0, P.fuego[f] - dt); P.hielo[f] = Math.max(0, P.hielo[f] - dt); P.niebla[f] = Math.max(0, P.niebla[f] - dt); P.claro[f] = Math.max(0, P.claro[f] - dt); }
     P.enemigos.forEach(e => {
       const s = ENE[e.tipo];
       if (e.ent > 0) e.ent = Math.max(0, e.ent - 3 * dt);                               // solo dibujo: entrada por el camino
       e.atk = Math.max(0, (e.atk || 0) - dt); e.hit = Math.max(0, (e.hit || 0) - dt);   // temporizadores de pose (atacando / golpeado)
-      if (P.fuego[e.fila] > 0) e.hp -= 1.5 * dt;                                         // brasero: quema el carril
+      if (P.fuego[e.fila] > 0 && !e.sello) e.hp -= 1.5 * dt;                             // brasero: quema el carril
+      if (s.niebla && P.claro[e.fila] <= 0) P.niebla[e.fila] = 0.3;                      // tanuki: la niebla cubre su carril salvo que el espejo la disipe
       if (P.hielo[e.fila] > 0) return;                                                   // congelado: no avanza ni ataca
-      const b = s.vuela ? null : P.defensores.find(d => DEF[d.tipo].tipo !== 'trampa' && d.fila === e.fila && e.x <= d.col + 1.0 && e.x > d.col + 0.2);
-      if (b) { b.hp -= s.dps * dt; e.atk = 0.25; ev.push({ t: 'golpe', fila: e.fila, x: e.x }); }
-      else e.x -= s.v * dt * (P.lentos[e.fila] > 0 ? 0.5 : 1);
+      if (e.atonto > 0) { e.atonto -= dt; return; }                                      // aturdido (campana) o atrapado (red): no avanza ni ataca
+      const b = P.defensores.find(d => DEF[d.tipo].tipo !== 'trampa' && (!s.vuela || DEF[d.tipo].antiaereo) && d.fila === e.fila && e.x <= d.col + 1.0 && e.x > d.col + 0.2);
+      if (b) { b.hp -= s.dps * dt; const rf = DEF[b.tipo].refleja; if (rf && !e.sello) e.hp -= rf * dt; e.atk = 0.25; ev.push({ t: 'golpe', fila: e.fila, x: e.x }); }
+      else {
+        const tambor = P.enemigos.some(o => o !== e && o.hp > 0 && ENE[o.tipo].tambor && o.fila === e.fila && Math.abs(o.x - e.x) <= 1.5) ? 1.3 : 1;   // el tambor Oni da prisa a su carril
+        const lodo = celdaEn(P.nivel.lodo, e.fila, Math.floor(e.x)) ? 0.6 : 1;                                                                           // el lodo del arrozal frena
+        e.x -= s.v * dt * (P.lentos[e.fila] > 0 ? 0.5 : 1) * tambor * lodo;
+      }
       if (e.x <= 0) { e.hp = 0; e.fuga = true; }
     });
     P.defensores = P.defensores.filter(d => d.hp > 0);
+    const taikos = P.defensores.filter(t => DEF[t.tipo].acelera);
     const adelante = d => P.enemigos.filter(e => e.fila === d.fila && e.hp > 0 && e.x > d.col + 0.5).sort((a, b) => a.x - b.x);
     P.defensores.forEach(d => {
       const f = DEF[d.tipo];
-      d.cd -= dt;
+      d.cd -= dt * (taikos.some(t => t !== d && Math.abs(t.fila - d.fila) <= 1 && Math.abs(t.col - d.col) <= DEF[t.tipo].radio) ? DEF[taikos[0].tipo].acelera : 1);
       if (f.tipo === 'disparo') {
         if (d.cd > 0) return;
         const obj = adelante(d); if (!obj.length) return;
         const golpeados = obj.slice(0, f.perfora || 1); golpeados.forEach(e => herir(e, f.dano));
         if (f.splash) obj.slice(golpeados.length).forEach(e => { if (Math.abs(e.x - golpeados[0].x) <= f.splash) herir(e, f.dano * 0.6); });
-        d.cd = f.cd; ev.push({ t: 'flecha', id: d.id, key: d.tipo, fila: d.fila, x0: d.col + 1, x1: golpeados[golpeados.length - 1].x });
+        d.cd = f.cd * (P.niebla[d.fila] > 0 ? 1.6 : 1); ev.push({ t: 'flecha', id: d.id, key: d.tipo, fila: d.fila, x0: d.col + 1, x1: golpeados[golpeados.length - 1].x });
       } else if (f.tipo === 'melee') {
         if (d.cd > 0) return;
         const b = P.enemigos.find(e => e.fila === d.fila && e.hp > 0 && e.x <= d.col + 1.0 && e.x > d.col + 0.2);
@@ -237,7 +299,7 @@
         if (d.cd > 0) return;
         const pisan = P.enemigos.filter(e => e.fila === d.fila && e.hp > 0 && !ENE[e.tipo].vuela && e.x > d.col && e.x <= d.col + 1.0);
         if (!pisan.length) return;
-        pisan.forEach(e => herir(e, f.dano)); d.cd = f.cd; d.usos--; ev.push({ t: 'trampa', id: d.id, key: d.tipo, fila: d.fila, col: d.col });
+        pisan.forEach(e => { herir(e, f.dano); if (f.atonta) e.atonto = f.atonta; }); d.cd = f.cd; d.usos--; ev.push({ t: 'trampa', id: d.id, key: d.tipo, fila: d.fila, col: d.col });
         if (d.usos <= 0) d.hp = 0;
       } else if (f.tipo === 'apoyo') {
         if (d.cd > 0) return;
@@ -262,5 +324,5 @@
   }
 
 
-  return { COLS, FILAS, CAMINO, VIDAS, TIERS, DEF, ENE, NIVELES, pregunta, crearPartida, responder, colocar, quitar, tick, estrellas, disponible, esperaRestante, dps };
+  return { COLS, FILAS, CAMINO, VIDAS, RACHA_MAX, TIERS, DEF, ENE, NIVELES, pregunta, crearPartida, responder, pista, reparar, motivoCasilla, colocar, quitar, tick, estrellas, disponible, esperaRestante, dps };
 });

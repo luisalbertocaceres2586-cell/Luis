@@ -201,3 +201,13 @@ La vida de los enemigos sube 18% por cada subnivel. Sin usar aún (guardados par
 | `trampas/pinchos_hilera.png` | **Hilera de pinchos.** Fila de cinco pinchos de acero sobre una placa de madera. | Trampa o peligro de suelo; sin usar aún. | 130×81 |
 | `trampas/sierra.png` | **Sierra circular.** Sierra circular con centro rojo montada en un marco de madera. | Trampa que daña muchas veces del Mundo 12. | 90×103 |
 | `trampas/trampa_pinchos.png` | **Trampa de pinchos.** Placa de madera con cuatro grandes pinchos de acero. | Trampa de daño medio del Mundo 12. | 116×81 |
+
+## Segunda tanda (hojas 9-13): 40 sprites nuevos
+Generados con el prompt de «arte exclusivo del mundo 12» y recortados de `assets/_originales/nivel12/hoja9…hoja13`.
+- **Hoja 9 · sellos, pergaminos y pistas** (`items/`, `interfaz/`, `poderes/`): sello escudo (Oni portasello), sello roto, pergamino, medallón de racha apagado/encendido, omamori de pista, ábaco, estallido de Chi.
+- **Hoja 10 · escenario vivo** (`decorado/`): niebla, tablón roto/reparado, lodo, corriente, farolillo flotante, grieta rúnica, portal Oni.
+- **Hoja 11 · Oni de élite** (`enemigos/`): portasello, tambor, tanuki de niebla, kappa (camina y ataca).
+- **Hoja 12 · defensas nuevas** (`mecanismos/`, `muros/`, `trampas/`): campana, espejo, taiko, rueda de agua, espantapájaros, komainu, paraguas, red de cuerdas.
+- **Hoja 13 · interfaz** (`interfaz/`): mano guía, anillos de casilla, vida (farolillo), máscara Oni, lacres de acierto/reintento, candado de estrellas.
+
+Reglas del juego que usan este arte (`engine/nivel12/logica.js`): sello (inmune hasta acertar), racha de 5 = Estallido de Chi y pista, pista (omamori), lodo (subnivel 2), tablones rotos que se reparan con 1 Chi (subnivel 3), niebla del tanuki y espejo, campana, rueda, red, komainu, paraguas, taiko y tambor Oni.

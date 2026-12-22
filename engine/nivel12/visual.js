@@ -34,7 +34,15 @@
     samurai:       { sprite: 'torre_samurai',        icono: 'torre_samurai',        alto: 1.22,  proy: 'flecha' },
     kitsune:       { sprite: 'kitsune_guardian',     icono: 'kitsune_guardian',     alto: 1.1 },
     mazo:          { sprite: 'mazo_colgante',        icono: 'mazo_colgante',        alto: 1.1 },
-    tormenta:      { sprite: 'maestro_pergamino',    icono: '⛈️',                    alto: 1.12 }
+    tormenta:      { sprite: 'maestro_pergamino',    icono: '⛈️',                    alto: 1.12 },
+    espantapajaros:{ sprite: 'espantapajaros_senuelo', icono: 'espantapajaros_senuelo', alto: 1.1 },
+    red_cuerdas:   { sprite: 'red_cuerdas_bambu',    icono: 'red_cuerdas_bambu',    alto: 0.7 },
+    paraguas:      { sprite: 'paraguas_wagasa_escudo', icono: 'paraguas_wagasa_escudo', alto: 1.1 },
+    taiko:         { sprite: 'tambor_taiko_aliado',  icono: 'tambor_taiko_aliado',  alto: 1.0 },
+    campana:       { sprite: 'campana_templo',       icono: 'campana_templo',       alto: 1.1 },
+    espejo:        { sprite: 'espejo_revelador',     icono: 'espejo_revelador',     alto: 1.1 },
+    komainu:       { sprite: 'komainu_guardian',     icono: 'komainu_guardian',     alto: 1.15 },
+    rueda:         { sprite: 'rueda_agua_empuje',    icono: 'rueda_agua_empuje',    alto: 1.1 }
   };
   const ENE_ARTE = {
     oni:      { a: 'oni_camina_a',       b: 'oni_camina_b',       atk: 'oni_ataca',       hit: 'oni_herido',      die: 'oni_derrota',      alto: 1.12 },
@@ -46,6 +54,10 @@
     fantasma: { a: 'fantasma_a',         b: 'fantasma_b',         atk: 'fantasma_c',                                                         alto: 1.1, flota: true },
     gigante:  { a: 'gigante_camina_a',   b: 'gigante_camina_b',   atk: 'gigante_ataca',   hit: 'gigante_herido',  die: 'gigante_derrota',  alto: 1.7 },
     golem:    { a: 'golem_camina',       b: 'golem_camina',       atk: 'golem_ataca',                              die: 'golem_derrota',    alto: 1.6 },
+    sello:    { a: 'oni_portasello_camina', b: 'oni_portasello_camina', atk: 'oni_portasello_ataca',                                          alto: 1.15 },
+    tambor:   { a: 'oni_tambor_camina',     b: 'oni_tambor_camina',     atk: 'oni_tambor_ataca',                                              alto: 1.15 },
+    tanuki:   { a: 'tanuki_niebla_camina',  b: 'tanuki_niebla_camina',  atk: 'tanuki_niebla_ataca',                                           alto: 1.15 },
+    kappa:    { a: 'kappa_cascada_camina',  b: 'kappa_cascada_camina',  atk: 'kappa_cascada_ataca',                                           alto: 1.12 },
     jefe:     { a: 'jefe_entrada',       b: 'jefe_ataca',         atk: 'jefe_barrido',    hit: 'jefe_furia',      die: 'jefe_derrota',     alto: 2.2 }
   };
   const FLIP = ['kitsune_hechizo', 'kitsune_vuela', 'sombra_tajo'];
