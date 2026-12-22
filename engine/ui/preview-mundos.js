@@ -116,7 +116,7 @@
     const ZRUN = [1, 2, 3, 4].map(i => NA + 'zorro/run_' + i + '.png'), ZSAL = NA + 'zorro/salto.png', ZSEN = NA + 'zorro/senala.png', ZCEL = NA + 'zorro/celebra.png', ZESP = NA + 'zorro/espera.png';
     const rgba = (hex, a) => { const n = parseInt(hex.replace('#', ''), 16); return 'rgba(' + (n >> 16) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')'; };
     const imgs = [FAR, COIN, TORII, ARCO, BARRIL, COINR, OB_BARRIL, OB_TORII, CAJA, BURB, POLVO, ZSAL, ZSEN, ZCEL, ZESP].concat(COINS, ZRUN, PANO ? [PANO] : [], DEC, H.run, H.jump);
-    if (heroeId !== 'kage') ['run', 'jump', 'roll', 'carril', 'celebra'].forEach(n => { for (let i = 1; i <= 8; i++) imgs.push(B3 + n + '_' + pad(i) + '.png'); });
+    if (heroeId !== 'kage') ['run', 'jump', 'esquiva', 'carril', 'celebra'].forEach(n => { for (let i = 1; i <= 8; i++) imgs.push(B3 + n + '_' + pad(i) + '.png'); });
 
     function dibujar(c, W, Hh, t, op) {
       const Wn = Math.min(W, Hh * .72), tl = mod(t, T), dn = dist(t), u = Hh / 960, hor = .19 * Hh, Py = .5 * Hh, LW = .27 * Wn, sinHud = !!(op && op.sinHud); let s;
@@ -178,7 +178,7 @@
       L.push([0, () => {
         let jh = 0, est = 'run', idx = Math.floor(t * 10) % 8;
         if ((s = (tl - 3.64) / .72) >= 0 && s <= 1) { est = 'jump'; idx = Math.min(7, Math.floor(s * 8)); jh = 120 * u * 4 * s * (1 - s); }
-        else if ((s = (tl - 5.85) / .9) >= 0 && s <= 1) { est = 'roll'; idx = Math.min(7, Math.floor(s * 8)); }
+        else if ((s = (tl - 5.85) / .9) >= 0 && s <= 1) { est = 'esquiva'; idx = Math.min(7, Math.floor(s * 8)); }
         else if ((s = (tl - (tD - .05)) / 1.3) >= 0 && s <= 1) { est = 'celebra'; idx = Math.min(7, Math.floor(s * 8)); }
         else if (la.cambia) { est = 'carril'; idx = Math.min(3, Math.floor(la.s * 4)) + (la.der ? 4 : 0); }
         else if (tl > 10.9 && tl < 12.0) idx = Math.floor(t * 8) % 8;
@@ -269,7 +269,7 @@
   function crearVuelo(m, heroeId) {
     const PL = 4.2, fases = m.fases, T = PL * fases.length, H = HEROES[heroeId] || HEROES.sakura;
     const Q = [{ q: '4 × 7', a: [24, 28, 32], ok: 1 }, { q: '5 × 6', a: [30, 35, 25], ok: 0 }, { q: '6 × 8', a: [42, 48, 54], ok: 1 }, { q: '5 × 9', a: [40, 50, 45], ok: 2 }];
-    const G0 = N2 + 'compuertas/compuerta_neutral.png', G1 = N2 + 'compuertas/compuerta_correcta.png';
+    const G0 = N2 + 'puertas/puerta_arco_neutral.png', G1 = N2 + 'puertas/puerta_arco_correcta.png';
     const fr = (m.extra && m.extra.frames) || [];
     const imgs = [G0, G1].concat(H.alf, [H.sube, H.baja], fr, fases.map(f => f.far), fases.reduce((a, f) => a.concat((f.props || []).map(p => p.img)), []));
     function fondo(c, W, Hh, f, t, alfa) {
