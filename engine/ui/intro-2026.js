@@ -149,15 +149,7 @@ let vig=null,tabC=null,tabW=0;
 function resize(){DPR=Math.min(devicePixelRatio||1,lento?1:1.5);VW=innerWidth;VH=innerHeight;cv.width=VW*DPR|0;cv.height=VH*DPR|0;cx.setTransform(DPR,0,0,DPR,0,0);vig=null;tabC=null;}
 function cover(im,a,z,px,py){if(!ok(im)||a<=0)return;const s=Math.max(VW/im.naturalWidth,VH/im.naturalHeight)*z,w=im.naturalWidth*s,h=im.naturalHeight*s;
   cx.globalAlpha=cl(a,0,1);cx.drawImage(im,(VW-w)/2+px*VW,(VH-h)/2+py*VH,w,h);cx.globalAlpha=1;}
-/* brillo: el degradado se dibuja una vez por color y luego solo se escala */
-const BRILLOS=new Map();
-function glow(x,y,r,c0){if(!(r>0))return;
-  /* el color se guarda sin transparencia; la transparencia va en globalAlpha */
-  const m=/^rgba\((.+),\s*([^,]+)\)$/.exec(c0),base=m?'rgb('+m[1]+')':c0,al=m?Math.max(0,Math.min(1,+m[2]||0)):1;
-  let c=BRILLOS.get(base);
-  if(!c){c=document.createElement('canvas');c.width=c.height=128;const k=c.getContext('2d'),g=k.createRadialGradient(64,64,0,64,64,64);
-    g.addColorStop(0,base);g.addColorStop(1,m?'rgba('+m[1]+',0)':'rgba(0,0,0,0)');k.fillStyle=g;k.fillRect(0,0,128,128);BRILLOS.set(base,c);}
-  const antes=cx.globalAlpha;cx.globalAlpha=antes*al;cx.drawImage(c,x-r,y-r,r*2,r*2);cx.globalAlpha=antes;}
+function glow(x,y,r,c0){if(!(r>0))return;const g=cx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,c0);g.addColorStop(1,'rgba(0,0,0,0)');cx.fillStyle=g;cx.fillRect(x-r,y-r,r*2,r*2);}
 function vignette(a){if(!vig){vig=cx.createRadialGradient(VW/2,VH/2,Math.min(VW,VH)*.32,VW/2,VH/2,Math.max(VW,VH)*.78);vig.addColorStop(0,'rgba(0,0,10,0)');vig.addColorStop(1,'rgba(0,0,12,.82)');}
   cx.globalAlpha=a;cx.fillStyle=vig;cx.fillRect(0,0,VW,VH);cx.globalAlpha=1;}
 function rays(t,a){cx.save();cx.globalCompositeOperation='lighter';
