@@ -385,27 +385,7 @@ function startOut(){if(phase==='out')return;phase='out';outAt=performance.now();
   root.classList.add('out');setTimeout(finish,950);}
 function finish(){dead=true;cancelAnimationFrame(raf);removeEventListener('keydown',onKey,true);removeEventListener('resize',resize);document.removeEventListener('visibilitychange',onVis);
   root&&root.remove();document.documentElement.classList.remove('ipActive');window.__introDone=true;setTimeout(()=>S0.classList.remove('n26In'),1300);
-  try{window.dispatchEvent(new Event('introdone'));}catch(e){}
-  if(story&&!hasSave&&!retoHecho)retoFinal();}
-/* Primer ingreso: un reto de un toque antes del menú. No bloquea: se puede saltar y se cierra solo. */
-let retoHecho=false;
-function retoFinal(){
-  retoHecho=true;
-  const d=document.createElement('div'),bt='font:900 28px system-ui,sans-serif;border:0;border-radius:18px;padding:16px 0;width:86px;color:#fff;background:#ff2e7e;box-shadow:0 5px 0 #9c1049;cursor:pointer';
-  d.id='n26reto';d.setAttribute('role','dialog');d.setAttribute('aria-label','Reto rápido');
-  d.style.cssText='position:fixed;inset:0;z-index:2147483647;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:rgba(20,4,31,.96);color:#fff;text-align:center;padding:20px;transition:opacity .35s';
-  d.innerHTML='<div style="font:700 18px system-ui,sans-serif;color:#ffd34d">¡Tu primer corte, ninja!</div><div style="font:900 64px system-ui,sans-serif">7 × 8</div><div style="display:flex;gap:14px">'+[54,56,64].map(n=>'<button type="button" style="'+bt+'">'+n+'</button>').join('')+'</div><div aria-live="polite" style="font:600 16px system-ui,sans-serif;min-height:22px"></div><button type="button" style="background:none;border:0;color:#bbb;font:600 15px system-ui,sans-serif;padding:10px">Saltar ›</button>';
-  const bs=d.querySelectorAll('button'),msg=d.children[3];let fin=false,reloj;
-  const cerrar=ms=>{if(fin)return;fin=true;clearTimeout(reloj);setTimeout(()=>{d.style.opacity='0';setTimeout(()=>d.remove(),350);},ms);};
-  const esperar=()=>{clearTimeout(reloj);reloj=setTimeout(()=>cerrar(0),12000);};
-  bs.forEach((b,i)=>b.addEventListener('click',()=>{
-    if(i===3)return cerrar(0);
-    if(fin)return;esperar();
-    if(b.textContent==='56'){b.style.background='#1fb45a';msg.textContent='¡Excelente! 7 × 8 = 56';cerrar(900);}
-    else{b.style.opacity='.35';b.disabled=true;msg.textContent='Casi. Piensa en 7 grupos de 8.';}
-  }));
-  document.body.appendChild(d);esperar();
-}
+  try{window.dispatchEvent(new Event('introdone'));}catch(e){}}
 function onVis(){if(dead)return;if(document.hidden){oculto=performance.now();try{ac&&ac.suspend();}catch(e){}}
   else if(oculto){const d=performance.now()-oculto;oculto=0;t0+=d;tapT0+=d;skipT+=d;last=performance.now();try{ac&&ac.resume();}catch(e){}}}
 function onKey(e){if(dead)return;e.stopImmediatePropagation();if(['Enter',' ','Escape'].indexOf(e.key)<0)return;e.preventDefault();

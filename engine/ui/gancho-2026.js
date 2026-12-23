@@ -172,7 +172,9 @@
       if (!libreDesde) libreDesde = Date.now();
       var p = perfil(), id = p && p.id ? p.id : 'invitado', tot = totalPractica(p);
       if (tot !== ultTotal) { ultTotal = tot; refrescar(); if (abierto) dibujar(); }
-      if (!abierto && Date.now() - libreDesde > 1600 && (!st.aviso || st.aviso[id] !== fecha(new Date()))) abrir(true);
+      /* no se abre sola (tapaba el logo): el punto de la llama avisa que hay algo sin ver */
+      var sinVer = !st.aviso || st.aviso[id] !== fecha(new Date());
+      punto.style.display = (sinVer || hayNovedad() || puedeInstalar()) ? 'block' : 'none';
     }, 1000);
     w.addEventListener('introdone', function () { setTimeout(refrescar, 300); });
     refrescar();
