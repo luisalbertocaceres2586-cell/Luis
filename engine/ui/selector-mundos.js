@@ -734,7 +734,7 @@
     top.appendChild(mu);
     if (root.EscenasMundo) {
       const hi = el('button', 'mw-mute', '📖'); hi.type = 'button'; hi.title = 'Ver las historias otra vez'; hi.setAttribute('aria-label', hi.title);
-      hi.onclick = e => { e.stopPropagation(); root.EscenasMundo.repetir(); hi.textContent = '✅'; setTimeout(() => { hi.textContent = '📖'; }, 1500); };
+      hi.onclick = e => { e.stopPropagation(); root.EscenasMundo.repetir(R && R.perfil); hi.textContent = '✅'; setTimeout(() => { hi.textContent = '📖'; }, 1500); };
       top.appendChild(hi);
     }
     if (typeof opts.onCerrarSesion === 'function') {

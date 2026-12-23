@@ -46,9 +46,10 @@ function son(notas,tipo,paso,vol){
 }
 const SON={narra:()=>son([330,247],'sine',.22,.12),villano:()=>son([196,185,147],'sawtooth',.14,.07),
   heroe:()=>son([523,659,784],'triangle',.09,.13),gana:()=>son([523,659,784,1047],'triangle',.13,.15)};
+const de=p=>':'+((p&&p.id)||'local');
 const vistas=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{};}catch(e){return{};}};
 function escena(id,fase,perfil,luego){
-  const m=M[id],marca=id+fase,v=vistas();
+  const m=M[id],marca=id+fase+de(perfil),v=vistas();
   if(!m||v[marca])return luego&&luego();
   v[marca]=1;try{localStorage.setItem(KEY,JSON.stringify(v));}catch(e){}
   const h=H[perfil&&perfil.avatar==='kage'?'kage':'sakura'];
@@ -74,13 +75,13 @@ function escena(id,fase,perfil,luego){
   cerrar=fin;void e.offsetWidth;paso();
 }
 window.EscenasMundo={
-  /* borra las marcas de «ya visto» (conserva las victorias) para repetir las historias */
-  repetir(){const v=vistas(),g={};Object.keys(v).forEach(k=>{if(k.endsWith('gano'))g[k]=1;});try{localStorage.setItem(KEY,JSON.stringify(g));}catch(e){}},
-  antes(id,perfil,ir){escena(id,'antes',perfil,ir);},
+  /* borra las marcas de «ya visto» de ese niño (conserva sus victorias) para repetir las historias */
+  repetir(perfil){const v=vistas(),fin=de(perfil);Object.keys(v).forEach(k=>{if(k.endsWith(fin)&&!k.includes('gano'))delete v[k];});try{localStorage.setItem(KEY,JSON.stringify(v));}catch(e){}},
+  antes(id,perfil,ir){try{localStorage.setItem('ninja_escenas_jugando',(perfil&&perfil.id)||'local');}catch(e){}escena(id,'antes',perfil,ir);},
   /* al volver al selector: celebra UN mundo que se vio empezar y ya figura completado */
   despues(perfil){
     const R=window.MundosRegistro,v=vistas();if(!R||cerrar)return;
-    const m=R.lista.find(x=>{try{return M[x.id]&&v[x.id+'antes']&&!v[x.id+'despues']&&(v[x.id+'gano']||x.progreso(perfil).estado==='completado');}catch(e){return false;}});
+    const m=R.lista.find(x=>{try{return M[x.id]&&v[x.id+'antes'+de(perfil)]&&!v[x.id+'despues'+de(perfil)]&&(v[x.id+'gano'+de(perfil)]||x.progreso(perfil).estado==='completado');}catch(e){return false;}});
     if(m)escena(m.id,'despues',perfil);
   }
 };

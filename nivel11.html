@@ -561,7 +561,7 @@ function nivelListo(){
   const ultimo=S.idx>=fases(S.fase).length-1,hard=S.fase==='hard';
   let nf=S.fase,ni=S.idx+1;if(ultimo){if(!hard){nf='hard';ni=0;}else{nf='hard';ni=S.idx;}}
   guardar(nf,ni,S.puntos);S.sig={f:nf,i:ni};
-  if(ultimo&&hard){try{const v=JSON.parse(localStorage.getItem('ninja_escenas_v1'))||{};v['clasicogano']=1;localStorage.setItem('ninja_escenas_v1',JSON.stringify(v));}catch(e){}}
+  if(ultimo&&hard){try{const v=JSON.parse(localStorage.getItem('ninja_escenas_v1'))||{};v['clasicogano:'+(localStorage.getItem('ninja_escenas_jugando')||'local')]=1;localStorage.setItem('ninja_escenas_v1',JSON.stringify(v));}catch(e){}}
   setTimeout(()=>{
     $('rK').textContent=(hard?'FASE DIFÍCIL · ':'FASE FÁCIL · ')+'NIVEL '+(S.idx+1);$('rT').textContent=ultimo&&hard?'¡Campeón del Torneo!':'¡Nivel superado!';
     $('rS').innerHTML=[1,2,3].map(n=>'<img src="'+ART2.estOro+'" class="'+(n<=est?'':'off')+'" style="animation-delay:'+(n*.25)+'s" alt="★">').join('');fin3(true,est);medallas(est);repaso();$('rA').textContent=S.ok+'/'+S.L.qs;$('rP').textContent=S.puntos.toLocaleString();$('rV').textContent=S.vidas;

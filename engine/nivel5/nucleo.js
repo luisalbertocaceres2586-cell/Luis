@@ -284,7 +284,7 @@
       for (let i = 0; i < L_hints.length; i++) { const hh = L_hints[i]; if (!W._hint[i] && Math.hypot(p.x - hh.x, p.z - hh.z) < hh.r && Math.abs(p.y - (hh.y == null ? p.y : hh.y)) < 8) { W._hint[i] = 1; emit('hint', hh.m); } }
       const gl = W.PL.find(q => q.goal);
       if (!W.over && p.on === gl && Math.abs(h - H(W.portal.x, W.portal.z)) < 1.8) {
-        if (W.orbs >= 3) { W.over = true; emit('win'); try{const v=JSON.parse(localStorage.getItem('ninja_escenas_v1'))||{};v['giratoriogano']=1;localStorage.setItem('ninja_escenas_v1',JSON.stringify(v));}catch(e){} } else if (t - W._orbMsg > 3) { W._orbMsg = t; emit('faltanOrbes', 3 - W.orbs); }
+        if (W.orbs >= 3) { W.over = true; emit('win'); try{const v=JSON.parse(localStorage.getItem('ninja_escenas_v1'))||{};v['giratoriogano:'+(localStorage.getItem('ninja_escenas_jugando')||'local')]=1;localStorage.setItem('ninja_escenas_v1',JSON.stringify(v));}catch(e){} } else if (t - W._orbMsg > 3) { W._orbMsg = t; emit('faltanOrbes', 3 - W.orbs); }
       }
     }
     function bossHit(n) {
