@@ -54,10 +54,10 @@
     fantasma: { a: 'fantasma_a',         b: 'fantasma_b',         atk: 'fantasma_c',                                                         alto: 1.1, flota: true },
     gigante:  { a: 'gigante_camina_a',   b: 'gigante_camina_b',   atk: 'gigante_ataca',   hit: 'gigante_herido',  die: 'gigante_derrota',  alto: 1.7 },
     golem:    { a: 'golem_camina',       b: 'golem_camina',       atk: 'golem_ataca',                              die: 'golem_derrota',    alto: 1.6 },
-    sello:    { cam: 'oni_portasello_cam_', camN: 10, a: 'oni_portasello_camina', b: 'oni_portasello_camina', atk: 'oni_portasello_ataca',                                          alto: 1.15 },
-    tambor:   { cam: 'oni_tambor_cam_', camN: 10, a: 'oni_tambor_camina',     b: 'oni_tambor_camina',     atk: 'oni_tambor_ataca',                                              alto: 1.15 },
-    tanuki:   { cam: 'tanuki_niebla_cam_', camN: 10, a: 'tanuki_niebla_camina',  b: 'tanuki_niebla_camina',  atk: 'tanuki_niebla_ataca',                                           alto: 1.15 },
-    kappa:    { cam: 'kappa_cascada_cam_', camN: 10, a: 'kappa_cascada_camina',  b: 'kappa_cascada_camina',  atk: 'kappa_cascada_ataca',                                           alto: 1.12 },
+    sello:    { cam: 'oni_portasello_cam_', camN: 10, camEsc: 1.055, a: 'oni_portasello_camina', b: 'oni_portasello_camina', atk: 'oni_portasello_ataca',                                          alto: 1.15 },
+    tambor:   { cam: 'oni_tambor_cam_', camN: 10, camEsc: 1.04, a: 'oni_tambor_camina',     b: 'oni_tambor_camina',     atk: 'oni_tambor_ataca',                                              alto: 1.15 },
+    tanuki:   { cam: 'tanuki_niebla_cam_', camN: 10, camEsc: 1.085, a: 'tanuki_niebla_camina',  b: 'tanuki_niebla_camina',  atk: 'tanuki_niebla_ataca',                                           alto: 1.15 },
+    kappa:    { cam: 'kappa_cascada_cam_', camN: 10, camEsc: 1.105, a: 'kappa_cascada_camina',  b: 'kappa_cascada_camina',  atk: 'kappa_cascada_ataca',                                           alto: 1.12 },
     jefe:     { a: 'jefe_entrada',       b: 'jefe_ataca',         atk: 'jefe_barrido',    hit: 'jefe_furia',      die: 'jefe_derrota',     alto: 2.2 }
   };
   const FLIP = ['kitsune_hechizo', 'kitsune_vuela', 'sombra_tajo'];

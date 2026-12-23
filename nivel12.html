@@ -127,7 +127,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}:focu
 <script src="engine/nivel1/perfiles.js?v=8"></script>
 <script src="engine/nivel12/logica.js?v=3"></script>
 <script src="engine/nivel12/arte.js?v=2"></script>
-<script src="engine/nivel12/visual.js?v=2"></script>
+<script src="engine/nivel12/visual.js?v=3"></script>
 <script src="engine/nivel12/ambiente.js?v=2"></script>
 <script>
 (function(){'use strict';
@@ -273,11 +273,11 @@ function dibujarEne(e,X,Y,c){const v=V.ENE_ARTE[e.tipo],al=v.alto*c,ex=X+(e.x+(e
  sombra(ex,yb,c*0.6*v.alto/1.12*(v.flota?0.7:1));
  if(e.tipo==='jefe'&&e.hp<e.hpMax*0.5){cx.fillStyle='rgba(255,60,20,'+(0.2+0.12*Math.sin(reloj*8))+')';cx.beginPath();cx.ellipse(ex,yb-al*0.45,al*0.5,al*0.62,0,0,7);cx.fill();}
  let a=v.a;if(e.tipo==='jefe'&&e.hp<e.hpMax*0.5)a='jefe_furia';
- const paso=Math.floor(reloj*3.5+e.id)%2?v.b:a;let nm=e.hit>0&&v.hit?v.hit:e.atk>0&&v.atk?v.atk:paso,ref=v.a;const flash=e.hit>0.13&&'filter' in cx;
+ const paso=Math.floor(reloj*3.5+e.id)%2?v.b:a;let alc=al,nm=e.hit>0&&v.hit?v.hit:e.atk>0&&v.atk?v.atk:paso,ref=v.a;const flash=e.hit>0.13&&'filter' in cx;
  if(v.cam&&nm===paso&&e.tipo!=='jefe'){/* ciclo de caminar de 10 cuadros: se detiene si el Oni está congelado o aturdido; el ritmo sigue su velocidad */
   const mov=!(P.hielo[e.fila]>0||e.atonto>0);e._at=(e._at===undefined?e.id*0.37:e._at)+(mov?Math.max(0,Math.min(0.1,reloj-(e._rl===undefined?reloj:e._rl))):0);e._rl=reloj;
-  const fps=Math.max(6,Math.min(11,L.ENE[e.tipo].v*40));nm=v.cam+('0'+(1+Math.floor(e._at*fps)%v.camN)).slice(-2);ref=v.cam+'01';}
- if(flash)cx.filter='brightness(2) saturate(.4)';const ok=spr(nm,ref,ex,yb+bob,al,V.FLIP.indexOf(nm)>=0);if(flash)cx.filter='none';
+  const fps=Math.max(6,Math.min(11,L.ENE[e.tipo].v*40));nm=v.cam+('0'+(1+Math.floor(e._at*fps)%v.camN)).slice(-2);ref=v.cam+'01';alc=al*(v.camEsc||1);}
+ if(flash)cx.filter='brightness(2) saturate(.4)';const ok=spr(nm,ref,ex,yb+bob,alc,V.FLIP.indexOf(nm)>=0);if(flash)cx.filter='none';
  if(!ok)emoji('👹',ex,yb-al*0.5,al*0.7);
  if(P.hielo[e.fila]>0){cx.fillStyle='rgba(150,225,255,.35)';cx.beginPath();cx.ellipse(ex,yb-al*0.45,al*0.32,al*0.5,0,0,7);cx.fill();}
  if(e.sello){const sb=yb-al*0.98-c*0.06+Math.sin(reloj*3+e.id)*c*0.03;spr('sello_escudo_runas','sello_escudo_runas',ex,sb,c*0.56);cx.font='900 '+Math.round(c*0.3)+'px "Trebuchet MS",sans-serif';cx.textAlign='center';cx.textBaseline='middle';cx.fillStyle='#ffe9a8';cx.strokeStyle='#2a0a4a';cx.lineWidth=3;cx.strokeText('?',ex,sb-c*0.28);cx.fillText('?',ex,sb-c*0.28);}
