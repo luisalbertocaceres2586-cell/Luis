@@ -41,6 +41,7 @@
       if (e.dice) { const c = core.cx; c.save(); c.font = '20px Lilita One,Inter,sans-serif'; c.textAlign = 'center'; c.lineWidth = 5; c.strokeStyle = '#2a0b45'; c.fillStyle = '#f3dcff'; c.strokeText(e.dice, x, e.y - (e.z || 0) - 165); c.fillText(e.dice, x, e.y - (e.z || 0) - 165); c.restore(); }
       return true;
     }
+    if (e.kind === 'oni') return oni(e, s, x);
     const k = PIEL[e.kind]; if (!k) return false; const A = ANIM[k];
     if (!img[k].width) return false;
     if (!e.vivo) {   // derrota animada antes de desaparecer
@@ -58,6 +59,34 @@
     else { e.faseAnt = null; i = Math.floor(e.x / 16); i = ((e.dir < 0 ? -i : i) % lista.length + lista.length) % lista.length; }   // paso según distancia: sin patinar
     const dir = A.alerta && lista === A.alerta ? (s.h.x > e.x ? 1 : -1) : e.dir || 1;
     return cuadro(k, lista[i], x, e.y + 6, dir, e.inv > 0 ? .5 : 1);
+  }
+
+  // ---------- jefe: Oni Kurogane ----------
+  // [cuadros, fps, repetir]
+  const ONI = {
+    intro: [R(1, 0, 9), 4], andar: [R(2, 0, 9).concat(R(3, 0, 9)), 0, 1], aviso: [R(4, 0, 3), 6], carga: [R(4, 4, 7), 14, 1],
+    mazo: [R(5, 0, 9), 6], cansado: [L('4:8 6:0 6:1 6:2 6:3 6:4 6:6 6:7 6:8 6:9'), 7], furia: [R(7, 0, 9), 6], cae: [L('6:4 6:2 6:3 6:6 6:5'), 3]
+  };
+  function oni(e, s, x) {
+    if (!img.oni.width) return false;
+    if (!e.vivo) {
+      if (e.finS !== s) { e.finS = s; e.fin = s.t; }
+      const t = s.t - e.fin, a = ONI.cae; if (t < 3.2) cuadro('oni', a[0][Math.min(a[0].length - 1, Math.floor(t * a[1]))], x, e.y + 8, e.dir || -1, 3.2 - t);
+      return true;
+    }
+    const nombre = ONI[e.estado] ? e.estado : 'andar';
+    if (e.estAnt !== nombre || e.estS !== s) { e.estAnt = nombre; e.estS = s; e.estT = s.t; }
+    const a = ONI[nombre], n = a[0].length;
+    let i = nombre === 'andar' ? Math.floor(Math.abs(e.x) / 11) : Math.floor((s.t - e.estT) * a[1]);
+    i = a[2] ? i % n : Math.min(i, n - 1);
+    const herido = e.inv > 0, c = core.cx;
+    if (e.estado === 'aviso' || (e.estado === 'mazo' && !e.golpeo)) {   // aviso claro para los niños
+      c.save(); c.fillStyle = '#ff5a5a'; c.font = '46px Lilita One,Inter,sans-serif'; c.textAlign = 'center'; c.fillText(e.estado === 'mazo' ? '¡Salta!' : '!', x, e.y - 265);
+      if (e.estado === 'mazo') { c.globalAlpha = .3; c.beginPath(); c.ellipse(x, G, 250, 14, 0, 0, 6.283); c.fill(); }
+      c.restore();
+    }
+    cuadro('oni', herido ? (e.inv > .3 ? '6:4' : '6:3') : a[0][i], x, e.y + 8, e.dir || -1, 1);
+    return true;
   }
 
   // ---------- Akari ----------
@@ -96,6 +125,7 @@
     e.quieto = Math.abs(h.vx) < 20 ? e.quieto + dt : 0;
     if (e.z > 0 || e.vz > 0) { e.z = Math.max(0, e.z + e.vz * dt); e.vz = e.z ? e.vz - 1500 * dt : 0; }
     if (d > 1300) { e.vivo = false; return; }
+    if (core.jefeActivo) { e.vivo = false; return; }   // la pelea final es solo del Oni
     e.caja = core.rect(e.x - 30, e.y - e.z - 120, 60, 120);
     const libre = !['llegar', 'irse', 'dano', 'mareo', 'caida'].includes(e.a);
 

@@ -87,20 +87,26 @@
   // ---------- jefe: Oni rojo ----------
   function actualizarJefe(e, dt, hb) {
     const s = S(), h = s.h, el = s.N.elem.find(q => q.t === 'jefe'); if (!el) return;
-    if (el.estado === 0) { if (h.x > el.x0 + 180 && h.x < el.x1) { el.estado = 1; cerrar(['jL', 'jR']); e.estado = 'camina'; e.t = 2; core.jefeActivo = true; s.aviso = { t: 3, s: '¡EL ONI ROJO!' }; } return; }
+    if (el.estado === 0) { if (h.x > el.x0 + 180 && h.x < el.x1) { el.estado = 1; cerrar(['jL', 'jR']); e.estado = 'intro'; e.t = 2.6; e.furia = false; e.turno = 0; core.jefeActivo = true; s.aviso = { t: 3, s: '¡ONI KUROGANE!' }; } return; }
     if (el.estado === 2) return;
     e.inv = Math.max(0, (e.inv || 0) - dt); e.t -= dt; const dx = h.x - e.x; e.dir = dx > 0 ? 1 : -1;
-    if (e.estado === 'camina') { e.x += e.dir * 100 * dt; if (e.t <= 0) { e.estado = 'aviso'; e.t = .75; } }
+    if (e.estado === 'intro') { if (e.t <= 0) { e.estado = 'camina'; e.t = 2; } return; }
+    if (e.hp <= e.hpMax / 2 && !e.furia) { e.furia = true; e.estado = 'furia'; e.t = 1.8; s.aviso = { t: 2, s: '¡El Oni está furioso!' }; s.shake = .4; }
+    if (e.estado === 'furia') { if (e.t <= 0) { e.estado = 'camina'; e.t = 1.2; } }
+    else if (e.estado === 'camina') { e.x += e.dir * (e.furia ? 130 : 100) * dt; if (e.t <= 0) { e.turno = (e.turno || 0) + 1; if (e.turno % 2) { e.estado = 'aviso'; e.t = .75; } else { e.estado = 'mazo'; e.t = 1.7; e.golpeo = false; } } }
+    else if (e.estado === 'mazo') {   // golpe de mazo: la onda solo alcanza a quien esté en el suelo, así que se esquiva saltando
+      if (!e.golpeo && e.t <= .75) { e.golpeo = true; s.shake = .35; core.chispas(e.x + e.dir * 90, G - 20, 30, '#c77dff'); if (window.N1toq) [-220, 0, 220].forEach(d => N1toq.toque(e.x + d, G - 90)); if (h.inv <= 0 && h.y >= G - 20 && Math.abs(h.x - e.x) < 250) core.danio('oni', h.x > e.x ? 1 : -1, 1); }
+      if (e.t <= 0) { e.estado = 'cansado'; e.t = 1.6; } }
     else if (e.estado === 'aviso') { if (e.t <= 0) { e.estado = 'carga'; e.t = .85; e.cdir = e.dir; } }
     else if (e.estado === 'carga') { e.x += e.cdir * 620 * dt; if (e.t <= 0) { e.estado = 'cansado'; e.t = 1.1; } }
     else if (e.estado === 'cansado') { if (e.t <= 0) { e.estado = 'camina'; e.t = 2 + Math.random(); } }
     e.x = clamp(e.x, el.x0 + 80, el.x1 - 80); e.caja = rect(e.x - 60, e.y - 170, 120, 170);
     const via = golpeado(e, hb, { caja: e.caja, pisable: true });
-    if (via && e.inv <= 0) { e.hp -= via === 'tajo' ? 1 : 1; e.inv = .55; core.chispas(e.x, e.y - 100, 18, '#ffd54a'); core.texto(e.x, e.y - 190, '-1', '#ffd54a'); s.shake = .15; if (via === 'pisa') { h.vy = -700; } if (core.alGolpear) core.alGolpear(via, e); e.x += (e.estado === 'cansado' ? 0 : 0); if (e.hp <= 0) { terminarJefe(e, el); return; } }
+    if (via && e.inv <= 0 && e.estado !== 'furia') { e.hp -= via === 'tajo' ? 1 : 1; e.inv = .55; core.chispas(e.x, e.y - 100, 18, '#ffd54a'); core.texto(e.x, e.y - 190, '-1', '#ffd54a'); s.shake = .15; if (via === 'pisa') { h.vy = -700; } if (core.alGolpear) core.alGolpear(via, e); e.x += (e.estado === 'cansado' ? 0 : 0); if (e.hp <= 0) { terminarJefe(e, el); return; } }
     if (h.inv <= 0 && cruza(hb, e.caja) && !via) core.danio('oni', dx > 0 ? 1 : -1, e.estado === 'carga' ? 2 : 1);
   }
   function terminarJefe(e, el) {
-    const s = S(); e.vivo = false; el.estado = 2; core.jefeActivo = false; abrir(['jL', 'jR']); core.chispas(e.x, e.y - 100, 50, '#ffd54a'); s.aviso = { t: 3, s: '¡DERROTASTE AL ONI ROJO!' }; s.shake = .4; if (window.N1hab) N1hab.sello(2, 'JEFE');
+    const s = S(); e.vivo = false; el.estado = 2; core.jefeActivo = false; abrir(['jL', 'jR']); core.chispas(e.x, e.y - 100, 50, '#ffd54a'); s.aviso = { t: 3, s: '¡LIBERASTE AL ONI KUROGANE!' }; s.shake = .4; if (window.N1hab) N1hab.sello(2, 'JEFE');
     for (let i = 0; i < 6; i++) s.items.push({ x: e.x - 100 + i * 40, y: G - 60, tipo: 'pergamino', tomado: false }); s.items.push({ x: e.x, y: G - 90, tipo: 'onigiri', tomado: false }); s.items.push({ x: e.x + 60, y: G - 90, tipo: 'onigiri', tomado: false });
   }
   function cerrar(ids) { S().N.muros.forEach(m => { if (ids.indexOf(m.id) >= 0) m.abierta = false; }); }
