@@ -7,12 +7,14 @@
   Object.keys(DATA).forEach(k => { img[k] = new Image(); img[k].src = 'assets/nivel1/villanos/' + DATA[k].atlas; });
   const R = (h, a, b) => Array.from({ length: b - a + 1 }, (_, i) => h + ':' + (a + i));
   const L = (...x) => x.join(' ').split(' ');
+  /** @type {any} */
   const ANIM = {
     brote: { andar: R(1, 0, 9), alerta: L('2:0 2:1 2:2 2:1'), muere: L('2:7 2:8 2:8 2:9') },
     zorro: { andar: R(6, 0, 4), aviso: L('6:5 7:0 7:1 6:6 7:2'), carga: L('6:7 7:3 7:4 7:5 6:8'), cd: L('6:9'), muere: L('7:6 7:7 7:8 7:9') },
     lancero: { andar: R(3, 0, 9), aviso: L('4:0 4:1 4:2 5:0 5:1 5:2'), carga: L('4:3 4:4 4:5 4:6 5:3 5:4 5:5 5:6'), cd: L('4:7 5:7'), muere: L('4:8 5:8 4:9 5:9') }
   };
   // Akari: [cuadros, fps, repetir]
+  /** @type {any} */
   const AK = {
     llegar: [L('10:29 9:42 10:28 10:26 9:32'), 7], saludo: [L('10:0 10:1 10:2 10:3 9:0'), 4], burla: [L('10:4 10:3 9:1 10:4'), 4, 1],
     enojo: [L('10:5 10:6 10:8 10:5'), 5], sorpresa: [L('10:6 10:7'), 6, 1], dormir: [L('10:9'), 1, 1], acecho: [L('9:2 9:25 10:16 10:17'), 3, 1],
@@ -63,6 +65,7 @@
 
   // ---------- jefe: Oni Kurogane ----------
   // [cuadros, fps, repetir]
+  /** @type {any} */
   const ONI = {
     intro: [R(1, 0, 9), 4], andar: [R(2, 0, 9).concat(R(3, 0, 9)), 0, 1], aviso: [R(4, 0, 3), 6], carga: [R(4, 4, 7), 14, 1],
     mazo: [R(5, 0, 9), 6], cansado: [L('4:8 6:0 6:1 6:2 6:3 6:4 6:6 6:7 6:8 6:9'), 7], furia: [R(7, 0, 9), 6], cae: [L('6:4 6:2 6:3 6:6 6:5'), 3]

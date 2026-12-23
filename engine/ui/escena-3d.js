@@ -21,6 +21,7 @@ const css=`#esc .e3{position:absolute;inset:0;overflow:hidden;perspective-origin
 @media (prefers-reduced-motion:reduce){#esc .e3 i{display:none}#esc.temblor .e3{animation:none}}`;
 const cam=(x,y,z,d,p,g)=>({x,y,z,d,p,g});
 /* [desde, hasta, segundos, clases, quién, texto, villano] */
+/** @type {any[]} */
 const TOMAS=[
  [cam(0,500,-600,1100,-28,0),cam(0,230,-400,500,-6,0),4,'','','En el Bosque de Bambú, las tablas brillaban en paz…',0],
  [cam(0,170,100,250,-3,0),cam(0,170,-550,0,0,0),3.6,'','','Cada farol guardaba un resultado.',0],
