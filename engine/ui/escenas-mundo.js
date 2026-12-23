@@ -48,6 +48,17 @@ const SON={narra:()=>son([330,247],'sine',.22,.12),villano:()=>son([196,185,147]
   heroe:()=>son([523,659,784],'triangle',.09,.13),gana:()=>son([523,659,784,1047],'triangle',.13,.15)};
 const de=p=>':'+((p&&p.id)||'local');
 const vistas=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{};}catch(e){return{};}};
+/* voz del navegador (sin archivos). Si no hay voz, la escena avanza por tiempo como antes */
+const tts=window.speechSynthesis;
+const vozEs=()=>{const v=tts.getVoices().filter(x=>/^es/i.test(x.lang));
+  for(const l of ['es[-_]CO','es[-_]US','es[-_]MX','es[-_]419']){const m=v.find(x=>new RegExp(l,'i').test(x.lang));if(m)return m;}return v[0];};
+function decir(texto,tono,ritmo,alTerminar){
+  if(!tts||mudo())return false;
+  try{tts.cancel();const u=new SpeechSynthesisUtterance(texto.replace(/[«»…]/g,' '));const v=vozEs();
+    if(v){u.voice=v;u.lang=v.lang;}else u.lang='es-US';u.pitch=tono;u.rate=ritmo;u.onend=alTerminar;tts.speak(u);return true;}catch(e){return false;}
+}
+const callar=()=>{try{if(tts)tts.cancel();}catch(e){}};
+if(tts){tts.getVoices();addEventListener('pointerdown',()=>{try{tts.speak(new SpeechSynthesisUtterance(''));}catch(e){}},{once:true,capture:true});}
 function escena(id,fase,perfil,luego){
   const m=M[id],marca=id+fase+de(perfil),v=vistas();
   if(!m||v[marca])return luego&&luego();
@@ -63,12 +74,15 @@ function escena(id,fase,perfil,luego){
   [hi(0),hi(1),hi(2),vi('03_senala'),vi('07_asustado')].forEach(s=>{new Image().src=s;});
   document.body.appendChild(e);
   let i=0,t,listo=false;const q=s=>e.querySelector(s);
-  const fin=()=>{if(listo)return;listo=true;clearTimeout(t);removeEventListener('keydown',tecla,true);e.remove();cerrar=null;if(luego)luego();};
-  const paso=()=>{clearTimeout(t);const p=pasos[i++];if(!p)return fin();
+  const fin=()=>{if(listo)return;listo=true;clearTimeout(t);callar();removeEventListener('keydown',tecla,true);e.remove();cerrar=null;if(luego)luego();};
+  const paso=()=>{clearTimeout(t);callar();const p=pasos[i++];if(!p)return fin();
     e.className=p[0];
     const habla=p[1]==='Rey del Caos'?'.v':p[1]?'.h':'';
     ['.h','.v'].forEach(c=>{q(c).classList.toggle('habla',c===habla);q(c).classList.toggle('calla',!!habla&&c!==habla);});
-    (fase==='despues'&&i===1?SON.gana:habla==='.v'?SON.villano:habla?SON.heroe:SON.narra)();q('.h').src=p[3];q('.v').src=p[4];q('.d').innerHTML=(p[1]?'<b>'+p[1]+'</b>':'')+p[2]+'<small>Toca para seguir ▸</small>';t=setTimeout(paso,Math.max(3600,p[2].length*95));};
+    (fase==='despues'&&i===1?SON.gana:habla==='.v'?SON.villano:habla?SON.heroe:SON.narra)();q('.h').src=p[3];q('.v').src=p[4];q('.d').innerHTML=(p[1]?'<b>'+p[1]+'</b>':'')+p[2]+'<small>Toca para seguir ▸</small>';const n=i,dur=Math.max(3600,p[2].length*95),[tono,ritmo]=habla==='.v'?[.6,.9]:habla?[h[0]==='Antarez'?1.1:1.4,1]:[1,.95];
+    /* con voz: espera a que termine; el tope cubre celulares que no avisan el final */
+    const voz=decir(p[2],tono,ritmo,()=>{if(!listo&&n===i){clearTimeout(t);t=setTimeout(paso,900);}});
+    t=setTimeout(paso,voz?dur+3500:dur);};
   const tecla=k=>{k.stopImmediatePropagation();k.preventDefault();if(k.repeat)return;if(k.key==='Escape')fin();else if(k.key==='Enter'||k.key==='ArrowRight')paso();};
   addEventListener('keydown',tecla,true);
   e.addEventListener('click',paso);q('button').addEventListener('click',ev=>{ev.stopPropagation();fin();});
