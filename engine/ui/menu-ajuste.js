@@ -3,12 +3,12 @@
   'use strict';
   function iniciar(){
     var m=document.getElementById('m26');if(!m)return;
-    var abajo=m.querySelector('.m26-bottom'),pend=0,ultimo='';
+    var abajo=/** @type {HTMLElement} */(m.querySelector('.m26-bottom')),pend=0,ultimo='';
     function sobra(){return abajo.offsetTop+abajo.offsetHeight-m.clientHeight;}
     function ajustar(){
       pend=0;if(!abajo||!m.clientHeight)return;
       m.style.removeProperty('--hh');
-      var lienzo=m.querySelector('.m26-hero.on canvas')||m.querySelector('.m26-hero canvas');
+      var lienzo=/** @type {HTMLElement} */(m.querySelector('.m26-hero.on canvas')||m.querySelector('.m26-hero canvas'));
       if(!lienzo)return;
       var h=lienzo.offsetHeight;
       for(var i=0;i<4&&sobra()>0&&h>90;i++){h=Math.max(90,h-sobra()-2);m.style.setProperty('--hh',h+'px','important');}
