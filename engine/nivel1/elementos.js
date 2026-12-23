@@ -33,7 +33,7 @@
     const s = S(), h = s.h; if (!e.vivo) return; if (e.kind === 'akari') { window.N1villanos.akari(e, dt, hb, golpeado); return; } if (Math.abs(e.x - h.x) > 1500 && e.kind !== 'oni') return;
     const dx = h.x - e.x; e.inv = Math.max(0, (e.inv || 0) - dt);
     switch (e.kind) {
-      case 'ninja': case 'arana': e.x += e.vx * dt; if (e.x < e.min || e.x > e.max) e.vx = -e.vx; e.dir = e.vx > 0 ? 1 : -1; e.caja = e.kind === 'ninja' ? rect(e.x - 30, e.y - 97, 60, 97) : rect(e.x - 26, e.y - 84, 52, 84); break;
+      case 'ninja': case 'arana': if (e.kind === 'ninja' && window.N1villanos && N1villanos.brote(e, dt)) break; e.x += e.vx * dt; if (e.x < e.min || e.x > e.max) e.vx = -e.vx; e.dir = e.vx > 0 ? 1 : -1; e.caja = e.kind === 'ninja' ? rect(e.x - 30, e.y - 97, 60, 97) : rect(e.x - 26, e.y - 84, 52, 84); break;
       case 'ninjaAtk': case 'lancero': case 'serpiente': {
         const P = EMB[e.kind]; e.t = (e.t || 0) + dt; e.dir = e.dir || 1;
         if (e.fase === 'carga') { e.x += e.dir * (e.chargeSpeed || P[2]) * dt; e.f -= dt; if (e.f <= 0) { e.fase = 'cd'; e.f = P[4]; } }
@@ -354,7 +354,7 @@
     if (window.N1ret) window.N1ret.hud(c, caja);
     if (window.N1extra) window.N1extra.hud(c, caja);
     const s = S(); const o = s.enemigos.find(q => q.kind === 'oni' && q.vivo);
-    if (core.jefeActivo && o) { caja(W / 2 - 220, H - 60, 440, 32, 10, 'rgba(10,4,30,.7)', '#ff5a3a'); c.fillStyle = '#ff3a3a'; c.fillRect(W / 2 - 214, H - 54, 428 * clamp(o.hp / o.hpMax, 0, 1), 20); c.font = '14px Lilita One,Inter,sans-serif'; c.fillStyle = '#fff'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('ONI ROJO', W / 2, H - 44); }
+    if (core.jefeActivo && o) { caja(W / 2 - 220, 92, 440, 32, 10, 'rgba(10,4,30,.7)', '#ff5a3a'); c.fillStyle = '#ff3a3a'; c.fillRect(W / 2 - 214, 98, 428 * clamp(o.hp / o.hpMax, 0, 1), 20); c.font = '14px Lilita One,Inter,sans-serif'; c.fillStyle = '#fff'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('ONI KUROGANE', W / 2, 108); }
     const em = s.N.elem.find(t => t.t === 'emb' && t.estado === 1); if (em) { caja(W / 2 - 110, 100, 220, 34, 10, 'rgba(10,4,30,.75)', '#ff9a3a'); c.font = '15px Lilita One,Inter,sans-serif'; c.fillStyle = '#ffe27a'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('GRUPO ' + (em.ola + 1) + '/' + em.olas.length + ' · quedan ' + s.enemigos.filter(q => q.emb === em && q.vivo).length, W / 2, 117); }
   };
 })();

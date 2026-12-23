@@ -9,7 +9,7 @@
   const L = (...x) => x.join(' ').split(' ');
   /** @type {any} */
   const ANIM = {
-    brote: { andar: R(1, 0, 9), alerta: L('2:0 2:1 2:2 2:1'), muere: L('2:7 2:8 2:8 2:9') },
+    brote: { andar: R(1, 0, 9), alerta: L('2:0 2:1 2:2 2:1'), aviso: L('2:1 2:2'), salto: L('2:3 2:4 2:5 2:6'), cd: L('2:6 2:0'), muere: L('2:7 2:8 2:8 2:9') },
     zorro: { andar: R(6, 0, 4), aviso: L('6:5 7:0 7:1 6:6 7:2'), carga: L('6:7 7:3 7:4 7:5 6:8'), cd: L('6:9'), muere: L('7:6 7:7 7:8 7:9') },
     lancero: { andar: R(3, 0, 9), aviso: L('4:0 4:1 4:2 5:0 5:1 5:2'), carga: L('4:3 4:4 4:5 4:6 5:3 5:4 5:5 5:6'), cd: L('4:7 5:7'), muere: L('4:8 5:8 4:9 5:9') }
   };
@@ -60,7 +60,26 @@
     } else if (A.alerta && Math.abs(e.x - s.h.x) < 170) { lista = A.alerta; i = Math.floor(s.t * 6) % lista.length; }
     else { e.faseAnt = null; i = Math.floor(e.x / 16); i = ((e.dir < 0 ? -i : i) % lista.length + lista.length) % lista.length; }   // paso según distancia: sin patinar
     const dir = A.alerta && lista === A.alerta ? (s.h.x > e.x ? 1 : -1) : e.dir || 1;
-    return cuadro(k, lista[i], x, e.y + 6, dir, e.inv > 0 ? .5 : 1);
+    if (e.fase === 'aviso' && k === 'brote') { const c = core.cx; c.save(); c.fillStyle = '#ff5a5a'; c.font = '34px Lilita One,Inter,sans-serif'; c.textAlign = 'center'; c.fillText('!', x, e.y - 140); c.restore(); }
+    return cuadro(k, lista[i], x, e.y + 6 - (k === 'brote' ? e.z || 0 : 0), dir, e.inv > 0 ? .5 : 1);
+  }
+
+  /** Ninja Brote: avisa, salta con tajo y descansa. true = hoy no patrulla. */
+  function brote(e, dt) {
+    const h = S().h, dx = h.x - e.x; dt = Math.min(dt, .05); e.espera = Math.max(0, (e.espera || 0) - dt);
+    if (!e.fase) {
+      if (e.espera || Math.abs(dx) > 190 || Math.abs(dx) < 60 || Math.abs(h.y - e.y) > 50) return false;
+      e.fase = 'aviso'; e.f = .7; e.dir = dx > 0 ? 1 : -1;
+    }
+    e.f -= dt; let alto = 0;
+    if (e.fase === 'aviso') { if (e.f <= 0) { e.fase = 'salto'; e.f = .45; } }
+    else if (e.fase === 'salto') {
+      e.x = Math.max(e.min, Math.min(e.max, e.x + e.dir * 260 * dt));
+      alto = Math.sin(Math.PI * (1 - Math.max(0, e.f) / .45)) * 55;
+      if (e.f <= 0) { e.fase = 'cd'; e.f = .7; }
+    } else if (e.f <= 0) { e.fase = null; e.espera = 2.5; }
+    e.z = alto; e.caja = core.rect(e.x - 30, e.y - 97 - alto, 60, 97);
+    return true;
   }
 
   // ---------- jefe: Oni Kurogane ----------
@@ -175,5 +194,5 @@
     const e = s.enemigos.find(q => q.kind === 'akari' && q.vivo);
     if (e && Math.abs(e.x - x) < 60 && y > e.y - e.z - 150 && y < e.y && ['saludo', 'acecho', 'caminar', 'muro'].includes(e.a)) poner(e, 'sorpresa', .8, '¡Eh, no me toques!');
   }
-  root.N1villanos = { dibujar, akari, toque, vigilar };
+  root.N1villanos = { brote, dibujar, akari, toque, vigilar };
 })(window);
