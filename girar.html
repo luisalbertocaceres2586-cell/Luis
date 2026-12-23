@@ -1,0 +1,17 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Jugar en horizontal</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#0b0426}iframe{position:fixed;left:0;top:0;border:0;transform-origin:0 0}</style></head><body>
+<iframe id="j" title="Juego" allow="fullscreen; autoplay"></iframe>
+<script>
+/* Muestra un nivel acostado aunque el teléfono no pueda girar (iPhone o candado de rotación): el nivel va en un marco girado 90°. */
+(function(){
+  var u=new URLSearchParams(location.search).get('u')||'nivel1.html';
+  if(!/^nivel[0-9a-z-]*\.html(\?[^#]*)?$/i.test(u))u='nivel1.html';
+  var f=document.getElementById('j');
+  function ajustar(){var w=innerWidth,h=innerHeight,v=h>w;f.style.width=(v?h:w)+'px';f.style.height=(v?w:h)+'px';f.style.transform=v?'translateX('+w+'px) rotate(90deg)':'none';}
+  addEventListener('resize',ajustar);ajustar();
+  f.addEventListener('load',function(){try{var l=f.contentWindow.location;if(l.href==='about:blank')return;
+    if(!/\/nivel[^\/]*\.html$/i.test(l.pathname))location.replace(l.href);else f.contentWindow.focus();}catch(e){}});
+  f.src=u;
+})();
+</script></body></html>

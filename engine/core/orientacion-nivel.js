@@ -7,6 +7,7 @@
 (function () {
   'use strict';
   if (typeof document === 'undefined' || typeof setInterval !== 'function' || typeof screen === 'undefined') return;
+  var girar = !!(document.currentScript && document.currentScript.hasAttribute('data-girar'));
   var modo = (document.currentScript && document.currentScript.getAttribute('data-modo')) === 'portrait' ? 'portrait' : 'landscape';
 
   function iniciar() {
@@ -29,10 +30,12 @@
     var av = document.createElement('div'); av.id = 'giraAviso';
     av.innerHTML = '<div class="gt"></div><h2>GIRA TU TELÉFONO</h2><p>Este nivel se juega en horizontal para que tengas más espacio.</p>' +
       (O.iOS ? '<p style="font-size:13px">En iPhone: apaga el candado de rotación en el Centro de control.</p>' : '<button type="button" class="auto">🔄 GIRAR AUTOMÁTICAMENTE</button>') +
+      (girar && window.top === window ? '<button type="button" class="hz">📱 JUGAR EN HORIZONTAL AQUÍ</button>' : '') +
       '<button type="button" class="asi">Jugar así de todos modos</button>';
     function montar() {
       document.body.appendChild(av);
       var a = av.querySelector('.auto'); if (a) a.onclick = function () { O.forzar('landscape'); };
+      var z = av.querySelector('.hz'); if (z) z.onclick = function () { location.replace('girar.html?u=' + encodeURIComponent(location.pathname.split('/').pop() + location.search)); };
       av.querySelector('.asi').onclick = function () { O.aceptarAsi(true); };
     }
     if (document.body) montar(); else document.addEventListener('DOMContentLoaded', montar);
