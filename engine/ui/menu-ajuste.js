@@ -1,6 +1,10 @@
 /* Portada: encoge a la heroína lo justo para que JUGAR y la barra inferior quepan en pantalla. */
 (function(){
   'use strict';
+  /* horizontal en celular: botones de al menos 44 px para dedos de niño */
+  var css=document.createElement('style');
+  css.textContent='@media (orientation:landscape) and (max-height:500px) and (pointer:coarse){#m26 .m26-dock button{min-width:44px!important;min-height:44px!important}#m26 .m26-dock{gap:4px!important}#S0 #pfChip{margin-left:6px!important;padding-right:10px!important}#S0 #pfChip .pf-tx b{white-space:normal!important;font-size:12px!important;line-height:1.1!important;letter-spacing:.02em!important;max-width:96px}}';
+  document.head.appendChild(css);
   function iniciar(){
     var m=document.getElementById('m26');if(!m)return;
     var abajo=/** @type {HTMLElement} */(m.querySelector('.m26-bottom')),pend=0,ultimo='';
