@@ -66,22 +66,25 @@ function escena(id,fase,perfil,luego){
   const h=H[perfil&&perfil.avatar==='kage'?'kage':'sakura'];
   const hi=i=>h[1]+h[2][i]+'.webp',vi=n=>V+n+'.webp';
   /* [clases, quién, texto, pose héroe, pose villano] */
-  const pasos=fase==='antes'
+  const en3d=id==='senda'&&fase==='antes'&&!!window.Escena3D;
+  let pasos=fase==='antes'
     ?[['gris','',m[4]+' perdió su color…',hi(0),vi('02_rie_colmillos')],['gris cv','Rey del Caos',m[5],hi(0),vi('02_rie_colmillos')],['gris cv ch',h[0],m[6],hi(1),vi('03_senala')]]
     :[['cv ch',h[0],'¡Lo logramos! ¡'+m[4]+' vuelve a brillar!',hi(2),vi('07_asustado')],['cv ch','Rey del Caos','¡Nooo! ¡Mi hechizo!',hi(2),vi('07_asustado')]];
   const e=document.createElement('div');e.id='esc';e.className=fase==='antes'?'gris':'gris cv ch';
   e.innerHTML=`<div class="w" style="background:linear-gradient(${m[1]},${m[2]} 75%)"><div class="m" style="background-image:url(${A}environment/backgrounds/themes/montanas_${m[0]}.${m[0]==='water'||m[0]==='lava'?'png':'webp'})"></div><div class="s" style="background:${m[3]}"></div></div><img class="h" alt="${h[0]}"><img class="v" alt="Rey del Caos"><div class="d" aria-live="polite"></div><button type="button">Saltar</button>`;
-  [hi(0),hi(1),hi(2),vi('03_senala'),vi('07_asustado')].forEach(s=>{new Image().src=s;});
+  let tres=null;
+  if(en3d){e.querySelector('.w').remove();e.querySelectorAll('img').forEach(x=>x.remove());tres=window.Escena3D.crear(e,n=>h[1]+n+'.webp',vi);pasos=window.Escena3D.pasos(h[0]);}
+  [hi(0),hi(1),hi(2),vi('03_senala'),vi('07_asustado'),vi('06_invoca_brazos_arriba')].forEach(s=>{new Image().src=s;});
   document.body.appendChild(e);
   let i=0,t,listo=false;const q=s=>e.querySelector(s);
   const fin=()=>{if(listo)return;listo=true;clearTimeout(t);callar();removeEventListener('keydown',tecla,true);e.remove();cerrar=null;if(luego)luego();};
   const paso=()=>{clearTimeout(t);callar();const p=pasos[i++];if(!p)return fin();
-    e.className=p[0];
+    e.className='';void e.offsetWidth;e.className=p[0];if(tres)tres.toma(i-1);
     const habla=p[1]==='Rey del Caos'?'.v':p[1]?'.h':'';
-    ['.h','.v'].forEach(c=>{q(c).classList.toggle('habla',c===habla);q(c).classList.toggle('calla',!!habla&&c!==habla);});
-    (fase==='despues'&&i===1?SON.gana:habla==='.v'?SON.villano:habla?SON.heroe:SON.narra)();q('.h').src=p[3];q('.v').src=p[4];q('.d').innerHTML=(p[1]?'<b>'+p[1]+'</b>':'')+p[2]+'<small>Toca para seguir ▸</small>';const n=i,dur=Math.max(3600,p[2].length*95),[tono,ritmo]=habla==='.v'?[.6,.9]:habla?[h[0]==='Antarez'?1.1:1.4,1]:[1,.95];
+    if(!tres)['.h','.v'].forEach(c=>{q(c).classList.toggle('habla',c===habla);q(c).classList.toggle('calla',!!habla&&c!==habla);});
+    if(p[2])(fase==='despues'&&i===1?SON.gana:habla==='.v'?SON.villano:habla?SON.heroe:SON.narra)();if(!tres){q('.h').src=p[3];q('.v').src=p[4];}q('.d').innerHTML=(p[1]?'<b>'+p[1]+'</b>':'')+p[2]+'<small>Toca para seguir ▸</small>';q('.d').style.display=p[2]?'':'none';const n=i,dur=tres?Math.max(p[3],p[2].length*95):Math.max(3600,p[2].length*95),[tono,ritmo]=habla==='.v'?[.6,.9]:habla?[h[0]==='Antarez'?1.1:1.4,1]:[1,.95];
     /* con voz: espera a que termine; el tope cubre celulares que no avisan el final */
-    const voz=decir(p[2],tono,ritmo,()=>{if(!listo&&n===i){clearTimeout(t);t=setTimeout(paso,900);}});
+    const voz=!!p[2]&&decir(p[2],tono,ritmo,()=>{if(!listo&&n===i){clearTimeout(t);t=setTimeout(paso,900);}});
     t=setTimeout(paso,voz?dur+3500:dur);};
   const tecla=k=>{k.stopImmediatePropagation();k.preventDefault();if(k.repeat)return;if(k.key==='Escape')fin();else if(k.key==='Enter'||k.key==='ArrowRight')paso();};
   addEventListener('keydown',tecla,true);
