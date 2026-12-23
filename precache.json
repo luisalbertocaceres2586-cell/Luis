@@ -1,6 +1,6 @@
 {
  "_nota": "Generado por tools/generar_precache.js (lo hace solo GitHub al publicar). No editar a mano.",
- "v": "2f28b9bef2",
+ "v": "157e4f41db",
  "mb": 120.4,
  "codigo": [
   "eliminar-cuenta.html",
@@ -120,6 +120,7 @@
   "engine/ui/descarga-offline.js",
   "engine/ui/escena-2026.css",
   "engine/ui/escena-2026.js",
+  "engine/ui/escena-3d.js",
   "engine/ui/escenas-mundo.js",
   "engine/ui/fuentes.css",
   "engine/ui/fuentes.js",
@@ -4270,6 +4271,7 @@
     "engine/ui/descarga-offline.js",
     "engine/ui/escena-2026.css",
     "engine/ui/escena-2026.js",
+    "engine/ui/escena-3d.js",
     "engine/ui/escenas-mundo.js",
     "engine/ui/fuentes.css",
     "engine/ui/fuentes.js",
@@ -4972,6 +4974,9 @@
     "assets/logo-ninja-x/logo_completo.webp",
     "assets/logo-ninja-x/ninja.webp",
     "assets/logo-ninja-x/pergamino.webp",
+    "assets/nivel1/diorama/lejos_a.webp",
+    "assets/nivel1/diorama/lejos_b.webp",
+    "assets/nivel1/diorama/medio_a.webp",
     "assets/nivel1/enemigos/guardia_piedra.webp",
     "assets/nivel1/enemigos/ninja_sombra.webp",
     "assets/nivel1/enemigos/tengu_cuervo.webp",
@@ -5098,7 +5103,7 @@
     "assets/ui/hud/iconos/cabeza_ninja.webp",
     "assets/ui/sakura-lanza-chrome.gif"
    ],
-   "mb": 24.4
+   "mb": 25
   },
   "nivel1-3d": {
    "codigo": [
@@ -5364,9 +5369,6 @@
     "assets/nivel1/destruccion/valla_bambu/valla_bambu_08.webp",
     "assets/nivel1/destruccion/valla_bambu/valla_bambu_09.webp",
     "assets/nivel1/destruccion/valla_bambu/valla_bambu_10.webp",
-    "assets/nivel1/diorama/lejos_a.webp",
-    "assets/nivel1/diorama/lejos_b.webp",
-    "assets/nivel1/diorama/medio_a.webp",
     "assets/nivel1/diorama/medio_b.webp",
     "assets/nivel1/diorama/medio_c.webp",
     "assets/nivel1/enemigos/arana_colgante.webp",
@@ -5533,7 +5535,7 @@
     "assets/nivel1/terreno_extra/suelo_otonal.webp",
     "assets/nivel1/terreno_extra/tronco_caido.webp"
    ],
-   "mb": 17.4
+   "mb": 16.8
   },
   "nivel1": {
    "codigo": [
@@ -5852,9 +5854,6 @@
     "assets/nivel1/destruccion/valla_bambu/valla_bambu_08.webp",
     "assets/nivel1/destruccion/valla_bambu/valla_bambu_09.webp",
     "assets/nivel1/destruccion/valla_bambu/valla_bambu_10.webp",
-    "assets/nivel1/diorama/lejos_a.webp",
-    "assets/nivel1/diorama/lejos_b.webp",
-    "assets/nivel1/diorama/medio_a.webp",
     "assets/nivel1/diorama/medio_b.webp",
     "assets/nivel1/diorama/medio_c.webp",
     "assets/nivel1/enemigos/arana_colgante.webp",
@@ -6080,7 +6079,7 @@
     "assets/ui/hud/retratos/sakura_normal.webp",
     "assets/ui/hud/retratos/sakura_radiante.webp"
    ],
-   "mb": 21
+   "mb": 20.4
   },
   "nivel10": {
    "codigo": [
