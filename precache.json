@@ -1,6 +1,6 @@
 {
  "_nota": "Generado por tools/generar_precache.js (lo hace solo GitHub al publicar). No editar a mano.",
- "v": "157e4f41db",
+ "v": "9b3c83135f",
  "mb": 120.4,
  "codigo": [
   "eliminar-cuenta.html",
@@ -176,6 +176,7 @@
   "engine/vendor/phaser.min.js",
   "engine/vendor/three.min.js",
   "engine/villain-boss.js",
+  "girar.html",
   "index.html",
   "manifest.json",
   "mundos.html",
@@ -7191,6 +7192,7 @@
     "eliminar-cuenta.html",
     "engine/core/banco-arte.js",
     "engine/nivel1/diorama3d.js",
+    "girar.html",
     "mundos.html",
     "offline.html",
     "privacidad.html",
