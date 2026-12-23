@@ -1,7 +1,7 @@
 {
  "_nota": "Generado por tools/generar_precache.js (lo hace solo GitHub al publicar). No editar a mano.",
- "v": "9b3c83135f",
- "mb": 120.4,
+ "v": "07435d84e2",
+ "mb": 117.9,
  "codigo": [
   "eliminar-cuenta.html",
   "engine/combate/jefe-cinematica.js",
@@ -5104,7 +5104,7 @@
     "assets/ui/hud/iconos/cabeza_ninja.webp",
     "assets/ui/sakura-lanza-chrome.gif"
    ],
-   "mb": 25
+   "mb": 24.4
   },
   "nivel1-3d": {
    "codigo": [
@@ -5536,7 +5536,7 @@
     "assets/nivel1/terreno_extra/suelo_otonal.webp",
     "assets/nivel1/terreno_extra/tronco_caido.webp"
    ],
-   "mb": 16.8
+   "mb": 16.4
   },
   "nivel1": {
    "codigo": [
@@ -6080,7 +6080,7 @@
     "assets/ui/hud/retratos/sakura_normal.webp",
     "assets/ui/hud/retratos/sakura_radiante.webp"
    ],
-   "mb": 20.4
+   "mb": 19.9
   },
   "nivel10": {
    "codigo": [
@@ -6142,7 +6142,7 @@
     "assets/nivel7/ui/estrellas/estrella_oro.webp",
     "assets/nivel7/ui/hud/corazon.webp"
    ],
-   "mb": 4.6
+   "mb": 4.5
   },
   "nivel11": {
    "codigo": [
@@ -6429,7 +6429,7 @@
     "assets/nivel12/trampas/sierra.png",
     "assets/nivel12/trampas/trampa_pinchos.webp"
    ],
-   "mb": 12.6
+   "mb": 12
   },
   "nivel2": {
    "codigo": [
@@ -6715,7 +6715,7 @@
     "assets/nivel2/vehiculos/vagoneta_sakura_salto_v2.webp",
     "assets/nivel2/vehiculos/vagoneta_sakura_victoria_v2.webp"
    ],
-   "mb": 10.8
+   "mb": 10.6
   },
   "nivel3": {
    "codigo": [
@@ -7081,7 +7081,7 @@
     "assets/nivel7/ui/marcos/marco_noche.png",
     "assets/ui/habilidades/estrella_llena.webp"
    ],
-   "mb": 5.8
+   "mb": 5.5
   },
   "nivel8": {
    "codigo": [
@@ -7163,7 +7163,7 @@
     "assets/nivel8/obstaculos/sello_numerado_liberado.webp",
     "assets/nivel8/obstaculos/sello_numerado_liberado_sin_numero.png"
    ],
-   "mb": 6.6
+   "mb": 6.5
   },
   "nivel9": {
    "codigo": [
@@ -7865,7 +7865,7 @@
     "assets/ui/select/antarez_2.webp",
     "assets/ui/select/antarez_3.webp"
    ],
-   "mb": 26.5
+   "mb": 26.4
   }
  }
 }
