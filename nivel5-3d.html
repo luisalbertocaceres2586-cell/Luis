@@ -31,6 +31,8 @@ canvas{display:block;width:100%;height:100%}
 @media (pointer:coarse){#tc{display:flex}}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 </style><script src="engine/core/orientacion-nivel.js?v=2" data-girar></script>
+<style>/* celular acostado: nada cortado y letra legible */
+@media (max-height:520px){#ini{justify-content:flex-start!important;overflow-y:auto;touch-action:pan-y;gap:8px!important;padding:8px 14px 16px!important;box-sizing:border-box}#ini>*{flex-shrink:0}#ini h1{font-size:28px!important;max-width:none!important}#ini .mundo{font-size:12px}#ini #msg{order:3;font-size:14px;max-width:70ch!important}#ini #dif,#ini #go{order:1}}</style>
 </head><body>
 <div id="vig"></div>
 <div id="hud"><div class="l"><span id="hp">❤❤❤</span><span>Pergaminos <b id="c">0</b>/<span id="t">0</span></span><span>Orbes <b id="o">0</b>/3</span></div><div><span id="vw">Vista 1/4</span><a href="index.html?mundos=1" id="vm" onclick="try{sessionStorage.setItem('ninja_abrir_mundos','1');}catch(e){}">Mundos</a></div></div>
