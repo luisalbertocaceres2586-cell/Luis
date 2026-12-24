@@ -812,10 +812,10 @@
         for (let l = 0; l < 3; l++) {
           const pl = GPLACA[g.amb] || GPLACA.dunas, ah = gAlto(g) * pkL(l), nx = x + pl[0] * ah, ny = laneY(g.x, l) + 4 - pl[1] * ah, mia = g.res && g.lane === l, corr = g.res && l === g.corr, txt = String(g.q.ops[l]);
           const col = !g.res ? '#fff' : (mia ? (g.ok ? '#d6ffe4' : '#ffd0d0') : corr ? '#d6ffe4' : '#a79fc4');
-          cx.globalAlpha = alfa * (g.tach === l && !g.res ? .35 : 1); T(txt, nx, ny + 9, txt.length > 2 ? 21 : 26, col, 'center', 6); cx.globalAlpha = 1;
+          cx.globalAlpha = alfa * (g.tach === l && !g.res ? .35 : 1); T(txt, nx, ny + 12, txt.length > 2 ? 29 : 36, col, 'center', 6); cx.globalAlpha = 1;
         }
         // rótulo sobre la puerta más alta: así ninguna puerta ni número lo tapa; el color es el del carril donde vas
-        if (!g.res && dx < 420 && g.x > S.d) T('TU RESPUESTA ▸ ' + String(g.q.ops[S.lane]), x, laneY(g.x, 0) - 136, 15, COL[S.lane], 'center', 4);
+        if (!g.res && dx < 420 && g.x > S.d) T('TU RESPUESTA ▸ ' + String(g.q.ops[S.lane]), x, laneY(g.x, 0) - 140, 22, COL[S.lane], 'center', 4);
       });
     }
     function obsSprite(ob, x, y) {
@@ -993,22 +993,22 @@
       // pregunta
       const g = S.fase === 'puente' ? null : siguienteGate();
       if (g) {
-        const sc = 1 + S.qpop * .35, w = 360, h = 70; cx.save(); cx.translate(W / 2, 12 + h / 2); cx.scale(sc, sc);
+        const sc = 1 + S.qpop * .35, w = 390, h = 78; cx.save(); cx.translate(W / 2, 12 + h / 2); cx.scale(sc, sc);
         caja(-w / 2, -h / 2, w, h, 16, 'rgba(12,6,34,.86)', '#ffe27a', 3);
         const lbl = S.fase === 'tut' ? 'PREGUNTA DE PRÁCTICA' : S.jefe ? 'JEFE · GOLPE ' + Math.min(S.jefe.max, S.jefe.max - S.jefe.hp + 1) + ' DE ' + S.jefe.max : 'PREGUNTA ' + Math.min(S.respondidas + 1, CONFIG.RONDAS) + ' DE ' + CONFIG.RONDAS;
-        T(lbl, 0, -h / 2 + 18, 12, '#b9a8ff', 'center'); T(g.q.txt, 0, 22, 38, '#ffe27a', 'center', 5); cx.restore();
+        T(lbl, 0, -h / 2 + 20, 15, '#b9a8ff', 'center'); T(g.q.txt, 0, 29, 48, '#ffe27a', 'center', 5); cx.restore();
       }
       // carteles de carril (izquierda, alineados con cada carril; también se pueden tocar)
       S.chips = [];
       if (g) {
         const cam = S.d - X_H, lc = clamp(S.lane, 0, 2);
         for (let l = 0; l < 3; l++) {
-          const act = l === lc, w = act ? 92 : 80, h = act ? 54 : 44, cy = laneY(cam + 52, l) - 26, x0 = 8;
+          const act = l === lc, w = act ? 112 : 98, h = act ? 68 : 56, cy = laneY(cam + 52, l) - 26, x0 = 8;
           S.chips.push({ l, x: x0, y: cy - h / 2, w, h });
           cx.save(); cx.globalAlpha = g.tach === l ? .3 : act ? 1 : .8;
           if (act) { cx.shadowColor = COL[l]; cx.shadowBlur = 18; }
           if (!xx('dibCartel', cx, x0, cy - h / 2, w, h, act, COL[l])) caja(x0, cy - h / 2, w, h, 14, act ? COL[l] : 'rgba(14,8,36,.82)', act ? '#fff' : COL[l], act ? 4 : 3); cx.shadowBlur = 0;
-          T(String(g.q.ops[l]), x0 + w / 2, cy + (act ? 11 : 9), act ? 32 : 26, act ? '#2a1030' : '#fff', 'center');
+          T(String(g.q.ops[l]), x0 + w / 2, cy + (act ? 15 : 12), act ? 44 : 36, act ? '#2a1030' : '#fff', 'center');
           if (g.tach === l) { cx.strokeStyle = '#ff5a5a'; cx.lineWidth = 5; cx.beginPath(); cx.moveTo(x0 + 10, cy - 14); cx.lineTo(x0 + w - 10, cy + 14); cx.moveTo(x0 + w - 10, cy - 14); cx.lineTo(x0 + 10, cy + 14); cx.stroke(); }
           cx.restore();
           if (act) { cx.fillStyle = '#fff'; cx.beginPath(); cx.moveTo(x0 + w + 4, cy - 9); cx.lineTo(x0 + w + 18, cy); cx.lineTo(x0 + w + 4, cy + 9); cx.fill(); }
