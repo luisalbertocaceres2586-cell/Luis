@@ -109,8 +109,8 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 @keyframes tiembla{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
 .fb{min-height:3.4em;font-size:clamp(14px,3.4vw,17px);line-height:1.4;margin:4px 0}
 .fb b{color:var(--gold)}
-#tuto{position:fixed;z-index:6;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 14px;border-radius:16px;background:#0e1a3af2;border:2px solid var(--gold);font-weight:800;font-size:clamp(13px,3.3vw,17px);text-align:center;box-shadow:0 6px 24px #000a}
-#tuto button{font-size:12px;padding:5px 10px;border-radius:10px;border:1px solid #ffffff66;background:#ffffff1f}
+#tuto{pointer-events:none;width:max-content;max-width:min(92vw,440px);box-sizing:border-box;position:fixed;z-index:6;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 14px;border-radius:16px;background:#0e1a3af2;border:2px solid var(--gold);font-weight:800;font-size:clamp(13px,3.3vw,17px);text-align:center;box-shadow:0 6px 24px #000a}
+#tuto button{pointer-events:auto;font-size:12px;padding:5px 10px;border-radius:10px;border:1px solid #ffffff66;background:#ffffff1f}
 #cartel{display:none}.cartel{position:relative;width:118px;height:131px;margin:-4px auto 4px;background:center/contain no-repeat}.cartel b{position:absolute;left:52%;top:42%;transform:translate(-50%,-50%);font-size:29px;font-weight:900;color:#2a1b12;text-shadow:0 1px 0 #fff7}
 #toast{position:fixed;left:50%;top:24%;transform:translateX(-50%);z-index:15;padding:9px 18px;border-radius:14px;background:#0e1a3ae6;border:1.5px solid #ffc247aa;font-weight:800;font-size:clamp(14px,3.4vw,18px);opacity:0;pointer-events:none;transition:opacity .25s;text-align:center;max-width:90vw}
 #toast.on{opacity:1}
@@ -663,7 +663,7 @@ function abrirMisiones(){
 /* ======================== Tutorial breve (solo el primer subnivel) ======================== */
 const TUTO_K='ninja_n8_tuto',TT=['Arrastra el dedo hacia ATRÁS desde abajo y suelta para lanzar','¡Junta 3 del mismo color! Sigue la guía dorada','Toca el botón de la derecha para CAMBIAR de burbuja. ¡Listo, ninja!'];
 let tuto=null;
-function tutoMostrar(){const d=$('tuto');if(!tuto){d.classList.add('oculto');return;}d.classList.remove('oculto');$('tutoT').textContent=TT[tuto.paso];$('tutoI').style.display=tuto.paso===0?'block':'none';d.style.cssText='left:'+LAY.bx+'px;width:'+9*LAY.u+'px;top:'+(LAY.by+LAY.u*5.6)+'px';
+function tutoMostrar(){const d=$('tuto');if(!tuto){d.classList.add('oculto');return;}d.classList.remove('oculto');$('tutoT').textContent=TT[tuto.paso];$('tutoI').style.display=tuto.paso===0?'block':'none';d.style.cssText='left:'+LAY.bx+'px;width:'+Math.max(9*LAY.u,Math.min(innerWidth*.92,380))+'px;'+(innerHeight<=520?'top:auto;bottom:6px':'top:'+(LAY.by+LAY.u*5.6)+'px');
  if(tuto.paso===1){hintAng=L.mejorTiro(E).ang;hintT=3;}}
 function tutoAvanza(ev){if(!tuto)return;const p=tuto.paso;if(p===0&&ev==='tiro')tuto.paso=1;else if(p===1&&ev==='pop')tuto.paso=2;else if(p===2&&ev==='cambio'){tutoFin();return;}else return;tutoMostrar();}
 function tutoFin(){tuto=null;try{localStorage.setItem(TUTO_K,'1');}catch(e){}tutoMostrar();}

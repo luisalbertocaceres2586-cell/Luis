@@ -151,7 +151,7 @@
           const b = P.body, s = { P, img: null, txt: null };
           s.img = this.add.image(b.position.x, b.position.y, P.img).setDepth(P.slot >= 0 ? 6 : 4);
           const rot = P.rot || 0; if (rot) s.img.setDisplaySize(P.h, P.w); else s.img.setDisplaySize(P.w, P.h);
-          if (P.slot >= 0) { s.img.setDisplaySize(P.w + 16, P.h + 18); s.txt = this.add.text(b.position.x, b.position.y, String(P.valor), { fontFamily: 'Lilita One, Trebuchet MS, Verdana, sans-serif', fontSize: '38px', color: '#4a2400', stroke: '#fff0c8', strokeThickness: 5 }).setOrigin(0.5).setDepth(7); }
+          if (P.slot >= 0) { s.img.setDisplaySize(P.w + 16, P.h + 18); s.txt = this.add.text(b.position.x, b.position.y, String(P.valor), { fontFamily: 'Lilita One, Trebuchet MS, Verdana, sans-serif', fontSize: '50px', color: '#4a2400', stroke: '#fff0c8', strokeThickness: 5 }).setOrigin(0.5).setDepth(7); }
           if (P.guardia) s.img.setDepth(5);
           this.sp.push(s); return s;
         }
