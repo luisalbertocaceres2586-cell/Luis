@@ -62,7 +62,8 @@ function installSakura(h,M,X){
   }
   images.forEach(img=>{
     const done=()=>{if(--left===0)activate();};
-    if(img.complete){if(!img.naturalWidth)failed=true;done();}
+    /* complete sin tamaño = todavía en la cola de carga, no es un fallo: se espera load/error */
+    if(img.complete&&img.naturalWidth)done();
     else{img.addEventListener('load',done,{once:true});img.addEventListener('error',()=>{failed=true;done();},{once:true});}
   });
 }
