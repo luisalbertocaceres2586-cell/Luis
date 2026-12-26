@@ -1,6 +1,6 @@
 {
  "_nota": "Generado por tools/generar_precache.js (lo hace solo GitHub al publicar). No editar a mano.",
- "v": "a4f756e15b",
+ "v": "8fdd402631",
  "mb": 118,
  "codigo": [
   "eliminar-cuenta.html",
@@ -4992,6 +4992,7 @@
     "assets/nivel1/enemigos_extra/rana_gigante.webp",
     "assets/nivel1/enemigos_extra/serpiente_cueva.webp",
     "assets/nivel1/enemigos_extra/zorro_fuego.webp",
+    "assets/nivel1/villanos/villanos-datos.js",
     "assets/nivel2/enemigos/escorpion_walk_00.webp",
     "assets/nivel2/enemigos/escorpion_walk_01.webp",
     "assets/nivel2/enemigos/escorpion_walk_02.webp",
@@ -6026,7 +6027,6 @@
     "assets/nivel1/terreno_extra/suelo_bosque_lajas.webp",
     "assets/nivel1/terreno_extra/suelo_otonal.webp",
     "assets/nivel1/terreno_extra/tronco_caido.webp",
-    "assets/nivel1/villanos/villanos-datos.js",
     "assets/nivel2/ambientes/fondo_mina.jpg",
     "assets/nivel3/arte/mundos/pano_bambu_loop.jpg",
     "assets/nivel4/botones/boton_derecha.webp",
