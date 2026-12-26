@@ -401,6 +401,7 @@
     { let ob = 0; if (h.suelo && h.pisando && h.pisando.tipo === 'plat' && h.pisando.p._pf) ob = clamp(Math.atan(pendiente(h.pisando.p, h.x)) * .9, -.42, .42);   // el cuerpo sigue la inclinación de las tablas
       h.incl = (h.incl || 0) + (ob - (h.incl || 0)) * Math.min(1, dt * 14); if (Math.abs(h.incl) < .002) h.incl = 0; }
     if (window.FisicaVisual) { if (!S.fv) S.fv = FisicaVisual.nuevo(); const ev = FisicaVisual.paso(S.fv, dt, { suelo: h.suelo, vy: h.vy, vyImpacto: vyPre, vx: h.vx, vmax: 340, vref: 1000 }); if (ev && ev.tipo === 'aterriza' && ev.f > .3 && window.N1sfx) N1sfx.aterriza(ev.f); if (ev && ev.tipo === 'aterriza' && ev.f > .45) chispas(h.x, h.y, 3 + Math.round(5 * ev.f), '#c8b48a'); else if (ev && ev.tipo === 'despega') chispas(h.x, h.y, 3, '#c8b48a'); }
+    if (h.suelo && S.dirPrev && h.dir !== S.dirPrev) chispas(h.x, h.y, 5, '#c8b48a'); S.dirPrev = h.dir;   // polvo al frenar y girar
     S.polvoT = (S.polvoT || 0) - dt; if (S.polvoT <= 0 && h.suelo && Math.abs(h.vx) > 150 && h.aturdido <= 0) { S.polvoT = .11; S.part.push({ x: h.x - h.dir * 16, y: h.y - 2, vx: -h.dir * (20 + Math.random() * 50), vy: -(25 + Math.random() * 60), t: .22 + Math.random() * .22, col: S.nivel2 ? '#e0c08a' : S.mezcla > .5 ? '#8fa3b8' : '#c8b48a', r: 2 + Math.random() * 2.5 }); }
     if (h.y > H + 160) { if (h.vida > 1) { h.vida--; texto(h.x, 300, '-1 ♥', '#ff6b6b'); S.shake = .3; reaparecer(); } else { h.vida = 0; h.muerto = .4; } return; }
 
@@ -868,6 +869,11 @@
     if (st.name !== name) { st.name = name; st.start = now; }
     const count = anim.frames.length;
     let idx = progress === undefined ? Math.floor((now - st.start) * anim.fps) : Math.floor(Math.max(0, Math.min(.999999, progress)) * count);
+    // correr/caminar: el paso sigue la velocidad real (sin «patinar» los pies al arrancar o frenar)
+    if (progress === undefined && (name === 'walk' || name === 'run')) {
+      const paso = Math.max(0, Math.min(.05, now - (st.ult == null ? now : st.ult))), k = Math.max(.55, Math.min(1.25, Math.abs(h.vx) / (name === 'walk' ? 140 : 340)));
+      st.fase = (st.fase || 0) + paso * anim.fps * k; st.ult = now; idx = Math.floor(st.fase);
+    } else st.ult = now;
     if (anim.loop) idx %= count; else idx = Math.min(count - 1, idx);
     const f = anim.frames[idx]; if (!f) return; const im = img[f.file]; if (!im) return;
     // los fotogramas de lanzar kunai y tajo abajo salen de otra hoja (pose en cuclillas dibujada ~23 % más chica); ×1.3 iguala el tamaño de su cabeza con el de correr
