@@ -13,3 +13,7 @@
 /* en pantallas táctiles no se habla de ratón ni de teclado */
 @media (hover:none) and (pointer:coarse){.mw-pie{display:none}}
 @media (min-width:900px) and (min-height:640px){#S0 #introTitle{scale:1.2;transform-origin:top center}}
+/* preguntas y retos del Nivel 1: que se lean de lejos */
+.n1Panel .n1Card h2{font-size:clamp(17px,4.4vmin,24px)}
+.n1Panel .n1Card p{font-size:clamp(16px,4.2vmin,22px);line-height:1.45;color:#fff}
+.n1Panel .n1Op{font-size:clamp(15px,3.8vmin,19px)}

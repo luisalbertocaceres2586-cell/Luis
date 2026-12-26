@@ -145,26 +145,27 @@
   // =====================================================================================================
   const PUENTE = {
     titulo: '🌉 MESA DE ARMADO · PUENTE DE BAMBÚ',
-    ayuda: 'El abismo mide {u} tramos. Toca las cañas de abajo para armar el puente: tiene que medir EXACTAMENTE {u}. Toca una caña puesta para quitarla.',
-    init(s, r) { s.u = r.u; s.piezas = r.piezas; s.usadas = []; const suma = r.piezas.reduce((a, v) => a + v, 0); s.cell = Math.max(30, Math.min(54, Math.floor((CW - 90) / r.u), Math.floor((2 * (CW - 90) * .9 - 16 * r.piezas.length) / suma))); s.caj = []; },
+    ayuda: 'Arma un puente que mida justo {u}. Toca las cañas. Para quitar una, tócala arriba.',
+    init(s, r) { s.u = r.u; s.piezas = r.piezas; s.usadas = []; const suma = r.piezas.reduce((a, v) => a + v, 0); s.cell = Math.max(30, Math.min(54, Math.floor((CW - 90) / r.u), Math.floor((2 * (CW - 90) * .9 - 16 * r.piezas.length) / suma))); const filas = c => r.piezas.reduce((q, v) => { const w = v * c; if (q.x + w > CW - 30) { q.x = 36; q.n++; } q.x += w + 16; return q; }, { x: 36, n: 1 }).n; while (s.cell > 24 && filas(s.cell) > 2) s.cell--; s.caj = []; },
     suma(s) { return s.usadas.reduce((a, i) => a + s.piezas[i], 0); },
     pintar(g, s, t) {
-      fondo(g); const cell = s.cell, x0 = Math.round((CW - s.u * cell) / 2), yS = 118, suma = this.suma(s);
-      pared(g, 0, 150, x0 - 8, 70); pared(g, x0 + s.u * cell + 8, 150, CW - (x0 + s.u * cell + 8), 70);
-      g.fillStyle = 'rgba(5,2,20,.6)'; g.fillRect(x0 - 8, 150, s.u * cell + 16, 70);
-      g.save(); g.setLineDash([6, 5]); g.strokeStyle = 'rgba(255,226,122,.55)'; g.lineWidth = 2; for (let i = 0; i < s.u; i++) g.strokeRect(x0 + i * cell + 2, yS, cell - 4, 44); g.restore();
+      fondo(g); const cell = s.cell, x0 = Math.round((CW - s.u * cell) / 2), yS = 134, H = 58, suma = this.suma(s), ok = suma === s.u, pasado = suma > s.u;
+      texto(g, 'El puente debe medir ' + s.u, CW / 2, 42, 34, '#ffffff');
+      const cuenta = s.usadas.length ? s.usadas.map(i => s.piezas[i]).join(' + ') + ' = ' + suma : 'Llevas 0';
+      texto(g, cuenta + (ok ? '  ¡Justo!' : pasado ? '  (sobran ' + (suma - s.u) + ')' : '  (faltan ' + (s.u - suma) + ')'), CW / 2, 96, 30, ok ? '#7dff9a' : pasado ? '#ff8a7a' : '#ffe27a');
+      pared(g, 0, 165, x0 - 8, 62); pared(g, x0 + s.u * cell + 8, 165, CW - (x0 + s.u * cell + 8), 62);
+      g.fillStyle = 'rgba(5,2,20,.6)'; g.fillRect(x0 - 8, 165, s.u * cell + 16, 62);
+      g.save(); g.setLineDash([6, 5]); g.strokeStyle = 'rgba(255,226,122,.8)'; g.lineWidth = 2; for (let i = 0; i < s.u; i++) g.strokeRect(x0 + i * cell + 2, yS, cell - 4, H); g.restore();
       let px = x0; s.caj = [];
-      s.usadas.forEach((i, k) => { const v = s.piezas[i], w = v * cell; if (!dibImg(g, MAPA_CANA[v], px + 1, yS, w - 2, 44)) { g.fillStyle = '#6faa3a'; g.fillRect(px + 1, yS, w - 2, 44); } texto(g, String(v), px + w / 2, yS + 22, 20, '#fff'); s.caj.push({ x: px, y: yS, w, h: 44, tipo: 'puesta', k }); px += w; });
-      const ok = suma === s.u, pasado = suma > s.u;
-      texto(g, ok ? '¡Justo! ' + suma + ' de ' + s.u : pasado ? 'Te pasaste por ' + (suma - s.u) : 'Llevas ' + suma + ' de ' + s.u + (suma ? ' · faltan ' + (s.u - suma) : ''), CW / 2, 84, 24, ok ? '#7dff9a' : pasado ? '#ff8a7a' : '#ffe27a');
-      if (ok) { g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = 'rgba(125,255,154,' + (.12 + .08 * Math.sin(t * 6)) + ')'; g.fillRect(x0, yS - 6, s.u * cell, 56); g.restore(); }
-      texto(g, 'Cañas disponibles (el número es su medida)', CW / 2, 246, 15, '#c9b8ff');
-      let tx = 36, ty = 266; s.piezas.forEach((v, i) => {
-        const w = v * cell; if (tx + w > CW - 30) { tx = 36; ty += 54; } const usada = s.usadas.indexOf(i) >= 0;
-        if (!dibImg(g, MAPA_CANA[v], tx, ty, w, 44, usada ? .22 : 1)) { g.fillStyle = usada ? 'rgba(111,170,58,.25)' : '#6faa3a'; g.fillRect(tx, ty, w, 44); }
-        if (!usada) texto(g, String(v), tx + w / 2, ty + 22, 20, '#fff'); else texto(g, '✓', tx + w / 2, ty + 22, 16, 'rgba(255,255,255,.4)');
-        if (s.pista && s.pista.i === i && t < s.pista.hasta && !usada) { g.save(); g.strokeStyle = 'rgba(255,226,122,' + (.55 + .45 * Math.sin(t * 10)) + ')'; g.lineWidth = 4; g.shadowColor = '#ffe27a'; g.shadowBlur = 12; g.strokeRect(tx - 4, ty - 4, w + 8, 52); g.restore(); }
-        s.caj.push({ x: tx, y: ty, w, h: 44, tipo: 'caña', i, usada }); tx += w + 16;
+      s.usadas.forEach((i, k) => { const v = s.piezas[i], w = v * cell; if (!dibImg(g, MAPA_CANA[v], px + 1, yS, w - 2, H)) { g.fillStyle = '#6faa3a'; g.fillRect(px + 1, yS, w - 2, H); } texto(g, String(v), px + w / 2, yS + H / 2, 30, '#fff'); s.caj.push({ x: px, y: yS, w, h: H, tipo: 'puesta', k }); px += w; });
+      if (ok) { g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = 'rgba(125,255,154,' + (.12 + .08 * Math.sin(t * 6)) + ')'; g.fillRect(x0, yS - 6, s.u * cell, H + 12); g.restore(); }
+      texto(g, ok ? 'Ahora toca ¡CRUZAR!' : 'Toca una caña para ponerla', CW / 2, 250, 23, '#e4dbff');
+      let tx = 36, ty = 276; s.piezas.forEach((v, i) => {
+        const w = v * cell; if (tx + w > CW - 30) { tx = 36; ty += H + 12; } const usada = s.usadas.indexOf(i) >= 0;
+        if (!dibImg(g, MAPA_CANA[v], tx, ty, w, H, usada ? .2 : 1)) { g.fillStyle = usada ? 'rgba(111,170,58,.25)' : '#6faa3a'; g.fillRect(tx, ty, w, H); }
+        if (!usada) texto(g, String(v), tx + w / 2, ty + H / 2, 30, '#fff');
+        if (s.pista && s.pista.i === i && t < s.pista.hasta && !usada) { g.save(); g.strokeStyle = 'rgba(255,226,122,' + (.55 + .45 * Math.sin(t * 10)) + ')'; g.lineWidth = 4; g.shadowColor = '#ffe27a'; g.shadowBlur = 12; g.strokeRect(tx - 4, ty - 4, w + 8, H + 8); g.restore(); }
+        s.caj.push({ x: tx, y: ty - 5, w, h: H + 10, tipo: 'caña', i, usada }); tx += w + 16;
       });
     },
     clic(s, x, y) {
@@ -711,7 +712,7 @@
     '#n1RetoPanel .n1Btn.sec{background:linear-gradient(180deg,#27408c,#101c4a);border:2px solid #f2b631;color:#fff;box-shadow:0 3px 0 #5a3a00}#n1RetoPanel .rtPad{display:flex;gap:clamp(3px,.8vw,6px)}' +
     '#n1RetoPanel .rtOk{display:flex;align-items:center;gap:8px;font-size:clamp(14px,2.2vw,18px);box-shadow:0 3px 0 #8a5a00,0 0 18px rgba(255,200,60,.5);animation:rtLat 1.4s ease-in-out infinite}#n1RetoPanel .rtOk img{height:clamp(20px,3.6vw,26px);width:auto}#n1RetoPanel .rtOk[disabled]{animation:none;box-shadow:0 3px 0 #8a5a00}@keyframes rtLat{50%{transform:scale(1.05)}}' +
     '@media (min-height:900px) and (min-width:560px){#n1RetoPanel .rtPad{display:grid;grid-template-columns:repeat(3,auto);align-items:end;justify-items:center}#n1RetoPanel .rtPad .rtIc:nth-child(2){grid-column:2;grid-row:1}#n1RetoPanel .rtPad .rtIc:nth-child(1){grid-column:1;grid-row:2}#n1RetoPanel .rtPad .rtIc:nth-child(3){grid-column:2;grid-row:2}#n1RetoPanel .rtPad .rtIc:nth-child(4){grid-column:3;grid-row:2}}' +
-    '@media (max-height:560px){#n1RetoPanel .rtIc span{display:none}#n1RetoPanel .rtCaja{padding:8px 12px}#n1RetoPanel .rtHeroe{width:34px;height:34px}#n1RetoPanel .rtIcoReto{display:none}#n1RetoPanel .rtCab{margin-bottom:0}#n1RetoPanel .rtCab h2{font-size:11px}#n1RetoPanel .rtMsg{min-height:2.2em;padding:4px 10px;margin:2px 0 4px;font-size:7px}#n1RetoPanel canvas{margin:4px auto;max-height:50vh}#n1RetoPanel .rtIc img{width:36px}#n1RetoPanel .rtIc.an img{width:48px}#n1RetoPanel .rtBtns{margin-top:6px}#n1RetoPanel .rtOk img{height:18px}}@media (prefers-reduced-motion:reduce){#n1RetoPanel .rtOk{animation:none}#n1RetoPanel .rtIc{transition:none}}';
+    '@media (max-height:560px){#n1RetoPanel{padding:4px}#n1RetoPanel .rtCaja{box-sizing:border-box;width:99vw;height:calc(100% - 2px);padding:6px 8px;display:grid;grid-template-columns:minmax(0,1fr) clamp(190px,30%,270px);grid-template-rows:auto minmax(0,1fr) auto;column-gap:8px}#n1RetoPanel .rtCab{grid-column:2;grid-row:1;gap:6px;margin:0}#n1RetoPanel .rtCab h2{font-size:13px;line-height:1.2}#n1RetoPanel .rtHeroe,#n1RetoPanel .rtIcoReto{display:none}#n1RetoPanel .rtMsg{grid-column:2;grid-row:2;align-self:stretch;min-height:0;overflow:auto;margin:4px 0;padding:6px 8px;font-size:clamp(15px,4.4vh,19px);line-height:1.3;color:#fff}#n1RetoPanel .rtMsg::before{display:none}#n1RetoPanel canvas{grid-column:1;grid-row:1/4;margin:0;width:100%;height:100%;min-height:0;max-height:none;background:none;box-shadow:none}#n1RetoPanel .rtBtns{grid-column:2;grid-row:3;margin:0;gap:5px;align-items:center}#n1RetoPanel .rtIc img{width:36px}#n1RetoPanel .rtIc.an img{width:46px}#n1RetoPanel .rtIc span{display:none}#n1RetoPanel .rtIc.rot{margin:0}#n1RetoPanel .rtOk{font-size:15px;padding:9px 12px}#n1RetoPanel .n1Btn.sec{padding:8px 12px}#n1RetoPanel .rtMsg{min-height:96px}#n1RetoPanel .rtBtns .n1Btn{padding:6px 8px;font-size:13px}}';
   function estilos() { if (typeof document !== 'undefined' && !document.getElementById('n1RetCss')) { const e = document.createElement('style'); e.id = 'n1RetCss'; e.textContent = CSS; document.head.appendChild(e); } }
   function decir(t) { if (st) st.msg = t; if (msgEl) msgEl.textContent = t; }
   // Cada botón de la lógica de los retos empieza por un símbolo (◀ ▲ ▼ ▶ ↩ ⟲ 💡 ↻ ✔): aquí se cambia por el botón ilustrado del juego sin tocar esa lógica.
@@ -756,7 +757,7 @@
     el.innerHTML = '<div class="n1Card rtCaja"><div class="rtCab"><span class="rtHeroe"><img class="rtRet" alt=""><img class="rtAro" alt=""></span><h2></h2><span class="rtIcoReto"><img alt=""></span></div><p class="rtMsg" aria-live="polite"></p><canvas width="' + CW + '" height="' + CH + '"></canvas><div class="n1Fila rtBtns"></div></div>'; raiz.appendChild(el);
     precargar(); const ri = el.querySelector('.rtRet'), ra = el.querySelector('.rtAro'); if (ri) ri.src = XM['ret_' + heroeId()]; if (ra) ra.src = XM.medallon;
     tituloEl = el.querySelector('h2'); msgEl = el.querySelector('.rtMsg'); btnsEl = el.querySelector('.rtBtns'); cv = el.querySelector('canvas'); c = cv.getContext('2d'); el.setAttribute('aria-label', tipo.titulo);
-    cv.addEventListener('pointerdown', ev => { ev.preventDefault(); if (!st) return; const rc = cv.getBoundingClientRect(); def.clic(st, (ev.clientX - rc.left) * CW / rc.width, (ev.clientY - rc.top) * CH / rc.height); });
+    cv.addEventListener('pointerdown', ev => { ev.preventDefault(); if (!st) return; const rc = cv.getBoundingClientRect(); const k = Math.min(rc.width / CW, rc.height / CH) || 1; def.clic(st, (ev.clientX - rc.left - (rc.width - CW * k) / 2) / k, (ev.clientY - rc.top - (rc.height - CH * k) / 2) / k); });
     el.addEventListener('pointerdown', ev => ev.stopPropagation());
     P.teclas = {}; if (window.addEventListener) window.addEventListener('keyup', alSoltar, true); montar(r); raf = requestAnimationFrame(bucle);
   };

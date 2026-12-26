@@ -129,6 +129,7 @@
 
     function alBajar(e) {
       if (!ctls.size || (e.pointerType === 'mouse' && e.button !== 0)) return;
+      if (e.target && e.target.closest && e.target.closest('.n1Panel')) return;   // ventanas de reto y preguntas: el toque es suyo, no de los botones ocultos detrás
       const directo = dentroDeControl(e.target);
       if (!directo && !neutro(e.target)) return;                         // menús, pausa, botones de la página: no se tocan
       const geo = geometria(); if (!geo.length) return;
