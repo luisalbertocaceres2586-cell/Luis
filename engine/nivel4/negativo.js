@@ -553,7 +553,7 @@
       g.strokeStyle = c; g.lineWidth = 2; g.setLineDash([6, 5]); g.lineDashOffset = -now * 12; rr(g, -T / 2 + 3, -T / 2 + 3, T - 6, T - 6, 6); g.stroke(); g.setLineDash([]);
       g.globalAlpha = .5; g.lineWidth = 1.2; g.beginPath(); for (let i = -2; i <= 2; i++) { g.moveTo(-T / 2 + 6, i * 11 + 6 * Math.sin(now * 2 + i)); g.lineTo(T / 2 - 6, i * 11 - 8); } g.stroke(); g.globalAlpha = 1;
     }
-    function texto(g, s, x, y, tam, col, borde, alin) { g.font = ''+tam + 'px ' + FUENTE; g.textAlign = alin || 'center'; g.textBaseline = 'middle'; if (borde) { g.lineWidth = Math.max(3, tam / 5); g.strokeStyle = borde; g.lineJoin = 'round'; g.strokeText(s, x, y); } g.fillStyle = col; g.fillText(s, x, y); }
+    function texto(g, s, x, y, tam, col, borde, alin) { if (tam < 30) tam = Math.round(tam * 1.3); g.font = ''+tam + 'px ' + FUENTE; g.textAlign = alin || 'center'; g.textBaseline = 'middle'; if (borde) { g.lineWidth = Math.max(3, tam / 5); g.strokeStyle = borde; g.lineJoin = 'round'; g.strokeText(s, x, y); } g.fillStyle = col; g.fillText(s, x, y); }
     // ───────────────────────── piezas nuevas: caja, llave, puertas, placa, portales gemelos, pinchos móviles ─────────────────────────
     const pisada = (x, y) => (E.hero.x === x && E.hero.y === y) || E.enemigos.some(e => e.x === x && e.y === y) || E.cajas.some(e => e.x === x && e.y === y);
     const placaActiva = () => E.placas.some(p => pisada(p[0], p[1]));
@@ -857,7 +857,7 @@
     }
     /** Pantalla (x, y) del centro de una casilla del mundo, con la sala girada. */
     function pantallaDe(x, y) { const a = V.ang * Math.PI / 180, dx = (x + .5) * T - RS / 2, dy = (y + .5) * T - RS / 2; return [RX + RS / 2 + dx * Math.cos(a) - dy * Math.sin(a), RY + RS / 2 + dx * Math.sin(a) + dy * Math.cos(a)]; }
-    function etiqueta(g, s, x, y, c) { g.font = '13px ' + FUENTE; const w = g.measureText(s).width + 18; g.fillStyle = 'rgba(10,10,30,.88)'; rr(g, x - w / 2, y - 12, w, 24, 12); g.fill(); g.strokeStyle = c; g.lineWidth = 2; g.stroke(); texto(g, s, x, y + 1, 13, '#fff'); }
+    function etiqueta(g, s, x, y, c) { g.font = '18px ' + FUENTE; const w = g.measureText(s).width + 22; g.fillStyle = 'rgba(10,10,30,.88)'; rr(g, x - w / 2, y - 16, w, 32, 14); g.fill(); g.strokeStyle = c; g.lineWidth = 2; g.stroke(); texto(g, s, x, y + 1, 13, '#fff'); }
     /** Capa EN COLOR sobre el tablero (el tablero va en negativo/gris): une cada losa, fantasma y sombra con su pregunta. */
     function capaColor(g, now) {
       g.save(); rr(g, RX, RY, RS, RS, 14); g.clip();
@@ -885,19 +885,20 @@
     }
     /** Cuadro de texto con ajuste de línea, anclado por arriba (abajo = false) o por abajo (abajo = true). */
     function pildora(g, s, yBase, c, tam, abajo) {
+      const base = tam; if (tam < 30) tam = Math.round(tam * 1.3);
       g.font = ''+tam + 'px ' + FUENTE; const mw = RS - 40, pal = s.split(' '), lin = []; let ln = '';
       pal.forEach(p => { const t = ln ? ln + ' ' + p : p; if (g.measureText(t).width > mw - 30 && ln) { lin.push(ln); ln = p; } else ln = t; }); if (ln) lin.push(ln);
       const w = Math.min(mw, Math.max.apply(null, lin.map(l => g.measureText(l).width)) + 30), h = lin.length * (tam + 5) + 12, x = RX + RS / 2 - w / 2, y = abajo ? yBase - h : yBase;
       g.fillStyle = 'rgba(10,10,30,.9)'; rr(g, x, y, w, h, 14); g.fill(); g.strokeStyle = c; g.lineWidth = 2; g.stroke();
-      lin.forEach((l, i) => texto(g, l, RX + RS / 2, y + 6 + (tam + 5) * i + (tam + 5) / 2, tam, '#fff'));
+      lin.forEach((l, i) => texto(g, l, RX + RS / 2, y + 6 + (tam + 5) * i + (tam + 5) / 2, base, '#fff'));
     }
     /** Franja de arriba: la META de ahora. Franja de abajo: lo que toca hacer (guía, pista o consejo). */
     function bandas(g, now) {
       g.save(); rr(g, RX, RY, RS, RS, 14); g.clip();
       const m = meta();
       if (m) {
-        const maxW = RS - 100, pad = m.n ? 82 : 40; let tam = 17; g.font = ''+tam + 'px ' + FUENTE;
-        while (tam > 11 && g.measureText(m.txt).width + pad > maxW) { tam--; g.font = ''+tam + 'px ' + FUENTE; }
+        const maxW = RS - 100, pad = m.n ? 82 : 40; let tam = 20; const px = () => (Math.round(tam * 1.3)) + 'px ' + FUENTE; g.font = px();
+        while (tam > 11 && g.measureText(m.txt).width + pad > maxW) { tam--; g.font = px(); }
         const w = Math.min(maxW, g.measureText(m.txt).width + pad), mid = RX + (RS - 50) / 2, x = mid - w / 2;   // deja libre la esquina del botón «?»
         g.fillStyle = 'rgba(10,10,30,.9)'; rr(g, x, RY + 8, w, 36, 18); g.fill(); g.strokeStyle = m.c; g.lineWidth = 2; g.stroke();
         if (m.n) { insignia(g, x + 22, RY + 26, m.n, m.c, false, 13); texto(g, '🎯 ' + m.txt, x + 42, RY + 27, tam, '#fff', null, 'left'); } else texto(g, '🌀 ' + m.txt, mid, RY + 27, tam, '#fff');
