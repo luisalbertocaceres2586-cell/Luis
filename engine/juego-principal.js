@@ -7793,7 +7793,7 @@ function gameOver(){
 // ── LB ──
 function buildLB(){
   const lb=getLB();const rows=document.getElementById('lbRows');rows.innerHTML='';
-  if(!lb.length){rows.innerHTML=`<div style="font-family:var(--nj-font-display);font-size:clamp(7px,1.4vw,9px);color:rgba(100,150,200,.5);text-align:center;padding:14px">Sin puntuaciones aún.<br>¡Sé el primero!</div>`;return;}
+  if(!lb.length){rows.innerHTML=`<div style="font-family:var(--nj-font-display);font-size:clamp(14px,3.8vw,16px);line-height:1.6;color:#cfe0ff;text-align:center;padding:14px">Sin puntuaciones aún.<br>¡Sé el primero!</div>`;return;}
   lb.slice(0,14).forEach((e,i)=>{
     const r=['🥇','🥈','🥉'][i]||`${i+1}.`;
     const d=document.createElement('div');d.className='lbrow'+(e.name===GS.name?' me':'');
