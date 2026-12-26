@@ -20,6 +20,7 @@
     for (var i = 1; i <= ANIM[a]; i++) {
       var im = new Image(); im.decoding = 'async';
       if (a !== 'idle') { try { im.fetchPriority = 'low'; } catch (e) { } }
+      if (window.PrioridadCarga && PrioridadCarga.urgente) PrioridadCarga.urgente(im);
       im.src = BASE + a + '/sakura_' + a + '_' + (i < 10 ? '0' : '') + i + '.webp';
       IMG[a].push(im);
     }
