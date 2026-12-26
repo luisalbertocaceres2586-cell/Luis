@@ -1,0 +1,15 @@
+/* Pulido 2026: proporciones, contraste y respuesta al toque */
+.mw-pro .mw-sp-mini{transition:transform .16s ease,box-shadow .16s ease,filter .16s ease}
+.mw-pro .mw-sp-mini:hover{filter:brightness(1.14) saturate(1.08)}
+.mw-pro .mw-sp-mini:active,.mw-pro .mw-pc-go:active{transform:scale(.96)}
+.mw-sp-nom b{text-shadow:0 1px 3px #000,0 0 8px #000}
+.mw-pie{color:#cfd8ff}
+.mw-pro .mw-pc-go{box-shadow:0 8px 24px rgba(52,230,160,.35),inset 0 1px 0 rgba(255,255,255,.55)}
+@media (orientation:landscape) and (min-height:541px){.mw-pro.mw-split .mw-sp-prev .mw-pc{max-height:540px;align-self:center}}
+@media (orientation:portrait){
+  .mw-split .mw-sp-cuerpo{grid-template-rows:minmax(0,1.1fr) minmax(0,1fr)}
+  .mw-sp-nom b{font-size:11.5px;line-height:1.1}
+}
+/* en pantallas táctiles no se habla de ratón ni de teclado */
+@media (hover:none) and (pointer:coarse){.mw-pie{display:none}}
+@media (min-width:900px) and (min-height:640px){#S0 #introTitle{scale:1.2;transform-origin:top center}}

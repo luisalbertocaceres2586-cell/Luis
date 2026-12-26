@@ -9,6 +9,7 @@
 <meta name="theme-color" content="#090b24"><title>Selector de mundos · NINJA X</title>
 <style>html,body{margin:0;height:100%;background:#090b24}</style><link rel="stylesheet" href="engine/ui/fuentes.css?v=1">
 <link rel="stylesheet" href="engine/ui/tokens.css?v=1">
+<link rel="stylesheet" href="engine/ui/pulido-pro.css?v=1">
 </head>
 <body>
 <script src="engine/core/webp-mapa.js?v=8e7938e0"></script>
@@ -43,4 +44,5 @@
   else if(!perfil&&q.get('heroe'))perfil={id:'',nombre:'',avatar:q.get('heroe')};
   SelectorMundos.abrir({perfil:perfil,cerrable:false,onCerrarSesion:function(){alert('Aquí se abre la lista ¿Quién juega?');location.reload();}});
 })();
-</script></body></html>
+</script><script src="engine/ui/luz-gl.js?v=1" defer></script>
+</body></html>
