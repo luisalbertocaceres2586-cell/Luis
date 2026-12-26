@@ -271,11 +271,12 @@
     const lista = el('div', { class: 'pf-lista' });
     ps.forEach(p => {
       const tiene = p.progreso && (p.progreso.puntos > 0 || p.progreso.nivel > 0 || (p.nivel1 && p.nivel1.intentos > 0) || (p.nivel2 && p.nivel2.intentos > 0) || (p.nivel3 && p.nivel3.intentos > 0));
+      const conClave = fn => () => { if (typeof window._pedirClaveProfe === 'function') window._pedirClaveProfe(fn); else fn(); };   // equipos compartidos: solo el profe borra
       const reiniciar = () => { if (confirm('¿Empezar de nuevo desde el nivel 1? Se conserva tu nombre pero se borra tu avance.')) { Perfiles.actualizar(p.id, q => { q.progreso = { fase: 'easy', nivel: 0, puntos: 0 }; q.nivel1 = { intentos: 0, semilla: null, plan: null, estado: null, completados: 0 }; }); jugarNuevo(Perfiles.obtener(p.id)); } };
       const borrar = () => { if (confirm('¿Borrar a ' + p.nombre + ' y todo su avance?')) { Perfiles.borrar(p.id); render(); } };
       const tools = el('div', { class: 'pf-jug-tools' });
-      if (tiene) tools.appendChild(el('button', { class: 'pf-ic', text: '↺', title: 'Empezar de nuevo desde el nivel 1', 'aria-label': 'Empezar de nuevo', onclick: reiniciar }));
-      tools.appendChild(el('button', { class: 'pf-ic', text: '🗑', title: 'Borrar jugador', 'aria-label': 'Borrar jugador', onclick: borrar }));
+      if (tiene) tools.appendChild(el('button', { class: 'pf-ic', text: '↺', title: 'Empezar de nuevo desde el nivel 1', 'aria-label': 'Empezar de nuevo', onclick: conClave(reiniciar) }));
+      tools.appendChild(el('button', { class: 'pf-ic', text: '🗑', title: 'Borrar jugador', 'aria-label': 'Borrar jugador', onclick: conClave(borrar) }));
       const stats = tiene
         ? [el('span', { class: 'pf-chip niv', text: 'NIVEL ' + (p.progreso.nivel + 1) }), el('span', { class: 'pf-chip' }, [el('img', { src: IMG + 'interfaz/icono_estrella.webp', alt: '' }), (p.progreso.puntos || 0).toLocaleString() + ' pts'])]
         : [el('span', { class: 'pf-chip nuevo', text: '✨ PARTIDA NUEVA' })];
