@@ -179,7 +179,10 @@
     if (window.Nivel1) return Promise.resolve();
     if (cargaN1) return cargaN1;
     const lista = ['ruta', 'acertijos', 'mecanismos-logica', 'retos-logica', 'gen-nivel', 'colgante', 'sonidos', 'expresion-sakura', 'motor', 'profundidad', 'cielo', 'camara', 'perspectiva', 'elementos', 'extras', 'puzzles', 'retos-ingenio', 'retos-paneles', 'mecanismos', 'ambiente', 'destruccion-datos', 'destruccion', 'vida', 'toques', 'villanos', 'atmosfera', 'detalles', 'habilidades', 'director', 'guia'];   // MISMO orden que nivel1.html (tests/nivel1-carga.test.js lo vigila)
-    cargaN1 = lista.reduce((pr, n) => pr.then(() => new Promise((ok, mal) => { const s = document.createElement('script'); s.src = 'engine/nivel1/' + n + '.js?v=19'; s.onload = () => ok(); s.onerror = () => mal(new Error('No se pudo cargar ' + n)); document.head.appendChild(s); })), Promise.resolve());
+    const VER = { motor: 22, elementos: 23, 'retos-paneles': 20, vida: 20, toques: 3, villanos: 6 };   // las mismas versiones que nivel1.html
+    // los datos de los villanos animados van ANTES que los módulos: sin ellos villanos.js no hace nada y salen los enemigos viejos
+    const datos = new Promise((ok, mal) => { const s = document.createElement('script'); s.src = 'assets/nivel1/villanos/villanos-datos.js?v=2'; s.onload = () => ok(); s.onerror = () => mal(new Error('No se pudieron cargar los enemigos')); document.head.appendChild(s); });
+    cargaN1 = lista.reduce((pr, n) => pr.then(() => new Promise((ok, mal) => { const s = document.createElement('script'); s.src = 'engine/nivel1/' + n + '.js?v=' + (VER[n] || 19); s.onload = () => ok(); s.onerror = () => mal(new Error('No se pudo cargar ' + n)); document.head.appendChild(s); })), datos);
     return cargaN1;
   }
   function nivel2Nuevo(p) {
@@ -189,6 +192,12 @@
   }
   function jugarNivel1(p) {
     aplicar(p); listo = true; cerrar();
+    // celular en vertical: se abre el nivel ya acostado (girar.html lo voltea aunque el giro automático esté apagado o sea iPhone)
+    const celular = window.matchMedia && matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 700;
+    if (celular && innerHeight > innerWidth) {
+      location.href = 'girar.html?u=' + encodeURIComponent('nivel1.html?' + new URLSearchParams({ auto: '1', movil: '1', heroe: p.avatar, perfil: p.id }));
+      return;
+    }
     cargarNivel1().then(() => {
       const fresco = Perfiles.obtener(p.id);
       Nivel1.iniciar({ heroe: p.avatar, dispositivo: p.dispositivo, perfil: fresco, onSalir: () => abrirMundos(Perfiles.obtener(p.id)), onSiguiente: () => abrirMundos(Perfiles.obtener(p.id)) });
