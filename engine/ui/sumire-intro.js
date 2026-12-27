@@ -5,7 +5,7 @@
   const D = window.SUMIREDATA; if (!D) return;
   const QUIETO = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   const img = {};
-  ['sumire', 'hanabi', 'borrador', 'efectos'].forEach(n => { const i = new Image(); i.onerror = () => { i.onerror = null; i.src = 'assets/portada/sumire/' + n + '.webp'; }; i.src = 'assets/portada/sumire/' + n + '.avif'; img[n] = i; });
+  ['sumire', 'hanabi', 'borrador', 'efectos'].forEach(n => { const i = new Image(); if (window.PrioridadCarga && PrioridadCarga.urgente) PrioridadCarga.urgente(i); i.onerror = () => { i.onerror = null; i.src = 'assets/portada/sumire/' + n + '.webp'; }; i.src = 'assets/portada/sumire/' + n + '.avif'; img[n] = i; });
   const hoja = k => { const n = +k.split(':')[0]; return n < 6 ? img.sumire : n === 6 ? img.hanabi : n === 7 ? img.efectos : img.borrador; };
   const lista = s => s.split(' ');
   // k = "hoja:cuadro"; (x, y) = pies; s = píxeles de pantalla por píxel de atlas
