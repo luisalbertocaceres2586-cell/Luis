@@ -495,3 +495,7 @@ Islas `isla_101` a `isla_115` (hoja 1) e `isla_201` a `isla_215` (hoja 2). Cada 
 - **Sombra Kitsune** (`zorro.webp`, 20 sprites): Ninja de máscara de zorro y sable violeta.
 - **Akari, la Dama de las Sombras** (`akari.webp`, 95 sprites): Kunoichi de coleta con flor violeta, kunai, portales y zorro espiritual.
 - **Oni Kurogane, el Guardián Caído** (`oni.webp`, 70 sprites: entrada, caminar ×2, embestida, golpe de mazo, cansancio y furia): Ogro rojo de melena blanca, cuernos dorados, media máscara con hoja violeta y gran mazo; antiguo guardián del bosque corrompido por la niebla. Originales `assets/_originales/villanos-nivel1/oni-1..7.webp`.
+
+## Sumire Eve, portada animada (assets/portada/sumire/)
+
+sumire.webp, hanabi.webp, borrador.webp, efectos.webp: 72 sprites descritos en su README.md.
