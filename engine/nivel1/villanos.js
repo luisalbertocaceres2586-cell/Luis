@@ -108,6 +108,7 @@
       if (e.estado === 'mazo') { c.globalAlpha = .3; c.beginPath(); c.ellipse(x, G, 250, 14, 0, 0, 6.283); c.fill(); }
       c.restore();
     }
+    if (e.reto) pintarReto(e, x);
     cuadro('oni', herido ? (e.inv > .3 ? '6:4' : '6:3') : a[0][i], x, e.y + 8, e.dir || -1, 1);
     return true;
   }
@@ -136,6 +137,11 @@
   function vigilar() {
     const s = S(); if (!s || !s.N || s.nivel2) return;
     if (!s.enemigos.limpio) soloAnimados(s);
+    const o = s.enemigos.find(q => q.kind === 'oni' && q.vivo);   // el jefe pregunta cuando se cansa
+    if (o) {
+      if (o.estado !== 'cansado') { o.preg = false; o.reto = null; }
+      else if (!o.preg) { o.preg = true; o.sube = 65; o.turno = o.turno || 2; const t = o.turno; o.turno = 2; nuevoReto(o); o.turno = t; o.t = 6; o.reto.t = o.reto.max = 6; }
+    }
     if (mundo !== s) { mundo = s; cita = 0; while (s.h.x > CITAS[cita] + 600) cita++; }
     if (cita >= CITAS.length || s.h.x < CITAS[cita] || core.jefeActivo || core.emboscadaActiva || s.enemigos.some(q => q.kind === 'akari' && q.vivo)) return;
     const e = { kind: 'akari', vivo: true, x: s.h.x + 420, y: G, z: 0, vz: 0, dir: -1, golpes: 0, turno: cita, inv: 0, quieto: 0, caja: core.rect(0, -999, 1, 1) };
@@ -149,11 +155,19 @@
     const [a, b] = falladas.length ? falladas[0] : [al(tope - 1), al(8)], r = a * b, ops = [r, r + a, r - b].sort(() => Math.random() - .5);
     e.reto = { a, b, q: a + ' × ' + b, r, ops, t: 12 };
   }
-  const burbuja = (e, i) => ({ x: e.x + (i - 1) * 95, y: e.y - 225 });
+  const burbuja = (e, i) => ({ x: e.x + (i - 1) * 95, y: e.y - 225 - (e.sube || 0) });
+  const retado = () => S().enemigos.find(q => q.vivo && q.reto);
   function responder(e, v) {
     const s = S(), q = e.reto; e.reto = null;
     const i = falladas.findIndex(f => f[0] === q.a && f[1] === q.b); if (i >= 0) falladas.splice(i, 1);
     if (v !== q.r) falladas.push([q.a, q.b]);
+    if (e.kind === 'oni') {   // el último golpe siempre lo da el héroe
+      if (v === q.r) {
+        if (e.hp > 1) { e.hp--; e.inv = .7; }
+        s.aviso = { t: 2, s: '¡Correcto! El Oni pierde fuerza' }; core.chispas(e.x, e.y - 130, 40, '#ffe27a'); if (root.N1sfx) root.N1sfx.nota(3);
+      } else { s.aviso = { t: 2.5, s: '¡Casi! ' + q.q + ' = ' + q.r }; e.t = Math.min(e.t, .4); }
+      return;
+    }
     if (v === q.r) {
       s.pergaminos += 3; core.chispas(e.x, e.y - 80, 30, '#ffe27a'); core.texto(e.x, e.y - 190, '¡Correcto! +3', '#7dff9a');
       if (root.N1sfx) root.N1sfx.nota(3); poner(e, 'mareo', 2.5, '¡Sí que sabes!');
@@ -161,14 +175,14 @@
   }
   function pintarReto(e, x) {
     const c = core.cx, q = e.reto; c.save(); c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineWidth = 4;
-    c.font = '30px Lilita One,Inter,sans-serif'; c.strokeStyle = '#2a0b45'; c.fillStyle = '#fff'; c.strokeText(q.q + ' = ?', x, e.y - 285); c.fillText(q.q + ' = ?', x, e.y - 285);
+    c.font = '30px Lilita One,Inter,sans-serif'; c.strokeStyle = '#2a0b45'; c.fillStyle = '#fff'; c.strokeText(q.q + ' = ?', x, e.y - 285 - (e.sube || 0)); c.fillText(q.q + ' = ?', x, e.y - 285 - (e.sube || 0));
     q.ops.forEach((n, i) => { const b = burbuja(e, i), bx = b.x - S().cam; c.beginPath(); c.arc(bx, b.y, 36, 0, 6.283); c.fillStyle = '#5b2a86'; c.fill(); c.strokeStyle = '#ffe27a'; c.stroke(); c.fillStyle = '#fff'; c.fillText(n, bx, b.y + 2); });
-    c.fillStyle = 'rgba(20,6,40,.6)'; c.fillRect(x - 100, e.y - 178, 200, 8); c.fillStyle = q.t > 4 ? '#7dff9a' : '#ffb03a'; c.fillRect(x - 100, e.y - 178, 200 * Math.max(0, q.t) / 12, 8);
+    c.fillStyle = 'rgba(20,6,40,.6)'; c.fillRect(x - 100, e.y - 178 - (e.sube || 0), 200, 8); c.fillStyle = q.t > 4 ? '#7dff9a' : '#ffb03a'; c.fillRect(x - 100, e.y - 178 - (e.sube || 0), 200 * Math.max(0, q.t) / (q.max || 12), 8);
     c.restore();
   }
   root.addEventListener('keydown', ev => {   // computador: 1, 2 y 3 eligen la burbuja
     const i = ['1', '2', '3'].indexOf(ev.key), s = i >= 0 && S(); if (!s || s.pausa) return;
-    const e = s.enemigos.find(q => q.kind === 'akari' && q.vivo && q.reto); if (e) responder(e, e.reto.ops[i]);
+    const e = retado(); if (e) responder(e, e.reto.ops[i]);
   });
 
   function akari(e, dt, hb, golpeado) {
@@ -227,8 +241,9 @@
   /** El jugador toca a Akari con el dedo. */
   function toque(x, y) {
     const s = S(); if (!s) return;
+    const r = retado();
+    if (r) { const i = r.reto.ops.findIndex((n, j) => { const b = burbuja(r, j); return Math.hypot(b.x - x, b.y - y) < 46; }); if (i >= 0) { responder(r, r.reto.ops[i]); return; } }
     const e = s.enemigos.find(q => q.kind === 'akari' && q.vivo);
-    if (e && e.reto) { const i = e.reto.ops.findIndex((n, j) => { const b = burbuja(e, j); return Math.hypot(b.x - x, b.y - y) < 46; }); if (i >= 0) { responder(e, e.reto.ops[i]); return; } }
     if (e && Math.abs(e.x - x) < 60 && y > e.y - e.z - 150 && y < e.y && ['saludo', 'acecho', 'caminar', 'muro'].includes(e.a)) poner(e, 'sorpresa', .8, '¡Eh, no me toques!');
   }
   root.N1villanos = { brote, dibujar, akari, toque, vigilar };
