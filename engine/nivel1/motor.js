@@ -1007,7 +1007,7 @@
     const v = cx.createRadialGradient(W / 2, H / 2, H * .45, W / 2, H / 2, H * .95); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(10,0,30,.45)'); cx.fillStyle = v; cx.fillRect(-60, -420, W + 120, H + 700);
     if (S.osc > .15) etiquetasAcertijos();
     if (S.flash > 0) { cx.fillStyle = 'rgba(255,60,60,' + S.flash * 1.2 + ')'; cx.fillRect(-60, -420, W + 120, H + 700); }
-    if (S.apunta) mira(); cx.restore(); if (window.N1persp) N1persp.encima(cx); if (window.N1cam) N1cam.encima(cx); hud();
+    if (S.apunta) mira(); cx.restore(); if (window.N1persp) N1persp.encima(cx); if (window.N1cam) N1cam.encima(cx); if (root) root.classList.toggle('pausado', !!S.pausa); hud();
   }
   function mira() {
     const a = S.apunta, h = S.h; a.t += 1 / 60; cx.fillStyle = 'rgba(10,4,30,.35)'; cx.fillRect(-60, -420, W + 120, H + 700);

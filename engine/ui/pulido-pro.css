@@ -17,3 +17,5 @@
 .n1Panel .n1Card h2{font-size:clamp(17px,4.4vmin,24px)}
 .n1Panel .n1Card p{font-size:clamp(16px,4.2vmin,22px);line-height:1.45;color:#fff}
 .n1Panel .n1Op{font-size:clamp(15px,3.8vmin,19px)}
+/* en pausa los botones táctiles no tapan el menú */
+.pausado .n1Tac{display:none!important}

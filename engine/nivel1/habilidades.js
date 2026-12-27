@@ -533,8 +533,8 @@
   }
   function hud(c, caja) {
     const s = S(), A = s.hab, n = A.orden.length, sig = umbral(n), prev = n ? UMBRALES[n - 1] : 0, tot = A.pergBase + s.pergaminos;
-    if (n < DEFS.length) { caja(20, 94, 120, 10, 5, 'rgba(10,4,30,.55)', 'rgba(255,201,60,.5)'); c.fillStyle = '#ffc93c'; c.fillRect(23, 97, 114 * Math.max(0, Math.min(1, (tot - prev) / (sig - prev))), 4); }
-    c.font = '10px Inter,system-ui,sans-serif'; c.fillStyle = '#ffe27a'; c.textAlign = 'left'; c.textBaseline = 'top'; c.fillText((n < DEFS.length ? '→ PODER  ' + tot + '/' + sig + '   ' : '') + '🔱 ' + PROG.sellos, 22, 108);
+    if (n < DEFS.length) { caja(20, 92, 170, 14, 6, 'rgba(10,4,30,.65)', 'rgba(255,201,60,.8)'); c.fillStyle = '#ffc93c'; c.fillRect(23, 95, 164 * Math.max(0, Math.min(1, (tot - prev) / (sig - prev))), 8); }
+    c.font = 'bold 15px Inter,system-ui,sans-serif'; c.fillStyle = '#ffe27a'; c.textAlign = 'left'; c.textBaseline = 'top'; c.lineWidth = 4; c.lineJoin = 'round'; c.strokeStyle = 'rgba(10,4,30,.9)'; const rot = (n < DEFS.length ? 'PODER ' + tot + '/' + sig + '   ' : '') + '🔱 ' + PROG.sellos; c.strokeText(rot, 22, 108); c.fillText(rot, 22, 108);
     A.orden.forEach((id, i) => {
       const d = DEFS.find(q => q.id === id), x = 20 + i * 50, y = 124;
       const uso = (id === 'dash' && A.dash.t > 0) || (id === 'planeo' && A.planeando) || (id === 'pared' && A.pared.cling) || (id === 'gancho' && A.gancho.on) || (id === 'doble' && A.doble.usado && !s.h.suelo);
