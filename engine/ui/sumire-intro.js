@@ -5,7 +5,13 @@
   const D = window.SUMIREDATA; if (!D) return;
   const QUIETO = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   const img = {};
-  ['sumire', 'hanabi', 'borrador', 'efectos'].forEach(n => { const i = new Image(); if (window.PrioridadCarga && PrioridadCarga.urgente) PrioridadCarga.urgente(i); i.onerror = () => { i.onerror = null; i.src = 'assets/portada/sumire/' + n + '.webp'; }; i.src = 'assets/portada/sumire/' + n + '.avif'; img[n] = i; });
+  // cada hoja se descarga y se DECODIFICA antes de usarla; si el AVIF falla, se usa el WebP
+  let listas = 0;
+  ['sumire', 'hanabi', 'borrador', 'efectos'].forEach(n => {
+    const probar = ext => { const i = new Image(); i.fetchPriority = 'high'; if (window.PrioridadCarga && PrioridadCarga.urgente) PrioridadCarga.urgente(i); i.src = 'assets/portada/sumire/' + n + '.' + ext; img[n] = i;
+      return i.decode().then(() => { listas++; }); };
+    probar('avif').catch(() => probar('webp')).catch(() => {});
+  });
   const hoja = k => { const n = +k.split(':')[0]; return n < 6 ? img.sumire : n === 6 ? img.hanabi : n === 7 ? img.efectos : img.borrador; };
   const lista = s => s.split(' ');
   // k = "hoja:cuadro"; (x, y) = pies; s = píxeles de pantalla por píxel de atlas
@@ -17,32 +23,46 @@
   const fx = (c, i, x, y, ancho, t, dur, giro) => { if (t < 0 || t > dur) return; const k = '7:' + i, f = D[k], p = t / dur;
     pon(c, k, x, y, ancho * (.6 + .6 * p) / f[2], { centro: true, a: Math.min(.7, (1 - p) * 1.6), rot: giro ? p * giro : 0 }); };
 
+  // ---------- sonido: campanitas cortas y suaves ----------
+  let ac = null;
+  function son(notas) {
+    try {
+      if (localStorage.getItem('ninja_mult_muted') === '1') return;
+      ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); if (ac.state !== 'running') return;
+      notas.forEach((f, i) => { const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + i * .09;
+        o.type = 'sine'; o.frequency.value = f; g.gain.setValueAtTime(.001, t); g.gain.linearRampToValueAtTime(.04, t + .02); g.gain.exponentialRampToValueAtTime(.001, t + .22);
+        o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + .25); });
+    } catch (e) {}
+  }
+  const SONIDOS = [[1.4, [392, 523]], [3.3, [330, 262]], [7.3, [523, 659, 784]], [8.4, [659, 880]], [11, [523, 659, 784, 1047]]];
+
   // ---------- escenario de la portada ----------
-  const ACTOS = [['2:0 2:1 2:2 2:1 2:0 2:2', 3], ['3:0 3:1 3:0 3:1', 4], ['2:3 2:4 2:4', 3], ['1:4 1:5 1:6 1:7 1:7', 5], ['3:2 3:2 3:3 3:3', 2.5], ['2:5 2:6 2:6', 3],
-    ['4:0 4:1 4:2 4:3 4:7', 8], ['4:4 4:5 4:6 4:7', 7], ['5:0 5:1 5:2 5:3 5:4 5:5 5:6 5:7', 7], ['3:4 3:5 3:4 3:5 3:6', 3], ['1:0 1:1 1:2 1:3 1:4', 8], ['2:7 3:7 2:7 3:7', 4]].map(a => [lista(a[0]), a[1]]);
+  // cada acción sale una vez por vuelta; entre ellas Sumire queda quieta respirando
+  const ACTOS = [['3:0 3:1', 2], ['2:3 2:4', 2], ['1:4 1:5 1:6 1:7', 4], ['3:2 3:3', 1.6], ['2:5 2:6', 1.6], ['4:0 4:1 4:2 4:3 4:7', 8],
+    ['4:4 4:5 4:6', 6], ['5:0 5:1 5:2 5:3', 6], ['3:4 3:5 3:6', 2], ['5:4 5:5 5:6 5:7', 6], ['1:0 1:1 1:2 1:3', 7], ['2:1 2:2 2:7 3:7', 3]].map(a => [lista(a[0]), a[1]]);
   let acto = 0, t0 = null;
   function escenario(c, W, H, ahora) {
     c.clearRect(0, 0, W, H); if (t0 == null) t0 = ahora;
-    let t = (ahora - t0) / 1000; const calma = acto % 2 === 0, a = calma ? ACTOS[0] : ACTOS[1 + ((acto - 1) / 2) % (ACTOS.length - 1)];
-    const dur = Math.max(a[0].length / a[1], calma ? 2 : 1.2);
+    let t = (ahora - t0) / 1000; const calma = acto % 2 === 0, a = calma ? null : ACTOS[((acto - 1) / 2) % ACTOS.length];
+    const dur = calma ? 2.6 : Math.max(a[0].length / a[1], 1.2) + .4;
     if (t > dur) { acto++; t0 = ahora; t = 0; }
-    const i = Math.floor(t * a[1]), k = a[0][calma ? i % a[0].length : Math.min(i, a[0].length - 1)];
-    const s = Math.min(H * .8 / 330, W * .7 / 330), x = W / 2, y = H * .95 + (calma ? Math.sin(ahora / 420) * H * .006 : 0), g = ahora / 1000;
+    const k = calma || !a ? '2:0' : a[0][Math.min(a[0].length - 1, Math.floor(t * a[1]))];
+    const s = Math.min(H * .84 / 330, W * .74 / 330), x = W / 2, y = H * .95 + (calma ? Math.sin(ahora / 420) * H * .006 : 0), g = ahora / 1000;
     pon(c, '7:3', x, H * .94, W * .75 / D['7:3'][2], { centro: true, a: .35 + .15 * Math.sin(g * 2), rot: 0 });
     for (let p = 0; p < 7; p++) { const u = (g * .18 + p / 7) % 1; pon(c, p % 2 ? '7:1' : '7:14', W * ((p * .37) % 1), H * (1.05 - u), W * .14 / D['7:1'][2], { centro: true, a: (1 - u) * .7, rot: g + p }); }
     pon(c, k, x, y, s);
-    const h = Math.floor(g / 2.4) % 8; pon(c, '6:' + h, W * .83, H * .97 - (h === 3 || h === 7 ? Math.abs(Math.sin(g * 6)) * H * .08 : 0), s * .62);
+    const h = calma ? 0 : 1 + ((acto - 1) / 2) % 7; pon(c, '6:' + h, W * .83, H * .97 - (!calma && (h === 3 || h === 7) ? Math.sin(Math.min(1, t) * Math.PI) * H * .08 : 0), s * .62);
     if (!calma && (k[0] === '4' || k[0] === '5')) fx(c, k[0] === '4' ? 2 : 0, x, H * .6, W * .8, t % .8, .8);
   }
 
   // ---------- intro a pantalla completa ----------
   // pista: [inicio, cuadros, fps, xInicial, xFinal, altura (fracción), salto]
-  const SU = [[0, '1:0', 1, .35, .35], [.7, '1:1 1:2', 3, .1, .35, .5, 0], [1.4, '1:3', 1, .35, .35], [2, '1:4 1:5 1:6 1:7', 4, .35, .35], [3.4, '2:5', 1, .3, .3],
+  const SU = [[0, '1:0', 1, .35, .35], [.7, '1:1 1:2', 3, .1, .35, .5, 0], [1.4, '1:3', 1, .35, .35], [1.8, '2:0 2:1 2:2', 6, .35, .35], [2.3, '1:4 1:5 1:6 1:7', 6, .35, .35], [3.4, '2:5', 1, .3, .3],
     [4.4, '2:6', 1, .3, .3], [5, '4:0', 1, .25, .45], [5.5, '4:1', 1, .45, .55], [5.9, '4:2 4:3', 5, .4, .25, 0, .25], [6.5, '4:4 4:5 4:6 4:7', 5, .28, .45],
-    [7.3, '5:0 5:1 5:2 5:3 5:4 5:5 5:6 5:7', 6, .35, .45], [8.7, '3:7', 1, .5, .5, 0, .08], [9.3, '2:4 3:6', 2, .5, .5], [10.2, '3:4 3:5', 2, .5, .5]];
+    [7.3, '5:0 5:1 5:2 5:3 5:4 5:5 5:6 5:7', 6, .35, .45], [8.7, '3:7 2:7', 1.6, .5, .5, 0, .06], [10, '2:3 2:4', 1.8, .5, .5], [11.1, '3:0 3:1 3:2 3:3', 2, .5, .5], [13.1, '3:6 3:4 3:5', 1.7, .5, .5]];
   const BO = [[2.9, '8:0 8:1 8:2 8:3', 4, .75, .72], [4.6, '8:4', 1, .7, .92], [5.6, '8:1 8:5', 3, .85, .72], [7.6, '8:6', 1, .72, .72], [8.3, '8:7', 1, .72, .72]];
-  const HA = [[4.8, '6:2', 1, -.1, .6], [5.8, '6:4 6:5 6:4 6:5', 4, .6, .6], [7.4, '6:0', 1, .15, .15], [8.6, '6:6 6:7 6:1 6:3', 3, .2, .25]];
-  const FIN = 12;
+  const HA = [[4.8, '6:2', 1, -.1, .6], [5.8, '6:4 6:5', 1.2, .6, .6], [7.4, '6:0', 1, .15, .15], [8.6, '6:6 6:7 6:1 6:3', 3, .2, .25]];
+  const FIN = 15;
   function actor(c, pista, t, W, piso, s, H, fin) {
     let j = -1; pista.forEach((q, i) => { if (t >= q[0]) j = i; }); if (j < 0 || t > fin) return null;
     const q = pista[j], sig = pista[j + 1] ? pista[j + 1][0] : FIN, p = Math.min(1, (t - q[0]) / (sig - q[0])), l = lista(q[1]);
@@ -54,14 +74,15 @@
     const cv = document.createElement('canvas'), c = cv.getContext('2d');
     cv.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;z-index:100000;touch-action:none;transition:opacity .5s';
     cv.setAttribute('aria-label', 'Intro de Sumire. Toca para saltarla.'); document.body.appendChild(cv);
-    let ini = null, fin = false;
+    let ini = null, fin = false, nota = 0;
     const cerrar = () => { if (fin) return; fin = true; cv.style.opacity = 0; removeEventListener('keydown', tecla, true); setTimeout(() => cv.remove(), 500); t0 = null; acto = 0; };
     const tecla = e => { e.stopImmediatePropagation(); e.preventDefault(); if (['Enter', ' ', 'Escape'].includes(e.key)) cerrar(); };
     addEventListener('keydown', tecla, true); cv.onpointerdown = e => { e.preventDefault(); e.stopPropagation(); }; cv.onclick = e => { e.stopPropagation(); cerrar(); };
     (function cuadro(ahora) {
       if (fin) return; requestAnimationFrame(cuadro);
-      if (ini == null) { if (!img.sumire.complete || !img.sumire.naturalWidth) return; ini = ahora; }
-      const t = (ahora - ini) / 1000, d = Math.min(devicePixelRatio || 1, 2), W = innerWidth, H = innerHeight;
+      if (ini == null) ini = ahora;
+      const t = (ahora - ini) / 1000; while (nota < SONIDOS.length && t >= SONIDOS[nota][0]) son(SONIDOS[nota++][1]);
+      const d = Math.min(devicePixelRatio || 1, 2), W = innerWidth, H = innerHeight;
       if (cv.width !== Math.round(W * d) || cv.height !== Math.round(H * d)) { cv.width = Math.round(W * d); cv.height = Math.round(H * d); }
       c.setTransform(d, 0, 0, d, 0, 0);
       const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#12062e'); g.addColorStop(.7, t > 8.3 ? '#8a2a7a' : t > 2.9 ? '#2a0f55' : '#4a1a6e'); g.addColorStop(1, '#12062e'); c.fillStyle = g; c.fillRect(0, 0, W, H);
@@ -92,13 +113,13 @@
     })(performance.now());
   }
 
-  if (!QUIETO) window.SakuraShow = { T: 0, paint: (c, W, H, ahora) => escenario(c, W, H, ahora), tap: () => { acto = acto % 2 ? acto + 2 : acto + 1; t0 = null; }, seek() {} };
+  if (!QUIETO) window.SakuraShow = { T: 0, paint: (c, W, H, ahora) => escenario(c, W, H, ahora), tap: () => { son([659, 880]); acto = acto % 2 ? acto + 2 : acto + 1; t0 = null; }, seek() {} };
 
   let vista = false; try { vista = sessionStorage.getItem('sumire_intro') === '1'; } catch (e) {}
   const q = location.search, S0 = document.getElementById('S0');
-  if (QUIETO || !S0 || /[?&](intro=0|mundos=1)/.test(q) || (vista && !/[?&]sumire=1/.test(q))) return;
+  if (QUIETO || !S0 || (/[?&](intro=0|mundos=1)/.test(q) && !/[?&]sumire=1/.test(q)) || (vista && !/[?&]sumire=1/.test(q))) return;
   const espera = setInterval(() => {
-    if (!window.__introDone || !S0.classList.contains('on') || document.getElementById('n26') || document.getElementById('pfOverlay') || document.getElementById('tutorialModal')?.style.display.includes('flex')) return;
+    if (listas < 4 || !window.__introDone || !S0.classList.contains('on') || document.getElementById('n26') || document.getElementById('pfOverlay') || document.getElementById('tutorialModal')?.style.display.includes('flex')) return;
     clearInterval(espera); try { sessionStorage.setItem('sumire_intro', '1'); } catch (e) {} intro();
   }, 400);
 })();

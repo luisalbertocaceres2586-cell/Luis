@@ -1,6 +1,6 @@
 {
  "_nota": "Generado por tools/generar_precache.js (lo hace solo GitHub al publicar). No editar a mano.",
- "v": "239683effc",
+ "v": "3e227c7785",
  "mb": 126.9,
  "codigo": [
   "eliminar-cuenta.html",
@@ -158,6 +158,7 @@
   "engine/ui/perfil-2026.css",
   "engine/ui/perfil-pro.css",
   "engine/ui/portada-pro.css",
+  "engine/ui/portada-telefono.css",
   "engine/ui/portal-entrada.js",
   "engine/ui/poses-heroes.js",
   "engine/ui/presentadora.js",
@@ -4473,6 +4474,7 @@
     "engine/ui/perfil-2026.css",
     "engine/ui/perfil-pro.css",
     "engine/ui/portada-pro.css",
+    "engine/ui/portada-telefono.css",
     "engine/ui/portal-entrada.js",
     "engine/ui/poses-heroes.js",
     "engine/ui/presentadora.js",

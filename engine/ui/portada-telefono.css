@@ -1,0 +1,8 @@
+/* Teléfonos en vertical: se compactan los márgenes y el alto de Sumire se calcula para que Jugar y el menú inferior quepan completos */
+@media (orientation:portrait) and (max-width:600px){
+  html body #m26{--hh:clamp(100px,calc(60vh - 198px),340px)!important}
+  @supports (height:1svh){html body #m26{--hh:clamp(100px,calc(60svh - 198px),340px)!important}}
+  html body #S0 #m26 .m26-cuenta{margin-bottom:6px!important}
+  html body #m26 .m26-bottom{gap:8px!important;padding-top:2px!important}
+  html.mc26 body #m26 .m26-dock,html body #m26 .m26-dock{height:auto!important;min-height:0!important}
+}
