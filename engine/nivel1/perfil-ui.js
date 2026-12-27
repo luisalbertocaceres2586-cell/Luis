@@ -178,8 +178,8 @@
   function cargarNivel1() {
     if (window.Nivel1) return Promise.resolve();
     if (cargaN1) return cargaN1;
-    const lista = ['ruta', 'acertijos', 'mecanismos-logica', 'retos-logica', 'gen-nivel', 'colgante', 'sonidos', 'expresion-sakura', 'motor', 'profundidad', 'cielo', 'camara', 'perspectiva', 'elementos', 'extras', 'puzzles', 'retos-ingenio', 'retos-paneles', 'mecanismos', 'ambiente', 'destruccion-datos', 'destruccion', 'vida', 'toques', 'villanos', 'atmosfera', 'detalles', 'habilidades', 'director', 'guia'];   // MISMO orden que nivel1.html (tests/nivel1-carga.test.js lo vigila)
-    const VER = { motor: 23, elementos: 23, 'retos-paneles': 21, vida: 20, toques: 3, habilidades: 20, villanos: 6 };   // las mismas versiones que nivel1.html
+    const lista = ['ruta', 'acertijos', 'mecanismos-logica', 'retos-logica', 'gen-nivel', 'colgante', 'sonidos', 'expresion-sakura', 'motor', 'profundidad', 'cielo', 'camara', 'perspectiva', 'elite', 'elementos', 'extras', 'puzzles', 'retos-ingenio', 'retos-paneles', 'mecanismos', 'ambiente', 'destruccion-datos', 'destruccion', 'vida', 'toques', 'villanos', 'atmosfera', 'detalles', 'habilidades', 'director', 'guia'];   // MISMO orden que nivel1.html (tests/nivel1-carga.test.js lo vigila)
+    const VER = { motor: 24, elementos: 24, 'gen-nivel': 20, 'retos-paneles': 21, vida: 20, toques: 3, habilidades: 20, villanos: 6 };   // las mismas versiones que nivel1.html
     // los datos de los villanos animados van ANTES que los módulos: sin ellos villanos.js no hace nada y salen los enemigos viejos
     const datos = new Promise((ok, mal) => { const s = document.createElement('script'); s.src = 'assets/nivel1/villanos/villanos-datos.js?v=2'; s.onload = () => ok(); s.onerror = () => mal(new Error('No se pudieron cargar los enemigos')); document.head.appendChild(s); });
     cargaN1 = lista.reduce((pr, n) => pr.then(() => new Promise((ok, mal) => { const s = document.createElement('script'); s.src = 'engine/nivel1/' + n + '.js?v=' + (VER[n] || 19); s.onload = () => ok(); s.onerror = () => mal(new Error('No se pudo cargar ' + n)); document.head.appendChild(s); })), datos);

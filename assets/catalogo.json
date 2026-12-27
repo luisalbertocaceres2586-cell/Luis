@@ -8571,5 +8571,332 @@
   "origen": "Generado con ChatGPT Image (Hoja 17 · ciclo de caminar de 10 cuadros) a partir del Prompt Maestro Universal",
   "usado_en": "nivel12.html (engine/nivel12/visual.js · ENE_ARTE.cam)",
   "cuadros": 10
+ },
+ {
+  "ruta": "assets/nivel12/enemigos/oni_cam_01.png",
+  "grupo": "Nivel 12 · enemigos (ciclos de caminar)",
+  "nombre": "Oni rojo (caminar)",
+  "descripcion": "Oni de piel roja con dos cuernos marfil, pelo negro en púas, ojo amarillo, colmillo, kimono rojo con faja azul oscuro y sandalias; lleva un garrote con tachuelas apoyado en el hombro. Ciclo de caminar de 10 cuadros, mira a la IZQUIERDA; todos los cuadros tienen el mismo tamaño y escala, así que se reproducen en bucle sin saltos.",
+  "uso": "Enemigo básico: patrulla en línea recta. Reproducir a 6-11 cuadros por segundo (más rápido si el enemigo es más veloz). Reutilizable en cualquier juego de carriles o de plataformas.",
+  "etiquetas": [
+   "enemigo",
+   "animación",
+   "caminar",
+   "ciclo",
+   "oni",
+   "japonés",
+   "ninja"
+  ],
+  "tamano_px": [
+   242,
+   300
+  ],
+  "origen": "Generado con ChatGPT Image (Hoja 18 · ciclo de caminar de 10 cuadros) a partir del Prompt Maestro Universal",
+  "usado_en": "nivel12.html (engine/nivel12/visual.js · ENE_ARTE)",
+  "cuadros": 10
+ },
+ {
+  "ruta": "assets/nivel12/enemigos/veloz_cam_01.png",
+  "grupo": "Nivel 12 · enemigos (ciclos de caminar)",
+  "nombre": "Zorro ninja veloz (caminar)",
+  "descripcion": "Ninja zorro de pelo azul eléctrico en púas, orejas blancas, bufanda amarilla, traje azul con rodilleras plateadas, gran cola azul de punta blanca y un kunai en la mano. Ciclo de caminar de 10 cuadros, mira a la IZQUIERDA; todos los cuadros tienen el mismo tamaño y escala, así que se reproducen en bucle sin saltos.",
+  "uso": "Enemigo rápido: trota y embiste. Reproducir a 6-11 cuadros por segundo (más rápido si el enemigo es más veloz). Reutilizable en cualquier juego de carriles o de plataformas.",
+  "etiquetas": [
+   "enemigo",
+   "animación",
+   "caminar",
+   "ciclo",
+   "oni",
+   "japonés",
+   "ninja"
+  ],
+  "tamano_px": [
+   226,
+   300
+  ],
+  "origen": "Generado con ChatGPT Image (Hoja 19 · ciclo de caminar de 10 cuadros) a partir del Prompt Maestro Universal",
+  "usado_en": "nivel12.html (engine/nivel12/visual.js · ENE_ARTE)",
+  "cuadros": 10
+ },
+ {
+  "ruta": "assets/nivel12/enemigos/gigante_cam_01.png",
+  "grupo": "Nivel 12 · enemigos (ciclos de caminar)",
+  "nombre": "Oni bruto (gigante) (caminar)",
+  "descripcion": "Oni musculoso de piel roja con un cuerno marfil, pelo azul oscuro, taparrabos de flecos azules, cinturón de cuerda con medallón dorado, muñequeras de cuerda y un garrote con púas al hombro. Ciclo de caminar de 10 cuadros, mira a la IZQUIERDA; todos los cuadros tienen el mismo tamaño y escala, así que se reproducen en bucle sin saltos.",
+  "uso": "Enemigo resistente: marcha firme con garrote. Reproducir a 6-11 cuadros por segundo (más rápido si el enemigo es más veloz). Reutilizable en cualquier juego de carriles o de plataformas.",
+  "etiquetas": [
+   "enemigo",
+   "animación",
+   "caminar",
+   "ciclo",
+   "oni",
+   "japonés",
+   "ninja"
+  ],
+  "tamano_px": [
+   215,
+   300
+  ],
+  "origen": "Generado con ChatGPT Image (Hoja 20 · ciclo de caminar de 10 cuadros) a partir del Prompt Maestro Universal",
+  "usado_en": "nivel12.html (engine/nivel12/visual.js · ENE_ARTE)",
+  "cuadros": 10
+ },
+ {
+  "ruta": "assets/nivel12/enemigos/golem_cam_01.png",
+  "grupo": "Nivel 12 · enemigos (ciclos de caminar)",
+  "nombre": "Golem de piedra (caminar)",
+  "descripcion": "Golem enorme de roca gris con musgo verde, ojos amarillos brillantes, correas de cuero con remaches, cinturón con medallón dorado y falda de tiras rojas; puños gigantes. Ciclo de caminar de 10 cuadros, mira a la IZQUIERDA; todos los cuadros tienen el mismo tamaño y escala, así que se reproducen en bucle sin saltos.",
+  "uso": "Enemigo muy resistente: marcha lenta y pesada. Reproducir a 6-11 cuadros por segundo (más rápido si el enemigo es más veloz). Reutilizable en cualquier juego de carriles o de plataformas.",
+  "etiquetas": [
+   "enemigo",
+   "animación",
+   "caminar",
+   "ciclo",
+   "oni",
+   "japonés",
+   "ninja"
+  ],
+  "tamano_px": [
+   218,
+   300
+  ],
+  "origen": "Generado con ChatGPT Image (Hoja 21 · ciclo de caminar de 10 cuadros) a partir del Prompt Maestro Universal",
+  "usado_en": "nivel12.html (engine/nivel12/visual.js · ENE_ARTE)",
+  "cuadros": 10
+ },
+ {
+  "ruta": "assets/nivel12/enemigos/ogro_cam_01.png",
+  "grupo": "Nivel 12 · enemigos (ciclos de caminar)",
+  "nombre": "Ogro rojo (caminar)",
+  "descripcion": "Ogro Oni de piel roja con melena blanca-lavanda, casco dorado con cuerno, collar de cuentas negras, hombreras moradas y doradas, faja de cuerda roja con medallón y botas con refuerzos dorados. Ciclo de caminar de 10 cuadros, mira a la IZQUIERDA; todos los cuadros tienen el mismo tamaño y escala, así que se reproducen en bucle sin saltos.",
+  "uso": "Enemigo pesado: marcha con los puños cerrados. Reproducir a 6-11 cuadros por segundo (más rápido si el enemigo es más veloz). Reutilizable en cualquier juego de carriles o de plataformas.",
+  "etiquetas": [
+   "enemigo",
+   "animación",
+   "caminar",
+   "ciclo",
+   "oni",
+   "japonés",
+   "ninja"
+  ],
+  "tamano_px": [
+   205,
+   300
+  ],
+  "origen": "Generado con ChatGPT Image (Hoja 22 · ciclo de caminar de 10 cuadros) a partir del Prompt Maestro Universal",
+  "usado_en": "nivel12.html (engine/nivel12/visual.js · ENE_ARTE)",
+  "cuadros": 10
+ },
+ {
+  "ruta": "assets/nivel12/enemigos/ogro_ataque_01.png",
+  "grupo": "Nivel 12 · enemigos (ciclos de ataque)",
+  "nombre": "Ogro rojo (martillazo) (ataque)",
+  "descripcion": "Oni de piel roja con dos cuernos, pelo negro en púas y cinta roja, collar de cuentas, hombreras doradas, pantalón morado y un enorme mazo de madera con sello; ataca levantándolo y golpeando el suelo con una explosión de chispas. Ciclo de ataque de 10 cuadros, mira a la IZQUIERDA; todos los cuadros tienen el mismo tamaño y escala, así que se reproducen en bucle sin saltos.",
+  "uso": "Ataque: preparación (cuadros 1-5), golpe con explosión (6-7) y recuperación (8-10). Reproducir mientras el enemigo golpea; el cuadro 10 enlaza con el 1.",
+  "etiquetas": [
+   "enemigo",
+   "animación",
+   "ataque",
+   "ciclo",
+   "oni",
+   "japonés",
+   "ninja"
+  ],
+  "tamano_px": [
+   214,
+   308
+  ],
+  "origen": "Generado con ChatGPT Image (Hoja 23 · ciclo de ataque de 10 cuadros) a partir del Prompt Maestro Universal",
+  "usado_en": "nivel12.html (engine/nivel12/visual.js · ENE_ARTE)",
+  "cuadros": 10
+ },
+ {
+  "ruta": "assets/nivel1/enemigos_anim/oni_cam_10.png",
+  "grupo": "Nivel 1 · enemigos (tiras de 10 cuadros)",
+  "nombre": "Oni rojo · tira de caminar",
+  "descripcion": "Tira horizontal de 10 cuadros iguales (206×256 px cada uno) con el ciclo de caminar de: Oni de piel roja con dos cuernos marfil, pelo negro en púas, ojo amarillo, colmillo, kimono rojo con faja azul oscuro y sandalias; lleva un garrote con tachuelas apoyado en el hombro. Mira a la derecha o izquierda según el dibujo original (la izquierda); se voltea con scale(-1,1) al caminar hacia la derecha.",
+  "uso": "Nivel 1: Oni rojo patrullero. Se dibuja con la función tira(img, 10, cuadro, x, suelo, alto, voltear) de engine/nivel1/elementos.js. Enemigo básico: patrulla en línea recta.",
+  "etiquetas": [
+   "enemigo",
+   "animación",
+   "tira",
+   "caminar",
+   "nivel 1",
+   "japonés"
+  ],
+  "tamano_px": [
+   2060,
+   256
+  ],
+  "origen": "Generado con ChatGPT Image (Hoja 18 · ciclo de caminar de 10 cuadros) y compuesto en tira desde assets/_originales/nivel12/",
+  "usado_en": "engine/nivel1/elite.js"
+ },
+ {
+  "ruta": "assets/nivel1/enemigos_anim/veloz_cam_10.png",
+  "grupo": "Nivel 1 · enemigos (tiras de 10 cuadros)",
+  "nombre": "Zorro ninja veloz · tira de caminar",
+  "descripcion": "Tira horizontal de 10 cuadros iguales (193×256 px cada uno) con el ciclo de caminar de: Ninja zorro de pelo azul eléctrico en púas, orejas blancas, bufanda amarilla, traje azul con rodilleras plateadas, gran cola azul de punta blanca y un kunai en la mano. Mira a la derecha o izquierda según el dibujo original (la izquierda); se voltea con scale(-1,1) al caminar hacia la derecha.",
+  "uso": "Nivel 1: zorro veloz que embiste. Se dibuja con la función tira(img, 10, cuadro, x, suelo, alto, voltear) de engine/nivel1/elementos.js. Enemigo rápido: trota y embiste.",
+  "etiquetas": [
+   "enemigo",
+   "animación",
+   "tira",
+   "caminar",
+   "nivel 1",
+   "japonés"
+  ],
+  "tamano_px": [
+   1930,
+   256
+  ],
+  "origen": "Generado con ChatGPT Image (Hoja 19 · ciclo de caminar de 10 cuadros) y compuesto en tira desde assets/_originales/nivel12/",
+  "usado_en": "engine/nivel1/elite.js"
+ },
+ {
+  "ruta": "assets/nivel1/enemigos_anim/gigante_cam_10.png",
+  "grupo": "Nivel 1 · enemigos (tiras de 10 cuadros)",
+  "nombre": "Oni bruto (gigante) · tira de caminar",
+  "descripcion": "Tira horizontal de 10 cuadros iguales (183×256 px cada uno) con el ciclo de caminar de: Oni musculoso de piel roja con un cuerno marfil, pelo azul oscuro, taparrabos de flecos azules, cinturón de cuerda con medallón dorado, muñequeras de cuerda y un garrote con púas al hombro. Mira a la derecha o izquierda según el dibujo original (la izquierda); se voltea con scale(-1,1) al caminar hacia la derecha.",
+  "uso": "Nivel 1: Oni bruto resistente. Se dibuja con la función tira(img, 10, cuadro, x, suelo, alto, voltear) de engine/nivel1/elementos.js. Enemigo resistente: marcha firme con garrote.",
+  "etiquetas": [
+   "enemigo",
+   "animación",
+   "tira",
+   "caminar",
+   "nivel 1",
+   "japonés"
+  ],
+  "tamano_px": [
+   1830,
+   256
+  ],
+  "origen": "Generado con ChatGPT Image (Hoja 20 · ciclo de caminar de 10 cuadros) y compuesto en tira desde assets/_originales/nivel12/",
+  "usado_en": "engine/nivel1/elite.js"
+ },
+ {
+  "ruta": "assets/nivel1/enemigos_anim/golem_cam_10.png",
+  "grupo": "Nivel 1 · enemigos (tiras de 10 cuadros)",
+  "nombre": "Golem de piedra · tira de caminar",
+  "descripcion": "Tira horizontal de 10 cuadros iguales (186×256 px cada uno) con el ciclo de caminar de: Golem enorme de roca gris con musgo verde, ojos amarillos brillantes, correas de cuero con remaches, cinturón con medallón dorado y falda de tiras rojas; puños gigantes. Mira a la derecha o izquierda según el dibujo original (la izquierda); se voltea con scale(-1,1) al caminar hacia la derecha.",
+  "uso": "Nivel 1: golem de piedra muy resistente. Se dibuja con la función tira(img, 10, cuadro, x, suelo, alto, voltear) de engine/nivel1/elementos.js. Enemigo muy resistente: marcha lenta y pesada.",
+  "etiquetas": [
+   "enemigo",
+   "animación",
+   "tira",
+   "caminar",
+   "nivel 1",
+   "japonés"
+  ],
+  "tamano_px": [
+   1860,
+   256
+  ],
+  "origen": "Generado con ChatGPT Image (Hoja 21 · ciclo de caminar de 10 cuadros) y compuesto en tira desde assets/_originales/nivel12/",
+  "usado_en": "engine/nivel1/elite.js"
+ },
+ {
+  "ruta": "assets/nivel1/enemigos_anim/ogro_cam_10.png",
+  "grupo": "Nivel 1 · enemigos (tiras de 10 cuadros)",
+  "nombre": "Ogro rojo · tira de caminar",
+  "descripcion": "Tira horizontal de 10 cuadros iguales (175×256 px cada uno) con el ciclo de caminar de: Ogro Oni de piel roja con melena blanca-lavanda, casco dorado con cuerno, collar de cuentas negras, hombreras moradas y doradas, faja de cuerda roja con medallón y botas con refuerzos dorados. Mira a la derecha o izquierda según el dibujo original (la izquierda); se voltea con scale(-1,1) al caminar hacia la derecha.",
+  "uso": "Nivel 1: ogro martillero (caminar). Se dibuja con la función tira(img, 10, cuadro, x, suelo, alto, voltear) de engine/nivel1/elementos.js. Enemigo pesado: marcha con los puños cerrados.",
+  "etiquetas": [
+   "enemigo",
+   "animación",
+   "tira",
+   "caminar",
+   "nivel 1",
+   "japonés"
+  ],
+  "tamano_px": [
+   1750,
+   256
+  ],
+  "origen": "Generado con ChatGPT Image (Hoja 22 · ciclo de caminar de 10 cuadros) y compuesto en tira desde assets/_originales/nivel12/",
+  "usado_en": "engine/nivel1/elite.js"
+ },
+ {
+  "ruta": "assets/nivel1/enemigos_anim/ogro_ataque_10.png",
+  "grupo": "Nivel 1 · enemigos (tiras de 10 cuadros)",
+  "nombre": "Ogro rojo (martillazo) · tira de ataque",
+  "descripcion": "Tira horizontal de 10 cuadros iguales (183×263 px cada uno) con el ciclo de ataque de: Oni de piel roja con dos cuernos, pelo negro en púas y cinta roja, collar de cuentas, hombreras doradas, pantalón morado y un enorme mazo de madera con sello; ataca levantándolo y golpeando el suelo con una explosión de chispas. Mira a la derecha o izquierda según el dibujo original (la izquierda); se voltea con scale(-1,1) al caminar hacia la derecha.",
+  "uso": "Nivel 1: ogro martillero (martillazo con onda). Se dibuja con la función tira(img, 10, cuadro, x, suelo, alto, voltear) de engine/nivel1/elementos.js. Ataque: preparación (cuadros 1-5), golpe con explosión (6-7) y recuperación (8-10).",
+  "etiquetas": [
+   "enemigo",
+   "animación",
+   "tira",
+   "ataque",
+   "nivel 1",
+   "japonés"
+  ],
+  "tamano_px": [
+   1830,
+   263
+  ],
+  "origen": "Generado con ChatGPT Image (Hoja 23 · ciclo de ataque de 10 cuadros) y compuesto en tira desde assets/_originales/nivel12/",
+  "usado_en": "engine/nivel1/elite.js"
+ },
+ {
+  "ruta": "assets/nivel1/enemigos_anim/oni_taiko_ataque_10.png",
+  "grupo": "Nivel 1 · enemigos (tiras de 10 cuadros)",
+  "nombre": "Oni del taiko (golpe de baquetas) · tira de ataque",
+  "descripcion": "Tira horizontal de 10 cuadros iguales (181×256 px cada uno) con el ciclo de ataque de: Oni de piel roja con dos cuernos, pelo azul oscuro en púas, collar de cuentas negras, kimono azul marino y un taiko beige con emblema rojo a la espalda; golpea el suelo con las baquetas levantando una llamarada. Mira a la derecha o izquierda según el dibujo original (la izquierda); se voltea con scale(-1,1) al caminar hacia la derecha.",
+  "uso": "Nivel 1: Oni del taiko (lanza llamaradas). Se dibuja con la función tira(img, 10, cuadro, x, suelo, alto, voltear) de engine/nivel1/elementos.js. Ataque: preparación (1-5), llamarada de fuego (6-7) y recuperación (8-10).",
+  "etiquetas": [
+   "enemigo",
+   "animación",
+   "tira",
+   "ataque",
+   "nivel 1",
+   "japonés"
+  ],
+  "tamano_px": [
+   1810,
+   256
+  ],
+  "origen": "Generado con ChatGPT Image (Hoja 24 · ciclo de ataque de 10 cuadros) y compuesto en tira desde assets/_originales/nivel12/",
+  "usado_en": "engine/nivel1/elite.js"
+ },
+ {
+  "ruta": "assets/nivel1/enemigos_anim/tanuki_ninja_ataque_10.png",
+  "grupo": "Nivel 1 · enemigos (tiras de 10 cuadros)",
+  "nombre": "Tanuki ninja (tajo violeta) · tira de ataque",
+  "descripcion": "Tira horizontal de 10 cuadros iguales (196×256 px cada uno) con el ciclo de ataque de: Tanuki ninja de pelaje marrón con sombrero cónico de paja, bufanda azul, ojos amarillos, cola anillada y ropa azul marino con vendas; lanza un tajo de energía violeta que revienta el suelo. Mira a la derecha o izquierda según el dibujo original (la izquierda); se voltea con scale(-1,1) al caminar hacia la derecha.",
+  "uso": "Nivel 1: tanuki ninja (tajo violeta). Se dibuja con la función tira(img, 10, cuadro, x, suelo, alto, voltear) de engine/nivel1/elementos.js. Ataque: preparación (1-4), tajo (5-6), impacto con piedras (7) y recuperación (8-10).",
+  "etiquetas": [
+   "enemigo",
+   "animación",
+   "tira",
+   "ataque",
+   "nivel 1",
+   "japonés"
+  ],
+  "tamano_px": [
+   1960,
+   256
+  ],
+  "origen": "Generado con ChatGPT Image (Hoja 25 · ciclo de ataque de 10 cuadros) y compuesto en tira desde assets/_originales/nivel12/",
+  "usado_en": "engine/nivel1/elite.js"
+ },
+ {
+  "ruta": "assets/nivel1/enemigos_anim/kappa_ninja_ataque_10.png",
+  "grupo": "Nivel 1 · enemigos (tiras de 10 cuadros)",
+  "nombre": "Kappa ninja (ola de agua) · tira de ataque",
+  "descripcion": "Tira horizontal de 10 cuadros iguales (189×256 px cada uno) con el ciclo de ataque de: Kappa verde con pelo de hojas, plato de agua en la cabeza, caparazón, bufanda azul y ropa azul con remolinos; invoca una gran ola de agua que barre hacia delante. Mira a la derecha o izquierda según el dibujo original (la izquierda); se voltea con scale(-1,1) al caminar hacia la derecha.",
+  "uso": "Nivel 1: kappa ninja (ola de agua). Se dibuja con la función tira(img, 10, cuadro, x, suelo, alto, voltear) de engine/nivel1/elementos.js. Ataque: preparación (1-4), ola (5-7) y recuperación (8-10).",
+  "etiquetas": [
+   "enemigo",
+   "animación",
+   "tira",
+   "ataque",
+   "nivel 1",
+   "japonés"
+  ],
+  "tamano_px": [
+   1890,
+   256
+  ],
+  "origen": "Generado con ChatGPT Image (Hoja 26 · ciclo de ataque de 10 cuadros) y compuesto en tira desde assets/_originales/nivel12/",
+  "usado_en": "engine/nivel1/elite.js"
  }
 ]

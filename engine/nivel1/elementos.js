@@ -28,7 +28,7 @@
 
   // ---------- enemigos ----------
   const EMB = { ninjaAtk: [330, .45, 520, .5, 1.6], lancero: [290, .4, 430, .38, 1.5], serpiente: [240, .3, 470, .26, 1.3] };   // alcance, aviso, velocidad, duración, espera
-  const PISABLE = new Set(['ninja', 'ninjaAtk', 'arana', 'lancero', 'serpiente', 'arquero', 'rana', 'kappa', 'zorro']);
+  const PISABLE = new Set(['ninja', 'ninjaAtk', 'arana', 'lancero', 'serpiente', 'arquero', 'rana', 'kappa', 'zorro'].concat(window.N1elite ? window.N1elite.PISABLE : []));
   function actualizarEnemigo(e, dt, hb) {
     const s = S(), h = s.h; if (!e.vivo) return; if (e.kind === 'akari') { window.N1villanos.akari(e, dt, hb, golpeado); return; } if (Math.abs(e.x - h.x) > 1500 && e.kind !== 'oni') return;
     const dx = h.x - e.x; e.inv = Math.max(0, (e.inv || 0) - dt);
@@ -74,6 +74,7 @@
         e.dir = dx > 0 ? 1 : -1; e.caja = rect(e.x - 26, e.y - 36, 52, 70); break;
       }
       case 'oni': return actualizarJefe(e, dt, hb);
+      default: if (window.N1elite) N1elite.ia(e, dt, { s, h, hb }); break;   // enemigos de élite (engine/nivel1/elite.js)
     }
     if (e.kind === 'escarabajo' && h.inv <= 0 && h.vy > 160 && cruza(hb, e.caja) && h.y < e.caja.y + e.caja.h * .55) { h.vy = -650; h.cortado = true; core.texto(e.x, e.y - 90, '¡TINC!', '#bff'); return; }   // el caparazón es duro
     const via = golpeado(e, hb, { caja: e.caja, pisable: PISABLE.has(e.kind) });
@@ -255,7 +256,7 @@
   }
   const cuadro = (e, n, fps) => Math.floor(S().t * fps + (e.x || 0) * .013) % n;   // cada enemigo arranca en un cuadro distinto
   function dibujarEnemigo(e) {
-    const s = S(), c = cx(); if (window.N1villanos && N1villanos.dibujar(e)) return; if (!e.vivo || e.x < s.cam - 200 || e.x > s.cam + W + 200) return; const x = e.x - s.cam;
+    const s = S(), c = cx(); if (window.N1villanos && N1villanos.dibujar(e)) return; if (window.N1elite && N1elite.dibujar(e, { s, c, img, tira })) return; if (!e.vivo || e.x < s.cam - 200 || e.x > s.cam + W + 200) return; const x = e.x - s.cam;
     switch (e.kind) {
       case 'ninja': { const sk = piel(e, [img.ninja, img.ninjaLancero, img.ninjaArquero, img.kappa, img.ranaG, img.zorroFuego], img.ninja);
         if (sk === img.ninja && tira(img.aNinjaCam, 8, cuadro(e, 8, 8 + Math.abs(e.vx || 0) / 60), x, e.y, 187, e.dir < 0)) break;

@@ -45,15 +45,15 @@
     rueda:         { sprite: 'rueda_agua_empuje',    icono: 'rueda_agua_empuje',    alto: 1.1 }
   };
   const ENE_ARTE = {
-    oni:      { a: 'oni_camina_a',       b: 'oni_camina_b',       atk: 'oni_ataca',       hit: 'oni_herido',      die: 'oni_derrota',      alto: 1.12 },
-    veloz:    { a: 'veloz_camina_a',     b: 'veloz_camina_b',     atk: 'veloz_ataca',     hit: 'veloz_herido',    die: 'veloz_espiritu',   alto: 1.12 },
+    oni:      { cam: 'oni_cam_', camN: 10, camEsc: 1.024, a: 'oni_camina_a',       b: 'oni_camina_b',       atk: 'oni_ataca',       hit: 'oni_herido',      die: 'oni_derrota',      alto: 1.12 },
+    veloz:    { cam: 'veloz_cam_', camN: 10, camEsc: 1.027, a: 'veloz_camina_a',     b: 'veloz_camina_b',     atk: 'veloz_ataca',     hit: 'veloz_herido',    die: 'veloz_espiritu',   alto: 1.12 },
     sombra:   { a: 'sombra_carrera',     b: 'sombra_salta',       atk: 'sombra_tajo',     hit: 'sombra_agachada',                           alto: 1.15 },
     arana:    { a: 'arana_oscura',       b: 'arana_lava',         atk: 'arana_lava',                                                         alto: 0.9 },
-    ogro:     { a: 'ogro_rojo_camina',   b: 'ogro_rojo_camina_b', atk: 'ogro_rojo_ataca',                                                    alto: 1.35 },
+    ogro:     { cam: 'ogro_cam_', camN: 10, camEsc: 0.997, atkcam: 'ogro_ataque_', atkN: 10, a: 'ogro_rojo_camina',   b: 'ogro_rojo_camina_b', atk: 'ogro_rojo_ataca',                                                    alto: 1.35 },
     kitsune:  { a: 'kitsune_camina',     b: 'kitsune_vuela',      atk: 'kitsune_hechizo',                                                    alto: 1.1 },
     fantasma: { a: 'fantasma_a',         b: 'fantasma_b',         atk: 'fantasma_c',                                                         alto: 1.1, flota: true },
-    gigante:  { a: 'gigante_camina_a',   b: 'gigante_camina_b',   atk: 'gigante_ataca',   hit: 'gigante_herido',  die: 'gigante_derrota',  alto: 1.7 },
-    golem:    { a: 'golem_camina',       b: 'golem_camina',       atk: 'golem_ataca',                              die: 'golem_derrota',    alto: 1.6 },
+    gigante:  { cam: 'gigante_cam_', camN: 10, camEsc: 0.752, a: 'gigante_camina_a',   b: 'gigante_camina_b',   atk: 'gigante_ataca',   hit: 'gigante_herido',  die: 'gigante_derrota',  alto: 1.7 },
+    golem:    { cam: 'golem_cam_', camN: 10, camEsc: 0.968, a: 'golem_camina',       b: 'golem_camina',       atk: 'golem_ataca',                              die: 'golem_derrota',    alto: 1.6 },
     sello:    { cam: 'oni_portasello_cam_', camN: 10, camEsc: 1.055, a: 'oni_portasello_camina', b: 'oni_portasello_camina', atk: 'oni_portasello_ataca',                                          alto: 1.15 },
     tambor:   { cam: 'oni_tambor_cam_', camN: 10, camEsc: 1.04, a: 'oni_tambor_camina',     b: 'oni_tambor_camina',     atk: 'oni_tambor_ataca',                                              alto: 1.15 },
     tanuki:   { cam: 'tanuki_niebla_cam_', camN: 10, camEsc: 1.085, a: 'tanuki_niebla_camina',  b: 'tanuki_niebla_camina',  atk: 'tanuki_niebla_ataca',                                           alto: 1.15 },

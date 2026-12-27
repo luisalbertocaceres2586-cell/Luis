@@ -3917,6 +3917,1206 @@
    ],
    "origen": "Generado con ChatGPT Image (Hoja 17 · ciclo de caminar de 10 cuadros); recortado y alineado al mismo suelo desde assets/_originales/nivel12/",
    "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/oni_cam_01.png",
+   "grupo": "Mundo 12 · ciclos de caminar",
+   "nombre": "Oni rojo · caminar, cuadro 1 de 10",
+   "descripcion": "Oni de piel roja con dos cuernos marfil, pelo negro en púas, ojo amarillo, colmillo, kimono rojo con faja azul oscuro y sandalias; lleva un garrote con tachuelas apoyado en el hombro. Cuadro 1 de 10 del ciclo de caminar (mira a la izquierda; misma escala y mismo suelo en todos los cuadros).",
+   "uso": "Enemigo básico: patrulla en línea recta. Se reproduce en bucle a 6-11 cuadros por segundo.",
+   "etiquetas": [
+    "mundo 12",
+    "enemigo",
+    "animación",
+    "caminar",
+    "ciclo"
+   ],
+   "tamano_px": [
+    242,
+    300
+   ],
+   "origen": "Generado con ChatGPT Image (Hoja 18 · ciclo de caminar de 10 cuadros); recortado y alineado desde assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/oni_cam_02.png",
+   "grupo": "Mundo 12 · ciclos de caminar",
+   "nombre": "Oni rojo · caminar, cuadro 2 de 10",
+   "descripcion": "Oni de piel roja con dos cuernos marfil, pelo negro en púas, ojo amarillo, colmillo, kimono rojo con faja azul oscuro y sandalias; lleva un garrote con tachuelas apoyado en el hombro. Cuadro 2 de 10 del ciclo de caminar (mira a la izquierda; misma escala y mismo suelo en todos los cuadros).",
+   "uso": "Enemigo básico: patrulla en línea recta. Se reproduce en bucle a 6-11 cuadros por segundo.",
+   "etiquetas": [
+    "mundo 12",
+    "enemigo",
+    "animación",
+    "caminar",
+    "ciclo"
+   ],
+   "tamano_px": [
+    242,
+    300
+   ],
+   "origen": "Generado con ChatGPT Image (Hoja 18 · ciclo de caminar de 10 cuadros); recortado y alineado desde assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/oni_cam_03.png",
+   "grupo": "Mundo 12 · ciclos de caminar",
+   "nombre": "Oni rojo · caminar, cuadro 3 de 10",
+   "descripcion": "Oni de piel roja con dos cuernos marfil, pelo negro en púas, ojo amarillo, colmillo, kimono rojo con faja azul oscuro y sandalias; lleva un garrote con tachuelas apoyado en el hombro. Cuadro 3 de 10 del ciclo de caminar (mira a la izquierda; misma escala y mismo suelo en todos los cuadros).",
+   "uso": "Enemigo básico: patrulla en línea recta. Se reproduce en bucle a 6-11 cuadros por segundo.",
+   "etiquetas": [
+    "mundo 12",
+    "enemigo",
+    "animación",
+    "caminar",
+    "ciclo"
+   ],
+   "tamano_px": [
+    242,
+    300
+   ],
+   "origen": "Generado con ChatGPT Image (Hoja 18 · ciclo de caminar de 10 cuadros); recortado y alineado desde assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/oni_cam_04.png",
+   "grupo": "Mundo 12 · ciclos de caminar",
+   "nombre": "Oni rojo · caminar, cuadro 4 de 10",
+   "descripcion": "Oni de piel roja con dos cuernos marfil, pelo negro en púas, ojo amarillo, colmillo, kimono rojo con faja azul oscuro y sandalias; lleva un garrote con tachuelas apoyado en el hombro. Cuadro 4 de 10 del ciclo de caminar (mira a la izquierda; misma escala y mismo suelo en todos los cuadros).",
+   "uso": "Enemigo básico: patrulla en línea recta. Se reproduce en bucle a 6-11 cuadros por segundo.",
+   "etiquetas": [
+    "mundo 12",
+    "enemigo",
+    "animación",
+    "caminar",
+    "ciclo"
+   ],
+   "tamano_px": [
+    242,
+    300
+   ],
+   "origen": "Generado con ChatGPT Image (Hoja 18 · ciclo de caminar de 10 cuadros); recortado y alineado desde assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/oni_cam_05.png",
+   "grupo": "Mundo 12 · ciclos de caminar",
+   "nombre": "Oni rojo · caminar, cuadro 5 de 10",
+   "descripcion": "Oni de piel roja con dos cuernos marfil, pelo negro en púas, ojo amarillo, colmillo, kimono rojo con faja azul oscuro y sandalias; lleva un garrote con tachuelas apoyado en el hombro. Cuadro 5 de 10 del ciclo de caminar (mira a la izquierda; misma escala y mismo suelo en todos los cuadros).",
+   "uso": "Enemigo básico: patrulla en línea recta. Se reproduce en bucle a 6-11 cuadros por segundo.",
+   "etiquetas": [
+    "mundo 12",
+    "enemigo",
+    "animación",
+    "caminar",
+    "ciclo"
+   ],
+   "tamano_px": [
+    242,
+    300
+   ],
+   "origen": "Generado con ChatGPT Image (Hoja 18 · ciclo de caminar de 10 cuadros); recortado y alineado desde assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/oni_cam_06.png",
+   "grupo": "Mundo 12 · ciclos de caminar",
+   "nombre": "Oni rojo · caminar, cuadro 6 de 10",
+   "descripcion": "Oni de piel roja con dos cuernos marfil, pelo negro en púas, ojo amarillo, colmillo, kimono rojo con faja azul oscuro y sandalias; lleva un garrote con tachuelas apoyado en el hombro. Cuadro 6 de 10 del ciclo de caminar (mira a la izquierda; misma escala y mismo suelo en todos los cuadros).",
+   "uso": "Enemigo básico: patrulla en línea recta. Se reproduce en bucle a 6-11 cuadros por segundo.",
+   "etiquetas": [
+    "mundo 12",
+    "enemigo",
+    "animación",
+    "caminar",
+    "ciclo"
+   ],
+   "tamano_px": [
+    242,
+    300
+   ],
+   "origen": "Generado con ChatGPT Image (Hoja 18 · ciclo de caminar de 10 cuadros); recortado y alineado desde assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/oni_cam_07.png",
+   "grupo": "Mundo 12 · ciclos de caminar",
+   "nombre": "Oni rojo · caminar, cuadro 7 de 10",
+   "descripcion": "Oni de piel roja con dos cuernos marfil, pelo negro en púas, ojo amarillo, colmillo, kimono rojo con faja azul oscuro y sandalias; lleva un garrote con tachuelas apoyado en el hombro. Cuadro 7 de 10 del ciclo de caminar (mira a la izquierda; misma escala y mismo suelo en todos los cuadros).",
+   "uso": "Enemigo básico: patrulla en línea recta. Se reproduce en bucle a 6-11 cuadros por segundo.",
+   "etiquetas": [
+    "mundo 12",
+    "enemigo",
+    "animación",
+    "caminar",
+    "ciclo"
+   ],
+   "tamano_px": [
+    242,
+    300
+   ],
+   "origen": "Generado con ChatGPT Image (Hoja 18 · ciclo de caminar de 10 cuadros); recortado y alineado desde assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/oni_cam_08.png",
+   "grupo": "Mundo 12 · ciclos de caminar",
+   "nombre": "Oni rojo · caminar, cuadro 8 de 10",
+   "descripcion": "Oni de piel roja con dos cuernos marfil, pelo negro en púas, ojo amarillo, colmillo, kimono rojo con faja azul oscuro y sandalias; lleva un garrote con tachuelas apoyado en el hombro. Cuadro 8 de 10 del ciclo de caminar (mira a la izquierda; misma escala y mismo suelo en todos los cuadros).",
+   "uso": "Enemigo básico: patrulla en línea recta. Se reproduce en bucle a 6-11 cuadros por segundo.",
+   "etiquetas": [
+    "mundo 12",
+    "enemigo",
+    "animación",
+    "caminar",
+    "ciclo"
+   ],
+   "tamano_px": [
+    242,
+    300
+   ],
+   "origen": "Generado con ChatGPT Image (Hoja 18 · ciclo de caminar de 10 cuadros); recortado y alineado desde assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/oni_cam_09.png",
+   "grupo": "Mundo 12 · ciclos de caminar",
+   "nombre": "Oni rojo · caminar, cuadro 9 de 10",
+   "descripcion": "Oni de piel roja con dos cuernos marfil, pelo negro en púas, ojo amarillo, colmillo, kimono rojo con faja azul oscuro y sandalias; lleva un garrote con tachuelas apoyado en el hombro. Cuadro 9 de 10 del ciclo de caminar (mira a la izquierda; misma escala y mismo suelo en todos los cuadros).",
+   "uso": "Enemigo básico: patrulla en línea recta. Se reproduce en bucle a 6-11 cuadros por segundo.",
+   "etiquetas": [
+    "mundo 12",
+    "enemigo",
+    "animación",
+    "caminar",
+    "ciclo"
+   ],
+   "tamano_px": [
+    242,
+    300
+   ],
+   "origen": "Generado con ChatGPT Image (Hoja 18 · ciclo de caminar de 10 cuadros); recortado y alineado desde assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/oni_cam_10.png",
+   "grupo": "Mundo 12 · ciclos de caminar",
+   "nombre": "Oni rojo · caminar, cuadro 10 de 10",
+   "descripcion": "Oni de piel roja con dos cuernos marfil, pelo negro en púas, ojo amarillo, colmillo, kimono rojo con faja azul oscuro y sandalias; lleva un garrote con tachuelas apoyado en el hombro. Cuadro 10 de 10 del ciclo de caminar (mira a la izquierda; misma escala y mismo suelo en todos los cuadros).",
+   "uso": "Enemigo básico: patrulla en línea recta. Se reproduce en bucle a 6-11 cuadros por segundo.",
+   "etiquetas": [
+    "mundo 12",
+    "enemigo",
+    "animación",
+    "caminar",
+    "ciclo"
+   ],
+   "tamano_px": [
+    242,
+    300
+   ],
+   "origen": "Generado con ChatGPT Image (Hoja 18 · ciclo de caminar de 10 cuadros); recortado y alineado desde assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/veloz_cam_01.png",
+   "grupo": "Mundo 12 · ciclos de caminar",
+   "nombre": "Zorro ninja veloz · caminar, cuadro 1 de 10",
+   "descripcion": "Ninja zorro de pelo azul eléctrico en púas, orejas blancas, bufanda amarilla, traje azul con rodilleras plateadas, gran cola azul de punta blanca y un kunai en la mano. Cuadro 1 de 10 del ciclo de caminar (mira a la izquierda; misma escala y mismo suelo en todos los cuadros).",
+   "uso": "Enemigo rápido: trota y embiste. Se reproduce en bucle a 6-11 cuadros por segundo.",
+   "etiquetas": [
+    "mundo 12",
+    "enemigo",
+    "animación",
+    "caminar",
+    "ciclo"
+   ],
+   "tamano_px": [
+    226,
+    300
+   ],
+   "origen": "Generado con ChatGPT Image (Hoja 19 · ciclo de caminar de 10 cuadros); recortado y alineado desde assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/veloz_cam_02.png",
+   "grupo": "Mundo 12 · ciclos de caminar",
+   "nombre": "Zorro ninja veloz · caminar, cuadro 2 de 10",
+   "descripcion": "Ninja zorro de pelo azul eléctrico en púas, orejas blancas, bufanda amarilla, traje azul con rodilleras plateadas, gran cola azul de punta blanca y un kunai en la mano. Cuadro 2 de 10 del ciclo de caminar (mira a la izquierda; misma escala y mismo suelo en todos los cuadros).",
+   "uso": "Enemigo rápido: trota y embiste. Se reproduce en bucle a 6-11 cuadros por segundo.",
+   "etiquetas": [
+    "mundo 12",
+    "enemigo",
+    "animación",
+    "caminar",
+    "ciclo"
+   ],
+   "tamano_px": [
+    226,
+    300
+   ],
+   "origen": "Generado con ChatGPT Image (Hoja 19 · ciclo de caminar de 10 cuadros); recortado y alineado desde assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/veloz_cam_03.png",
+   "grupo": "Mundo 12 · ciclos de caminar",
+   "nombre": "Zorro ninja veloz · caminar, cuadro 3 de 10",
+   "descripcion": "Ninja zorro de pelo azul eléctrico en púas, orejas blancas, bufanda amarilla, traje azul con rodilleras plateadas, gran cola azul de punta blanca y un kunai en la mano. Cuadro 3 de 10 del ciclo de caminar (mira a la izquierda; misma escala y mismo suelo en todos los cuadros).",
+   "uso": "Enemigo rápido: trota y embiste. Se reproduce en bucle a 6-11 cuadros por segundo.",
+   "etiquetas": [
+    "mundo 12",
+    "enemigo",
+    "animación",
+    "caminar",
+    "ciclo"
+   ],
+   "tamano_px": [
+    226,
+    300
+   ],
+   "origen": "Generado con ChatGPT Image (Hoja 19 · ciclo de caminar de 10 cuadros); recortado y alineado desde assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/veloz_cam_04.png",
+   "grupo": "Mundo 12 · ciclos de caminar",
+   "nombre": "Zorro ninja veloz · caminar, cuadro 4 de 10",
+   "descripcion": "Ninja zorro de pelo azul eléctrico en púas, orejas blancas, bufanda amarilla, traje azul con rodilleras plateadas, gran cola azul de punta blanca y un kunai en la mano. Cuadro 4 de 10 del ciclo de caminar (mira a la izquierda; misma escala y mismo suelo en todos los cuadros).",
+   "uso": "Enemigo rápido: trota y embiste. Se reproduce en bucle a 6-11 cuadros por segundo.",
+   "etiquetas": [
+    "mundo 12",
+    "enemigo",
+    "animación",
+    "caminar",
+    "ciclo"
+   ],
+   "tamano_px": [
+    226,
+    300
+   ],
+   "origen": "Generado con ChatGPT Image (Hoja 19 · ciclo de caminar de 10 cuadros); recortado y alineado desde assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/veloz_cam_05.png",
+   "grupo": "Mundo 12 · ciclos de caminar",
+   "nombre": "Zorro ninja veloz · caminar, cuadro 5 de 10",
+   "descripcion": "Ninja zorro de pelo azul eléctrico en púas, orejas blancas, bufanda amarilla, traje azul con rodilleras plateadas, gran cola azul de punta blanca y un kunai en la mano. Cuadro 5 de 10 del ciclo de caminar (mira a la izquierda; misma escala y mismo suelo en todos los cuadros).",
+   "uso": "Enemigo rápido: trota y embiste. Se reproduce en bucle a 6-11 cuadros por segundo.",
+   "etiquetas": [
+    "mundo 12",
+    "enemigo",
+    "animación",
+    "caminar",
+    "ciclo"
+   ],
+   "tamano_px": [
+    226,
+    300
+   ],
+   "origen": "Generado con ChatGPT Image (Hoja 19 · ciclo de caminar de 10 cuadros); recortado y alineado desde assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/veloz_cam_06.png",
+   "grupo": "Mundo 12 · ciclos de caminar",
+   "nombre": "Zorro ninja veloz · caminar, cuadro 6 de 10",
+   "descripcion": "Ninja zorro de pelo azul eléctrico en púas, orejas blancas, bufanda amarilla, traje azul con rodilleras plateadas, gran cola azul de punta blanca y un kunai en la mano. Cuadro 6 de 10 del ciclo de caminar (mira a la izquierda; misma escala y mismo suelo en todos los cuadros).",
+   "uso": "Enemigo rápido: trota y embiste. Se reproduce en bucle a 6-11 cuadros por segundo.",
+   "etiquetas": [
+    "mundo 12",
+    "enemigo",
+    "animación",
+    "caminar",
+    "ciclo"
+   ],
+   "tamano_px": [
+    226,
+    300
+   ],
+   "origen": "Generado con ChatGPT Image (Hoja 19 · ciclo de caminar de 10 cuadros); recortado y alineado desde assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/veloz_cam_07.png",
+   "grupo": "Mundo 12 · ciclos de caminar",
+   "nombre": "Zorro ninja veloz · caminar, cuadro 7 de 10",
+   "descripcion": "Ninja zorro de pelo azul eléctrico en púas, orejas blancas, bufanda amarilla, traje azul con rodilleras plateadas, gran cola azul de punta blanca y un kunai en la mano. Cuadro 7 de 10 del ciclo de caminar (mira a la izquierda; misma escala y mismo suelo en todos los cuadros).",
+   "uso": "Enemigo rápido: trota y embiste. Se reproduce en bucle a 6-11 cuadros por segundo.",
+   "etiquetas": [
+    "mundo 12",
+    "enemigo",
+    "animación",
+    "caminar",
+    "ciclo"
+   ],
+   "tamano_px": [
+    226,
+    300
+   ],
+   "origen": "Generado con ChatGPT Image (Hoja 19 · ciclo de caminar de 10 cuadros); recortado y alineado desde assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/veloz_cam_08.png",
+   "grupo": "Mundo 12 · ciclos de caminar",
+   "nombre": "Zorro ninja veloz · caminar, cuadro 8 de 10",
+   "descripcion": "Ninja zorro de pelo azul eléctrico en púas, orejas blancas, bufanda amarilla, traje azul con rodilleras plateadas, gran cola azul de punta blanca y un kunai en la mano. Cuadro 8 de 10 del ciclo de caminar (mira a la izquierda; misma escala y mismo suelo en todos los cuadros).",
+   "uso": "Enemigo rápido: trota y embiste. Se reproduce en bucle a 6-11 cuadros por segundo.",
+   "etiquetas": [
+    "mundo 12",
+    "enemigo",
+    "animación",
+    "caminar",
+    "ciclo"
+   ],
+   "tamano_px": [
+    226,
+    300
+   ],
+   "origen": "Generado con ChatGPT Image (Hoja 19 · ciclo de caminar de 10 cuadros); recortado y alineado desde assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/veloz_cam_09.png",
+   "grupo": "Mundo 12 · ciclos de caminar",
+   "nombre": "Zorro ninja veloz · caminar, cuadro 9 de 10",
+   "descripcion": "Ninja zorro de pelo azul eléctrico en púas, orejas blancas, bufanda amarilla, traje azul con rodilleras plateadas, gran cola azul de punta blanca y un kunai en la mano. Cuadro 9 de 10 del ciclo de caminar (mira a la izquierda; misma escala y mismo suelo en todos los cuadros).",
+   "uso": "Enemigo rápido: trota y embiste. Se reproduce en bucle a 6-11 cuadros por segundo.",
+   "etiquetas": [
+    "mundo 12",
+    "enemigo",
+    "animación",
+    "caminar",
+    "ciclo"
+   ],
+   "tamano_px": [
+    226,
+    300
+   ],
+   "origen": "Generado con ChatGPT Image (Hoja 19 · ciclo de caminar de 10 cuadros); recortado y alineado desde assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/veloz_cam_10.png",
+   "grupo": "Mundo 12 · ciclos de caminar",
+   "nombre": "Zorro ninja veloz · caminar, cuadro 10 de 10",
+   "descripcion": "Ninja zorro de pelo azul eléctrico en púas, orejas blancas, bufanda amarilla, traje azul con rodilleras plateadas, gran cola azul de punta blanca y un kunai en la mano. Cuadro 10 de 10 del ciclo de caminar (mira a la izquierda; misma escala y mismo suelo en todos los cuadros).",
+   "uso": "Enemigo rápido: trota y embiste. Se reproduce en bucle a 6-11 cuadros por segundo.",
+   "etiquetas": [
+    "mundo 12",
+    "enemigo",
+    "animación",
+    "caminar",
+    "ciclo"
+   ],
+   "tamano_px": [
+    226,
+    300
+   ],
+   "origen": "Generado con ChatGPT Image (Hoja 19 · ciclo de caminar de 10 cuadros); recortado y alineado desde assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/gigante_cam_01.png",
+   "grupo": "Mundo 12 · ciclos de caminar",
+   "nombre": "Oni bruto (gigante) · caminar, cuadro 1 de 10",
+   "descripcion": "Oni musculoso de piel roja con un cuerno marfil, pelo azul oscuro, taparrabos de flecos azules, cinturón de cuerda con medallón dorado, muñequeras de cuerda y un garrote con púas al hombro. Cuadro 1 de 10 del ciclo de caminar (mira a la izquierda; misma escala y mismo suelo en todos los cuadros).",
+   "uso": "Enemigo resistente: marcha firme con garrote. Se reproduce en bucle a 6-11 cuadros por segundo.",
+   "etiquetas": [
+    "mundo 12",
+    "enemigo",
+    "animación",
+    "caminar",
+    "ciclo"
+   ],
+   "tamano_px": [
+    215,
+    300
+   ],
+   "origen": "Generado con ChatGPT Image (Hoja 20 · ciclo de caminar de 10 cuadros); recortado y alineado desde assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/gigante_cam_02.png",
+   "grupo": "Mundo 12 · ciclos de caminar",
+   "nombre": "Oni bruto (gigante) · caminar, cuadro 2 de 10",
+   "descripcion": "Oni musculoso de piel roja con un cuerno marfil, pelo azul oscuro, taparrabos de flecos azules, cinturón de cuerda con medallón dorado, muñequeras de cuerda y un garrote con púas al hombro. Cuadro 2 de 10 del ciclo de caminar (mira a la izquierda; misma escala y mismo suelo en todos los cuadros).",
+   "uso": "Enemigo resistente: marcha firme con garrote. Se reproduce en bucle a 6-11 cuadros por segundo.",
+   "etiquetas": [
+    "mundo 12",
+    "enemigo",
+    "animación",
+    "caminar",
+    "ciclo"
+   ],
+   "tamano_px": [
+    215,
+    300
+   ],
+   "origen": "Generado con ChatGPT Image (Hoja 20 · ciclo de caminar de 10 cuadros); recortado y alineado desde assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/gigante_cam_03.png",
+   "grupo": "Mundo 12 · ciclos de caminar",
+   "nombre": "Oni bruto (gigante) · caminar, cuadro 3 de 10",
+   "descripcion": "Oni musculoso de piel roja con un cuerno marfil, pelo azul oscuro, taparrabos de flecos azules, cinturón de cuerda con medallón dorado, muñequeras de cuerda y un garrote con púas al hombro. Cuadro 3 de 10 del ciclo de caminar (mira a la izquierda; misma escala y mismo suelo en todos los cuadros).",
+   "uso": "Enemigo resistente: marcha firme con garrote. Se reproduce en bucle a 6-11 cuadros por segundo.",
+   "etiquetas": [
+    "mundo 12",
+    "enemigo",
+    "animación",
+    "caminar",
+    "ciclo"
+   ],
+   "tamano_px": [
+    215,
+    300
+   ],
+   "origen": "Generado con ChatGPT Image (Hoja 20 · ciclo de caminar de 10 cuadros); recortado y alineado desde assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/gigante_cam_04.png",
+   "grupo": "Mundo 12 · ciclos de caminar",
+   "nombre": "Oni bruto (gigante) · caminar, cuadro 4 de 10",
+   "descripcion": "Oni musculoso de piel roja con un cuerno marfil, pelo azul oscuro, taparrabos de flecos azules, cinturón de cuerda con medallón dorado, muñequeras de cuerda y un garrote con púas al hombro. Cuadro 4 de 10 del ciclo de caminar (mira a la izquierda; misma escala y mismo suelo en todos los cuadros).",
+   "uso": "Enemigo resistente: marcha firme con garrote. Se reproduce en bucle a 6-11 cuadros por segundo.",
+   "etiquetas": [
+    "mundo 12",
+    "enemigo",
+    "animación",
+    "caminar",
+    "ciclo"
+   ],
+   "tamano_px": [
+    215,
+    300
+   ],
+   "origen": "Generado con ChatGPT Image (Hoja 20 · ciclo de caminar de 10 cuadros); recortado y alineado desde assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/gigante_cam_05.png",
+   "grupo": "Mundo 12 · ciclos de caminar",
+   "nombre": "Oni bruto (gigante) · caminar, cuadro 5 de 10",
+   "descripcion": "Oni musculoso de piel roja con un cuerno marfil, pelo azul oscuro, taparrabos de flecos azules, cinturón de cuerda con medallón dorado, muñequeras de cuerda y un garrote con púas al hombro. Cuadro 5 de 10 del ciclo de caminar (mira a la izquierda; misma escala y mismo suelo en todos los cuadros).",
+   "uso": "Enemigo resistente: marcha firme con garrote. Se reproduce en bucle a 6-11 cuadros por segundo.",
+   "etiquetas": [
+    "mundo 12",
+    "enemigo",
+    "animación",
+    "caminar",
+    "ciclo"
+   ],
+   "tamano_px": [
+    215,
+    300
+   ],
+   "origen": "Generado con ChatGPT Image (Hoja 20 · ciclo de caminar de 10 cuadros); recortado y alineado desde assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/gigante_cam_06.png",
+   "grupo": "Mundo 12 · ciclos de caminar",
+   "nombre": "Oni bruto (gigante) · caminar, cuadro 6 de 10",
+   "descripcion": "Oni musculoso de piel roja con un cuerno marfil, pelo azul oscuro, taparrabos de flecos azules, cinturón de cuerda con medallón dorado, muñequeras de cuerda y un garrote con púas al hombro. Cuadro 6 de 10 del ciclo de caminar (mira a la izquierda; misma escala y mismo suelo en todos los cuadros).",
+   "uso": "Enemigo resistente: marcha firme con garrote. Se reproduce en bucle a 6-11 cuadros por segundo.",
+   "etiquetas": [
+    "mundo 12",
+    "enemigo",
+    "animación",
+    "caminar",
+    "ciclo"
+   ],
+   "tamano_px": [
+    215,
+    300
+   ],
+   "origen": "Generado con ChatGPT Image (Hoja 20 · ciclo de caminar de 10 cuadros); recortado y alineado desde assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/gigante_cam_07.png",
+   "grupo": "Mundo 12 · ciclos de caminar",
+   "nombre": "Oni bruto (gigante) · caminar, cuadro 7 de 10",
+   "descripcion": "Oni musculoso de piel roja con un cuerno marfil, pelo azul oscuro, taparrabos de flecos azules, cinturón de cuerda con medallón dorado, muñequeras de cuerda y un garrote con púas al hombro. Cuadro 7 de 10 del ciclo de caminar (mira a la izquierda; misma escala y mismo suelo en todos los cuadros).",
+   "uso": "Enemigo resistente: marcha firme con garrote. Se reproduce en bucle a 6-11 cuadros por segundo.",
+   "etiquetas": [
+    "mundo 12",
+    "enemigo",
+    "animación",
+    "caminar",
+    "ciclo"
+   ],
+   "tamano_px": [
+    215,
+    300
+   ],
+   "origen": "Generado con ChatGPT Image (Hoja 20 · ciclo de caminar de 10 cuadros); recortado y alineado desde assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/gigante_cam_08.png",
+   "grupo": "Mundo 12 · ciclos de caminar",
+   "nombre": "Oni bruto (gigante) · caminar, cuadro 8 de 10",
+   "descripcion": "Oni musculoso de piel roja con un cuerno marfil, pelo azul oscuro, taparrabos de flecos azules, cinturón de cuerda con medallón dorado, muñequeras de cuerda y un garrote con púas al hombro. Cuadro 8 de 10 del ciclo de caminar (mira a la izquierda; misma escala y mismo suelo en todos los cuadros).",
+   "uso": "Enemigo resistente: marcha firme con garrote. Se reproduce en bucle a 6-11 cuadros por segundo.",
+   "etiquetas": [
+    "mundo 12",
+    "enemigo",
+    "animación",
+    "caminar",
+    "ciclo"
+   ],
+   "tamano_px": [
+    215,
+    300
+   ],
+   "origen": "Generado con ChatGPT Image (Hoja 20 · ciclo de caminar de 10 cuadros); recortado y alineado desde assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/gigante_cam_09.png",
+   "grupo": "Mundo 12 · ciclos de caminar",
+   "nombre": "Oni bruto (gigante) · caminar, cuadro 9 de 10",
+   "descripcion": "Oni musculoso de piel roja con un cuerno marfil, pelo azul oscuro, taparrabos de flecos azules, cinturón de cuerda con medallón dorado, muñequeras de cuerda y un garrote con púas al hombro. Cuadro 9 de 10 del ciclo de caminar (mira a la izquierda; misma escala y mismo suelo en todos los cuadros).",
+   "uso": "Enemigo resistente: marcha firme con garrote. Se reproduce en bucle a 6-11 cuadros por segundo.",
+   "etiquetas": [
+    "mundo 12",
+    "enemigo",
+    "animación",
+    "caminar",
+    "ciclo"
+   ],
+   "tamano_px": [
+    215,
+    300
+   ],
+   "origen": "Generado con ChatGPT Image (Hoja 20 · ciclo de caminar de 10 cuadros); recortado y alineado desde assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/gigante_cam_10.png",
+   "grupo": "Mundo 12 · ciclos de caminar",
+   "nombre": "Oni bruto (gigante) · caminar, cuadro 10 de 10",
+   "descripcion": "Oni musculoso de piel roja con un cuerno marfil, pelo azul oscuro, taparrabos de flecos azules, cinturón de cuerda con medallón dorado, muñequeras de cuerda y un garrote con púas al hombro. Cuadro 10 de 10 del ciclo de caminar (mira a la izquierda; misma escala y mismo suelo en todos los cuadros).",
+   "uso": "Enemigo resistente: marcha firme con garrote. Se reproduce en bucle a 6-11 cuadros por segundo.",
+   "etiquetas": [
+    "mundo 12",
+    "enemigo",
+    "animación",
+    "caminar",
+    "ciclo"
+   ],
+   "tamano_px": [
+    215,
+    300
+   ],
+   "origen": "Generado con ChatGPT Image (Hoja 20 · ciclo de caminar de 10 cuadros); recortado y alineado desde assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/golem_cam_01.png",
+   "grupo": "Mundo 12 · ciclos de caminar",
+   "nombre": "Golem de piedra · caminar, cuadro 1 de 10",
+   "descripcion": "Golem enorme de roca gris con musgo verde, ojos amarillos brillantes, correas de cuero con remaches, cinturón con medallón dorado y falda de tiras rojas; puños gigantes. Cuadro 1 de 10 del ciclo de caminar (mira a la izquierda; misma escala y mismo suelo en todos los cuadros).",
+   "uso": "Enemigo muy resistente: marcha lenta y pesada. Se reproduce en bucle a 6-11 cuadros por segundo.",
+   "etiquetas": [
+    "mundo 12",
+    "enemigo",
+    "animación",
+    "caminar",
+    "ciclo"
+   ],
+   "tamano_px": [
+    218,
+    300
+   ],
+   "origen": "Generado con ChatGPT Image (Hoja 21 · ciclo de caminar de 10 cuadros); recortado y alineado desde assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/golem_cam_02.png",
+   "grupo": "Mundo 12 · ciclos de caminar",
+   "nombre": "Golem de piedra · caminar, cuadro 2 de 10",
+   "descripcion": "Golem enorme de roca gris con musgo verde, ojos amarillos brillantes, correas de cuero con remaches, cinturón con medallón dorado y falda de tiras rojas; puños gigantes. Cuadro 2 de 10 del ciclo de caminar (mira a la izquierda; misma escala y mismo suelo en todos los cuadros).",
+   "uso": "Enemigo muy resistente: marcha lenta y pesada. Se reproduce en bucle a 6-11 cuadros por segundo.",
+   "etiquetas": [
+    "mundo 12",
+    "enemigo",
+    "animación",
+    "caminar",
+    "ciclo"
+   ],
+   "tamano_px": [
+    218,
+    300
+   ],
+   "origen": "Generado con ChatGPT Image (Hoja 21 · ciclo de caminar de 10 cuadros); recortado y alineado desde assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/golem_cam_03.png",
+   "grupo": "Mundo 12 · ciclos de caminar",
+   "nombre": "Golem de piedra · caminar, cuadro 3 de 10",
+   "descripcion": "Golem enorme de roca gris con musgo verde, ojos amarillos brillantes, correas de cuero con remaches, cinturón con medallón dorado y falda de tiras rojas; puños gigantes. Cuadro 3 de 10 del ciclo de caminar (mira a la izquierda; misma escala y mismo suelo en todos los cuadros).",
+   "uso": "Enemigo muy resistente: marcha lenta y pesada. Se reproduce en bucle a 6-11 cuadros por segundo.",
+   "etiquetas": [
+    "mundo 12",
+    "enemigo",
+    "animación",
+    "caminar",
+    "ciclo"
+   ],
+   "tamano_px": [
+    218,
+    300
+   ],
+   "origen": "Generado con ChatGPT Image (Hoja 21 · ciclo de caminar de 10 cuadros); recortado y alineado desde assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/golem_cam_04.png",
+   "grupo": "Mundo 12 · ciclos de caminar",
+   "nombre": "Golem de piedra · caminar, cuadro 4 de 10",
+   "descripcion": "Golem enorme de roca gris con musgo verde, ojos amarillos brillantes, correas de cuero con remaches, cinturón con medallón dorado y falda de tiras rojas; puños gigantes. Cuadro 4 de 10 del ciclo de caminar (mira a la izquierda; misma escala y mismo suelo en todos los cuadros).",
+   "uso": "Enemigo muy resistente: marcha lenta y pesada. Se reproduce en bucle a 6-11 cuadros por segundo.",
+   "etiquetas": [
+    "mundo 12",
+    "enemigo",
+    "animación",
+    "caminar",
+    "ciclo"
+   ],
+   "tamano_px": [
+    218,
+    300
+   ],
+   "origen": "Generado con ChatGPT Image (Hoja 21 · ciclo de caminar de 10 cuadros); recortado y alineado desde assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/golem_cam_05.png",
+   "grupo": "Mundo 12 · ciclos de caminar",
+   "nombre": "Golem de piedra · caminar, cuadro 5 de 10",
+   "descripcion": "Golem enorme de roca gris con musgo verde, ojos amarillos brillantes, correas de cuero con remaches, cinturón con medallón dorado y falda de tiras rojas; puños gigantes. Cuadro 5 de 10 del ciclo de caminar (mira a la izquierda; misma escala y mismo suelo en todos los cuadros).",
+   "uso": "Enemigo muy resistente: marcha lenta y pesada. Se reproduce en bucle a 6-11 cuadros por segundo.",
+   "etiquetas": [
+    "mundo 12",
+    "enemigo",
+    "animación",
+    "caminar",
+    "ciclo"
+   ],
+   "tamano_px": [
+    218,
+    300
+   ],
+   "origen": "Generado con ChatGPT Image (Hoja 21 · ciclo de caminar de 10 cuadros); recortado y alineado desde assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/golem_cam_06.png",
+   "grupo": "Mundo 12 · ciclos de caminar",
+   "nombre": "Golem de piedra · caminar, cuadro 6 de 10",
+   "descripcion": "Golem enorme de roca gris con musgo verde, ojos amarillos brillantes, correas de cuero con remaches, cinturón con medallón dorado y falda de tiras rojas; puños gigantes. Cuadro 6 de 10 del ciclo de caminar (mira a la izquierda; misma escala y mismo suelo en todos los cuadros).",
+   "uso": "Enemigo muy resistente: marcha lenta y pesada. Se reproduce en bucle a 6-11 cuadros por segundo.",
+   "etiquetas": [
+    "mundo 12",
+    "enemigo",
+    "animación",
+    "caminar",
+    "ciclo"
+   ],
+   "tamano_px": [
+    218,
+    300
+   ],
+   "origen": "Generado con ChatGPT Image (Hoja 21 · ciclo de caminar de 10 cuadros); recortado y alineado desde assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/golem_cam_07.png",
+   "grupo": "Mundo 12 · ciclos de caminar",
+   "nombre": "Golem de piedra · caminar, cuadro 7 de 10",
+   "descripcion": "Golem enorme de roca gris con musgo verde, ojos amarillos brillantes, correas de cuero con remaches, cinturón con medallón dorado y falda de tiras rojas; puños gigantes. Cuadro 7 de 10 del ciclo de caminar (mira a la izquierda; misma escala y mismo suelo en todos los cuadros).",
+   "uso": "Enemigo muy resistente: marcha lenta y pesada. Se reproduce en bucle a 6-11 cuadros por segundo.",
+   "etiquetas": [
+    "mundo 12",
+    "enemigo",
+    "animación",
+    "caminar",
+    "ciclo"
+   ],
+   "tamano_px": [
+    218,
+    300
+   ],
+   "origen": "Generado con ChatGPT Image (Hoja 21 · ciclo de caminar de 10 cuadros); recortado y alineado desde assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/golem_cam_08.png",
+   "grupo": "Mundo 12 · ciclos de caminar",
+   "nombre": "Golem de piedra · caminar, cuadro 8 de 10",
+   "descripcion": "Golem enorme de roca gris con musgo verde, ojos amarillos brillantes, correas de cuero con remaches, cinturón con medallón dorado y falda de tiras rojas; puños gigantes. Cuadro 8 de 10 del ciclo de caminar (mira a la izquierda; misma escala y mismo suelo en todos los cuadros).",
+   "uso": "Enemigo muy resistente: marcha lenta y pesada. Se reproduce en bucle a 6-11 cuadros por segundo.",
+   "etiquetas": [
+    "mundo 12",
+    "enemigo",
+    "animación",
+    "caminar",
+    "ciclo"
+   ],
+   "tamano_px": [
+    218,
+    300
+   ],
+   "origen": "Generado con ChatGPT Image (Hoja 21 · ciclo de caminar de 10 cuadros); recortado y alineado desde assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/golem_cam_09.png",
+   "grupo": "Mundo 12 · ciclos de caminar",
+   "nombre": "Golem de piedra · caminar, cuadro 9 de 10",
+   "descripcion": "Golem enorme de roca gris con musgo verde, ojos amarillos brillantes, correas de cuero con remaches, cinturón con medallón dorado y falda de tiras rojas; puños gigantes. Cuadro 9 de 10 del ciclo de caminar (mira a la izquierda; misma escala y mismo suelo en todos los cuadros).",
+   "uso": "Enemigo muy resistente: marcha lenta y pesada. Se reproduce en bucle a 6-11 cuadros por segundo.",
+   "etiquetas": [
+    "mundo 12",
+    "enemigo",
+    "animación",
+    "caminar",
+    "ciclo"
+   ],
+   "tamano_px": [
+    218,
+    300
+   ],
+   "origen": "Generado con ChatGPT Image (Hoja 21 · ciclo de caminar de 10 cuadros); recortado y alineado desde assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/golem_cam_10.png",
+   "grupo": "Mundo 12 · ciclos de caminar",
+   "nombre": "Golem de piedra · caminar, cuadro 10 de 10",
+   "descripcion": "Golem enorme de roca gris con musgo verde, ojos amarillos brillantes, correas de cuero con remaches, cinturón con medallón dorado y falda de tiras rojas; puños gigantes. Cuadro 10 de 10 del ciclo de caminar (mira a la izquierda; misma escala y mismo suelo en todos los cuadros).",
+   "uso": "Enemigo muy resistente: marcha lenta y pesada. Se reproduce en bucle a 6-11 cuadros por segundo.",
+   "etiquetas": [
+    "mundo 12",
+    "enemigo",
+    "animación",
+    "caminar",
+    "ciclo"
+   ],
+   "tamano_px": [
+    218,
+    300
+   ],
+   "origen": "Generado con ChatGPT Image (Hoja 21 · ciclo de caminar de 10 cuadros); recortado y alineado desde assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/ogro_cam_01.png",
+   "grupo": "Mundo 12 · ciclos de caminar",
+   "nombre": "Ogro rojo · caminar, cuadro 1 de 10",
+   "descripcion": "Ogro Oni de piel roja con melena blanca-lavanda, casco dorado con cuerno, collar de cuentas negras, hombreras moradas y doradas, faja de cuerda roja con medallón y botas con refuerzos dorados. Cuadro 1 de 10 del ciclo de caminar (mira a la izquierda; misma escala y mismo suelo en todos los cuadros).",
+   "uso": "Enemigo pesado: marcha con los puños cerrados. Se reproduce en bucle a 6-11 cuadros por segundo.",
+   "etiquetas": [
+    "mundo 12",
+    "enemigo",
+    "animación",
+    "caminar",
+    "ciclo"
+   ],
+   "tamano_px": [
+    205,
+    300
+   ],
+   "origen": "Generado con ChatGPT Image (Hoja 22 · ciclo de caminar de 10 cuadros); recortado y alineado desde assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/ogro_cam_02.png",
+   "grupo": "Mundo 12 · ciclos de caminar",
+   "nombre": "Ogro rojo · caminar, cuadro 2 de 10",
+   "descripcion": "Ogro Oni de piel roja con melena blanca-lavanda, casco dorado con cuerno, collar de cuentas negras, hombreras moradas y doradas, faja de cuerda roja con medallón y botas con refuerzos dorados. Cuadro 2 de 10 del ciclo de caminar (mira a la izquierda; misma escala y mismo suelo en todos los cuadros).",
+   "uso": "Enemigo pesado: marcha con los puños cerrados. Se reproduce en bucle a 6-11 cuadros por segundo.",
+   "etiquetas": [
+    "mundo 12",
+    "enemigo",
+    "animación",
+    "caminar",
+    "ciclo"
+   ],
+   "tamano_px": [
+    205,
+    300
+   ],
+   "origen": "Generado con ChatGPT Image (Hoja 22 · ciclo de caminar de 10 cuadros); recortado y alineado desde assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/ogro_cam_03.png",
+   "grupo": "Mundo 12 · ciclos de caminar",
+   "nombre": "Ogro rojo · caminar, cuadro 3 de 10",
+   "descripcion": "Ogro Oni de piel roja con melena blanca-lavanda, casco dorado con cuerno, collar de cuentas negras, hombreras moradas y doradas, faja de cuerda roja con medallón y botas con refuerzos dorados. Cuadro 3 de 10 del ciclo de caminar (mira a la izquierda; misma escala y mismo suelo en todos los cuadros).",
+   "uso": "Enemigo pesado: marcha con los puños cerrados. Se reproduce en bucle a 6-11 cuadros por segundo.",
+   "etiquetas": [
+    "mundo 12",
+    "enemigo",
+    "animación",
+    "caminar",
+    "ciclo"
+   ],
+   "tamano_px": [
+    205,
+    300
+   ],
+   "origen": "Generado con ChatGPT Image (Hoja 22 · ciclo de caminar de 10 cuadros); recortado y alineado desde assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/ogro_cam_04.png",
+   "grupo": "Mundo 12 · ciclos de caminar",
+   "nombre": "Ogro rojo · caminar, cuadro 4 de 10",
+   "descripcion": "Ogro Oni de piel roja con melena blanca-lavanda, casco dorado con cuerno, collar de cuentas negras, hombreras moradas y doradas, faja de cuerda roja con medallón y botas con refuerzos dorados. Cuadro 4 de 10 del ciclo de caminar (mira a la izquierda; misma escala y mismo suelo en todos los cuadros).",
+   "uso": "Enemigo pesado: marcha con los puños cerrados. Se reproduce en bucle a 6-11 cuadros por segundo.",
+   "etiquetas": [
+    "mundo 12",
+    "enemigo",
+    "animación",
+    "caminar",
+    "ciclo"
+   ],
+   "tamano_px": [
+    205,
+    300
+   ],
+   "origen": "Generado con ChatGPT Image (Hoja 22 · ciclo de caminar de 10 cuadros); recortado y alineado desde assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/ogro_cam_05.png",
+   "grupo": "Mundo 12 · ciclos de caminar",
+   "nombre": "Ogro rojo · caminar, cuadro 5 de 10",
+   "descripcion": "Ogro Oni de piel roja con melena blanca-lavanda, casco dorado con cuerno, collar de cuentas negras, hombreras moradas y doradas, faja de cuerda roja con medallón y botas con refuerzos dorados. Cuadro 5 de 10 del ciclo de caminar (mira a la izquierda; misma escala y mismo suelo en todos los cuadros).",
+   "uso": "Enemigo pesado: marcha con los puños cerrados. Se reproduce en bucle a 6-11 cuadros por segundo.",
+   "etiquetas": [
+    "mundo 12",
+    "enemigo",
+    "animación",
+    "caminar",
+    "ciclo"
+   ],
+   "tamano_px": [
+    205,
+    300
+   ],
+   "origen": "Generado con ChatGPT Image (Hoja 22 · ciclo de caminar de 10 cuadros); recortado y alineado desde assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/ogro_cam_06.png",
+   "grupo": "Mundo 12 · ciclos de caminar",
+   "nombre": "Ogro rojo · caminar, cuadro 6 de 10",
+   "descripcion": "Ogro Oni de piel roja con melena blanca-lavanda, casco dorado con cuerno, collar de cuentas negras, hombreras moradas y doradas, faja de cuerda roja con medallón y botas con refuerzos dorados. Cuadro 6 de 10 del ciclo de caminar (mira a la izquierda; misma escala y mismo suelo en todos los cuadros).",
+   "uso": "Enemigo pesado: marcha con los puños cerrados. Se reproduce en bucle a 6-11 cuadros por segundo.",
+   "etiquetas": [
+    "mundo 12",
+    "enemigo",
+    "animación",
+    "caminar",
+    "ciclo"
+   ],
+   "tamano_px": [
+    205,
+    300
+   ],
+   "origen": "Generado con ChatGPT Image (Hoja 22 · ciclo de caminar de 10 cuadros); recortado y alineado desde assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/ogro_cam_07.png",
+   "grupo": "Mundo 12 · ciclos de caminar",
+   "nombre": "Ogro rojo · caminar, cuadro 7 de 10",
+   "descripcion": "Ogro Oni de piel roja con melena blanca-lavanda, casco dorado con cuerno, collar de cuentas negras, hombreras moradas y doradas, faja de cuerda roja con medallón y botas con refuerzos dorados. Cuadro 7 de 10 del ciclo de caminar (mira a la izquierda; misma escala y mismo suelo en todos los cuadros).",
+   "uso": "Enemigo pesado: marcha con los puños cerrados. Se reproduce en bucle a 6-11 cuadros por segundo.",
+   "etiquetas": [
+    "mundo 12",
+    "enemigo",
+    "animación",
+    "caminar",
+    "ciclo"
+   ],
+   "tamano_px": [
+    205,
+    300
+   ],
+   "origen": "Generado con ChatGPT Image (Hoja 22 · ciclo de caminar de 10 cuadros); recortado y alineado desde assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/ogro_cam_08.png",
+   "grupo": "Mundo 12 · ciclos de caminar",
+   "nombre": "Ogro rojo · caminar, cuadro 8 de 10",
+   "descripcion": "Ogro Oni de piel roja con melena blanca-lavanda, casco dorado con cuerno, collar de cuentas negras, hombreras moradas y doradas, faja de cuerda roja con medallón y botas con refuerzos dorados. Cuadro 8 de 10 del ciclo de caminar (mira a la izquierda; misma escala y mismo suelo en todos los cuadros).",
+   "uso": "Enemigo pesado: marcha con los puños cerrados. Se reproduce en bucle a 6-11 cuadros por segundo.",
+   "etiquetas": [
+    "mundo 12",
+    "enemigo",
+    "animación",
+    "caminar",
+    "ciclo"
+   ],
+   "tamano_px": [
+    205,
+    300
+   ],
+   "origen": "Generado con ChatGPT Image (Hoja 22 · ciclo de caminar de 10 cuadros); recortado y alineado desde assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/ogro_cam_09.png",
+   "grupo": "Mundo 12 · ciclos de caminar",
+   "nombre": "Ogro rojo · caminar, cuadro 9 de 10",
+   "descripcion": "Ogro Oni de piel roja con melena blanca-lavanda, casco dorado con cuerno, collar de cuentas negras, hombreras moradas y doradas, faja de cuerda roja con medallón y botas con refuerzos dorados. Cuadro 9 de 10 del ciclo de caminar (mira a la izquierda; misma escala y mismo suelo en todos los cuadros).",
+   "uso": "Enemigo pesado: marcha con los puños cerrados. Se reproduce en bucle a 6-11 cuadros por segundo.",
+   "etiquetas": [
+    "mundo 12",
+    "enemigo",
+    "animación",
+    "caminar",
+    "ciclo"
+   ],
+   "tamano_px": [
+    205,
+    300
+   ],
+   "origen": "Generado con ChatGPT Image (Hoja 22 · ciclo de caminar de 10 cuadros); recortado y alineado desde assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/ogro_cam_10.png",
+   "grupo": "Mundo 12 · ciclos de caminar",
+   "nombre": "Ogro rojo · caminar, cuadro 10 de 10",
+   "descripcion": "Ogro Oni de piel roja con melena blanca-lavanda, casco dorado con cuerno, collar de cuentas negras, hombreras moradas y doradas, faja de cuerda roja con medallón y botas con refuerzos dorados. Cuadro 10 de 10 del ciclo de caminar (mira a la izquierda; misma escala y mismo suelo en todos los cuadros).",
+   "uso": "Enemigo pesado: marcha con los puños cerrados. Se reproduce en bucle a 6-11 cuadros por segundo.",
+   "etiquetas": [
+    "mundo 12",
+    "enemigo",
+    "animación",
+    "caminar",
+    "ciclo"
+   ],
+   "tamano_px": [
+    205,
+    300
+   ],
+   "origen": "Generado con ChatGPT Image (Hoja 22 · ciclo de caminar de 10 cuadros); recortado y alineado desde assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/ogro_ataque_01.png",
+   "grupo": "Mundo 12 · ciclos de ataque",
+   "nombre": "Ogro rojo (martillazo) · ataque, cuadro 1 de 10",
+   "descripcion": "Oni de piel roja con dos cuernos, pelo negro en púas y cinta roja, collar de cuentas, hombreras doradas, pantalón morado y un enorme mazo de madera con sello; ataca levantándolo y golpeando el suelo con una explosión de chispas. Cuadro 1 de 10 del ciclo de ataque (mira a la izquierda; misma escala y mismo suelo en todos los cuadros).",
+   "uso": "Ataque: preparación (cuadros 1-5), golpe con explosión (6-7) y recuperación (8-10).",
+   "etiquetas": [
+    "mundo 12",
+    "enemigo",
+    "animación",
+    "ataque",
+    "ciclo"
+   ],
+   "tamano_px": [
+    214,
+    308
+   ],
+   "origen": "Generado con ChatGPT Image (Hoja 23 · ciclo de ataque de 10 cuadros); recortado y alineado desde assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/ogro_ataque_02.png",
+   "grupo": "Mundo 12 · ciclos de ataque",
+   "nombre": "Ogro rojo (martillazo) · ataque, cuadro 2 de 10",
+   "descripcion": "Oni de piel roja con dos cuernos, pelo negro en púas y cinta roja, collar de cuentas, hombreras doradas, pantalón morado y un enorme mazo de madera con sello; ataca levantándolo y golpeando el suelo con una explosión de chispas. Cuadro 2 de 10 del ciclo de ataque (mira a la izquierda; misma escala y mismo suelo en todos los cuadros).",
+   "uso": "Ataque: preparación (cuadros 1-5), golpe con explosión (6-7) y recuperación (8-10).",
+   "etiquetas": [
+    "mundo 12",
+    "enemigo",
+    "animación",
+    "ataque",
+    "ciclo"
+   ],
+   "tamano_px": [
+    214,
+    308
+   ],
+   "origen": "Generado con ChatGPT Image (Hoja 23 · ciclo de ataque de 10 cuadros); recortado y alineado desde assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/ogro_ataque_03.png",
+   "grupo": "Mundo 12 · ciclos de ataque",
+   "nombre": "Ogro rojo (martillazo) · ataque, cuadro 3 de 10",
+   "descripcion": "Oni de piel roja con dos cuernos, pelo negro en púas y cinta roja, collar de cuentas, hombreras doradas, pantalón morado y un enorme mazo de madera con sello; ataca levantándolo y golpeando el suelo con una explosión de chispas. Cuadro 3 de 10 del ciclo de ataque (mira a la izquierda; misma escala y mismo suelo en todos los cuadros).",
+   "uso": "Ataque: preparación (cuadros 1-5), golpe con explosión (6-7) y recuperación (8-10).",
+   "etiquetas": [
+    "mundo 12",
+    "enemigo",
+    "animación",
+    "ataque",
+    "ciclo"
+   ],
+   "tamano_px": [
+    214,
+    308
+   ],
+   "origen": "Generado con ChatGPT Image (Hoja 23 · ciclo de ataque de 10 cuadros); recortado y alineado desde assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/ogro_ataque_04.png",
+   "grupo": "Mundo 12 · ciclos de ataque",
+   "nombre": "Ogro rojo (martillazo) · ataque, cuadro 4 de 10",
+   "descripcion": "Oni de piel roja con dos cuernos, pelo negro en púas y cinta roja, collar de cuentas, hombreras doradas, pantalón morado y un enorme mazo de madera con sello; ataca levantándolo y golpeando el suelo con una explosión de chispas. Cuadro 4 de 10 del ciclo de ataque (mira a la izquierda; misma escala y mismo suelo en todos los cuadros).",
+   "uso": "Ataque: preparación (cuadros 1-5), golpe con explosión (6-7) y recuperación (8-10).",
+   "etiquetas": [
+    "mundo 12",
+    "enemigo",
+    "animación",
+    "ataque",
+    "ciclo"
+   ],
+   "tamano_px": [
+    214,
+    308
+   ],
+   "origen": "Generado con ChatGPT Image (Hoja 23 · ciclo de ataque de 10 cuadros); recortado y alineado desde assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/ogro_ataque_05.png",
+   "grupo": "Mundo 12 · ciclos de ataque",
+   "nombre": "Ogro rojo (martillazo) · ataque, cuadro 5 de 10",
+   "descripcion": "Oni de piel roja con dos cuernos, pelo negro en púas y cinta roja, collar de cuentas, hombreras doradas, pantalón morado y un enorme mazo de madera con sello; ataca levantándolo y golpeando el suelo con una explosión de chispas. Cuadro 5 de 10 del ciclo de ataque (mira a la izquierda; misma escala y mismo suelo en todos los cuadros).",
+   "uso": "Ataque: preparación (cuadros 1-5), golpe con explosión (6-7) y recuperación (8-10).",
+   "etiquetas": [
+    "mundo 12",
+    "enemigo",
+    "animación",
+    "ataque",
+    "ciclo"
+   ],
+   "tamano_px": [
+    214,
+    308
+   ],
+   "origen": "Generado con ChatGPT Image (Hoja 23 · ciclo de ataque de 10 cuadros); recortado y alineado desde assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/ogro_ataque_06.png",
+   "grupo": "Mundo 12 · ciclos de ataque",
+   "nombre": "Ogro rojo (martillazo) · ataque, cuadro 6 de 10",
+   "descripcion": "Oni de piel roja con dos cuernos, pelo negro en púas y cinta roja, collar de cuentas, hombreras doradas, pantalón morado y un enorme mazo de madera con sello; ataca levantándolo y golpeando el suelo con una explosión de chispas. Cuadro 6 de 10 del ciclo de ataque (mira a la izquierda; misma escala y mismo suelo en todos los cuadros).",
+   "uso": "Ataque: preparación (cuadros 1-5), golpe con explosión (6-7) y recuperación (8-10).",
+   "etiquetas": [
+    "mundo 12",
+    "enemigo",
+    "animación",
+    "ataque",
+    "ciclo"
+   ],
+   "tamano_px": [
+    214,
+    308
+   ],
+   "origen": "Generado con ChatGPT Image (Hoja 23 · ciclo de ataque de 10 cuadros); recortado y alineado desde assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/ogro_ataque_07.png",
+   "grupo": "Mundo 12 · ciclos de ataque",
+   "nombre": "Ogro rojo (martillazo) · ataque, cuadro 7 de 10",
+   "descripcion": "Oni de piel roja con dos cuernos, pelo negro en púas y cinta roja, collar de cuentas, hombreras doradas, pantalón morado y un enorme mazo de madera con sello; ataca levantándolo y golpeando el suelo con una explosión de chispas. Cuadro 7 de 10 del ciclo de ataque (mira a la izquierda; misma escala y mismo suelo en todos los cuadros).",
+   "uso": "Ataque: preparación (cuadros 1-5), golpe con explosión (6-7) y recuperación (8-10).",
+   "etiquetas": [
+    "mundo 12",
+    "enemigo",
+    "animación",
+    "ataque",
+    "ciclo"
+   ],
+   "tamano_px": [
+    214,
+    308
+   ],
+   "origen": "Generado con ChatGPT Image (Hoja 23 · ciclo de ataque de 10 cuadros); recortado y alineado desde assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/ogro_ataque_08.png",
+   "grupo": "Mundo 12 · ciclos de ataque",
+   "nombre": "Ogro rojo (martillazo) · ataque, cuadro 8 de 10",
+   "descripcion": "Oni de piel roja con dos cuernos, pelo negro en púas y cinta roja, collar de cuentas, hombreras doradas, pantalón morado y un enorme mazo de madera con sello; ataca levantándolo y golpeando el suelo con una explosión de chispas. Cuadro 8 de 10 del ciclo de ataque (mira a la izquierda; misma escala y mismo suelo en todos los cuadros).",
+   "uso": "Ataque: preparación (cuadros 1-5), golpe con explosión (6-7) y recuperación (8-10).",
+   "etiquetas": [
+    "mundo 12",
+    "enemigo",
+    "animación",
+    "ataque",
+    "ciclo"
+   ],
+   "tamano_px": [
+    214,
+    308
+   ],
+   "origen": "Generado con ChatGPT Image (Hoja 23 · ciclo de ataque de 10 cuadros); recortado y alineado desde assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/ogro_ataque_09.png",
+   "grupo": "Mundo 12 · ciclos de ataque",
+   "nombre": "Ogro rojo (martillazo) · ataque, cuadro 9 de 10",
+   "descripcion": "Oni de piel roja con dos cuernos, pelo negro en púas y cinta roja, collar de cuentas, hombreras doradas, pantalón morado y un enorme mazo de madera con sello; ataca levantándolo y golpeando el suelo con una explosión de chispas. Cuadro 9 de 10 del ciclo de ataque (mira a la izquierda; misma escala y mismo suelo en todos los cuadros).",
+   "uso": "Ataque: preparación (cuadros 1-5), golpe con explosión (6-7) y recuperación (8-10).",
+   "etiquetas": [
+    "mundo 12",
+    "enemigo",
+    "animación",
+    "ataque",
+    "ciclo"
+   ],
+   "tamano_px": [
+    214,
+    308
+   ],
+   "origen": "Generado con ChatGPT Image (Hoja 23 · ciclo de ataque de 10 cuadros); recortado y alineado desde assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
+  },
+  {
+   "ruta": "enemigos/ogro_ataque_10.png",
+   "grupo": "Mundo 12 · ciclos de ataque",
+   "nombre": "Ogro rojo (martillazo) · ataque, cuadro 10 de 10",
+   "descripcion": "Oni de piel roja con dos cuernos, pelo negro en púas y cinta roja, collar de cuentas, hombreras doradas, pantalón morado y un enorme mazo de madera con sello; ataca levantándolo y golpeando el suelo con una explosión de chispas. Cuadro 10 de 10 del ciclo de ataque (mira a la izquierda; misma escala y mismo suelo en todos los cuadros).",
+   "uso": "Ataque: preparación (cuadros 1-5), golpe con explosión (6-7) y recuperación (8-10).",
+   "etiquetas": [
+    "mundo 12",
+    "enemigo",
+    "animación",
+    "ataque",
+    "ciclo"
+   ],
+   "tamano_px": [
+    214,
+    308
+   ],
+   "origen": "Generado con ChatGPT Image (Hoja 23 · ciclo de ataque de 10 cuadros); recortado y alineado desde assets/_originales/nivel12/",
+   "usado_en": "Mundo 12 (nivel12.html)"
   }
  ]
 }

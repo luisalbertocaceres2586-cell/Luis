@@ -9,7 +9,7 @@
 
   // segundos que tarda, de media, un estudiante en cada cosa (para estimar la duración)
   const COSTO = { llano: 6, patrulla: 16, puente: 8, barranco: 12, estacas: 9, escalera: 12, taikos: 16, moviles: 18, fragil: 12, carreta: 26, palanca: 20, emboscada: 32, roca: 24, kunaiR: 15, sierras: 16, viento: 14, ruptura: 12, chimenea: 12,
-    patrullaB: 24, patrullaC: 26, llave: 20, bestias: 24, pasillo: 18, estalactitas: 14, hongos: 14, telaranas: 14, arana: 16, fuegos: 18, estacion: 42, espejos: 120, balancin: 110, tambores: 140, laberinto: 80, jefe: 60, final: 50, placas: 70, pilares: 55, puenteCadena: 80, porton: 10,
+    patrullaB: 24, patrullaC: 26, eliteA: 14, eliteB: 16, eliteC: 16, llave: 20, bestias: 24, pasillo: 18, estalactitas: 14, hongos: 14, telaranas: 14, arana: 16, fuegos: 18, estacion: 42, espejos: 120, balancin: 110, tambores: 140, laberinto: 80, jefe: 60, final: 50, placas: 70, pilares: 55, puenteCadena: 80, porton: 10,
     puenteBambu: 70, estanque: 110, espejosRayo: 100, balanzaDojo: 80, linternas: 70, sigilo: 50, losasZ: 120, secuencias: 90, trasvase: 100, candado: 100, senderoLosas: 90, lotosLuz: 100 };
 
   function generar(params, maestria) {
@@ -305,6 +305,28 @@
         enem({ kind: 'rana', x: x + 300, min: x + 150, max: x + 520, vx: 0, z: 0, vz: 0, t: rng.next() * 2 }); enem({ kind: 'kappa', x: x + 700, min: x + 520, max: x + 940, vx: 0, z: 0, vz: 0, t: rng.next() * 2 });
         enem({ kind: 'zorro', x: x + w - 250, min: x + w - 560, max: x + w - 100, vx: 190 }); arco(x + 120, x + w - 120, G - 40, 5); x += w;
       },
+      // ---- enemigos de élite (engine/nivel1/elite.js): más retos de combate y de esquiva ----
+      eliteA() {   // Oni rojo + zorro ninja veloz que embiste (+ Oni bruto de 2 golpes desde dif 2)
+        const w = rng.int(980, 1160); suelo(x, x + w); decorar(x, x + w);
+        enem({ kind: 'oniRojo', x: x + 300, min: x + 170, max: x + 470, vx: 55 + dif * 8 });
+        enem({ kind: 'zorroVeloz', x: x + w - 320, min: x + w - 660, max: x + w - 120, vx: 95 + dif * 10, t: rng.next() * 3 });
+        if (dif >= 2) { const m = x + Math.floor(w / 2); enem({ kind: 'bruto', x: m + 60, min: m - 80, max: m + 240, vx: 40 + dif * 5, hp: 2 }); }
+        arco(x + 120, x + w - 120, G - 40, 4); x += w;
+      },
+      eliteB() {   // ogro martillero (onda de suelo: se esquiva saltando) + Oni del taiko que lanza dos llamaradas seguidas
+        const w = rng.int(1100, 1260); suelo(x, x + w); decorar(x, x + w);
+        enem({ kind: 'ogroM', x: x + 420, min: x + 280, max: x + 640, vx: 44 + dif * 5, hp: 3 });
+        enem({ kind: 'taikoOni', x: x + w - 300, min: x + w - 300, max: x + w - 300, vx: 0, hp: 2 });
+        if (dif >= 3) enem({ kind: 'oniRojo', x: x + 780, min: x + 700, max: x + 880, vx: 62 + dif * 6 });
+        arco(x + 120, x + w - 120, G - 40, 4); x += w;
+      },
+      eliteC() {   // golem de piedra (4 golpes) + un centinela ninja: kappa (ola de agua) o tanuki (tajo violeta, en el templo)
+        const w = rng.int(1100, 1260); suelo(x, x + w); decorar(x, x + w);
+        enem({ kind: 'golemP', x: x + 380, min: x + 260, max: x + 560, vx: 26 + dif * 4, hp: 4 });
+        enem({ kind: zona === 'templo' ? 'tanukiNinja' : 'kappaNinja', x: x + w - 300, min: x + w - 300, max: x + w - 300, vx: 0, hp: 2 });
+        if (dif >= 4) enem({ kind: 'zorroVeloz', x: x + 760, min: x + 680, max: x + 900, vx: 100 + dif * 8, t: rng.next() * 3 });
+        arco(x + 120, x + w - 120, G - 40, 4); x += w;
+      },
       llave() {   // una llave dorada abre la reja
         const w = 1150; suelo(x, x + w); decorar(x, x + 300); const id = 'k' + N.muros.length + '_' + N.elem.length;
         plat(x + 230, G - 150, 170, pl()); N.items.push({ x: x + 315, y: G - 225, tipo: 'llave', id });
@@ -386,16 +408,16 @@
         enem({ kind: 'fantasma', x: x + 560, y: G - 120, base: G - 120, amp: 30, min: x + 250, max: x + w - 100, vx: 0, hp: 2 }); N.deco.push({ x: x + 100, tipo: 'cristal', capa: 'atras', zona }); arco(x + 150, x + w - 100, G - 50, 6); frasco(x + w - 140); x += w;
       }
     };
-    const SEGUROS = { bosque: ['llano', 'patrulla', 'patrullaB', 'patrullaC', 'llave', 'puente', 'barranco', 'estacas', 'escalera', 'taikos', 'moviles', 'fragil', 'carreta', 'palanca', 'emboscada', 'roca', 'kunaiR', 'sierras', 'viento', 'ruptura', 'chimenea'], cueva: ['pasillo', 'bestias', 'llave', 'estalactitas', 'hongos', 'telaranas', 'arana', 'fuegos', 'barranco', 'estacas', 'taikos', 'moviles', 'fragil', 'carreta', 'palanca', 'emboscada', 'kunaiR', 'sierras', 'ruptura', 'puente'] };
-    SEGUROS.templo = ['llano', 'patrulla', 'patrullaB', 'patrullaC', 'escalera', 'taikos', 'moviles', 'fragil', 'kunaiR', 'sierras', 'viento', 'ruptura', 'chimenea', 'palanca', 'carreta', 'barranco', 'estacas', 'puente', 'laberinto', 'llave'];
+    const SEGUROS = { bosque: ['llano', 'patrulla', 'patrullaB', 'patrullaC', 'eliteA', 'eliteB', 'llave', 'puente', 'barranco', 'estacas', 'escalera', 'taikos', 'moviles', 'fragil', 'carreta', 'palanca', 'emboscada', 'roca', 'kunaiR', 'sierras', 'viento', 'ruptura', 'chimenea'], cueva: ['pasillo', 'bestias', 'eliteB', 'eliteC', 'llave', 'estalactitas', 'hongos', 'telaranas', 'arana', 'fuegos', 'barranco', 'estacas', 'taikos', 'moviles', 'fragil', 'carreta', 'palanca', 'emboscada', 'kunaiR', 'sierras', 'ruptura', 'puente'] };
+    SEGUROS.templo = ['llano', 'patrulla', 'patrullaB', 'patrullaC', 'eliteA', 'eliteB', 'eliteC', 'escalera', 'taikos', 'moviles', 'fragil', 'kunaiR', 'sierras', 'viento', 'ruptura', 'chimenea', 'palanca', 'carreta', 'barranco', 'estacas', 'puente', 'laberinto', 'llave'];
     const FACIL = ['llano', 'puente', 'patrulla', 'escalera', 'pasillo'];
-    const LIMITE = { laberinto: 3, chimenea: 2, patrullaB: 3, patrullaC: 3, llave: 3, bestias: 3, roca: 2, emboscada: 3, carreta: 2, palanca: 2, viento: 2, ruptura: 2, taikos: 3, sierras: 3, kunaiR: 3, moviles: 3, fragil: 3, hongos: 2, telaranas: 2, estalactitas: 2 };
+    const LIMITE = { eliteA: 3, eliteB: 3, eliteC: 3, laberinto: 3, chimenea: 2, patrullaB: 3, patrullaC: 3, llave: 3, bestias: 3, roca: 2, emboscada: 3, carreta: 2, palanca: 2, viento: 2, ruptura: 2, taikos: 3, sierras: 3, kunaiR: 3, moviles: 3, fragil: 3, hongos: 2, telaranas: 2, estalactitas: 2 };
     const usados = {};   // (placas, pilares y puenteCadena solo entran por MUST: una vez cada uno en el bosque)
     // cada zona incluye SIEMPRE todos estos retos y enemigos (el resto se sortea)
     const MUST = {
-      bosque: ['patrulla', 'patrulla', 'patrullaB', 'patrullaC', 'llave', 'emboscada', 'roca', 'taikos', 'moviles', 'fragil', 'carreta', 'palanca', 'kunaiR', 'sierras', 'viento', 'ruptura', 'chimenea', 'placas', 'pilares', 'puenteCadena', 'campanaDojo', 'farolesNoche', 'cofreSecreto', 'carreraNinja', 'dianaMatematica'],
-      templo: ['laberinto', 'laberinto', 'laberinto', 'placas', 'pilares', 'puenteCadena', 'emboscada', 'roca', 'carreta', 'sierras', 'llave'],
-      cueva: ['pasillo', 'pasillo', 'bestias', 'llave', 'ruptura', 'estalactitas', 'telaranas', 'fuegos', 'hongos', 'arana', 'emboscada', 'carreta', 'palanca', 'kunaiR', 'sierras', 'moviles', 'fragil', 'taikos']
+      bosque: ['patrulla', 'patrulla', 'patrullaB', 'patrullaC', 'eliteA', 'llave', 'emboscada', 'roca', 'taikos', 'moviles', 'fragil', 'carreta', 'palanca', 'kunaiR', 'sierras', 'viento', 'ruptura', 'chimenea', 'placas', 'pilares', 'puenteCadena', 'campanaDojo', 'farolesNoche', 'cofreSecreto', 'carreraNinja', 'dianaMatematica'],
+      templo: ['eliteA', 'eliteB', 'eliteC', 'laberinto', 'laberinto', 'laberinto', 'placas', 'pilares', 'puenteCadena', 'emboscada', 'roca', 'carreta', 'sierras', 'llave'],
+      cueva: ['pasillo', 'pasillo', 'bestias', 'eliteB', 'eliteC', 'llave', 'ruptura', 'estalactitas', 'telaranas', 'fuegos', 'hongos', 'arana', 'emboscada', 'carreta', 'palanca', 'kunaiR', 'sierras', 'moviles', 'fragil', 'taikos']
     };
 
     if (params.retos) {   // Nivel 1: los 12 retos de ingenio (4 en el bosque, 4 en la cueva y 4 en el templo)
@@ -532,7 +554,7 @@
   const POOL = { bosque: { grande: ['cerezo', 'pino', 'valla', 'rocas', 'helechos', 'farolitos'], medio: ['bambu', 'toro', 'kitsune', 'estandarte', 'fuente', 'cartel'] },
     cueva: { grande: ['arco'], medio: ['cristal', 'hongo', 'hongoGigante', 'columna', 'floresLuz', 'altar', 'paredMineral'] } };
   const PREMIABLE = { cerezo: 'pergaminos', helechos: 'pergaminos', rocas: 'pergaminos', toro: 'pergaminos', fuente: 'cura' };   // se abren de un tajo (solo bosque)
-  const AVISO_ENEM = { arquero: '¡Un arquero! Salta sus flechas', lancero: '¡Un lancero embiste!', tengu: '¡Cuervos tengu en el aire!', rana: '¡Ranas que saltan!', kappa: '¡Un kappa!', zorro: '¡Un zorro veloz!', ninjaAtk: '¡Ninjas que embisten!', ninja: 'Hay ninjas adelante' };
+  const AVISO_ENEM = { arquero: '¡Un arquero! Salta sus flechas', lancero: '¡Un lancero embiste!', tengu: '¡Cuervos tengu en el aire!', rana: '¡Ranas que saltan!', kappa: '¡Un kappa!', zorro: '¡Un zorro veloz!', ninjaAtk: '¡Ninjas que embisten!', oniRojo: '¡Un Oni rojo patrulla!', zorroVeloz: '¡Un zorro ninja veloz embiste!', bruto: '¡Un Oni bruto! Aguanta 2 golpes', golemP: '¡Un golem! Aguanta 4 golpes', ogroM: '¡Ogro martillero! Salta su onda', taikoOni: '¡Oni del taiko! Salta las llamaradas', tanukiNinja: '¡Tanuki ninja! Aléjate de su tajo', kappaNinja: '¡Kappa ninja! Salta la ola', ninja: 'Hay ninjas adelante' };
   const AVISO_ELEM = { roca: '¡Una roca gigante te perseguirá! Corre', emb: '¡Emboscada! Prepárate', sierra: 'Sierras de shuriken: mira el ritmo', kunaiR: 'Kunai a ritmo: espera y pasa', viento: 'Una corriente de viento te sube', carreta: 'Empuja la carreta contra el muro', palanca: 'Busca la palanca para abrir la reja', jefe: '¡El Oni rojo te espera!', porton: 'Un portón sellado con tres gemas', reto: 'Un reto de ingenio: piensa antes de actuar' };
   function repartirDeco(N, rng) {
     const R = [], res = (a, b) => R.push([a, b]);

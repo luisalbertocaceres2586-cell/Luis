@@ -216,3 +216,11 @@ Reglas del juego que usan este arte (`engine/nivel12/logica.js`): sello (inmune 
 Cuatro Oni de élite con ciclo de caminar fluido (`enemigos/<nombre>_cam_01.png … _10.png`), recortados de `assets/_originales/nivel12/hoja14…hoja17` y alineados a la **misma línea de suelo y la misma escala** (se pueden reproducir en bucle sin saltos; miran a la IZQUIERDA): `oni_portasello`, `oni_tambor`, `tanuki_niebla`, `kappa_cascada`.
 - Se usan en `nivel12.html` con `ENE_ARTE.cam`/`camN` (engine/nivel12/visual.js): bucle a 6-11 cuadros por segundo según la velocidad del enemigo; se detiene si está congelado o aturdido. Las poses de ataque siguen siendo los sprites `*_ataca`.
 - Cada serie está descrita en `assets/catalogo.json` y aparece en el banco de arte (`assets/banco.html`, `npm run banco`) como serie de 10 cuadros, lista para reutilizar en otros niveles.
+
+## Cuarta tanda (hojas 18-26): ciclos de caminar de los enemigos antiguos y ciclos de ataque
+- **Caminar (10 cuadros, `enemigos/<nombre>_cam_01…10.png`)**: `oni`, `veloz`, `gigante`, `golem`, `ogro`. Sustituyen en el nivel 12 a los 2 cuadros de caminar anteriores (`ENE_ARTE.cam`, con `camEsc` para igualar el tamaño con las poses antiguas de herido/derrota).
+- **Ataque del ogro (`enemigos/ogro_ataque_01…10.png`)**: martillazo con explosión; se reproduce mientras el ogro golpea una defensa (`ENE_ARTE.atkcam`).
+- Hojas de **ataque del Oni del taiko, tanuki ninja y kappa ninja** (hojas 24-26): su diseño no coincide con los Oni de élite del nivel 12, así que se usan como enemigos nuevos del **Nivel 1** (ver `assets/nivel1/LEEME.md`).
+- Los 4 Oni de élite del nivel 12 (portasello, tambor, tanuki, kappa) mantienen su pose de ataque anterior.
+- Originales en `assets/_originales/nivel12/hoja18…hoja26`.
+

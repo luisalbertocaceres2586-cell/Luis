@@ -157,7 +157,7 @@ ok('400 semillas: recorribles, con 16 estaciones y una respuesta correcta cada u
 ok('cada nivel incluye todos los enemigos y todos los retos (cueva, jefe, emboscada, roca, sierras...)', () => {
   for (let s = 1; s <= 400; s++) {
     const N = gen(s), k = N.enem.map(e => e.kind), t = N.elem.map(e => e.t);
-    ['ninja', 'ninjaAtk', 'tengu', 'murcielago', 'arana', 'aranaTecho', 'fuego', 'oni', 'arquero', 'lancero', 'fantasma', 'serpiente', 'escarabajo', 'kappa', 'zorro', 'rana'].forEach(x => assert(k.includes(x), 'falta enemigo ' + x + ' en semilla ' + s));
+    ['ninja', 'ninjaAtk', 'tengu', 'murcielago', 'arana', 'aranaTecho', 'fuego', 'oni', 'arquero', 'lancero', 'fantasma', 'serpiente', 'escarabajo', 'kappa', 'zorro', 'rana', 'oniRojo', 'zorroVeloz', 'ogroM', 'taikoOni', 'golemP', 'kappaNinja'].forEach(x => assert(k.includes(x), 'falta enemigo ' + x + ' en semilla ' + s));
     ['carreta', 'palanca', 'emb', 'roca', 'kunaiR', 'sierra', 'viento', 'estal', 'tela', 'jefe'].forEach(x => assert(t.includes(x), 'falta reto ' + x + ' en semilla ' + s));
     assert(N.tambores.some(d => d.hongo) && N.tambores.some(d => !d.hongo), 'faltan tambores u hongos');
     const tp = x => N.items.filter(i => i.tipo === x).length; assert(tp('frasco') >= 4 && tp('corazon') >= 1 && tp('llave') >= 1, 'faltan frascos, corazones o llaves en semilla ' + s);
@@ -166,6 +166,46 @@ ok('cada nivel incluye todos los enemigos y todos los retos (cueva, jefe, embosc
     N.items.filter(i => i.tipo === 'llave').forEach(i => assert(N.muros.some(m => m.id === i.id && m.tipo === 'reja'), 'llave sin reja'));
     assert(N.plat.some(p => p.mov) && N.plat.some(p => p.fragil), 'faltan plataformas móviles o frágiles');
   }
+});
+// ---------- enemigos de élite (engine/nivel1/elite.js) ----------
+console.log('Élite');
+{
+  const G0 = 560, danios = [], chis = [], txt = [];
+  global.window = { N1core: { G: G0, W: 1280, rect: (x, y, w, h) => ({ x, y, w, h }), danio: (r, d, n) => danios.push(r), chispas: () => {}, texto: () => {} } };
+  delete require.cache[require.resolve('../engine/nivel1/elite.js')]; require('../engine/nivel1/elite.js'); const E = global.window.N1elite;
+  const mk = (kind, o) => Object.assign({ kind, x: 1000, y: G0, vivo: true, hp: 1, min: 800, max: 1200, vx: 60 }, o);
+  const env = (hx, hy) => ({ s: { cam: 0, shake: 0, t: 0 }, h: { x: hx, y: hy === undefined ? G0 : hy, inv: 0, muerto: 0 }, hb: null });
+  const correr = (e, ev, seg) => { for (let t = 0; t < seg; t += 0.05) E.ia(e, 0.05, ev); };
+  ok('todos los tipos de élite ponen una caja de golpe y sus tiras de arte existen', () => {
+    Object.keys(E.K).forEach(k => { const e = mk(k); assert(E.ia(e, 0.05, env(300)), k); assert(e.caja && e.caja.w > 0 && e.caja.h > 0, 'caja de ' + k); });
+    const fs = require('fs'); ['oni_cam', 'veloz_cam', 'gigante_cam', 'golem_cam', 'ogro_cam', 'ogro_ataque', 'oni_taiko_ataque', 'tanuki_ninja_ataque', 'kappa_ninja_ataque'].forEach(n => assert(fs.existsSync('assets/nivel1/enemigos_anim/' + n + '_10.png'), 'falta la tira ' + n));
+  });
+  ok('el oni rojo patrulla y da la vuelta en sus límites', () => { const e = mk('oniRojo', { x: 1190, vx: 80 }); correr(e, env(100), 1); assert(e.vx < 0 && e.x <= 1200, 'no rebota'); });
+  ok('el zorro veloz avisa, embiste rápido y después descansa', () => {
+    const e = mk('zorroVeloz', { x: 1000, vx: 80 }); const ev = env(800); E.ia(e, 0.05, ev); assert.strictEqual(e.fase, 'aviso'); assert.strictEqual(e.dir, -1);
+    correr(e, ev, 0.5); assert.strictEqual(e.fase, 'carga'); const x0 = e.x; correr(e, ev, 0.2); assert(Math.abs(e.x - x0) > 90, 'la carga debe ser rápida'); correr(e, ev, 0.6); assert.strictEqual(e.fase, 'cd');
+  });
+  ok('el ogro martillero avisa y su onda solo alcanza a quien está en el suelo (saltando se esquiva)', () => {
+    danios.length = 0; let e = mk('ogroM'); let ev = env(800); E.ia(e, 0.05, ev); assert.strictEqual(e.fase, 'aviso', 'avisa antes de golpear'); correr(e, ev, 1.3); assert(danios.length >= 1, 'golpea en el suelo');
+    danios.length = 0; e = mk('ogroM'); ev = env(800, G0 - 120); correr(e, ev, 2.5); assert.strictEqual(danios.length, 0, 'saltando no recibe daño');
+  });
+  ok('el Oni del taiko lanza dos llamaradas rasantes y se esquivan saltando', () => {
+    danios.length = 0; const e = mk('taikoOni', { vx: 0 }); const ev = env(500); correr(e, ev, 1.4); assert.strictEqual(e.fase === 'golpe' || e.fase === 'cd', true); assert(e.ondas && e.ondas.length === 2, 'dos llamaradas, hay ' + (e.ondas && e.ondas.length)); assert(e.ondas.every(o => o.vx < 0));
+    const e2 = mk('taikoOni', { vx: 0 }); const ev2 = env(500, G0 - 130); correr(e2, ev2, 3.2); assert.strictEqual(danios.length, 0, 'el salto esquiva las llamas');
+  });
+  ok('el kappa ninja manda una ola y el tanuki ninja da un tajo corto', () => {
+    const k = mk('kappaNinja', { vx: 0 }); correr(k, env(500), 1.5); assert(k.ondas && k.ondas.length === 1 && Math.abs(k.ondas[0].vx) > 400);
+    danios.length = 0; const t = mk('tanukiNinja', { vx: 0 }); correr(t, env(860), 1.4); assert(danios.length >= 1, 'el tajo alcanza de cerca'); danios.length = 0; const t2 = mk('tanukiNinja', { vx: 0 }); correr(t2, env(660), 1.4); assert.strictEqual(danios.length, 0, 'de lejos el tajo no llega');
+  });
+  ok('la élite no se pisa si es resistente (bruto, golem, ogro)', () => { ['bruto', 'golemP', 'ogroM'].forEach(k => assert(!E.PISABLE.includes(k), k)); ['oniRojo', 'zorroVeloz'].forEach(k => assert(E.PISABLE.includes(k), k)); });
+  delete global.window;
+}
+ok('con el templo, la élite incluye también al tanuki ninja', () => {
+  for (let s = 1; s <= 40; s++) { const N = Gen.generar({ semilla: s, dificultad: 1, preguntas: 16, templo: true }, null); assert(N.enem.some(e => e.kind === 'tanukiNinja'), 'falta tanuki ninja en semilla ' + s); }
+});
+ok('el Oni bruto (2 golpes) aparece en la mayoría de los niveles, pero no en las primeras patrullas', () => {
+  let con = 0; for (let s = 1; s <= 60; s++) { const N = gen(s); if (N.enem.some(e => e.kind === 'bruto')) con++; assert(N.enem.filter(e => e.kind === 'bruto').every(e => e.hp === 2)); }
+  assert(con >= 30, 'solo ' + con + ' de 60 niveles');
 });
 ok('largo y duración estimada: ≈ 20–30 minutos y 65–75 mil px', () => {
   let lo = 99, hi = 0, mn = 1e9, mx = 0;
