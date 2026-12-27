@@ -9,17 +9,17 @@
 @media(max-height:480px){#n26ld .n26bar{--bs:.26;height:calc(139px * var(--bs))}#n26ld .n26run{bottom:calc(34px * var(--bs))}}
 
 /* ── «TOCA PARA COMENZAR»: placa violeta con flores y nubes (556×158, extremos de 130 px) ── */
-#n26tap{--ts:.4;box-sizing:border-box;height:calc(158px * var(--ts));padding:0 8px;border:0 solid transparent;border-left-width:calc(130px * var(--ts));border-right-width:calc(130px * var(--ts));border-radius:0;
-  background:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;display:flex;align-items:center;justify-content:center;
+#n26 #n26tap{--ts:.4;box-sizing:border-box;height:calc(158px * var(--ts));padding:0 8px;border:0 solid transparent;border-left-width:calc(130px * var(--ts));border-right-width:calc(130px * var(--ts));border-radius:0;
+  background:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important;min-width:0;display:flex;align-items:center;justify-content:center;
   border-image:url("../../assets/ui-2026/intro/boton_tocar_comenzar.webp") 0 130 0 130 fill / 0 calc(130px * var(--ts)) 0 calc(130px * var(--ts)) stretch;
   color:#ffe9a8;text-shadow:0 2px 0 rgba(30,10,70,.9),0 0 10px rgba(255,200,90,.45);filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))}
-#n26tap.on{animation:ia26tap 2s ease-in-out infinite}
+#n26 #n26tap.on{animation:ia26tap 2s ease-in-out infinite}
 @keyframes ia26tap{0%,100%{filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))}50%{filter:drop-shadow(0 0 16px rgba(255,200,90,.85)) brightness(1.1)}}
 
 /* ── «SALTAR»: el botón con las dos flechas doradas (el texto queda solo para lectores de pantalla) ── */
-#n26skip{width:calc(341px * .26);height:calc(185px * .26);padding:0!important;border:0!important;border-radius:0!important;font-size:0!important;line-height:0!important;color:transparent!important;background:url("../../assets/ui-2026/intro/boton_saltar.webp") center/100% 100% no-repeat!important;
+#n26 #n26skip{width:calc(341px * .26);height:calc(185px * .26);padding:0!important;border:0!important;border-radius:0!important;font-size:0!important;line-height:0!important;color:transparent!important;background:url("../../assets/ui-2026/intro/boton_saltar.webp") center/100% 100% no-repeat!important;
   backdrop-filter:none!important;-webkit-backdrop-filter:none!important;filter:drop-shadow(0 3px 5px rgba(0,0,0,.55))}
-#n26skip:hover{filter:drop-shadow(0 0 10px rgba(255,200,90,.8)) brightness(1.12)}
+#n26 #n26skip:hover{filter:drop-shadow(0 0 10px rgba(255,200,90,.8)) brightness(1.12)}
 
 /* ── faroles que suben despacio durante la carga ── */
 .ia26-faroles{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden;transition:opacity .8s}
@@ -34,3 +34,9 @@
 
 html.fx-low .ia26-faroles{display:none}
 @media(prefers-reduced-motion:reduce){.ia26-farol{animation:none;opacity:.7;bottom:6vh}#n26tap.on{animation:none}}
+
+@media(orientation:portrait){
+  .ia26-farol{height:calc(15vh * var(--s))}
+  .ia26-farol:nth-child(odd){left:calc(var(--x) * .35)}
+  .ia26-farol:nth-child(even){left:calc(100% - 14vw - (100% - var(--x)) * .3)}
+}
