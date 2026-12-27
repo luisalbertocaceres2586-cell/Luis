@@ -143,14 +143,17 @@
   }
 
   // Reto de tablas: tres burbujas sobre Akari. Es opcional y no pausa el juego.
+  const falladas = [];   // tablas que se fallaron: vuelven a salir hasta acertarlas
   function nuevoReto(e) {
     const tope = e.turno < 2 ? 5 : 9, al = n => 2 + Math.floor(Math.random() * n);
-    const a = al(tope - 1), b = al(8), r = a * b, ops = [r, r + a, r - b].sort(() => Math.random() - .5);
-    e.reto = { q: a + ' × ' + b, r, ops, t: 9 };
+    const [a, b] = falladas.length ? falladas[0] : [al(tope - 1), al(8)], r = a * b, ops = [r, r + a, r - b].sort(() => Math.random() - .5);
+    e.reto = { a, b, q: a + ' × ' + b, r, ops, t: 12 };
   }
   const burbuja = (e, i) => ({ x: e.x + (i - 1) * 95, y: e.y - 225 });
   function responder(e, v) {
     const s = S(), q = e.reto; e.reto = null;
+    const i = falladas.findIndex(f => f[0] === q.a && f[1] === q.b); if (i >= 0) falladas.splice(i, 1);
+    if (v !== q.r) falladas.push([q.a, q.b]);
     if (v === q.r) {
       s.pergaminos += 3; core.chispas(e.x, e.y - 80, 30, '#ffe27a'); core.texto(e.x, e.y - 190, '¡Correcto! +3', '#7dff9a');
       if (root.N1sfx) root.N1sfx.nota(3); poner(e, 'mareo', 2.5, '¡Sí que sabes!');
@@ -160,8 +163,13 @@
     const c = core.cx, q = e.reto; c.save(); c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineWidth = 4;
     c.font = '30px Lilita One,Inter,sans-serif'; c.strokeStyle = '#2a0b45'; c.fillStyle = '#fff'; c.strokeText(q.q + ' = ?', x, e.y - 285); c.fillText(q.q + ' = ?', x, e.y - 285);
     q.ops.forEach((n, i) => { const b = burbuja(e, i), bx = b.x - S().cam; c.beginPath(); c.arc(bx, b.y, 36, 0, 6.283); c.fillStyle = '#5b2a86'; c.fill(); c.strokeStyle = '#ffe27a'; c.stroke(); c.fillStyle = '#fff'; c.fillText(n, bx, b.y + 2); });
+    c.fillStyle = 'rgba(20,6,40,.6)'; c.fillRect(x - 100, e.y - 178, 200, 8); c.fillStyle = q.t > 4 ? '#7dff9a' : '#ffb03a'; c.fillRect(x - 100, e.y - 178, 200 * Math.max(0, q.t) / 12, 8);
     c.restore();
   }
+  root.addEventListener('keydown', ev => {   // computador: 1, 2 y 3 eligen la burbuja
+    const i = ['1', '2', '3'].indexOf(ev.key), s = i >= 0 && S(); if (!s || s.pausa) return;
+    const e = s.enemigos.find(q => q.kind === 'akari' && q.vivo && q.reto); if (e) responder(e, e.reto.ops[i]);
+  });
 
   function akari(e, dt, hb, golpeado) {
     const s = S(), h = s.h, dx = h.x - e.x, d = Math.abs(dx), lado = dx > 0 ? 1 : -1;
@@ -196,7 +204,7 @@
     if (!fin) return;
     switch (e.a) {
       case 'llegar': poner(e, 'saludo', 1.6, ['¿Sabes tus tablas?', 'Otra vez tú...', '¡Atrápame!', 'No pasarás', '¡Último duelo!'][e.turno % 5]); break;
-      case 'saludo': nuevoReto(e); poner(e, 'acecho', 9); break;
+      case 'saludo': nuevoReto(e); poner(e, 'acecho', 12); break;
       case 'preparar': poner(e, 'kunai'); if (e.turno && d > 120) s.flechas.push({ x: e.x + lado * 50, y: e.y - 70, vx: lado * 390, t: 2.4 }); break;
       case 'caida': poner(e, 'irse', 0, '¡Volveré!'); break;
       case 'irse': e.vivo = false; core.texto(e.x, e.y - 110, 'Akari escapó', '#d9a8ff'); break;
