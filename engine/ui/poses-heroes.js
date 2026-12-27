@@ -36,7 +36,7 @@
   const celeb = () => Math.random() < .5 ? 'celebrar_1' : 'celebrar_2';
   const url = (id, n) => H4 + HC[id] + '/' + (n === 'victoria' ? celeb() : (NP[n] || n)) + '.png';
   const PRE = { sakura: ['aparicion', 'victoria'], kage: ['aparicion', 'victoria', 'teletransporte'] };   // Sumire no tiene teletransporte
-  ['sakura', 'kage'].forEach(id => PRE[id].forEach(n => { const i = new Image(); i.src = url(id, n); }));
+  ['sakura', 'kage'].filter(id => id === 'sakura' || hero(id)).forEach(id => PRE[id].forEach(n => { const i = new Image(); i.src = url(id, n); }));
 
   function capa(b) {
     let img = b.querySelector('.ph-pose');
@@ -98,7 +98,7 @@
     e.classList.remove('go'); void e.offsetWidth; e.classList.add('go');
   }
   const LISTO = { sakura: ['aparicion', 'giro', 'viento'], kage: ['aparicion', 'ataque', 'salto'] };
-  ['sakura', 'kage'].forEach(id => LISTO[id].forEach(n => { const i = new Image(); i.src = url(id, n); }));
+  ['sakura', 'kage'].filter(id => id === 'sakura' || hero(id)).forEach(id => LISTO[id].forEach(n => { const i = new Image(); i.src = url(id, n); }));
   /* movimiento propio del ninja al elegirlo; y un gesto de vez en cuando mientras el menú está en reposo */
   const MOV = { sakura: ['giro', 'auras/aura_viento_rosa.webp'], kage: ['ataque', 'efectos/estela_energia.webp'] };
   const GESTO = { sakura: ['viento', 'efectos/vortice_viento.webp'], kage: ['salto', 'efectos/estela_energia.webp'] };

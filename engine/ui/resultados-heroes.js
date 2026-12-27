@@ -98,5 +98,6 @@
   /* para otras pantallas (niveles 2, 5, 6…): window.HeroeResultado.ganar(contenedor) / perder / festejar / quitar */
   window.HeroeResultado = { ganar: nivelCompleto, perder: derrota, festejar: sesionCompleta, quitar };
   const TIENE = { sakura: ['salto', 'aparicion', 'victoria', 'sombra', 'giro'], kage: ['salto', 'aparicion', 'victoria', 'sombra', 'giro'] };   // solo las poses que existen
-  ['sakura', 'kage'].forEach(id => TIENE[id].forEach(n => { setTimeout(() => { const i = new Image(); i.src = pose(id, n); }, 4000); }));
+  /* hoy solo juega Sumire: no se descarga por adelantado el arte del otro héroe */
+  ['sakura'].forEach(id => TIENE[id].forEach(n => { setTimeout(() => { const i = new Image(); i.src = pose(id, n); }, 4000); }));
 })();
