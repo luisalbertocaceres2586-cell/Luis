@@ -115,6 +115,7 @@
 
   if (!QUIETO) window.SakuraShow = { T: 0, paint: (c, W, H, ahora) => escenario(c, W, H, ahora), tap: () => { son([659, 880]); acto = acto % 2 ? acto + 2 : acto + 1; t0 = null; }, seek() {} };
 
+  window.SumireIntro = intro;   // el botón Historia del menú la repite
   let vista = false; try { vista = sessionStorage.getItem('sumire_intro') === '1'; } catch (e) {}
   const q = location.search, S0 = document.getElementById('S0');
   if (QUIETO || !S0 || (/[?&](intro=0|mundos=1)/.test(q) && !/[?&]sumire=1/.test(q)) || (vista && !/[?&]sumire=1/.test(q))) return;

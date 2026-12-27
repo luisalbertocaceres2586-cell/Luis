@@ -64,7 +64,7 @@ function iconize(b,ico,label){if(b.querySelector('.m26-i'))return;const t=(b.tex
 DOCK.forEach(([sel,ico,label])=>{const b=sel[0]==='['?S0.querySelector('button'+sel):document.getElementById(sel);if(!b)return;iconize(b,ico,label);dock.appendChild(b);dockBtns.push([b,ico,label]);});
 /* historia (repetir la intro) */
 const hist=mk('button','m26-d',dock,'<i class="m26-i">🎬</i><span class="m26-l">Historia</span>');hist.type='button';hist.title='Ver la historia';hist.setAttribute('aria-label','Ver la historia');
-hist.addEventListener('click',()=>{if(window.IntroPro&&IntroPro.replay)IntroPro.replay();});
+hist.addEventListener('click',()=>{if(window.SumireIntro)SumireIntro();});
 dock.insertBefore(hist,dock.lastElementChild);
 /* si el juego reescribe el texto de un botón (p. ej. 🔊 → 🔇), se vuelve a poner su cara de icono */
 new MutationObserver(()=>dockBtns.forEach(([b,ico,l])=>iconize(b,ico,l))).observe(dock,{childList:true,subtree:true});

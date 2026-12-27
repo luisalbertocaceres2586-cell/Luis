@@ -440,5 +440,6 @@ function build(opts){
 }
 function replay(){if(!dead)return;build({story:true,skipLoad:true});}
 window.IntroPro={replay,skip(){if(!dead)startOut();},hold(s){holdT=s;}};
-build({story:!REDUCED&&(FORCE||!hasSave)});
+/* La historia anterior queda guardada: la portada usa la intro de Sumire. Solo se ve con ?intro=full. */
+build({story:!REDUCED&&FORCE});
 })();
