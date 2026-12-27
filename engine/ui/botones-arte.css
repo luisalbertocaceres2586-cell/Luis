@@ -1,0 +1,200 @@
+/* engine/ui — Arte de los botones táctiles (hojas 1 a 3). El color al tocar lo pone el código: brillo, resplandor y encogimiento.
+   El texto del botón se conserva (lectores de pantalla y pruebas); solo se oculta a la vista. */
+html body #mbL,
+html body #bl,
+html body #cL,
+html body .n1Tac button[data-k="ArrowLeft"],
+html body #mbR,
+html body #br,
+html body #cR,
+html body .n1Tac button[data-k="ArrowRight"],
+html body #mbJ,
+html body #bj,
+html body #cJ,
+html body .n1Tac button[data-k="Space"],
+html body .mbx[data-arte="bajar"],
+html body .mbx[data-arte="esquiva"],
+html body #rl,
+html body #rr,
+html body #mbA,
+html body #bk,
+html body #ba,
+html body #cA,
+html body .n1Tac button[data-k="KeyF"],
+html body .mbx[data-arte="tajo"],
+html body .n1Tac button[data-k="KeyC"],
+html body #mbP,
+html body button.tb[data-c="poder"],
+html body button#bAyuda,
+html body button#bPista,
+html body button.tb[data-c="pala"],
+html body button.tb[data-c="trampa"],
+html body button.tb[data-c="defensa"],
+html body button#bMapa,
+html body button#vMenos,
+html body button.bta-lento,
+html body button#vMas,
+html body button.bta-rapido,
+html body button#bVel{
+  background:transparent var(--bta) center/contain no-repeat!important;border:0!important;box-shadow:none!important;
+  border-radius:50%!important;color:transparent!important;font-size:0!important;text-shadow:none!important;padding:0;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  filter:drop-shadow(0 3px 4px rgba(0,0,0,.45));transition:filter .08s,scale .08s;-webkit-tap-highlight-color:transparent;
+}
+html body #mbL.down,
+html body #bl.down,
+html body #cL.down,
+html body .n1Tac button[data-k="ArrowLeft"].down,
+html body #mbR.down,
+html body #br.down,
+html body #cR.down,
+html body .n1Tac button[data-k="ArrowRight"].down,
+html body #mbJ.down,
+html body #bj.down,
+html body #cJ.down,
+html body .n1Tac button[data-k="Space"].down,
+html body .mbx[data-arte="bajar"].down,
+html body .mbx[data-arte="esquiva"].down,
+html body #rl.down,
+html body #rr.down,
+html body #mbA.down,
+html body #bk.down,
+html body #ba.down,
+html body #cA.down,
+html body .n1Tac button[data-k="KeyF"].down,
+html body .mbx[data-arte="tajo"].down,
+html body .n1Tac button[data-k="KeyC"].down,
+html body #mbP.down,
+html body button.tb[data-c="poder"].down,
+html body button#bAyuda.down,
+html body button#bPista.down,
+html body button.tb[data-c="pala"].down,
+html body button.tb[data-c="trampa"].down,
+html body button.tb[data-c="defensa"].down,
+html body button#bMapa.down,
+html body button#vMenos.down,
+html body button.bta-lento.down,
+html body button#vMas.down,
+html body button.bta-rapido.down,
+html body button#bVel.down{
+  filter:brightness(1.35) saturate(1.35) drop-shadow(0 0 10px #ffe27a) drop-shadow(0 0 18px #ff7ac8);scale:.93;opacity:1;
+}
+html body #mbL.on,
+html body #bl.on,
+html body #cL.on,
+html body .n1Tac button[data-k="ArrowLeft"].on,
+html body #mbR.on,
+html body #br.on,
+html body #cR.on,
+html body .n1Tac button[data-k="ArrowRight"].on,
+html body #mbJ.on,
+html body #bj.on,
+html body #cJ.on,
+html body .n1Tac button[data-k="Space"].on,
+html body .mbx[data-arte="bajar"].on,
+html body .mbx[data-arte="esquiva"].on,
+html body #rl.on,
+html body #rr.on,
+html body #mbA.on,
+html body #bk.on,
+html body #ba.on,
+html body #cA.on,
+html body .n1Tac button[data-k="KeyF"].on,
+html body .mbx[data-arte="tajo"].on,
+html body .n1Tac button[data-k="KeyC"].on,
+html body #mbP.on,
+html body button.tb[data-c="poder"].on,
+html body button#bAyuda.on,
+html body button#bPista.on,
+html body button.tb[data-c="pala"].on,
+html body button.tb[data-c="trampa"].on,
+html body button.tb[data-c="defensa"].on,
+html body button#bMapa.on,
+html body button#vMenos.on,
+html body button.bta-lento.on,
+html body button#vMas.on,
+html body button.bta-rapido.on,
+html body button#bVel.on{
+  filter:brightness(1.35) saturate(1.35) drop-shadow(0 0 10px #ffe27a) drop-shadow(0 0 18px #ff7ac8);scale:.93;opacity:1;
+}
+html body #mbL:active,
+html body #bl:active,
+html body #cL:active,
+html body .n1Tac button[data-k="ArrowLeft"]:active,
+html body #mbR:active,
+html body #br:active,
+html body #cR:active,
+html body .n1Tac button[data-k="ArrowRight"]:active,
+html body #mbJ:active,
+html body #bj:active,
+html body #cJ:active,
+html body .n1Tac button[data-k="Space"]:active,
+html body .mbx[data-arte="bajar"]:active,
+html body .mbx[data-arte="esquiva"]:active,
+html body #rl:active,
+html body #rr:active,
+html body #mbA:active,
+html body #bk:active,
+html body #ba:active,
+html body #cA:active,
+html body .n1Tac button[data-k="KeyF"]:active,
+html body .mbx[data-arte="tajo"]:active,
+html body .n1Tac button[data-k="KeyC"]:active,
+html body #mbP:active,
+html body button.tb[data-c="poder"]:active,
+html body button#bAyuda:active,
+html body button#bPista:active,
+html body button.tb[data-c="pala"]:active,
+html body button.tb[data-c="trampa"]:active,
+html body button.tb[data-c="defensa"]:active,
+html body button#bMapa:active,
+html body button#vMenos:active,
+html body button.bta-lento:active,
+html body button#vMas:active,
+html body button.bta-rapido:active,
+html body button#bVel:active{
+  filter:brightness(1.35) saturate(1.35) drop-shadow(0 0 10px #ffe27a) drop-shadow(0 0 18px #ff7ac8);scale:.93;opacity:1;
+}
+html body #mbL,
+html body #bl,
+html body #cL,
+html body .n1Tac button[data-k="ArrowLeft"]{--bta:url(../../assets/ui/botones/izquierda.webp)}
+html body #mbR,
+html body #br,
+html body #cR,
+html body .n1Tac button[data-k="ArrowRight"]{--bta:url(../../assets/ui/botones/derecha.webp)}
+html body #mbJ,
+html body #bj,
+html body #cJ,
+html body .n1Tac button[data-k="Space"]{--bta:url(../../assets/ui/botones/saltar.webp)}
+html body .mbx[data-arte="bajar"]{--bta:url(../../assets/ui/botones/bajar.webp)}
+html body .mbx[data-arte="esquiva"]{--bta:url(../../assets/ui/botones/esquivar.webp)}
+html body #rl{--bta:url(../../assets/ui/botones/girar_izq.webp)}
+html body #rr{--bta:url(../../assets/ui/botones/girar_der.webp)}
+html body #mbA,
+html body #bk,
+html body #ba,
+html body #cA,
+html body .n1Tac button[data-k="KeyF"]{--bta:url(../../assets/ui/botones/kunai.webp)}
+html body .mbx[data-arte="tajo"],
+html body .n1Tac button[data-k="KeyC"]{--bta:url(../../assets/ui/botones/tajo.webp)}
+html body #mbP{--bta:url(../../assets/ui/botones/poder.webp)}
+html body button.tb[data-c="poder"]{--bta:url(../../assets/ui/botones/pergamino.webp)}
+html body button#bAyuda{--bta:url(../../assets/ui/botones/mira.webp)}
+html body button#bPista{--bta:url(../../assets/ui/botones/pista.webp)}
+html body button.tb[data-c="pala"]{--bta:url(../../assets/ui/botones/pala.webp)}
+html body button.tb[data-c="trampa"]{--bta:url(../../assets/ui/botones/trampas.webp)}
+html body button.tb[data-c="defensa"]{--bta:url(../../assets/ui/botones/defensas.webp)}
+html body button#bMapa{--bta:url(../../assets/ui/botones/subnivel.webp)}
+html body button#vMenos,
+html body button.bta-lento{--bta:url(../../assets/ui/botones/lento.webp)}
+html body button#vMas,
+html body button.bta-rapido{--bta:url(../../assets/ui/botones/rapido.webp)}
+html body button#bVel{--bta:url(../../assets/ui/botones/doble.webp)}
+html body .mbx[data-arte] small{color:#fff;text-shadow:0 1px 2px #000}
+html body button.tb[data-c]{width:34px;height:34px;opacity:.7}
+html body button.tb[data-c].sel{opacity:1;filter:drop-shadow(0 0 6px #ffd76a) brightness(1.15)}
+html body button#bVel,html body button#bMapa,html body button#bPista,html body button#bAyuda{width:40px;height:40px;min-width:40px}
+html body button#bVel.on{filter:brightness(1.35) drop-shadow(0 0 8px #ffe27a)}
+@media (max-height:420px){html body button.tb[data-c]{width:28px;height:28px}
+  html body button#bVel,html body button#bMapa,html body button#bPista,html body button#bAyuda{width:32px;height:32px;min-width:32px}}

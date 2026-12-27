@@ -25,7 +25,7 @@ NinjaMods.register({id:'botones-extra',carpeta:'ui',nombre:'Botones táctiles ex
   const lay=()=>(typeof window.njLayout==='function')?window.njLayout():{B:[.27,.84],D:[.78,.86],X:[.78,.58],C:[.94,.5]};
   const colocar=[];
   B.forEach(([ico,code,lab,key])=>{
-    const b=document.createElement('div');b.className='mbx';b.innerHTML=ico+'<small>'+lab+'</small>';
+    const b=document.createElement('div');b.className='mbx';b.dataset.arte=lab.toLowerCase();b.innerHTML=ico+'<small>'+lab+'</small>';
     const place=()=>{const w=b.offsetWidth||44,l=lay()[key];b.style.left=Math.round(innerWidth*l[0]-w/2)+'px';b.style.top=Math.round(innerHeight*l[1]-w/2)+'px';};
     colocar.push(place);
     const hold=code==='KeyS';

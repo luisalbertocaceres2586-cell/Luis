@@ -1122,7 +1122,7 @@
     }
     if (touch) {   // acelerar / frenar: mantener pulsado
       [['⏩ ACELERAR', 'right:14px;bottom:208px', 'acc'], ['⏪ FRENAR', 'right:104px;bottom:124px', 'fre']].forEach(([t, pos, k]) => {
-        const b = document.createElement('button'); b.textContent = t; b.style.cssText = 'position:absolute;' + pos + ';width:' + (k === 'acc' ? 120 : 110) + 'px;height:62px;border-radius:31px;border:2px solid ' + (k === 'acc' ? '#6be38c' : '#ff9a6b') + ';background:#ffffff26;color:#fff;font:bold 16px ' + FUENTE + ';touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none';
+        const b = document.createElement('button'); b.textContent = t; b.className = k === 'acc' ? 'bta-rapido' : 'bta-lento'; b.style.cssText = 'position:absolute;' + pos + ';width:' + (k === 'acc' ? 120 : 110) + 'px;height:62px;border-radius:31px;border:2px solid ' + (k === 'acc' ? '#6be38c' : '#ff9a6b') + ';background:#ffffff26;color:#fff;font:bold 16px ' + FUENTE + ';touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none';
         b.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); if (S) S.hold[k] = 1; b.style.background = '#ffffff55'; });
         ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => b.addEventListener(ev, () => { if (S) S.hold[k] = 0; b.style.background = '#ffffff26'; })); root.appendChild(b);
       });
