@@ -1,7 +1,7 @@
 {
  "_nota": "Generado por tools/generar_precache.js (lo hace solo GitHub al publicar). No editar a mano.",
- "v": "bfdfd5c73a",
- "mb": 126.9,
+ "v": "0990a91a12",
+ "mb": 127,
  "codigo": [
   "eliminar-cuenta.html",
   "engine/combate/jefe-cinematica.js",
@@ -2877,12 +2877,15 @@
   "assets/nivel9/decorado/rocas_con_hierba.webp",
   "assets/nivel9/decorado/tabla_roca_musgo.webp",
   "assets/nivel9/decorado/torii_rojo_negro.webp",
+  "assets/ui-2026/iconos/icono_bloqueado_candado.webp",
+  "assets/ui-2026/iconos/icono_regalo.webp",
   "assets/ui-2026/intro/barra_carga_marco.webp",
   "assets/ui-2026/intro/barra_carga_relleno.webp",
   "assets/ui-2026/intro/boton_saltar.webp",
   "assets/ui-2026/intro/boton_tocar_comenzar.webp",
   "assets/ui-2026/menu/bandeja_dock_9.webp",
   "assets/ui-2026/menu/bandeja_dock_diamante.webp",
+  "assets/ui-2026/menu/boton_cerrar.webp",
   "assets/ui-2026/menu/jugar_brillo_9.webp",
   "assets/ui-2026/menu/jugar_reposo_9.webp",
   "assets/ui-2026/menu/placa_jugador.webp",
@@ -5261,12 +5264,15 @@
     "assets/nivel9/decorado/torii_rojo_negro.webp",
     "assets/portada/sumire/datos.js",
     "assets/ui-2026/datos/secuencias.js",
+    "assets/ui-2026/iconos/icono_bloqueado_candado.webp",
+    "assets/ui-2026/iconos/icono_regalo.webp",
     "assets/ui-2026/intro/barra_carga_marco.webp",
     "assets/ui-2026/intro/barra_carga_relleno.webp",
     "assets/ui-2026/intro/boton_saltar.webp",
     "assets/ui-2026/intro/boton_tocar_comenzar.webp",
     "assets/ui-2026/menu/bandeja_dock_9.webp",
     "assets/ui-2026/menu/bandeja_dock_diamante.webp",
+    "assets/ui-2026/menu/boton_cerrar.webp",
     "assets/ui-2026/menu/jugar_brillo_9.webp",
     "assets/ui-2026/menu/jugar_reposo_9.webp",
     "assets/ui-2026/menu/placa_jugador.webp",
@@ -5298,7 +5304,7 @@
     "assets/ui/hud/iconos/cabeza_ninja.webp",
     "assets/ui/sakura-lanza-chrome.gif"
    ],
-   "mb": 24.5
+   "mb": 24.6
   },
   "nivel1-3d": {
    "codigo": [
