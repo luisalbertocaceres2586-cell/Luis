@@ -18,7 +18,7 @@
   const doc = /** @type {Document} */ (typeof document !== 'undefined' ? document : null);
   const VISTO_KEY = 'ninja_mundos_visto_v1';
   const presentando = () => !!(root.SakuraPresentadora && root.SakuraPresentadora.abierta && root.SakuraPresentadora.abierta());
-  const CSS_HREF = 'engine/ui/selector-mundos.css?v=14';
+  const CSS_HREF = 'engine/ui/selector-mundos.css?v=15';
 
   const pad = (n, w) => String(n).padStart(w || 2, '0');
   const rango = (pre, a, b, suf, w) => { const r = []; for (let i = a; i <= b; i++) r.push(pre + pad(i, w) + suf); return r; };

@@ -110,6 +110,7 @@
       mk('div', 'g26-tit', cuerpo, p ? '¡Hola, ' + p.nombre + '!' : '¡Tu aventura de hoy!');
       /* racha */
       var f1 = fila(cuerpo, 'racha'); var im = mk('img', 'g26-fi', f1); im.alt = ''; im.src = ico.src;
+      if (ctx && ctx.est.estado === 'hecha') im.src = 'assets/ui-2026/iconos/icono_regalo.webp';      /* racha del día cumplida: regalo (arte 2026) */
       var t1 = mk('div', 'g26-tx', f1);
       if (!ctx) { mk('b', null, t1, 'Racha de días'); mk('span', null, t1, 'Elige quién juega para guardar tu racha.'); }
       else if (ctx.est.estado === 'hecha') { mk('b', null, t1, '¡Racha de ' + ctx.est.dias + (ctx.est.dias === 1 ? ' día!' : ' días!')); mk('span', null, t1, 'Hoy ya practicaste. Tu mejor racha: ' + Math.max(ctx.entry.mejor, ctx.est.dias) + '.'); }
@@ -134,7 +135,7 @@
           dibujar(); refrescar();
         });
       }
-      var cerrar = mk('button', 'g26-cerrar', cuerpo, 'Cerrar'); cerrar.type = 'button'; cerrar.addEventListener('click', function () { cerrarPanel(); });
+      var cerrar = mk('button', 'g26-cerrar', cuerpo, 'Cerrar'); cerrar.type = 'button'; cerrar.setAttribute('aria-label', 'Cerrar'); cerrar.addEventListener('click', function () { cerrarPanel(); });
     }
     function refrescar() {
       var ctx = actualizar(), n = ctx ? ctx.est.dias : 0;

@@ -43,3 +43,9 @@
 
 @media(max-height:520px){#S0 .g26-panel{width:min(60vw,300px)}.g26-cuerpo{padding:8px 12px}}
 @media(prefers-reduced-motion:reduce){#S0 .g26-pill.urge{animation:none}#S0 .g26-panel,#S0 .g26-panel.abierto,.g26-cuerpoW,.g26-barra i{transition:none}}
+
+/* ── Arte 2026: botón de cerrar del arte nuevo (en la esquina del pergamino) ── */
+#g26Panel .g26-cuerpoW{position:relative}
+#g26Panel .g26-cerrar{position:absolute;top:-4px;right:-4px;margin:0;width:40px;height:36px;padding:0;border:0;border-radius:0;font-size:0;color:transparent;text-decoration:none;
+  background:url("../../assets/ui-2026/menu/boton_cerrar.webp") center/contain no-repeat;filter:drop-shadow(0 2px 4px rgba(0,0,0,.55));cursor:pointer;z-index:3}
+#g26Panel .g26-cerrar:hover{filter:drop-shadow(0 0 8px rgba(255,200,90,.85)) brightness(1.1)}

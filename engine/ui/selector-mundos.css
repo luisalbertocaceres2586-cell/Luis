@@ -692,3 +692,13 @@
   .mw-split .mw-sp-cuerpo{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
 }
 @media (prefers-reduced-motion:reduce){.mw-pro.mw-split .mw-sp-prev .mw-pc{animation:none}.mw-sp-sig{animation:none}.mw-sp-mini,.mw-sp-arte{transition:none}}
+
+/* ── Arte 2026 (assets/ui-2026): candado dorado y botón de cerrar nuevos en lugar de los emoji 🔒 y ✕ ── */
+.mw-lock,.mw-pc-lock{font-size:0!important;line-height:0;color:transparent}
+.mw-lock{width:clamp(60px,12vh,96px);height:clamp(60px,12vh,96px)}
+.mw-rejilla .mw-lock{width:calc(var(--u) * 20);height:calc(var(--u) * 20)}
+.mw-pc-lock{width:clamp(60px,13vh,96px);height:clamp(60px,13vh,96px)}
+.mw-lock:before,.mw-pc-lock:before{content:"";display:block;width:100%;height:100%;background:url("../../assets/ui-2026/iconos/icono_bloqueado_candado.webp") center/contain no-repeat;filter:drop-shadow(0 4px 8px #000)}
+.mw-pro .mw-pc-lock:before{width:84%;height:84%}
+.mw-x{width:46px;height:42px;border:0;border-radius:0;background:url("../../assets/ui-2026/menu/boton_cerrar.webp") center/contain no-repeat;font-size:0;color:transparent;filter:drop-shadow(0 3px 5px rgba(0,0,0,.6));transition:transform .15s,filter .15s}
+.mw-x:hover{border:0;transform:scale(1.1);filter:drop-shadow(0 0 8px rgba(255,200,90,.8)) brightness(1.1)}
