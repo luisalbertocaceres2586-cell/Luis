@@ -132,7 +132,7 @@
     else { g.save(); g.font = Math.round(T * .78) + 'px serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('🥷', cx, py + T * .52 + bob); g.restore(); }
   }
   function dibImg(g, n, x, y, w, h, alpha) { const m = img(n); if (!m) return false; g.save(); if (alpha !== undefined) g.globalAlpha = alpha; g.drawImage(m, x, y, w, h === undefined ? m.height * w / m.width : h); g.restore(); return true; }
-  function texto(g, t, x, y, tam, col, ali) { tam = Math.round(tam * 1.15); g.save(); g.font = 'bold ' + tam + 'px Lilita One,Inter,sans-serif'; g.textAlign = ali || 'center'; g.textBaseline = 'middle'; g.lineWidth = Math.max(3, tam * .2); g.strokeStyle = 'rgba(10,4,30,.9)'; g.lineJoin = 'round'; g.strokeText(t, x, y); g.fillStyle = col || '#fff'; g.fillText(t, x, y); g.restore(); }
+  function texto(g, t, x, y, tam, col, ali) { tam = Math.round(Math.max(tam, 17) * 1.15); g.save(); g.font = 'bold ' + tam + 'px Lilita One,Inter,sans-serif'; g.textAlign = ali || 'center'; g.textBaseline = 'middle'; g.lineWidth = Math.max(3, tam * .2); g.strokeStyle = 'rgba(10,4,30,.9)'; g.lineJoin = 'round'; g.strokeText(t, x, y); g.fillStyle = col || '#fff'; g.fillText(t, x, y); g.restore(); }
   function pared(g, x, y, w, h) {   // bloque de piedra: con las losas pintadas del repo si ya cargaron, o gris liso
     g.save(); g.beginPath(); if (g.roundRect) g.roundRect(x, y, w, h, 6); else g.rect(x, y, w, h); const m = img('losa');
     if (m) { g.clip(); const L = Math.max(34, Math.min(h, 70)); for (let yy = y; yy < y + h; yy += L) for (let xx = x; xx < x + w; xx += L) g.drawImage(m, xx, yy, L, L); const sh = g.createLinearGradient(0, y, 0, y + h); sh.addColorStop(0, 'rgba(255,255,255,.10)'); sh.addColorStop(1, 'rgba(8,4,30,.45)'); g.fillStyle = sh; g.fillRect(x, y, w, h); g.restore(); g.save(); g.strokeStyle = '#1d1a35'; g.lineWidth = 3; g.beginPath(); if (g.roundRect) g.roundRect(x, y, w, h, 6); else g.rect(x, y, w, h); g.stroke(); g.restore(); return; }
@@ -522,7 +522,7 @@
       dibImg(g, 'maestro_sensei', 18, 44, 92); texto(g, '«Estas pistas', 64, 176, 14, '#c9b8ff'); texto(g, 'no mienten.»', 64, 194, 14, '#c9b8ff');
       p.pistas.forEach((q, i) => {
         const y = 62 + i * 36, ok = cum[i], hl = s.rojas.indexOf(i) >= 0; g.save(); g.fillStyle = hl ? 'rgba(255,90,70,.28)' : ok ? 'rgba(80,255,130,.14)' : 'rgba(255,255,255,.07)'; g.strokeStyle = hl ? '#ff7a6a' : ok ? 'rgba(125,255,154,.55)' : 'rgba(255,201,60,.4)'; g.lineWidth = 2; g.beginPath(); if (g.roundRect) g.roundRect(130, y - 15, CW - 150, 30, 8); else g.rect(130, y - 15, CW - 150, 30); g.fill(); g.stroke(); g.restore();
-        texto(g, (i + 1) + '.', 148, y, 15, '#ffe27a'); texto(g, q.txt, 164, y, 14, '#ffffff', 'left'); texto(g, ok ? '✔' : '·', CW - 36, y, 16, ok ? '#7dff9a' : 'rgba(255,255,255,.35)');
+        texto(g, (i + 1) + '.', 148, y, 15, '#ffe27a'); texto(g, q.txt, 164, y, q.txt.length > 57 ? 17 : 20, '#ffffff', 'left'); texto(g, ok ? '✔' : '·', CW - 36, y, 16, ok ? '#7dff9a' : 'rgba(255,255,255,.35)');
       });
       const dw = 74, gap = 18, n = p.d, x0 = Math.round((CW - (n * dw + (n - 1) * gap)) / 2), y0 = 282;
       dibImg(g, 'caja_piedra', x0 - 96, y0 - 6, 70); dibImg(g, 'llave_dorada', x0 + n * (dw + gap) + 6, y0 - 12, 52);
@@ -701,7 +701,7 @@
     '#n1RetoPanel .rtCab{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:4px}#n1RetoPanel .rtCab h2{margin:0;letter-spacing:.5px}' +
     '#n1RetoPanel .rtHeroe{position:relative;width:clamp(46px,9vw,62px);height:clamp(46px,9vw,62px);flex:none;filter:drop-shadow(0 3px 4px rgba(0,0,0,.55))}#n1RetoPanel .rtHeroe img{position:absolute;display:block}#n1RetoPanel .rtRet{inset:11%;width:78%;height:78%;border-radius:50%}#n1RetoPanel .rtAro{inset:0;width:100%;height:100%}' +
     '#n1RetoPanel .rtIcoReto img{display:block;height:clamp(32px,6vw,46px);width:auto;filter:drop-shadow(0 3px 3px rgba(0,0,0,.55))}' +
-    '#n1RetoPanel .rtMsg{display:flex;align-items:center;justify-content:center;gap:10px;min-height:4.3em;margin:4px 0 6px;padding:7px 12px;font-size:clamp(14px,2.2vw,18px);background:linear-gradient(180deg,rgba(24,38,102,.9),rgba(10,14,48,.92));border:2px solid #f2b631;border-radius:10px;box-shadow:inset 0 0 14px rgba(80,200,255,.22)}' +
+    '#n1RetoPanel .rtMsg{display:flex;align-items:center;justify-content:center;gap:10px;min-height:4.3em;margin:4px 0 6px;padding:7px 12px;font-size:clamp(18px,2.4vw,18px);background:linear-gradient(180deg,rgba(24,38,102,.9),rgba(10,14,48,.92));border:2px solid #f2b631;border-radius:10px;box-shadow:inset 0 0 14px rgba(80,200,255,.22)}' +
     '#n1RetoPanel .rtMsg::before{content:"";flex:none;width:18px;height:21px;background:url(' + GEMA + ') center/contain no-repeat;filter:drop-shadow(0 0 5px rgba(80,220,255,.8))}' +
     '#n1RetoPanel canvas{display:block;margin:8px auto;width:100%;height:auto;max-height:58vh;object-fit:contain;border:0;border-radius:16px;box-shadow:0 6px 22px rgba(0,0,0,.55);touch-action:none;cursor:pointer;background:#1c1747}' +
     '#n1RetoPanel .rtBtns{align-items:flex-end;gap:clamp(6px,1.6vw,14px)}' +
@@ -719,7 +719,7 @@
   const BTN_ICO = { '◀': ['b_izq', 0], '▶': ['b_der', 0], '▲': ['b_izq', 90], '▼': ['b_izq', -90], '↩': ['b_deshacer'], '⟲': ['b_reiniciar'], '💡': ['b_pista'], '↻': ['b_giro'] };
   const ANCHOS = { b_deshacer: 1, b_reiniciar: 1, b_pista: 1 };
   function refrescarBotones() {
-    if (!btnsEl || !def || !st) return; btnsEl.innerHTML = ''; const lista = def.botones(st).concat([{ t: '✖ Salir', f: () => P.cerrar(), sec: 1 }]); let pad = null;
+    if (!btnsEl || !def || !st) return; btnsEl.innerHTML = ''; const lista = def.botones(st).concat([{ t: '❓ ¿Cómo?', sec: 1, f: () => decir(st.msg === st.completa ? st.corta : st.completa) }, { t: '✖ Salir', f: () => P.cerrar(), sec: 1 }]); let pad = null;
     lista.forEach(b => {
       const e = document.createElement('button'); e.type = 'button'; const sim = String.fromCodePoint(b.t.codePointAt(0)), ic = BTN_ICO[sim], cap = b.t.replace(/^\S+\s*/, '');
       if (ic) {
@@ -733,6 +733,14 @@
       if (b.pad) { if (!pad) { pad = document.createElement('div'); pad.className = 'rtPad'; btnsEl.appendChild(pad); } pad.appendChild(e); } else btnsEl.appendChild(e);
     });
   }
+  // misión en una sola línea: lo primero que lee el niño. La explicación completa sale con «¿Cómo?»
+  const MISION = {
+    puente: '🎯 Forma un puente de {u} con las cañas', estanque: '🎯 Empuja las rocas y tapa el agua',
+    espejos: '🎯 Gira espejos y enciende los cristales', balanza: '🎯 Iguala los dos platos con pesas',
+    losasz: '🎯 Pisa solo las losas de la regla', secuencias: '🎯 Toca lo que falta en el pergamino',
+    trasvase: '🎯 Vierte hasta lograr la meta exacta', candado: '🎯 Cambia los números y cumple las pistas',
+    sendero: '🎯 Pisa solo múltiplos de {m}', lotos: '🎯 Haz florecer todos los lotos'
+  };
   let tPrev = 0;
   function bucle() {
     if (!st) return; const t = performance.now() / 1000, dt = Math.min(.05, tPrev ? t - tPrev : .016); tPrev = t; if (def.paso) { try { def.paso(st, dt, t); } catch (e) { console.warn('[retos] paso', e); } } if (!st) return;
@@ -747,7 +755,7 @@
     losasz: 'assets/nivel1/decorado_extra/cartel_flecha.png', secuencias: 'assets/nivel1/puzzles/pedestal_on.png', trasvase: 'assets/nivel1/objetos_extra/frasco_luz.png', candado: 'assets/nivel1/objetos_extra/llave_dorada.png' };   // icono junto al título de cada ventana
   function montar(r) {
     def = DEFS[r.tipo]; st = /** @type {any} */ ({ r, msg: '' }); def.init(st, r);
-    tituloEl.textContent = def.titulo.replace(/^[^A-Za-zÀ-ú0-9]+/, ''); const ic = el && el.querySelector('.rtIcoReto img'); if (ic) ic.src = ICO_RETO[r.tipo] || R + 'roca.png'; const ayuda = def.ayuda.replace(/\{u\}/g, st.u).replace('{k}', st.plan ? st.plan.k : '').replace('{tabla}', st.plan ? st.plan.tabla : '').replace(/\{m\}/g, st.sd ? st.sd.m : ''); decir(ayuda); refrescarBotones();
+    tituloEl.textContent = def.titulo.replace(/^[^A-Za-zÀ-ú0-9]+/, ''); const ic = el && el.querySelector('.rtIcoReto img'); if (ic) ic.src = ICO_RETO[r.tipo] || R + 'roca.png'; const ayuda = def.ayuda.replace(/\{u\}/g, st.u).replace('{k}', st.plan ? st.plan.k : '').replace('{tabla}', st.plan ? st.plan.tabla : '').replace(/\{m\}/g, st.sd ? st.sd.m : ''); st.completa = ayuda; st.corta = (MISION[r.tipo] || ayuda).replace('{u}', st.u).replace('{m}', st.sd ? st.sd.m : ''); decir(st.corta); refrescarBotones();
   }
   P.activo = () => !!st;
   P.abrir = function (r, a) {
