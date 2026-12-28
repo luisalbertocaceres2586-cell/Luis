@@ -1,6 +1,6 @@
 {
  "_nota": "Generado por tools/generar_precache.js (lo hace solo GitHub al publicar). No editar a mano.",
- "v": "1ca73573cb",
+ "v": "bfdfd5c73a",
  "mb": 126.9,
  "codigo": [
   "eliminar-cuenta.html",
@@ -1496,6 +1496,7 @@
   "assets/intro-2026/sakura/sakura_aparicion.webp",
   "assets/intro-2026/sakura/sakura_meditacion.webp",
   "assets/intro-2026/sakura/sakura_ready.webp",
+  "assets/intro-2026/sakura/sakura_victoria.webp",
   "assets/intro-2026/transiciones/anillo_aparicion.webp",
   "assets/intro-2026/transiciones/cortina_energia.webp",
   "assets/intro-2026/transiciones/destello_central.webp",
@@ -5802,6 +5803,7 @@
     "assets/environment/sky/clouds_warm/cloud_warm_i01.webp",
     "assets/environment/sky/clouds_warm/cloud_warm_i02.webp",
     "assets/environment/sky/clouds_warm/cloud_warm_i03.webp",
+    "assets/intro-2026/sakura/sakura_victoria.webp",
     "assets/nivel1/animados/antorcha_llama_10.webp",
     "assets/nivel1/animados/kunai_sakura_fx.webp",
     "assets/nivel1/animados/shuriken_espiritual_8.webp",
