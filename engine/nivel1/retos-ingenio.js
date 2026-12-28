@@ -110,11 +110,33 @@
     });
   }
   /** Marca el reto como resuelto, abre su reja y da el premio. Lo llaman los paneles y las simulaciones. */
+  // cartel en pantalla: estrellas del reto y, al encadenar, la racha con Sumire. No tapa los toques y se va solo.
+  function premio(estrellas, racha) {
+    if (typeof document === 'undefined' || !document.body || !document.head || !document.createElement) return;
+    if (!document.getElementById('n1PremioCss')) {
+      const c = document.createElement('style'); c.id = 'n1PremioCss';
+      c.textContent = '#n1Premio{position:fixed;left:50%;top:12%;transform:translateX(-50%);z-index:100000;pointer-events:none;display:flex;align-items:center;gap:12px;padding:8px 20px;border:3px solid #ffd34d;border-radius:20px;background:rgba(35,10,60,.94);box-shadow:0 0 26px rgba(255,80,170,.6);font-family:Lilita One,Inter,sans-serif;color:#fff;white-space:nowrap;animation:n1Pop .45s cubic-bezier(.2,1.6,.4,1),n1Fuera .4s 2.6s forwards}'
+        + '#n1Premio img{height:clamp(70px,20vh,120px)}#n1Premio .e{font-size:clamp(34px,9vh,56px);line-height:1;color:#ffd34d}#n1Premio .e i{font-style:normal;color:#5b4a7a}#n1Premio .r{font-size:clamp(18px,4.6vh,26px);color:#ff9ed0;text-align:center}'
+        + '@keyframes n1Pop{from{opacity:0;transform:translateX(-50%) scale(.4)}}@keyframes n1Fuera{to{opacity:0;transform:translate(-50%,-16px)}}@media (prefers-reduced-motion:reduce){#n1Premio{animation:none}}';
+      document.head.appendChild(c);
+    }
+    const viejo = document.getElementById('n1Premio'); if (viejo) viejo.remove();
+    const d = document.createElement('div'); d.id = 'n1Premio'; d.setAttribute('role', 'status');
+    const n = Math.max(1, Math.min(3, estrellas || 1));
+    d.innerHTML = (racha >= 2 ? '<img alt="" src="assets/intro-2026/sakura/sakura_victoria.webp">' : '')
+      + '<div><div class="e" aria-label="' + n + ' de 3 estrellas">' + '★'.repeat(n) + '<i>' + '★'.repeat(3 - n) + '</i></div>'
+      + (racha >= 2 ? '<div class="r">🔥 ¡Racha x' + racha + '!</div>' : '') + '</div>';
+    document.body.appendChild(d); setTimeout(() => d.remove(), 3100);
+  }
   function resolver(r, x) {
     if (r.resuelto) return; r.resuelto = true; r.t0 = S().t; r.seg = Math.max(0, Math.round(S().t - (r.tIni === undefined ? S().t : r.tIni)));
     S().N.muros.forEach(m => { if (m.tipo === 'reja' && m.id === r.id) m.abierta = true; });
     r.estrellas = R.estrellasReto(r);
     recompensa(r, x);
+    // racha: retos seguidos sin ningún error (pedir pista quita estrella pero no corta la racha)
+    const st0 = S(), fallos = (r.errores || 0) + (r.err || 0) + (r.vistos || 0);
+    st0.rachaRetos = fallos === 0 ? (st0.rachaRetos || 0) + 1 : 0;
+    try { premio(r.estrellas, st0.rachaRetos); } catch (e) { /* solo adorno */ }
     const todos = retos(); if (todos.length && todos.every(q => q.resuelto) && !S().maestroIngenio) maestro(x === undefined ? r.x : x);
   }
   /** Todos los retos resueltos: título y un corazón extra (+1 ♥ máx.), una sola vez por partida. */
