@@ -819,18 +819,19 @@
 
     // ───────────────────────── panel y botones ─────────────────────────
     const BTN = [], presion = {};
+    const ARTE_BTN = { CCW: 'girar_izq', L: 'izquierda', R: 'derecha', CW: 'girar_der', reiniciar: 'reintentar', pista: 'pista', pausa: 'pausa' };
     (function () { const y1 = 354, w = 76, gp = 10; ['CCW', 'L', 'R', 'CW'].forEach((a, i) => BTN.push({ id: a, x: PX + 8 + i * (w + gp), y: y1, w, h: 84 }));
       ['deshacer', 'reiniciar', 'pista', 'pausa'].forEach((a, i) => BTN.push({ id: a, x: PX + 8 + i * (w + gp), y: y1 + 92, w, h: 54 })); })();
     BTN.push({ id: 'ayuda', x: RX + RS - 46, y: RY + 8, w: 38, h: 38 });   // «?» pequeño en la esquina del tablero (no tiene sprite)
     const resaltado = id => { const t = performance.now() / 1000; return !!((V.pista && t < V.pista.hasta && V.pista.a === id) || (V.coach && COACH[V.coach.paso].ids.indexOf(id) >= 0) || (id === 'pista' && V.idle)); };
     function boton(g, b, now) {
-      const pistaA = resaltado(b.id), pulso = pistaA ? .5 + .5 * Math.sin(now * 9) : 0, im = IMG(RUTA['b_' + b.id]);
+      const pistaA = resaltado(b.id), pulso = pistaA ? .5 + .5 * Math.sin(now * 9) : 0, im = IMG(ARTE_BTN[b.id] ? 'assets/ui/botones/' + ARTE_BTN[b.id] + '.webp' : RUTA['b_' + b.id]);
       if (b.id === 'ayuda') { const pr0 = presion.ayuda ? clamp(1 - (now - presion.ayuda) / 0.16, 0, 1) : 0, cx0 = b.x + b.w / 2, cy0 = b.y + b.h / 2; g.fillStyle = 'rgba(10,10,30,.88)'; g.beginPath(); g.arc(cx0, cy0, 18 - 2 * pr0, 0, 6.283); g.fill(); g.strokeStyle = '#ffe27a'; g.lineWidth = 2.5; g.stroke(); texto(g, '?', cx0, cy0 + 1, 22, '#ffe27a'); return; }
       const pr = presion[b.id] ? clamp(1 - (now - presion[b.id]) / 0.16, 0, 1) : 0, esc2 = 1 - .08 * pr;
       if (listo(im)) {
         g.save(); g.translate(b.x + b.w / 2, b.y + b.h / 2 + pr * 2); g.scale(esc2, esc2);
         if (pistaA) { g.shadowColor = '#ffe27a'; g.shadowBlur = 16 + 12 * pulso; }
-        g.drawImage(im, -b.w / 2, -b.h / 2, b.w, b.h); g.restore(); return;
+        const lw = ARTE_BTN[b.id] ? Math.min(b.w, b.h) : b.w, lh = ARTE_BTN[b.id] ? lw : b.h; g.drawImage(im, -lw / 2, -lh / 2, lw, lh); g.restore(); return;
       }
       const gr = g.createLinearGradient(0, b.y, 0, b.y + b.h); gr.addColorStop(0, pistaA ? '#ffe27a' : '#4a4a7a'); gr.addColorStop(1, '#20203f');
       g.fillStyle = gr; rr(g, b.x, b.y, b.w, b.h, 12); g.fill(); g.lineWidth = pistaA ? 3 : 2; g.strokeStyle = pistaA ? 'rgba(255,226,122,' + (.6 + .4 * pulso) + ')' : 'rgba(255,255,255,.28)'; g.stroke();

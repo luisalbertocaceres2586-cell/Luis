@@ -34,7 +34,7 @@
         o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + .25); });
     } catch (e) {}
   }
-  const SONIDOS = [[1.4, [392, 523]], [3.3, [330, 262]], [7.3, [523, 659, 784]], [8.4, [659, 880]], [11, [523, 659, 784, 1047]]];
+  const /** @type {any[]} */ SONIDOS = [[1.4, [392, 523]], [3.3, [330, 262]], [7.3, [523, 659, 784]], [8.4, [659, 880]], [11, [523, 659, 784, 1047]]];
 
   // ---------- escenario de la portada ----------
   // cada acción sale una vez por vuelta; entre ellas Sumire queda quieta respirando
@@ -75,7 +75,7 @@
     cv.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;z-index:100000;touch-action:none;transition:opacity .5s';
     cv.setAttribute('aria-label', 'Intro de Sumire. Toca para saltarla.'); document.body.appendChild(cv);
     let ini = null, fin = false, nota = 0;
-    const cerrar = () => { if (fin) return; fin = true; cv.style.opacity = 0; removeEventListener('keydown', tecla, true); setTimeout(() => cv.remove(), 500); t0 = null; acto = 0; };
+    const cerrar = () => { if (fin) return; fin = true; cv.style.opacity = '0'; removeEventListener('keydown', tecla, true); setTimeout(() => cv.remove(), 500); t0 = null; acto = 0; };
     const tecla = e => { e.stopImmediatePropagation(); e.preventDefault(); if (['Enter', ' ', 'Escape'].includes(e.key)) cerrar(); };
     addEventListener('keydown', tecla, true); cv.onpointerdown = e => { e.preventDefault(); e.stopPropagation(); }; cv.onclick = e => { e.stopPropagation(); cerrar(); };
     (function cuadro(ahora) {

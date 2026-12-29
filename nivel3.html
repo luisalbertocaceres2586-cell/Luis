@@ -75,6 +75,7 @@ aside kbd{background:#ffffff1c;border:1px solid #ffffff44;border-radius:6px;padd
 </style><link rel="stylesheet" href="engine/ui/fuentes.css?v=1">
 <link rel="stylesheet" href="engine/ui/tokens.css?v=1">
 <script src="engine/ui/fuentes.js?v=1"></script>
+<link rel="stylesheet" href="engine/ui/botones-arte.css?v=2">
 </head><body>
 <div id="app">
  <div id="marco"><canvas id="cv"></canvas></div>
@@ -102,4 +103,5 @@ aside kbd{background:#ffffff1c;border:1px solid #ffffff44;border-radius:6px;padd
   var heroe=(perfil&&perfil.avatar)||q.get('heroe')||'sakura'; if(heroe!=='kage')heroe='sakura';
   Nivel3.iniciar({heroe:heroe,perfil:perfil||null,onSalir:function(){try{sessionStorage.setItem('ninja_abrir_mundos','1');}catch(e){}location.href='index.html?mundos=1';}});
 })();
-</script></body></html>
+</script><script src="engine/ui/botones-arte.js?v=1"></script>
+</body></html>

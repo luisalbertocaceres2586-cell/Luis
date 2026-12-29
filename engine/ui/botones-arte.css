@@ -198,3 +198,15 @@ html body button#bVel,html body button#bMapa,html body button#bPista,html body b
 html body button#bVel.on{filter:brightness(1.35) drop-shadow(0 0 8px #ffe27a)}
 @media (max-height:420px){html body button.tb[data-c]{width:28px;height:28px}
   html body button#bVel,html body button#bMapa,html body button#bPista,html body button#bAyuda{width:32px;height:32px;min-width:32px}}
+
+/* ───── Hojas 4 y 5: sistema y menús (las clases las pone botones-arte.js) ───── */
+html body button.bta-solo{background:transparent var(--bta) center/contain no-repeat!important;border:0!important;box-shadow:none!important;border-radius:50%!important;
+  color:transparent!important;font-size:0!important;text-shadow:none!important;padding:0!important;width:42px;height:42px;min-width:42px;
+  filter:drop-shadow(0 3px 4px rgba(0,0,0,.45));transition:filter .08s,scale .08s}
+html body button.bta-solo>*{visibility:hidden}
+html body button.bta-solo.bta-seguir{--bta:url(../../assets/ui/botones/jugar.webp)!important}
+html body button.bta-solo.bta-mudo{filter:grayscale(1) brightness(.6)}
+html body button.bta-solo.bta-mudo::after{content:"";position:absolute;left:14%;right:14%;top:calc(50% - 2px);height:4px;border-radius:4px;background:#ff4d5e;transform:rotate(-45deg)}
+html body button.bta-txt::before{content:""!important;display:inline-block;width:1.9em;height:1.9em;margin:-.4em .45em -.4em -.2em;vertical-align:middle;background:var(--bta) center/contain no-repeat;position:static;opacity:1}
+html body button.bta-txt.bta-mudo::before{filter:grayscale(1) brightness(.6)}
+html body button.bta-solo:active,html body button.bta-txt:active{filter:brightness(1.35) saturate(1.35) drop-shadow(0 0 10px #ffe27a) drop-shadow(0 0 18px #ff7ac8);scale:.94}

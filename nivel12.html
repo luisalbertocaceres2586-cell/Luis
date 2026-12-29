@@ -103,7 +103,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}:focu
 /* vertical: arriba botones, luego cartas y tablero, abajo el cartel con las 3 respuestas en fila */
 @media (orientation:portrait){#juego{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);grid-template-areas:"top" "izq" "q"}#top{flex-direction:row;align-items:center;padding:4px 6px;gap:6px}.btns{flex:none}.bt{flex:none;width:34px;height:32px;font-size:14px}#tit{display:block;flex:1}#info{flex:none}#oleada{width:78px;flex:none}#tab{flex:none;border-radius:0}#q{margin:6px 8px 8px}#ops{grid-template-columns:repeat(3,1fr)}#qt{font-size:34px;margin-bottom:14px}.op{min-height:78px;font-size:36px;border-radius:16px}#q small{font-size:13px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
-</style><link rel="stylesheet" href="engine/ui/botones-arte.css?v=1">
+</style><link rel="stylesheet" href="engine/ui/botones-arte.css?v=2">
 </head><body>
 <div id="juego">
  <div id="top">
@@ -410,4 +410,5 @@ $('fSig').onclick=()=>empezar(P.idx+1);$('fRep').onclick=()=>empezar(P.idx);$('f
 refrescarEst();ajustar();herramientas();infoDef(herr);mapa();requestAnimationFrame(bucle);
 })();
 </script>
+<script src="engine/ui/botones-arte.js?v=1"></script>
 </body></html>
