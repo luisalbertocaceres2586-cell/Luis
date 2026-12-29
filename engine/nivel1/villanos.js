@@ -34,12 +34,36 @@
   }
   const PIEL = { ninja: 'brote', ninjaAtk: 'zorro', lancero: 'lancero' };
 
+  // salida ninja: se agacha, gira cada vez más rápido mientras sube y se deshace entre humo y pétalos
+  function esfumar(e, x) {
+    const c = core.cx, p = Math.min(1, e.at / (e.dur || 1.15)), y = e.y + 6;
+    const agacha = p < .25 ? Math.sin(p / .25 * Math.PI) : 0, v = Math.max(0, (p - .25) / .75);
+    if (v < .7) {
+      const k = v / .7, giro = Math.cos(k * k * Math.PI * 5);
+      c.save(); c.translate(x, y - 70 * k * k);
+      c.scale((Math.abs(giro) < .12 ? .12 : giro) * (1 + .18 * agacha) * (1 - .5 * k), (1 - .2 * agacha) * (1 + .2 * k));
+      cuadro('akari', AK.saludo[0][0], 0, 0, e.dir, 1 - k * k); c.restore();
+    }
+    if (v > 0) {
+      c.save();
+      for (let i = 0; i < 9; i++) {   // nube de humo morado que crece y se disipa
+        const a = i * 2.4, d = 14 + 58 * v * (.6 + (i % 3) * .2);
+        c.globalAlpha = .75 * Math.sin(Math.min(1, v * 1.4) * Math.PI / 2) * (1 - v);
+        c.fillStyle = i % 2 ? '#8a5bc0' : '#c9a6ee';
+        c.beginPath(); c.arc(x + Math.cos(a) * d, y - 58 + Math.sin(a) * d * .7 - 26 * v, 10 + 22 * v + (i % 3) * 4, 0, 6.283); c.fill();
+      }
+      c.globalAlpha = 1 - v; c.fillStyle = '#ff8fd0';
+      for (let i = 0; i < 12; i++) { const a = i * .524 + v * 3, d = 20 + 120 * v; c.save(); c.translate(x + Math.cos(a) * d, y - 70 + Math.sin(a) * d * .6 + 40 * v * v); c.rotate(a * 2); c.fillRect(-5, -2.5, 10, 5); c.restore(); }
+      c.restore();
+    }
+  }
+
   function dibujar(e) {
     const s = S(), x = e.x - s.cam;
     if (e.kind === 'akari') {
       if (!e.vivo) return true;
       const a = AK[e.a], n = a[0].length, i = Math.floor(e.at * a[1]), id = a[0][a[2] ? i % n : Math.min(i, n - 1)];
-      cuadro('akari', id, x, e.y - (e.z || 0) + 6, e.dir, 1);
+      if (e.a === 'irse') esfumar(e, x); else cuadro('akari', id, x, e.y - (e.z || 0) + 6, e.dir, 1);
       if (e.reto) pintarReto(e, x);
       if (e.dice) { const c = core.cx; c.save(); c.font = '20px Lilita One,Inter,sans-serif'; c.textAlign = 'center'; c.lineWidth = 5; c.strokeStyle = '#2a0b45'; c.fillStyle = '#f3dcff'; c.strokeText(e.dice, x, e.y - (e.z || 0) - 165); c.fillText(e.dice, x, e.y - (e.z || 0) - 165); c.restore(); }
       return true;
@@ -114,7 +138,9 @@
   }
 
   // ---------- Akari ----------
-  const CITAS = [1100, 4200, 8200, 12500, 17000];
+  const CITAS = [1100, 8200, 17000];   // tres encuentros, no cinco
+  const DESCANSO = 90;                  // segundos como mínimo entre que escapa y vuelve
+  let estaba = false, descanso = 0;
   const poner = (e, a, dur, dice) => { e.a = a; e.at = 0; e.dur = dur || AK[a][0].length / AK[a][1]; e.dice = dice || ''; };
   const eco = (x, y) => { if (root.N1toq) root.N1toq.toque(x, y); };   // sacude adornos y revienta farolillos
   let mundo = null, cita = 0;
@@ -142,7 +168,11 @@
       if (o.estado !== 'cansado') { o.preg = false; o.reto = null; }
       else if (!o.preg) { o.preg = true; o.sube = 65; o.turno = o.turno || 2; const t = o.turno; o.turno = 2; nuevoReto(o); o.turno = t; o.t = 6; o.reto.t = o.reto.max = 6; }
     }
-    if (mundo !== s) { mundo = s; cita = 0; while (s.h.x > CITAS[cita] + 600) cita++; }
+    const viva = s.enemigos.some(q => q.kind === 'akari' && q.vivo);
+    if (mundo !== s) { mundo = s; cita = 0; estaba = viva; descanso = 0; while (s.h.x > CITAS[cita] + 600) cita++; }
+    if (estaba && !viva) descanso = s.t + DESCANSO;
+    estaba = viva;
+    if (s.t < descanso) { while (cita < CITAS.length && s.h.x >= CITAS[cita]) cita++; return; }   // la cita que caiga en el descanso se pierde
     if (cita >= CITAS.length || s.h.x < CITAS[cita] || core.jefeActivo || core.emboscadaActiva || s.enemigos.some(q => q.kind === 'akari' && q.vivo)) return;
     const e = { kind: 'akari', vivo: true, x: s.h.x + 420, y: G, z: 0, vz: 0, dir: -1, golpes: 0, turno: cita, inv: 0, quieto: 0, caja: core.rect(0, -999, 1, 1) };
     cita++; poner(e, 'llegar'); s.enemigos.push(e); if (root.N1sfx) root.N1sfx.nota(2);
@@ -220,7 +250,7 @@
       case 'llegar': poner(e, 'saludo', 1.6, ['¿Sabes tus tablas?', 'Otra vez tú...', '¡Atrápame!', 'No pasarás', '¡Último duelo!'][e.turno % 5]); break;
       case 'saludo': nuevoReto(e); poner(e, 'acecho', 12); break;
       case 'preparar': poner(e, 'kunai'); if (e.turno && d > 120) s.flechas.push({ x: e.x + lado * 50, y: e.y - 70, vx: lado * 390, t: 2.4 }); break;
-      case 'caida': poner(e, 'irse', 0, '¡Volveré!'); break;
+      case 'caida': poner(e, 'irse', 1.15, '¡Volveré!'); break;
       case 'irse': e.vivo = false; core.texto(e.x, e.y - 110, 'Akari escapó', '#d9a8ff'); break;
       case 'dano': poner(e, 'mareo', 1.2); break;
       case 'mareo': poner(e, 'enojo', .9, '¡Ya verás!'); break;

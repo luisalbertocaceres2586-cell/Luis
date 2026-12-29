@@ -190,7 +190,7 @@
       cx.save(); cx.globalCompositeOperation = 'lighter';
       // halo del héroe (rim light): más fuerte en la cueva, cambia de color según la acción
       const col = E.golpeado > .1 ? [255, 90, 90] : E.dashV > .1 ? [130, 225, 255] : S.apunta ? [255, 255, 255] : [255, 190, 110];
-      halo(cx, hx, hy, 170 + 60 * E.dashV, col, (.06 + .10 * cueva + .12 * E.dashV + .10 * E.aim + .1 * E.golpeado) * AMP());
+      halo(cx, hx, hy, 170 + 60 * E.dashV, col, (.02 + .08 * cueva + .06 * E.dashV + .10 * E.aim + .1 * E.golpeado) * AMP());
       // brillo de proyectiles
       if (!E.lite) (S.shur || []).forEach(s => { const x = s.x - S.cam; if (x < -80 || x > W + 80) return; halo(cx, x, s.y, s.kunai ? 70 : 90, s.kunai ? [255, 170, 230] : [150, 235, 255], .35); });
       // estallidos

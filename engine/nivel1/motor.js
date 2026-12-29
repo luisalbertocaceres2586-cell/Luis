@@ -901,9 +901,9 @@
     cx.save(); cx.translate(h.x - S.cam, h.y + groundOffset); if (h.incl) cx.rotate(h.incl); { const T = fvTransform(h); if (T) { cx.translate(0, T.oy); cx.rotate(T.rot); cx.scale(T.sx, T.sy); } } if (h.dir < 0 && !ov.frontal) cx.scale(-1, 1);   // los cuadros de frente (cámara) no se voltean
     cx.drawImage(ov.im, -ax, -ay, w, hh);
     if (ov.llama) {
-      const lx = ov.llama.x * s, ly = ov.llama.y * s, fl = .82 + .12 * Math.sin(S.t * 23 + 1) + .08 * Math.sin(S.t * 37 + 2) + .06 * Math.sin(S.t * 11), R = (70 + ov.llama.r * s * 3) * fl, noche = .35 + .65 * Math.min(1, S.osc * 1.6);
+      const lx = ov.llama.x * s, ly = ov.llama.y * s, fl = .82 + .12 * Math.sin(S.t * 23 + 1) + .08 * Math.sin(S.t * 37 + 2) + .06 * Math.sin(S.t * 11), R = (70 + ov.llama.r * s * 3) * fl, noche = Math.min(1, S.osc * 1.6);   // de día la llama no alumbra
       cx.globalCompositeOperation = 'lighter';
-      const g = cx.createRadialGradient(lx, ly, 0, lx, ly, R); g.addColorStop(0, 'rgba(255,196,96,' + (.5 * noche * fl) + ')'); g.addColorStop(.35, 'rgba(255,128,36,' + (.2 * noche * fl) + ')'); g.addColorStop(1, 'rgba(255,90,0,0)');
+      const g = cx.createRadialGradient(lx, ly, 0, lx, ly, R); g.addColorStop(0, 'rgba(255,196,96,' + (.32 * noche * fl) + ')'); g.addColorStop(.35, 'rgba(255,128,36,' + (.2 * noche * fl) + ')'); g.addColorStop(1, 'rgba(255,90,0,0)');
       cx.fillStyle = g; cx.fillRect(lx - R, ly - R, R * 2, R * 2); cx.globalCompositeOperation = 'source-over';
       S.lx = h.x + (h.dir < 0 ? -lx : lx); S.ly = h.y + groundOffset + ly; S.lT = S.t;
     }
