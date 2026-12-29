@@ -10,9 +10,9 @@
     ['#btnNext,#tutNextBtn,#fS,#rSig,#bS,#fSig,#sig,#tOm,#tutoX,#tutoOmitir,#sk', 'siguiente'],
     ['#btnRetry,#pRepetir,#rRep,#n2rRep,#r2,#otra,#bR,#fRep,#fR,#pRei,#pR', 'reintentar'],
     ['#btnHome,#btnOHome,#btnWHome', 'casa'], ['#sal,#sal2,#sal3,#pSalir,#pSal,#ex,#s2,#n2rSal,#n1Menu', 'salir'],
-    ['#iVolver,#rVolver,#bV', 'volver'], ['#btnLb', 'podio'], ['#achievementsButton', 'medalla'], ['#btnMuteMenu,#btnMutePause,#pSonido,#mut', 'sonido']
+    ['#iVolver,#rVolver,#bV', 'volver'], ['#bFull', 'pantalla_completa', 'solo'], ['#bGirar', 'girar_pantalla', 'solo'], ['#girarAuto,#pG,.auto,.ra-auto', 'girar_pantalla'], ['#btnLb', 'podio'], ['#achievementsButton', 'medalla'], ['#btnMuteMenu,#btnMutePause,#pSonido,#mut', 'sonido']
   ];
-  const ADORNO = /^[\s▶◀⬅←⟵↻↺→🏠🏆🏅🔊🔇️]+|[\s▶→️]+$/gu;
+  const ADORNO = /^[\s▶◀⬅←⟵↻↺→🏠🏆🏅🔊🔇🔄️]+|[\s▶→️]+$/gu;
   function marcar(b) {
     const r = REGLAS.find(x => b.matches(x[0]));
     if (!r) return;

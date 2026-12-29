@@ -1,7 +1,7 @@
 {
  "_nota": "Generado por tools/generar_precache.js (lo hace solo GitHub al publicar). No editar a mano.",
- "v": "e7a21d359c",
- "mb": 127,
+ "v": "80233ba4c6",
+ "mb": 127.1,
  "codigo": [
   "eliminar-cuenta.html",
   "engine/combate/jefe-cinematica.js",
@@ -2894,12 +2894,14 @@
   "assets/ui-2026/menu/placa_nombre_sakura.webp",
   "assets/ui/abrir-chrome.webp",
   "assets/ui/botones/bajar.webp",
+  "assets/ui/botones/bajar_carril.webp",
   "assets/ui/botones/defensas.webp",
   "assets/ui/botones/derecha.webp",
   "assets/ui/botones/doble.webp",
   "assets/ui/botones/esquivar.webp",
   "assets/ui/botones/girar_der.webp",
   "assets/ui/botones/girar_izq.webp",
+  "assets/ui/botones/hablar.webp",
   "assets/ui/botones/izquierda.webp",
   "assets/ui/botones/jugar.webp",
   "assets/ui/botones/kunai.webp",
@@ -2911,6 +2913,8 @@
   "assets/ui/botones/poder.webp",
   "assets/ui/botones/rapido.webp",
   "assets/ui/botones/saltar.webp",
+  "assets/ui/botones/sonido_off.webp",
+  "assets/ui/botones/subir_carril.webp",
   "assets/ui/botones/subnivel.webp",
   "assets/ui/botones/tajo.webp",
   "assets/ui/botones/trampas.webp",
@@ -5283,12 +5287,14 @@
     "assets/ui-2026/menu/placa_nombre_sakura.webp",
     "assets/ui/abrir-chrome.webp",
     "assets/ui/botones/bajar.webp",
+    "assets/ui/botones/bajar_carril.webp",
     "assets/ui/botones/defensas.webp",
     "assets/ui/botones/derecha.webp",
     "assets/ui/botones/doble.webp",
     "assets/ui/botones/esquivar.webp",
     "assets/ui/botones/girar_der.webp",
     "assets/ui/botones/girar_izq.webp",
+    "assets/ui/botones/hablar.webp",
     "assets/ui/botones/izquierda.webp",
     "assets/ui/botones/jugar.webp",
     "assets/ui/botones/kunai.webp",
@@ -5300,6 +5306,8 @@
     "assets/ui/botones/poder.webp",
     "assets/ui/botones/rapido.webp",
     "assets/ui/botones/saltar.webp",
+    "assets/ui/botones/sonido_off.webp",
+    "assets/ui/botones/subir_carril.webp",
     "assets/ui/botones/subnivel.webp",
     "assets/ui/botones/tajo.webp",
     "assets/ui/botones/trampas.webp",
@@ -5308,7 +5316,7 @@
     "assets/ui/hud/iconos/cabeza_ninja.webp",
     "assets/ui/sakura-lanza-chrome.gif"
    ],
-   "mb": 24.6
+   "mb": 24.7
   },
   "nivel1-3d": {
    "codigo": [
