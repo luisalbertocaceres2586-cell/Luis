@@ -991,7 +991,7 @@
     if (!S || !cx) return;
     const sh = S.shake > 0 ? (Math.random() - .5) * 10 * S.shake * 4 : 0; cx.save(); cx.translate(sh, sh); if (window.N1cam) N1cam.antes(cx); cx.clearRect(-60, -420, W + 120, H + 700);
     if (S.nivel2) fondoDesiertoNoche(1);
-    else { if (S.mezcla < .98) { if (!(window.N1f3d && N1f3d.dibuja(cx, S.cam, W, H, S.t))) fondoBosque(1); } if (S.mezcla > .02) fondoCueva(S.mezcla); }
+    else { if (S.mezcla < .98) { if (!(window.N1f3d && N1f3d.dibuja(cx, S.cam, W, H, S.t)) && !(window.N1fr && N1fr.dibuja(cx, S.cam, W, H, S.t))) fondoBosque(1); } if (S.mezcla > .02) fondoCueva(S.mezcla); }
     if (window.N1dir && !S.nivel2) N1dir.fondo();
     if (!S.nivel2) decorado('atras'); suelos(); plataformas(); estacionesDibujo(); N1elem.dibujar('atras'); if (window.N1prof) N1prof.sombras(); if (window.N1persp) N1persp.suelo(cx); if (window.N1hab) N1hab.mundo();
     S.items.forEach(i => { if (i.tomado || i.x < S.cam - 60 || i.x > S.cam + W + 60) return; const im = { onigiri: img.onigiri, frasco: img.frasco, corazon: img.corazon, llave: img.llave }[i.tipo] || img.pergamino, w = { onigiri: 46, frasco: 46, corazon: 54, llave: 52 }[i.tipo] || 52; if (im) { const brilla = i.tipo === 'corazon' || i.tipo === 'llave'; if (brilla) { cx.save(); cx.shadowColor = '#ffe27a'; cx.shadowBlur = 14; } sprite(im, i.x - S.cam - w / 2, i.y - im.height * w / im.width / 2 + Math.sin(S.t * 3 + i.x) * 5, w, im.height * w / im.width); if (brilla) cx.restore(); } });
@@ -1010,7 +1010,7 @@
     const v = cx.createRadialGradient(W / 2, H / 2, H * .45, W / 2, H / 2, H * .95); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(10,0,30,.45)'); cx.fillStyle = v; cx.fillRect(-60, -420, W + 120, H + 700);
     if (S.osc > .15) etiquetasAcertijos();
     if (S.flash > 0) { cx.fillStyle = 'rgba(255,60,60,' + S.flash * 1.2 + ')'; cx.fillRect(-60, -420, W + 120, H + 700); }
-    if (S.apunta) mira(); cx.restore(); if (window.N1persp) N1persp.encima(cx); if (window.N1cam) N1cam.encima(cx); if (root) root.classList.toggle('pausado', !!S.pausa); hud();
+    if (S.apunta) mira(); cx.restore(); if (window.N1persp) N1persp.encima(cx); if (window.N1cam) N1cam.encima(cx); if (root) root.classList.toggle('pausado', !!S.pausa); if (window.N1gfx && !S.nivel2) N1gfx.post(cx, S, W, H); hud();
   }
   function mira() {
     const a = S.apunta, h = S.h; a.t += 1 / 60; cx.fillStyle = 'rgba(10,4,30,.35)'; cx.fillRect(-60, -420, W + 120, H + 700);
