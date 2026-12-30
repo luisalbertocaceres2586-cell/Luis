@@ -1,9 +1,9 @@
 /* Fondo 3D real del bosque (Three.js): montañas, cerros, torii, cerezos y bambú a distintas distancias, con niebla.
  * Se dibuja aparte y se pega en el lienzo del juego. Si no hay WebGL o el equipo va lento, devuelve false
- * y motor.js usa el fondo 2D de siempre. Apagarlo a mano: ?fondo3d=0 */
+ * y motor.js usa el fondo 2D de siempre. Verlo a mano: ?fondo3d=1 */
 (function () {
   'use strict';
-  let T = window.THREE, pedido = false; const apagado = /[?&]fondo3d=0/.test(location.search);
+  let T = window.THREE, pedido = false; const apagado = !/[?&]fondo3d=1/.test(location.search);   // apagado por defecto: el acabado no convenció
   const FOV = 45, SUELO = 160;            // el suelo del juego (G=560 de 720) queda a 160 sobre el borde inferior
   let r, escena, cam, D, falla = apagado, n = 0, medio = 0, capas = [], bambu = [], hojas, petalos, mat4, q, v, e;
   const azar = (() => { let s = 7; return () => (s = (s * 16807) % 2147483647) / 2147483647; })();
