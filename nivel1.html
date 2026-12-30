@@ -43,7 +43,7 @@ html,body{margin:0;height:100%;background:#0a0618;color:var(--nj-text,#f4f6fc);f
 <script src="engine/ui/fuentes.js?v=1"></script>
 <script src="engine/core/orientacion-nivel.js?v=2" data-girar></script>
 <link rel="stylesheet" href="engine/ui/pulido-pro.css?v=3">
-<link rel="stylesheet" href="engine/ui/botones-arte.css?v=3">
+<link rel="stylesheet" href="engine/ui/botones-arte.css?v=4">
 </head>
 <body>
 <div id="ini"><div class="mundo">Mundo 1</div><h1>La Senda del Aprendiz</h1><p>Bosque de bambú, cuevas y dojos. Tú eliges el camino.</p><button id="go" type="button">▶ JUGAR</button><div class="dev">modo de desarrollo</div></div>
@@ -123,5 +123,5 @@ let perfilMenu=null;try{if(q.get('perfil'))perfilMenu=Perfiles.obtener(q.get('pe
 function volver(){try{sessionStorage.setItem('ninja_abrir_mundos','1');}catch(e){}location.href='index.html?mundos=1';}
 function arrancar(){document.getElementById('ini').remove();window.__n1Vigila&&window.__n1Vigila();Nivel1.iniciar({heroe:q.get('heroe')||'sakura',semilla:q.get('semilla')?+q.get('semilla'):undefined,dispositivo:q.get('movil')?'movil':q.get('pc')?'pc':undefined,habilidades:q.get('hab')?q.get('hab').split(','):undefined,director:q.get('director')==='0'?false:undefined,evento:q.get('evento')||undefined,perfil:perfilMenu,onSalir:perfilMenu?volver:()=>location.reload(),onSiguiente:perfilMenu?volver:undefined});}
 document.getElementById('go').onclick=arrancar; if(q.get('auto'))arrancar();
-</script><script src="engine/ui/botones-arte.js?v=2"></script>
+</script><script src="engine/ui/botones-arte.js?v=3"></script>
 </body></html>

@@ -1,7 +1,7 @@
 {
  "_nota": "Generado por tools/generar_precache.js (lo hace solo GitHub al publicar). No editar a mano.",
- "v": "dff1b5de92",
- "mb": 127.1,
+ "v": "63c23c47ef",
+ "mb": 127.2,
  "codigo": [
   "eliminar-cuenta.html",
   "engine/combate/jefe-cinematica.js",
@@ -3017,6 +3017,11 @@
   "assets/ui/poderes/timefreeze.webp",
   "assets/ui/poderes/timewarp.webp",
   "assets/ui/poderes/turbo.webp",
+  "assets/ui/premios/corazon.webp",
+  "assets/ui/premios/estrella.webp",
+  "assets/ui/premios/estrella_plata.webp",
+  "assets/ui/premios/medalla.webp",
+  "assets/ui/premios/trofeo.webp",
   "assets/ui/sakura-lanza-chrome.gif",
   "assets/ui/select/antarez_1.webp",
   "assets/ui/select/antarez_2.webp",
@@ -5315,6 +5320,10 @@
     "assets/ui/hud/iconos/bandera_control.webp",
     "assets/ui/hud/iconos/bandera_meta.webp",
     "assets/ui/hud/iconos/cabeza_ninja.webp",
+    "assets/ui/premios/estrella.webp",
+    "assets/ui/premios/estrella_plata.webp",
+    "assets/ui/premios/medalla.webp",
+    "assets/ui/premios/trofeo.webp",
     "assets/ui/sakura-lanza-chrome.gif"
    ],
    "mb": 24.7
@@ -7208,7 +7217,9 @@
     "engine/ui/resultados-niveles.js",
     "nivel5-3d.html"
    ],
-   "activos": [],
+   "activos": [
+    "assets/ui/premios/corazon.webp"
+   ],
    "mb": 0.1
   },
   "nivel6": {
@@ -7263,9 +7274,10 @@
     "assets/nivel6/islas/santuario_5.webp",
     "assets/nivel6/islas/santuario_6.webp",
     "assets/nivel6/islas/santuario_7.webp",
-    "assets/nivel6/islas/santuario_8.webp"
+    "assets/nivel6/islas/santuario_8.webp",
+    "assets/ui/premios/corazon.webp"
    ],
-   "mb": 4
+   "mb": 4.1
   },
   "nivel7": {
    "codigo": [
@@ -7476,7 +7488,8 @@
     "assets/nivel4/heroe/sakura/asustada.webp",
     "assets/nivel4/heroe/sakura/celebrar_1.webp",
     "assets/nivel4/heroe/sakura/celebrar_2.webp",
-    "assets/nivel4/heroe/sakura/pensando.webp"
+    "assets/nivel4/heroe/sakura/pensando.webp",
+    "assets/ui/premios/corazon.webp"
    ],
    "mb": 0.5
   },

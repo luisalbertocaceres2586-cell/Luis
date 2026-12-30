@@ -95,7 +95,7 @@
     root.document.head.appendChild(style);
     const toast = root.document.createElement('div');
     toast.id = 'achievementToast';toast.setAttribute('role', 'status');toast.setAttribute('aria-live', 'polite');
-    toast.innerHTML = '<div class="at-icon" aria-hidden="true">🏅</div><div><b></b><span></span></div>';
+    toast.innerHTML = '<div class="at-icon" aria-hidden="true"><img class="njp" src="assets/ui/premios/medalla.webp" alt=""></div><div><b></b><span></span></div>';
     root.document.body.appendChild(toast);
     let timer = null;
     attached = create(null, achievement => {

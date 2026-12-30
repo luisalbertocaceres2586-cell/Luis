@@ -218,3 +218,7 @@ html body button.bta-subir{--bta:url(../../assets/ui/botones/subir_carril.webp)}
 html body button.bta-bajar{--bta:url(../../assets/ui/botones/bajar_carril.webp)}
 html body .n1Tac button[data-k="KeyE"]:active,html body .n1Tac button[data-k="KeyE"].on,html body button.bta-subir:active,html body button.bta-bajar:active{
   filter:brightness(1.35) saturate(1.35) drop-shadow(0 0 10px #ffe27a) drop-shadow(0 0 18px #ff7ac8);scale:.93}
+
+/* ───── Premios y marcadores (estrellas, vidas, trofeo, medalla) ───── */
+html body img.njp{width:1.35em;height:1.35em;vertical-align:-.3em;margin:0 .04em;display:inline-block;max-width:none}
+html body img.njp-no{filter:grayscale(1) brightness(.5);opacity:.75}

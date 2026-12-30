@@ -61,7 +61,7 @@
     const N = 38, cana = new T.InstancedMesh(new T.CylinderGeometry(1, 1, 1, 7), mat(0x7fbf62), N);
     hojas = new T.InstancedMesh(new T.ConeGeometry(1, 1, 3), mat(0x66a84e), N * 3);
     for (let i = 0; i < N; i++) { const z = -620 - azar() * 1500; bambu.push({ z, span: ancho(z), base: azar() * ancho(z), h: 420 + azar() * 420, r: 6 + azar() * 6, f: azar() * 6 }); }
-    cana.frustumCulled = hojas.frustumCulled = false; escena.add(cana, hojas); bambu.malla = cana;
+    cana.frustumCulled = hojas.frustumCulled = false; escena.add(cana, hojas); /** @type {any} */ (bambu).malla = cana;
     // pétalos flotando
     const p = new Float32Array(360); for (let i = 0; i < 360; i += 3) { p[i] = (azar() - .5) * 2600; p[i + 1] = azar() * 800; p[i + 2] = -azar() * 1200; }
     const pg = new T.BufferGeometry(); pg.setAttribute('position', new T.BufferAttribute(p, 3));
@@ -77,13 +77,13 @@
     bambu.forEach((b, i) => {
       const bx = vuelta(b.base, b.span, x), mece = Math.sin(t * .9 + b.f) * .025;
       q.setFromEuler(e.set(0, 0, mece));
-      bambu.malla.setMatrixAt(i, mat4.compose(v.set(bx, SUELO - 40 + b.h / 2, b.z), q, new T.Vector3(b.r, b.h, b.r)));
+      /** @type {any} */ (bambu).malla.setMatrixAt(i, mat4.compose(v.set(bx, SUELO - 40 + b.h / 2, b.z), q, new T.Vector3(b.r, b.h, b.r)));
       for (let j = 0; j < 3; j++) {
         const lado = j % 2 ? 1 : -1; q.setFromEuler(e.set(0, 0, -lado * 1.9 + mece * 3));
         hojas.setMatrixAt(k++, mat4.compose(v.set(bx + lado * 34, SUELO + b.h * (.5 + j * .18), b.z), q, new T.Vector3(11, 80, 3)));
       }
     });
-    bambu.malla.instanceMatrix.needsUpdate = hojas.instanceMatrix.needsUpdate = true;
+    /** @type {any} */ (bambu).malla.instanceMatrix.needsUpdate = hojas.instanceMatrix.needsUpdate = true;
     petalos.position.set(x + Math.sin(t * .2) * 60, -((t * 22) % 260), 0);
   }
 

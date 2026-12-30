@@ -133,7 +133,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 :focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important}}
 @media (max-width:440px){#tit small{display:none}.stat{min-width:52px;padding:3px 8px}}
-</style><link rel="stylesheet" href="engine/ui/botones-arte.css?v=3">
+</style><link rel="stylesheet" href="engine/ui/botones-arte.css?v=4">
 </head><body>
 <div id="raiz">
 <div id="juego"></div>
@@ -214,7 +214,7 @@ function cerrarModal(){$('modal').innerHTML='';}
 function secuencia(a,b){const s=[];for(let i=1;i<=b;i++)s.push(a*i);return s.join(', ');}
 
 function hud(){
- $('vd').textContent=P?'❤'.repeat(Math.max(0,P.vidas))+'♡'.repeat(Math.max(0,L.VIDAS-P.vidas)):'';
+ $('vd').innerHTML=P?'<img class="njp" src="assets/ui/premios/corazon.webp" alt="❤">'.repeat(Math.max(0,P.vidas))+'<img class="njp njp-no" src="assets/ui/premios/corazon.webp" alt="♡">'.repeat(Math.max(0,L.VIDAS-P.vidas)):'';
  $('pt').textContent=fmt((P?P.puntos:0)+puntosRonda);
  $('bAyuda').classList.toggle('off',!ayuda);
 }
@@ -394,7 +394,7 @@ const arranque=()=>{$('carga').remove();const d=q.get('nivel');if(d&&NV.obtener(
 if(document.readyState==='complete')arranque();else window.addEventListener('load',arranque);
 })();
 </script>
-<script src="engine/ui/botones-arte.js?v=2"></script>
+<script src="engine/ui/botones-arte.js?v=3"></script>
 </body></html>
 <style>/* celular acostado: el botón para empezar siempre a la vista */
 @media (max-height:520px){.tarj{padding-top:8px!important;padding-bottom:0!important}.tarj>img,.tarj>div:first-child>img{max-height:56px!important;width:auto!important}.tarj div:has(>button){position:sticky;bottom:0;z-index:5;margin:0!important;padding:8px 0;background:linear-gradient(#0000,#0e0a24 35%)}}</style>

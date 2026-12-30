@@ -819,7 +819,7 @@
 
     // ───────────────────────── panel y botones ─────────────────────────
     const BTN = [], presion = {};
-    const ARTE_BTN = { CCW: 'girar_izq', L: 'izquierda', R: 'derecha', CW: 'girar_der', reiniciar: 'reintentar', pista: 'pista', pausa: 'pausa', deshacer: 'deshacer' };
+    const ARTE_BTN = { CCW: 'girar_izq', L: 'izquierda', R: 'derecha', CW: 'girar_der', reiniciar: 'reintentar', pista: 'pista', pausa: 'pausa', deshacer: 'deshacer', ayuda: 'ayuda' };
     (function () { const y1 = 354, w = 76, gp = 10; ['CCW', 'L', 'R', 'CW'].forEach((a, i) => BTN.push({ id: a, x: PX + 8 + i * (w + gp), y: y1, w, h: 84 }));
       ['deshacer', 'reiniciar', 'pista', 'pausa'].forEach((a, i) => BTN.push({ id: a, x: PX + 8 + i * (w + gp), y: y1 + 92, w, h: 54 })); })();
     BTN.push({ id: 'ayuda', x: RX + RS - 46, y: RY + 8, w: 38, h: 38 });   // «?» pequeño en la esquina del tablero (no tiene sprite)

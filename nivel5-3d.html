@@ -33,7 +33,7 @@ canvas{display:block;width:100%;height:100%}
 </style><script src="engine/core/orientacion-nivel.js?v=2" data-girar></script>
 <style>/* celular acostado: nada cortado y letra legible */
 @media (max-height:520px){#ini{justify-content:flex-start!important;overflow-y:auto;touch-action:pan-y;gap:8px!important;padding:8px 14px 16px!important;box-sizing:border-box}#ini>*{flex-shrink:0}#ini h1{font-size:28px!important;max-width:none!important}#ini .mundo{font-size:12px}#ini #msg{order:3;font-size:14px;max-width:70ch!important}#ini #dif,#ini #go{order:1}}</style>
-<link rel="stylesheet" href="engine/ui/botones-arte.css?v=3">
+<link rel="stylesheet" href="engine/ui/botones-arte.css?v=4">
 </head><body>
 <div id="vig"></div>
 <div id="hud"><div class="l"><span id="hp">❤❤❤</span><span>Pergaminos <b id="c">0</b>/<span id="t">0</span></span><span>Orbes <b id="o">0</b>/3</span></div><div><span id="vw">Vista 1/4</span><a href="index.html?mundos=1" id="vm" onclick="try{sessionStorage.setItem('ninja_abrir_mundos','1');}catch(e){}">Mundos</a></div></div>
@@ -172,7 +172,7 @@ const SFX={jump:()=>tone(330,.14,'square',.05,2),jump2:()=>tone(520,.16,'square'
 
 /* ===== HUD y estado de la vista ===== */
 let tt=0;const toast=s=>{const e=$('toast');e.textContent=s;e.style.opacity=1;clearTimeout(tt);tt=setTimeout(()=>e.style.opacity=0,3200);};
-const hud=()=>{$('hp').textContent='❤'.repeat(W.hearts)+'♡'.repeat(3-W.hearts);$('c').textContent=W.score;$('o').textContent=W.orbs;$('vw').textContent='Vista '+(W.view+1)+'/4';};
+const hud=()=>{$('hp').innerHTML='<img class="njp" src="assets/ui/premios/corazon.webp" alt="❤">'.repeat(W.hearts)+'<img class="njp njp-no" src="assets/ui/premios/corazon.webp" alt="♡">'.repeat(3-W.hearts);$('c').textContent=W.score;$('o').textContent=W.orbs;$('vw').textContent='Vista '+(W.view+1)+'/4';};
 let run=false,flash=0,jt2=0,landT=0,rotDir=1,rotAt=0,phase=0,angC=0,angT=0,cx=p.x,cy=p.y+3,cz=p.z,ctime=0;
 W.onEvent=(e,d)=>{
  if(e=='rompe'){toast('¡Piedra rota!');}
@@ -309,7 +309,7 @@ hud();requestAnimationFrame(loop);
 })();
 </script><script src="engine/ui/resultados-heroes.js?v=3"></script>
 <script src="engine/ui/resultados-niveles.js?v=1"></script>
-<script src="engine/ui/botones-arte.js?v=2"></script>
+<script src="engine/ui/botones-arte.js?v=3"></script>
 </body></html>
 <style>/* celular acostado: pregunta del reto grande */
 @media (max-height:520px){#q{font-size:22px!important;line-height:1.25;max-width:70vw!important}#q small{font-size:15px}}</style>

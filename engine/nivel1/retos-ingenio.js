@@ -124,7 +124,7 @@
     const d = document.createElement('div'); d.id = 'n1Premio'; d.setAttribute('role', 'status');
     const n = Math.max(1, Math.min(3, estrellas || 1));
     d.innerHTML = (racha >= 2 ? '<img alt="" src="assets/intro-2026/sakura/sakura_victoria.webp">' : '')
-      + '<div><div class="e" aria-label="' + n + ' de 3 estrellas">' + '★'.repeat(n) + '<i>' + '★'.repeat(3 - n) + '</i></div>'
+      + '<div><div class="e" aria-label="' + n + ' de 3 estrellas">' + '<img class="njp" src="assets/ui/premios/estrella.webp" alt="★">'.repeat(n) + '<i>' + '<img class="njp njp-no" src="assets/ui/premios/estrella_plata.webp" alt="☆">'.repeat(3 - n) + '</i></div>'
       + (racha >= 2 ? '<div class="r">🔥 ¡Racha x' + racha + '!</div>' : '') + '</div>';
     document.body.appendChild(d); setTimeout(() => d.remove(), 3100);
   }

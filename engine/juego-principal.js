@@ -7946,7 +7946,7 @@ function openLevelSelector(){
     const btn=document.createElement('button');
     const isCurrent = GS.phase===phase && GS.level===idx;
     const starCount = _savedStars[phase+'-'+idx] || 0;
-    const starRow = starCount>0 ? `<div style="font-size:clamp(5px,1vw,7px);color:#FFD700;margin-top:1px;letter-spacing:1px">${'★'.repeat(starCount)}${'☆'.repeat(3-starCount)}</div>` : '';
+    const starRow = starCount>0 ? `<div style="font-size:clamp(5px,1vw,7px);color:#FFD700;margin-top:1px;letter-spacing:1px">${'<img class="njp" src="assets/ui/premios/estrella.webp" alt="★">'.repeat(starCount)}${'<img class="njp njp-no" src="assets/ui/premios/estrella_plata.webp" alt="☆">'.repeat(3-starCount)}</div>` : '';
     const isEasy = phase==='easy';
     const baseColor = isEasy ? 'rgba(80,200,120,.35)' : 'rgba(255,80,80,.35)';
     const hoverColor = isEasy ? '#00FF88' : '#FF6666';
