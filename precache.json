@@ -1,7 +1,7 @@
 {
  "_nota": "Generado por tools/generar_precache.js (lo hace solo GitHub al publicar). No editar a mano.",
- "v": "6d5b76faa9",
- "mb": 127.2,
+ "v": "2bfaa92b90",
+ "mb": 127.3,
  "codigo": [
   "eliminar-cuenta.html",
   "engine/combate/jefe-cinematica.js",
@@ -61,8 +61,10 @@
   "engine/nivel1/elite.js",
   "engine/nivel1/expresion-sakura.js",
   "engine/nivel1/extras.js",
+  "engine/nivel1/fondo-render.js",
   "engine/nivel1/fondo3d.js",
   "engine/nivel1/gen-nivel.js",
+  "engine/nivel1/graficos.js",
   "engine/nivel1/guia.js",
   "engine/nivel1/habilidades.js",
   "engine/nivel1/mecanismos-logica.js",
@@ -1823,6 +1825,8 @@
   "assets/nivel1/enemigos_extra/samurai_fantasma.webp",
   "assets/nivel1/enemigos_extra/serpiente_cueva.webp",
   "assets/nivel1/enemigos_extra/zorro_fuego.webp",
+  "assets/nivel1/fondo_render/bambu.webp",
+  "assets/nivel1/fondo_render/valle.webp",
   "assets/nivel1/heroe_armadura/armadura_caida.webp",
   "assets/nivel1/heroe_armadura/armadura_casco_icono.webp",
   "assets/nivel1/heroe_armadura/armadura_embestida.webp",
@@ -3320,6 +3324,8 @@
    "assets/nivel1/enemigos_extra/samurai_fantasma.webp",
    "assets/nivel1/enemigos_extra/serpiente_cueva.webp",
    "assets/nivel1/enemigos_extra/zorro_fuego.webp",
+   "assets/nivel1/fondo_render/bambu.webp",
+   "assets/nivel1/fondo_render/valle.webp",
    "assets/nivel1/heroe_armadura/armadura_caida.webp",
    "assets/nivel1/heroe_armadura/armadura_casco_icono.webp",
    "assets/nivel1/heroe_armadura/armadura_embestida.webp",
@@ -5615,6 +5621,8 @@
     "assets/nivel1/enemigos_extra/ninja_arquero.webp",
     "assets/nivel1/enemigos_extra/ninja_lancero.webp",
     "assets/nivel1/enemigos_extra/samurai_fantasma.webp",
+    "assets/nivel1/fondo_render/bambu.webp",
+    "assets/nivel1/fondo_render/valle.webp",
     "assets/nivel1/heroe_armadura/armadura_caida.webp",
     "assets/nivel1/heroe_armadura/armadura_casco_icono.webp",
     "assets/nivel1/heroe_armadura/armadura_embestida.webp",
@@ -5769,7 +5777,7 @@
     "assets/nivel1/terreno_extra/suelo_otonal.webp",
     "assets/nivel1/terreno_extra/tronco_caido.webp"
    ],
-   "mb": 21.1
+   "mb": 21.2
   },
   "nivel1": {
    "codigo": [
@@ -5791,8 +5799,10 @@
     "engine/nivel1/elite.js",
     "engine/nivel1/expresion-sakura.js",
     "engine/nivel1/extras.js",
+    "engine/nivel1/fondo-render.js",
     "engine/nivel1/fondo3d.js",
     "engine/nivel1/gen-nivel.js",
+    "engine/nivel1/graficos.js",
     "engine/nivel1/guia.js",
     "engine/nivel1/habilidades.js",
     "engine/nivel1/mecanismos-logica.js",
@@ -5813,6 +5823,7 @@
    ],
    "activos": [
     "assets/characters/sakura_nivel1/manifest.js",
+    "assets/environment/backgrounds/scenery/mountains_ice.webp",
     "assets/environment/sky/clouds/cloud_h02.webp",
     "assets/environment/sky/clouds/cloud_h03.webp",
     "assets/environment/sky/clouds/cloud_h04.webp",
@@ -6112,6 +6123,8 @@
     "assets/nivel1/enemigos_extra/ninja_arquero.webp",
     "assets/nivel1/enemigos_extra/ninja_lancero.webp",
     "assets/nivel1/enemigos_extra/samurai_fantasma.webp",
+    "assets/nivel1/fondo_render/bambu.webp",
+    "assets/nivel1/fondo_render/valle.webp",
     "assets/nivel1/heroe_armadura/armadura_caida.webp",
     "assets/nivel1/heroe_armadura/armadura_casco_icono.webp",
     "assets/nivel1/heroe_armadura/armadura_embestida.webp",
@@ -6324,7 +6337,7 @@
     "assets/ui/hud/retratos/sakura_normal.webp",
     "assets/ui/hud/retratos/sakura_radiante.webp"
    ],
-   "mb": 24.7
+   "mb": 25
   },
   "nivel10": {
    "codigo": [
@@ -7918,7 +7931,6 @@
     "assets/embebidas/e7c0425266.png",
     "assets/embebidas/f76b913d28.png",
     "assets/embebidas/fe2055b6bf.png",
-    "assets/environment/backgrounds/scenery/mountains_ice.webp",
     "assets/environment/backgrounds/themes/montanas_ice.webp",
     "assets/environment/backgrounds/themes/montanas_jungle.webp",
     "assets/environment/backgrounds/themes/montanas_lava.png",
@@ -8173,7 +8185,7 @@
     "assets/ui/select/antarez_2.webp",
     "assets/ui/select/antarez_3.webp"
    ],
-   "mb": 26.4
+   "mb": 26.3
   }
  }
 }
