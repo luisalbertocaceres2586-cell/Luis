@@ -39,7 +39,7 @@
   // la cascada corre de verdad: su propio trozo de la imagen se desplaza hacia abajo en bucle; el estanque ondula
   function agua(cx, x, H, t, W) {
     const k = H / 768, w = tira.width / 2;
-    for (const base of [x, x + tira.width]) for (const espejo of [false, true]) {
+    for (const base of [x, x + tira.width]) for (const espejo of [false]) {
       const izq = x0 => Math.round(espejo ? tira.width - (x0[0] + x0[1]) * k : x0[0] * k);
       // cascada
       let sx = izq([905, 62]), an = Math.round(62 * k), y0 = Math.round(398 * k), al = Math.round(118 * k), d = Math.floor((t * 85) % al);
@@ -64,23 +64,37 @@
     }
   }
   function valle(cx, cam, W, H, t) {
-    if (!tira) { const w = Math.round(I.valle.naturalWidth * H / I.valle.naturalHeight), c = document.createElement('canvas'); c.width = w * 2; c.height = H;
-      const g = c.getContext('2d'); g.drawImage(I.valle, 0, 0, w, H); g.translate(w * 2, 0); g.scale(-1, 1); g.drawImage(I.valle, 0, 0, w, H);
-      // el fondo se aparta: menos color, tono frío, menos contraste y desenfoque suave (se hace una sola vez)
-      g.setTransform(1, 0, 0, 1, 0, 0);
-      const m = document.createElement('canvas'); m.width = Math.round(c.width * .4); m.height = Math.round(H * .4); m.getContext('2d').drawImage(c, 0, 0, m.width, m.height); g.drawImage(m, 0, 0, c.width, H);
-      g.globalCompositeOperation = 'saturation'; g.globalAlpha = .6; g.fillStyle = '#808080'; g.fillRect(0, 0, c.width, H);
-      g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; g.fillStyle = 'rgba(28,74,104,.42)'; g.fillRect(0, 0, c.width, H); tira = c; }
-    const x = -mod(cam * .18, tira.width), medio = tira.width / 2;
+    if (!tira) {   // pintura original nítida y a todo color; los extremos se funden (sin copia en espejo)
+      const w = Math.round(I.valle.naturalWidth * H / I.valle.naturalHeight), O = 220;
+      const c = document.createElement('canvas'), f = document.createElement('canvas'); c.width = w - O; c.height = f.height = H; f.width = O;
+      const g = c.getContext('2d'), q = f.getContext('2d'); g.drawImage(I.valle, 0, 0, w, H);
+      q.drawImage(I.valle, O - w, 0, w, H); q.globalCompositeOperation = 'destination-in';
+      const m = q.createLinearGradient(0, 0, O, 0); m.addColorStop(0, '#000'); m.addColorStop(1, 'rgba(0,0,0,0)'); q.fillStyle = m; q.fillRect(0, 0, O, H);
+      g.drawImage(f, 0, 0); tira = c; }
+    const x = -mod(cam * .18, tira.width);
     cx.drawImage(tira, x, 0); cx.drawImage(tira, x + tira.width, 0);
     agua(cx, x, H, t, W);
     // brillos de la cascada (también en la copia en espejo)
     const k = H / 768;
-    for (const base of [x, x + tira.width]) for (const [cxw, s] of [[935 * k, 1], [tira.width - 935 * k, -1]]) {
+    for (const base of [x, x + tira.width]) for (const [cxw, s] of [[935 * k, 1]]) {
       const px = base + cxw; if (px < -60 || px > W + 60) continue;
       cx.fillStyle = 'rgba(255,255,255,.55)';
       for (let i = 0; i < 14; i++) { const yy = 392 + mod(t * 150 + i * 31, 125); cx.fillRect(px - 36 + (i * 17) % 70, yy * k, 2.5, 16); }
     }
+  }
+  const ARB = ['a', 'b', 'c', 'd'].map(n => img(E + 'props/nature/sakura_tree_' + n + '.webp'));
+  function profundidad(cx, cam, W, H, t) {
+    cx.globalAlpha = .85;
+    for (let i = Math.floor((cam * .45 - 500) / 830); i * 830 - cam * .45 < W; i++) {
+      const im = ARB[mod(i, 4)]; if (!lista(im)) continue;
+      const h = 330 + mod(i * 67, 90), w = h * im.naturalWidth / im.naturalHeight;
+      cx.drawImage(im, i * 830 - cam * .45 + Math.sin(t * .8 + i) * 2, 578 - h, w, h);
+    }
+    cx.globalAlpha = 1;
+    const br = cx.createLinearGradient(0, 180, 0, 580); br.addColorStop(0, 'rgba(255,232,214,0)'); br.addColorStop(1, 'rgba(255,232,214,.5)'); cx.fillStyle = br; cx.fillRect(0, 180, W, 400);
+    cx.save(); cx.globalCompositeOperation = 'lighter'; cx.fillStyle = 'rgba(255,214,150,.06)';
+    for (let i = 0; i < 4; i++) { const a = 120 + i * 270 + Math.sin(t * .35 + i * 2) * 50; cx.beginPath(); cx.moveTo(a, 0); cx.lineTo(a + 80, 0); cx.lineTo(a - 180, 590); cx.lineTo(a - 320, 590); cx.fill(); }
+    cx.restore();
   }
   function cumbres(cx, cam, W, H, t) {
     cielo(cx, W, H, ['#3d5570', '#77899c', '#a9a8a8']);
@@ -103,13 +117,13 @@
   function dibuja(cx, cam, W, H, t) {
     if (!lista(I.valle)) return false;
     let z = 0; while (z < CORTES.length && cam >= CORTES[z]) z++;
-    cx.save(); ZONAS[z](cx, cam, W, H, t);
+    cx.save(); ZONAS[z](cx, cam, W, H, t); if (z === 0) profundidad(cx, cam, W, H, t);
     const falta = z < CORTES.length ? CORTES[z] - cam : Infinity;
     if (falta < FUNDE) { cx.globalAlpha = 1; const a = 1 - falta / FUNDE;
       const f = dibuja.f || (dibuja.f = document.createElement('canvas')); if (f.width !== W) { f.width = W; f.height = H; }
       const g = f.getContext('2d'); ZONAS[z + 1](g, cam, W, H, t); cx.globalAlpha = a; cx.drawImage(f, 0, 0); cx.globalAlpha = 1; }
     // las otras zonas también se enfrían y oscurecen para que resalte lo que se juega
-    if (z > 0 || falta < FUNDE) { cx.fillStyle = 'rgba(22,44,80,' + (z > 0 ? .4 : .4 * (1 - falta / FUNDE)) + ')'; cx.fillRect(0, 0, W, H); }
+    if (z > 0 || falta < FUNDE) { cx.fillStyle = 'rgba(22,44,80,' + (z > 0 ? .18 : .18 * (1 - falta / FUNDE)) + ')'; cx.fillRect(0, 0, W, H); }
     cx.restore(); return true;
   }
   window.N1fr = { dibuja };
