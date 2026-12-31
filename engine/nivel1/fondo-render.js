@@ -54,7 +54,12 @@
   }
   function valle(cx, cam, W, H, t) {
     if (!tira) { const w = Math.round(I.valle.naturalWidth * H / I.valle.naturalHeight), c = document.createElement('canvas'); c.width = w * 2; c.height = H;
-      const g = c.getContext('2d'); g.drawImage(I.valle, 0, 0, w, H); g.translate(w * 2, 0); g.scale(-1, 1); g.drawImage(I.valle, 0, 0, w, H); tira = c; }
+      const g = c.getContext('2d'); g.drawImage(I.valle, 0, 0, w, H); g.translate(w * 2, 0); g.scale(-1, 1); g.drawImage(I.valle, 0, 0, w, H);
+      // el fondo se aparta: menos color, tono frío, menos contraste y desenfoque suave (se hace una sola vez)
+      g.setTransform(1, 0, 0, 1, 0, 0);
+      const m = document.createElement('canvas'); m.width = Math.round(c.width * .4); m.height = Math.round(H * .4); m.getContext('2d').drawImage(c, 0, 0, m.width, m.height); g.drawImage(m, 0, 0, c.width, H);
+      g.globalCompositeOperation = 'saturation'; g.globalAlpha = .6; g.fillStyle = '#808080'; g.fillRect(0, 0, c.width, H);
+      g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; g.fillStyle = 'rgba(28,74,104,.42)'; g.fillRect(0, 0, c.width, H); tira = c; }
     const x = -mod(cam * .18, tira.width), medio = tira.width / 2;
     cx.drawImage(tira, x, 0); cx.drawImage(tira, x + tira.width, 0);
     agua(cx, x, H, t, W);
@@ -92,14 +97,8 @@
     if (falta < FUNDE) { cx.globalAlpha = 1; const a = 1 - falta / FUNDE;
       const f = dibuja.f || (dibuja.f = document.createElement('canvas')); if (f.width !== W) { f.width = W; f.height = H; }
       const g = f.getContext('2d'); ZONAS[z + 1](g, cam, W, H, t); cx.globalAlpha = a; cx.drawImage(f, 0, 0); cx.globalAlpha = 1; }
-    // rayos de luz que respiran
-    cx.globalCompositeOperation = 'lighter';
-    for (let i = 0; i < 3; i++) { const rx = mod(i * 470 - cam * .1, W + 300) - 150; cx.fillStyle = 'rgba(255,230,190,' + (.035 + .02 * Math.sin(t * .8 + i * 2)) + ')';
-      cx.beginPath(); cx.moveTo(rx, 0); cx.lineTo(rx + 90, 0); cx.lineTo(rx - 130, H * .8); cx.lineTo(rx - 280, H * .8); cx.fill(); }
-    cx.globalCompositeOperation = 'source-over';
-    cx.fillStyle = 'rgba(60,45,120,.12)'; cx.fillRect(0, 0, W, H);
-    for (let i = 0; i < 28; i++) { const cerca = i % 4 === 0, px = mod(i * 197 - cam * (cerca ? 1 : .45) + Math.sin(t + i) * 30, W + 40) - 20, py = mod(i * 89 + t * (cerca ? 46 : 22), H * .76);
-      cx.fillStyle = cerca ? 'rgba(255,170,205,.9)' : 'rgba(255,205,225,.65)'; cx.beginPath(); cx.ellipse(px, py, cerca ? 6 : 3.5, cerca ? 3 : 2, t * 1.4 + i, 0, 6.283); cx.fill(); }
+    // las otras zonas también se enfrían y oscurecen para que resalte lo que se juega
+    if (z > 0 || falta < FUNDE) { cx.fillStyle = 'rgba(22,44,80,' + (z > 0 ? .4 : .4 * (1 - falta / FUNDE)) + ')'; cx.fillRect(0, 0, W, H); }
     cx.restore(); return true;
   }
   window.N1fr = { dibuja };

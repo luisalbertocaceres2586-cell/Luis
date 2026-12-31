@@ -329,7 +329,7 @@
     if (t.usos < 2 && s.pergaminos >= 8) { s.pergaminos -= 8; t.usos++; h.vida = Math.min(s.vidaMax, h.vida + 2); core.chispas(t.x, G - 80, 24, '#ff8fb8'); core.texto(t.x, G - 160, '+2 ♥', '#7dff9a'); s.aviso = { t: 1.8, s: '¡GRACIAS, AMIGO!' }; }
   };
   E.dibujar = function (capa) {
-    const s = S(); if (capa === 'enemigos') { s.enemigos.forEach(dibujarEnemigo); const c = cx(); s.flechas.forEach(f => { const x = f.x - s.cam, d = f.vx > 0 ? 1 : -1; c.save(); c.translate(x, f.y); c.scale(d, 1); c.strokeStyle = '#5a3a1a'; c.lineWidth = 4; c.beginPath(); c.moveTo(-22, 0); c.lineTo(16, 0); c.stroke(); c.fillStyle = '#cfd6e0'; c.beginPath(); c.moveTo(24, 0); c.lineTo(12, -7); c.lineTo(12, 7); c.fill(); c.fillStyle = '#d8321f'; c.fillRect(-24, -5, 7, 10); c.restore(); }); }
+    const s = S(); if (capa === 'enemigos') { s.enemigos.forEach(e => { const k = cx(); k.save(); k.shadowColor = '#ff1f3d'; k.shadowBlur = 7; dibujarEnemigo(e); k.restore(); }); /* borde rojo: esto es un enemigo */ const c = cx(); s.flechas.forEach(f => { const x = f.x - s.cam, d = f.vx > 0 ? 1 : -1; c.save(); c.translate(x, f.y); c.scale(d, 1); c.strokeStyle = '#5a3a1a'; c.lineWidth = 4; c.beginPath(); c.moveTo(-22, 0); c.lineTo(16, 0); c.stroke(); c.fillStyle = '#cfd6e0'; c.beginPath(); c.moveTo(24, 0); c.lineTo(12, -7); c.lineTo(12, 7); c.fill(); c.fillStyle = '#d8321f'; c.fillRect(-24, -5, 7, 10); c.restore(); }); }
     s.N.elem.forEach(t => { if (t.x === undefined || Math.abs(t.x - s.h.x) < 1900) dibujarElem(t, capa); });
     if (window.N1puz) window.N1puz.dibujar(capa);
     if (window.N1des) window.N1des.dibujar(capa);

@@ -37,13 +37,13 @@
     c=mix(c,mix(vec3(.93,.83,.86),vec3(.45,.4,.7),osc),banda*smoothstep(.35,.8,nie)*.26);
     vec2 sol=vec2(.16,.04),paso=(sol-v)/10.,q=v;float ry=0.,p=1.;                      // rayos desde el sol
     for(int i=0;i<10;i++){q+=paso;ry+=max(luz(texture2D(B,q).rgb)-.82,0.)*p;p*=.88;}
-    c+=vec3(1.,.82,.55)*ry*.05*(1.-smoothstep(.55,.8,v.y))*(1.-osc);
+    c+=vec3(1.,.82,.55)*ry*0.0*(1.-smoothstep(.55,.8,v.y))*(1.-osc);
     vec3 bl=vec3(0.);                                                                  // resplandor en dos tamaños
     for(int i=0;i<8;i++){float a=float(i)*.785;vec2 o=vec2(cos(a),sin(a)*1.78);
       bl+=max(texture2D(B,v+o*.006).rgb-.84,0.)+max(texture2D(B,v+o*.016).rgb-.84,0.)*.6;}
     c+=bl*.07;
     vec3 lin=c*c;c=mix(c,sqrt(aces(lin*.92)),.5);                                     // ACES
-    float g=luz(c);c=mix(vec3(g),c,1.08)*mix(vec3(.96,.98,1.07),vec3(1.05,1.01,.95),smoothstep(.2,.8,g));
+    float g=luz(c);c=mix(vec3(g),c,1.0);
     c+=(h(px+fract(t)*97.)-.5)*.018;
     gl_FragColor=vec4(c,1.);}`;
   function iniciar() {

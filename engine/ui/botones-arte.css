@@ -225,6 +225,6 @@ html body img.njp-no{filter:grayscale(1) brightness(.5);opacity:.75}
 
 /* Nivel 1 en pantallas táctiles: controles más pequeños y translúcidos para ver el escenario; al tocarlos se encienden */
 html body .n1Tac{bottom:2px}
-html body .n1Tac button[data-k]{scale:.76;opacity:.48!important;transition:opacity .12s,scale .08s}
+html body .n1Tac button[data-k]{scale:.76;opacity:.68!important;transition:opacity .12s,scale .08s}
 html body .n1Tac button[data-k].down,html body .n1Tac button[data-k]:active{opacity:.95!important;scale:.72}
 html body .n1Tac button[data-k].n1Guia{opacity:.9!important}
