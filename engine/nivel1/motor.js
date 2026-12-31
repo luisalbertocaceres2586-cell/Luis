@@ -354,7 +354,7 @@
   function bucle(now) {
     raf = requestAnimationFrame(bucle); if (!S) return;
     acc += Math.min(0.1, (now - last) / 1000); last = now;
-    let n = 0; while (acc >= DT && n++ < 6) { if (!S.pausa && !S.fin && !S.eligiendo) paso(DT * (S.apunta ? .3 : 1) * (window.N1cam ? N1cam.escala() : 1)); acc -= DT; }
+    let n = 0; while (acc >= DT && n++ < 6) { if (!S.pausa && !S.fin && !S.eligiendo && !(window.N1mej && N1mej.congela(S, DT))) paso(DT * (S.apunta ? .3 : 1) * (window.N1cam ? N1cam.escala() : 1)); acc -= DT; }
     dibujar();
   }
   const muroSolido = m => !(m.abierta || m.roto);
@@ -734,7 +734,7 @@
       cx.fillStyle = gr; cx.fillRect(s.x0 - S.cam, G - so + th - 4, s.x1 - s.x0, H);
       for (let x = Math.floor(Math.max(s.x0, S.cam - tw) / tw) * tw; x < Math.min(s.x1, S.cam + W + tw); x += tw) {
         let t2 = tile; if (s.zona !== 'cueva') { const v = (Math.imul(Math.floor(x / (tw * 4)) + S.params.semilla, 2654435761) >>> 0) % 5; t2 = v === 3 ? (img.sueloLajas || tile) : v === 4 ? (img.sueloOtonal || tile) : tile; }
-        const th2 = t2.height * tw / t2.width, so2 = superficie(t2) * th2; cx.drawImage(t2, x - S.cam, G - so2, tw + 1, th2);
+        const th2 = t2.height * tw / t2.width, so2 = superficie(t2) * th2; const m = s.zona === 'cueva' ? 0 : t2.width * .07; cx.drawImage(t2, m, 0, t2.width - 2 * m, t2.height, x - S.cam, G - so2, tw + 1, th2);
       }
       cx.restore();
     });
@@ -1018,7 +1018,7 @@
     if (!S.nivel2) decorado('atras'); suelos(); if (!S.nivel2) filoSuelo(); plataformas(); estacionesDibujo(); N1elem.dibujar('atras'); if (window.N1prof) N1prof.sombras(); if (window.N1persp) N1persp.suelo(cx); if (window.N1hab) N1hab.mundo();
     S.items.forEach(i => { if (i.tomado || i.x < S.cam - 60 || i.x > S.cam + W + 60) return; const im = { onigiri: img.onigiri, frasco: img.frasco, corazon: img.corazon, llave: img.llave }[i.tipo] || img.pergamino, w = { onigiri: 46, frasco: 46, corazon: 54, llave: 52 }[i.tipo] || 52; if (im) { const brilla = i.tipo === 'corazon' || i.tipo === 'llave'; if (brilla) { cx.save(); cx.shadowColor = '#ffe27a'; cx.shadowBlur = 14; } sprite(im, i.x - S.cam - w / 2, i.y - im.height * w / im.width / 2 + Math.sin(S.t * 3 + i.x) * 5, w, im.height * w / im.width); if (brilla) cx.restore(); } });
     if (window.N1vida && !S.nivel2) { N1vida.cesped(false); N1vida.criaturas(); }   // césped de atrás, mariposas, pajaritos, polvo (vida.js)
-    N1elem.dibujar('enemigos'); focoHeroe(); cx.save(); cx.shadowColor = '#ffffff'; cx.shadowBlur = 8; dibujarHeroe(); cx.restore(); if (window.N1hab) N1hab.encima(); N1elem.dibujar('frente');
+    cx.save(); cx.shadowColor = '#ff2036'; cx.shadowBlur = 16; N1elem.dibujar('enemigos'); cx.restore(); focoHeroe(); cx.save(); cx.shadowColor = '#ffffff'; cx.shadowBlur = 8; dibujarHeroe(); cx.restore(); if (window.N1hab) N1hab.encima(); N1elem.dibujar('frente');
     S.kfx.forEach(dibujarKunaiFx);
     S.shur.forEach(s => { if (s.kunai && dibujarKunai(s)) return; const im = img.shuriken; if (!im) return; const fw = im.width / 8, f = Math.floor(S.t * 20) % 8; cx.drawImage(im, f * fw, 0, fw, im.height, s.x - S.cam - 40, s.y - 40, 80, 80 * im.height / fw); });
     if (!S.nivel2) decorado('frente'); if (window.N1toq && !S.nivel2) N1toq.dibujar(); if (window.N1dir && !S.nivel2) N1dir.mundo();
@@ -1029,6 +1029,7 @@
     if (window.N1cam) N1cam.luces(cx);    // luces aditivas (camara.js)
     oscuridad(); if (window.N1atm && !S.nivel2) { try { N1atm.encima(); } catch (e) {} } if (window.N1dir && !S.nivel2) N1dir.encima();
     S.textos.forEach(t => { cx.globalAlpha = clamp(t.t * 2, 0, 1); etiqueta(t.s, t.x - S.cam, t.y, 22, t.col); }); cx.globalAlpha = 1;
+    if (window.N1mej) N1mej.encima(cx, S, W, H);
     const v = cx.createRadialGradient(W / 2, H / 2, H * .45, W / 2, H / 2, H * .95); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(10,0,30,.45)'); cx.fillStyle = v; cx.fillRect(-60, -420, W + 120, H + 700);
     if (S.osc > .15) etiquetasAcertijos();
     if (S.flash > 0) { cx.fillStyle = 'rgba(255,60,60,' + S.flash * 1.2 + ')'; cx.fillRect(-60, -420, W + 120, H + 700); }
