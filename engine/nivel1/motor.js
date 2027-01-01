@@ -756,7 +756,7 @@
     S.N.deco.forEach(d => {
       if (d.roto) return;
       if (d.capa !== capa || d.x < S.cam - 300 || d.x > S.cam + W + 300) return; const tq = window.N1toq && !S.nivel2 && N1toq.antes(cx, d); if (window.N1des && N1des.dibujarDeco(d, d.x - S.cam, capa)) { if (tq) cx.restore(); return; } const q = DECO[d.tipo]; if (!q) return; const im = img[q[0]]; if (!im) return; const w = q[1], hh = im.height * w / im.width, x = d.x - S.cam; if (x + w / 2 < -70 || x - w / 2 > W + 70) return;
-      cx.globalAlpha = capa === 'frente' && Math.abs(d.x - S.h.x) < 170 ? .35 : 1;
+      cx.globalAlpha = tq ? 1 : capa !== 'frente' ? .62 : Math.abs(d.x - S.h.x) < 190 ? .22 : .5;
       const T = !d.techo && window.N1amb ? N1amb.pose(d, hh) : null; if (T) { cx.save(); cx.translate(x, T.py); cx.rotate(T.rot); cx.scale(1, T.sy); cx.translate(-x, -T.py); }
       if (d.techo) sprite(im, x - w / 2, -4, w, hh);
       else if (d.tipo === 'estandarte') sprite(im, x - w / 2, G - hh - 60, w, hh);
@@ -779,12 +779,22 @@
     const n = Math.max(8, Math.ceil(w / 4));
     for (let i = 0; i < n; i++) { const u0 = i / n, u1 = (i + 1) / n; cx.drawImage(im, u0 * im.width, 0, (u1 - u0) * im.width, im.height, dx + u0 * w, y + N1col.desplaza(p.sag, (u0 + u1) / 2), (u1 - u0) * w + 1, hh); }
   }
+  // dónde se puede pisar: filo claro arriba y tierra oscurecida debajo
+  function filoSuelo() {
+    S.N.suelo.forEach(s => {
+      if (s.x1 < S.cam || s.x0 > S.cam + W) return;
+      const x = s.x0 - S.cam, w = s.x1 - s.x0, y = s.y || G, g = cx.createLinearGradient(0, y + 20, 0, y + 120);
+      g.addColorStop(0, 'rgba(16,8,36,0)'); g.addColorStop(1, 'rgba(16,8,36,.68)'); cx.fillStyle = g; cx.fillRect(x, y + 20, w, H - y - 20);
+      cx.fillStyle = 'rgba(20,10,40,.55)'; cx.fillRect(x + 3, y + 3, w - 6, 4);
+      cx.fillStyle = '#fff3b8'; cx.fillRect(x + 3, y - 1, w - 6, 4);
+    });
+  }
   function plataformas() {
     S.N.plat.forEach(p => {
       if (p.X + p.w < S.cam - 120 || p.X > S.cam + W + 120) return; const top = platY(p); if (p.estado === 'caida' && top > H + 100) return;
       const im = { puente: img.puente, bambu: img.bambu, roca: img.roca, viga: img.viga, piedra: img.piedra, piedra_num: img.piedra, tronco: img.tronco, flores: img.platFlores, losa: img.losa, loto: img.loto, cristal: img.platCristal, hongoPlat: img.hongoPlat }[p.tipo]; if (!im) return;
       const w = p.tipo === 'piedra_num' ? p.w + 30 : p.w, hh = im.height * w / im.width, pf = formaDe(p), so = (pf ? pf.ref : superficie(im)) * hh; let dx = p.X - S.cam - (w - p.w) / 2; if (p.estado === 'cruje') dx += Math.sin(S.t * 70) * 3;
-      if (pf && p.sag && N1col.activo(p.sag)) dibujarColgante(im, p, dx, top - so, w, hh); else sprite(im, dx, top - so, w, hh); if (p.tipo === 'piedra_num' && p.valor !== null && p.valor !== undefined) etiqueta(String(p.valor), p.X + p.w / 2 - S.cam, top - 14, 26, p.fija ? '#fff' : '#ffe27a');
+      if (pf && p.sag && N1col.activo(p.sag)) dibujarColgante(im, p, dx, top - so, w, hh); else sprite(im, dx, top - so, w, hh); if (p.estado !== 'caida' && !pf) { cx.fillStyle = '#fff3b8'; cx.fillRect(p.X - S.cam + 6, top - 1, p.w - 12, 4); } if (p.tipo === 'piedra_num' && p.valor !== null && p.valor !== undefined) etiqueta(String(p.valor), p.X + p.w / 2 - S.cam, top - 14, 26, p.fija ? '#fff' : '#ffe27a');
     });
     S.N.tambores.forEach(t => { if (t.x < S.cam - 100 || t.x > S.cam + W + 100) return; const sq = t.rebote > 0 ? 1 - Math.sin(t.rebote * 10) * .12 : 1; cx.save(); cx.translate(t.x - S.cam, t.y + 4); cx.scale(1 / sq, sq); porAncho(t.hongo ? img.hongo : img.taiko, 0, 0, t.hongo ? 120 : 130); cx.restore(); });
     S.N.haz.forEach(z => { if (z.x + z.w < S.cam - 20 || z.x > S.cam + W + 20) return; const k = img.kunai; if (k) { const hh = k.height * (z.w + 30) / k.width; sprite(k, z.x - S.cam - 15, z.y + z.h + 6 - hh, z.w + 30, hh); } });
@@ -993,13 +1003,13 @@
     if (S.nivel2) fondoDesiertoNoche(1);
     else { if (S.mezcla < .98) { if (!(window.N1f3d && N1f3d.dibuja(cx, S.cam, W, H, S.t)) && !(window.N1fr && N1fr.dibuja(cx, S.cam, W, H, S.t))) fondoBosque(1); } if (S.mezcla > .02) fondoCueva(S.mezcla); }
     if (window.N1dir && !S.nivel2) N1dir.fondo();
-    if (!S.nivel2) decorado('atras'); suelos(); plataformas(); estacionesDibujo(); N1elem.dibujar('atras'); if (window.N1prof) N1prof.sombras(); if (window.N1persp) N1persp.suelo(cx); if (window.N1hab) N1hab.mundo();
+    if (!S.nivel2) decorado('atras'); suelos(); if (!S.nivel2) filoSuelo(); plataformas(); estacionesDibujo(); N1elem.dibujar('atras'); if (window.N1prof) N1prof.sombras(); if (window.N1persp) N1persp.suelo(cx); if (window.N1hab) N1hab.mundo();
     S.items.forEach(i => { if (i.tomado || i.x < S.cam - 60 || i.x > S.cam + W + 60) return; const im = { onigiri: img.onigiri, frasco: img.frasco, corazon: img.corazon, llave: img.llave }[i.tipo] || img.pergamino, w = { onigiri: 46, frasco: 46, corazon: 54, llave: 52 }[i.tipo] || 52; if (im) { const brilla = i.tipo === 'corazon' || i.tipo === 'llave'; if (brilla) { cx.save(); cx.shadowColor = '#ffe27a'; cx.shadowBlur = 14; } sprite(im, i.x - S.cam - w / 2, i.y - im.height * w / im.width / 2 + Math.sin(S.t * 3 + i.x) * 5, w, im.height * w / im.width); if (brilla) cx.restore(); } });
     if (window.N1vida && !S.nivel2) { N1vida.cesped(false); N1vida.criaturas(); }   // césped de atrás, mariposas, pajaritos, polvo (vida.js)
     N1elem.dibujar('enemigos'); cx.save(); cx.shadowColor = '#ffffff'; cx.shadowBlur = 8; dibujarHeroe(); cx.restore(); if (window.N1hab) N1hab.encima(); N1elem.dibujar('frente');
     S.kfx.forEach(dibujarKunaiFx);
     S.shur.forEach(s => { if (s.kunai && dibujarKunai(s)) return; const im = img.shuriken; if (!im) return; const fw = im.width / 8, f = Math.floor(S.t * 20) % 8; cx.drawImage(im, f * fw, 0, fw, im.height, s.x - S.cam - 40, s.y - 40, 80, 80 * im.height / fw); });
-    if (!S.nivel2) decorado('frente'); if (window.N1vida && !S.nivel2) N1vida.cesped(true); if (window.N1toq && !S.nivel2) N1toq.dibujar(); if (window.N1dir && !S.nivel2) N1dir.mundo();
+    if (!S.nivel2) decorado('frente'); if (window.N1toq && !S.nivel2) N1toq.dibujar(); if (window.N1dir && !S.nivel2) N1dir.mundo();
     S.part.forEach(p => { cx.globalAlpha = clamp(p.t * 2, 0, 1); cx.fillStyle = p.col; cx.fillRect(p.x - S.cam - p.r / 2, p.y - p.r / 2, p.r, p.r); }); cx.globalAlpha = 1;
     if (window.N1amb && !S.nivel2) { N1amb.dibujar(); N1amb.luces(); }
     if (!S.nivel2 && S.mezcla < .5) S.hojas.forEach(l => { cx.save(); cx.translate(l.x, l.y); cx.rotate(l.r); cx.fillStyle = 'rgba(120,200,90,.75)'; cx.beginPath(); cx.ellipse(0, 0, l.s, l.s * .35, 0, 0, 7); cx.fill(); cx.restore(); });
