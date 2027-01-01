@@ -1043,6 +1043,25 @@
   function caja(x, y, w, h, r, fill, stroke) { cx.beginPath(); cx.roundRect ? cx.roundRect(x, y, w, h, r) : cx.rect(x, y, w, h); cx.fillStyle = fill; cx.fill(); if (stroke) { cx.lineWidth = 2; cx.strokeStyle = stroke; cx.stroke(); } }
   core.caja = caja;
   function tecla(t, x, y) { cx.font = '20px Lilita One,Inter,sans-serif'; const w = Math.max(40, cx.measureText(t).width + 22); caja(x, y, w, 42, 8, '#f4ead0', '#7a5a2a'); cx.fillStyle = 'rgba(0,0,0,.2)'; cx.fillRect(x + 4, y + 34, w - 8, 5); cx.fillStyle = '#2a1a0a'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText(t, x + w / 2, y + 20); return w; }
+  /* Preguntas sin responder: marca en la barra del camino y aviso para devolverse sin llegar a la meta. */
+  function pendientes() {
+    const h = S.h, medio = e => e.x0 + e.ancho / 2, atras = S.est.filter(e => !e.resuelta && h.x > e.x0 + e.ancho + 600);
+    const signo = (x, y, r) => { cx.fillStyle = '#e8243c'; cx.strokeStyle = '#fff'; cx.lineWidth = 3; cx.beginPath(); cx.arc(x, y, r, 0, 7); cx.fill(); cx.stroke(); cx.fillStyle = '#fff'; cx.font = 'bold ' + Math.round(r * 1.4) + 'px sans-serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText('?', x, y + 1); };
+    cx.save();
+    atras.forEach(e => {
+      signo(20 + (W - 40) * medio(e) / S.N.ancho, H - 32, 13 + Math.sin(S.t * 6) * 2);
+      const x = medio(e) - S.cam; if (x > 30 && x < W - 30) signo(x, 190 + Math.sin(S.t * 5) * 8, 22);
+      if (!e.avisada) { e.avisada = true; S.aviso = { t: 3.5, s: '¡OJO! DEJASTE UNA PREGUNTA ATRÁS' }; }
+    });
+    // también al devolverse: el aviso sigue hasta que la responda
+    const faltan = S.est.filter(e => !e.resuelta && e.avisada);
+    if (faltan.length && !S.estSel) {
+      const cerca = faltan.reduce((a, b) => Math.abs(medio(b) - h.x) < Math.abs(medio(a) - h.x) ? b : a), izq = medio(cerca) < h.x;
+      const t = (izq ? '◀ DEVUÉLVETE' : 'SIGUE ▶') + ' · falta' + (faltan.length > 1 ? 'n ' + faltan.length + ' preguntas' : ' 1 pregunta') + ' a ' + Math.round(Math.abs(medio(cerca) - h.x) / 50) + ' m';
+      cx.font = '22px Lilita One,Inter,sans-serif'; const tw = cx.measureText(t).width + 40; caja(W / 2 - tw / 2, 132, tw, 40, 12, 'rgba(150,12,36,.92)', '#fff'); cx.fillStyle = '#fff'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText(t, W / 2, 153);
+    }
+    cx.restore();
+  }
   function hud() {
     const h = S.h;
     if (window.NJAudio) { const I = ICONO_SONIDO; cx.save(); cx.globalAlpha = .8; caja(I.x, I.y + 4, I.w, I.h - 8, 10, 'rgba(10,4,30,.55)', 'rgba(255,201,60,.6)'); cx.font = '22px sans-serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillStyle = '#fff'; cx.fillText(NJAudio.silenciado() ? '🔇' : '🔊', I.x + I.w / 2, I.y + I.h / 2); cx.restore(); }
@@ -1053,6 +1072,7 @@
     const px = 20 + (W - 40) * clamp(h.x / S.N.ancho, 0, 1); cx.fillStyle = 'rgba(255,255,255,.2)'; cx.fillRect(20, H - 16, W - 40, 5); cx.fillStyle = '#ffc93c'; cx.fillRect(20, H - 16, px - 20, 5);
     S.est.forEach(e => { cx.fillStyle = e.resuelta ? '#7dff9a' : '#fff'; cx.fillRect(20 + (W - 40) * (e.x0 + e.ancho / 2) / S.N.ancho - 2, H - 20, 4, 13); }); cx.fillStyle = '#c84'; cx.fillRect(20 + (W - 40) * S.N.cueva.x / S.N.ancho - 2, H - 22, 4, 17); cx.fillStyle = '#fff'; cx.beginPath(); cx.arc(px, H - 13, 8, 0, 7); cx.fill();
     /* columna izquierda del HUD: debajo de pergaminos, barra de poder e iconos de poderes; las cajas de gemas, retos y secretos se apilan desde S.hudY (antes se pisaban) */
+    pendientes();
     S.hudY = S.hab ? (S.hab.orden.length ? 176 : 124) : 98;
     N1elem.hud(cx, caja);
     if (window.N1hab) N1hab.hud(cx, caja);
