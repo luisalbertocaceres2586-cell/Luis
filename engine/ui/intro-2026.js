@@ -170,7 +170,7 @@ function spawnMote(col){MOT.push({x:rnd(0,VW),y:VH+8,vx:rnd(-14,14),vy:-rnd(30,1
 function spawnPetal(){PET.push({x:rnd(-40,VW),y:-20,vx:rnd(18,60),vy:rnd(30,70),s:rnd(8,18),r:rnd(0,6),vr:rnd(-2,2),l:0,L:rnd(8,13),ph:rnd(0,6)});}
 function ring(x,y,dur,max,col){RING.push({x,y,t:0,dur,max,col});}
 function drawParticles(a,digA){
-  for(let i=DIG.length-1;i>=0;i--){const p=DIG[i];p.l+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;if(p.l>p.L||p.y<-60||p.y>VH+60){DIG.splice(i,1);continue;}
+  if(!(phase==='load'&&matchMedia('(pointer:coarse)').matches))for(let i=DIG.length-1;i>=0;i--){const p=DIG[i];p.l+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;if(p.l>p.L||p.y<-60||p.y>VH+60){DIG.splice(i,1);continue;}
     cx.globalAlpha=Math.sin(Math.min(1,p.l/p.L)*Math.PI)*digA;cx.fillStyle='rgb('+p.col+')';cx.font='800 '+p.sz+'px Inter,system-ui,sans-serif';cx.fillText(p.s,p.x,p.y);}
   cx.globalAlpha=1;cx.save();cx.globalCompositeOperation='lighter';
   for(let i=MOT.length-1;i>=0;i--){const p=MOT[i];p.l+=dt;p.ph+=dt*2;p.x+=(p.vx+Math.sin(p.ph)*16)*dt;p.y+=p.vy*dt;if(p.l>p.L||p.y<-20){MOT.splice(i,1);continue;}
@@ -366,6 +366,7 @@ function runLoader(){const items=[];
   const wait=i=>new Promise(res=>{if(!i||(i.complete))return res();let d=false;const f=()=>{if(d)return;d=true;res();};i.addEventListener('load',f,{once:true});i.addEventListener('error',f,{once:true});setTimeout(f,2500);});
   const add=p=>items.push(Promise.resolve(p).catch(()=>null));
   add(wait(IM.bg));add(wait(IM.logo));
+  if(p3&&p3.listo)add(p3.listo);
   if(p3&&p3.raiz)p3.raiz.querySelectorAll('img').forEach(i=>add(wait(i)));
   const f1=SK[0]&&SK[0].img;if(f1)add(wait(f1));
   if(document.fonts&&document.fonts.load)add(Promise.race([document.fonts.load('800 14px Inter').catch(()=>{}),new Promise(r=>setTimeout(r,1500))]));
@@ -435,7 +436,7 @@ function build(opts){
   loadStart=performance.now();last=performance.now();
   if(opts.skipLoad){real=1;shown=1;}else runLoader();
   raf=requestAnimationFrame(loop);
-  requestAnimationFrame(()=>requestAnimationFrame(boot));
+  (p3&&p3.listo||Promise.resolve()).then(()=>requestAnimationFrame(()=>requestAnimationFrame(boot)));
   if(opts.skipLoad){phase='ready';document.getElementById('n26ld').classList.add('gone');setTimeout(()=>startStory(true),50);}
 }
 function replay(){if(!dead)return;build({story:true,skipLoad:true});}

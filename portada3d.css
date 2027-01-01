@@ -34,3 +34,8 @@
 @keyframes p3Boom{0%{scale:.3;opacity:0}25%{opacity:.95}100%{scale:1.45;opacity:0}}
 .p3d-lite .p3d-boom{display:none}
 .p3d-lite .p3d-rays,.p3d-lite .p3d-rays2,.p3d-lite .p3d-aura,.p3d-lite .p3d-fog2,.p3d-lite .p3d-scan{display:none}.p3d-lite .p3d-world{will-change:auto}
+
+/* Carga sin cortes: nada entra a medias; todo aparece junto cuando ya está decodificado */
+.p3d:not(.listo) .p3d-i{animation:none!important;opacity:0!important}
+/* En celulares: sin filtros ni capas gigantes (causaban tirones y franjas al pintar) */
+@media (pointer:coarse){.p3d-i{filter:none!important;will-change:auto}.p3d-rays,.p3d-rays2,.p3d-fog2{display:none}}
