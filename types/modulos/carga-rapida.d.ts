@@ -3,7 +3,7 @@ export {};
 declare global {
   var PrioridadCarga: { liberar(todo?: boolean): void; pendientes(): number; urgente<T extends HTMLImageElement>(im: T): T };
   var CargaNivel: { mostrar(nombre?: string, acento?: string): void; ocultar(): void; activa(): boolean };
-  var Portada3D: { montar(padre: Element, opciones?: { antes?: Node | null; petalos?: boolean; z?: number; activo?: () => boolean }): { raiz: HTMLElement; quitar(): void } };
+  var Portada3D: { montar(padre: Element, opciones?: { antes?: Node | null; petalos?: boolean; z?: number; activo?: () => boolean }): { raiz: HTMLElement; quitar(): void; listo?: Promise<void>; } };
 }
 declare global {
   var PortalNivel: { mostrar(o?: { nombre?: string; acento?: string; entrada?: boolean; tope?: number }): void; revelar(): void; preparar(nombre?: string, acento?: string): void; quitar(): void; activo(): boolean };
