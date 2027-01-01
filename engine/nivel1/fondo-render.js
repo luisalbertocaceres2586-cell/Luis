@@ -13,11 +13,22 @@
 
   function cielo(cx, W, H, c) { const g = cx.createLinearGradient(0, 0, 0, H * .85); g.addColorStop(0, c[0]); g.addColorStop(.55, c[1]); g.addColorStop(1, c[2]); cx.fillStyle = g; cx.fillRect(0, 0, W, H); }
   // repite una capa a lo ancho: par = cuánto sigue a la cámara (lejos = poco)
+  // copia apagada (menos color, tono frío) de cada imagen; se calcula una sola vez y respeta la transparencia
+  const APAGADAS = new Map();
+  function apagada(im) {
+    let c = APAGADAS.get(im); if (c) return c;
+    c = document.createElement('canvas'); const k = Math.min(1, 900 / im.naturalWidth); c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k);
+    const g = c.getContext('2d'); g.drawImage(im, 0, 0, c.width, c.height);
+    g.globalCompositeOperation = 'saturation'; g.globalAlpha = .68; g.fillStyle = '#808080'; g.fillRect(0, 0, c.width, c.height);
+    g.globalCompositeOperation = 'source-atop'; g.globalAlpha = 1; g.fillStyle = 'rgba(40,62,92,.5)'; g.fillRect(0, 0, c.width, c.height);
+    g.globalCompositeOperation = 'destination-in'; g.drawImage(im, 0, 0, c.width, c.height);
+    APAGADAS.set(im, c); return c;
+  }
   function capa(cx, im, W, cam, par, y, ancho, hueco, alfa, fase) {
     if (!lista(im)) return;
     const alto = ancho * im.naturalHeight / im.naturalWidth, paso = ancho + hueco, antes = cx.globalAlpha;
     cx.globalAlpha = antes * alfa;
-    for (let x = -mod(cam * par + (fase || 0), paso); x < W; x += paso) cx.drawImage(im, x, y, ancho, alto);
+    for (let x = -mod(cam * par + (fase || 0), paso); x < W; x += paso) cx.drawImage(apagada(im), x, y, ancho, alto);
     cx.globalAlpha = antes;
   }
   const nubes = (cx, W, cam, t, alfa) => {
@@ -72,13 +83,13 @@
     }
   }
   function cumbres(cx, cam, W, H, t) {
-    cielo(cx, W, H, ['#2f6fd0', '#8cc4f2', '#ffe1c4']);
+    cielo(cx, W, H, ['#3d5570', '#77899c', '#a9a8a8']);
     capa(cx, I.montes, W, cam, .06, 150, 1100, -120, .85);
     nubes(cx, W, cam, t, 1);
     capa(cx, I.islas, W, cam, .17, 185 + Math.sin(t * .7) * 9, 1000, 160, 1, 240);
   }
   function anochecer(cx, cam, W, H, t) {
-    cielo(cx, W, H, ['#141040', '#4a2a78', '#c4608c']);
+    cielo(cx, W, H, ['#161a2e', '#33405c', '#6d6a78']);
     cx.fillStyle = 'rgba(255,244,214,.95)'; cx.beginPath(); cx.arc(W * .74 - cam * .004 % 200, 130, 52, 0, 6.283); cx.fill();
     for (let i = 0; i < 60; i++) { cx.fillStyle = 'rgba(255,255,255,' + (.35 + .35 * Math.sin(t * 2 + i)) + ')'; cx.fillRect(mod(i * 211 - cam * .01, W), (i * 83) % 300, 2.5, 2.5); }
     capa(cx, I.montes, W, cam, .06, 200, 950, 40, .5, 500);

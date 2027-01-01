@@ -789,6 +789,11 @@
       cx.fillStyle = '#fff3b8'; cx.fillRect(x + 3, y - 1, w - 6, 4);
     });
   }
+  // halo claro detrás de la heroína para que se encuentre de un vistazo
+  function focoHeroe() {
+    const x = S.h.x - S.cam, y = S.h.y - 52, g = cx.createRadialGradient(x, y, 8, x, y, 92);
+    g.addColorStop(0, 'rgba(255,244,200,.5)'); g.addColorStop(1, 'rgba(255,244,200,0)'); cx.fillStyle = g; cx.fillRect(x - 92, y - 92, 184, 184);
+  }
   function plataformas() {
     S.N.plat.forEach(p => {
       if (p.X + p.w < S.cam - 120 || p.X > S.cam + W + 120) return; const top = platY(p); if (p.estado === 'caida' && top > H + 100) return;
@@ -1006,7 +1011,7 @@
     if (!S.nivel2) decorado('atras'); suelos(); if (!S.nivel2) filoSuelo(); plataformas(); estacionesDibujo(); N1elem.dibujar('atras'); if (window.N1prof) N1prof.sombras(); if (window.N1persp) N1persp.suelo(cx); if (window.N1hab) N1hab.mundo();
     S.items.forEach(i => { if (i.tomado || i.x < S.cam - 60 || i.x > S.cam + W + 60) return; const im = { onigiri: img.onigiri, frasco: img.frasco, corazon: img.corazon, llave: img.llave }[i.tipo] || img.pergamino, w = { onigiri: 46, frasco: 46, corazon: 54, llave: 52 }[i.tipo] || 52; if (im) { const brilla = i.tipo === 'corazon' || i.tipo === 'llave'; if (brilla) { cx.save(); cx.shadowColor = '#ffe27a'; cx.shadowBlur = 14; } sprite(im, i.x - S.cam - w / 2, i.y - im.height * w / im.width / 2 + Math.sin(S.t * 3 + i.x) * 5, w, im.height * w / im.width); if (brilla) cx.restore(); } });
     if (window.N1vida && !S.nivel2) { N1vida.cesped(false); N1vida.criaturas(); }   // césped de atrás, mariposas, pajaritos, polvo (vida.js)
-    N1elem.dibujar('enemigos'); cx.save(); cx.shadowColor = '#ffffff'; cx.shadowBlur = 8; dibujarHeroe(); cx.restore(); if (window.N1hab) N1hab.encima(); N1elem.dibujar('frente');
+    N1elem.dibujar('enemigos'); focoHeroe(); cx.save(); cx.shadowColor = '#ffffff'; cx.shadowBlur = 8; dibujarHeroe(); cx.restore(); if (window.N1hab) N1hab.encima(); N1elem.dibujar('frente');
     S.kfx.forEach(dibujarKunaiFx);
     S.shur.forEach(s => { if (s.kunai && dibujarKunai(s)) return; const im = img.shuriken; if (!im) return; const fw = im.width / 8, f = Math.floor(S.t * 20) % 8; cx.drawImage(im, f * fw, 0, fw, im.height, s.x - S.cam - 40, s.y - 40, 80, 80 * im.height / fw); });
     if (!S.nivel2) decorado('frente'); if (window.N1toq && !S.nivel2) N1toq.dibujar(); if (window.N1dir && !S.nivel2) N1dir.mundo();
