@@ -784,9 +784,12 @@
     S.N.suelo.forEach(s => {
       if (s.x1 < S.cam || s.x0 > S.cam + W) return;
       const x = s.x0 - S.cam, w = s.x1 - s.x0, y = s.y || G, g = cx.createLinearGradient(0, y + 20, 0, y + 120);
+      // un poco menos de color y un tono pizarra: el suelo no compite con la heroína ni con los enemigos
+      cx.save(); cx.globalCompositeOperation = 'saturation'; cx.globalAlpha = .42; cx.fillStyle = '#808080'; cx.fillRect(x, y - 2, w, H - y + 2); cx.restore();
+      cx.fillStyle = 'rgba(38,62,92,.24)'; cx.fillRect(x, y - 2, w, H - y + 2);
       g.addColorStop(0, 'rgba(16,8,36,0)'); g.addColorStop(1, 'rgba(16,8,36,.68)'); cx.fillStyle = g; cx.fillRect(x, y + 20, w, H - y - 20);
       cx.fillStyle = 'rgba(20,10,40,.55)'; cx.fillRect(x + 3, y + 3, w - 6, 4);
-      cx.fillStyle = '#fff3b8'; cx.fillRect(x + 3, y - 1, w - 6, 4);
+      cx.fillStyle = '#ece6cf'; cx.fillRect(x + 3, y - 1, w - 6, 4);
     });
   }
   // halo claro detrás de la heroína para que se encuentre de un vistazo
