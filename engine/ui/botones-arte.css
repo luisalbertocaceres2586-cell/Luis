@@ -228,3 +228,7 @@ html body .n1Tac{bottom:2px}
 html body .n1Tac button[data-k]{scale:.76;opacity:.68!important;transition:opacity .12s,scale .08s}
 html body .n1Tac button[data-k].down,html body .n1Tac button[data-k]:active{opacity:.95!important;scale:.72}
 html body .n1Tac button[data-k].n1Guia{opacity:.9!important}
+
+/* botones de habilidad (gancho, dash): pequeños y pegados al borde derecho, encima del salto */
+html body .n1Tac button:not([data-k]){width:44px!important;height:44px!important;min-width:0!important;min-height:0!important;font-size:19px!important;line-height:1;padding:0!important;opacity:.7}
+html body .n1Tac:has(button:not([data-k])){right:6px!important;bottom:104px!important;flex-direction:column;gap:6px}
