@@ -65,3 +65,7 @@ html.fx-low #m26 .m26-d .m26-i[data-ic="u_sonido"]{background:var(--ic) center/c
 
 /* la caja de cada ninja debe ser más ancha que su placa de nombre y su subtítulo (si no, los bordes de la placa se cortan) */
 #m26 .m26-hero{min-width:min(206px,46%)}
+
+/* sin el rombo: tapaba el icono de Historia; y la barra queda separada del botón Jugar */
+html body #m26 .m26-dock::before{display:none!important}
+html body #m26 .m26-dock{margin-top:14px}

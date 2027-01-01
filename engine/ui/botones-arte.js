@@ -15,6 +15,7 @@
   ];
   const ADORNO = /^[\s✥🗺✓✔▶◀⬅←⟵↻↺→🏠🏆🏅🔊🔇🔄️]+|[\s▶→️]+$/gu;
   function marcar(b) {
+    if (b.closest && b.closest('#m26 .m26-dock')) return;   // la barra de la portada ya tiene sus iconos (iconos-2026.js)
     const r = REGLAS.find(x => b.matches(x[0]));
     if (!r) return;
     const solo = r[2] === 'solo', t = b.textContent || '';
