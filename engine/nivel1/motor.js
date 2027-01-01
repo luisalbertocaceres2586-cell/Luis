@@ -197,6 +197,9 @@
     root = document.createElement('div'); root.id = 'n1Root';
     root.innerHTML = '<div id="n1Carga"><div class="t">LA SENDA DEL APRENDIZ NINJA</div><div class="b"><div id="n1Barra"></div></div><div id="n1Msg"></div></div>';
     cv = document.createElement('canvas'); cv.width = W; cv.height = H; root.insertBefore(cv, root.firstChild); cx = cv.getContext('2d'); core.cx = cx; document.body.appendChild(root);
+    { const g = cx, guardar = g.save.bind(g), volver = g.restore.bind(g); let abiertos = 0;   // red de seguridad contra el «zoom» acumulado
+      g.save = () => { abiertos++; guardar(); }; g.restore = () => { if (abiertos > 0) abiertos--; volver(); };
+      g.limpiar = () => { while (abiertos > 0) g.restore(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.shadowBlur = 0; }; }
     ['keydown', 'keyup', 'keypress'].forEach(t => root.addEventListener(t, e => e.stopPropagation()));
   }
   function ajustar() { if (!cv) return; const k = Math.min(innerWidth / W, innerHeight / H); cv.style.width = Math.floor(W * k) + 'px'; cv.style.height = Math.floor(H * k) + 'px'; }
@@ -755,7 +758,7 @@
   function decorado(capa) {
     S.N.deco.forEach(d => {
       if (d.roto) return;
-      if (d.capa !== capa || d.x < S.cam - 300 || d.x > S.cam + W + 300) return; const tq = window.N1toq && !S.nivel2 && N1toq.antes(cx, d); if (window.N1des && N1des.dibujarDeco(d, d.x - S.cam, capa)) { if (tq) cx.restore(); return; } const q = DECO[d.tipo]; if (!q) return; const im = img[q[0]]; if (!im) return; const w = q[1], hh = im.height * w / im.width, x = d.x - S.cam; if (x + w / 2 < -70 || x - w / 2 > W + 70) return;
+      if (d.capa !== capa || d.x < S.cam - 300 || d.x > S.cam + W + 300) return; const tq = window.N1toq && !S.nivel2 && N1toq.antes(cx, d); if (window.N1des && N1des.dibujarDeco(d, d.x - S.cam, capa)) { if (tq) cx.restore(); return; } const q = DECO[d.tipo], im = q && img[q[0]]; if (!im) { if (tq) cx.restore(); return; } const w = q[1], hh = im.height * w / im.width, x = d.x - S.cam; if (x + w / 2 < -70 || x - w / 2 > W + 70) { if (tq) cx.restore(); return; }
       cx.globalAlpha = tq ? 1 : capa !== 'frente' ? .62 : Math.abs(d.x - S.h.x) < 190 ? .22 : .5;
       const T = !d.techo && window.N1amb ? N1amb.pose(d, hh) : null; if (T) { cx.save(); cx.translate(x, T.py); cx.rotate(T.rot); cx.scale(1, T.sy); cx.translate(-x, -T.py); }
       if (d.techo) sprite(im, x - w / 2, -4, w, hh);
@@ -1007,6 +1010,7 @@
   }
   function dibujar() {
     if (!S || !cx) return;
+    if (cx.limpiar) cx.limpiar();
     const sh = S.shake > 0 ? (Math.random() - .5) * 10 * S.shake * 4 : 0; cx.save(); cx.translate(sh, sh); if (window.N1cam) N1cam.antes(cx); cx.clearRect(-60, -420, W + 120, H + 700);
     if (S.nivel2) fondoDesiertoNoche(1);
     else { if (S.mezcla < .98) { if (!(window.N1f3d && N1f3d.dibuja(cx, S.cam, W, H, S.t)) && !(window.N1fr && N1fr.dibuja(cx, S.cam, W, H, S.t))) fondoBosque(1); } if (S.mezcla > .02) fondoCueva(S.mezcla); }
