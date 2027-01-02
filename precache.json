@@ -1,7 +1,7 @@
 {
  "_nota": "Generado por tools/generar_precache.js (lo hace solo GitHub al publicar). No editar a mano.",
- "v": "b34191fe37",
- "mb": 127.3,
+ "v": "2f3b869595",
+ "mb": 127.4,
  "codigo": [
   "eliminar-cuenta.html",
   "engine/combate/jefe-cinematica.js",
@@ -213,6 +213,9 @@
   "privacy-en.html"
  ],
  "activos": [
+  "assets/carga/fondo.webp",
+  "assets/carga/logo.webp",
+  "assets/carga/sumire.webp",
   "assets/characters/antarez/hono_01.webp",
   "assets/characters/antarez/hono_02.webp",
   "assets/characters/antarez/hono_03.webp",
@@ -4530,6 +4533,9 @@
     "portada3d.js"
    ],
    "activos": [
+    "assets/carga/fondo.webp",
+    "assets/carga/logo.webp",
+    "assets/carga/sumire.webp",
     "assets/characters/antarez/hono_01.webp",
     "assets/characters/antarez/hono_02.webp",
     "assets/characters/antarez/hono_03.webp",
@@ -5335,7 +5341,7 @@
     "assets/ui/premios/trofeo.webp",
     "assets/ui/sakura-lanza-chrome.gif"
    ],
-   "mb": 24.7
+   "mb": 24.8
   },
   "nivel1-3d": {
    "codigo": [
