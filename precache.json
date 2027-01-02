@@ -1,6 +1,6 @@
 {
  "_nota": "Generado por tools/generar_precache.js (lo hace solo GitHub al publicar). No editar a mano.",
- "v": "f020113c3d",
+ "v": "633f0b8aa3",
  "mb": 127.4,
  "codigo": [
   "eliminar-cuenta.html",
@@ -4533,9 +4533,6 @@
     "portada3d.js"
    ],
    "activos": [
-    "assets/carga/fondo.webp",
-    "assets/carga/logo.webp",
-    "assets/carga/sumire.webp",
     "assets/characters/antarez/hono_01.webp",
     "assets/characters/antarez/hono_02.webp",
     "assets/characters/antarez/hono_03.webp",
@@ -5341,7 +5338,7 @@
     "assets/ui/premios/trofeo.webp",
     "assets/ui/sakura-lanza-chrome.gif"
    ],
-   "mb": 24.8
+   "mb": 24.7
   },
   "nivel1-3d": {
    "codigo": [
@@ -7528,6 +7525,9 @@
     "privacy-en.html"
    ],
    "activos": [
+    "assets/carga/fondo.webp",
+    "assets/carga/logo.webp",
+    "assets/carga/sumire.webp",
     "assets/characters/sakura_assets/sakura/frames/crouch_slide_dash/sakura_crouch_slide_dash_01.webp",
     "assets/characters/sakura_assets/sakura/frames/crouch_slide_dash/sakura_crouch_slide_dash_02.webp",
     "assets/characters/sakura_assets/sakura/frames/crouch_slide_dash/sakura_crouch_slide_dash_03.webp",
@@ -8193,7 +8193,7 @@
     "assets/ui/select/antarez_2.webp",
     "assets/ui/select/antarez_3.webp"
    ],
-   "mb": 26.3
+   "mb": 26.4
   }
  }
 }
