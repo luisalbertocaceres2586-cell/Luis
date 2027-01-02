@@ -12,6 +12,9 @@ const S0=document.getElementById('S0');
 const oldCine=document.getElementById('cineIntro');if(oldCine)oldCine.click();      /* cierra la intro antigua (cancela sus temporizadores) */
 let volviendo=false;try{volviendo=sessionStorage.getItem('ninja_abrir_mundos')==='1';}catch(e){}
 if(!S0||/[?&]intro=0/.test(Q)||/[?&]mundos=1/.test(Q)||volviendo){boot();try{if(window.PrioridadCarga)PrioridadCarga.liberar(true);}catch(e){}window.__introDone=true;window.IntroPro={replay(){},skip(){}};return;}
+/* La carga la muestra #carga (ligera, en index.html). Al terminar se entra directo a la portada. */
+if(window.NinjaCarga&&!/[?&]intro=full/.test(Q)){window.IntroPro={replay(){},skip(){}};
+  NinjaCarga.alTerminar(()=>{boot();try{if(window.PrioridadCarga)PrioridadCarga.liberar(false);}catch(e){}window.__introDone=true;try{window.dispatchEvent(new Event('introdone'));}catch(e){}});return;}
 let hasSave=false;try{hasSave=!!(localStorage.getItem('mpl_v10_sv')||localStorage.getItem('ninja_perfiles_v1'));}catch(e){}
 const FORCE=/[?&]intro=full/.test(Q);
 const REDUCED=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;

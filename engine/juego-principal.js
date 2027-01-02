@@ -8182,6 +8182,8 @@ console.log('★ MATES NINJA v10 — listo!');
   function drawIntro(){
     // tapado por la pantalla de carga: no se gasta tiempo dibujando lo que no se ve
     if(document.getElementById('bootSplash')||document.documentElement.classList.contains('ipActive')){iraf=requestAnimationFrame(drawIntro);return;}
+    // la portada nueva tapa este lienzo por completo: no se gasta tiempo dibujándolo
+    if(document.getElementById('m26')){iraf=requestAnimationFrame(drawIntro);return;}
     const W2=ic.width, H2=ic.height, t=Date.now();
     const t2=t*0.001;
 

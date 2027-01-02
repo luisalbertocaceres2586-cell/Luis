@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
+<link rel="preload" as="image" href="assets/carga/fondo.webp"><link rel="preload" as="image" href="assets/carga/logo.webp">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#10152B">
@@ -456,6 +457,52 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:var
 <link rel="stylesheet" href="engine/ui/botones-arte.css?v=4">
 </head>
 <body>
+
+<!-- Pantalla de carga ligera: solo CSS (transform/opacity), sigue fluida aunque el navegador esté leyendo los scripts -->
+
+<style>
+#carga{position:fixed;inset:0;z-index:2147483000;background:#0b0824 url(assets/carga/fondo.webp) center/cover;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3vh;overflow:hidden;transition:opacity .45s}
+#carga:before{content:"";position:absolute;inset:0;background:rgba(10,6,34,.5)}
+#carga>*{position:relative}
+#carga .lg{width:min(80vw,46vh,520px);animation:cgFlota 3.2s ease-in-out infinite;will-change:transform}
+#carga .he{height:min(24vh,200px);animation:cgSalta .9s ease-in-out infinite;will-change:transform}
+#carga .ba{width:min(74vw,420px);height:16px;border:3px solid #ffd34d;border-radius:20px;background:#17123d;overflow:hidden}
+#carga .ba i{display:block;height:100%;background:linear-gradient(90deg,#ff4fa0,#9b5bff);transform-origin:left;transform:scaleX(0);animation:cgLlena 12s cubic-bezier(.1,.7,.25,1) forwards;will-change:transform}
+#carga p{margin:0;color:#fff;font:700 16px system-ui,sans-serif;text-shadow:0 2px 6px #000;animation:cgLate 1.6s ease-in-out infinite}
+#carga.fin{opacity:0;pointer-events:none}
+@keyframes cgFlota{50%{transform:translateY(-8px)}}
+@keyframes cgSalta{50%{transform:translateY(-12px)}}
+@keyframes cgLlena{to{transform:scaleX(.92)}}
+@keyframes cgLate{50%{opacity:.55}}
+@media (prefers-reduced-motion:reduce){#carga .lg,#carga .he,#carga p{animation:none}}
+</style>
+<div id="carga" role="status" aria-label="Cargando el juego"><img class="lg" src="assets/carga/logo.webp" alt="Ninja X: Guardianes de las Tablas"><img class="he" src="assets/carga/sumire.webp" alt=""><div class="ba"><i></i></div><p>Preparando tu aventura…</p></div>
+<script>
+(function(){
+  var d=document.getElementById('carga'),cola=[],listo=false,t0=Date.now();
+  function terminar(){
+    if(listo)return;listo=true;
+    var b=d.querySelector('.ba i'),m=getComputedStyle(b).transform;b.style.animation='none';b.style.transform=m;b.offsetWidth;
+    b.style.transition='transform .3s';b.style.transform='scaleX(1)';
+    setTimeout(function(){soltar();d.className='fin';cola.splice(0).forEach(function(f){try{f();}catch(e){console.warn(e);}});setTimeout(function(){d.remove();},500);},340);
+  }
+  // mientras carga no corre ninguna animación del juego (se guardan y arrancan al terminar): así esta pantalla no se traba
+  var raf=window.requestAnimationFrame,caf=window.cancelAnimationFrame,espera={},sig=0,pausado=true;
+  window.requestAnimationFrame=function(f){if(!pausado)return raf.call(window,f);espera[--sig]=f;return sig;};
+  window.cancelAnimationFrame=function(id){if(id<0)delete espera[id];else caf.call(window,id);};
+  function soltar(){pausado=false;var e=espera;espera={};Object.keys(e).forEach(function(k){raf.call(window,e[k]);});window.requestAnimationFrame=raf;}
+  window.NinjaCarga={alTerminar:function(f){if(listo)f();else cola.push(f);}};
+  if(/[?&]intro=full/.test(location.search)){d.remove();listo=true;soltar();return;}
+  // entra cuando el código ya corrió y las imágenes visibles de la portada están listas (máximo 2,5 s de espera extra)
+  function alEstar(){
+    var ims=[].slice.call(document.querySelectorAll('#S0 img')).filter(function(i){return i.getAttribute('src')&&i.offsetWidth;});
+    Promise.race([Promise.all(ims.map(function(i){return i.decode?i.decode().catch(function(){}):0;})),new Promise(function(r){setTimeout(r,2500);})])
+      .then(function(){setTimeout(terminar,Math.max(0,900-(Date.now()-t0)));});
+  }
+  addEventListener('DOMContentLoaded',alEstar);
+  setTimeout(terminar,20000);   /* nunca se queda pegada */
+})();
+</script>
 <div id="bootSplash" aria-hidden="true"><div class="nj-lw"><div class="nj-wm"><b>NINJA<em>×</em></b><small>Guardianes de las Tablas</small></div><img src="assets/logo-ninja-x/logo_completo.webp" alt="" onload="this.parentNode.classList.add('ok')"></div><i></i><span class="nj-pc"></span></div>
 <canvas id="c"></canvas>
 <!-- ADMIN LOCK — subtle bottom-right corner -->
@@ -958,7 +1005,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:var
 
 <script src="assets/environment/levels/nivel1/nubes.js"></script>
 <script src="assets/environment/platforms/islands/islas.js"></script>
-<script src="engine/juego-principal.js?v=6"></script>
+<script src="engine/juego-principal.js?v=7"></script>
 <script src="engine/fx-engine.js?v=2"></script>
 <script src="engine/luz-dinamica.js?v=1"></script>
 <script src="engine/mobile-fix.js?v=3"></script>
@@ -973,7 +1020,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:var
 <script src="engine/ui/preview-mundos.js?v=10"></script>
 <script src="engine/ui/mundos-registro.js?v=6"></script>
 <script src="portada3d.js?v=9"></script>
-<script src="engine/ui/intro-2026.js?v=an23"></script>
+<script src="engine/ui/intro-2026.js?v=an24"></script>
 <script src="engine/ui/intro-arte-2026.js?v=1"></script>
 <script src="engine/ui/carga-2026.js?v=1"></script>
 <script src="engine/ui/interaccion-2026.js?v=1"></script>
@@ -981,7 +1028,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:var
 <script src="engine/ui/transicion-2026.js?v=1"></script>
 <script src="assets/intro-2026/datos/iconos-datos.js?v=2"></script>
 <script src="engine/ui/iconos-2026.js?v=3c"></script>
-<script src="engine/ui/cine-3d.js?v=1" defer></script>
+<script src="engine/ui/cine-3d.js?v=2" defer></script>
 <!-- Mejoras por carpetas (motores): core → escenario → ui. Se apagan desde 🧩 MEJORAS o con ?mods=0 -->
 <script>window.NJ_BUILD="2027-01-01-bf7784c";</script>
 <script>/* Créditos: muestra la fecha de la versión publicada (NJ_BUILD la escribe el robot de Publicar versión) */

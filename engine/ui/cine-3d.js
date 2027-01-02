@@ -36,7 +36,7 @@ function draw(l,t){
   const {root,cv,x:c}=l,s=getComputedStyle(root);
   if(!root.getClientRects().length||s.visibility==='hidden'||+s.opacity<.05)return;
   root.style.setProperty('--px',px.toFixed(3));root.style.setProperty('--py',py.toFixed(3));
-  const W=cv.clientWidth,H=cv.clientHeight,d=low?.75:Math.min(devicePixelRatio,1.5);
+  const W=cv.clientWidth,H=cv.clientHeight,d=low?.5:.7;
   if(cv.width!==Math.round(W*d)||cv.height!==Math.round(H*d)){cv.width=Math.round(W*d);cv.height=Math.round(H*d);}
   c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,W,H);c.globalCompositeOperation='lighter';
   /* rayos de luna */
@@ -57,7 +57,7 @@ function draw(l,t){
     const cx=h.left-o.left+h.width/2,cy=h.bottom-o.top-h.height*.07,r=h.width*.42;
     glow(c,cx,cy,r*1.1,'rgba(120,90,255,.20)');
     [[1,'#35e0ff',3],[1.16,'#ffd45a',1.5],[.82,'#ff5fb4',1.5]].forEach(([k,col,w])=>{
-      c.strokeStyle=col;c.lineWidth=w;c.shadowColor=col;c.shadowBlur=14;
+      c.strokeStyle=col;c.lineWidth=w;
       c.beginPath();c.ellipse(cx,cy,r*k,r*k*.23,0,.05,Math.PI-.05);c.stroke();});
     c.fillStyle='#fff';
     for(let i=0;i<20;i++){const a=(i/20*6.283+t*.5)%6.283;if(a<3.14)c.fillRect(cx+Math.cos(a)*r-1.5,cy+Math.sin(a)*r*.23-1.5,3,3);}
@@ -75,7 +75,7 @@ function draw(l,t){
 }
 function loop(ms){
   requestAnimationFrame(loop);
-  if(ms-last<32||document.hidden)return;last=ms;
+  if(ms-last<80||document.hidden)return;last=ms;
   const t=calm?0:ms/1000;
   if(ms-moved>3000){tx=Math.sin(t*.4)*.45;ty=Math.cos(t*.3)*.25;}
   if(!calm){px+=(tx-px)*.08;py+=(ty-py)*.08;}
