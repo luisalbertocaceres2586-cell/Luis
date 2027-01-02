@@ -98,6 +98,14 @@ async function codigo(e) {
   const req = e.request;
   const cache = await caches.open(SHELL);
   const clave = claveDe(req);
+  /* Archivos con ?v= : la versión va en la dirección, así que la copia guardada sirve al instante y se renueva por detrás. */
+  if (req.mode !== 'navigate' && /[?&]v=/.test(req.url)) {
+    const copia = await cache.match(req);
+    if (copia) {
+      e.waitUntil(fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' }).then(n => (n && n.ok && n.type === 'basic') ? cache.put(clave, n) : null).catch(() => {}));
+      return copia;
+    }
+  }
   try {
     // cache:'no-cache' → siempre pregunta al servidor (si no cambió, responde 304 y no gasta datos)
     const net = await conTiempo(fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' }), ESPERA_RED);
