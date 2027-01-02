@@ -37,5 +37,3 @@
 
 /* Carga sin cortes: nada entra a medias; todo aparece junto cuando ya está decodificado */
 .p3d:not(.listo) .p3d-i{animation:none!important;opacity:0!important}
-/* En celulares: sin filtros ni capas gigantes (causaban tirones y franjas al pintar) */
-@media (pointer:coarse){.p3d-i{filter:none!important;will-change:auto}.p3d-rays,.p3d-rays2,.p3d-fog2{display:none}}
